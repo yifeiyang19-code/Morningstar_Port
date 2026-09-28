@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {buildFullPort} from '../src/Systems/full-port/FullPortLayout.js';
-import {advanceLift,liftDestination,G_POWER_SECONDS} from '../src/Systems/full-port/LiftMotion.js';
+import {advanceLift,liftDestination,pushLiftToTop,G_POWER_SECONDS} from '../src/Systems/full-port/LiftMotion.js';
 import FullPortFacilities from '../src/Systems/full-port/FullPortFacilities.js';
 import FullPortEncounter from '../src/Systems/full-port/FullPortEncounter.js';
 const d=buildFullPort();let count=0;
@@ -25,3 +25,16 @@ for(const spec of d.lifts)for(let at=0;at<spec.stops.length;at++){
  const e=Object.create(FullPortEncounter.prototype);e.scene={inspection:false,playerLiftInvulnerable:true};e.hp=6;e.hurt('missile');e.hurt('heat');e.hurt('falling cargo');assert.equal(e.hp,6);
 }
 console.log(`PASS ${count} lift routes: closing, bounded real motion, arrival opening; timed G power, restart, safe gate closure, occupied power loss and damage immunity.`);
+for(const rule of ['west','crown'])for(const passenger of [false,true]){
+ const spec=d.lifts.find(l=>l.rule===rule),l={...spec,at:0,y:spec.ys[0],phase:'open',door:1,passenger,moving:false};
+ assert(pushLiftToTop(l));assert.equal(l.y,spec.ys[0]);assert.equal(l.target,spec.ys.indexOf(Math.min(...spec.ys)));
+ let elapsed=0;while(l.jetDriven&&elapsed<20){const before=l.y,door=l.door;advanceLift(l,.02);assert(l.y<=before&&before-l.y<=11.201);if(door>0&&l.phase!=='opening'&&l.phase!=='unloading'&&l.phase!=='open')assert.equal(l.y,before);elapsed+=.02;}
+ assert.equal(l.y,Math.min(...spec.ys));assert.equal(l.door,1);assert.equal(l.jetDriven,false);assert.equal(l.justReleased,passenger);
+ assert.equal(pushLiftToTop(l),false,'Already at top does not restart or grant another journey');
+}
+{
+ const l={...d.lifts.find(l=>l.rule==='west'),at:5,y:3000,phase:'riding',door:0,passenger:true,target:1,moving:true};assert(pushLiftToTop(l));advanceLift(l,.05);assert.equal(l.y,2972);assert.equal(l.stops[l.target],'5F');
+ assert.equal(pushLiftToTop({...l,rule:'east'}),false);
+ const f=Object.create(FullPortFacilities.prototype),jet={requiresG:true,passenger:false,phase:'calling',moving:true,jetDriven:true};f.lifts=[jet];f.gDone=true;f.gRemaining=.01;f.d={chuteGate:d.chuteGate};f.e={say(){}};f.s={player:{body:{x:0,y:0,width:34,height:70}},arena:{setGateOpen(){}}};f.updatePower(.02);assert.equal(f.gDone,false);assert.equal(jet.phase,'calling');assert.equal(jet.moving,true);
+}
+console.log('PASS jet lift redirection: both top destinations, empty/occupied, no teleport, downward reversal, G expiry and top idempotence');

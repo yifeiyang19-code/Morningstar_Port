@@ -34,13 +34,14 @@ export default class FullPortSkills {
  stationary(){const points=this.samples;if(points.length<2||this.e.clock-points[0].at<7800)return false;let distance=0;for(let i=1;i<points.length;i++)distance+=Math.hypot(points[i].x-points[i-1].x,points[i].y-points[i-1].y);return distance<400;}
  choose(){
   const e=this.e;if(!e.canBossAttack())return null;
-  const penetrating=this.s.facilities.turrets.some(t=>t.model.owner==='boss'||t.model.state==='linking')||this.s.facilities.beams.length;
+  const penetrating=this.owner.shaftJet?.action||this.s.facilities.turrets.some(t=>t.model.owner==='boss'||t.model.state==='linking')||this.s.facilities.beams.length;
   if(e.clock>=this.ready.piercing&&!penetrating&&(this.stationary()||(this.hiddenSince!==null&&e.clock-this.hiddenSince>=6000)))return 'piercing';
   if(e.clock>=this.ready.scavenger&&!this.fields.length)return 'scavenger';
   return null;
  }
  start(kind){
   if(!Object.hasOwn(this.ready,kind)||this.action||!this.e.canBossAttack())return false;
+  if(kind==='piercing'&&this.owner.shaftJet?.action)return false;
   if(kind==='scavenger'&&this.fields.length)return false;
   const e=this.e,b=this.s.boss.body,p=this.s.player.body;
   const a=this.action={kind,id:`${kind}-${++this.serial}`,at:e.clock,stage:'warning',shots:0,x:p.center.x,y:p.bottom};

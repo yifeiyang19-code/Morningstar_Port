@@ -1,0 +1,2682 @@
+{
+  "status": "PASS",
+  "started": "2026-09-28T21:16:53.183Z",
+  "steps": [
+    {
+      "name": "fixed-full-height-warning",
+      "status": "PASS",
+      "ms": 1098,
+      "state": {
+        "ready": true,
+        "frame": 51,
+        "clock": 299.4866666666676,
+        "x": 2210,
+        "y": 6272,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": false,
+        "hp": 2000,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": [
+          {
+            "at": 283,
+            "kind": "shaft-jet-warning",
+            "castId": "shaft-jet-1",
+            "x": 2210,
+            "width": 180,
+            "top": 128,
+            "bottom": 6272,
+            "warningMs": 1800,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "pause-freezes-warning-and-real-D-evades",
+      "status": "PASS",
+      "ms": 3905,
+      "state": {
+        "ready": true,
+        "frame": 282,
+        "clock": 3730.9899999999993,
+        "x": 2450.6666666666724,
+        "y": 6272,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": false,
+        "hp": 2000,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": [
+          {
+            "at": 283,
+            "kind": "shaft-jet-warning",
+            "castId": "shaft-jet-1",
+            "x": 2210,
+            "width": 180,
+            "top": 128,
+            "bottom": 6272,
+            "warningMs": 1800,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 1031,
+            "kind": "learning-evidence",
+            "key": "action:move-right",
+            "score": 1,
+            "count": 1,
+            "action": "move-right",
+            "x": 2210,
+            "y": 6237,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 1098,
+            "kind": "learning-evidence",
+            "key": "route:7:19",
+            "score": 1,
+            "count": 1,
+            "x": 2241.6666666666674,
+            "y": 6237,
+            "observation": "physical cell crossing",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 2098,
+            "kind": "shaft-jet-fired",
+            "castId": "shaft-jet-1",
+            "x": 2210,
+            "width": 180,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 3731,
+            "kind": "shaft-jet-ended",
+            "castId": "shaft-jet-1",
+            "reason": "complete",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "standing-in-column-hits-once-after-warning",
+      "status": "PASS",
+      "ms": 3848,
+      "state": {
+        "ready": true,
+        "frame": 529,
+        "clock": 7847.039999999987,
+        "x": 2450.6666666666724,
+        "y": 6272,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": false,
+        "hp": 1701.6330499999992,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": [
+          {
+            "at": 283,
+            "kind": "shaft-jet-warning",
+            "castId": "shaft-jet-1",
+            "x": 2210,
+            "width": 180,
+            "top": 128,
+            "bottom": 6272,
+            "warningMs": 1800,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 1031,
+            "kind": "learning-evidence",
+            "key": "action:move-right",
+            "score": 1,
+            "count": 1,
+            "action": "move-right",
+            "x": 2210,
+            "y": 6237,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 1098,
+            "kind": "learning-evidence",
+            "key": "route:7:19",
+            "score": 1,
+            "count": 1,
+            "x": 2241.6666666666674,
+            "y": 6237,
+            "observation": "physical cell crossing",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 2098,
+            "kind": "shaft-jet-fired",
+            "castId": "shaft-jet-1",
+            "x": 2210,
+            "width": 180,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 3731,
+            "kind": "shaft-jet-ended",
+            "castId": "shaft-jet-1",
+            "reason": "complete",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 4398,
+            "kind": "shaft-jet-warning",
+            "castId": "shaft-jet-2",
+            "x": 2450.6666666666724,
+            "width": 180,
+            "top": 128,
+            "bottom": 6272,
+            "warningMs": 1800,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 6214,
+            "kind": "shaft-jet-fired",
+            "castId": "shaft-jet-2",
+            "x": 2450.6666666666724,
+            "width": 180,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 6214,
+            "kind": "player-hit",
+            "source": "井道喷流",
+            "amount": 300,
+            "hp": 1700,
+            "castId": "shaft-jet-2",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 6214,
+            "kind": "learning-evidence",
+            "key": "action:hurt",
+            "score": 1,
+            "count": 1,
+            "action": "hurt",
+            "x": 2450.6666666666724,
+            "y": 6237,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 6214,
+            "kind": "learning-received-hit",
+            "source": "井道喷流",
+            "amount": 300,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 7847,
+            "kind": "shaft-jet-ended",
+            "castId": "shaft-jet-2",
+            "reason": "complete",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "fixture-E-call-and-real-walk-in-boarding",
+      "status": "PASS",
+      "ms": 8141,
+      "state": {
+        "ready": true,
+        "frame": 1025,
+        "clock": 16112.639999999965,
+        "x": 640,
+        "y": 6272,
+        "grounded": false,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": false,
+        "hp": 1709.8986499999944,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": [
+          {
+            "at": 283,
+            "kind": "shaft-jet-warning",
+            "castId": "shaft-jet-1",
+            "x": 2210,
+            "width": 180,
+            "top": 128,
+            "bottom": 6272,
+            "warningMs": 1800,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 1031,
+            "kind": "learning-evidence",
+            "key": "action:move-right",
+            "score": 1,
+            "count": 1,
+            "action": "move-right",
+            "x": 2210,
+            "y": 6237,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 1098,
+            "kind": "learning-evidence",
+            "key": "route:7:19",
+            "score": 1,
+            "count": 1,
+            "x": 2241.6666666666674,
+            "y": 6237,
+            "observation": "physical cell crossing",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 2098,
+            "kind": "shaft-jet-fired",
+            "castId": "shaft-jet-1",
+            "x": 2210,
+            "width": 180,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 3731,
+            "kind": "shaft-jet-ended",
+            "castId": "shaft-jet-1",
+            "reason": "complete",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 4398,
+            "kind": "shaft-jet-warning",
+            "castId": "shaft-jet-2",
+            "x": 2450.6666666666724,
+            "width": 180,
+            "top": 128,
+            "bottom": 6272,
+            "warningMs": 1800,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 6214,
+            "kind": "shaft-jet-fired",
+            "castId": "shaft-jet-2",
+            "x": 2450.6666666666724,
+            "width": 180,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 6214,
+            "kind": "player-hit",
+            "source": "井道喷流",
+            "amount": 300,
+            "hp": 1700,
+            "castId": "shaft-jet-2",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 6214,
+            "kind": "learning-evidence",
+            "key": "action:hurt",
+            "score": 1,
+            "count": 1,
+            "action": "hurt",
+            "x": 2450.6666666666724,
+            "y": 6237,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 6214,
+            "kind": "learning-received-hit",
+            "source": "井道喷流",
+            "amount": 300,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 7847,
+            "kind": "shaft-jet-ended",
+            "castId": "shaft-jet-2",
+            "reason": "complete",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 15679,
+            "kind": "learning-evidence",
+            "key": "action:move-left",
+            "score": 1,
+            "count": 1,
+            "action": "move-left",
+            "x": 1000,
+            "y": 6237,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 15779,
+            "kind": "learning-evidence",
+            "key": "route:2:19",
+            "score": 1,
+            "count": 1,
+            "x": 955.6666666666664,
+            "y": 6237,
+            "observation": "physical cell crossing",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 16113,
+            "kind": "lift-board",
+            "lift": "west",
+            "from": "G",
+            "to": "1F",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 16113,
+            "kind": "shaft-jet-warning",
+            "castId": "shaft-jet-3",
+            "x": 640,
+            "width": 180,
+            "top": 128,
+            "bottom": 6272,
+            "warningMs": 1800,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "jet-redirects-occupied-car-continuously-to-5F",
+      "status": "PASS",
+      "ms": 8831,
+      "state": {
+        "ready": true,
+        "frame": 1551,
+        "clock": 24878.229999999894,
+        "x": 944.0000000000018,
+        "y": 2560,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": false,
+        "hp": 1718.6642399999894,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": [
+          {
+            "at": 283,
+            "kind": "shaft-jet-warning",
+            "castId": "shaft-jet-1",
+            "x": 2210,
+            "width": 180,
+            "top": 128,
+            "bottom": 6272,
+            "warningMs": 1800,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 1031,
+            "kind": "learning-evidence",
+            "key": "action:move-right",
+            "score": 1,
+            "count": 1,
+            "action": "move-right",
+            "x": 2210,
+            "y": 6237,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 1098,
+            "kind": "learning-evidence",
+            "key": "route:7:19",
+            "score": 1,
+            "count": 1,
+            "x": 2241.6666666666674,
+            "y": 6237,
+            "observation": "physical cell crossing",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 2098,
+            "kind": "shaft-jet-fired",
+            "castId": "shaft-jet-1",
+            "x": 2210,
+            "width": 180,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 3731,
+            "kind": "shaft-jet-ended",
+            "castId": "shaft-jet-1",
+            "reason": "complete",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 4398,
+            "kind": "shaft-jet-warning",
+            "castId": "shaft-jet-2",
+            "x": 2450.6666666666724,
+            "width": 180,
+            "top": 128,
+            "bottom": 6272,
+            "warningMs": 1800,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 6214,
+            "kind": "shaft-jet-fired",
+            "castId": "shaft-jet-2",
+            "x": 2450.6666666666724,
+            "width": 180,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 6214,
+            "kind": "player-hit",
+            "source": "井道喷流",
+            "amount": 300,
+            "hp": 1700,
+            "castId": "shaft-jet-2",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 6214,
+            "kind": "learning-evidence",
+            "key": "action:hurt",
+            "score": 1,
+            "count": 1,
+            "action": "hurt",
+            "x": 2450.6666666666724,
+            "y": 6237,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 6214,
+            "kind": "learning-received-hit",
+            "source": "井道喷流",
+            "amount": 300,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 7847,
+            "kind": "shaft-jet-ended",
+            "castId": "shaft-jet-2",
+            "reason": "complete",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 15679,
+            "kind": "learning-evidence",
+            "key": "action:move-left",
+            "score": 1,
+            "count": 1,
+            "action": "move-left",
+            "x": 1000,
+            "y": 6237,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 15779,
+            "kind": "learning-evidence",
+            "key": "route:2:19",
+            "score": 1,
+            "count": 1,
+            "x": 955.6666666666664,
+            "y": 6237,
+            "observation": "physical cell crossing",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 16113,
+            "kind": "lift-board",
+            "lift": "west",
+            "from": "G",
+            "to": "1F",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 16113,
+            "kind": "shaft-jet-warning",
+            "castId": "shaft-jet-3",
+            "x": 640,
+            "width": 180,
+            "top": 128,
+            "bottom": 6272,
+            "warningMs": 1800,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 17929,
+            "kind": "shaft-jet-fired",
+            "castId": "shaft-jet-3",
+            "x": 640,
+            "width": 180,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 17929,
+            "kind": "lift-jet-push",
+            "lift": "west",
+            "to": "5F",
+            "passenger": true,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 17929,
+            "kind": "shaft-jet-lift",
+            "castId": "shaft-jet-3",
+            "lift": "west",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 19046,
+            "kind": "shaft-jet-ended",
+            "castId": "shaft-jet-3",
+            "reason": "region/view/penetrating changed",
+            "view": {
+              "inside": false,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 24062,
+            "kind": "lift-arrival",
+            "lift": "west",
+            "floor": "5F",
+            "view": {
+              "inside": false,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "fixture-unpowered-crown-pushes-to-T",
+      "status": "PASS",
+      "ms": 7143,
+      "state": {
+        "ready": true,
+        "frame": 1980,
+        "clock": 32043.95999999988,
+        "x": 2509.9999999999955,
+        "y": 2560,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": false,
+        "hp": 1725.8299699999861,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": [
+          {
+            "at": 283,
+            "kind": "shaft-jet-warning",
+            "castId": "shaft-jet-1",
+            "x": 2210,
+            "width": 180,
+            "top": 128,
+            "bottom": 6272,
+            "warningMs": 1800,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 1031,
+            "kind": "learning-evidence",
+            "key": "action:move-right",
+            "score": 1,
+            "count": 1,
+            "action": "move-right",
+            "x": 2210,
+            "y": 6237,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 1098,
+            "kind": "learning-evidence",
+            "key": "route:7:19",
+            "score": 1,
+            "count": 1,
+            "x": 2241.6666666666674,
+            "y": 6237,
+            "observation": "physical cell crossing",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 2098,
+            "kind": "shaft-jet-fired",
+            "castId": "shaft-jet-1",
+            "x": 2210,
+            "width": 180,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 3731,
+            "kind": "shaft-jet-ended",
+            "castId": "shaft-jet-1",
+            "reason": "complete",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 4398,
+            "kind": "shaft-jet-warning",
+            "castId": "shaft-jet-2",
+            "x": 2450.6666666666724,
+            "width": 180,
+            "top": 128,
+            "bottom": 6272,
+            "warningMs": 1800,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 6214,
+            "kind": "shaft-jet-fired",
+            "castId": "shaft-jet-2",
+            "x": 2450.6666666666724,
+            "width": 180,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 6214,
+            "kind": "player-hit",
+            "source": "井道喷流",
+            "amount": 300,
+            "hp": 1700,
+            "castId": "shaft-jet-2",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 6214,
+            "kind": "learning-evidence",
+            "key": "action:hurt",
+            "score": 1,
+            "count": 1,
+            "action": "hurt",
+            "x": 2450.6666666666724,
+            "y": 6237,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 6214,
+            "kind": "learning-received-hit",
+            "source": "井道喷流",
+            "amount": 300,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 7847,
+            "kind": "shaft-jet-ended",
+            "castId": "shaft-jet-2",
+            "reason": "complete",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 15679,
+            "kind": "learning-evidence",
+            "key": "action:move-left",
+            "score": 1,
+            "count": 1,
+            "action": "move-left",
+            "x": 1000,
+            "y": 6237,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 15779,
+            "kind": "learning-evidence",
+            "key": "route:2:19",
+            "score": 1,
+            "count": 1,
+            "x": 955.6666666666664,
+            "y": 6237,
+            "observation": "physical cell crossing",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 16113,
+            "kind": "lift-board",
+            "lift": "west",
+            "from": "G",
+            "to": "1F",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 16113,
+            "kind": "shaft-jet-warning",
+            "castId": "shaft-jet-3",
+            "x": 640,
+            "width": 180,
+            "top": 128,
+            "bottom": 6272,
+            "warningMs": 1800,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 17929,
+            "kind": "shaft-jet-fired",
+            "castId": "shaft-jet-3",
+            "x": 640,
+            "width": 180,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 17929,
+            "kind": "lift-jet-push",
+            "lift": "west",
+            "to": "5F",
+            "passenger": true,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 17929,
+            "kind": "shaft-jet-lift",
+            "castId": "shaft-jet-3",
+            "lift": "west",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 19046,
+            "kind": "shaft-jet-ended",
+            "castId": "shaft-jet-3",
+            "reason": "region/view/penetrating changed",
+            "view": {
+              "inside": false,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 24062,
+            "kind": "lift-arrival",
+            "lift": "west",
+            "floor": "5F",
+            "view": {
+              "inside": false,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 25228,
+            "kind": "shaft-jet-warning",
+            "castId": "shaft-jet-4",
+            "x": 2700,
+            "width": 180,
+            "top": 128,
+            "bottom": 6272,
+            "warningMs": 1800,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 25261,
+            "kind": "learning-evidence",
+            "key": "action:move-left",
+            "score": 1.895,
+            "count": 2,
+            "action": "move-left",
+            "x": 2700,
+            "y": 2525,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 25628,
+            "kind": "learning-evidence",
+            "key": "route:7:7",
+            "score": 1,
+            "count": 1,
+            "x": 2554.33333333333,
+            "y": 2525,
+            "observation": "physical cell crossing",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 27045,
+            "kind": "shaft-jet-fired",
+            "castId": "shaft-jet-4",
+            "x": 2700,
+            "width": 180,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 27045,
+            "kind": "lift-jet-push",
+            "lift": "crown",
+            "to": "T",
+            "passenger": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 27045,
+            "kind": "shaft-jet-lift",
+            "castId": "shaft-jet-4",
+            "lift": "crown",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 28678,
+            "kind": "shaft-jet-ended",
+            "castId": "shaft-jet-4",
+            "reason": "complete",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "real-region-exit-cancels-warning-and-retains-cooldown",
+      "status": "PASS",
+      "ms": 958,
+      "state": {
+        "ready": true,
+        "frame": 2011,
+        "clock": 32697.179999999877,
+        "x": 3294.0000000000027,
+        "y": 6272,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": false,
+        "hp": 1726.4831899999865,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": [
+          {
+            "at": 1031,
+            "kind": "learning-evidence",
+            "key": "action:move-right",
+            "score": 1,
+            "count": 1,
+            "action": "move-right",
+            "x": 2210,
+            "y": 6237,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 1098,
+            "kind": "learning-evidence",
+            "key": "route:7:19",
+            "score": 1,
+            "count": 1,
+            "x": 2241.6666666666674,
+            "y": 6237,
+            "observation": "physical cell crossing",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 2098,
+            "kind": "shaft-jet-fired",
+            "castId": "shaft-jet-1",
+            "x": 2210,
+            "width": 180,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 3731,
+            "kind": "shaft-jet-ended",
+            "castId": "shaft-jet-1",
+            "reason": "complete",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 4398,
+            "kind": "shaft-jet-warning",
+            "castId": "shaft-jet-2",
+            "x": 2450.6666666666724,
+            "width": 180,
+            "top": 128,
+            "bottom": 6272,
+            "warningMs": 1800,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 6214,
+            "kind": "shaft-jet-fired",
+            "castId": "shaft-jet-2",
+            "x": 2450.6666666666724,
+            "width": 180,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 6214,
+            "kind": "player-hit",
+            "source": "井道喷流",
+            "amount": 300,
+            "hp": 1700,
+            "castId": "shaft-jet-2",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 6214,
+            "kind": "learning-evidence",
+            "key": "action:hurt",
+            "score": 1,
+            "count": 1,
+            "action": "hurt",
+            "x": 2450.6666666666724,
+            "y": 6237,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 6214,
+            "kind": "learning-received-hit",
+            "source": "井道喷流",
+            "amount": 300,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 7847,
+            "kind": "shaft-jet-ended",
+            "castId": "shaft-jet-2",
+            "reason": "complete",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 15679,
+            "kind": "learning-evidence",
+            "key": "action:move-left",
+            "score": 1,
+            "count": 1,
+            "action": "move-left",
+            "x": 1000,
+            "y": 6237,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 15779,
+            "kind": "learning-evidence",
+            "key": "route:2:19",
+            "score": 1,
+            "count": 1,
+            "x": 955.6666666666664,
+            "y": 6237,
+            "observation": "physical cell crossing",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 16113,
+            "kind": "lift-board",
+            "lift": "west",
+            "from": "G",
+            "to": "1F",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 16113,
+            "kind": "shaft-jet-warning",
+            "castId": "shaft-jet-3",
+            "x": 640,
+            "width": 180,
+            "top": 128,
+            "bottom": 6272,
+            "warningMs": 1800,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 17929,
+            "kind": "shaft-jet-fired",
+            "castId": "shaft-jet-3",
+            "x": 640,
+            "width": 180,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 17929,
+            "kind": "lift-jet-push",
+            "lift": "west",
+            "to": "5F",
+            "passenger": true,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 17929,
+            "kind": "shaft-jet-lift",
+            "castId": "shaft-jet-3",
+            "lift": "west",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 19046,
+            "kind": "shaft-jet-ended",
+            "castId": "shaft-jet-3",
+            "reason": "region/view/penetrating changed",
+            "view": {
+              "inside": false,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 24062,
+            "kind": "lift-arrival",
+            "lift": "west",
+            "floor": "5F",
+            "view": {
+              "inside": false,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 25228,
+            "kind": "shaft-jet-warning",
+            "castId": "shaft-jet-4",
+            "x": 2700,
+            "width": 180,
+            "top": 128,
+            "bottom": 6272,
+            "warningMs": 1800,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 25261,
+            "kind": "learning-evidence",
+            "key": "action:move-left",
+            "score": 1.895,
+            "count": 2,
+            "action": "move-left",
+            "x": 2700,
+            "y": 2525,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 25628,
+            "kind": "learning-evidence",
+            "key": "route:7:7",
+            "score": 1,
+            "count": 1,
+            "x": 2554.33333333333,
+            "y": 2525,
+            "observation": "physical cell crossing",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 27045,
+            "kind": "shaft-jet-fired",
+            "castId": "shaft-jet-4",
+            "x": 2700,
+            "width": 180,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 27045,
+            "kind": "lift-jet-push",
+            "lift": "crown",
+            "to": "T",
+            "passenger": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 27045,
+            "kind": "shaft-jet-lift",
+            "castId": "shaft-jet-4",
+            "lift": "crown",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 28678,
+            "kind": "shaft-jet-ended",
+            "castId": "shaft-jet-4",
+            "reason": "complete",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 32377,
+            "kind": "shaft-jet-warning",
+            "castId": "shaft-jet-5",
+            "x": 3142,
+            "width": 180,
+            "top": 128,
+            "bottom": 6272,
+            "warningMs": 1800,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 32411,
+            "kind": "learning-evidence",
+            "key": "action:move-right",
+            "score": 1.696,
+            "count": 2,
+            "action": "move-right",
+            "x": 3180,
+            "y": 6237,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 32461,
+            "kind": "learning-evidence",
+            "key": "route:10:19",
+            "score": 1,
+            "count": 1,
+            "x": 3205.333333333334,
+            "y": 6237,
+            "observation": "physical cell crossing",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 32572,
+            "kind": "shaft-jet-ended",
+            "castId": "shaft-jet-5",
+            "reason": "region/view/penetrating changed",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "retry-cleans-effects-and-impulse-state",
+      "status": "PASS",
+      "ms": 970,
+      "state": {
+        "ready": true,
+        "frame": 2050,
+        "clock": 176.78000000000029,
+        "x": 2210,
+        "y": 6272,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": true,
+        "hp": 2000,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": []
+      }
+    }
+  ],
+  "errors": [],
+  "console": [
+    {
+      "type": "log",
+      "text": "%c %c %c %c %c Phaser v3.80.1 (WebGL | Web Audio) %c https://phaser.io background: #ff0000 background: #ffff00 background: #00ff00 background: #00ffff color: #ffffff; background: #000000 background: transparent"
+    }
+  ],
+  "scope": "Explicit left-tower setup holds unrelated Boss attacks; real A/D dodging and E call plus walk-in boarding, fixed warning, elevator impulse and protection are checked in the formal scene.",
+  "sourceHashes": {
+    "src\\AudioKeys.js": "3097351af4e93669181d32460c50f8a61ece1cb2d0e1d00e9bc02b514914db37",
+    "src\\BossSequences\\BossDeathSequence.js": "06b1522687ad780103f1de0b14dbfbb1071f4470fbf0b36c49e4c4bd3a1498b6",
+    "src\\BossSequences\\BossIntroSequence.js": "e102d6d3f92802b2f5fc0f65e03ad368a16f9f1ba96f41ea494773b63506fdc8",
+    "src\\BossSkills\\AnnihilationSlashSkill.js": "88db1c182b569e45326d200e2caea0f0b46daa7cb8277a5f6caef4c7e466b347",
+    "src\\BossSkills\\DestructionBlastSkill.js": "77a72539330e2077b8e251e2f08adde996edc15095caeb09e41062b769dda08b",
+    "src\\BossSkills\\GravityFieldSkill.js": "127845a64a8168faf5ff3bf7680ed0bb920f638b687d2db4aedbdd31b4bd6d95",
+    "src\\BossSkills\\HolyClearance.js": "65c2ba79057356c4030135d6717c065362e21ab76a2ed140384cc4c0cdb53540",
+    "src\\BossSkills\\MassEnergyTurretsSkill.js": "e8673657d8fdc9a90a76e78f106a5eee932e110ab6e8dbfccc5c69c277e67ee4",
+    "src\\BossSkills\\MenacingAdvance.js": "18f1b33f919a1dc8f94f9ce1f5e6f7f91d82894378ee5c800bd500ac61510b05",
+    "src\\BossSkills\\PurgeProtocolSkill.js": "4f366b159aef86a6276aad78c25017d0cac1d11d42c0de8e3362f47436fb5ac1",
+    "src\\BossSkills\\RayOfOblivion.js": "fec7d6102b2b6eb22777b21957c33aeac2df02ef71314af511e2d50f7e20a34c",
+    "src\\Controllers\\BossMovementController.js": "ff76580d59d5834641acbcf9115c8dd191f6d01e6351461493714779fd210751",
+    "src\\Controllers\\PlayerController.js": "1b6682877475fa33e08f933ea2cdd80a03ff3f5099a688304c29bf27f9fdf76e",
+    "src\\main.js": "5e484881619d4c12c2db5a4cad6f0384f755164e7441b7328ae6cba916b77612",
+    "src\\Managers\\AssetManager.js": "c0ac646c01f128aa0b40a4ac401c1b19533a473c253b4f920bcd25e5372d54f6",
+    "src\\Managers\\AudioCueManager.js": "e545e26160a4f1c681daf0d7468d25a9b2401dc5da3614b03afb0ddc3ac31d24",
+    "src\\PlayerAbilities\\BlessingTreeAbility.js": "12b31b4b9c12a07fe3b845c0cac8bbe3f7b8a3c85c2348cac94ecd70b6d343d9",
+    "src\\PlayerAbilities\\BlinkAbility.js": "12c28b8a671d73ece4709e0d527d3b8cb290339c6253ff38e2ca6a1d6a656140",
+    "src\\PlayerAbilities\\DirectionalDash.js": "e778b2e65805fb650ad0fdf8809034c694a1b1cfd6d406fefd47b16c4c5c72cb",
+    "src\\PlayerAbilities\\PlayerAbilityConfig.js": "63ec963800fd36127f2f99a6cfa5015f90487e20094397437cbf07180cb3bf76",
+    "src\\PlayerAbilities\\PlayerMovement.js": "b2fd946402a45077324aaaab733fac8950650b4db508376d98710407728c5bbc",
+    "src\\Scenes\\BootScene.js": "a71b3339bc4769d48e159d2926f2ba7fc6e84ad85a919ba12db907ff17b3cf82",
+    "src\\Scenes\\BossScene.js": "c1cf097e6d477ef168dabbb79239d2512aa7e14e3a8332ec13fb58499c2c2517",
+    "src\\Scenes\\FullPortScene.js": "4116f02e7e3ef092bc4e04a35cff6134538d61f8e565a2c5adfca1117dd8e332",
+    "src\\Scenes\\MapReworkScene.js": "650d102fc1b7aeed59e3a6c9a43e534cc4316021c2399747d7c151e01e15b292",
+    "src\\Scenes\\MenuScene.js": "13fd55735c8f7bf96c6601d72dd6e8890cfc5fbc4e4dd14ad1c054d251e3fe07",
+    "src\\Scenes\\TrainingScene.js": "26739785982e3e80caef84d86af83f02bf7e2f5f67adb020b2ffff66fa5b18c7",
+    "src\\Systems\\ArenaBuilder.js": "0fbcca7f1248a24251257481523655d49b4135ed09dbd41c09ab6a697ceab94c",
+    "src\\Systems\\BossAttackLoop.js": "cf400ae81cdf5aab2611f54c69bf03134f4fb4b7019ba395097636c09a00659f",
+    "src\\Systems\\BossBgmManager.js": "40241e68ea2d2caba00840b9b970140bfef78d20a90f9566a2374e247710de7f",
+    "src\\Systems\\BossLearningMemory.js": "b9cc35f8ec06e4090e3976e3fc0ac23336e943c383d71799cdfb0dbb13210d3a",
+    "src\\Systems\\BossPhaseAttacker.js": "4de1d4b7a9e2fabf4befa07f30a00bf126aba86539956d1f568fa0211f1bfed6",
+    "src\\Systems\\BossTraversalController.js": "4a87d216fb59e5e6ae8e0cf4816ca61310c9fe3a83ff734de9bc61b04a061097",
+    "src\\Systems\\BossTraversalPlanner.js": "8d35d4522d24488d599126e3a889c3feaf5a1a240617c3be9d88b6f34f640cc5",
+    "src\\Systems\\BossUiManager.js": "55075d96fcd74c4e7cac4162740eb7d85770d67292c29b5b58e43a26dd170aea",
+    "src\\Systems\\CargoArtPass.js": "b6561ca9c85ada0dab0b01bc929cea8e79bcf2ba73c5420e6109c67ca2547919",
+    "src\\Systems\\CargoEncounter.js": "fcf35fd06e4bc36972d8c4cc774715e00756baf1301b2741ce99f9a3da99a23c",
+    "src\\Systems\\CombatView.js": "110706fb7cb62729108b7f7c4413297ce3cfef505ae21000fdcd975083bfcdaa",
+    "src\\Systems\\DebugDraw.js": "695419e34a3772b849ccefb340e6c7d16a4b06d35489e03795217d1f3a2612ac",
+    "src\\Systems\\DialogueManager.js": "b045326ba1725ab53a36d86751da9ec58c4ce69cfe85edb887b5affc1a7451e5",
+    "src\\Systems\\EffectManager.js": "19dd5774c8246efce7e08d9dac947d723082b9233ddc6b83636f69962e98ef3c",
+    "src\\Systems\\FixedStepRunner.js": "b7edf5843c232eac51230922605dfda665968eff8578f173474fdb504399cc44",
+    "src\\Systems\\full-port\\CargoWestSlice.js": "72b31f7800a7a943099a998a40ea06f9fbf1f92a70fd3c1f294b48e5d56921d0",
+    "src\\Systems\\full-port\\FullPortArena.js": "fa0fc9ca88b07f7f484dee1ac0a77c407c95a4d76b6e65d68703701303b8add2",
+    "src\\Systems\\full-port\\FullPortArsenal.js": "4416ceda3810e7f58b096af9d80527111b7deb9b8fd94609f991d7c9490355ac",
+    "src\\Systems\\full-port\\FullPortArt.js": "a2092787a4447722c5368f4af0fd27cfd3b6a61b0651de9d798ca49cc23f1017",
+    "src\\Systems\\full-port\\FullPortBarrier.js": "f184feefe5b133656b2a3aac78482a17300b4d4dbeab225321fadd2905ab27c4",
+    "src\\Systems\\full-port\\FullPortCapture.js": "cab4796a3e0b7dbce426e3c811fc2db7d0fbe856c8e351f0da66106847d1b921",
+    "src\\Systems\\full-port\\FullPortDamage.js": "978608b7e406c33d5509e67a3d742cd87d975910765830e01aa5988719d3ac84",
+    "src\\Systems\\full-port\\FullPortEncounter.js": "ad99b00e404a42029e01288748653d4b41df8b77bb3b2e57afa3492f4d871e22",
+    "src\\Systems\\full-port\\FullPortFacilities.js": "cd52b6bb91eca85dd84d7067c57849cd72ea57919c8787ef97ca17abb7b5ecdb",
+    "src\\Systems\\full-port\\FullPortLayout.js": "9d6b0a1b535b23d2728f7ec8ffbfce1ca3d3d1c980e44193c2d1ac0c907d2240",
+    "src\\Systems\\full-port\\FullPortLearning.js": "6b1f47755af41cbbb0fb01d09db5f393a2c63b5662f97f014327b9c5e405d021",
+    "src\\Systems\\full-port\\FullPortMagnetic.js": "e34fe5be44e6eda54e20caf5370da8900ff87719f1c9608ede1067f4cdc19a8a",
+    "src\\Systems\\full-port\\FullPortPrediction.js": "b12c8d3029c125a74b01d8fd4ce7c7b5658feb0db84b53e4aa4c525bcba8ddc1",
+    "src\\Systems\\full-port\\FullPortPressure.js": "37cbb9a6c385cd827507e4d925047c1c5f573a1861401bf7a40330b6d5edd7b0",
+    "src\\Systems\\full-port\\FullPortPursuit.js": "33c97db3e2ac9ed5cf83f0743e68520027e0ff1f50e159307ef282e38482d98d",
+    "src\\Systems\\full-port\\FullPortShaftJet.js": "4158d603d62cbc95c0219c8387701189109cc4abb91c9a9d39375eaa11766570",
+    "src\\Systems\\full-port\\FullPortSkills.js": "463601aa9024ef881055c6bccd2957c9e55a15e7538a32072ac3393a917d546b",
+    "src\\Systems\\full-port\\FullPortSupport.js": "aa697adb0bead77cec2f4e3d2fcba1ce52aa12e025d6e674d8bc667c4a3b8a7a",
+    "src\\Systems\\full-port\\FullPortWalkReview.js": "b785d5bedf2cccb0d849b7eda25ca73b498299a31b3e32690b6873f0524833d3",
+    "src\\Systems\\full-port\\LiftMotion.js": "4f27403c033bdaf7e76049f94ea9628e63bc16fa5db7b37a20190fb29753b2df",
+    "src\\Systems\\full-port\\RampTraversal.js": "9429a3b81daf5cfbb2f0d09537372cc2fdd732b8cc23c215116e1be36ad5202f",
+    "src\\Systems\\full-port\\WestTowerRoute.js": "4e5128021175c484bd3c2ba3b6763b72b5569ea790922b010aeb8fce7950f8ad",
+    "src\\Systems\\GhostTrail.js": "6856450c008295ca77d73b478ab4c3e7c731dd41b6d1f4738b4606116ccd5bba",
+    "src\\Systems\\HealthPackManager.js": "345688f2bbadd376f959c8a7c8b9b6b1b5bfde5a152b7fed7be6ba82d5dd5ce2",
+    "src\\Systems\\HitStopManager.js": "41c71e184a6f3e864a84b3a2043ab202c265dae937506c658023bc65f0617ced",
+    "src\\Systems\\InputBuffer.js": "a94b8f421e8bf519d1248f61f439299bcc49eceb6f42ad67b5b8ca1059fa0d63",
+    "src\\Systems\\Phase4ThunderstormSystem.js": "7cecf43a01d0dfa8c68269501d8c29d3d4d8198109f344e90ed9611e42b48652",
+    "src\\Systems\\PhaseAtmosphereManager.js": "7b2265139046e171c972586d8eec0bc403b2f88e4605a4dd3cf6dcb181165e18",
+    "src\\Systems\\PlayerAnimationStateMachine.js": "7db3dd6f8ebc170ea5efabc56ad468801205fafe3110ece2c1fa1f0955efc13f",
+    "src\\Systems\\PlayerParticleJuice.js": "814974714fab767370ecc3de73049d834a4623766aab37e574172ecbea5c8f0a",
+    "src\\Systems\\port-mechanisms\\EngineHeat.js": "748b6ed966d760d9405fdd2e8eab35cc00ce828d6daaa16861047a2b5c440148",
+    "src\\Systems\\port-mechanisms\\FireControl.js": "32f43b11981686ba4fd29170d99e5b7d443a83f3f4f3c1a17bb7498e5661e7b4",
+    "src\\Systems\\port-mechanisms\\Layout.js": "f388b2d9e2df7253289510927d6c9a11594f6aaa0ebca833070383a2b0e4e0d7",
+    "src\\Systems\\port-mechanisms\\PartsRenderer.js": "e2e40f5388efeaf42b24d0c08286d0bdf22a38cef09dc9e6c7ac2cc2c92c53ca",
+    "src\\Systems\\PortArtPass.js": "caec03bb1999c157d175fd4c0af95d70b671820574f822c2d58612d309eab88e",
+    "src\\Systems\\PortDestructionEncounter.js": "8bb74476cfa2a07e8a23acebfb7200abd8a77306413d335aac636e186c487405",
+    "src\\Systems\\PortLearningEncounter.js": "b771736a691b69853bd7cf0abaefaf98e5e627e4a653cef8221d7dd3cd0209d5",
+    "src\\Systems\\PortMechanisms.js": "e94fea8669eedcf31f15f29391282131d36438d33cfa4cf055c9c8253ef72b01",
+    "src\\Systems\\PortMinimap.js": "c9e0a87271f1d214fecca595023187e9cf26979749e3eeeee1d38cd0d5ab48c8",
+    "src\\Systems\\PortNetworkEncounter.js": "d5d0ee1e08a188a58c3eb22fbfdd5892d88eaa7fe5616c43b6c8e076565d1a7c",
+    "src\\Systems\\ReworkArenaBuilder.js": "d09cbfc11fe81b3d6436280cca07b1e6e3157537edd0e2d597c733194190267e",
+    "src\\Systems\\ReworkBossArsenal.js": "d643c9481346c5f454898e49b06d44806188affda943670fb39da60a4bca60a6",
+    "src\\Systems\\ReworkBossPressure.js": "4aefc7c89cd7c85c066b23f3ede8768b127d94e66bd5b5d3c1d482486631643d",
+    "src\\Systems\\ScreenLayout.js": "5f7b620a16031578859a50a55f268a5dd37d5d64da98cee24ed20726337f55d0",
+    "src\\Systems\\SpriteMetadataRegistry.js": "d245ff49e5d0b5b18991eac4536921a0a0950e47f04eecb304914b91236d3b47",
+    "src\\Systems\\TerrainCurrentPath.js": "dc21eefccebea842d228e5cef6637410e0bb8c35eb1de0d386490465304ef72d",
+    "src\\Systems\\WestTowerWorld.js": "18211c4aeb88c6bf54b1393d132f0f008bd1d06309ae020fb43d193dce2ba6f9",
+    "src\\Utils\\constants.js": "d534b0bedf272da2c3cde3234f72eb48e1453f1cc748fe9ed0d07c1ddb6e7e4d",
+    "index.html": "6ee3b4cdec7ec7902febb4af2ac8376d0dcb88da40434e343c4a29f46692c9bb"
+  },
+  "gitHead": "9483093f5665d5d6a233d4e2470cef05c8845754",
+  "gitStatus": " M AGENTS.md\n M docs/design-spec.md\n M docs/implementation-gaps.md\n M docs/map-rework/Cargo-west-slice-review.md\n M docs/map-rework/Full-port-runtime-layout.json\n M docs/map-rework/cargo-west-slice/Cargo-west-first-floor-grayscale.png\n M docs/map-rework/cargo-west-slice/Cargo-west-first-floor-live.png\n M docs/map-rework/cargo-west-slice/MorningstarPort-full-capture.json\n M docs/numbers-prototype.md\n M src/Systems/full-port/FullPortArena.js\n M src/Systems/full-port/FullPortEncounter.js\n M src/Systems/full-port/FullPortFacilities.js\n M src/Systems/full-port/FullPortLayout.js\n M src/Systems/full-port/FullPortPressure.js\n M src/Systems/full-port/FullPortSkills.js\n M src/Systems/full-port/FullPortWalkReview.js\n M src/Systems/full-port/LiftMotion.js\n M tools/check_cargo_west_slice.mjs\n M tools/check_full_port_lifts.mjs\n?? assets/palettes/\n?? docs/boss-utility-ai.md\n?? docs/map-rework/Full-map-art-and-traversal-review.md\n?? docs/map-rework/cargo-west-slice/Cargo-natural-climb.json\n?? docs/map-rework/cargo-west-slice/Cargo-natural-climb.webm\n?? docs/map-rework/cargo-west-slice/Cargo-west-before-upper-platform-removal.png\n?? docs/map-rework/cargo-west-slice/Cargo-west-material-concept-grayscale.png\n?? docs/map-rework/cargo-west-slice/Cargo-west-material-concept.json\n?? docs/map-rework/cargo-west-slice/Cargo-west-material-concept.png\n?? docs/map-rework/cargo-west-slice/Cargo-west-material-detail-comparison.png\n?? docs/map-rework/full-map-audit/\n?? src/Systems/full-port/FullPortShaftJet.js\n?? src/Systems/full-port/WestTowerRoute.js\n?? tools/acceptance_shaft_jet.cjs\n?? tools/check_full_port_shaft_jet.mjs\n?? tools/check_full_port_surface_states.mjs\n",
+  "warning": {
+    "x": 2210,
+    "width": 180,
+    "top": 128,
+    "bottom": 6272,
+    "hp": 2000,
+    "label": "井道喷流 1.8 秒\n← 离开黄框 → · 穿透楼板",
+    "labelDepth": 452,
+    "fxDepth": 450
+  },
+  "active": {
+    "x": 2210,
+    "sprites": 64,
+    "anim": true,
+    "hp": 2000
+  },
+  "hits": [
+    {
+      "at": 6214,
+      "kind": "player-hit",
+      "source": "井道喷流",
+      "amount": 300,
+      "hp": 1700,
+      "castId": "shaft-jet-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    }
+  ],
+  "board": {
+    "lift": "west",
+    "y": 6272,
+    "target": "1F",
+    "hp": 1709.8986499999944,
+    "protected": true
+  },
+  "push": {
+    "y": 5618.737599999994,
+    "target": "5F",
+    "protected": true,
+    "hp": 1711.7151099999933
+  },
+  "crown": {
+    "y": 128,
+    "target": "T",
+    "jetDriven": false
+  },
+  "audit": [
+    {
+      "at": 283,
+      "kind": "shaft-jet-warning",
+      "castId": "shaft-jet-1",
+      "x": 2210,
+      "width": 180,
+      "top": 128,
+      "bottom": 6272,
+      "warningMs": 1800,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 1031,
+      "kind": "learning-evidence",
+      "key": "action:move-right",
+      "score": 1,
+      "count": 1,
+      "action": "move-right",
+      "x": 2210,
+      "y": 6237,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 1098,
+      "kind": "learning-evidence",
+      "key": "route:7:19",
+      "score": 1,
+      "count": 1,
+      "x": 2241.6666666666674,
+      "y": 6237,
+      "observation": "physical cell crossing",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 2098,
+      "kind": "shaft-jet-fired",
+      "castId": "shaft-jet-1",
+      "x": 2210,
+      "width": 180,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 3731,
+      "kind": "shaft-jet-ended",
+      "castId": "shaft-jet-1",
+      "reason": "complete",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 4398,
+      "kind": "shaft-jet-warning",
+      "castId": "shaft-jet-2",
+      "x": 2450.6666666666724,
+      "width": 180,
+      "top": 128,
+      "bottom": 6272,
+      "warningMs": 1800,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 6214,
+      "kind": "shaft-jet-fired",
+      "castId": "shaft-jet-2",
+      "x": 2450.6666666666724,
+      "width": 180,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 6214,
+      "kind": "player-hit",
+      "source": "井道喷流",
+      "amount": 300,
+      "hp": 1700,
+      "castId": "shaft-jet-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 6214,
+      "kind": "learning-evidence",
+      "key": "action:hurt",
+      "score": 1,
+      "count": 1,
+      "action": "hurt",
+      "x": 2450.6666666666724,
+      "y": 6237,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 6214,
+      "kind": "learning-received-hit",
+      "source": "井道喷流",
+      "amount": 300,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 7847,
+      "kind": "shaft-jet-ended",
+      "castId": "shaft-jet-2",
+      "reason": "complete",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 15679,
+      "kind": "learning-evidence",
+      "key": "action:move-left",
+      "score": 1,
+      "count": 1,
+      "action": "move-left",
+      "x": 1000,
+      "y": 6237,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 15779,
+      "kind": "learning-evidence",
+      "key": "route:2:19",
+      "score": 1,
+      "count": 1,
+      "x": 955.6666666666664,
+      "y": 6237,
+      "observation": "physical cell crossing",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 16113,
+      "kind": "lift-board",
+      "lift": "west",
+      "from": "G",
+      "to": "1F",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 16113,
+      "kind": "shaft-jet-warning",
+      "castId": "shaft-jet-3",
+      "x": 640,
+      "width": 180,
+      "top": 128,
+      "bottom": 6272,
+      "warningMs": 1800,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 17929,
+      "kind": "shaft-jet-fired",
+      "castId": "shaft-jet-3",
+      "x": 640,
+      "width": 180,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 17929,
+      "kind": "lift-jet-push",
+      "lift": "west",
+      "to": "5F",
+      "passenger": true,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 17929,
+      "kind": "shaft-jet-lift",
+      "castId": "shaft-jet-3",
+      "lift": "west",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 19046,
+      "kind": "shaft-jet-ended",
+      "castId": "shaft-jet-3",
+      "reason": "region/view/penetrating changed",
+      "view": {
+        "inside": false,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 24062,
+      "kind": "lift-arrival",
+      "lift": "west",
+      "floor": "5F",
+      "view": {
+        "inside": false,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 25228,
+      "kind": "shaft-jet-warning",
+      "castId": "shaft-jet-4",
+      "x": 2700,
+      "width": 180,
+      "top": 128,
+      "bottom": 6272,
+      "warningMs": 1800,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 25261,
+      "kind": "learning-evidence",
+      "key": "action:move-left",
+      "score": 1.895,
+      "count": 2,
+      "action": "move-left",
+      "x": 2700,
+      "y": 2525,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 25628,
+      "kind": "learning-evidence",
+      "key": "route:7:7",
+      "score": 1,
+      "count": 1,
+      "x": 2554.33333333333,
+      "y": 2525,
+      "observation": "physical cell crossing",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 27045,
+      "kind": "shaft-jet-fired",
+      "castId": "shaft-jet-4",
+      "x": 2700,
+      "width": 180,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 27045,
+      "kind": "lift-jet-push",
+      "lift": "crown",
+      "to": "T",
+      "passenger": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 27045,
+      "kind": "shaft-jet-lift",
+      "castId": "shaft-jet-4",
+      "lift": "crown",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 28678,
+      "kind": "shaft-jet-ended",
+      "castId": "shaft-jet-4",
+      "reason": "complete",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 32377,
+      "kind": "shaft-jet-warning",
+      "castId": "shaft-jet-5",
+      "x": 3142,
+      "width": 180,
+      "top": 128,
+      "bottom": 6272,
+      "warningMs": 1800,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 32411,
+      "kind": "learning-evidence",
+      "key": "action:move-right",
+      "score": 1.696,
+      "count": 2,
+      "action": "move-right",
+      "x": 3180,
+      "y": 6237,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 32461,
+      "kind": "learning-evidence",
+      "key": "route:10:19",
+      "score": 1,
+      "count": 1,
+      "x": 3205.333333333334,
+      "y": 6237,
+      "observation": "physical cell crossing",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 32572,
+      "kind": "shaft-jet-ended",
+      "castId": "shaft-jet-5",
+      "reason": "region/view/penetrating changed",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    }
+  ],
+  "finished": "2026-09-28T21:17:34.672Z"
+}
