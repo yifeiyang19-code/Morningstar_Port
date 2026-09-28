@@ -35,7 +35,7 @@ export function barrierPlacement(scene,candidate,ignore=null){
 export default class FullPortBarrier {
  constructor(pressure){this.owner=pressure;this.e=pressure.e;this.s=pressure.scene;this.action=null;this.barrier=null;this.ready=16000;this.serial=0;this.pending=null;this.s.events.once('shutdown',()=>this.cancel('shutdown'));}
  choose(){
-  this.pending=null;if(this.action||this.barrier||this.owner.airspace?.occupied()||this.e.clock<this.ready||!this.e.canBossAttack())return false;
+  this.pending=null;if(this.action||this.barrier||this.owner.airspace?.occupied()||this.owner.overpressure?.occupied()||this.e.clock<this.ready||!this.e.canBossAttack())return false;
   const p=this.s.player.body;
   for(const candidate of this.e.learning?.routeCandidates()||[]){
    if(!(candidate.score>=2.5)||Math.abs(candidate.y-p.bottom)>200)continue;
@@ -44,7 +44,7 @@ export default class FullPortBarrier {
   }return false;
  }
  start(candidate=this.pending){
-  if(this.action||this.barrier||this.owner.airspace?.occupied()||this.e.clock<this.ready||!this.e.canBossAttack())return false;
+  if(this.action||this.barrier||this.owner.airspace?.occupied()||this.owner.overpressure?.occupied()||this.e.clock<this.ready||!this.e.canBossAttack())return false;
   const placement=barrierPlacement(this.s,candidate);if(!placement)return false;
   const id=`barrier-${++this.serial}`,sprites=[];
   // Hazard telegraphs remain readable above the Underport darkness overlay (400).

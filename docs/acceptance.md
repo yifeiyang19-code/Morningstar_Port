@@ -1,5 +1,7 @@
 # 浏览器自动验收
 
+管网超压专项：`node tools/check_full_port_steam_flow.mjs`、`node tools/check_full_port_overpressure.mjs` 检查真实空隙传播、伤害与互斥；`node tools/acceptance_overpressure.cjs` 用 A 撤离、D＋空格二段跳越过现有货箱，实测箱后先安全、可见漏流到达后才受伤，并检查暂停、消散及 R 清理。证据在 `artifacts/acceptance/boss-overpressure/<UTC时间>/`。采用 24 世界单位保守网格，格内碰到实体即封闭，过窄缝隙不模拟；不是流体仿真或全技能平衡验收。烟汽六帧和喷口分别复用已购 CraftPix Basement 的 `4 Animated objects/Smoke.png`、`3 Objects/1 Pipe/2.png`，未重画或缩放源文件。
+
 断层裁决专项：`node tools/check_full_port_bridge_cut.mjs`、`node tools/check_full_port_fracture.mjs` 检查桥段拆分和技能规则；`node tools/acceptance_fracture.cjs` 在显式桥段定位后用 A 撤离、D 走入真实断口并自然落地，核对 300 伤害上限、环境中断与 R 恢复。证据在 `artifacts/acceptance/boss-fracture/<UTC时间>/`。不增加保底平台；未覆盖全图所有破坏组合或自由战斗平衡。
 
 右塔空域封锁专项：`node tools/check_full_port_airspace.mjs` 检查规则；`node tools/acceptance_airspace.cjs` 自动启动实机，显式定位到右塔 G 层后用 A/D 进入和撤离警戒圈，检查分批武装、延迟伤害、M 暂停、封锁互斥和 R 清理。截图、失败步骤、日志在 `artifacts/acceptance/boss-airspace/<UTC时间>/`。此项不代表全图通行或自由战斗平衡验收；狭窄、坡道或无法证明普通行走退路的位置不部署。

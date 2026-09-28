@@ -17,6 +17,8 @@ export default class FullPortScene extends Phaser.Scene {
  constructor(){super('FullPortScene');}
  preload(){
    FullPortArt.preload(this);
+   this.load.spritesheet('fullport_steam','assets/images/rework/full-port/steam-smoke.png',{frameWidth:48,frameHeight:48});
+   this.load.image('fullport_steam_nozzle','assets/images/rework/full-port/steam-nozzle.png');
    this.load.image('rework_arsenal','assets/images/rework/boss_arsenal_v1.png');this.load.image('rework_projectile_frames','assets/images/rework/missile_current_frames_v1.png');
    this.load.spritesheet('pathbreaker_energy','assets/images/rework/pathbreaker_energy_frames_v2.png',{frameWidth:96,frameHeight:96});
    for(const [key,file] of [['purple_melee_original','purple_melee_original_pixels_v1'],['green_melee_original','green_melee_original_pixels_v1'],['blue_pathbreaker_original','blue_pathbreaker_drawn_frames_v5']])this.load.spritesheet(key,`assets/images/rework/${file}.png`,{frameWidth:128,frameHeight:128});

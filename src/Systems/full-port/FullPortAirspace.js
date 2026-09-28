@@ -31,7 +31,7 @@ export default class FullPortAirspace {
  }
  occupied(){return !!this.action||this.mines.length>0;}
  inRegion(){const [x,y,w,h]=REGIONS.find(r=>r.id==='east').bounds,p=this.s.player.body;return p.center.x>=x&&p.center.x<x+w&&p.bottom>=y&&p.bottom<=y+h+3;}
- blocked(){const o=this.owner;return !!(o.skills?.fields?.length||o.skills?.action?.kind==='scavenger'||o.barrier?.action||o.barrier?.barrier||o.action?.kind==='gravity');}
+ blocked(){const o=this.owner;return !!(o.skills?.fields?.length||o.skills?.action?.kind==='scavenger'||o.barrier?.action||o.barrier?.barrier||o.action?.kind==='gravity'||o.overpressure?.occupied());}
  choose(){return !this.occupied()&&!this.blocked()&&this.e.clock>=this.readyAt&&this.inRegion()&&this.e.canBossAttack()&&!!airspacePlacement(this.s);}
  start(){if(!this.choose())return false;const proof=airspacePlacement(this.s),t=AIRSPACE_TUNING,now=this.e.clock,id=`airspace-${++this.serial}`;
   this.cast={...proof,id,at:now};this.action={id,at:now,stage:'deploy'};this.readyAt=now+t.cooldown;
