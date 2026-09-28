@@ -1,0 +1,3679 @@
+{
+  "type": "map",
+  "version": "1.10",
+  "tiledversion": "1.11.2",
+  "orientation": "orthogonal",
+  "renderorder": "right-down",
+  "infinite": false,
+  "width": 384,
+  "height": 140,
+  "tilewidth": 32,
+  "tileheight": 32,
+  "nextobjectid": 242,
+  "nextlayerid": 9,
+  "backgroundcolor": "#101c28",
+  "tilesets": [],
+  "layers": [
+    {
+      "id": 1,
+      "name": "REFERENCE",
+      "type": "objectgroup",
+      "draworder": "topdown",
+      "opacity": 1,
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "objects": [
+        {
+          "id": 40,
+          "name": "ENTRY TOWER",
+          "type": "tower",
+          "x": 256,
+          "y": 256,
+          "width": 1280,
+          "height": 2816,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 64,
+          "name": "DEFENSE TOWER",
+          "type": "tower",
+          "x": 10752,
+          "y": 256,
+          "width": 1280,
+          "height": 2816,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 89,
+          "name": "Bridge truss 1",
+          "type": "truss",
+          "x": 1536,
+          "y": 800,
+          "width": 1216,
+          "height": 168,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 91,
+          "name": "Bridge truss 2",
+          "type": "truss",
+          "x": 2944,
+          "y": 872,
+          "width": 1280,
+          "height": 176,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 93,
+          "name": "Bridge truss 3",
+          "type": "truss",
+          "x": 4448,
+          "y": 800,
+          "width": 1376,
+          "height": 168,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 95,
+          "name": "Bridge truss 4",
+          "type": "truss",
+          "x": 6048,
+          "y": 952,
+          "width": 1248,
+          "height": 168,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 97,
+          "name": "Bridge truss 5",
+          "type": "truss",
+          "x": 7520,
+          "y": 832,
+          "width": 1312,
+          "height": 176,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 99,
+          "name": "Bridge truss 6",
+          "type": "truss",
+          "x": 9056,
+          "y": 800,
+          "width": 1696,
+          "height": 168,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 112,
+          "name": "Container seams 1",
+          "type": "container",
+          "x": 1920,
+          "y": 2880,
+          "width": 384,
+          "height": 192,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 114,
+          "name": "Container seams 2",
+          "type": "container",
+          "x": 2400,
+          "y": 2688,
+          "width": 512,
+          "height": 384,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 116,
+          "name": "Container seams 3",
+          "type": "container",
+          "x": 2992,
+          "y": 2880,
+          "width": 320,
+          "height": 192,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 118,
+          "name": "Container seams 4",
+          "type": "container",
+          "x": 4032,
+          "y": 2880,
+          "width": 384,
+          "height": 192,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 120,
+          "name": "Container seams 5",
+          "type": "container",
+          "x": 4480,
+          "y": 2688,
+          "width": 448,
+          "height": 384,
+          "rotation": 0,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "COLLISION_SOLID",
+      "type": "objectgroup",
+      "draworder": "topdown",
+      "opacity": 1,
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "objects": [
+        {
+          "id": 1,
+          "name": "World left",
+          "type": "structure",
+          "x": 0,
+          "y": 0,
+          "width": 64,
+          "height": 4480,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "name": "World right",
+          "type": "structure",
+          "x": 12224,
+          "y": 0,
+          "width": 64,
+          "height": 4480,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "name": "Underport bedrock",
+          "type": "structure",
+          "x": 0,
+          "y": 4352,
+          "width": 12288,
+          "height": 128,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "name": "Port foundation 0",
+          "type": "structure",
+          "x": 64,
+          "y": 3072,
+          "width": 1024,
+          "height": 64,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "name": "Port foundation 1",
+          "type": "structure",
+          "x": 1472,
+          "y": 3072,
+          "width": 2048,
+          "height": 64,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 18,
+          "name": "Port foundation 2",
+          "type": "structure",
+          "x": 3904,
+          "y": 3072,
+          "width": 1984,
+          "height": 64,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 25,
+          "name": "Port foundation 3",
+          "type": "structure",
+          "x": 6272,
+          "y": 3072,
+          "width": 2240,
+          "height": 64,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 32,
+          "name": "Port foundation 4",
+          "type": "structure",
+          "x": 8896,
+          "y": 3072,
+          "width": 2112,
+          "height": 64,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 39,
+          "name": "Port foundation east",
+          "type": "structure",
+          "x": 11392,
+          "y": 3072,
+          "width": 832,
+          "height": 64,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 41,
+          "name": "ENTRY TOWER crown",
+          "type": "structure",
+          "x": 256,
+          "y": 256,
+          "width": 1280,
+          "height": 96,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 42,
+          "name": "ENTRY TOWER pier 352",
+          "type": "structure",
+          "x": 256,
+          "y": 352,
+          "width": 64,
+          "height": 160,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 43,
+          "name": "ENTRY TOWER pier 792",
+          "type": "structure",
+          "x": 256,
+          "y": 800,
+          "width": 64,
+          "height": 120,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 44,
+          "name": "ENTRY TOWER pier 1176",
+          "type": "structure",
+          "x": 256,
+          "y": 1256,
+          "width": 64,
+          "height": 128,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 45,
+          "name": "ENTRY TOWER pier 1560",
+          "type": "structure",
+          "x": 256,
+          "y": 1720,
+          "width": 64,
+          "height": 120,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 46,
+          "name": "ENTRY TOWER pier 1944",
+          "type": "structure",
+          "x": 256,
+          "y": 2176,
+          "width": 64,
+          "height": 128,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 47,
+          "name": "ENTRY TOWER pier 2328",
+          "type": "structure",
+          "x": 256,
+          "y": 2640,
+          "width": 64,
+          "height": 128,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 48,
+          "name": "ENTRY TOWER pier 352",
+          "type": "structure",
+          "x": 1472,
+          "y": 352,
+          "width": 64,
+          "height": 160,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 49,
+          "name": "ENTRY TOWER pier 792",
+          "type": "structure",
+          "x": 1472,
+          "y": 800,
+          "width": 64,
+          "height": 120,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 50,
+          "name": "ENTRY TOWER pier 1176",
+          "type": "structure",
+          "x": 1472,
+          "y": 1256,
+          "width": 64,
+          "height": 128,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 51,
+          "name": "ENTRY TOWER pier 1560",
+          "type": "structure",
+          "x": 1472,
+          "y": 1720,
+          "width": 64,
+          "height": 120,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 52,
+          "name": "ENTRY TOWER pier 1944",
+          "type": "structure",
+          "x": 1472,
+          "y": 2176,
+          "width": 64,
+          "height": 128,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 53,
+          "name": "ENTRY TOWER pier 2328",
+          "type": "structure",
+          "x": 1472,
+          "y": 2640,
+          "width": 64,
+          "height": 128,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 65,
+          "name": "DEFENSE TOWER crown",
+          "type": "structure",
+          "x": 10752,
+          "y": 256,
+          "width": 1280,
+          "height": 96,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 66,
+          "name": "DEFENSE TOWER pier 352",
+          "type": "structure",
+          "x": 10752,
+          "y": 352,
+          "width": 64,
+          "height": 160,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 67,
+          "name": "DEFENSE TOWER pier 792",
+          "type": "structure",
+          "x": 10752,
+          "y": 800,
+          "width": 64,
+          "height": 120,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 68,
+          "name": "DEFENSE TOWER pier 1176",
+          "type": "structure",
+          "x": 10752,
+          "y": 1256,
+          "width": 64,
+          "height": 128,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 69,
+          "name": "DEFENSE TOWER pier 1560",
+          "type": "structure",
+          "x": 10752,
+          "y": 1720,
+          "width": 64,
+          "height": 120,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 70,
+          "name": "DEFENSE TOWER pier 1944",
+          "type": "structure",
+          "x": 10752,
+          "y": 2176,
+          "width": 64,
+          "height": 128,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 71,
+          "name": "DEFENSE TOWER pier 2328",
+          "type": "structure",
+          "x": 10752,
+          "y": 2640,
+          "width": 64,
+          "height": 128,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 72,
+          "name": "DEFENSE TOWER pier 352",
+          "type": "structure",
+          "x": 11968,
+          "y": 352,
+          "width": 64,
+          "height": 160,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 73,
+          "name": "DEFENSE TOWER pier 792",
+          "type": "structure",
+          "x": 11968,
+          "y": 800,
+          "width": 64,
+          "height": 120,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 74,
+          "name": "DEFENSE TOWER pier 1176",
+          "type": "structure",
+          "x": 11968,
+          "y": 1256,
+          "width": 64,
+          "height": 128,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 75,
+          "name": "DEFENSE TOWER pier 1560",
+          "type": "structure",
+          "x": 11968,
+          "y": 1720,
+          "width": 64,
+          "height": 120,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 76,
+          "name": "DEFENSE TOWER pier 1944",
+          "type": "structure",
+          "x": 11968,
+          "y": 2176,
+          "width": 64,
+          "height": 128,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 77,
+          "name": "DEFENSE TOWER pier 2328",
+          "type": "structure",
+          "x": 11968,
+          "y": 2640,
+          "width": 64,
+          "height": 128,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 111,
+          "name": "Cargo stack 1",
+          "type": "structure",
+          "x": 1920,
+          "y": 2880,
+          "width": 384,
+          "height": 192,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 113,
+          "name": "Cargo stack 2",
+          "type": "structure",
+          "x": 2400,
+          "y": 2688,
+          "width": 512,
+          "height": 384,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 115,
+          "name": "Cargo stack 3",
+          "type": "structure",
+          "x": 2992,
+          "y": 2880,
+          "width": 320,
+          "height": 192,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 117,
+          "name": "Cargo stack 4",
+          "type": "structure",
+          "x": 4032,
+          "y": 2880,
+          "width": 384,
+          "height": 192,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 119,
+          "name": "Cargo stack 5",
+          "type": "structure",
+          "x": 4480,
+          "y": 2688,
+          "width": 448,
+          "height": 384,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 129,
+          "name": "Dock loading pedestal",
+          "type": "structure",
+          "x": 5184,
+          "y": 2880,
+          "width": 384,
+          "height": 192,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 131,
+          "name": "Dock loading pedestal",
+          "type": "structure",
+          "x": 6976,
+          "y": 2880,
+          "width": 384,
+          "height": 192,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 136,
+          "name": "Battery plinth 0",
+          "type": "structure",
+          "x": 8000,
+          "y": 2880,
+          "width": 512,
+          "height": 192,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 137,
+          "name": "Battery mount 0",
+          "type": "structure",
+          "x": 8096,
+          "y": 2728,
+          "width": 320,
+          "height": 152,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 139,
+          "name": "Battery plinth 1",
+          "type": "structure",
+          "x": 9280,
+          "y": 2880,
+          "width": 512,
+          "height": 192,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 140,
+          "name": "Battery mount 1",
+          "type": "structure",
+          "x": 9376,
+          "y": 2728,
+          "width": 320,
+          "height": 152,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 145,
+          "name": "Shelter roof",
+          "type": "structure",
+          "x": 9856,
+          "y": 2688,
+          "width": 640,
+          "height": 80,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 146,
+          "name": "Shelter short back wall",
+          "type": "structure",
+          "x": 10432,
+          "y": 2768,
+          "width": 64,
+          "height": 304,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 148,
+          "name": "Cargo machine block",
+          "type": "structure",
+          "x": 1920,
+          "y": 4032,
+          "width": 960,
+          "height": 320,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 149,
+          "name": "Cargo machine block west step",
+          "type": "structure",
+          "x": 1728,
+          "y": 4192,
+          "width": 192,
+          "height": 160,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 150,
+          "name": "Cargo machine block east step",
+          "type": "structure",
+          "x": 2880,
+          "y": 4192,
+          "width": 192,
+          "height": 160,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 151,
+          "name": "Dock pump block",
+          "type": "structure",
+          "x": 4608,
+          "y": 4160,
+          "width": 704,
+          "height": 192,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 152,
+          "name": "Dock pump block west step",
+          "type": "structure",
+          "x": 4416,
+          "y": 4192,
+          "width": 192,
+          "height": 160,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 153,
+          "name": "Dock pump block east step",
+          "type": "structure",
+          "x": 5312,
+          "y": 4192,
+          "width": 192,
+          "height": 160,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 154,
+          "name": "Reactor foundation",
+          "type": "structure",
+          "x": 6912,
+          "y": 4000,
+          "width": 896,
+          "height": 352,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 155,
+          "name": "Reactor foundation west step",
+          "type": "structure",
+          "x": 6720,
+          "y": 4192,
+          "width": 192,
+          "height": 160,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 156,
+          "name": "Reactor foundation east step",
+          "type": "structure",
+          "x": 7808,
+          "y": 4192,
+          "width": 192,
+          "height": 160,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 157,
+          "name": "Defense service block",
+          "type": "structure",
+          "x": 9536,
+          "y": 4128,
+          "width": 640,
+          "height": 224,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 158,
+          "name": "Defense service block west step",
+          "type": "structure",
+          "x": 9344,
+          "y": 4192,
+          "width": 192,
+          "height": 160,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 159,
+          "name": "Defense service block east step",
+          "type": "structure",
+          "x": 10176,
+          "y": 4192,
+          "width": 192,
+          "height": 160,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "permanent",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "COLLISION_ONEWAY",
+      "type": "objectgroup",
+      "draworder": "topdown",
+      "opacity": 1,
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "objects": [
+        {
+          "id": 5,
+          "name": "Service hatch 0",
+          "type": "platform",
+          "x": 1088,
+          "y": 3072,
+          "width": 384,
+          "height": 24,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 8,
+          "name": "Shaft 0 landing 3008",
+          "type": "platform",
+          "x": 992,
+          "y": 3392,
+          "width": 576,
+          "height": 24,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 9,
+          "name": "Shaft 0 landing 3328",
+          "type": "platform",
+          "x": 992,
+          "y": 3712,
+          "width": 576,
+          "height": 24,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 10,
+          "name": "Shaft 0 landing 3648",
+          "type": "platform",
+          "x": 992,
+          "y": 4032,
+          "width": 576,
+          "height": 24,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 12,
+          "name": "Service hatch 1",
+          "type": "platform",
+          "x": 3520,
+          "y": 3072,
+          "width": 384,
+          "height": 24,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 15,
+          "name": "Shaft 1 landing 3008",
+          "type": "platform",
+          "x": 3424,
+          "y": 3392,
+          "width": 576,
+          "height": 24,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 16,
+          "name": "Shaft 1 landing 3328",
+          "type": "platform",
+          "x": 3424,
+          "y": 3712,
+          "width": 576,
+          "height": 24,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 17,
+          "name": "Shaft 1 landing 3648",
+          "type": "platform",
+          "x": 3424,
+          "y": 4032,
+          "width": 576,
+          "height": 24,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 19,
+          "name": "Service hatch 2",
+          "type": "platform",
+          "x": 5888,
+          "y": 3072,
+          "width": 384,
+          "height": 24,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 22,
+          "name": "Shaft 2 landing 3008",
+          "type": "platform",
+          "x": 5792,
+          "y": 3392,
+          "width": 576,
+          "height": 24,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 23,
+          "name": "Shaft 2 landing 3328",
+          "type": "platform",
+          "x": 5792,
+          "y": 3712,
+          "width": 576,
+          "height": 24,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 24,
+          "name": "Shaft 2 landing 3648",
+          "type": "platform",
+          "x": 5792,
+          "y": 4032,
+          "width": 576,
+          "height": 24,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 26,
+          "name": "Service hatch 3",
+          "type": "platform",
+          "x": 8512,
+          "y": 3072,
+          "width": 384,
+          "height": 24,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 29,
+          "name": "Shaft 3 landing 3008",
+          "type": "platform",
+          "x": 8416,
+          "y": 3392,
+          "width": 576,
+          "height": 24,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 30,
+          "name": "Shaft 3 landing 3328",
+          "type": "platform",
+          "x": 8416,
+          "y": 3712,
+          "width": 576,
+          "height": 24,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 31,
+          "name": "Shaft 3 landing 3648",
+          "type": "platform",
+          "x": 8416,
+          "y": 4032,
+          "width": 576,
+          "height": 24,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 33,
+          "name": "Service hatch 4",
+          "type": "platform",
+          "x": 11008,
+          "y": 3072,
+          "width": 384,
+          "height": 24,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 36,
+          "name": "Shaft 4 landing 3008",
+          "type": "platform",
+          "x": 10912,
+          "y": 3392,
+          "width": 576,
+          "height": 24,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 37,
+          "name": "Shaft 4 landing 3328",
+          "type": "platform",
+          "x": 10912,
+          "y": 3712,
+          "width": 576,
+          "height": 24,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 38,
+          "name": "Shaft 4 landing 3648",
+          "type": "platform",
+          "x": 10912,
+          "y": 4032,
+          "width": 576,
+          "height": 24,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 54,
+          "name": "ENTRY TOWER floor 768",
+          "type": "platform",
+          "x": 320,
+          "y": 768,
+          "width": 1152,
+          "height": 32,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 55,
+          "name": "ENTRY TOWER floor 1152",
+          "type": "platform",
+          "x": 320,
+          "y": 1232,
+          "width": 1152,
+          "height": 24,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 56,
+          "name": "ENTRY TOWER floor 1536",
+          "type": "platform",
+          "x": 320,
+          "y": 1688,
+          "width": 1152,
+          "height": 32,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 57,
+          "name": "ENTRY TOWER floor 1920",
+          "type": "platform",
+          "x": 320,
+          "y": 2152,
+          "width": 1152,
+          "height": 24,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 58,
+          "name": "ENTRY TOWER floor 2304",
+          "type": "platform",
+          "x": 320,
+          "y": 2608,
+          "width": 1152,
+          "height": 32,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 78,
+          "name": "DEFENSE TOWER floor 768",
+          "type": "platform",
+          "x": 10816,
+          "y": 768,
+          "width": 1152,
+          "height": 32,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 79,
+          "name": "DEFENSE TOWER floor 1152",
+          "type": "platform",
+          "x": 10816,
+          "y": 1232,
+          "width": 1152,
+          "height": 24,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 80,
+          "name": "DEFENSE TOWER floor 1536",
+          "type": "platform",
+          "x": 10816,
+          "y": 1688,
+          "width": 1152,
+          "height": 32,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 81,
+          "name": "DEFENSE TOWER floor 1920",
+          "type": "platform",
+          "x": 10816,
+          "y": 2152,
+          "width": 1152,
+          "height": 24,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 82,
+          "name": "DEFENSE TOWER floor 2304",
+          "type": "platform",
+          "x": 10816,
+          "y": 2608,
+          "width": 1152,
+          "height": 32,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 88,
+          "name": "Broken bridge span 1",
+          "type": "platform",
+          "x": 1536,
+          "y": 768,
+          "width": 1216,
+          "height": 32,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 90,
+          "name": "Broken bridge span 2",
+          "type": "platform",
+          "x": 2944,
+          "y": 848,
+          "width": 1280,
+          "height": 24,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 92,
+          "name": "Broken bridge span 3",
+          "type": "platform",
+          "x": 4448,
+          "y": 768,
+          "width": 1376,
+          "height": 32,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 94,
+          "name": "Broken bridge span 4",
+          "type": "platform",
+          "x": 6048,
+          "y": 920,
+          "width": 1248,
+          "height": 32,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 96,
+          "name": "Broken bridge span 5",
+          "type": "platform",
+          "x": 7520,
+          "y": 808,
+          "width": 1312,
+          "height": 24,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 98,
+          "name": "Broken bridge span 6",
+          "type": "platform",
+          "x": 9056,
+          "y": 768,
+          "width": 1696,
+          "height": 32,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 103,
+          "name": "Maintenance landing 3776/1248",
+          "type": "platform",
+          "x": 3616,
+          "y": 1344,
+          "width": 448,
+          "height": 32,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 104,
+          "name": "Maintenance landing 3776/1696",
+          "type": "platform",
+          "x": 3616,
+          "y": 1880,
+          "width": 448,
+          "height": 32,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 105,
+          "name": "Maintenance landing 3776/2144",
+          "type": "platform",
+          "x": 3616,
+          "y": 2416,
+          "width": 448,
+          "height": 32,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 108,
+          "name": "Maintenance landing 7808/1248",
+          "type": "platform",
+          "x": 7648,
+          "y": 1344,
+          "width": 448,
+          "height": 32,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 109,
+          "name": "Maintenance landing 7808/1696",
+          "type": "platform",
+          "x": 7648,
+          "y": 1880,
+          "width": 448,
+          "height": 32,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 110,
+          "name": "Maintenance landing 7808/2144",
+          "type": "platform",
+          "x": 7648,
+          "y": 2416,
+          "width": 448,
+          "height": 32,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 121,
+          "name": "Cargo sorting catwalk",
+          "type": "platform",
+          "x": 1920,
+          "y": 2384,
+          "width": 1600,
+          "height": 24,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 127,
+          "name": "Dock service deck west",
+          "type": "platform",
+          "x": 5056,
+          "y": 2536,
+          "width": 1024,
+          "height": 24,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 128,
+          "name": "Dock service deck east",
+          "type": "platform",
+          "x": 6400,
+          "y": 2384,
+          "width": 1152,
+          "height": 24,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 142,
+          "name": "Defense maintenance deck",
+          "type": "platform",
+          "x": 8960,
+          "y": 2192,
+          "width": 1792,
+          "height": 24,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 160,
+          "name": "Underport mezzanine 0",
+          "type": "platform",
+          "x": 1536,
+          "y": 3712,
+          "width": 1472,
+          "height": 24,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 164,
+          "name": "Underport mezzanine 1",
+          "type": "platform",
+          "x": 4096,
+          "y": 3552,
+          "width": 1440,
+          "height": 24,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 168,
+          "name": "Underport mezzanine 2",
+          "type": "platform",
+          "x": 6400,
+          "y": 3648,
+          "width": 1728,
+          "height": 24,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 172,
+          "name": "Underport mezzanine 3",
+          "type": "platform",
+          "x": 9152,
+          "y": 3552,
+          "width": 1472,
+          "height": 24,
+          "rotation": 0,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "DYNAMIC",
+      "type": "objectgroup",
+      "draworder": "topdown",
+      "opacity": 1,
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "objects": [
+        {
+          "id": 124,
+          "name": "Crane footprint / reserved",
+          "type": "crane",
+          "x": 2304,
+          "y": 1536,
+          "width": 640,
+          "height": 848,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "reserved; not operational"
+            }
+          ]
+        },
+        {
+          "id": 125,
+          "name": "Crane footprint / reserved",
+          "type": "crane",
+          "x": 4224,
+          "y": 1536,
+          "width": 640,
+          "height": 848,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "reserved; not operational"
+            }
+          ]
+        },
+        {
+          "id": 130,
+          "name": "Dock lift well / reserved",
+          "type": "lift",
+          "x": 5184,
+          "y": 3168,
+          "width": 448,
+          "height": 576,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "reserved; not operational"
+            }
+          ]
+        },
+        {
+          "id": 132,
+          "name": "Dock lift well / reserved",
+          "type": "lift",
+          "x": 6976,
+          "y": 3168,
+          "width": 448,
+          "height": 576,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "reserved; not operational"
+            }
+          ]
+        },
+        {
+          "id": 138,
+          "name": "Gun emplacement 1 / reserved",
+          "type": "turret",
+          "x": 8064,
+          "y": 2304,
+          "width": 384,
+          "height": 424,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "reserved; not operational"
+            }
+          ]
+        },
+        {
+          "id": 141,
+          "name": "Gun emplacement 2 / reserved",
+          "type": "turret",
+          "x": 9344,
+          "y": 2304,
+          "width": 384,
+          "height": 424,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "reserved; not operational"
+            }
+          ]
+        },
+        {
+          "id": 163,
+          "name": "Machinery bay 1 / reserved",
+          "type": "generator",
+          "x": 1984,
+          "y": 3968,
+          "width": 512,
+          "height": 288,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "reserved; not operational"
+            }
+          ]
+        },
+        {
+          "id": 167,
+          "name": "Machinery bay 2 / reserved",
+          "type": "generator",
+          "x": 4544,
+          "y": 3808,
+          "width": 512,
+          "height": 288,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "reserved; not operational"
+            }
+          ]
+        },
+        {
+          "id": 171,
+          "name": "Machinery bay 3 / reserved",
+          "type": "generator",
+          "x": 6848,
+          "y": 3904,
+          "width": 512,
+          "height": 288,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "reserved; not operational"
+            }
+          ]
+        },
+        {
+          "id": 175,
+          "name": "Machinery bay 4 / reserved",
+          "type": "generator",
+          "x": 9600,
+          "y": 3808,
+          "width": 512,
+          "height": 288,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "reserved; not operational"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "MARKERS",
+      "type": "objectgroup",
+      "draworder": "topdown",
+      "opacity": 1,
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "objects": [
+        {
+          "id": 61,
+          "name": "ENTRY TOWER",
+          "type": "label",
+          "x": 416,
+          "y": 420,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 62,
+          "name": "W / S  TEMPORARY ACCESS",
+          "type": "label",
+          "x": 596,
+          "y": 2844,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 63,
+          "name": "ENTRY TOWER checkpoint",
+          "type": "checkpoint",
+          "x": 832,
+          "y": 3072,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 85,
+          "name": "DEFENSE TOWER",
+          "type": "label",
+          "x": 10912,
+          "y": 420,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 86,
+          "name": "W / S  TEMPORARY ACCESS",
+          "type": "label",
+          "x": 11092,
+          "y": 2844,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 87,
+          "name": "DEFENSE TOWER checkpoint",
+          "type": "checkpoint",
+          "x": 11328,
+          "y": 3072,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 100,
+          "name": "BROKEN BRIDGE / UPPER CROSSING",
+          "type": "label",
+          "x": 4480,
+          "y": 480,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 126,
+          "name": "CARGO YARD",
+          "type": "label",
+          "x": 2144,
+          "y": 2072,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 135,
+          "name": "CENTRAL DOCK",
+          "type": "label",
+          "x": 5600,
+          "y": 2072,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 147,
+          "name": "DEFENSE BATTERY",
+          "type": "label",
+          "x": 8672,
+          "y": 1808,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 176,
+          "name": "UNDERPORT / WEST WORKSHOPS",
+          "type": "label",
+          "x": 1792,
+          "y": 3296,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 177,
+          "name": "UNDERPORT / POWER HALL",
+          "type": "label",
+          "x": 6528,
+          "y": 3296,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 185,
+          "name": "PlayerSpawn",
+          "type": "",
+          "x": 768,
+          "y": 3072,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 186,
+          "name": "BossSpawn",
+          "type": "",
+          "x": 5744,
+          "y": 3072,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 187,
+          "name": "BossLandingPoint",
+          "type": "",
+          "x": 5744,
+          "y": 3072,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 188,
+          "name": "Cargo checkpoint",
+          "type": "checkpoint",
+          "x": 1744,
+          "y": 3072,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 189,
+          "name": "Dock checkpoint",
+          "type": "checkpoint",
+          "x": 5744,
+          "y": 3072,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 190,
+          "name": "Defense checkpoint",
+          "type": "checkpoint",
+          "x": 9000,
+          "y": 3072,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 191,
+          "name": "Underport checkpoint",
+          "type": "checkpoint",
+          "x": 5600,
+          "y": 4352,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 192,
+          "name": "Bridge checkpoint",
+          "type": "checkpoint",
+          "x": 1664,
+          "y": 768,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 198,
+          "name": "SPACE + A/D  /  NEXT LADDER ON OTHER SIDE",
+          "x": 656,
+          "y": 2778,
+          "width": 0,
+          "height": 0,
+          "type": "label",
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 201,
+          "name": "SPACE + A/D  /  NEXT LADDER ON OTHER SIDE",
+          "x": 1072,
+          "y": 2322,
+          "width": 0,
+          "height": 0,
+          "type": "label",
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 204,
+          "name": "SPACE + A/D  /  NEXT LADDER ON OTHER SIDE",
+          "x": 656,
+          "y": 1858,
+          "width": 0,
+          "height": 0,
+          "type": "label",
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 207,
+          "name": "SPACE + A/D  /  NEXT LADDER ON OTHER SIDE",
+          "x": 1072,
+          "y": 1402,
+          "width": 0,
+          "height": 0,
+          "type": "label",
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 210,
+          "name": "SPACE + A/D  /  NEXT LADDER ON OTHER SIDE",
+          "x": 656,
+          "y": 938,
+          "width": 0,
+          "height": 0,
+          "type": "label",
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 213,
+          "name": "SPACE + A/D  /  NEXT LADDER ON OTHER SIDE",
+          "x": 11152,
+          "y": 2778,
+          "width": 0,
+          "height": 0,
+          "type": "label",
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 216,
+          "name": "SPACE + A/D  /  NEXT LADDER ON OTHER SIDE",
+          "x": 11568,
+          "y": 2322,
+          "width": 0,
+          "height": 0,
+          "type": "label",
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 219,
+          "name": "SPACE + A/D  /  NEXT LADDER ON OTHER SIDE",
+          "x": 11152,
+          "y": 1858,
+          "width": 0,
+          "height": 0,
+          "type": "label",
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 222,
+          "name": "SPACE + A/D  /  NEXT LADDER ON OTHER SIDE",
+          "x": 11568,
+          "y": 1402,
+          "width": 0,
+          "height": 0,
+          "type": "label",
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 225,
+          "name": "SPACE + A/D  /  NEXT LADDER ON OTHER SIDE",
+          "x": 11152,
+          "y": 938,
+          "width": 0,
+          "height": 0,
+          "type": "label",
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "ROUTES",
+      "type": "objectgroup",
+      "draworder": "topdown",
+      "opacity": 1,
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "objects": [
+        {
+          "id": 7,
+          "name": "SERVICE 1 / TEMP",
+          "type": "climb",
+          "x": 1280,
+          "y": 3072,
+          "width": 0,
+          "height": 1280,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "temporary; player only"
+            }
+          ]
+        },
+        {
+          "id": 14,
+          "name": "SERVICE 2 / TEMP",
+          "type": "climb",
+          "x": 3712,
+          "y": 3072,
+          "width": 0,
+          "height": 1280,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "temporary; player only"
+            }
+          ]
+        },
+        {
+          "id": 21,
+          "name": "SERVICE 3 / TEMP",
+          "type": "climb",
+          "x": 6080,
+          "y": 3072,
+          "width": 0,
+          "height": 1280,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "temporary; player only"
+            }
+          ]
+        },
+        {
+          "id": 28,
+          "name": "SERVICE 4 / TEMP",
+          "type": "climb",
+          "x": 8704,
+          "y": 3072,
+          "width": 0,
+          "height": 1280,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "temporary; player only"
+            }
+          ]
+        },
+        {
+          "id": 35,
+          "name": "SERVICE 5 / TEMP",
+          "type": "climb",
+          "x": 11200,
+          "y": 3072,
+          "width": 0,
+          "height": 1280,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "temporary; player only"
+            }
+          ]
+        },
+        {
+          "id": 123,
+          "name": "CARGO CATWALK / TEMP",
+          "type": "climb",
+          "x": 3424,
+          "y": 2384,
+          "width": 0,
+          "height": 688,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "temporary; player only"
+            }
+          ]
+        },
+        {
+          "id": 134,
+          "name": "DOCK GANTRY / TEMP",
+          "type": "climb",
+          "x": 6656,
+          "y": 2384,
+          "width": 0,
+          "height": 688,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "temporary; player only"
+            }
+          ]
+        },
+        {
+          "id": 144,
+          "name": "BATTERY ACCESS / TEMP",
+          "type": "climb",
+          "x": 10592,
+          "y": 2192,
+          "width": 0,
+          "height": 880,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "temporary; player only"
+            }
+          ]
+        },
+        {
+          "id": 162,
+          "name": "MACHINE ROOM 1 / TEMP",
+          "type": "climb",
+          "x": 1632,
+          "y": 3712,
+          "width": 0,
+          "height": 640,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "temporary; player only"
+            }
+          ]
+        },
+        {
+          "id": 166,
+          "name": "MACHINE ROOM 2 / TEMP",
+          "type": "climb",
+          "x": 4192,
+          "y": 3552,
+          "width": 0,
+          "height": 800,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "temporary; player only"
+            }
+          ]
+        },
+        {
+          "id": 170,
+          "name": "MACHINE ROOM 3 / TEMP",
+          "type": "climb",
+          "x": 6496,
+          "y": 3648,
+          "width": 0,
+          "height": 704,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "temporary; player only"
+            }
+          ]
+        },
+        {
+          "id": 174,
+          "name": "MACHINE ROOM 4 / TEMP",
+          "type": "climb",
+          "x": 9248,
+          "y": 3552,
+          "width": 0,
+          "height": 800,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "temporary; player only"
+            }
+          ]
+        },
+        {
+          "id": 193,
+          "name": "Ground trunk",
+          "type": "planned_traverse",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "P1 topology only; Boss unverified"
+            }
+          ],
+          "polyline": [
+            {
+              "x": 768,
+              "y": 3072
+            },
+            {
+              "x": 5744,
+              "y": 3072
+            },
+            {
+              "x": 11520,
+              "y": 3072
+            }
+          ]
+        },
+        {
+          "id": 194,
+          "name": "Upper crossing",
+          "type": "planned_traverse",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "P1 topology only; Boss unverified"
+            }
+          ],
+          "polyline": [
+            {
+              "x": 768,
+              "y": 768
+            },
+            {
+              "x": 11520,
+              "y": 768
+            }
+          ]
+        },
+        {
+          "id": 195,
+          "name": "Underport trunk",
+          "type": "planned_traverse",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "P1 topology only; Boss unverified"
+            }
+          ],
+          "polyline": [
+            {
+              "x": 1280,
+              "y": 4352
+            },
+            {
+              "x": 11328,
+              "y": 4352
+            }
+          ]
+        },
+        {
+          "id": 197,
+          "name": "ENTRY TOWER ASCENT 1",
+          "x": 800,
+          "y": 2608,
+          "width": 0,
+          "height": 464,
+          "type": "climb_jump",
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "climb then lateral jump; alternate sides at each landing"
+            }
+          ]
+        },
+        {
+          "id": 200,
+          "name": "ENTRY TOWER ASCENT 2",
+          "x": 1216,
+          "y": 2152,
+          "width": 0,
+          "height": 456,
+          "type": "climb_jump",
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "climb then lateral jump; alternate sides at each landing"
+            }
+          ]
+        },
+        {
+          "id": 203,
+          "name": "ENTRY TOWER ASCENT 3",
+          "x": 800,
+          "y": 1688,
+          "width": 0,
+          "height": 464,
+          "type": "climb_jump",
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "climb then lateral jump; alternate sides at each landing"
+            }
+          ]
+        },
+        {
+          "id": 206,
+          "name": "ENTRY TOWER ASCENT 4",
+          "x": 1216,
+          "y": 1232,
+          "width": 0,
+          "height": 456,
+          "type": "climb_jump",
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "climb then lateral jump; alternate sides at each landing"
+            }
+          ]
+        },
+        {
+          "id": 209,
+          "name": "ENTRY TOWER ASCENT 5",
+          "x": 800,
+          "y": 768,
+          "width": 0,
+          "height": 464,
+          "type": "climb_jump",
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "climb then lateral jump; alternate sides at each landing"
+            }
+          ]
+        },
+        {
+          "id": 212,
+          "name": "DEFENSE TOWER ASCENT 1",
+          "x": 11296,
+          "y": 2608,
+          "width": 0,
+          "height": 464,
+          "type": "climb_jump",
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "climb then lateral jump; alternate sides at each landing"
+            }
+          ]
+        },
+        {
+          "id": 215,
+          "name": "DEFENSE TOWER ASCENT 2",
+          "x": 11712,
+          "y": 2152,
+          "width": 0,
+          "height": 456,
+          "type": "climb_jump",
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "climb then lateral jump; alternate sides at each landing"
+            }
+          ]
+        },
+        {
+          "id": 218,
+          "name": "DEFENSE TOWER ASCENT 3",
+          "x": 11296,
+          "y": 1688,
+          "width": 0,
+          "height": 464,
+          "type": "climb_jump",
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "climb then lateral jump; alternate sides at each landing"
+            }
+          ]
+        },
+        {
+          "id": 221,
+          "name": "DEFENSE TOWER ASCENT 4",
+          "x": 11712,
+          "y": 1232,
+          "width": 0,
+          "height": 456,
+          "type": "climb_jump",
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "climb then lateral jump; alternate sides at each landing"
+            }
+          ]
+        },
+        {
+          "id": 224,
+          "name": "DEFENSE TOWER ASCENT 5",
+          "x": 11296,
+          "y": 768,
+          "width": 0,
+          "height": 464,
+          "type": "climb_jump",
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "climb then lateral jump; alternate sides at each landing"
+            }
+          ]
+        },
+        {
+          "id": 227,
+          "name": "MAINTENANCE 1.1",
+          "x": 3840,
+          "y": 2416,
+          "width": 0,
+          "height": 656,
+          "type": "climb_jump",
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "climb then jump onto recovery landing"
+            }
+          ]
+        },
+        {
+          "id": 229,
+          "name": "MAINTENANCE 1.2",
+          "x": 3712,
+          "y": 1880,
+          "width": 0,
+          "height": 536,
+          "type": "climb_jump",
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "climb then jump onto recovery landing"
+            }
+          ]
+        },
+        {
+          "id": 231,
+          "name": "MAINTENANCE 1.3",
+          "x": 3840,
+          "y": 1344,
+          "width": 0,
+          "height": 536,
+          "type": "climb_jump",
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "climb then jump onto recovery landing"
+            }
+          ]
+        },
+        {
+          "id": 233,
+          "name": "MAINTENANCE 1.4",
+          "x": 3712,
+          "y": 848,
+          "width": 0,
+          "height": 496,
+          "type": "climb_jump",
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "climb then jump onto recovery landing"
+            }
+          ]
+        },
+        {
+          "id": 235,
+          "name": "MAINTENANCE 2.1",
+          "x": 7872,
+          "y": 2416,
+          "width": 0,
+          "height": 656,
+          "type": "climb_jump",
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "climb then jump onto recovery landing"
+            }
+          ]
+        },
+        {
+          "id": 237,
+          "name": "MAINTENANCE 2.2",
+          "x": 7744,
+          "y": 1880,
+          "width": 0,
+          "height": 536,
+          "type": "climb_jump",
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "climb then jump onto recovery landing"
+            }
+          ]
+        },
+        {
+          "id": 239,
+          "name": "MAINTENANCE 2.3",
+          "x": 7872,
+          "y": 1344,
+          "width": 0,
+          "height": 536,
+          "type": "climb_jump",
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "climb then jump onto recovery landing"
+            }
+          ]
+        },
+        {
+          "id": 241,
+          "name": "MAINTENANCE 2.4",
+          "x": 7744,
+          "y": 808,
+          "width": 0,
+          "height": 536,
+          "type": "climb_jump",
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "climb then jump onto recovery landing"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "LADDERS",
+      "type": "objectgroup",
+      "draworder": "topdown",
+      "opacity": 1,
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "objects": [
+        {
+          "id": 6,
+          "name": "SERVICE 1 / TEMP",
+          "type": "temporary_ladder",
+          "x": 1216,
+          "y": 2960,
+          "width": 128,
+          "height": 1424,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "P1 temporary player connector; Boss traversal pending P2"
+            }
+          ]
+        },
+        {
+          "id": 13,
+          "name": "SERVICE 2 / TEMP",
+          "type": "temporary_ladder",
+          "x": 3648,
+          "y": 2960,
+          "width": 128,
+          "height": 1424,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "P1 temporary player connector; Boss traversal pending P2"
+            }
+          ]
+        },
+        {
+          "id": 20,
+          "name": "SERVICE 3 / TEMP",
+          "type": "temporary_ladder",
+          "x": 6016,
+          "y": 2960,
+          "width": 128,
+          "height": 1424,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "P1 temporary player connector; Boss traversal pending P2"
+            }
+          ]
+        },
+        {
+          "id": 27,
+          "name": "SERVICE 4 / TEMP",
+          "type": "temporary_ladder",
+          "x": 8640,
+          "y": 2960,
+          "width": 128,
+          "height": 1424,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "P1 temporary player connector; Boss traversal pending P2"
+            }
+          ]
+        },
+        {
+          "id": 34,
+          "name": "SERVICE 5 / TEMP",
+          "type": "temporary_ladder",
+          "x": 11136,
+          "y": 2960,
+          "width": 128,
+          "height": 1424,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "P1 temporary player connector; Boss traversal pending P2"
+            }
+          ]
+        },
+        {
+          "id": 122,
+          "name": "CARGO CATWALK / TEMP",
+          "type": "temporary_ladder",
+          "x": 3360,
+          "y": 2264,
+          "width": 128,
+          "height": 840,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "P1 temporary player connector; Boss traversal pending P2"
+            }
+          ]
+        },
+        {
+          "id": 133,
+          "name": "DOCK GANTRY / TEMP",
+          "type": "temporary_ladder",
+          "x": 6592,
+          "y": 2264,
+          "width": 128,
+          "height": 840,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "P1 temporary player connector; Boss traversal pending P2"
+            }
+          ]
+        },
+        {
+          "id": 143,
+          "name": "BATTERY ACCESS / TEMP",
+          "type": "temporary_ladder",
+          "x": 10528,
+          "y": 2072,
+          "width": 128,
+          "height": 1032,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "P1 temporary player connector; Boss traversal pending P2"
+            }
+          ]
+        },
+        {
+          "id": 161,
+          "name": "MACHINE ROOM 1 / TEMP",
+          "type": "temporary_ladder",
+          "x": 1568,
+          "y": 3616,
+          "width": 128,
+          "height": 768,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "P1 temporary player connector; Boss traversal pending P2"
+            }
+          ]
+        },
+        {
+          "id": 165,
+          "name": "MACHINE ROOM 2 / TEMP",
+          "type": "temporary_ladder",
+          "x": 4128,
+          "y": 3456,
+          "width": 128,
+          "height": 928,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "P1 temporary player connector; Boss traversal pending P2"
+            }
+          ]
+        },
+        {
+          "id": 169,
+          "name": "MACHINE ROOM 3 / TEMP",
+          "type": "temporary_ladder",
+          "x": 6432,
+          "y": 3552,
+          "width": 128,
+          "height": 832,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "P1 temporary player connector; Boss traversal pending P2"
+            }
+          ]
+        },
+        {
+          "id": 173,
+          "name": "MACHINE ROOM 4 / TEMP",
+          "type": "temporary_ladder",
+          "x": 9184,
+          "y": 3456,
+          "width": 128,
+          "height": 928,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "P1 temporary player connector; Boss traversal pending P2"
+            }
+          ]
+        },
+        {
+          "id": 196,
+          "name": "ENTRY TOWER ASCENT 1 / TEMP",
+          "x": 736,
+          "y": 2736,
+          "width": 128,
+          "height": 368,
+          "type": "temporary_ladder",
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "P1 player ascent; jump off ladder to next floor; Boss pending P2"
+            }
+          ]
+        },
+        {
+          "id": 199,
+          "name": "ENTRY TOWER ASCENT 2 / TEMP",
+          "x": 1152,
+          "y": 2280,
+          "width": 128,
+          "height": 360,
+          "type": "temporary_ladder",
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "P1 player ascent; jump off ladder to next floor; Boss pending P2"
+            }
+          ]
+        },
+        {
+          "id": 202,
+          "name": "ENTRY TOWER ASCENT 3 / TEMP",
+          "x": 736,
+          "y": 1816,
+          "width": 128,
+          "height": 368,
+          "type": "temporary_ladder",
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "P1 player ascent; jump off ladder to next floor; Boss pending P2"
+            }
+          ]
+        },
+        {
+          "id": 205,
+          "name": "ENTRY TOWER ASCENT 4 / TEMP",
+          "x": 1152,
+          "y": 1360,
+          "width": 128,
+          "height": 360,
+          "type": "temporary_ladder",
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "P1 player ascent; jump off ladder to next floor; Boss pending P2"
+            }
+          ]
+        },
+        {
+          "id": 208,
+          "name": "ENTRY TOWER ASCENT 5 / TEMP",
+          "x": 736,
+          "y": 896,
+          "width": 128,
+          "height": 368,
+          "type": "temporary_ladder",
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "P1 player ascent; jump off ladder to next floor; Boss pending P2"
+            }
+          ]
+        },
+        {
+          "id": 211,
+          "name": "DEFENSE TOWER ASCENT 1 / TEMP",
+          "x": 11232,
+          "y": 2736,
+          "width": 128,
+          "height": 368,
+          "type": "temporary_ladder",
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "P1 player ascent; jump off ladder to next floor; Boss pending P2"
+            }
+          ]
+        },
+        {
+          "id": 214,
+          "name": "DEFENSE TOWER ASCENT 2 / TEMP",
+          "x": 11648,
+          "y": 2280,
+          "width": 128,
+          "height": 360,
+          "type": "temporary_ladder",
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "P1 player ascent; jump off ladder to next floor; Boss pending P2"
+            }
+          ]
+        },
+        {
+          "id": 217,
+          "name": "DEFENSE TOWER ASCENT 3 / TEMP",
+          "x": 11232,
+          "y": 1816,
+          "width": 128,
+          "height": 368,
+          "type": "temporary_ladder",
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "P1 player ascent; jump off ladder to next floor; Boss pending P2"
+            }
+          ]
+        },
+        {
+          "id": 220,
+          "name": "DEFENSE TOWER ASCENT 4 / TEMP",
+          "x": 11648,
+          "y": 1360,
+          "width": 128,
+          "height": 360,
+          "type": "temporary_ladder",
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "P1 player ascent; jump off ladder to next floor; Boss pending P2"
+            }
+          ]
+        },
+        {
+          "id": 223,
+          "name": "DEFENSE TOWER ASCENT 5 / TEMP",
+          "x": 11232,
+          "y": 896,
+          "width": 128,
+          "height": 368,
+          "type": "temporary_ladder",
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "P1 player ascent; jump off ladder to next floor; Boss pending P2"
+            }
+          ]
+        },
+        {
+          "id": 226,
+          "name": "MAINTENANCE 1.1 / TEMP",
+          "x": 3776,
+          "y": 2512,
+          "width": 128,
+          "height": 592,
+          "type": "temporary_ladder",
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "segmented player connector; jump to next landing; Boss pending P2"
+            }
+          ]
+        },
+        {
+          "id": 228,
+          "name": "MAINTENANCE 1.2 / TEMP",
+          "x": 3648,
+          "y": 1976,
+          "width": 128,
+          "height": 472,
+          "type": "temporary_ladder",
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "segmented player connector; jump to next landing; Boss pending P2"
+            }
+          ]
+        },
+        {
+          "id": 230,
+          "name": "MAINTENANCE 1.3 / TEMP",
+          "x": 3776,
+          "y": 1440,
+          "width": 128,
+          "height": 472,
+          "type": "temporary_ladder",
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "segmented player connector; jump to next landing; Boss pending P2"
+            }
+          ]
+        },
+        {
+          "id": 232,
+          "name": "MAINTENANCE 1.4 / TEMP",
+          "x": 3648,
+          "y": 944,
+          "width": 128,
+          "height": 432,
+          "type": "temporary_ladder",
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "segmented player connector; jump to next landing; Boss pending P2"
+            }
+          ]
+        },
+        {
+          "id": 234,
+          "name": "MAINTENANCE 2.1 / TEMP",
+          "x": 7808,
+          "y": 2512,
+          "width": 128,
+          "height": 592,
+          "type": "temporary_ladder",
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "segmented player connector; jump to next landing; Boss pending P2"
+            }
+          ]
+        },
+        {
+          "id": 236,
+          "name": "MAINTENANCE 2.2 / TEMP",
+          "x": 7680,
+          "y": 1976,
+          "width": 128,
+          "height": 472,
+          "type": "temporary_ladder",
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "segmented player connector; jump to next landing; Boss pending P2"
+            }
+          ]
+        },
+        {
+          "id": 238,
+          "name": "MAINTENANCE 2.3 / TEMP",
+          "x": 7808,
+          "y": 1440,
+          "width": 128,
+          "height": 472,
+          "type": "temporary_ladder",
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "segmented player connector; jump to next landing; Boss pending P2"
+            }
+          ]
+        },
+        {
+          "id": 240,
+          "name": "MAINTENANCE 2.4 / TEMP",
+          "x": 7680,
+          "y": 904,
+          "width": 128,
+          "height": 472,
+          "type": "temporary_ladder",
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "status",
+              "type": "string",
+              "value": "segmented player connector; jump to next landing; Boss pending P2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "REGIONS",
+      "type": "objectgroup",
+      "draworder": "topdown",
+      "opacity": 1,
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "objects": [
+        {
+          "id": 178,
+          "name": "ENTRY",
+          "type": "region",
+          "x": 256,
+          "y": 352,
+          "width": 1280,
+          "height": 2720,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 179,
+          "name": "CARGO",
+          "type": "region",
+          "x": 1536,
+          "y": 1456,
+          "width": 3392,
+          "height": 1616,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 180,
+          "name": "DOCK",
+          "type": "region",
+          "x": 4928,
+          "y": 1456,
+          "width": 2880,
+          "height": 1616,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 181,
+          "name": "DEFENSE",
+          "type": "region",
+          "x": 7808,
+          "y": 1456,
+          "width": 2944,
+          "height": 1616,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 182,
+          "name": "EAST TOWER",
+          "type": "region",
+          "x": 10752,
+          "y": 352,
+          "width": 1280,
+          "height": 2720,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 183,
+          "name": "BRIDGE",
+          "type": "region",
+          "x": 1536,
+          "y": 640,
+          "width": 9216,
+          "height": 432,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 184,
+          "name": "UNDERPORT",
+          "type": "region",
+          "x": 64,
+          "y": 3136,
+          "width": 12160,
+          "height": 1216,
+          "rotation": 0,
+          "visible": true
+        }
+      ]
+    }
+  ],
+  "properties": [
+    {
+      "name": "ascentRevision",
+      "type": "string",
+      "value": "P1.1: +384px ground-to-bridge; segmented climb/jump"
+    }
+  ]
+}

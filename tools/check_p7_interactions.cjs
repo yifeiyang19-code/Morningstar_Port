@@ -1,0 +1,21 @@
+const {chromium}=require('playwright'),assert=require('assert/strict'),fs=require('fs');
+(async()=>{const browser=await chromium.launch({channel:'msedge',headless:true});try{
+ const p=await browser.newPage({viewport:{width:1280,height:720}}),errors=[];p.on('pageerror',e=>errors.push(e.message));
+ await p.route('**/phaser.min.js',r=>r.fulfill({path:process.env.PHASER_TEST_FILE}));
+ await p.route('**/src/main.js',async r=>{const q=await r.fetch();await r.fulfill({response:q,body:(await q.text()).replace('new Phaser.Game(config);','window.__testGame=new Phaser.Game(config);')});});
+ await p.goto('http://127.0.0.1:8000/?scene=rework&map=p7');await p.waitForFunction(()=>window.__testGame?.scene.getScene('MapReworkScene')?.cargoArt);await p.waitForTimeout(500);
+ await p.evaluate(()=>{const e=window.__testGame.scene.getScene('MapReworkScene').encounter;e.stunUntil=Infinity;e.nextAttack=Infinity;});
+ const position=async x=>{await p.evaluate(x=>{const s=window.__testGame.scene.getScene('MapReworkScene'),a=s.player;a.body.updateFromGameObject();a.x+=x-a.body.center.x;a.y+=3072-a.body.bottom;a.body.reset(a.x,a.y);a.setVelocity(0,0);},x);await p.waitForTimeout(150);};
+ const state=()=>p.evaluate(()=>{const s=window.__testGame.scene.getScene('MapReworkScene'),a=s.cargoArt;return {door:{...a.door},kit:a.kitUsed,hp:s.encounter.hp,lights:a.lightsOn,monitor:a.readout.visible,crane:s.encounter.craneState,near:s.encounter.interaction()?.key,logs:s.encounter.audit};});
+ const press=()=>p.keyboard.press('e',{delay:70});
+ await position(1780);assert.equal((await state()).near,'store');await press();await p.waitForTimeout(250);await p.keyboard.press('m');const paused=(await state()).door.progress;await p.waitForTimeout(300);assert.equal((await state()).door.progress,paused);await p.keyboard.press('m');await p.waitForTimeout(850);assert.equal((await state()).door.progress,1);
+ await p.screenshot({path:'docs/map-rework/P7-store-open.png'});
+ await press();await p.waitForTimeout(1000);assert(!(await state()).kit,'Full health must not consume kit');assert.equal((await state()).door.progress,0);
+ await press();await p.waitForTimeout(1000);await p.evaluate(()=>window.__testGame.scene.getScene('MapReworkScene').encounter.hurt('test damage'));await press();assert.equal((await state()).hp,6);assert((await state()).kit);
+ await p.evaluate(()=>{const e=window.__testGame.scene.getScene('MapReworkScene').encounter;e.invulnerableUntil=0;e.hurt('test damage');});await press();assert.equal((await state()).hp,5,'Kit must not heal twice');
+ await position(2740);assert.equal((await state()).near,'lights');await press();assert.equal((await state()).lights,false);await press();assert.equal((await state()).lights,true);
+ await position(2160);assert.equal((await state()).near,'monitor');await press();await p.waitForTimeout(100);assert((await state()).monitor);await p.screenshot({path:'docs/map-rework/P7-diagnostics.png'});await press();await p.waitForTimeout(50);assert(!(await state()).monitor);
+ await position(2312);await press();assert.equal((await state()).crane,'armed','Existing hoist E must retain priority nearby');
+ const result=await state();await p.keyboard.press('r');await p.waitForTimeout(600);const reset=await state();assert(!reset.kit&&reset.lights&&reset.hp===6&&reset.door.progress===0);assert.deepEqual(errors,[]);
+ fs.writeFileSync('docs/map-rework/P7-interaction-results.json',JSON.stringify({result,reset,errors,scope:'Position fixtures with real E key inputs: shutter animation/pause, full-health preservation, one-use healing, lighting, diagnostics, hoist priority and restart.'},null,2));console.log('P7 interactive store, one-use kit, lights, monitor, pause, priority and reset passed');
+ }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

@@ -1,0 +1,49 @@
+import assert from 'node:assert/strict';
+import {buildFullPort,bodyInCabin,CABIN,REGIONS} from '../src/Systems/full-port/FullPortLayout.js';
+import FullPortFacilities from '../src/Systems/full-port/FullPortFacilities.js';
+import {gunPivot,gunPoint} from '../src/Systems/port-mechanisms/Layout.js';
+import {EngineHeatStudy} from '../src/Systems/port-mechanisms/EngineHeat.js';
+import fs from 'node:fs';
+const d=buildFullPort();
+assert.equal(d.width,32768);assert.equal(d.height,8192);assert.equal(REGIONS.length,8);
+const geometry=[...d.solids,...d.platforms];
+for(const r of geometry)assert([r.x,r.y,r.w,r.h].every(Number.isFinite)&&r.w>0&&r.h>0);
+for(const r of REGIONS)assert(geometry.some(g=>g.x>=r.bounds[0]&&g.x<r.bounds[0]+r.bounds[2]&&g.y>=r.bounds[1]&&g.y<=r.bounds[1]+r.bounds[3]),r.id+' lacks geometry');
+assert(d.solids.some(r=>r.name==='Dock/Defense sealed riser'&&r.y+r.h===7040));
+assert(d.solids.some(r=>r.name==='Cargo chute right wall'&&r.y+r.h===8192));
+assert.deepEqual(d.controls.filter(n=>n.kind==='power').map(n=>n.id),['G']);
+assert.equal(d.controls.filter(n=>n.kind==='repair').length,0);
+assert.deepEqual(d.controls.filter(n=>n.kind==='dial').map(n=>n.id),['A','B']);
+assert(d.lifts.find(l=>l.id==='west').ys.every(y=>y<=6272));
+assert(d.lifts.find(l=>l.id==='east').ys.includes(7808));
+assert(d.crates.length>=60);for(const b of d.crates)assert(Math.abs(b.w/b.h-585/275)<1e-8);
+assert(d.art.filter(o=>o.part==='lamp').length>70);
+for(const t of d.turrets)for(const dir of [-1,1])for(let a=-85;a<=65;a++){
+ assert(Math.abs(gunPivot(t,dir)[0]-t.x)>1060);
+ for(const [x,y,w,h] of [[-92,-77,307,117],[184,-65,317,87]])for(const dx of [0,w])for(const dy of [0,h]){
+  const [wx,wy]=gunPoint(t,a,dir,x+dx,y+dy);assert(wy<t.roof||Math.abs(wx-t.x)>1060,'turret crosses its roof');
+ }
+}
+const b=(x,y,width=40,height=70)=>({x,y,width,height});
+assert(bodyInCabin(b(17600,6000)));assert(bodyInCabin(b(14000,6000)));assert(bodyInCabin(b(20100,6000)));
+assert(!bodyInCabin(b(17600,5338)),'standing on top deck is outside');
+assert(!bodyInCabin(b(16700,5420)),'stepped ceiling notch is outside');
+assert(!bodyInCabin(b(13600,6330)),'outside sloped bow');
+assert(!bodyInCabin(b(20600,6250)),'outside sloped stern');
+assert(!bodyInCabin(b(17000,6530)),'under keel outside');
+assert(bodyInCabin(b(13000,5000,10000,2000)),'enclosing AABB intersects');
+// Test the actual full-map heat method, with different units across both hull sides.
+const f=Object.create(FullPortFacilities.prototype);f.heat=new EngineHeatStudy();f.ring={};f.engineLabel={setText(){}};f.units=new Set();f.exposure=new Map();f.s={};
+let insideHits=0,outsideHits=0;
+for(const [body,inside] of [[b(14000,6000),true],[b(20100,6000),true],[b(13600,6330),false],[b(17600,5338),false]]){const actor={active:true,body:{...body,velocity:{x:100,y:0}}};f.units.add({actor,character:true,rate:1,damage:n=>inside?insideHits+=n:outsideHits+=n});}
+f.heat.press('start');f.heat.press('safety');for(let i=0;i<260;i++){for(const u of f.units)u.actor.body.velocity.x=100;f.updateHeat(.05);}assert(insideHits>0);assert.equal(outsideHits,0);
+// Visible lift travel and timed power are covered by check_full_port_lifts.mjs.
+// Destroying support must make the surviving load fall, rather than hang in mid-air.
+{
+ const test=Object.create(FullPortFacilities.prototype),values=[100,200,200,100],support=[100,300,200,100],floor=[0,500,1000,40];
+ const load={x:100,y:200,w:200,h:100,values,hp:3,sprite:{},obj:{}};test.moveBody=()=>{};
+ test.s={crateSprites:[load],player:{body:{x:2000,y:0,width:40,height:70}},boss:{body:{x:3000,y:0,width:80,height:160}},arena:{allRects:[values,support,floor]}};
+ test.updateCrates(.05);assert.equal(load.y,200);test.s.arena.allRects=[values,floor];for(let i=0;i<40;i++)test.updateCrates(.05);assert.equal(load.y,400);assert.equal(values[1],400);assert.equal(load.sprite.y,400);
+}
+fs.writeFileSync('docs/map-rework/Full-port-runtime-layout.json',JSON.stringify(d,null,2));
+console.log(`PASS full map: ${geometry.length} collision surfaces, ${d.crates.length} proportional crates, ${d.art.filter(o=>o.part==='lamp').length} artwork lamps, 8 regions, sealed underground boundary, lift destinations, irregular cabin heat and expanded gun clearance.`);

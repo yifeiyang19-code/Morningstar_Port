@@ -1,0 +1,31 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local servers / logs
+*.log
+npm-debug.log*
+
+# Build / dependency output
+node_modules/
+dist/
+build/
+coverage/
+
+# Temporary generated metadata
+tools/*_metadata.json
+
+# Acceptance artifacts and local scratch (approved review images under docs remain tracked)
+/tmp/
+/test-results/
+/playwright-report/
+/blob-report/
+/artifacts/acceptance/
+*.tsbuildinfo
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example

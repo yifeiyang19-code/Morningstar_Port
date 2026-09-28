@@ -1,0 +1,131 @@
+{
+  "tower": [
+    {
+      "name": "ENTRY TOWER ASCENT 1",
+      "landing": {
+        "x": 806.0000000000002,
+        "y": 2608,
+        "climb": false,
+        "ground": true
+      }
+    },
+    {
+      "name": "ENTRY TOWER ASCENT 2",
+      "landing": {
+        "x": 1211.3333333333337,
+        "y": 2152,
+        "climb": false,
+        "ground": true
+      }
+    },
+    {
+      "name": "ENTRY TOWER ASCENT 3",
+      "landing": {
+        "x": 787.0000000000011,
+        "y": 1688,
+        "climb": false,
+        "ground": true
+      }
+    },
+    {
+      "name": "ENTRY TOWER ASCENT 4",
+      "landing": {
+        "x": 1211.3333333333346,
+        "y": 1232,
+        "climb": false,
+        "ground": true
+      }
+    },
+    {
+      "name": "ENTRY TOWER ASCENT 5",
+      "landing": {
+        "x": 799.6666666666688,
+        "y": 768,
+        "climb": false,
+        "ground": true
+      }
+    }
+  ],
+  "legs": [
+    {
+      "name": "Cross complete bridge to east tower",
+      "state": {
+        "x": 11338.333333333474,
+        "y": 768,
+        "climb": false,
+        "ground": true
+      }
+    },
+    {
+      "name": "Return to bridge opening",
+      "state": {
+        "x": 8906.333333333241,
+        "y": 529.6666666666683,
+        "climb": false,
+        "ground": false
+      }
+    },
+    {
+      "name": "Defense to service shaft",
+      "state": {
+        "x": 8690.999999999887,
+        "y": 3072,
+        "climb": false,
+        "ground": true
+      }
+    },
+    {
+      "name": "Enter Underport",
+      "state": {
+        "x": 8690.999999999887,
+        "y": 4352,
+        "climb": true,
+        "ground": true
+      }
+    },
+    {
+      "name": "Underport east to west",
+      "state": {
+        "x": 3692.6666666667243,
+        "y": 4352,
+        "climb": false,
+        "ground": true
+      }
+    },
+    {
+      "name": "Return to Cargo surface",
+      "state": {
+        "x": 3692.6666666667243,
+        "y": 3072,
+        "climb": false,
+        "ground": true
+      }
+    },
+    {
+      "name": "Surface Cargo to Dock",
+      "state": {
+        "x": 5759.333333333272,
+        "y": 3072,
+        "climb": false,
+        "ground": true
+      }
+    },
+    {
+      "name": "Dock return to Entry",
+      "state": {
+        "x": 815.6666666666571,
+        "y": 3072,
+        "climb": false,
+        "ground": true
+      }
+    }
+  ],
+  "bossStats": {
+    "replans": 146,
+    "blocked": 0,
+    "maxSpeed": 220.00000000000009,
+    "solidOverlaps": 0
+  },
+  "errors": [],
+  "scope": "Continuous keyboard traversal, no teleport, no Blink or cooldown overrides. Boss pursuit active."
+}

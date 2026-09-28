@@ -1,0 +1,846 @@
+{
+  "status": "preproduction-study-not-approved",
+  "coordinateSystem": "Source atlas pixels. Preserve aspect ratio. Source polygons isolate non-rectangular atlas regions without editing image pixels.",
+  "atlases": {
+    "steel": "steel-atlas.png",
+    "stairs": "stairs-atlas.png",
+    "cargo": "cargo-short-atlas.png",
+    "cargo-long": "cargo-long-atlas.png",
+    "elevator": "elevator-atlas.png",
+    "turret": "turret-atlas.png",
+    "turret-mount": "turret-outrigger-v2.png",
+    "engine": "engine-atlas-v1.png",
+    "engine-buttons": "engine-buttons-v1.png"
+  },
+  "kits": {
+    "steel": {
+      "atlas": "steel",
+      "note": "钢结构：细窄亮顶沿、暗色腹板与后撑，接头集中表现磨损与螺栓。长梁通过中段重复延长。",
+      "parts": [
+        "beam",
+        "truss",
+        "column",
+        "brace",
+        "corner",
+        "dockWall"
+      ]
+    },
+    "stairs": {
+      "atlas": "stairs",
+      "note": "楼梯：踏步、栏杆、休息平台与端部支座分离。当前是首轮试制，需要按实际踏步标定碰撞，尚未实机验收。",
+      "parts": [
+        "stairFlight",
+        "stairRail",
+        "landing",
+        "bracketLeft",
+        "bracketRight"
+      ]
+    },
+    "cargo": {
+      "atlas": "cargo",
+      "note": "短货箱：蓝、红、黄与受损箱；维持相同箱高和原图比例。目标是更细的波纹、角件与板缝，并压低相对平台的亮度。",
+      "parts": [
+        "boxBlue",
+        "boxRed",
+        "boxYellow",
+        "boxDamaged"
+      ]
+    },
+    "cargo-long": {
+      "atlas": "cargo-long",
+      "note": "长箱补充：六个外形与状态。保持这批图自身的长箱比例，不拉伸成短箱。受损图尚未绑定游戏碰撞。",
+      "parts": [
+        "longBlue",
+        "longRed",
+        "longYellow",
+        "longOpen",
+        "longDamaged",
+        "longRubble"
+      ]
+    },
+    "elevator": {
+      "atlas": "elevator",
+      "note": "电梯：轿厢、门叶、导轨、卷扬机、前沿与门框分别绘制；门可独立开合。与楼层、乘客和瞬移规则的接入仍待后续。",
+      "parts": [
+        "cabin",
+        "doorLeft",
+        "doorRight",
+        "rail",
+        "hoist",
+        "liftLip",
+        "landingFrame"
+      ]
+    },
+    "turret": {
+      "atlas": "turret",
+      "note": "炮塔分件试制：固定底座、俯仰支架、炮身、炮管、后坐机构、耳轴护甲。转动演示使用这些原图部件，尚未接入战斗。",
+      "parts": [
+        "turretBase",
+        "turretCradle",
+        "turretReceiver",
+        "turretBarrel",
+        "turretHydraulic",
+        "turretShield"
+      ]
+    },
+    "turret-mount": {
+      "atlas": "turret-mount",
+      "parts": [
+        "outriggerBase",
+        "outriggerArm",
+        "outriggerCover"
+      ],
+      "note": "替代未通过的低支架：固定座与外伸臂将俯仰轴放在塔外，给向地面开火留出机械净空。"
+    },
+    "engine": {
+      "atlas": "engine",
+      "parts": [
+        "engineBody",
+        "engineStator",
+        "engineRing",
+        "engineFoundation",
+        "enginePipes",
+        "engineGauge",
+        "engineStart",
+        "engineSafety"
+      ],
+      "note": "已按新规则拆出八件：固定外壳、环座、旋转环、底架、管组、表盘、启动与保险按钮。热区和空气扭曲由运行时叠加。"
+    },
+    "engine-buttons": {
+      "atlas": "engine-buttons",
+      "parts": [
+        "engineStartUp",
+        "engineStartDown",
+        "engineSafetyUp",
+        "engineSafetyDown"
+      ],
+      "note": "两种按钮各两帧；机壳不随按压变形。演示中按下后保持，冷却结束统一复位。"
+    }
+  },
+  "parts": {
+    "beam": {
+      "name": "平台前沿",
+      "atlas": "steel",
+      "rect": [
+        15,
+        60,
+        737,
+        147
+      ],
+      "layer": "L11",
+      "note": "前景承载边；中段重复，两端保留"
+    },
+    "truss": {
+      "name": "后方桁架",
+      "atlas": "steel",
+      "rect": [
+        794,
+        58,
+        735,
+        152
+      ],
+      "layer": "L08",
+      "note": "退到箱体与角色之后"
+    },
+    "column": {
+      "name": "承重立柱",
+      "atlas": "steel",
+      "rect": [
+        251,
+        229,
+        293,
+        433
+      ],
+      "layer": "L08",
+      "note": "底座与安装点可见"
+    },
+    "brace": {
+      "name": "斜撑",
+      "atlas": "steel",
+      "rect": [
+        914,
+        232,
+        464,
+        422
+      ],
+      "layer": "L08",
+      "note": "不作为玩家路线"
+    },
+    "corner": {
+      "name": "梁柱转角",
+      "atlas": "steel",
+      "rect": [
+        98,
+        680,
+        494,
+        301
+      ],
+      "layer": "L08",
+      "note": "保持接头比例"
+    },
+    "dockWall": {
+      "name": "坞壁钢板",
+      "atlas": "steel",
+      "rect": [
+        707,
+        690,
+        799,
+        291
+      ],
+      "layer": "L06",
+      "note": "封闭实体的表面候选"
+    },
+    "stairFlight": {
+      "name": "连续楼梯踏步",
+      "atlas": "stairs",
+      "rect": [
+        30,
+        46,
+        905,
+        642
+      ],
+      "polygon": [
+        [
+          30,
+          46
+        ],
+        [
+          935,
+          46
+        ],
+        [
+          935,
+          212
+        ],
+        [
+          280,
+          688
+        ],
+        [
+          30,
+          688
+        ]
+      ],
+      "layer": "L11",
+      "note": "原图踏步约束；采用轮廓选区隔开栏杆"
+    },
+    "stairRail": {
+      "name": "独立楼梯栏杆",
+      "atlas": "stairs",
+      "rect": [
+        802,
+        53,
+        711,
+        575
+      ],
+      "polygon": [
+        [
+          802,
+          467
+        ],
+        [
+          1390,
+          53
+        ],
+        [
+          1513,
+          53
+        ],
+        [
+          1513,
+          177
+        ],
+        [
+          925,
+          628
+        ],
+        [
+          802,
+          628
+        ]
+      ],
+      "layer": "L12",
+      "note": "单独遮挡与淡出；需要与踏步对齐"
+    },
+    "landing": {
+      "name": "休息平台",
+      "atlas": "stairs",
+      "rect": [
+        56,
+        777,
+        763,
+        159
+      ],
+      "layer": "L11",
+      "note": "连接相邻梯段"
+    },
+    "bracketLeft": {
+      "name": "左侧安装支座",
+      "atlas": "stairs",
+      "rect": [
+        928,
+        744,
+        235,
+        196
+      ],
+      "layer": "L08",
+      "note": "与楼板连接"
+    },
+    "bracketRight": {
+      "name": "右侧安装支座",
+      "atlas": "stairs",
+      "rect": [
+        1248,
+        744,
+        221,
+        196
+      ],
+      "layer": "L08",
+      "note": "独立方向，未翻转光照"
+    },
+    "boxBlue": {
+      "name": "蓝色短箱",
+      "atlas": "cargo",
+      "rect": [
+        23,
+        243,
+        585,
+        275
+      ],
+      "layer": "L09",
+      "note": "保留原生比例；箱高统一，侧板与角件独立可读"
+    },
+    "boxRed": {
+      "name": "红色短箱",
+      "atlas": "cargo",
+      "rect": [
+        647,
+        243,
+        584,
+        275
+      ],
+      "layer": "L09",
+      "note": "保留原生比例；箱高统一，侧板与角件独立可读"
+    },
+    "boxYellow": {
+      "name": "加强短箱",
+      "atlas": "cargo",
+      "rect": [
+        24,
+        734,
+        584,
+        271
+      ],
+      "layer": "L09",
+      "note": "保留原生比例；箱高统一，侧板与角件独立可读"
+    },
+    "boxDamaged": {
+      "name": "侧板受损短箱",
+      "atlas": "cargo",
+      "rect": [
+        648,
+        732,
+        583,
+        273
+      ],
+      "layer": "L09",
+      "note": "保留原生比例；箱高统一，侧板与角件独立可读"
+    },
+    "longBlue": {
+      "name": "蓝色长箱",
+      "atlas": "cargo-long",
+      "rect": [
+        17,
+        61,
+        738,
+        265
+      ],
+      "layer": "L09",
+      "note": "长箱原比例"
+    },
+    "longRed": {
+      "name": "红色长箱",
+      "atlas": "cargo-long",
+      "rect": [
+        785,
+        61,
+        738,
+        265
+      ],
+      "layer": "L09",
+      "note": "长箱原比例"
+    },
+    "longYellow": {
+      "name": "加强长箱",
+      "atlas": "cargo-long",
+      "rect": [
+        17,
+        369,
+        738,
+        269
+      ],
+      "layer": "L09",
+      "note": "危险色只用于局部"
+    },
+    "longOpen": {
+      "name": "开启侧门长箱",
+      "atlas": "cargo-long",
+      "rect": [
+        785,
+        369,
+        738,
+        269
+      ],
+      "layer": "L09",
+      "note": "黑暗内部与门板仍须进一步分件"
+    },
+    "longDamaged": {
+      "name": "凹损长箱",
+      "atlas": "cargo-long",
+      "rect": [
+        17,
+        677,
+        738,
+        273
+      ],
+      "layer": "L09",
+      "note": "保留外框，后续匹配碰撞"
+    },
+    "longRubble": {
+      "name": "坍塌箱壳",
+      "atlas": "cargo-long",
+      "rect": [
+        776,
+        700,
+        750,
+        254
+      ],
+      "layer": "L09",
+      "note": "有限残骸轮廓，尚未成为游戏实体"
+    },
+    "cabin": {
+      "name": "轿厢背板与承载底座",
+      "atlas": "elevator",
+      "rect": [
+        132,
+        11,
+        591,
+        369
+      ],
+      "layer": "L09",
+      "note": "门叶在其前方独立开合"
+    },
+    "doorLeft": {
+      "name": "门叶 A",
+      "atlas": "elevator",
+      "rect": [
+        925,
+        14,
+        184,
+        359
+      ],
+      "layer": "L12",
+      "note": "保持比例，可组成多扇滑门"
+    },
+    "doorRight": {
+      "name": "门叶 B",
+      "atlas": "elevator",
+      "rect": [
+        1154,
+        14,
+        185,
+        359
+      ],
+      "layer": "L12",
+      "note": "独立于轿厢和乘客"
+    },
+    "rail": {
+      "name": "导轨",
+      "atlas": "elevator",
+      "rect": [
+        311,
+        381,
+        199,
+        480
+      ],
+      "layer": "L08",
+      "note": "随井道排布，不随轿厢移动"
+    },
+    "hoist": {
+      "name": "卷扬与制动总成",
+      "atlas": "elevator",
+      "rect": [
+        749,
+        385,
+        754,
+        242
+      ],
+      "layer": "L08",
+      "note": "灯与滚筒待拆出动画"
+    },
+    "liftLip": {
+      "name": "轿厢前沿",
+      "atlas": "elevator",
+      "rect": [
+        87,
+        893,
+        657,
+        117
+      ],
+      "layer": "L11",
+      "note": "标示脚下承载面"
+    },
+    "landingFrame": {
+      "name": "楼层门框",
+      "atlas": "elevator",
+      "rect": [
+        776,
+        626,
+        689,
+        383
+      ],
+      "layer": "L12",
+      "note": "透明门洞与侧控制灯"
+    },
+    "turretBase": {
+      "name": "固定回转轴承座",
+      "atlas": "turret",
+      "rect": [
+        32,
+        232,
+        610,
+        147
+      ],
+      "layer": "L10-mechanism",
+      "note": "固定于炮楼；俯仰时不动"
+    },
+    "turretCradle": {
+      "name": "俯仰支架",
+      "atlas": "turret",
+      "rect": [
+        699,
+        108,
+        512,
+        270
+      ],
+      "layer": "L10-mechanism",
+      "note": "原图双颊支架；演示独立取左颊作为侧视支架"
+    },
+    "turretReceiver": {
+      "name": "炮尾与炮身",
+      "atlas": "turret",
+      "rect": [
+        37,
+        544,
+        557,
+        212
+      ],
+      "layer": "L10-mechanism",
+      "note": "绕耳轴俯仰；右侧炮管插座"
+    },
+    "turretBarrel": {
+      "name": "炮管与后坐套",
+      "atlas": "turret",
+      "rect": [
+        629,
+        567,
+        598,
+        162
+      ],
+      "layer": "L10-mechanism",
+      "note": "沿自身轴向后坐；炮口随俯仰方向变化"
+    },
+    "turretHydraulic": {
+      "name": "液压后坐机构",
+      "atlas": "turret",
+      "rect": [
+        30,
+        985,
+        644,
+        122
+      ],
+      "layer": "L10-mechanism",
+      "note": "筒体与活塞杆在演示中分开取用"
+    },
+    "turretShield": {
+      "name": "耳轴护甲",
+      "atlas": "turret",
+      "rect": [
+        763,
+        855,
+        326,
+        298
+      ],
+      "layer": "L10-mechanism",
+      "note": "中间透明孔，覆盖前侧支架接头"
+    },
+    "outriggerBase": {
+      "name": "外伸炮架固定座",
+      "atlas": "turret-mount",
+      "rect": [
+        368,
+        40,
+        800,
+        213
+      ],
+      "layer": "L10-mechanism",
+      "note": "俯射结构试制；独立于炮身和炮管"
+    },
+    "outriggerArm": {
+      "name": "外伸承重臂与耳轴座",
+      "atlas": "turret-mount",
+      "rect": [
+        42,
+        333,
+        1468,
+        286
+      ],
+      "layer": "L10-mechanism",
+      "note": "俯射结构试制；独立于炮身和炮管"
+    },
+    "outriggerCover": {
+      "name": "耳轴环形护盖",
+      "atlas": "turret-mount",
+      "rect": [
+        585,
+        629,
+        366,
+        352
+      ],
+      "layer": "L10-mechanism",
+      "note": "俯射结构试制；独立于炮身和炮管",
+      "pivot": [
+        183,
+        178
+      ]
+    },
+    "engineBody": {
+      "name": "主机承压外壳",
+      "atlas": "engine",
+      "rect": [
+        18,
+        76,
+        651,
+        300
+      ],
+      "layer": "L10-mechanism",
+      "note": "发动机独立组件；热色、指针和转速由演示驱动",
+      "polygon": [
+        [
+          18,
+          76
+        ],
+        [
+          626,
+          76
+        ],
+        [
+          669,
+          186
+        ],
+        [
+          669,
+          321
+        ],
+        [
+          627,
+          376
+        ],
+        [
+          18,
+          376
+        ]
+      ]
+    },
+    "engineStator": {
+      "name": "固定环座",
+      "atlas": "engine",
+      "rect": [
+        648,
+        20,
+        430,
+        383
+      ],
+      "layer": "L10-mechanism",
+      "note": "发动机独立组件；热色、指针和转速由演示驱动",
+      "polygon": [
+        [
+          648,
+          338
+        ],
+        [
+          696,
+          288
+        ],
+        [
+          692,
+          156
+        ],
+        [
+          787,
+          98
+        ],
+        [
+          816,
+          20
+        ],
+        [
+          900,
+          20
+        ],
+        [
+          930,
+          99
+        ],
+        [
+          1006,
+          154
+        ],
+        [
+          1032,
+          308
+        ],
+        [
+          1078,
+          340
+        ],
+        [
+          1078,
+          403
+        ],
+        [
+          648,
+          403
+        ]
+      ],
+      "pivot": [
+        209,
+        216
+      ]
+    },
+    "engineRing": {
+      "name": "独立加速环",
+      "atlas": "engine",
+      "rect": [
+        107,
+        401,
+        381,
+        364
+      ],
+      "layer": "L10-mechanism",
+      "note": "发动机独立组件；热色、指针和转速由演示驱动",
+      "pivot": [
+        191,
+        182
+      ]
+    },
+    "engineFoundation": {
+      "name": "承重底架",
+      "atlas": "engine",
+      "rect": [
+        555,
+        593,
+        522,
+        159
+      ],
+      "layer": "L10-mechanism",
+      "note": "发动机独立组件；热色、指针和转速由演示驱动"
+    },
+    "enginePipes": {
+      "name": "冷却与泄压管组",
+      "atlas": "engine",
+      "rect": [
+        49,
+        800,
+        537,
+        298
+      ],
+      "layer": "L10-mechanism",
+      "note": "发动机独立组件；热色、指针和转速由演示驱动"
+    },
+    "engineGauge": {
+      "name": "独立压力表盘",
+      "atlas": "engine",
+      "rect": [
+        670,
+        767,
+        331,
+        329
+      ],
+      "layer": "L10-mechanism",
+      "note": "发动机独立组件；热色、指针和转速由演示驱动"
+    },
+    "engineStart": {
+      "name": "启动按钮",
+      "atlas": "engine",
+      "rect": [
+        133,
+        1171,
+        363,
+        246
+      ],
+      "layer": "L10-mechanism",
+      "note": "发动机独立组件；热色、指针和转速由演示驱动"
+    },
+    "engineSafety": {
+      "name": "保险按钮",
+      "atlas": "engine",
+      "rect": [
+        645,
+        1105,
+        345,
+        311
+      ],
+      "layer": "L10-mechanism",
+      "note": "发动机独立组件；热色、指针和转速由演示驱动"
+    },
+    "engineStartUp": {
+      "name": "启动按钮 · 未按下",
+      "atlas": "engine-buttons",
+      "rect": [
+        44,
+        125,
+        584,
+        392
+      ],
+      "layer": "L10-mechanism",
+      "note": "独立状态帧；按钮帽的凸起/下沉、内圈阴影与确认灯变化"
+    },
+    "engineStartDown": {
+      "name": "启动按钮 · 已按下",
+      "atlas": "engine-buttons",
+      "rect": [
+        626,
+        125,
+        583,
+        392
+      ],
+      "layer": "L10-mechanism",
+      "note": "独立状态帧；按钮帽的凸起/下沉、内圈阴影与确认灯变化"
+    },
+    "engineSafetyUp": {
+      "name": "保险按钮 · 未按下",
+      "atlas": "engine-buttons",
+      "rect": [
+        38,
+        630,
+        586,
+        513
+      ],
+      "layer": "L10-mechanism",
+      "note": "独立状态帧；按钮帽的凸起/下沉、内圈阴影与确认灯变化"
+    },
+    "engineSafetyDown": {
+      "name": "保险按钮 · 已按下",
+      "atlas": "engine-buttons",
+      "rect": [
+        627,
+        629,
+        588,
+        514
+      ],
+      "layer": "L10-mechanism",
+      "note": "独立状态帧；按钮帽的凸起/下沉、内圈阴影与确认灯变化"
+    }
+  }
+}

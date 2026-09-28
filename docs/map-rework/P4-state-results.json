@@ -1,0 +1,95 @@
+{
+  "checks": [
+    "Dropped cargo becomes a real standable solid",
+    "Retrieval removes cover from collision",
+    "Power routing removes closed door collision",
+    "Occupied bridge cannot retract",
+    "Both tower controls change the same five bridge spans",
+    "Unpowered turret refuses fire",
+    "Actual shell blocked by solid terrain without Boss damage",
+    "Overview freezes the network clock"
+  ],
+  "state": {
+    "clock": 6330.173333333327,
+    "crate": "reload",
+    "solid": false,
+    "gate": false,
+    "power": "defense",
+    "bridge": false,
+    "bridgeCount": 0,
+    "feet": 2728,
+    "lift": 4320,
+    "hp": 12,
+    "logs": [
+      {
+        "at": 50,
+        "kind": "crane-armed"
+      },
+      {
+        "at": 665,
+        "kind": "cargo-drop"
+      },
+      {
+        "at": 1414,
+        "kind": "cargo-land",
+        "hit": false
+      },
+      {
+        "at": 1414,
+        "kind": "cargo-solid"
+      },
+      {
+        "at": 2931,
+        "kind": "cargo-retrieve"
+      },
+      {
+        "at": 3111,
+        "kind": "gate-changed",
+        "closed": true
+      },
+      {
+        "at": 3274,
+        "kind": "power-routed",
+        "power": "defense"
+      },
+      {
+        "at": 3340,
+        "kind": "power-routed",
+        "power": "utility"
+      },
+      {
+        "at": 3530,
+        "kind": "bridge-changed",
+        "extended": true
+      },
+      {
+        "at": 3797,
+        "kind": "bridge-changed",
+        "extended": false
+      },
+      {
+        "at": 3997,
+        "kind": "power-routed",
+        "power": "defense"
+      },
+      {
+        "at": 4880,
+        "kind": "turret-armed",
+        "id": 251,
+        "angle": 0.9110586723992009
+      },
+      {
+        "at": 5797,
+        "kind": "turret-fired",
+        "id": 251
+      },
+      {
+        "at": 5914,
+        "kind": "shell-blocked"
+      }
+    ],
+    "near": "Battery A"
+  },
+  "errors": [],
+  "scope": "Isolated browser integration fixtures reposition player and hold Boss away. Actual input, physics, geometry and shell updates run normally. Continuous gameplay validated separately."
+}

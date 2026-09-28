@@ -1,0 +1,113 @@
+import FullPortArena from '../Systems/full-port/FullPortArena.js';
+import FullPortArt from '../Systems/full-port/FullPortArt.js';
+import FullPortEncounter from '../Systems/full-port/FullPortEncounter.js';
+import FullPortPursuit from '../Systems/full-port/FullPortPursuit.js';
+import FullPortFacilities from '../Systems/full-port/FullPortFacilities.js';
+import captureFullPort from '../Systems/full-port/FullPortCapture.js';
+import RampTraversal from '../Systems/full-port/RampTraversal.js';
+import FullPortWalkReview from '../Systems/full-port/FullPortWalkReview.js';
+import {CARGO_WEST_SLICE} from '../Systems/full-port/CargoWestSlice.js';
+import PlayerController from '../Controllers/PlayerController.js';
+import BossScene from './BossScene.js';
+import {COMBAT_ZOOM,centeredCombatView,bossInsideCombatView} from '../Systems/CombatView.js';
+import {REGIONS,WORLD} from '../Systems/full-port/FullPortLayout.js';
+import {portScreenLayout} from '../Systems/ScreenLayout.js';
+
+export default class FullPortScene extends Phaser.Scene {
+ constructor(){super('FullPortScene');}
+ preload(){
+   FullPortArt.preload(this);
+   this.load.image('rework_arsenal','assets/images/rework/boss_arsenal_v1.png');this.load.image('rework_projectile_frames','assets/images/rework/missile_current_frames_v1.png');
+   this.load.spritesheet('pathbreaker_energy','assets/images/rework/pathbreaker_energy_frames_v2.png',{frameWidth:96,frameHeight:96});
+   for(const [key,file] of [['purple_melee_original','purple_melee_original_pixels_v1'],['green_melee_original','green_melee_original_pixels_v1'],['blue_pathbreaker_original','blue_pathbreaker_drawn_frames_v5']])this.load.spritesheet(key,`assets/images/rework/${file}.png`,{frameWidth:128,frameHeight:128});
+ }
+ create(){
+   this.ready=false;this.gameOver=false;this.controlsLocked=false;this.overviewOpen=false;this.inspection=true;this.facilities=null;this.stableMovementBody=true;this.playerLiftInvulnerable=false;this.tweens.resumeAll();this.physics.world.gravity.y=900;
+   this.arena=new FullPortArena(this).build();this.layout=this.arena.data;
+   this.playerController=new PlayerController(this);this.player=this.playerController.create();this.playerController.blessingTreeAbility.destroy();this.playerController.blessingTreeAbility=null;
+   BossScene.prototype.createBoss.call(this);this.boss.clearTint();this.bossMetadata=this.boss.getData('spriteMetadata');this.bossMetadata.options.applyHitbox=false;this.bossMetadata.options.applyRegistration=false;
+   this.place(this.player,2150,6272);this.place(this.boss,3900,6020);
+   this.physics.add.collider(this.player,this.solidBodies);this.physics.add.collider(this.player,this.platformBodies,null,this.arena.processOneWayPlatform,this.arena);
+   this.bossTraversal=new FullPortPursuit(this);this.encounter=new FullPortEncounter(this);
+   this.art=new FullPortArt(this,this.layout);this.player.setDepth(20);this.crateSprites=[];this.createCrates();this.facilities=new FullPortFacilities(this);
+   this.ramps=new RampTraversal(this);
+   this.hud=this.add.text(18,18,'',{fontFamily:'Microsoft YaHei,sans-serif',fontSize:'17px',color:'#d6e7ec',backgroundColor:'#0b2230e8',padding:{x:12,y:10}}).setScrollFactor(0).setDepth(8000);
+   this.cameras.main.removeBounds().setZoom(COMBAT_ZOOM).startFollow(this.player.body.center,false,1,1);this.cameras.main.shake=()=>this.cameras.main;
+   this.art.makeOverview(true);this.createOverview();this.createPanel();
+   this.walkReview=new FullPortWalkReview(this);
+   this.input.keyboard.on('keydown-M',()=>this.toggleOverview());this.input.keyboard.on('keydown-R',()=>{if(!this.exporting)this.scene.restart();});
+   this.input.keyboard.on('keydown-ESC',()=>{if(!this.exporting)this.overviewOpen?this.toggleOverview():this.scene.start('MenuScene');});
+   const uiRoots=[this.hud,this.overview,this.miniMap,this.miniMarker,this.encounter.banner];this.uiCamera=this.cameras.add(0,0,this.scale.width,this.scale.height);this.cameras.main.ignore(uiRoots);const seen=new WeakSet();
+   this.routeCameras=()=>{for(const o of this.children.list){if(seen.has(o))continue;seen.add(o);if(!uiRoots.includes(o))this.uiCamera.ignore(o);}};this.routeCameras();this.events.on('postupdate',this.routeCameras);
+   this.events.once('shutdown',()=>{this.panel?.remove();this.events.off('postupdate',this.routeCameras);});
+   this.ready=true;this.art.update(0);this.gotoRegion(new URLSearchParams(location.search).get('area')||'west');
+ }
+ place(actor,x,feet){
+   const b=actor.body;actor.x=x;b.updateFromGameObject();actor.x+=x-b.center.x;actor.y+=feet-b.bottom;
+   b.reset(actor.x,actor.y);b.updateFromGameObject();b.prev.copy(b.position);b.prevFrame.copy(b.position);b.autoFrame.copy(b.position);actor.setVelocity(0,0);
+   if(actor===this.player)this.ramps?.reset();
+ }
+ createCrates(){
+   this.art.parts.sprite('boxDamaged',0,0,1).destroy();
+   for(const b of this.layout.crates)this.addCargo(b.x,b.y,b.h,b.color,b);
+ }
+ addCargo(x,y,h,color,spec={}){
+   const b={x,y,h,w:585/275*h,color,id:'drop-'+this.crateSprites.length,...spec};const key=['boxBlue','boxRed','boxYellow'][b.color%3],sprite=this.art.parts.sprite(key,b.x,b.y,b.h/275,-12).setTint(0x89939c);
+     const obj=this.arena.createStaticRect('cargo '+b.id,b.x,b.y,b.w,b.h,this.solidBodies,{kind:'solid'});const values=[b.x,b.y,b.w,b.h];this.arena.solidRects.push(values);this.crateSprites.push({...b,sprite,obj,values,hp:3});
+   this.arena.sync();
+ }
+ createOverview(){
+   const {width,height,center,mini,overview:map}=this.screenLayout=portScreenLayout(this.scale.width,this.scale.height);
+   this.overview=this.add.container(0,0).setScrollFactor(0).setDepth(9000).setVisible(false);
+   this.overview.add(this.add.rectangle(center.x,center.y,width,height,0x071722,.99));this.overview.add(this.add.image(center.x,center.y,this.art.overviewTexture).setDisplaySize(map.width,map.height));
+   this.overview.add(this.add.text(28,36,'MORNINGSTAR PORT  /  新版完整地图',{fontSize:'26px',color:'#b7e2ec'}));
+   this.overview.add(this.add.text(28,78,'32768 × 8192 · 顶层断桥 / 左右巨塔 / 货物迷宫 / 巨轮船坞 / 三炮楼 / 东西地下',{fontSize:'16px',color:'#8fb0be'}));
+   this.overview.add(this.add.text(28,height-90,'M 返回角色视野 · 下方区域按钮用于巡览定位，不能作为全图通行验证',{fontSize:'17px',color:'#a9c5ce'}));
+   this.overviewMarker=this.add.circle(0,0,5,0xdafaff);this.overview.add(this.overviewMarker);
+   this.miniMap=this.add.image(mini.x,mini.y,this.art.overviewTexture).setOrigin(0).setDisplaySize(mini.width,mini.height).setScrollFactor(0).setDepth(8100).setAlpha(.85);
+   this.miniMarker=this.add.graphics().setScrollFactor(0).setDepth(8101);
+ }
+ toggleOverview(){if(this.exporting)return;this.overviewOpen=!this.overviewOpen;this.overview.visible=this.overviewOpen;this.miniMap.visible=this.miniMarker.visible=!this.overviewOpen;if(this.overviewOpen){this.physics.world.pause();this.tweens.pauseAll();const p=this.player.body.center,m=this.screenLayout.overview;this.overviewMarker.setPosition(m.x+p.x/WORLD.width*m.width,m.y+p.y/WORLD.height*m.height);}else{this.physics.world.resume();this.tweens.resumeAll();}}
+ gotoRegion(id){const r=REGIONS.find(r=>r.id===id)||REGIONS[0];if(!this.inspection)return;if(this.overviewOpen)this.toggleOverview();this.clearHeldKeys();this.playerController.directionalDash.interrupt();this.playerController.blinkAbility.interrupt();this.playerController.movement.stopClimbing?.(true);this.player.body.allowGravity=true;this.onStair=false;this.place(this.player,...r.entry);this.art.nextChunks=0;this.currentArea=r.name;}
+ clearHeldKeys(){for(const key of ['A','D','W','S','E']){const k=this.input.keyboard.addKey(key);k.isDown=false;k.isUp=true;}this.panel?.querySelectorAll('[aria-pressed]').forEach(b=>{b.setAttribute('aria-pressed','false');b.textContent=b.textContent.replace(/^停止/,'');});if(this.facilities)this.facilities.qte=null;this.controlsLocked=false;}
+ createPanel(){
+   const p=document.createElement('aside');this.panel=p;p.style.cssText='position:fixed;z-index:9000;left:8px;bottom:8px;box-sizing:border-box;width:max-content;max-width:min(1040px,calc(100vw - 16px));max-height:42vh;overflow:auto;background:#091e2ded;color:#b8d3da;padding:9px;font:13px sans-serif;border:1px solid #395763';
+   p.innerHTML='<b>完整地图巡览</b> <button data-map>查看全图</button> <button data-combat>进入战斗</button><div data-areas></div><div data-move></div><output aria-label="全图状态" style="display:block;white-space:pre-line"></output>';
+   const capture=document.createElement('button');capture.textContent='导出实机完整图';capture.onclick=()=>captureFullPort(this);p.querySelector('[data-map]').after(capture);
+   const fixed=document.createElement('button');fixed.textContent='导出八个固定机位';fixed.onclick=()=>captureFullPort(this,{fixedViews:true});capture.after(fixed);
+   const sample=document.createElement('button');sample.textContent='导出 Cargo—左塔首层一屏';sample.onclick=()=>captureFullPort(this,CARGO_WEST_SLICE);capture.after(sample);
+   for(const r of REGIONS){const b=document.createElement('button');b.textContent=r.name;b.onclick=()=>this.gotoRegion(r.id);p.querySelector('[data-areas]').append(b);}
+   const anchors=document.createElement('div');p.append(anchors);
+   for(const [label,x,y] of [['主机舱',17190,6432],['保险按钮',19500,6432],['左塔楼梯',1120,6272],['G 电梯',1030,6272],['炮台 A',23236,2816],['B1 仪表',10624,7040],['右塔电梯',32200,6272],['吊爪 C1',6420,4130]]){const b=document.createElement('button');b.textContent='巡览：'+label;b.onclick=()=>{if(!this.inspection)return;if(this.overviewOpen)this.toggleOverview();this.clearHeldKeys();this.playerController.directionalDash.interrupt();this.playerController.blinkAbility.interrupt();this.player.body.allowGravity=true;const c=label==='吊爪 C1'?this.facilities.cranes[0]:null;this.place(this.player,c?c.x+272:x,c?c.cy+20:y);this.art.nextChunks=0;this.currentArea=label;};anchors.append(b);}
+   for(const [label,key] of [['左行','A'],['右行','D'],['下穿斜坡','S'],['互动','E']]){const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed','false');b.onclick=()=>{const held=b.getAttribute('aria-pressed')!=='true',k=this.input.keyboard.addKey(key);k.isDown=held;k.isUp=!held;b.setAttribute('aria-pressed',String(held));b.textContent=held?'停止'+label:label;if(key==='E'&&held)this.encounter.dropCargo();};p.querySelector('[data-move]').append(b);}
+   p.querySelector('[data-map]').onclick=()=>this.toggleOverview();p.querySelector('[data-combat]').onclick=e=>{this.inspection=!this.inspection;e.target.textContent=this.inspection?'进入战斗':'返回巡览';if(this.inspection)this.encounter.pressure.cancel('inspection');};
+   if(this.encounter.traceCombat){
+     const details=document.createElement('details'),summary=document.createElement('summary'),output=document.createElement('pre');
+     summary.textContent='战斗记录（只读）';output.setAttribute('aria-label','战斗记录');output.style.cssText='max-height:160px;overflow:auto;font-size:11px';
+     details.append(summary,output);p.append(details);this.encounter.combatOutput=output;
+     const cameraStatus=document.createElement('output');cameraStatus.setAttribute('aria-label','镜头状态');cameraStatus.style.display='block';details.append(cameraStatus);
+     const inspectCamera=()=>{if(this.exporting)return;const c=this.cameras.main,v=c.worldView,b=this.player.body.center;const state={canvas:[this.scale.width,this.scale.height],zoom:c.zoom,world:[v.width,v.height],playerScreen:[(b.x-v.x)*c.zoom,(b.y-v.y)*c.zoom],bossInView:this.canBossAttack(),overview:this.overviewOpen};cameraStatus.dataset.camera=JSON.stringify(state);cameraStatus.textContent=`画布 ${state.canvas.join(' × ')} · 世界视野 ${state.world.map(Math.round).join(' × ')} · 玩家中心 ${state.playerScreen.map(Math.round).join(', ')} · Boss ${state.bossInView?'完整入镜':'未完整入镜'}`;};
+     this.game.events.on('postrender',inspectCamera);this.events.once('shutdown',()=>this.game.events.off('postrender',inspectCamera));
+     const jump=document.createElement('button');jump.textContent='跳跃（空格）';jump.onclick=()=>this.playerController.inputBuffer.push('jump',{},140);p.querySelector('[data-move]').append(jump);
+   }
+   document.body.append(p);
+ }
+ canBossAttack(){const c=this.cameras.main;return !this.overviewOpen&&bossInsideCombatView(this.boss.body,centeredCombatView(this.player.body.center.x,this.player.body.center.y,c.width,c.height,c.zoom));}
+ isSolidAtWorld(x,y){return this.arena.allRects.some(([a,b,w,h])=>x>=a&&x<=a+w&&y>=b&&y<=b+h);}
+ localCurrentTerrain(x,y){return this.arena.allRects.filter(([a,b,w,h])=>a<x+1500&&a+w>x-1500&&b<y+1500&&b+h>y-1500).map(([a,b,w,h])=>{const l=Math.max(a,x-1500),t=Math.max(b,y-1500);return [l,t,Math.min(a+w,x+1500)-l,Math.min(b+h,y+1500)-t];});}
+ isBlockingSolidAtWorld(...args){return this.arena.isBlockingSolidAtWorld(...args);}
+ isPlayerAreaEmptyAt(...args){return this.arena.isPlayerAreaEmptyAt(...args);}
+ isPlayerInLadderZone(){return false;}
+ updateStairs(){
+   // RampTraversal resolves ordinary A/D movement during the physics step.
+ }
+ update(time,delta){
+   if(!this.ready||this.overviewOpen||this.exporting)return;this.walkReview?.update();this.playerController.update(time,delta);this.encounter.update(delta);this.facilities?.update(delta);this.art.update(time);
+   const p=this.player.body,region=REGIONS.find(r=>p.center.x>=r.bounds[0]&&p.center.x<=r.bounds[0]+r.bounds[2]&&p.center.y>=r.bounds[1]&&p.center.y<=r.bounds[1]+r.bounds[3]);
+   this.hud.setText([`MORNINGSTAR PORT · ${region?.name||'港口'} · ${this.inspection?'巡览 / Boss 待机':'战斗'}`,`生命 ${this.encounter.hp}/6 · Boss ${Math.ceil(this.encounter.bossHp)}/120`,'A/D 移动 · 空格二段跳 · 双击方向 Dash · Q 闪现','A/D 自然上下坡 · S 下穿 · E 互动 · F 格挡 · M 全图 · R 重试',this.encounter.clock<this.encounter.messageUntil?this.encounter.message:this.facilities?.prompt||'']);
+   this.panel.querySelector('output').textContent=`玩家 ${Math.round(p.center.x)}, ${Math.round(p.bottom)} · ${this.currentArea||region?.name||''} · 货箱 ${this.crateSprites.filter(b=>b.hp>0).length} · 风机 ${this.art.fans.length}\n${this.facilities?.status||'新版全图结构 / 设施接入中'}`;
+   const m=this.screenLayout.mini,k=m.width/WORLD.width,v=centeredCombatView(p.center.x,p.center.y,this.scale.width,this.scale.height,this.cameras.main.zoom);
+   const x=Math.max(0,v.x),y=Math.max(0,v.y),right=Math.min(WORLD.width,v.x+v.width),bottom=Math.min(WORLD.height,v.y+v.height);
+   this.miniMarker.clear().lineStyle(1,0x99dadd).strokeRect(m.x+x*k,m.y+y*k,Math.max(0,right-x)*k,Math.max(0,bottom-y)*k).fillStyle(0xffffff).fillCircle(m.x+p.center.x*k,m.y+p.center.y*k,3);
+ }
+}

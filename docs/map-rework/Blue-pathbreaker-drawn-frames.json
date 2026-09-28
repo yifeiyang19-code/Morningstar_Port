@@ -1,0 +1,56 @@
+{
+  "method": "Individually authored pixel contours; no rotations, scaling, repeated connector strips or interpolated poses",
+  "pixelClusterSize": 2,
+  "frameCount": 11,
+  "frameSize": 128,
+  "tips": [
+    [
+      68,
+      51
+    ],
+    [
+      72,
+      51
+    ],
+    [
+      79,
+      51
+    ],
+    [
+      74,
+      63
+    ],
+    [
+      66,
+      74
+    ],
+    [
+      60,
+      79
+    ],
+    [
+      61,
+      78
+    ],
+    [
+      59,
+      79
+    ],
+    [
+      70,
+      67
+    ],
+    [
+      72,
+      53
+    ],
+    [
+      68,
+      51
+    ]
+  ],
+  "originalPaletteOnly": true,
+  "stationaryBodyOriginal": true,
+  "minimumArmGroundClearancePixels": 12,
+  "output": "assets\\images\\rework\\blue_pathbreaker_drawn_frames_v5.png"
+}

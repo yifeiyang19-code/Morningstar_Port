@@ -1,0 +1,20 @@
+{
+  "status": "pass",
+  "page": "http://127.0.0.1:8000/docs/map-rework/Left-tower-playable.html?v=tower-polish-7",
+  "scope": "Browser UI checks via public review starts; separate from uninterrupted model route validation",
+  "observed": [
+    "B1 unpowered: local 120-unit light around the player, dark corridor",
+    "Completed six B1 gauge rounds by reading the visible gauge and clicking left/right; turret 3 powered at 14.0s and B1 stair opened",
+    "Completed six B2 gauge rounds through the visible UI; B1 lighting changed to ON",
+    "S from the new 2F stair reported release and player landed on 2F",
+    "Cargo review start is on top of a cargo box; native container proportions and readable front deck",
+    "No browser console errors at final inspection"
+  ],
+  "screenshots": [
+    "Left-tower-stairs-v7.png",
+    "Left-tower-cargo-v7.png",
+    "Left-tower-gauge-v7.png",
+    "Left-tower-B1-dark-v7.png",
+    "Left-tower-B1-lit-v7.png"
+  ]
+}

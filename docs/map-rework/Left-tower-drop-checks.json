@@ -1,0 +1,100 @@
+{
+  "status": "pass",
+  "scope": "S drop-through: stairs and eligible one-way decks only",
+  "stairs": [
+    {
+      "stair": "U3-short-stair",
+      "startY": 7680,
+      "landedY": 7808,
+      "surface": "B2-main"
+    },
+    {
+      "stair": "B2-B1",
+      "startY": 7424,
+      "landedY": 7808,
+      "surface": "B2-main"
+    },
+    {
+      "stair": "G-turn",
+      "startY": 6096,
+      "landedY": 6272,
+      "surface": "floor-G"
+    },
+    {
+      "stair": "G-1F",
+      "startY": 5744,
+      "landedY": 6056.888888888889,
+      "surface": "G-turn"
+    },
+    {
+      "stair": "1F-turn",
+      "startY": 5392,
+      "landedY": 5568,
+      "surface": "floor-1F"
+    },
+    {
+      "stair": "1F-2F",
+      "startY": 5040,
+      "landedY": 5352.888888888889,
+      "surface": "1F-turn"
+    },
+    {
+      "stair": "2F-turn",
+      "startY": 4672,
+      "landedY": 4864,
+      "surface": "floor-2F"
+    },
+    {
+      "stair": "2F-3F",
+      "startY": 4288,
+      "landedY": 4629.333333333333,
+      "surface": "2F-turn"
+    },
+    {
+      "stair": "3F-turn",
+      "startY": 3904,
+      "landedY": 4096,
+      "surface": "floor-3F"
+    },
+    {
+      "stair": "3F-4F",
+      "startY": 3520,
+      "landedY": 3861.3333333333335,
+      "surface": "3F-turn"
+    },
+    {
+      "stair": "4F-turn",
+      "startY": 3136,
+      "landedY": 3328,
+      "surface": "floor-4F"
+    },
+    {
+      "stair": "4F-5F",
+      "startY": 2752,
+      "landedY": 3093.3333333333335,
+      "surface": "4F-turn"
+    },
+    {
+      "stair": "B1-G-lower",
+      "startY": 6848,
+      "landedY": 7040,
+      "surface": "B1-main"
+    },
+    {
+      "stair": "B1-G-upper",
+      "startY": 6464,
+      "landedY": 6848,
+      "surface": "B1-G-lower"
+    }
+  ],
+  "additional": [
+    "single stationary S",
+    "press-release repeat",
+    "held S does not cascade",
+    "lower collisions restored",
+    "sealed G/B1 and shaft safety cover preserved",
+    "B2 foundation preserved",
+    "repair/QTE input locks",
+    "retry clears transient state"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "checks": [
+    {
+      "facing": 1,
+      "locked": 1,
+      "count": 10,
+      "allBehind": true
+    },
+    {
+      "facing": -1,
+      "locked": -1,
+      "count": 10,
+      "allBehind": true
+    }
+  ],
+  "video": {
+    "duration": 7.538,
+    "width": 1280,
+    "height": 720,
+    "error": null
+  }
+}

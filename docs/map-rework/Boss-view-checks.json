@@ -1,0 +1,20 @@
+{
+  "status": "pass",
+  "scope": "Shared camera geometry, tower simulation and P3–P7 attack entry/scheduler paths with controlled fixtures; browser visuals checked separately",
+  "zoom": 0.48,
+  "referenceViewport": {
+    "width": 1920,
+    "height": 1080,
+    "worldWidth": 4000,
+    "worldHeight": 2250
+  },
+  "checks": [
+    "Centered viewport; full body required; clipped edge/top and invalid view rejected",
+    "1920/.48 matches 1280/.32 world extent; all four edges enforce exactly 24 canvas pixels",
+    "Tower: no offscreen start, pursuit continues, windup/charge cancelled, fresh warning on return, resize rechecks",
+    "P7 inheritance: offscreen learned decisions, structural breach and pulse blocked/cancelled; traversal still executes",
+    "Rush/gravity cannot start offscreen; an active rush is stopped",
+    "Released missiles keep moving to expiry; no new emissions offscreen or on re-entry",
+    "Released current keep moving to expiry; no new emissions offscreen or on re-entry"
+  ]
+}

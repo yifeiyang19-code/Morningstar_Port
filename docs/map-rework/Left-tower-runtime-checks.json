@@ -1,0 +1,21 @@
+{
+  "status": "pass",
+  "checks": [
+    "Only E0 remains; 16-second repair locks movement, preserves interruption and rejects remote progress; E0 powers Cargo access and roof lift",
+    "Cargo G↔B2 requires E0; continuous ladder descent, B2 west exit, return climb and G east exit; neither underground floor is a lift stop",
+    "All G→5F stairs ascend through actual movement; B2→B1 remains; first B success opens a physical G hatch and two flights with verified up/down travel",
+    "A/B six-round gauges preserve progress; A restores lighting only; all three B random outcomes activate exactly one full turret; 14 seconds of firing drains it; B can recharge it without re-locking the stair",
+    "Physical empty-car calling; automatic instant G→1F→5F and other-floor→1F; exit latch prevents loops; G-gated 5F↔T instant lift; actual boarding and exit motion tested",
+    "Push, pull, multi-level stack carrying, support destruction, explosive Boss damage/stun, all container texture aspect ratios preserved",
+    "Falling crates damage either actor and retain real landed collision without entombing them; turret rounds damage Boss and are blocked by geometry",
+    "Existing destructible shuttle still carries, drops and redeploys",
+    "Boss follows the underground return across structure, cannot attack while quantum phasing, and gives a fresh warning on arrival"
+  ],
+  "scope": "West Tower / Cargo playable sample with connected Defense battery; not merged into P7",
+  "world": {
+    "width": 8704,
+    "height": 8128,
+    "towerLeft": 160,
+    "towerRight": 3232
+  }
+}

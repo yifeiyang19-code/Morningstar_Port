@@ -1,0 +1,234 @@
+{
+  "geometryUnchanged": true,
+  "sourceMapHashVerified": true,
+  "screenshots": [
+    {
+      "name": "entry",
+      "x": 624,
+      "feet": 768
+    },
+    {
+      "name": "dock",
+      "x": 6784,
+      "feet": 3072
+    },
+    {
+      "name": "underport",
+      "x": 4984,
+      "feet": 3552
+    },
+    {
+      "name": "defense",
+      "x": 10064,
+      "feet": 3072
+    },
+    {
+      "name": "east",
+      "x": 11104,
+      "feet": 768
+    },
+    {
+      "name": "bridge",
+      "x": 2656,
+      "feet": 768
+    },
+    {
+      "name": "core",
+      "x": 7950,
+      "feet": 4352
+    },
+    {
+      "name": "cargo-east",
+      "x": 4300,
+      "feet": 2880
+    }
+  ],
+  "final": {
+    "near": "lift_ride",
+    "power": "utility",
+    "lift": 4221.02699999999,
+    "bridge": true,
+    "spans": 4,
+    "gate": false,
+    "lights": false,
+    "pump": false,
+    "beacons": {
+      "entry": false,
+      "east": false
+    },
+    "readout": false,
+    "clock": 8079.296666666651,
+    "hp": 6,
+    "shots": 0,
+    "turrets": [
+      {
+        "state": "destroyed",
+        "disabled": true
+      },
+      {
+        "state": "cooldown",
+        "disabled": false
+      }
+    ],
+    "logs": [
+      {
+        "at": 2663,
+        "kind": "p7-port-control",
+        "control": "dock",
+        "value": false
+      },
+      {
+        "at": 2930,
+        "kind": "p7-port-control",
+        "control": "pump",
+        "value": false
+      },
+      {
+        "at": 3197,
+        "kind": "p7-port-control",
+        "control": "entry",
+        "value": false
+      },
+      {
+        "at": 3480,
+        "kind": "p7-port-control",
+        "control": "east",
+        "value": false
+      },
+      {
+        "at": 3730,
+        "kind": "p7-port-control",
+        "control": "defense",
+        "value": "diagnostics"
+      },
+      {
+        "at": 4063,
+        "kind": "power-routed",
+        "power": "defense"
+      },
+      {
+        "at": 4146,
+        "kind": "power-routed",
+        "power": "utility"
+      },
+      {
+        "at": 4413,
+        "kind": "bridge-changed",
+        "extended": true
+      },
+      {
+        "at": 4463,
+        "kind": "structure-hit",
+        "target": "bridge",
+        "state": "damaged",
+        "hp": 1
+      },
+      {
+        "at": 4563,
+        "kind": "structure-hit",
+        "target": "bridge",
+        "state": "destroyed",
+        "hp": 0
+      },
+      {
+        "at": 4796,
+        "kind": "power-routed",
+        "power": "defense"
+      },
+      {
+        "at": 5096,
+        "kind": "turret-armed",
+        "id": 252,
+        "angle": -0.28443398967662636
+      },
+      {
+        "at": 6013,
+        "kind": "turret-fired",
+        "id": 252
+      },
+      {
+        "at": 6163,
+        "kind": "structure-hit",
+        "target": "battery",
+        "state": "damaged",
+        "hp": 1
+      },
+      {
+        "at": 6396,
+        "kind": "structure-hit",
+        "target": "battery",
+        "state": "destroyed",
+        "hp": 0
+      },
+      {
+        "at": 6729,
+        "kind": "power-routed",
+        "power": "utility"
+      },
+      {
+        "at": 6979,
+        "kind": "gate-changed",
+        "closed": true
+      },
+      {
+        "at": 7046,
+        "kind": "structure-hit",
+        "target": "door",
+        "state": "damaged",
+        "hp": 1
+      },
+      {
+        "at": 7046,
+        "kind": "structure-hit",
+        "target": "door",
+        "state": "destroyed",
+        "hp": 0
+      },
+      {
+        "at": 7146,
+        "kind": "shell-blocked"
+      },
+      {
+        "at": 7279,
+        "kind": "lift-called",
+        "target": 4320
+      },
+      {
+        "at": 7546,
+        "kind": "lift-called",
+        "target": 3040
+      }
+    ]
+  },
+  "reset": {
+    "near": "cargo",
+    "power": "utility",
+    "lift": 4320,
+    "bridge": false,
+    "spans": 0,
+    "gate": false,
+    "lights": true,
+    "pump": true,
+    "beacons": {
+      "entry": true,
+      "east": true
+    },
+    "readout": false,
+    "clock": 183.09999999999997,
+    "hp": 6,
+    "shots": 0,
+    "turrets": [
+      {
+        "state": "ready",
+        "disabled": false
+      },
+      {
+        "state": "ready",
+        "disabled": false
+      }
+    ],
+    "logs": []
+  },
+  "errors": [],
+  "scope": "Position fixtures + real E input across all new controls and existing power/bridge/door/lift/turrets; damage fixtures verify visuals. Not P6 combat balance or a continuous full-map traversal."
+}

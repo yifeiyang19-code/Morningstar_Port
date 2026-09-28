@@ -1,0 +1,170 @@
+[
+  {
+    "step": "spawn",
+    "state": {
+      "canvas": [
+        1920,
+        1080
+      ],
+      "zoom": 0.48,
+      "world": [
+        4000,
+        2250
+      ],
+      "playerScreen": [
+        960,
+        540
+      ],
+      "bossInView": true,
+      "overview": false
+    },
+    "player": "玩家 2210, 6272 · 左塔 · 货箱 66 · 风机 5\nG 关闭 / E 开启 · B2 离线 · B1 离线 · 主机 0% · A:off / B:off / C:off\n电梯 west:5F / crown:5F / east:B2"
+  },
+  {
+    "step": "walk-left",
+    "state": {
+      "canvas": [
+        1920,
+        1080
+      ],
+      "zoom": 0.48,
+      "world": [
+        4000,
+        2250
+      ],
+      "playerScreen": [
+        960.479999999999,
+        540
+      ],
+      "bossInView": false,
+      "overview": false
+    },
+    "player": "玩家 1957, 6272 · 左塔 · 货箱 66 · 风机 5\nG 关闭 / E 开启 · B2 离线 · B1 离线 · 主机 0% · A:off / B:off / C:off\n电梯 west:5F / crown:5F / east:B2"
+  },
+  {
+    "step": "jump",
+    "state": {
+      "canvas": [
+        1920,
+        1080
+      ],
+      "zoom": 0.48,
+      "world": [
+        4000,
+        2250
+      ],
+      "playerScreen": [
+        960.1599999999991,
+        540
+      ],
+      "bossInView": false,
+      "overview": false
+    },
+    "player": "玩家 1950, 6261 · 左塔 · 货箱 66 · 风机 5\nG 关闭 / E 开启 · B2 离线 · B1 离线 · 主机 0% · A:off / B:off / C:off\n电梯 west:5F / crown:5F / east:B2"
+  },
+  {
+    "step": "overview-1920",
+    "state": {
+      "canvas": [
+        1920,
+        1080
+      ],
+      "zoom": 0.48,
+      "world": [
+        4000,
+        2250
+      ],
+      "playerScreen": [
+        960.1599999999991,
+        540
+      ],
+      "bossInView": false,
+      "overview": true
+    }
+  },
+  {
+    "step": "CSS-1920",
+    "canvas": {
+      "display": [
+        1920,
+        1080
+      ],
+      "internal": [
+        1920,
+        1080
+      ]
+    }
+  },
+  {
+    "step": "CSS-1280",
+    "scene": "TrainingScene",
+    "canvas": {
+      "display": [
+        1280,
+        720
+      ],
+      "internal": [
+        1920,
+        1080
+      ]
+    }
+  },
+  {
+    "step": "capture-restores-overview",
+    "state": {
+      "canvas": [
+        1920,
+        1080
+      ],
+      "zoom": 0.48,
+      "world": [
+        4000,
+        2250
+      ],
+      "playerScreen": [
+        960,
+        540
+      ],
+      "bossInView": false,
+      "overview": true
+    }
+  },
+  {
+    "step": "walk-after-capture",
+    "state": {
+      "canvas": [
+        1920,
+        1080
+      ],
+      "zoom": 0.48,
+      "world": [
+        4000,
+        2250
+      ],
+      "playerScreen": [
+        960.1600000000025,
+        540
+      ],
+      "bossInView": true,
+      "overview": false
+    },
+    "player": "玩家 2425, 6272 · 左塔 · 货箱 66 · 风机 5\nG 关闭 / E 开启 · B2 离线 · B1 离线 · 主机 0% · A:off / B:off / C:off\n电梯 west:5F / crown:5F / east:B2"
+  },
+  {
+    "step": "narrow-window-centered",
+    "canvas": {
+      "height": 527.25,
+      "internal": [
+        1920,
+        1080
+      ],
+      "width": 937.3333740234376,
+      "x": 0,
+      "y": 172
+    },
+    "window": {
+      "height": 871,
+      "width": 937
+    }
+  }
+]

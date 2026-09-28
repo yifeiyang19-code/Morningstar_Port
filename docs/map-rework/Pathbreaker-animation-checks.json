@@ -1,0 +1,18 @@
+{
+  "pausedFrame": 6,
+  "interrupt": {
+    "body": [
+      117,
+      175.5
+    ],
+    "visible": true,
+    "overlay": false,
+    "objects": 0
+  },
+  "video": {
+    "duration": 6.047,
+    "width": 1280,
+    "height": 720,
+    "error": null
+  }
+}

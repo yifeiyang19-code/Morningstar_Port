@@ -1,0 +1,34 @@
+{
+  "date": "2026-09-27",
+  "scope": "preproduction asset review and turret rig; no gameplay completion claimed",
+  "assets": {
+    "ownedPacks": 7,
+    "ownedPngFiles": 636,
+    "trialAtlases": 6,
+    "partRecords": 34,
+    "rectanglesWithinBounds": true
+  },
+  "geometry": [
+    "All three Defense gun decks are above Cargo/Dock cranes",
+    "Reserved highest gun sweep to lowest Defense bridge member >=1264",
+    "Turret pivot invariant at -8,0,18,55 degrees in both directions",
+    "Recoil displacement follows barrel axis and returns to zero after 1.2 seconds",
+    "Muzzle remains inside demo canvas at angle limits"
+  ],
+  "browser": [
+    "Turret 55 degrees facing left at full recoil visually inspected",
+    "Turret -8 degrees, recoil playback, exploded and restored assembly checked",
+    "Recoil returned to 0%",
+    "Six turret component cards present",
+    "Elevator opening and staircase assembly visually inspected",
+    "Defense v5 height revision displayed"
+  ],
+  "consoleErrors": [],
+  "knownLimitations": [
+    "Concept stairs still need landing seam correction against structural drawing",
+    "Assembly demo omits stair handrail until the separate rail is aligned",
+    "Turret left/right change is mirrored side pose, not full yaw animation",
+    "Turret support and piston attachment are first-pass source cutouts",
+    "No movement, collision, power or combat acceptance"
+  ]
+}

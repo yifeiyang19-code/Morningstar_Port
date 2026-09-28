@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>原机体 · 攻击动作对照</title>
+<style>
+body{background:#111a23;color:#e4edf5;font:16px system-ui;margin:32px auto;max-width:1160px;padding:0 24px}h1{font-size:26px}p{color:#acbfcd;line-height:1.7}button,select{background:#253848;color:#e4edf5;border:1px solid #597183;border-radius:6px;padding:9px 16px;margin:0 10px 12px 0}canvas{width:100%;image-rendering:pixelated;background:#1c2833;border:1px solid #3c5060}label{margin-right:20px}.note{font-size:14px}input{width:220px;vertical-align:middle}
+</style>
+<h1>原机体 · 攻击动作对照</h1>
+<p><a href="Slaughter-full-combo.html" style="color:#92f2d0">观看完整十连斩录像：正常速度 / 慢放</a></p>
+<p>紫：蓄势横扫。绿：蓄势前推重击。原机体像素拆分后转动，修补遮挡处；不增加装甲或武器。左侧原图与右侧新动作使用相同像素倍率。</p>
+<button id="play">暂停</button><label>播放速度 <select id="speed"><option value="1">实战速度</option><option value="0.3" selected>慢速检查</option></select></label><label>逐帧 <input id="frame" type="range" min="0" max="7" value="0"></label><span id="pose"></span>
+<canvas id="view" width="1120" height="620"></canvas>
+<p class="note">下方是完整 8 帧。第 0、7 帧与原始待机帧逐像素相同；中间帧只改变部件位置与关节角度。原图仍保留在 assets/images/brothers。实战额外斩击特效没有烘焙进机体。</p>
+<canvas id="strip" width="1120" height="320"></canvas>
+<script>
+const names=['purple','green'],assets={},labels=['原姿态','蓄势 1','蓄势 2','起手','命中','随动','收势','回到原姿态'];
+const ctx=view.getContext('2d'),sc=strip.getContext('2d');ctx.imageSmoothingEnabled=sc.imageSmoothingEnabled=false;
+let running=true,elapsed=0,last=performance.now(),current=0;
+play.onclick=()=>{running=!running;play.textContent=running?'暂停':'播放';};
+frame.oninput=()=>{running=false;play.textContent='播放';current=Number(frame.value);render();};
+function text(c,t,x,y,color='#acc2d0'){c.fillStyle=color;c.font='16px system-ui';c.fillText(t,x,y);}
+function render(){
+ ctx.clearRect(0,0,1120,620);text(ctx,'原图 · 待机',90,28);text(ctx,'原像素 · 新攻击',500,28);text(ctx,'部件身份保留',865,28);
+ names.forEach((n,i)=>{let y=52+i*276;ctx.drawImage(assets[n+'Idle'],0,0,96,96,80,y,240,240);ctx.drawImage(assets[n],current*128,0,128,128,438,y-40,320,320);
+ text(ctx,i?'绿 · 方形前臂武器':'紫 · 细长原武器',810,y+75);text(ctx,i?'圆肩甲 / 背部构件':'尖角头部 / 圆肩部件',810,y+108);text(ctx,'保留原比例与原配色',810,y+141);});
+ pose.textContent=`${current} / 7 · ${labels[current]}`;frame.value=current;
+ sc.clearRect(0,0,1120,320);names.forEach((n,row)=>{for(let i=0;i<8;i++){sc.drawImage(assets[n],i*128,0,128,128,i*140,row*160+22,140,140);text(sc,`${i} ${labels[i]}`,i*140+4,row*160+17,i===current?'#92f2d0':'#acc2d0');}});
+}
+Promise.all(names.flatMap(n=>[[n,`../../assets/images/rework/${n}_melee_original_pixels_v1.png`],[n+'Idle',`../../assets/images/brothers/${n}_idle.png`]]).map(([key,url])=>new Promise((resolve,reject)=>{let im=new Image();im.onload=()=>{assets[key]=im;resolve();};im.onerror=reject;im.src=url;}))).then(()=>{render();function tick(now){if(running){elapsed+=(now-last)*Number(speed.value);const t=elapsed%760;current=t<220?Math.min(2,Math.floor(t/74)):t<310?3+Math.min(2,Math.floor((t-220)/30)):t<385?6:7;render();}last=now;requestAnimationFrame(tick);}requestAnimationFrame(tick);});
+</script></html>

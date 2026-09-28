@@ -1,0 +1,51 @@
+{
+  "world": [
+    12288,
+    4480
+  ],
+  "groundToBridge": 2304,
+  "results": [
+    {
+      "name": "ENTRY TOWER ASCENT 1",
+      "landing": {
+        "x": 806.0000000000002,
+        "y": 2608,
+        "climb": false
+      }
+    },
+    {
+      "name": "ENTRY TOWER ASCENT 2",
+      "landing": {
+        "x": 1217.666666666667,
+        "y": 2152,
+        "climb": false
+      }
+    },
+    {
+      "name": "ENTRY TOWER ASCENT 3",
+      "landing": {
+        "x": 793.3333333333345,
+        "y": 1688,
+        "climb": false
+      }
+    },
+    {
+      "name": "ENTRY TOWER ASCENT 4",
+      "landing": {
+        "x": 1217.6666666666679,
+        "y": 1232,
+        "climb": false
+      }
+    },
+    {
+      "name": "ENTRY TOWER ASCENT 5",
+      "landing": {
+        "x": 787.000000000002,
+        "y": 768,
+        "climb": false
+      }
+    }
+  ],
+  "errors": [],
+  "scope": "Continuous left-tower ascent using keyboard; no teleport, Blink or cooldown override"
+}

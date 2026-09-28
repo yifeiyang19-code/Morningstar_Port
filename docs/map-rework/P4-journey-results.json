@@ -1,0 +1,730 @@
+{
+  "results": [
+    {
+      "target": 3712,
+      "x": 3725.666666666701,
+      "y": 3072,
+      "hp": 6
+    },
+    {
+      "target": 5696,
+      "x": 5714.333333333271,
+      "y": 4352,
+      "hp": 6
+    },
+    {
+      "target": 6064,
+      "x": 6081.666666666587,
+      "y": 4352,
+      "hp": 6
+    },
+    {
+      "target": 8256,
+      "x": 8266.999999999995,
+      "y": 2631.833333333336,
+      "hp": 6
+    }
+  ],
+  "final": {
+    "x": 8266.999999999995,
+    "y": 2728,
+    "hp": 5,
+    "bossHp": 0,
+    "clock": 74604.2600000003,
+    "action": null,
+    "power": "defense",
+    "lift": 3040,
+    "near": "Battery A",
+    "result": "victory",
+    "logs": [
+      {
+        "at": 2813,
+        "kind": "pressure-warning",
+        "attack": "scare",
+        "x": 3316.000000000025,
+        "y": 3037
+      },
+      {
+        "at": 3730,
+        "kind": "pressure-active",
+        "attack": "scare"
+      },
+      {
+        "at": 4313,
+        "kind": "scare-stopped",
+        "blocked": false,
+        "x": 3410.319233518333
+      },
+      {
+        "at": 4980,
+        "kind": "pressure-ended",
+        "attack": "scare"
+      },
+      {
+        "at": 6830,
+        "kind": "arsenal-warning",
+        "attack": "missiles"
+      },
+      {
+        "at": 7946,
+        "kind": "missile-fired",
+        "index": 1
+      },
+      {
+        "at": 8030,
+        "kind": "missile-fired",
+        "index": 2
+      },
+      {
+        "at": 8113,
+        "kind": "missile-fired",
+        "index": 3
+      },
+      {
+        "at": 8196,
+        "kind": "missile-fired",
+        "index": 4
+      },
+      {
+        "at": 8279,
+        "kind": "missile-fired",
+        "index": 5
+      },
+      {
+        "at": 8363,
+        "kind": "missile-fired",
+        "index": 6
+      },
+      {
+        "at": 8446,
+        "kind": "missile-fired",
+        "index": 7
+      },
+      {
+        "at": 8529,
+        "kind": "missile-fired",
+        "index": 8
+      },
+      {
+        "at": 8613,
+        "kind": "missile-fired",
+        "index": 9
+      },
+      {
+        "at": 8696,
+        "kind": "missile-fired",
+        "index": 10
+      },
+      {
+        "at": 8796,
+        "kind": "missile-fired",
+        "index": 11
+      },
+      {
+        "at": 8879,
+        "kind": "missile-fired",
+        "index": 12
+      },
+      {
+        "at": 8963,
+        "kind": "missile-fired",
+        "index": 13
+      },
+      {
+        "at": 9046,
+        "kind": "missile-fired",
+        "index": 14
+      },
+      {
+        "at": 9129,
+        "kind": "missile-fired",
+        "index": 15
+      },
+      {
+        "at": 9213,
+        "kind": "missile-fired",
+        "index": 16
+      },
+      {
+        "at": 9296,
+        "kind": "missile-fired",
+        "index": 17
+      },
+      {
+        "at": 9379,
+        "kind": "missile-fired",
+        "index": 18
+      },
+      {
+        "at": 9379,
+        "kind": "missile-blocked"
+      },
+      {
+        "at": 9463,
+        "kind": "missile-blocked"
+      },
+      {
+        "at": 9529,
+        "kind": "missile-blocked"
+      },
+      {
+        "at": 9629,
+        "kind": "missile-blocked"
+      },
+      {
+        "at": 9713,
+        "kind": "missile-blocked"
+      },
+      {
+        "at": 9779,
+        "kind": "missile-blocked"
+      },
+      {
+        "at": 9879,
+        "kind": "missile-blocked"
+      },
+      {
+        "at": 9963,
+        "kind": "missile-blocked"
+      },
+      {
+        "at": 10029,
+        "kind": "missile-blocked"
+      },
+      {
+        "at": 10129,
+        "kind": "missile-blocked"
+      },
+      {
+        "at": 10229,
+        "kind": "missile-blocked"
+      },
+      {
+        "at": 10296,
+        "kind": "missile-blocked"
+      },
+      {
+        "at": 10396,
+        "kind": "missile-blocked"
+      },
+      {
+        "at": 10479,
+        "kind": "missile-blocked"
+      },
+      {
+        "at": 10546,
+        "kind": "missile-blocked"
+      },
+      {
+        "at": 10646,
+        "kind": "missile-blocked"
+      },
+      {
+        "at": 10729,
+        "kind": "missile-blocked"
+      },
+      {
+        "at": 10796,
+        "kind": "missile-blocked"
+      },
+      {
+        "at": 10796,
+        "kind": "arsenal-cancelled",
+        "attack": "missiles",
+        "reason": "complete"
+      },
+      {
+        "at": 10796,
+        "kind": "arsenal-ended",
+        "attack": "missiles"
+      },
+      {
+        "at": 13712,
+        "kind": "power-routed",
+        "power": "defense"
+      },
+      {
+        "at": 13779,
+        "kind": "power-routed",
+        "power": "utility"
+      },
+      {
+        "at": 16778,
+        "kind": "lift-called",
+        "target": 3040
+      },
+      {
+        "at": 17728,
+        "kind": "arsenal-warning",
+        "attack": "current"
+      },
+      {
+        "at": 17728,
+        "kind": "current-no-surface"
+      },
+      {
+        "at": 17728,
+        "kind": "arsenal-cancelled",
+        "attack": "current",
+        "reason": "complete"
+      },
+      {
+        "at": 17728,
+        "kind": "arsenal-ended",
+        "attack": "current"
+      },
+      {
+        "at": 17845,
+        "kind": "power-routed",
+        "power": "defense"
+      },
+      {
+        "at": 18395,
+        "kind": "power-routed",
+        "power": "utility"
+      },
+      {
+        "at": 19811,
+        "kind": "pressure-warning",
+        "attack": "scare",
+        "x": 6064.666666666587,
+        "y": 3827.07379999999
+      },
+      {
+        "at": 20728,
+        "kind": "pressure-active",
+        "attack": "scare"
+      },
+      {
+        "at": 21511,
+        "kind": "scare-stopped",
+        "blocked": false,
+        "x": 5929.722666325227
+      },
+      {
+        "at": 22178,
+        "kind": "pressure-ended",
+        "attack": "scare"
+      },
+      {
+        "at": 23294,
+        "kind": "pressure-warning",
+        "attack": "gravity",
+        "x": 6064.666666666587,
+        "y": 3198.2022000000234
+      },
+      {
+        "at": 24427,
+        "kind": "lift-arrived",
+        "y": 3040
+      },
+      {
+        "at": 24911,
+        "kind": "pressure-active",
+        "attack": "gravity"
+      },
+      {
+        "at": 28777,
+        "kind": "pressure-ended",
+        "attack": "gravity"
+      },
+      {
+        "at": 31343,
+        "kind": "power-routed",
+        "power": "defense"
+      },
+      {
+        "at": 36126,
+        "kind": "arsenal-warning",
+        "attack": "missiles"
+      },
+      {
+        "at": 37242,
+        "kind": "missile-fired",
+        "index": 1
+      },
+      {
+        "at": 37326,
+        "kind": "missile-fired",
+        "index": 2
+      },
+      {
+        "at": 37409,
+        "kind": "missile-fired",
+        "index": 3
+      },
+      {
+        "at": 37492,
+        "kind": "missile-fired",
+        "index": 4
+      },
+      {
+        "at": 37576,
+        "kind": "missile-fired",
+        "index": 5
+      },
+      {
+        "at": 37659,
+        "kind": "missile-fired",
+        "index": 6
+      },
+      {
+        "at": 37742,
+        "kind": "missile-fired",
+        "index": 7
+      },
+      {
+        "at": 37826,
+        "kind": "missile-fired",
+        "index": 8
+      },
+      {
+        "at": 37909,
+        "kind": "missile-fired",
+        "index": 9
+      },
+      {
+        "at": 37992,
+        "kind": "missile-fired",
+        "index": 10
+      },
+      {
+        "at": 38092,
+        "kind": "missile-fired",
+        "index": 11
+      },
+      {
+        "at": 38176,
+        "kind": "missile-fired",
+        "index": 12
+      },
+      {
+        "at": 38259,
+        "kind": "missile-fired",
+        "index": 13
+      },
+      {
+        "at": 38326,
+        "kind": "parry-attempt"
+      },
+      {
+        "at": 38342,
+        "kind": "missile-fired",
+        "index": 14
+      },
+      {
+        "at": 38426,
+        "kind": "missile-fired",
+        "index": 15
+      },
+      {
+        "at": 38459,
+        "kind": "arsenal-cancelled",
+        "attack": "missiles",
+        "reason": "parried"
+      },
+      {
+        "at": 38459,
+        "kind": "parry-success"
+      },
+      {
+        "at": 41275,
+        "kind": "arsenal-warning",
+        "attack": "current"
+      },
+      {
+        "at": 42542,
+        "kind": "current-emitted",
+        "index": 1
+      },
+      {
+        "at": 42758,
+        "kind": "current-emitted",
+        "index": 2
+      },
+      {
+        "at": 42992,
+        "kind": "current-emitted",
+        "index": 3
+      },
+      {
+        "at": 44241,
+        "kind": "current-corner",
+        "x": 7370,
+        "y": 2880.2204841996786
+      },
+      {
+        "at": 44458,
+        "kind": "current-corner",
+        "x": 7370,
+        "y": 2880.201634199678
+      },
+      {
+        "at": 44691,
+        "kind": "current-corner",
+        "x": 7370,
+        "y": 2880.203084199678
+      },
+      {
+        "at": 45575,
+        "kind": "current-corner",
+        "x": 7361.525784199678,
+        "y": 3062
+      },
+      {
+        "at": 45791,
+        "kind": "current-corner",
+        "x": 7361.517084199679,
+        "y": 3062
+      },
+      {
+        "at": 46025,
+        "kind": "current-corner",
+        "x": 7361.522884199679,
+        "y": 3062
+      },
+      {
+        "at": 49507,
+        "kind": "arsenal-cancelled",
+        "attack": "current",
+        "reason": "complete"
+      },
+      {
+        "at": 49507,
+        "kind": "arsenal-ended",
+        "attack": "current"
+      },
+      {
+        "at": 50857,
+        "kind": "pressure-warning",
+        "attack": "scare",
+        "x": 8249.999999999995,
+        "y": 2693
+      },
+      {
+        "at": 51774,
+        "kind": "pressure-active",
+        "attack": "scare"
+      },
+      {
+        "at": 52507,
+        "kind": "turret-armed",
+        "id": 251,
+        "angle": 2.921230229233146
+      },
+      {
+        "at": 52557,
+        "kind": "scare-stopped",
+        "blocked": false,
+        "x": 7961.133559705192
+      },
+      {
+        "at": 53224,
+        "kind": "pressure-ended",
+        "attack": "scare"
+      },
+      {
+        "at": 53424,
+        "kind": "turret-fired",
+        "id": 251
+      },
+      {
+        "at": 53590,
+        "kind": "turret-hit",
+        "bossHp": 9,
+        "parries": 1
+      },
+      {
+        "at": 56307,
+        "kind": "arsenal-warning",
+        "attack": "slaughter"
+      },
+      {
+        "at": 57423,
+        "kind": "slash-lock",
+        "index": 0,
+        "unit": "purple",
+        "x": 8249.999999999995
+      },
+      {
+        "at": 57590,
+        "kind": "parry-attempt"
+      },
+      {
+        "at": 57640,
+        "kind": "slash-strike",
+        "index": 0,
+        "unit": "purple"
+      },
+      {
+        "at": 57673,
+        "kind": "arsenal-cancelled",
+        "attack": "slaughter",
+        "reason": "parried"
+      },
+      {
+        "at": 57673,
+        "kind": "parry-success"
+      },
+      {
+        "at": 59556,
+        "kind": "turret-armed",
+        "id": 251,
+        "angle": -3.0872982416814803
+      },
+      {
+        "at": 60473,
+        "kind": "turret-fired",
+        "id": 251
+      },
+      {
+        "at": 60489,
+        "kind": "arsenal-warning",
+        "attack": "missiles"
+      },
+      {
+        "at": 60523,
+        "kind": "arsenal-cancelled",
+        "attack": "missiles",
+        "reason": "environment hit"
+      },
+      {
+        "at": 60523,
+        "kind": "turret-hit",
+        "bossHp": 6,
+        "parries": 2
+      },
+      {
+        "at": 63239,
+        "kind": "pressure-warning",
+        "attack": "gravity",
+        "x": 8249.999999999995,
+        "y": 2693
+      },
+      {
+        "at": 64856,
+        "kind": "pressure-active",
+        "attack": "gravity"
+      },
+      {
+        "at": 66572,
+        "kind": "turret-armed",
+        "id": 251,
+        "angle": -3.0516718645545327
+      },
+      {
+        "at": 67489,
+        "kind": "turret-fired",
+        "id": 251
+      },
+      {
+        "at": 67538,
+        "kind": "pressure-cancelled",
+        "attack": "gravity",
+        "reason": "environment hit"
+      },
+      {
+        "at": 67538,
+        "kind": "turret-hit",
+        "bossHp": 3,
+        "parries": 2
+      },
+      {
+        "at": 70255,
+        "kind": "arsenal-warning",
+        "attack": "current"
+      },
+      {
+        "at": 71521,
+        "kind": "current-emitted",
+        "index": 1
+      },
+      {
+        "at": 71738,
+        "kind": "current-emitted",
+        "index": 2
+      },
+      {
+        "at": 71971,
+        "kind": "current-emitted",
+        "index": 3
+      },
+      {
+        "at": 72038,
+        "kind": "player-hit",
+        "source": "Ground current",
+        "hp": 5
+      },
+      {
+        "at": 72488,
+        "kind": "arsenal-cancelled",
+        "attack": "current",
+        "reason": "complete"
+      },
+      {
+        "at": 72488,
+        "kind": "arsenal-ended",
+        "attack": "current"
+      },
+      {
+        "at": 73604,
+        "kind": "attack-warning",
+        "attack": "pulse",
+        "zone": {
+          "x": 8098.748013871293,
+          "y": 2593,
+          "width": 320,
+          "height": 200
+        }
+      },
+      {
+        "at": 73638,
+        "kind": "turret-armed",
+        "id": 251,
+        "angle": -3.0516718645545327
+      },
+      {
+        "at": 74354,
+        "kind": "parry-attempt"
+      },
+      {
+        "at": 74521,
+        "kind": "parry-success"
+      },
+      {
+        "at": 74554,
+        "kind": "turret-fired",
+        "id": 251
+      },
+      {
+        "at": 74604,
+        "kind": "turret-hit",
+        "bossHp": 0,
+        "parries": 3
+      },
+      {
+        "at": 74604,
+        "kind": "victory",
+        "hits": 4,
+        "parries": 3
+      }
+    ],
+    "slashThreat": false
+  },
+  "reset": {
+    "x": 2288,
+    "y": 3072,
+    "hp": 6,
+    "bossHp": 12,
+    "clock": 33.3,
+    "action": null,
+    "power": "utility",
+    "lift": 4320,
+    "near": "Cargo crane",
+    "result": null,
+    "logs": [],
+    "slashThreat": false
+  },
+  "errors": [],
+  "scope": "Continuous keyboard and mouse journey: Cargo to Underport, power routing, lift ride with power loss/recovery, Defense aiming and four shell hits to victory. No actor repositioning, forced health, or debug activation."
+}

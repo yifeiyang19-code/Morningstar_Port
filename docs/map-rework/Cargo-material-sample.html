@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cargo 07 · 可站立摆动吊爪</title>
+  <style>
+    :root{color-scheme:dark;font-family:Inter,"Segoe UI","Microsoft YaHei",sans-serif;background:#080f16;color:#d6dfe4}
+    *{box-sizing:border-box}body{margin:0}main{max-width:1800px;margin:auto;padding:28px 32px 36px}
+    header{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:22px}
+    .eyebrow{font:11px/1.8 monospace;letter-spacing:3px;color:#9aaead}h1{font-size:28px;font-weight:550;letter-spacing:1px;margin:5px 0 0}h1 span{font-size:14px;font-weight:400;color:#71848d;margin-left:16px}
+    .tools{display:flex;gap:6px;flex-wrap:wrap}button{font:12px/1.3 inherit;background:#131f2a;color:#a6b7c0;border:1px solid #2a3b46;border-radius:3px;padding:9px 13px;cursor:pointer}button:hover{color:white;border-color:#8a9c9e}button[aria-pressed=true]{background:#b8c9c7;color:#0e1d25;border-color:#b8c9c7}button.accent{color:#dbc088}
+    .stage{height:min(76vh,980px);min-height:450px;border:1px solid #2a3b46;position:relative;background:#08141e;overflow:hidden}
+    canvas{display:block;width:100%;height:100%;image-rendering:auto;outline:none;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}canvas:focus-visible{outline:2px solid #8db8bc;outline-offset:-2px}
+    .corner{position:absolute;pointer-events:none;font:10px/1.8 monospace;color:#8da1ac;letter-spacing:2px;left:20px;top:16px}.corner strong{font-weight:400;color:#c3d2d8}
+    #status{position:absolute;bottom:16px;left:20px;padding:7px 12px;background:#0a151ce6;border-left:2px solid #c9ad75;font-size:12px;color:#c4d0d5;max-width:85%;pointer-events:none}
+    #release-panel{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:min(440px,65%);padding:12px 16px;background:#091720ed;border:1px solid #967b49;color:#e1ce9e;font-size:12px;pointer-events:none}#release-progress{display:block;width:100%;height:12px;margin-top:9px;accent-color:#ddb35d}#release-progress::-webkit-progress-bar{background:#23343c}#release-progress::-webkit-progress-value{background:#ddb35d}
+    .instructions{display:flex;justify-content:space-between;gap:20px;padding:13px 0;color:#80949f;font-size:12px;border-bottom:1px solid #22313d}kbd{font:11px monospace;border:1px solid #344652;border-radius:2px;padding:2px 5px;color:#d1dce1}
+    .notes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px;margin-top:24px}.notes p{font-size:13px;color:#8195a0;line-height:1.8;margin:6px 0}.notes h2{font-size:13px;font-weight:500;margin:0;color:#b7c7cd}.number{font:11px monospace;color:#bd9c68;margin-right:10px}
+    footer{margin-top:24px;display:flex;gap:20px;font-size:11px}a{color:#899eaa;text-decoration:none}a:hover{text-decoration:underline}#error{padding:20px;color:#f1a98c;display:none}.reference{margin-top:28px}.reference summary{font-size:13px;color:#b4c7d0;cursor:pointer;padding:12px 0}.reference img{display:block;width:100%;height:auto;border:1px solid #22313d}
+    @media(max-width:850px){main{padding:18px 12px}header{align-items:flex-start;flex-direction:column;gap:14px}h1 span{display:block;margin:4px 0}.stage{min-height:370px;height:65vh}.notes{grid-template-columns:1fr;gap:18px}.instructions{flex-direction:column;gap:9px}}
+  </style>
+</head>
+<body><main>
+  <p style="padding:12px 16px;border-left:2px solid #bd9c68;background:#131f2a;color:#b7c7cd;font-size:13px;line-height:1.8">质量状态更新：此 Cargo 仅保留为暂时的机制样段。作画精度、空间密度与可玩路线尚未达到目标；后续一并重做。<a href="Production-study-v1.html">查看新部件与近景验收</a></p>
+  <header><div><div class="eyebrow">MORNINGSTAR PORT / HOIST PASS 07</div><h1>Cargo · 悬吊平台<span>大幅摆动 · 15 秒放箱</span></h1></div>
+    <nav class="tools" aria-label="样板操作">
+      <button data-view="overview" aria-pressed="true">看整体</button><button data-view="detail" aria-pressed="false">左侧箱堆</button><button data-view="right" aria-pressed="false">右侧箱堆</button><button data-view="play" aria-pressed="false">试走 · 玩家居中</button>
+      <button data-view="hoist" aria-pressed="false">吊爪近景</button><button id="ride" class="accent">吊爪试站</button>
+      <button id="edges" aria-pressed="false">可站立边缘</button><button id="drop" class="accent">放箱说明</button><button id="reset">复位</button>
+    </nav>
+  </header>
+  <div class="stage"><canvas id="cargo" tabindex="0" aria-label="Cargo 实素材样板，A D 移动，空格二段跳，鼠标滚轮缩放，拖动查看"></canvas><div class="corner"><strong>YARD 07</strong><br>STACKS / LOAD DECKS / GANTRY</div><div id="status" role="status">正在载入港口与桥梁原素材…</div><div id="release-panel" hidden><span id="release-text"></span><progress id="release-progress" max="15" value="0" aria-label="吊箱解锁进度"></progress></div><div id="error"></div></div>
+  <div class="instructions"><span><kbd>A</kbd> <kbd>D</kbd> 移动　<kbd>空格</kbd> 跳跃 / 二段跳　<kbd>E</kbd> 按住操作 15 秒 · 松开保留进度　<kbd>R</kbd> 复位</span><span>“吊爪试站”直接进入测试位置 · 滚轮缩放 / 拖动查看</span></div>
+  <section class="notes">
+    <article><h2><span class="number">01</span>厚梁在前，箱体在后</h2><p>深色承重梁与浅色顶沿建立前后关系。X 支撑退后，货箱保留细密波纹与磨损。</p></article>
+    <article><h2><span class="number">02</span>错层箱塔，短平台连接</h2><p>按照原图重新安排高低箱堆、平台断口和竖向空隙。箱堆不设梯子，保留原角色作为比例参照。</p></article>
+    <article><h2><span class="number">03</span>可以站立的悬吊平台</h2><p>吊爪大幅摆动，惯性会让玩家沿钢梁滑动，靠近边缘时可能跌落。按住 E 累积 15 秒解锁，期间无法移动或跳跃；松开后保留进度；滑出吊爪操作范围强制中断，站稳后需重新按 E。货箱释放后，空吊爪仍可站立。</p></article>
+  </section>
+  <details class="reference"><summary>展开已确认的视觉图，对照结构与层级</summary><img src="Cargo-approved-reference.png" alt="已确认的 Cargo Structure Studies 03，包含错层货箱迷宫、推箱与陷阱、吊机与落箱"></details>
+  <footer><a href="Cargo-hoist-v5.md">吊爪改动与生成记录 ↗</a><a href="Cargo-proportion-v4.md">比例修正记录 ↗</a><a href="Cargo-material-v3.md">材质打磨记录 ↗</a><a href="../../?scene=rework&map=p7">现有全图 ↗</a></footer>
+</main><script type="module" src="./cargo-material-sample.js?v=hoist-7"></script></body></html>
+

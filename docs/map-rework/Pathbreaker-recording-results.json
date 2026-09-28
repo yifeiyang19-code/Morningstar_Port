@@ -1,0 +1,28 @@
+{
+  "audio": true,
+  "frames": 340,
+  "poses": {
+    "blue": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  "maxGhosts": 0,
+  "maxSoleDrift": 0,
+  "hp": 5,
+  "emissions": 3,
+  "bossVisible": true,
+  "bossTexture": "blue_idle",
+  "objects": 0,
+  "scope": "Actual P4 renderer and ability. Recording fixture positions actors, starts the cast, frames camera, hides HUD and adds recording captions. Damage, original blue mech articulated frames, ground injection and traveling arcs run normally. No gameplay speed change.",
+  "errors": []
+}

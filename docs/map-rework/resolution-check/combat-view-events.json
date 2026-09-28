@@ -1,0 +1,473 @@
+[
+  {
+    "at": 100373,
+    "kind": "arsenal-warning",
+    "attack": "missiles",
+    "view": {
+      "inside": true,
+      "zoom": 0.48,
+      "canvas": [
+        1920,
+        1080
+      ]
+    }
+  },
+  {
+    "at": 101475,
+    "kind": "missile-fired",
+    "index": 1,
+    "view": {
+      "inside": true,
+      "zoom": 0.48,
+      "canvas": [
+        1920,
+        1080
+      ]
+    }
+  },
+  {
+    "at": 101564,
+    "kind": "missile-fired",
+    "index": 2,
+    "view": {
+      "inside": true,
+      "zoom": 0.48,
+      "canvas": [
+        1920,
+        1080
+      ]
+    }
+  },
+  {
+    "at": 101653,
+    "kind": "missile-fired",
+    "index": 3,
+    "view": {
+      "inside": true,
+      "zoom": 0.48,
+      "canvas": [
+        1920,
+        1080
+      ]
+    }
+  },
+  {
+    "at": 101742,
+    "kind": "missile-fired",
+    "index": 4,
+    "view": {
+      "inside": true,
+      "zoom": 0.48,
+      "canvas": [
+        1920,
+        1080
+      ]
+    }
+  },
+  {
+    "at": 101813,
+    "kind": "missile-fired",
+    "index": 5,
+    "view": {
+      "inside": true,
+      "zoom": 0.48,
+      "canvas": [
+        1920,
+        1080
+      ]
+    }
+  },
+  {
+    "at": 101902,
+    "kind": "missile-fired",
+    "index": 6,
+    "view": {
+      "inside": true,
+      "zoom": 0.48,
+      "canvas": [
+        1920,
+        1080
+      ]
+    }
+  },
+  {
+    "at": 101991,
+    "kind": "missile-fired",
+    "index": 7,
+    "view": {
+      "inside": true,
+      "zoom": 0.48,
+      "canvas": [
+        1920,
+        1080
+      ]
+    }
+  },
+  {
+    "at": 102079,
+    "kind": "missile-fired",
+    "index": 8,
+    "view": {
+      "inside": true,
+      "zoom": 0.48,
+      "canvas": [
+        1920,
+        1080
+      ]
+    }
+  },
+  {
+    "at": 102167,
+    "kind": "missile-fired",
+    "index": 9,
+    "view": {
+      "inside": true,
+      "zoom": 0.48,
+      "canvas": [
+        1920,
+        1080
+      ]
+    }
+  },
+  {
+    "at": 102238,
+    "kind": "missile-fired",
+    "index": 10,
+    "view": {
+      "inside": true,
+      "zoom": 0.48,
+      "canvas": [
+        1920,
+        1080
+      ]
+    }
+  },
+  {
+    "at": 102327,
+    "kind": "missile-fired",
+    "index": 11,
+    "view": {
+      "inside": true,
+      "zoom": 0.48,
+      "canvas": [
+        1920,
+        1080
+      ]
+    }
+  },
+  {
+    "at": 102416,
+    "kind": "missile-fired",
+    "index": 12,
+    "view": {
+      "inside": true,
+      "zoom": 0.48,
+      "canvas": [
+        1920,
+        1080
+      ]
+    }
+  },
+  {
+    "at": 102504,
+    "kind": "missile-fired",
+    "index": 13,
+    "view": {
+      "inside": true,
+      "zoom": 0.48,
+      "canvas": [
+        1920,
+        1080
+      ]
+    }
+  },
+  {
+    "at": 102592,
+    "kind": "missile-fired",
+    "index": 14,
+    "view": {
+      "inside": true,
+      "zoom": 0.48,
+      "canvas": [
+        1920,
+        1080
+      ]
+    }
+  },
+  {
+    "at": 102680,
+    "kind": "missile-fired",
+    "index": 15,
+    "view": {
+      "inside": true,
+      "zoom": 0.48,
+      "canvas": [
+        1920,
+        1080
+      ]
+    }
+  },
+  {
+    "at": 102680,
+    "kind": "player-hit",
+    "source": "Missile",
+    "hp": 5,
+    "view": {
+      "inside": true,
+      "zoom": 0.48,
+      "canvas": [
+        1920,
+        1080
+      ]
+    }
+  },
+  {
+    "at": 102750,
+    "kind": "missile-fired",
+    "index": 16,
+    "view": {
+      "inside": true,
+      "zoom": 0.48,
+      "canvas": [
+        1920,
+        1080
+      ]
+    }
+  },
+  {
+    "at": 102838,
+    "kind": "missile-fired",
+    "index": 17,
+    "view": {
+      "inside": true,
+      "zoom": 0.48,
+      "canvas": [
+        1920,
+        1080
+      ]
+    }
+  },
+  {
+    "at": 102925,
+    "kind": "missile-fired",
+    "index": 18,
+    "view": {
+      "inside": true,
+      "zoom": 0.48,
+      "canvas": [
+        1920,
+        1080
+      ]
+    }
+  },
+  {
+    "at": 103665,
+    "kind": "player-hit",
+    "source": "Missile",
+    "hp": 4,
+    "view": {
+      "inside": true,
+      "zoom": 0.48,
+      "canvas": [
+        1920,
+        1080
+      ]
+    }
+  },
+  {
+    "at": 104160,
+    "kind": "arsenal-cancelled",
+    "attack": "missiles",
+    "reason": "complete",
+    "view": {
+      "inside": true,
+      "zoom": 0.48,
+      "canvas": [
+        1920,
+        1080
+      ]
+    }
+  },
+  {
+    "at": 104160,
+    "kind": "arsenal-ended",
+    "attack": "missiles",
+    "view": {
+      "inside": true,
+      "zoom": 0.48,
+      "canvas": [
+        1920,
+        1080
+      ]
+    }
+  },
+  {
+    "at": 105275,
+    "kind": "arsenal-warning",
+    "attack": "slaughter",
+    "view": {
+      "inside": true,
+      "zoom": 0.48,
+      "canvas": [
+        1920,
+        1080
+      ]
+    }
+  },
+  {
+    "at": 106376,
+    "kind": "slash-lock",
+    "index": 0,
+    "unit": "purple",
+    "x": 1659.0000000000016,
+    "sx": 1829.0000000000016,
+    "ex": 1559.0000000000016,
+    "dir": -1,
+    "view": {
+      "inside": true,
+      "zoom": 0.48,
+      "canvas": [
+        1920,
+        1080
+      ]
+    }
+  },
+  {
+    "at": 106608,
+    "kind": "slash-strike",
+    "index": 0,
+    "unit": "purple",
+    "view": {
+      "inside": true,
+      "zoom": 0.48,
+      "canvas": [
+        1920,
+        1080
+      ]
+    }
+  },
+  {
+    "at": 106643,
+    "kind": "player-hit",
+    "source": "Slaughter",
+    "hp": 3,
+    "view": {
+      "inside": true,
+      "zoom": 0.48,
+      "canvas": [
+        1920,
+        1080
+      ]
+    }
+  },
+  {
+    "at": 106838,
+    "kind": "slash-lock",
+    "index": 1,
+    "unit": "green",
+    "x": 1659.0000000000016,
+    "sx": 1829.0000000000016,
+    "ex": 1559.0000000000016,
+    "dir": -1,
+    "view": {
+      "inside": true,
+      "zoom": 0.48,
+      "canvas": [
+        1920,
+        1080
+      ]
+    }
+  },
+  {
+    "at": 107067,
+    "kind": "slash-strike",
+    "index": 1,
+    "unit": "green",
+    "view": {
+      "inside": true,
+      "zoom": 0.48,
+      "canvas": [
+        1920,
+        1080
+      ]
+    }
+  },
+  {
+    "at": 107298,
+    "kind": "slash-lock",
+    "index": 2,
+    "unit": "purple",
+    "x": 1659.0000000000016,
+    "sx": 1829.0000000000016,
+    "ex": 1559.0000000000016,
+    "dir": -1,
+    "view": {
+      "inside": true,
+      "zoom": 0.48,
+      "canvas": [
+        1920,
+        1080
+      ]
+    }
+  },
+  {
+    "at": 107529,
+    "kind": "slash-strike",
+    "index": 2,
+    "unit": "purple",
+    "view": {
+      "inside": true,
+      "zoom": 0.48,
+      "canvas": [
+        1920,
+        1080
+      ]
+    }
+  },
+  {
+    "at": 107758,
+    "kind": "slash-lock",
+    "index": 3,
+    "unit": "green",
+    "x": 1659.0000000000016,
+    "sx": 1829.0000000000016,
+    "ex": 1559.0000000000016,
+    "dir": -1,
+    "view": {
+      "inside": true,
+      "zoom": 0.48,
+      "canvas": [
+        1920,
+        1080
+      ]
+    }
+  },
+  {
+    "at": 107985,
+    "kind": "slash-strike",
+    "index": 3,
+    "unit": "green",
+    "view": {
+      "inside": true,
+      "zoom": 0.48,
+      "canvas": [
+        1920,
+        1080
+      ]
+    }
+  },
+  {
+    "at": 108020,
+    "kind": "player-hit",
+    "source": "Slaughter",
+    "hp": 2,
+    "view": {
+      "inside": true,
+      "zoom": 0.48,
+      "canvas": [
+        1920,
+        1080
+      ]
+    }
+  }
+]

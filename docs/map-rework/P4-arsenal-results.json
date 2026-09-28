@@ -1,0 +1,12 @@
+{
+  "checks": [
+    "18 missiles fired along locked heading, all blocked by wall",
+    "Missiles actually damage player and cycle all four animation frames",
+    "Missile parry interrupts salvo and clears live missiles",
+    "Eight-frame ground currents climb real step contours and damage player after crossing",
+    "Eight articulated frames per original machine; ten damaging slashes in alternating purple/green order use original-pixel articulated sprites and fade away",
+    "Pause freezes chain; environmental hit cancels remaining slashes and visuals"
+  ],
+  "errors": [],
+  "scope": "Isolated browser integration fixtures position actors and start each ability. Real projectile motion, keyboard parry, solid collision, contour travel, slash scheduling and damage execute normally."
+}

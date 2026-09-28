@@ -1,0 +1,51 @@
+{
+  "date": "2026-09-27",
+  "status": "review-prototypes-not-gameplay-acceptance",
+  "turret": {
+    "downwardLimit": -85,
+    "upwardLimit": 65,
+    "rigSamples": 604,
+    "checked": [
+      "fixed pivot; moving parts clear own roof",
+      "off-grid hijack",
+      "six shots with lasers at 3 and 6",
+      "counter changes target to Boss without resetting remaining shots",
+      "counter abort on leaving interaction range",
+      "pending shot cancelled on ownership change",
+      "in browser observed final shot targeting Boss and return to off"
+    ]
+  },
+  "engine": {
+    "parts": 8,
+    "buttonFrames": 4,
+    "checked": [
+      "both buttons required in either order",
+      "individual pressed frame before second press",
+      "gradual temperature and ring speed",
+      "threshold slowdown for characters and damage to all test units inside",
+      "outside heat area no effect",
+      "cooling still dangerous until threshold crossed",
+      "cooldown resets both buttons and enables next cycle"
+    ],
+    "browserVerified": [
+      "Only start depressed while safety stays up; temperature 0",
+      "Both pressed starts heating",
+      "Full cooldown returns 0 temperature and 0 RPM with both buttons up",
+      "High-temperature pause at 100 percent / 120 RPM; three inside test units have lost durability",
+      "Player and Boss show slow+damage; drone damage only",
+      "Separate buttons drawn in both controls and scene"
+    ],
+    "screenshots": [
+      "Engine-buttons-browser-v1.png",
+      "Engine-heat-browser-v1.png"
+    ]
+  },
+  "limitations": [
+    "art and animation prototypes not approved by user",
+    "turret yaw intermediate frames missing",
+    "ship heat-zone geometry not mapped to real collision",
+    "unit health and tuning are demonstration values",
+    "old gun-to-bridge envelope must be recalculated for outrigger before gameplay"
+  ],
+  "consoleErrorsCurrentPage": []
+}

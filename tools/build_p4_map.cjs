@@ -1,0 +1,23 @@
+const fs=require('fs');
+const map=JSON.parse(fs.readFileSync('assets/tilemaps/MorningstarPort_P3.json','utf8'));
+let id=Math.max(...map.layers.flatMap(l=>(l.objects||[]).map(o=>o.id)))+1;
+const dynamic=map.layers.find(l=>l.name==='DYNAMIC');
+dynamic.objects=dynamic.objects.filter(o=>o.type.startsWith('p3_'));
+const add=(name,type,x,y,width,height,props={})=>dynamic.objects.push({id:id++,name,type,x,y,width,height,rotation:0,visible:true,properties:Object.entries(props).map(([name,value])=>({name,type:typeof value==='number'?'float':'string',value}))});
+add('Dock lift','p4_lift',5920,4320,288,24,{top:3040,speed:180,circuit:'utility'});
+add('Dock lift upper call','p4_lift_call',5792,3008,64,64,{target:3040,link:'Dock lift'});
+add('Dock lift lower call','p4_lift_call',5824,4288,64,64,{target:4320,link:'Dock lift'});
+add('Underport power routing','p4_power',5664,4288,64,64,{circuit:'utility / defense'});
+add('Underport service door','p4_gate',5504,4032,64,320,{circuit:'utility'});
+add('Service door control','p4_gate_control',5424,4288,48,64,{link:'Underport service door'});
+add('Battery A','p4_turret',8224,2664,64,64,{damage:3,range:2000,charge:900,cooldown:6000,circuit:'defense'});
+add('Battery B','p4_turret',9504,2664,64,64,{damage:3,range:2000,charge:900,cooldown:6000,circuit:'defense'});
+add('Entry tower maintenance','p4_bridge_control',1024,704,64,64,{link:'Bridge service spans'});
+add('Bridge maintenance relay','p4_bridge_control',2624,704,64,64,{link:'Bridge service spans'});
+add('East tower maintenance','p4_bridge_control',11424,704,64,64,{link:'Bridge service spans'});
+for(const [i,x,y,w] of [[1,2752,808,192],[2,4224,808,224],[3,5824,848,224],[4,7296,864,224],[5,8832,784,224]])add(`Bridge service span ${i}`,'p4_bridge_segment',x,y,w,24,{circuit:'utility'});
+// The new lift replaces the Dock shaft's intermediate decks. The ladder remains a power-free route.
+map.layers.find(l=>l.name==='COLLISION_ONEWAY').objects=map.layers.find(l=>l.name==='COLLISION_ONEWAY').objects.filter(o=>o.name!=='Service hatch 2'&&!o.name.startsWith('Shaft 2 landing'));
+map.nextobjectid=id;
+fs.writeFileSync('assets/tilemaps/MorningstarPort_P4.json',JSON.stringify(map,null,2)+'\n');
+console.log('P4 map built from preserved P3 map.');

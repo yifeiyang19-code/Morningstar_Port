@@ -1,0 +1,391 @@
+{
+  "scope": "Controlled comparison, same seed/positions. Real keyboard shelter visits, observation attacks held; scheduler released afterward. Repeated-use player escapes learned breach without damage. Not an unrestricted encounter or full-map completion.",
+  "reports": [
+    {
+      "style": "repeat",
+      "memory": {
+        "shelter": {
+          "score": 2.74,
+          "count": 3
+        }
+      },
+      "hp": 6,
+      "shelter": "damaged",
+      "logs": [
+        {
+          "at": 532,
+          "kind": "test-fixture",
+          "style": "repeat",
+          "description": "Same starting positions and seed. Attacks held during keyboard observation, then released. No position changes after setup."
+        },
+        {
+          "at": 881,
+          "kind": "learning-opportunity",
+          "kindOfChoice": "shelter",
+          "visible": true,
+          "exits": [
+            2910,
+            3330
+          ],
+          "structure": "intact",
+          "player": {
+            "x": 2976.6666666666697,
+            "y": 3037
+          }
+        },
+        {
+          "at": 2146,
+          "kind": "learning-evidence",
+          "key": "shelter",
+          "score": 1,
+          "count": 1,
+          "observation": "visible shelter visit",
+          "alternatives": [
+            2910,
+            3330
+          ],
+          "structure": "intact"
+        },
+        {
+          "at": 5312,
+          "kind": "learning-opportunity",
+          "kindOfChoice": "shelter",
+          "visible": true,
+          "exits": [
+            2910,
+            3330
+          ],
+          "structure": "intact",
+          "player": {
+            "x": 2970.333333333336,
+            "y": 3037
+          }
+        },
+        {
+          "at": 6595,
+          "kind": "learning-evidence",
+          "key": "shelter",
+          "score": 1.95,
+          "count": 2,
+          "observation": "visible shelter visit",
+          "alternatives": [
+            2910,
+            3330
+          ],
+          "structure": "intact"
+        },
+        {
+          "at": 9778,
+          "kind": "learning-opportunity",
+          "kindOfChoice": "shelter",
+          "visible": true,
+          "exits": [
+            2910,
+            3330
+          ],
+          "structure": "intact",
+          "player": {
+            "x": 2951.3333333333358,
+            "y": 3037
+          }
+        },
+        {
+          "at": 11028,
+          "kind": "learning-evidence",
+          "key": "shelter",
+          "score": 2.853,
+          "count": 3,
+          "observation": "visible shelter visit",
+          "alternatives": [
+            2910,
+            3330
+          ],
+          "structure": "intact"
+        },
+        {
+          "at": 11811,
+          "kind": "test-release"
+        },
+        {
+          "at": 11828,
+          "kind": "learning-decision",
+          "roll": 0.473638,
+          "candidates": [
+            {
+              "kind": "standard",
+              "weight": 3,
+              "reason": "existing attack schedule"
+            },
+            {
+              "kind": "breach",
+              "weight": 6,
+              "reason": "three recent visible visits with two walking exits"
+            }
+          ],
+          "memory": {
+            "shelter": {
+              "score": 2.826,
+              "count": 3
+            }
+          },
+          "selected": "breach"
+        },
+        {
+          "at": 11828,
+          "kind": "structure-warning",
+          "target": "shelter",
+          "warning": 1500,
+          "commit": 900
+        },
+        {
+          "at": 12728,
+          "kind": "structure-committed",
+          "target": "shelter"
+        },
+        {
+          "at": 13344,
+          "kind": "structure-hit",
+          "target": "shelter",
+          "state": "damaged",
+          "hp": 1
+        }
+      ],
+      "cargoReusable": true,
+      "backupGun": true
+    },
+    {
+      "style": "vary",
+      "memory": {},
+      "hp": 6,
+      "shelter": "intact",
+      "logs": [
+        {
+          "at": 531,
+          "kind": "test-fixture",
+          "style": "vary",
+          "description": "Same starting positions and seed. Attacks held during keyboard observation, then released. No position changes after setup."
+        },
+        {
+          "at": 880,
+          "kind": "learning-opportunity",
+          "kindOfChoice": "shelter",
+          "visible": true,
+          "exits": [
+            2910,
+            3330
+          ],
+          "structure": "intact",
+          "player": {
+            "x": 2976.6666666666697,
+            "y": 3037
+          }
+        },
+        {
+          "at": 5311,
+          "kind": "learning-opportunity",
+          "kindOfChoice": "shelter",
+          "visible": true,
+          "exits": [
+            2910,
+            3330
+          ],
+          "structure": "intact",
+          "player": {
+            "x": 2976.6666666666697,
+            "y": 3037
+          }
+        },
+        {
+          "at": 9761,
+          "kind": "learning-opportunity",
+          "kindOfChoice": "shelter",
+          "visible": true,
+          "exits": [
+            2910,
+            3330
+          ],
+          "structure": "intact",
+          "player": {
+            "x": 2983.000000000003,
+            "y": 3037
+          }
+        },
+        {
+          "at": 10311,
+          "kind": "test-release"
+        },
+        {
+          "at": 10327,
+          "kind": "learning-decision",
+          "roll": 0.473638,
+          "candidates": [
+            {
+              "kind": "standard",
+              "weight": 3,
+              "reason": "existing attack schedule"
+            }
+          ],
+          "memory": {},
+          "selected": "standard"
+        },
+        {
+          "at": 10327,
+          "kind": "arsenal-warning",
+          "attack": "missiles"
+        },
+        {
+          "at": 11444,
+          "kind": "missile-fired",
+          "index": 1
+        },
+        {
+          "at": 11527,
+          "kind": "missile-fired",
+          "index": 2
+        },
+        {
+          "at": 11610,
+          "kind": "missile-fired",
+          "index": 3
+        },
+        {
+          "at": 11694,
+          "kind": "missile-fired",
+          "index": 4
+        },
+        {
+          "at": 11777,
+          "kind": "missile-fired",
+          "index": 5
+        },
+        {
+          "at": 11810,
+          "kind": "missile-blocked"
+        },
+        {
+          "at": 11861,
+          "kind": "missile-fired",
+          "index": 6
+        },
+        {
+          "at": 11944,
+          "kind": "missile-fired",
+          "index": 7
+        },
+        {
+          "at": 11944,
+          "kind": "missile-blocked"
+        },
+        {
+          "at": 12027,
+          "kind": "missile-fired",
+          "index": 8
+        },
+        {
+          "at": 12060,
+          "kind": "missile-blocked"
+        },
+        {
+          "at": 12110,
+          "kind": "missile-fired",
+          "index": 9
+        },
+        {
+          "at": 12110,
+          "kind": "missile-blocked"
+        },
+        {
+          "at": 12194,
+          "kind": "missile-fired",
+          "index": 10
+        },
+        {
+          "at": 12194,
+          "kind": "missile-blocked"
+        },
+        {
+          "at": 12294,
+          "kind": "missile-fired",
+          "index": 11
+        },
+        {
+          "at": 12310,
+          "kind": "missile-blocked"
+        },
+        {
+          "at": 12360,
+          "kind": "missile-blocked"
+        },
+        {
+          "at": 12377,
+          "kind": "missile-fired",
+          "index": 12
+        },
+        {
+          "at": 12444,
+          "kind": "missile-blocked"
+        },
+        {
+          "at": 12460,
+          "kind": "missile-fired",
+          "index": 13
+        },
+        {
+          "at": 12544,
+          "kind": "missile-fired",
+          "index": 14
+        },
+        {
+          "at": 12560,
+          "kind": "missile-blocked"
+        },
+        {
+          "at": 12610,
+          "kind": "missile-blocked"
+        },
+        {
+          "at": 12627,
+          "kind": "missile-fired",
+          "index": 15
+        },
+        {
+          "at": 12710,
+          "kind": "missile-fired",
+          "index": 16
+        },
+        {
+          "at": 12710,
+          "kind": "missile-blocked"
+        },
+        {
+          "at": 12794,
+          "kind": "missile-fired",
+          "index": 17
+        },
+        {
+          "at": 12827,
+          "kind": "missile-blocked"
+        },
+        {
+          "at": 12877,
+          "kind": "missile-fired",
+          "index": 18
+        },
+        {
+          "at": 12877,
+          "kind": "missile-blocked"
+        },
+        {
+          "at": 12960,
+          "kind": "missile-blocked"
+        },
+        {
+          "at": 13077,
+          "kind": "missile-blocked"
+        }
+      ],
+      "cargoReusable": true,
+      "backupGun": true
+    }
+  ]
+}

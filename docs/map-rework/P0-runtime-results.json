@@ -1,0 +1,53 @@
+{
+  "initial": {
+    "measurement": {
+      "peakRise": 0,
+      "takeoff": null,
+      "lastTravel": "none"
+    },
+    "player": [
+      34,
+      70
+    ],
+    "boss": [
+      117,
+      175.5
+    ],
+    "bottom": 960,
+    "x": 256,
+    "y": 960,
+    "hud": "MAP REWORK / P0  |  2560 x 1024 | M overview\nA D move  |  SPACE jump x2  |  double-tap A D W S dash\nQ blink | W/S temporary ladders | R reset | ESC menu\nPlayer 34.0 x 70.0  Boss 117.0 x 175.5\nxy 222.0, 890.0  v 0.0, 0.0  move\nPeak rise 0.0 px (all moves)  |  none\nView 1280 x 720  |  gravity 900\nBoss = existing-size stationary gauge. Cross-level pursuit NOT implemented."
+  },
+  "jump": {
+    "peakRise": 251.2500000000017,
+    "takeoff": 960,
+    "lastTravel": "none"
+  },
+  "dash": {
+    "peakRise": 251.2500000000017,
+    "takeoff": null,
+    "lastTravel": "dash: dx 312.0, dy 0.0"
+  },
+  "directional": [
+    {
+      "group": "up",
+      "expected": 276
+    },
+    {
+      "group": "down",
+      "expected": 300
+    },
+    {
+      "group": "horizontal",
+      "expected": 312
+    }
+  ],
+  "checks": [
+    "one-way pass-through and landing",
+    "blink through wall",
+    "restart reset",
+    "edited Tiled rectangle used by physics",
+    "missing layer fails closed"
+  ],
+  "errors": []
+}

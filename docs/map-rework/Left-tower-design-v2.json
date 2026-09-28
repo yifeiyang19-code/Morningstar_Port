@@ -1,0 +1,88 @@
+{
+  "revision": 2,
+  "status": "design-proposal-not-implemented",
+  "confirmedInteractions": [
+    "crownLift",
+    "freightLift",
+    "shuttle"
+  ],
+  "proposedRepairSeconds": 12,
+  "towerBoxes": [
+    "E0",
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5"
+  ],
+  "undergroundBoxes": [
+    "U1",
+    "U2",
+    "U3"
+  ],
+  "walkableFloors": [
+    "B2",
+    "B1",
+    "G",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+  ],
+  "crownLift": {
+    "stops": [
+      "L5",
+      "T"
+    ],
+    "requiresAll": [
+      "E0",
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E5",
+      "U1",
+      "U2",
+      "U3"
+    ],
+    "stairsToT": false
+  },
+  "freightLift": {
+    "initialFloor": "L5",
+    "stops": [
+      "B2",
+      "G",
+      "L5"
+    ],
+    "stationPower": {
+      "B2": "U2",
+      "G": "E0",
+      "L5": "E5"
+    },
+    "flow": [
+      "call",
+      "travelToCaller",
+      "stop",
+      "open",
+      "board",
+      "close",
+      "selectUnlockedDestination",
+      "travel",
+      "stop",
+      "open"
+    ]
+  },
+  "shuttle": {
+    "stations": [
+      "S-T",
+      "S-C"
+    ],
+    "heightFloor": "L2",
+    "activation": "either station",
+    "loops": true,
+    "bossDestructible": true,
+    "reactivation": "either station deploys one replacement",
+    "groundFallback": true
+  }
+}

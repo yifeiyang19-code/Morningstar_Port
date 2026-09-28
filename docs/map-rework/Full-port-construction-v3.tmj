@@ -1,0 +1,7917 @@
+{
+  "type": "map",
+  "version": "1.10",
+  "tiledversion": "1.11.0",
+  "orientation": "orthogonal",
+  "renderorder": "right-down",
+  "width": 1024,
+  "height": 256,
+  "tilewidth": 32,
+  "tileheight": 32,
+  "infinite": false,
+  "tilesets": [],
+  "layers": [
+    {
+      "id": 1,
+      "type": "objectgroup",
+      "name": "D01 solid walls and floors",
+      "visible": true,
+      "opacity": 1,
+      "draworder": "topdown",
+      "objects": [
+        {
+          "id": 1,
+          "name": "west ground",
+          "type": "solid",
+          "x": 160,
+          "y": 6272,
+          "width": 1600,
+          "height": 104,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "1"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "name": "B1 return hatch",
+          "type": "solid",
+          "x": 1760,
+          "y": 6272,
+          "width": 450,
+          "height": 104,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "2"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "name": "west ground east",
+          "type": "solid",
+          "x": 2210,
+          "y": 6272,
+          "width": 8734,
+          "height": 104,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "3"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "name": "east ground west",
+          "type": "solid",
+          "x": 22016,
+          "y": 6272,
+          "width": 9634,
+          "height": 104,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "4"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "name": "east ground end",
+          "type": "solid",
+          "x": 32090,
+          "y": 6272,
+          "width": 358,
+          "height": 104,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "5"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "name": "west boundary",
+          "type": "solid",
+          "x": 96,
+          "y": 128,
+          "width": 64,
+          "height": 8000,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "6"
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "name": "east boundary",
+          "type": "solid",
+          "x": 32448,
+          "y": 128,
+          "width": 64,
+          "height": 8000,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "7"
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "name": "dock west rim",
+          "type": "solid",
+          "x": 11264,
+          "y": 6272,
+          "width": 1350,
+          "height": 100,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "194"
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "name": "dock east rim",
+          "type": "solid",
+          "x": 21020,
+          "y": 6272,
+          "width": 996,
+          "height": 100,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "195"
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "name": "drydock floor",
+          "type": "solid",
+          "x": 12500,
+          "y": 6848,
+          "width": 8450,
+          "height": 128,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "196"
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "name": "Ship bow wall",
+          "type": "solid",
+          "x": 13392.592592592593,
+          "y": 5408,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "206"
+            }
+          ]
+        },
+        {
+          "id": 12,
+          "name": "Ship stern wall",
+          "type": "solid",
+          "x": 20670,
+          "y": 5408,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "207"
+            }
+          ]
+        },
+        {
+          "id": 13,
+          "name": "Ship bow wall",
+          "type": "solid",
+          "x": 13397.777777777777,
+          "y": 5440,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "208"
+            }
+          ]
+        },
+        {
+          "id": 14,
+          "name": "Ship stern wall",
+          "type": "solid",
+          "x": 20670,
+          "y": 5440,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "209"
+            }
+          ]
+        },
+        {
+          "id": 15,
+          "name": "Ship bow wall",
+          "type": "solid",
+          "x": 13402.962962962964,
+          "y": 5472,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "210"
+            }
+          ]
+        },
+        {
+          "id": 16,
+          "name": "Ship stern wall",
+          "type": "solid",
+          "x": 20670,
+          "y": 5472,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "211"
+            }
+          ]
+        },
+        {
+          "id": 17,
+          "name": "Ship bow wall",
+          "type": "solid",
+          "x": 13408.148148148148,
+          "y": 5504,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "212"
+            }
+          ]
+        },
+        {
+          "id": 18,
+          "name": "Ship stern wall",
+          "type": "solid",
+          "x": 20670,
+          "y": 5504,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "213"
+            }
+          ]
+        },
+        {
+          "id": 19,
+          "name": "Ship bow wall",
+          "type": "solid",
+          "x": 13413.333333333334,
+          "y": 5536,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "214"
+            }
+          ]
+        },
+        {
+          "id": 20,
+          "name": "Ship stern wall",
+          "type": "solid",
+          "x": 20670,
+          "y": 5536,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "215"
+            }
+          ]
+        },
+        {
+          "id": 21,
+          "name": "Ship bow wall",
+          "type": "solid",
+          "x": 13418.518518518518,
+          "y": 5568,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "216"
+            }
+          ]
+        },
+        {
+          "id": 22,
+          "name": "Ship stern wall",
+          "type": "solid",
+          "x": 20670,
+          "y": 5568,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "217"
+            }
+          ]
+        },
+        {
+          "id": 23,
+          "name": "Ship bow wall",
+          "type": "solid",
+          "x": 13423.703703703704,
+          "y": 5600,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "218"
+            }
+          ]
+        },
+        {
+          "id": 24,
+          "name": "Ship stern wall",
+          "type": "solid",
+          "x": 20670,
+          "y": 5600,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "219"
+            }
+          ]
+        },
+        {
+          "id": 25,
+          "name": "Ship bow wall",
+          "type": "solid",
+          "x": 13428.888888888889,
+          "y": 5632,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "220"
+            }
+          ]
+        },
+        {
+          "id": 26,
+          "name": "Ship stern wall",
+          "type": "solid",
+          "x": 20670,
+          "y": 5632,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "221"
+            }
+          ]
+        },
+        {
+          "id": 27,
+          "name": "Ship bow wall",
+          "type": "solid",
+          "x": 13434.074074074075,
+          "y": 5664,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "222"
+            }
+          ]
+        },
+        {
+          "id": 28,
+          "name": "Ship stern wall",
+          "type": "solid",
+          "x": 20670,
+          "y": 5664,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "223"
+            }
+          ]
+        },
+        {
+          "id": 29,
+          "name": "Ship bow wall",
+          "type": "solid",
+          "x": 13439.25925925926,
+          "y": 5696,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "224"
+            }
+          ]
+        },
+        {
+          "id": 30,
+          "name": "Ship stern wall",
+          "type": "solid",
+          "x": 20670,
+          "y": 5696,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "225"
+            }
+          ]
+        },
+        {
+          "id": 31,
+          "name": "Ship bow wall",
+          "type": "solid",
+          "x": 13444.444444444445,
+          "y": 5728,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "226"
+            }
+          ]
+        },
+        {
+          "id": 32,
+          "name": "Ship stern wall",
+          "type": "solid",
+          "x": 20670,
+          "y": 5728,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "227"
+            }
+          ]
+        },
+        {
+          "id": 33,
+          "name": "Ship bow wall",
+          "type": "solid",
+          "x": 13449.62962962963,
+          "y": 5760,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "228"
+            }
+          ]
+        },
+        {
+          "id": 34,
+          "name": "Ship stern wall",
+          "type": "solid",
+          "x": 20670,
+          "y": 5760,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "229"
+            }
+          ]
+        },
+        {
+          "id": 35,
+          "name": "Ship bow wall",
+          "type": "solid",
+          "x": 13454.814814814816,
+          "y": 5792,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "230"
+            }
+          ]
+        },
+        {
+          "id": 36,
+          "name": "Ship stern wall",
+          "type": "solid",
+          "x": 20670,
+          "y": 5792,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "231"
+            }
+          ]
+        },
+        {
+          "id": 37,
+          "name": "Ship bow wall",
+          "type": "solid",
+          "x": 13460,
+          "y": 5824,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "232"
+            }
+          ]
+        },
+        {
+          "id": 38,
+          "name": "Ship stern wall",
+          "type": "solid",
+          "x": 20670,
+          "y": 5824,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "233"
+            }
+          ]
+        },
+        {
+          "id": 39,
+          "name": "Ship bow wall",
+          "type": "solid",
+          "x": 13471.733333333334,
+          "y": 5856,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "234"
+            }
+          ]
+        },
+        {
+          "id": 40,
+          "name": "Ship stern wall",
+          "type": "solid",
+          "x": 20660.78787878788,
+          "y": 5856,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "235"
+            }
+          ]
+        },
+        {
+          "id": 41,
+          "name": "Ship bow wall",
+          "type": "solid",
+          "x": 13483.466666666667,
+          "y": 5888,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "236"
+            }
+          ]
+        },
+        {
+          "id": 42,
+          "name": "Ship stern wall",
+          "type": "solid",
+          "x": 20651.575757575756,
+          "y": 5888,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "237"
+            }
+          ]
+        },
+        {
+          "id": 43,
+          "name": "Ship bow wall",
+          "type": "solid",
+          "x": 13495.2,
+          "y": 5920,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "238"
+            }
+          ]
+        },
+        {
+          "id": 44,
+          "name": "Ship stern wall",
+          "type": "solid",
+          "x": 20642.363636363636,
+          "y": 5920,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "239"
+            }
+          ]
+        },
+        {
+          "id": 45,
+          "name": "Ship bow wall",
+          "type": "solid",
+          "x": 13506.933333333332,
+          "y": 5952,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "240"
+            }
+          ]
+        },
+        {
+          "id": 46,
+          "name": "Ship stern wall",
+          "type": "solid",
+          "x": 20633.151515151516,
+          "y": 5952,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "241"
+            }
+          ]
+        },
+        {
+          "id": 47,
+          "name": "Ship bow wall",
+          "type": "solid",
+          "x": 13518.666666666666,
+          "y": 5984,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "242"
+            }
+          ]
+        },
+        {
+          "id": 48,
+          "name": "Ship stern wall",
+          "type": "solid",
+          "x": 20623.939393939392,
+          "y": 5984,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "243"
+            }
+          ]
+        },
+        {
+          "id": 49,
+          "name": "Ship bow wall",
+          "type": "solid",
+          "x": 13530.4,
+          "y": 6016,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "244"
+            }
+          ]
+        },
+        {
+          "id": 50,
+          "name": "Ship stern wall",
+          "type": "solid",
+          "x": 20614.727272727272,
+          "y": 6016,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "245"
+            }
+          ]
+        },
+        {
+          "id": 51,
+          "name": "Ship bow wall",
+          "type": "solid",
+          "x": 13542.133333333333,
+          "y": 6048,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "246"
+            }
+          ]
+        },
+        {
+          "id": 52,
+          "name": "Ship stern wall",
+          "type": "solid",
+          "x": 20605.515151515152,
+          "y": 6048,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "247"
+            }
+          ]
+        },
+        {
+          "id": 53,
+          "name": "Ship bow wall",
+          "type": "solid",
+          "x": 13553.866666666667,
+          "y": 6080,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "248"
+            }
+          ]
+        },
+        {
+          "id": 54,
+          "name": "Ship stern wall",
+          "type": "solid",
+          "x": 20596.303030303032,
+          "y": 6080,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "249"
+            }
+          ]
+        },
+        {
+          "id": 55,
+          "name": "Ship bow wall",
+          "type": "solid",
+          "x": 13565.6,
+          "y": 6112,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "250"
+            }
+          ]
+        },
+        {
+          "id": 56,
+          "name": "Ship stern wall",
+          "type": "solid",
+          "x": 20587.090909090908,
+          "y": 6112,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "251"
+            }
+          ]
+        },
+        {
+          "id": 57,
+          "name": "Ship bow wall",
+          "type": "solid",
+          "x": 13590.952380952382,
+          "y": 6144,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "252"
+            }
+          ]
+        },
+        {
+          "id": 58,
+          "name": "Ship stern wall",
+          "type": "solid",
+          "x": 20577.878787878788,
+          "y": 6144,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "253"
+            }
+          ]
+        },
+        {
+          "id": 59,
+          "name": "Ship bow wall",
+          "type": "solid",
+          "x": 13624.47619047619,
+          "y": 6176,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "254"
+            }
+          ]
+        },
+        {
+          "id": 60,
+          "name": "Ship stern wall",
+          "type": "solid",
+          "x": 20548.285714285714,
+          "y": 6176,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "255"
+            }
+          ]
+        },
+        {
+          "id": 61,
+          "name": "Ship bow wall",
+          "type": "solid",
+          "x": 13658,
+          "y": 6208,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "256"
+            }
+          ]
+        },
+        {
+          "id": 62,
+          "name": "Ship stern wall",
+          "type": "solid",
+          "x": 20509.428571428572,
+          "y": 6208,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "257"
+            }
+          ]
+        },
+        {
+          "id": 63,
+          "name": "Ship bow wall",
+          "type": "solid",
+          "x": 13691.52380952381,
+          "y": 6240,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "258"
+            }
+          ]
+        },
+        {
+          "id": 64,
+          "name": "Ship stern wall",
+          "type": "solid",
+          "x": 20470.571428571428,
+          "y": 6240,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "259"
+            }
+          ]
+        },
+        {
+          "id": 65,
+          "name": "Ship bow wall",
+          "type": "solid",
+          "x": 13725.047619047618,
+          "y": 6272,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "260"
+            }
+          ]
+        },
+        {
+          "id": 66,
+          "name": "Ship stern wall",
+          "type": "solid",
+          "x": 20431.714285714286,
+          "y": 6272,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "261"
+            }
+          ]
+        },
+        {
+          "id": 67,
+          "name": "Ship bow wall",
+          "type": "solid",
+          "x": 13758.57142857143,
+          "y": 6304,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "262"
+            }
+          ]
+        },
+        {
+          "id": 68,
+          "name": "Ship stern wall",
+          "type": "solid",
+          "x": 20392.85714285714,
+          "y": 6304,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "263"
+            }
+          ]
+        },
+        {
+          "id": 69,
+          "name": "Ship bow wall",
+          "type": "solid",
+          "x": 13795.964912280702,
+          "y": 6336,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "264"
+            }
+          ]
+        },
+        {
+          "id": 70,
+          "name": "Ship stern wall",
+          "type": "solid",
+          "x": 20354,
+          "y": 6336,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "265"
+            }
+          ]
+        },
+        {
+          "id": 71,
+          "name": "Ship bow wall",
+          "type": "solid",
+          "x": 13891.40350877193,
+          "y": 6368,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "266"
+            }
+          ]
+        },
+        {
+          "id": 72,
+          "name": "Ship stern wall",
+          "type": "solid",
+          "x": 20300.95238095238,
+          "y": 6368,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "267"
+            }
+          ]
+        },
+        {
+          "id": 73,
+          "name": "Ship bow wall",
+          "type": "solid",
+          "x": 13986.842105263158,
+          "y": 6400,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "268"
+            }
+          ]
+        },
+        {
+          "id": 74,
+          "name": "Ship stern wall",
+          "type": "solid",
+          "x": 20148.571428571428,
+          "y": 6400,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "269"
+            }
+          ]
+        },
+        {
+          "id": 75,
+          "name": "Ship bow wall",
+          "type": "solid",
+          "x": 14082.280701754386,
+          "y": 6432,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "270"
+            }
+          ]
+        },
+        {
+          "id": 76,
+          "name": "Ship stern wall",
+          "type": "solid",
+          "x": 19996.190476190477,
+          "y": 6432,
+          "width": 70,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "271"
+            }
+          ]
+        },
+        {
+          "id": 77,
+          "name": "Ship inner keel",
+          "type": "solid",
+          "x": 14200,
+          "y": 6464,
+          "width": 5720,
+          "height": 56,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "272"
+            }
+          ]
+        },
+        {
+          "id": 78,
+          "name": "East elevator ground sill",
+          "type": "solid",
+          "x": 31650,
+          "y": 6272,
+          "width": 440,
+          "height": 104,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "471"
+            }
+          ]
+        },
+        {
+          "id": 79,
+          "name": "West B2",
+          "type": "solid",
+          "x": 160,
+          "y": 7808,
+          "width": 11104,
+          "height": 80,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "530"
+            }
+          ]
+        },
+        {
+          "id": 80,
+          "name": "Cargo chute gate",
+          "type": "solid",
+          "x": 10944,
+          "y": 6272,
+          "width": 320,
+          "height": 64,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "535"
+            }
+          ]
+        },
+        {
+          "id": 81,
+          "name": "Cargo chute left wall",
+          "type": "solid",
+          "x": 10844,
+          "y": 6376,
+          "width": 100,
+          "height": 1244,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "536"
+            }
+          ]
+        },
+        {
+          "id": 82,
+          "name": "Cargo chute right wall",
+          "type": "solid",
+          "x": 11264,
+          "y": 6272,
+          "width": 120,
+          "height": 1920,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "537"
+            }
+          ]
+        },
+        {
+          "id": 83,
+          "name": "Chute foot",
+          "type": "solid",
+          "x": 10800,
+          "y": 7808,
+          "width": 464,
+          "height": 80,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "539"
+            }
+          ]
+        },
+        {
+          "id": 84,
+          "name": "Dock sealed basement roof",
+          "type": "solid",
+          "x": 11384,
+          "y": 6976,
+          "width": 10632,
+          "height": 64,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "552"
+            }
+          ]
+        },
+        {
+          "id": 85,
+          "name": "Dock/Defense sealed riser",
+          "type": "solid",
+          "x": 21880,
+          "y": 6272,
+          "width": 136,
+          "height": 768,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "553"
+            }
+          ]
+        },
+        {
+          "id": 86,
+          "name": "East basement passage",
+          "type": "solid",
+          "x": 11384,
+          "y": 7616,
+          "width": 1780,
+          "height": 64,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "554"
+            }
+          ]
+        },
+        {
+          "id": 87,
+          "name": "East basement passage",
+          "type": "solid",
+          "x": 13640,
+          "y": 7936,
+          "width": 1900,
+          "height": 64,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "555"
+            }
+          ]
+        },
+        {
+          "id": 88,
+          "name": "East basement passage",
+          "type": "solid",
+          "x": 16080,
+          "y": 7648,
+          "width": 2320,
+          "height": 64,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "556"
+            }
+          ]
+        },
+        {
+          "id": 89,
+          "name": "East basement passage",
+          "type": "solid",
+          "x": 19000,
+          "y": 7904,
+          "width": 1760,
+          "height": 64,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "557"
+            }
+          ]
+        },
+        {
+          "id": 90,
+          "name": "East basement passage",
+          "type": "solid",
+          "x": 21120,
+          "y": 7808,
+          "width": 11328,
+          "height": 64,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "558"
+            }
+          ]
+        },
+        {
+          "id": 91,
+          "name": "East basement foundation",
+          "type": "solid",
+          "x": 11384,
+          "y": 8070,
+          "width": 21064,
+          "height": 122,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "563"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "objectgroup",
+      "name": "D02 one-way decks",
+      "visible": true,
+      "opacity": 1,
+      "draworder": "topdown",
+      "objects": [
+        {
+          "id": 92,
+          "name": "West 1F",
+          "type": "oneWay",
+          "x": 880,
+          "y": 5568,
+          "width": 2352,
+          "height": 64,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "31"
+            }
+          ]
+        },
+        {
+          "id": 93,
+          "name": "West 2F",
+          "type": "oneWay",
+          "x": 880,
+          "y": 4864,
+          "width": 2352,
+          "height": 64,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "37"
+            }
+          ]
+        },
+        {
+          "id": 94,
+          "name": "West 3F",
+          "type": "oneWay",
+          "x": 880,
+          "y": 4096,
+          "width": 2352,
+          "height": 64,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "43"
+            }
+          ]
+        },
+        {
+          "id": 95,
+          "name": "West 4F",
+          "type": "oneWay",
+          "x": 880,
+          "y": 3328,
+          "width": 2352,
+          "height": 64,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "49"
+            }
+          ]
+        },
+        {
+          "id": 96,
+          "name": "West 5F",
+          "type": "oneWay",
+          "x": 880,
+          "y": 2560,
+          "width": 2352,
+          "height": 64,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "55"
+            }
+          ]
+        },
+        {
+          "id": 97,
+          "name": "West landing 0",
+          "type": "oneWay",
+          "x": 1760,
+          "y": 5920,
+          "width": 220,
+          "height": 30,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "62"
+            }
+          ]
+        },
+        {
+          "id": 98,
+          "name": "West landing 1",
+          "type": "oneWay",
+          "x": 1760,
+          "y": 5216,
+          "width": 220,
+          "height": 30,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "65"
+            }
+          ]
+        },
+        {
+          "id": 99,
+          "name": "West landing 2",
+          "type": "oneWay",
+          "x": 1760,
+          "y": 4480,
+          "width": 220,
+          "height": 30,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "68"
+            }
+          ]
+        },
+        {
+          "id": 100,
+          "name": "West landing 3",
+          "type": "oneWay",
+          "x": 1760,
+          "y": 3712,
+          "width": 220,
+          "height": 30,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "71"
+            }
+          ]
+        },
+        {
+          "id": 101,
+          "name": "West landing 4",
+          "type": "oneWay",
+          "x": 1760,
+          "y": 2944,
+          "width": 220,
+          "height": 30,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "74"
+            }
+          ]
+        },
+        {
+          "id": 102,
+          "name": "west lift landing",
+          "type": "oneWay",
+          "x": 400,
+          "y": 2560,
+          "width": 480,
+          "height": 30,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "76"
+            }
+          ]
+        },
+        {
+          "id": 103,
+          "name": "roof lift lower landing",
+          "type": "oneWay",
+          "x": 2730,
+          "y": 2560,
+          "width": 410,
+          "height": 30,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "77"
+            }
+          ]
+        },
+        {
+          "id": 104,
+          "name": "Cargo shuttle stop",
+          "type": "oneWay",
+          "x": 4420,
+          "y": 4864,
+          "width": 360,
+          "height": 40,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "78"
+            }
+          ]
+        },
+        {
+          "id": 105,
+          "name": "Cargo load deck",
+          "type": "oneWay",
+          "x": 3490,
+          "y": 5504,
+          "width": 1780,
+          "height": 96,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "79"
+            }
+          ]
+        },
+        {
+          "id": 106,
+          "name": "Cargo load deck",
+          "type": "oneWay",
+          "x": 5700,
+          "y": 5504,
+          "width": 1920,
+          "height": 96,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "82"
+            }
+          ]
+        },
+        {
+          "id": 107,
+          "name": "Cargo load deck",
+          "type": "oneWay",
+          "x": 8090,
+          "y": 5504,
+          "width": 2450,
+          "height": 96,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "85"
+            }
+          ]
+        },
+        {
+          "id": 108,
+          "name": "Cargo load deck",
+          "type": "oneWay",
+          "x": 4110,
+          "y": 4736,
+          "width": 1780,
+          "height": 96,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "88"
+            }
+          ]
+        },
+        {
+          "id": 109,
+          "name": "Cargo load deck",
+          "type": "oneWay",
+          "x": 6280,
+          "y": 4736,
+          "width": 1780,
+          "height": 96,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "91"
+            }
+          ]
+        },
+        {
+          "id": 110,
+          "name": "Cargo load deck",
+          "type": "oneWay",
+          "x": 8500,
+          "y": 4736,
+          "width": 1930,
+          "height": 96,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "94"
+            }
+          ]
+        },
+        {
+          "id": 111,
+          "name": "Cargo load deck",
+          "type": "oneWay",
+          "x": 4780,
+          "y": 3968,
+          "width": 1320,
+          "height": 96,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "97"
+            }
+          ]
+        },
+        {
+          "id": 112,
+          "name": "Cargo load deck",
+          "type": "oneWay",
+          "x": 7010,
+          "y": 3968,
+          "width": 1650,
+          "height": 96,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "100"
+            }
+          ]
+        },
+        {
+          "id": 113,
+          "name": "Cargo load deck",
+          "type": "oneWay",
+          "x": 9220,
+          "y": 3968,
+          "width": 1550,
+          "height": 96,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "103"
+            }
+          ]
+        },
+        {
+          "id": 114,
+          "name": "Cargo gantry",
+          "type": "oneWay",
+          "x": 4880,
+          "y": 3456,
+          "width": 1920,
+          "height": 94,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "175"
+            }
+          ]
+        },
+        {
+          "id": 115,
+          "name": "Cargo gantry",
+          "type": "oneWay",
+          "x": 7560,
+          "y": 3104,
+          "width": 2270,
+          "height": 94,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "180"
+            }
+          ]
+        },
+        {
+          "id": 116,
+          "name": "Cargo gantry",
+          "type": "oneWay",
+          "x": 9710,
+          "y": 3760,
+          "width": 1320,
+          "height": 94,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "185"
+            }
+          ]
+        },
+        {
+          "id": 117,
+          "name": "Cargo transfer ledge",
+          "type": "oneWay",
+          "x": 3240,
+          "y": 5568,
+          "width": 390,
+          "height": 64,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "188"
+            }
+          ]
+        },
+        {
+          "id": 118,
+          "name": "Cargo transfer ledge",
+          "type": "oneWay",
+          "x": 3360,
+          "y": 5824,
+          "width": 260,
+          "height": 64,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "189"
+            }
+          ]
+        },
+        {
+          "id": 119,
+          "name": "Cargo transfer ledge",
+          "type": "oneWay",
+          "x": 4520,
+          "y": 4864,
+          "width": 360,
+          "height": 64,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "190"
+            }
+          ]
+        },
+        {
+          "id": 120,
+          "name": "Cargo transfer ledge",
+          "type": "oneWay",
+          "x": 5950,
+          "y": 4480,
+          "width": 320,
+          "height": 64,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "191"
+            }
+          ]
+        },
+        {
+          "id": 121,
+          "name": "Cargo transfer ledge",
+          "type": "oneWay",
+          "x": 7850,
+          "y": 3500,
+          "width": 320,
+          "height": 64,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "192"
+            }
+          ]
+        },
+        {
+          "id": 122,
+          "name": "Cargo transfer ledge",
+          "type": "oneWay",
+          "x": 10500,
+          "y": 4320,
+          "width": 300,
+          "height": 64,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "193"
+            }
+          ]
+        },
+        {
+          "id": 123,
+          "name": "dock stair landing",
+          "type": "oneWay",
+          "x": 12920,
+          "y": 6464,
+          "width": 200,
+          "height": 55,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "197"
+            }
+          ]
+        },
+        {
+          "id": 124,
+          "name": "dock stair landing",
+          "type": "oneWay",
+          "x": 13220,
+          "y": 6656,
+          "width": 220,
+          "height": 55,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "198"
+            }
+          ]
+        },
+        {
+          "id": 125,
+          "name": "dock stair landing",
+          "type": "oneWay",
+          "x": 20300,
+          "y": 6656,
+          "width": 240,
+          "height": 55,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "199"
+            }
+          ]
+        },
+        {
+          "id": 126,
+          "name": "Ship deck",
+          "type": "oneWay",
+          "x": 13320,
+          "y": 5408,
+          "width": 3100,
+          "height": 42,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "300"
+            }
+          ]
+        },
+        {
+          "id": 127,
+          "name": "Ship deck",
+          "type": "oneWay",
+          "x": 17040,
+          "y": 5408,
+          "width": 3630,
+          "height": 42,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "301"
+            }
+          ]
+        },
+        {
+          "id": 128,
+          "name": "Ship deck",
+          "type": "oneWay",
+          "x": 13680,
+          "y": 5888,
+          "width": 1940,
+          "height": 42,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "302"
+            }
+          ]
+        },
+        {
+          "id": 129,
+          "name": "Ship deck",
+          "type": "oneWay",
+          "x": 16200,
+          "y": 5888,
+          "width": 1320,
+          "height": 42,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "303"
+            }
+          ]
+        },
+        {
+          "id": 130,
+          "name": "Ship deck",
+          "type": "oneWay",
+          "x": 19100,
+          "y": 5888,
+          "width": 1250,
+          "height": 42,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "304"
+            }
+          ]
+        },
+        {
+          "id": 131,
+          "name": "Ship deck",
+          "type": "oneWay",
+          "x": 13960,
+          "y": 6432,
+          "width": 2570,
+          "height": 42,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "305"
+            }
+          ]
+        },
+        {
+          "id": 132,
+          "name": "Ship deck",
+          "type": "oneWay",
+          "x": 17600,
+          "y": 6432,
+          "width": 2500,
+          "height": 42,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "306"
+            }
+          ]
+        },
+        {
+          "id": 133,
+          "name": "engine foundation floor",
+          "type": "oneWay",
+          "x": 16530,
+          "y": 6432,
+          "width": 1070,
+          "height": 42,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "307"
+            }
+          ]
+        },
+        {
+          "id": 134,
+          "name": "Wheelhouse roof",
+          "type": "oneWay",
+          "x": 19080,
+          "y": 4290,
+          "width": 1180,
+          "height": 40,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "313"
+            }
+          ]
+        },
+        {
+          "id": 135,
+          "name": "Wheelhouse balcony",
+          "type": "oneWay",
+          "x": 18880,
+          "y": 5020,
+          "width": 1640,
+          "height": 40,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "314"
+            }
+          ]
+        },
+        {
+          "id": 136,
+          "name": "Dock portal crane",
+          "type": "oneWay",
+          "x": 12680,
+          "y": 3200,
+          "width": 8500,
+          "height": 150,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "319"
+            }
+          ]
+        },
+        {
+          "id": 137,
+          "name": "Portal service ledge",
+          "type": "oneWay",
+          "x": 12800,
+          "y": 4512,
+          "width": 980,
+          "height": 64,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "320"
+            }
+          ]
+        },
+        {
+          "id": 138,
+          "name": "Portal service ledge",
+          "type": "oneWay",
+          "x": 20020,
+          "y": 4512,
+          "width": 980,
+          "height": 64,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "321"
+            }
+          ]
+        },
+        {
+          "id": 139,
+          "name": "Portal service ledge",
+          "type": "oneWay",
+          "x": 14600,
+          "y": 4048,
+          "width": 1100,
+          "height": 64,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "322"
+            }
+          ]
+        },
+        {
+          "id": 140,
+          "name": "Portal mid landing",
+          "type": "oneWay",
+          "x": 12780,
+          "y": 3860,
+          "width": 500,
+          "height": 42,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "325"
+            }
+          ]
+        },
+        {
+          "id": 141,
+          "name": "Ship stern boarding lip",
+          "type": "oneWay",
+          "x": 20600,
+          "y": 5408,
+          "width": 220,
+          "height": 42,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "329"
+            }
+          ]
+        },
+        {
+          "id": 142,
+          "name": "Battery roof 1",
+          "type": "oneWay",
+          "x": 22176,
+          "y": 2816,
+          "width": 2120,
+          "height": 84,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "345"
+            }
+          ]
+        },
+        {
+          "id": 143,
+          "name": "Battery floor 1",
+          "type": "oneWay",
+          "x": 22376,
+          "y": 6272,
+          "width": 1640,
+          "height": 45,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "346"
+            }
+          ]
+        },
+        {
+          "id": 144,
+          "name": "Battery floor 1",
+          "type": "oneWay",
+          "x": 22376,
+          "y": 5568,
+          "width": 1640,
+          "height": 45,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "350"
+            }
+          ]
+        },
+        {
+          "id": 145,
+          "name": "Battery floor 1",
+          "type": "oneWay",
+          "x": 22376,
+          "y": 4864,
+          "width": 1640,
+          "height": 45,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "354"
+            }
+          ]
+        },
+        {
+          "id": 146,
+          "name": "Battery floor 1",
+          "type": "oneWay",
+          "x": 22376,
+          "y": 4096,
+          "width": 1640,
+          "height": 45,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "358"
+            }
+          ]
+        },
+        {
+          "id": 147,
+          "name": "Battery roof 2",
+          "type": "oneWay",
+          "x": 24536,
+          "y": 2560,
+          "width": 2120,
+          "height": 84,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "371"
+            }
+          ]
+        },
+        {
+          "id": 148,
+          "name": "Battery floor 2",
+          "type": "oneWay",
+          "x": 24736,
+          "y": 6272,
+          "width": 1640,
+          "height": 45,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "372"
+            }
+          ]
+        },
+        {
+          "id": 149,
+          "name": "Battery floor 2",
+          "type": "oneWay",
+          "x": 24736,
+          "y": 5568,
+          "width": 1640,
+          "height": 45,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "376"
+            }
+          ]
+        },
+        {
+          "id": 150,
+          "name": "Battery floor 2",
+          "type": "oneWay",
+          "x": 24736,
+          "y": 4864,
+          "width": 1640,
+          "height": 45,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "380"
+            }
+          ]
+        },
+        {
+          "id": 151,
+          "name": "Battery floor 2",
+          "type": "oneWay",
+          "x": 24736,
+          "y": 4096,
+          "width": 1640,
+          "height": 45,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "384"
+            }
+          ]
+        },
+        {
+          "id": 152,
+          "name": "Battery floor 2",
+          "type": "oneWay",
+          "x": 24736,
+          "y": 2816,
+          "width": 1640,
+          "height": 45,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "388"
+            }
+          ]
+        },
+        {
+          "id": 153,
+          "name": "Battery roof 3",
+          "type": "oneWay",
+          "x": 27016,
+          "y": 2816,
+          "width": 2120,
+          "height": 84,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "401"
+            }
+          ]
+        },
+        {
+          "id": 154,
+          "name": "Battery floor 3",
+          "type": "oneWay",
+          "x": 27216,
+          "y": 6272,
+          "width": 1640,
+          "height": 45,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "402"
+            }
+          ]
+        },
+        {
+          "id": 155,
+          "name": "Battery floor 3",
+          "type": "oneWay",
+          "x": 27216,
+          "y": 5568,
+          "width": 1640,
+          "height": 45,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "406"
+            }
+          ]
+        },
+        {
+          "id": 156,
+          "name": "Battery floor 3",
+          "type": "oneWay",
+          "x": 27216,
+          "y": 4864,
+          "width": 1640,
+          "height": 45,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "410"
+            }
+          ]
+        },
+        {
+          "id": 157,
+          "name": "Battery floor 3",
+          "type": "oneWay",
+          "x": 27216,
+          "y": 4096,
+          "width": 1640,
+          "height": 45,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "414"
+            }
+          ]
+        },
+        {
+          "id": 158,
+          "name": "Cross battery bridge",
+          "type": "oneWay",
+          "x": 24140,
+          "y": 4864,
+          "width": 630,
+          "height": 44,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "418"
+            }
+          ]
+        },
+        {
+          "id": 159,
+          "name": "Cross battery bridge",
+          "type": "oneWay",
+          "x": 26500,
+          "y": 4864,
+          "width": 750,
+          "height": 44,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "419"
+            }
+          ]
+        },
+        {
+          "id": 160,
+          "name": "Cross battery bridge",
+          "type": "oneWay",
+          "x": 24140,
+          "y": 2816,
+          "width": 630,
+          "height": 44,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "420"
+            }
+          ]
+        },
+        {
+          "id": 161,
+          "name": "Cross battery bridge",
+          "type": "oneWay",
+          "x": 26500,
+          "y": 2816,
+          "width": 750,
+          "height": 44,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "421"
+            }
+          ]
+        },
+        {
+          "id": 162,
+          "name": "East floor 0",
+          "type": "oneWay",
+          "x": 29496,
+          "y": 6272,
+          "width": 2850,
+          "height": 64,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "436"
+            }
+          ]
+        },
+        {
+          "id": 163,
+          "name": "East floor 1",
+          "type": "oneWay",
+          "x": 29496,
+          "y": 5568,
+          "width": 1900,
+          "height": 64,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "440"
+            }
+          ]
+        },
+        {
+          "id": 164,
+          "name": "East floor 2",
+          "type": "oneWay",
+          "x": 29496,
+          "y": 4800,
+          "width": 2850,
+          "height": 64,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "444"
+            }
+          ]
+        },
+        {
+          "id": 165,
+          "name": "East floor 3",
+          "type": "oneWay",
+          "x": 29496,
+          "y": 4064,
+          "width": 1900,
+          "height": 64,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "448"
+            }
+          ]
+        },
+        {
+          "id": 166,
+          "name": "East floor 4",
+          "type": "oneWay",
+          "x": 29496,
+          "y": 3296,
+          "width": 2850,
+          "height": 64,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "452"
+            }
+          ]
+        },
+        {
+          "id": 167,
+          "name": "East floor 5",
+          "type": "oneWay",
+          "x": 29496,
+          "y": 2560,
+          "width": 1900,
+          "height": 64,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "456"
+            }
+          ]
+        },
+        {
+          "id": 168,
+          "name": "East floor 6",
+          "type": "oneWay",
+          "x": 29496,
+          "y": 1792,
+          "width": 2850,
+          "height": 64,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "460"
+            }
+          ]
+        },
+        {
+          "id": 169,
+          "name": "East floor 7",
+          "type": "oneWay",
+          "x": 29496,
+          "y": 1024,
+          "width": 1900,
+          "height": 64,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "464"
+            }
+          ]
+        },
+        {
+          "id": 170,
+          "name": "East floor 8",
+          "type": "oneWay",
+          "x": 29496,
+          "y": 128,
+          "width": 2850,
+          "height": 64,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "468"
+            }
+          ]
+        },
+        {
+          "id": 171,
+          "name": "Broken bridge main",
+          "type": "oneWay",
+          "x": 160,
+          "y": 128,
+          "width": 3072,
+          "height": 80,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "472"
+            }
+          ]
+        },
+        {
+          "id": 172,
+          "name": "Broken bridge main",
+          "type": "oneWay",
+          "x": 3232,
+          "y": 128,
+          "width": 1952,
+          "height": 80,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "474"
+            }
+          ]
+        },
+        {
+          "id": 173,
+          "name": "Broken bridge main",
+          "type": "oneWay",
+          "x": 5510,
+          "y": 320,
+          "width": 2960,
+          "height": 80,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "476"
+            }
+          ]
+        },
+        {
+          "id": 174,
+          "name": "Broken bridge main",
+          "type": "oneWay",
+          "x": 8830,
+          "y": 192,
+          "width": 3760,
+          "height": 80,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "478"
+            }
+          ]
+        },
+        {
+          "id": 175,
+          "name": "Broken bridge main",
+          "type": "oneWay",
+          "x": 12960,
+          "y": 480,
+          "width": 4180,
+          "height": 80,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "480"
+            }
+          ]
+        },
+        {
+          "id": 176,
+          "name": "Broken bridge main",
+          "type": "oneWay",
+          "x": 17500,
+          "y": 288,
+          "width": 3640,
+          "height": 80,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "482"
+            }
+          ]
+        },
+        {
+          "id": 177,
+          "name": "Broken bridge main",
+          "type": "oneWay",
+          "x": 21500,
+          "y": 128,
+          "width": 4096,
+          "height": 80,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "484"
+            }
+          ]
+        },
+        {
+          "id": 178,
+          "name": "Broken bridge main",
+          "type": "oneWay",
+          "x": 25956,
+          "y": 128,
+          "width": 3420,
+          "height": 80,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "486"
+            }
+          ]
+        },
+        {
+          "id": 179,
+          "name": "Broken bridge main",
+          "type": "oneWay",
+          "x": 29376,
+          "y": 128,
+          "width": 3072,
+          "height": 80,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "488"
+            }
+          ]
+        },
+        {
+          "id": 180,
+          "name": "Bridge recovery catwalk",
+          "type": "oneWay",
+          "x": 4640,
+          "y": 880,
+          "width": 1580,
+          "height": 40,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "490"
+            }
+          ]
+        },
+        {
+          "id": 181,
+          "name": "Bridge recovery catwalk",
+          "type": "oneWay",
+          "x": 7820,
+          "y": 1056,
+          "width": 1700,
+          "height": 40,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "491"
+            }
+          ]
+        },
+        {
+          "id": 182,
+          "name": "Bridge recovery catwalk",
+          "type": "oneWay",
+          "x": 12040,
+          "y": 1080,
+          "width": 1560,
+          "height": 40,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "492"
+            }
+          ]
+        },
+        {
+          "id": 183,
+          "name": "Bridge recovery catwalk",
+          "type": "oneWay",
+          "x": 13500,
+          "y": 1392,
+          "width": 1260,
+          "height": 40,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "493"
+            }
+          ]
+        },
+        {
+          "id": 184,
+          "name": "Bridge recovery catwalk",
+          "type": "oneWay",
+          "x": 14590,
+          "y": 1136,
+          "width": 1280,
+          "height": 40,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "494"
+            }
+          ]
+        },
+        {
+          "id": 185,
+          "name": "Bridge recovery catwalk",
+          "type": "oneWay",
+          "x": 16400,
+          "y": 1040,
+          "width": 1900,
+          "height": 40,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "495"
+            }
+          ]
+        },
+        {
+          "id": 186,
+          "name": "Bridge recovery catwalk",
+          "type": "oneWay",
+          "x": 20700,
+          "y": 512,
+          "width": 1900,
+          "height": 40,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "496"
+            }
+          ]
+        },
+        {
+          "id": 187,
+          "name": "Bridge recovery catwalk",
+          "type": "oneWay",
+          "x": 24900,
+          "y": 512,
+          "width": 1900,
+          "height": 40,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "497"
+            }
+          ]
+        },
+        {
+          "id": 188,
+          "name": "West B1",
+          "type": "oneWay",
+          "x": 960,
+          "y": 7040,
+          "width": 9984,
+          "height": 50,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "529"
+            }
+          ]
+        },
+        {
+          "id": 189,
+          "name": "B1 return landing",
+          "type": "oneWay",
+          "x": 2100,
+          "y": 6656,
+          "width": 660,
+          "height": 30,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "533"
+            }
+          ]
+        },
+        {
+          "id": 190,
+          "name": "East bypass deck",
+          "type": "oneWay",
+          "x": 25800,
+          "y": 7104,
+          "width": 1700,
+          "height": 45,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "570"
+            }
+          ]
+        },
+        {
+          "id": 191,
+          "name": "Fan inspection balcony",
+          "type": "oneWay",
+          "x": 29180,
+          "y": 7424,
+          "width": 1330,
+          "height": 42,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "581"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "objectgroup",
+      "name": "D02 continuous ramps",
+      "visible": true,
+      "opacity": 1,
+      "draworder": "topdown",
+      "objects": [
+        {
+          "id": 192,
+          "name": "West stair 0a",
+          "type": "ramp",
+          "x": 1100,
+          "y": 6272,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 720,
+              "y": -352
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "61"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 193,
+          "name": "West stair 0b",
+          "type": "ramp",
+          "x": 1900,
+          "y": 5920,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": -720,
+              "y": -352
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "63"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 194,
+          "name": "West stair 1a",
+          "type": "ramp",
+          "x": 1100,
+          "y": 5568,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 720,
+              "y": -352
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "64"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 195,
+          "name": "West stair 1b",
+          "type": "ramp",
+          "x": 1900,
+          "y": 5216,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": -720,
+              "y": -352
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "66"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 196,
+          "name": "West stair 2a",
+          "type": "ramp",
+          "x": 1100,
+          "y": 4864,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 720,
+              "y": -384
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "67"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 197,
+          "name": "West stair 2b",
+          "type": "ramp",
+          "x": 1900,
+          "y": 4480,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": -720,
+              "y": -384
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "69"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 198,
+          "name": "West stair 3a",
+          "type": "ramp",
+          "x": 1100,
+          "y": 4096,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 720,
+              "y": -384
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "70"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 199,
+          "name": "West stair 3b",
+          "type": "ramp",
+          "x": 1900,
+          "y": 3712,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": -720,
+              "y": -384
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "72"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 200,
+          "name": "West stair 4a",
+          "type": "ramp",
+          "x": 1100,
+          "y": 3328,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 720,
+              "y": -384
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "73"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 201,
+          "name": "West stair 4b",
+          "type": "ramp",
+          "x": 1900,
+          "y": 2944,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": -720,
+              "y": -384
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "75"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 202,
+          "name": "Drydock stair",
+          "type": "ramp",
+          "x": 12614,
+          "y": 6272,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 386,
+              "y": 192
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "200"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 203,
+          "name": "Drydock stair",
+          "type": "ramp",
+          "x": 13000,
+          "y": 6464,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 300,
+              "y": 192
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "201"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 204,
+          "name": "Drydock stair",
+          "type": "ramp",
+          "x": 13300,
+          "y": 6656,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 300,
+              "y": 192
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "202"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 205,
+          "name": "Drydock stair",
+          "type": "ramp",
+          "x": 20000,
+          "y": 6848,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 400,
+              "y": -192
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "203"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 206,
+          "name": "Drydock stair",
+          "type": "ramp",
+          "x": 20400,
+          "y": 6656,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 620,
+              "y": -384
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "204"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 207,
+          "name": "Ship internal stair",
+          "type": "ramp",
+          "x": 14350,
+          "y": 6432,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 750,
+              "y": -544
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "308"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 208,
+          "name": "Ship internal stair",
+          "type": "ramp",
+          "x": 17050,
+          "y": 5888,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 750,
+              "y": -480
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "309"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 209,
+          "name": "Ship internal stair",
+          "type": "ramp",
+          "x": 19500,
+          "y": 5408,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 700,
+              "y": 480
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "310"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 210,
+          "name": "Ship internal stair",
+          "type": "ramp",
+          "x": 20100,
+          "y": 5888,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": -850,
+              "y": 544
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "311"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 211,
+          "name": "Wheelhouse access",
+          "type": "ramp",
+          "x": 18880,
+          "y": 5408,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 920,
+              "y": -388
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "315"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 212,
+          "name": "Wheelhouse upper",
+          "type": "ramp",
+          "x": 20000,
+          "y": 5020,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": -800,
+              "y": -730
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "316"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 213,
+          "name": "Portal west 1",
+          "type": "ramp",
+          "x": 12850,
+          "y": 5408,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 820,
+              "y": -896
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "323"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 214,
+          "name": "Portal west 2",
+          "type": "ramp",
+          "x": 13670,
+          "y": 4512,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": -790,
+              "y": -652
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "324"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 215,
+          "name": "Portal west 3",
+          "type": "ramp",
+          "x": 12880,
+          "y": 3860,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 820,
+              "y": -660
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "326"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 216,
+          "name": "Boarding gangway",
+          "type": "ramp",
+          "x": 12100,
+          "y": 6272,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 1250,
+              "y": -864
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "330"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 217,
+          "name": "Boarding gangway",
+          "type": "ramp",
+          "x": 20770,
+          "y": 5408,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 930,
+              "y": 864
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "331"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 218,
+          "name": "Battery stair 1-0",
+          "type": "ramp",
+          "x": 22536,
+          "y": 6272,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 1300,
+              "y": -704
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "347"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 219,
+          "name": "Battery stair 1-1",
+          "type": "ramp",
+          "x": 23996,
+          "y": 5568,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": -1460,
+              "y": -704
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "351"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 220,
+          "name": "Battery stair 1-2",
+          "type": "ramp",
+          "x": 22376,
+          "y": 4864,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 1460,
+              "y": -768
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "355"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 221,
+          "name": "Battery stair 1-3",
+          "type": "ramp",
+          "x": 23996,
+          "y": 4096,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": -1460,
+              "y": -1280
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "359"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 222,
+          "name": "Battery stair 2-0",
+          "type": "ramp",
+          "x": 24896,
+          "y": 6272,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 1300,
+              "y": -704
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "373"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 223,
+          "name": "Battery stair 2-1",
+          "type": "ramp",
+          "x": 26356,
+          "y": 5568,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": -1460,
+              "y": -704
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "377"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 224,
+          "name": "Battery stair 2-2",
+          "type": "ramp",
+          "x": 24736,
+          "y": 4864,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 1460,
+              "y": -768
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "381"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 225,
+          "name": "Battery stair 2-3",
+          "type": "ramp",
+          "x": 26356,
+          "y": 4096,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": -1460,
+              "y": -1280
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "385"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 226,
+          "name": "Battery stair 2-4",
+          "type": "ramp",
+          "x": 24736,
+          "y": 2816,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 1460,
+              "y": -256
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "389"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 227,
+          "name": "Battery stair 3-0",
+          "type": "ramp",
+          "x": 27376,
+          "y": 6272,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 1300,
+              "y": -704
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "403"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 228,
+          "name": "Battery stair 3-1",
+          "type": "ramp",
+          "x": 28836,
+          "y": 5568,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": -1460,
+              "y": -704
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "407"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 229,
+          "name": "Battery stair 3-2",
+          "type": "ramp",
+          "x": 27216,
+          "y": 4864,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 1460,
+              "y": -768
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "411"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 230,
+          "name": "Battery stair 3-3",
+          "type": "ramp",
+          "x": 28836,
+          "y": 4096,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": -1460,
+              "y": -1280
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "415"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 231,
+          "name": "East stair 0",
+          "type": "ramp",
+          "x": 29596,
+          "y": 6272,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 1000,
+              "y": -704
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "439"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 232,
+          "name": "East stair 1",
+          "type": "ramp",
+          "x": 31196,
+          "y": 5568,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": -1000,
+              "y": -768
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "443"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 233,
+          "name": "East stair 2",
+          "type": "ramp",
+          "x": 29596,
+          "y": 4800,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 1000,
+              "y": -736
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "447"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 234,
+          "name": "East stair 3",
+          "type": "ramp",
+          "x": 31196,
+          "y": 4064,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": -1000,
+              "y": -768
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "451"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 235,
+          "name": "East stair 4",
+          "type": "ramp",
+          "x": 29596,
+          "y": 3296,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 1000,
+              "y": -736
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "455"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 236,
+          "name": "East stair 5",
+          "type": "ramp",
+          "x": 31196,
+          "y": 2560,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": -1000,
+              "y": -768
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "459"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 237,
+          "name": "East stair 6",
+          "type": "ramp",
+          "x": 29596,
+          "y": 1792,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 1000,
+              "y": -768
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "463"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 238,
+          "name": "East stair 7",
+          "type": "ramp",
+          "x": 31196,
+          "y": 1024,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": -1000,
+              "y": -896
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "467"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 239,
+          "name": "B2 to B1",
+          "type": "ramp",
+          "x": 2320,
+          "y": 7808,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": -1280,
+              "y": -768
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "531"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 240,
+          "name": "B1 return lower",
+          "type": "ramp",
+          "x": 1880,
+          "y": 7040,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 720,
+              "y": -384
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "532"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 241,
+          "name": "B1 return upper",
+          "type": "ramp",
+          "x": 2160,
+          "y": 6656,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": -372,
+              "y": -384
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "534"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 242,
+          "name": "East basement connector",
+          "type": "ramp",
+          "x": 13164,
+          "y": 7616,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 476,
+              "y": 320
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "559"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 243,
+          "name": "East basement connector",
+          "type": "ramp",
+          "x": 15540,
+          "y": 7936,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 540,
+              "y": -288
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "560"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 244,
+          "name": "East basement connector",
+          "type": "ramp",
+          "x": 18400,
+          "y": 7648,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 600,
+              "y": 256
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "561"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 245,
+          "name": "East basement connector",
+          "type": "ramp",
+          "x": 20760,
+          "y": 7904,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 360,
+              "y": -96
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "562"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 246,
+          "name": "East bypass west",
+          "type": "ramp",
+          "x": 24980,
+          "y": 7808,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 970,
+              "y": -704
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "571"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 247,
+          "name": "East bypass east",
+          "type": "ramp",
+          "x": 27320,
+          "y": 7104,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 980,
+              "y": 704
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "572"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 248,
+          "name": "Fan balcony west",
+          "type": "ramp",
+          "x": 28400,
+          "y": 7808,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 1050,
+              "y": -384
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "582"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 249,
+          "name": "Fan balcony east",
+          "type": "ramp",
+          "x": 30380,
+          "y": 7424,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 1070,
+              "y": 384
+            }
+          ],
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "583"
+            },
+            {
+              "name": "requiresB",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "dropThrough",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "objectgroup",
+      "name": "D03 independent crates",
+      "visible": true,
+      "opacity": 1,
+      "draworder": "topdown",
+      "objects": [
+        {
+          "id": 250,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 3490,
+          "y": 6016,
+          "width": 544.5818181818182,
+          "height": 256,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "106"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 251,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 4070,
+          "y": 6016,
+          "width": 544.5818181818182,
+          "height": 256,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "107"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 252,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 4070,
+          "y": 5760,
+          "width": 544.5818181818182,
+          "height": 256,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "108"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 253,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 4700,
+          "y": 6016,
+          "width": 544.5818181818182,
+          "height": 256,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "109"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 254,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 5770,
+          "y": 6016,
+          "width": 544.5818181818182,
+          "height": 256,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "110"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 255,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 5770,
+          "y": 5760,
+          "width": 544.5818181818182,
+          "height": 256,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "111"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 256,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 6350,
+          "y": 6016,
+          "width": 544.5818181818182,
+          "height": 256,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "112"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 257,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 7020,
+          "y": 6016,
+          "width": 544.5818181818182,
+          "height": 256,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "113"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 258,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 7020,
+          "y": 5760,
+          "width": 544.5818181818182,
+          "height": 256,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "114"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 259,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 8170,
+          "y": 6016,
+          "width": 544.5818181818182,
+          "height": 256,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "115"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 260,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 8750,
+          "y": 6016,
+          "width": 544.5818181818182,
+          "height": 256,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "116"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 261,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 8750,
+          "y": 5760,
+          "width": 544.5818181818182,
+          "height": 256,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "117"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 262,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 9400,
+          "y": 6016,
+          "width": 544.5818181818182,
+          "height": 256,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "118"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 263,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 9980,
+          "y": 6016,
+          "width": 544.5818181818182,
+          "height": 256,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "119"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 264,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 9980,
+          "y": 5760,
+          "width": 544.5818181818182,
+          "height": 256,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "120"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 265,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 3530,
+          "y": 5248,
+          "width": 544.5818181818182,
+          "height": 256,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "121"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 266,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 3530,
+          "y": 4992,
+          "width": 544.5818181818182,
+          "height": 256,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "122"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 267,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 4130,
+          "y": 5248,
+          "width": 544.5818181818182,
+          "height": 256,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "123"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 268,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 5750,
+          "y": 5248,
+          "width": 544.5818181818182,
+          "height": 256,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "124"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 269,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 6340,
+          "y": 5248,
+          "width": 544.5818181818182,
+          "height": 256,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "125"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 270,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 6340,
+          "y": 4992,
+          "width": 544.5818181818182,
+          "height": 256,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "126"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 271,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 7010,
+          "y": 5248,
+          "width": 544.5818181818182,
+          "height": 256,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "127"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 272,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 8150,
+          "y": 5248,
+          "width": 544.5818181818182,
+          "height": 256,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "128"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 273,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 8740,
+          "y": 5248,
+          "width": 544.5818181818182,
+          "height": 256,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "129"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 274,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 8740,
+          "y": 4992,
+          "width": 544.5818181818182,
+          "height": 256,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "130"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 275,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 9380,
+          "y": 5248,
+          "width": 544.5818181818182,
+          "height": 256,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "131"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 276,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 9980,
+          "y": 5248,
+          "width": 544.5818181818182,
+          "height": 256,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "132"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 277,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 9980,
+          "y": 4992,
+          "width": 544.5818181818182,
+          "height": 256,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "133"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 278,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 4500,
+          "y": 4480,
+          "width": 544.5818181818182,
+          "height": 256,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "134"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 279,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 5090,
+          "y": 4480,
+          "width": 544.5818181818182,
+          "height": 256,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "135"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 280,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 5090,
+          "y": 4224,
+          "width": 544.5818181818182,
+          "height": 256,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "136"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 281,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 6330,
+          "y": 4480,
+          "width": 544.5818181818182,
+          "height": 256,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "137"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 282,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 6920,
+          "y": 4480,
+          "width": 544.5818181818182,
+          "height": 256,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "138"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 283,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 6920,
+          "y": 4224,
+          "width": 544.5818181818182,
+          "height": 256,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "139"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 284,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 7510,
+          "y": 4480,
+          "width": 544.5818181818182,
+          "height": 256,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "140"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 285,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 8560,
+          "y": 4480,
+          "width": 544.5818181818182,
+          "height": 256,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "141"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 286,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 9220,
+          "y": 4480,
+          "width": 544.5818181818182,
+          "height": 256,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "142"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 287,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 9220,
+          "y": 4224,
+          "width": 544.5818181818182,
+          "height": 256,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "143"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 288,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 9820,
+          "y": 4480,
+          "width": 544.5818181818182,
+          "height": 256,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "144"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 289,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 4830,
+          "y": 3712,
+          "width": 544.5818181818182,
+          "height": 256,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "145"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 290,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 7060,
+          "y": 3712,
+          "width": 544.5818181818182,
+          "height": 256,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "146"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 291,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 7650,
+          "y": 3712,
+          "width": 544.5818181818182,
+          "height": 256,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "147"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 292,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 7650,
+          "y": 3456,
+          "width": 544.5818181818182,
+          "height": 256,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "148"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 293,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 8260,
+          "y": 3712,
+          "width": 544.5818181818182,
+          "height": 256,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "149"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 294,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 9270,
+          "y": 3712,
+          "width": 544.5818181818182,
+          "height": 256,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "150"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 295,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 9860,
+          "y": 3712,
+          "width": 544.5818181818182,
+          "height": 256,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "151"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 296,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 9860,
+          "y": 3456,
+          "width": 544.5818181818182,
+          "height": 256,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "152"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 297,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 11440,
+          "y": 6048,
+          "width": 476.50909090909096,
+          "height": 224,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "332"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 298,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 14300,
+          "y": 5184,
+          "width": 476.50909090909096,
+          "height": 224,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "333"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 299,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 17900,
+          "y": 5184,
+          "width": 476.50909090909096,
+          "height": 224,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "334"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 300,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 14900,
+          "y": 6208,
+          "width": 476.50909090909096,
+          "height": 224,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "335"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 301,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 2970,
+          "y": 7632,
+          "width": 374.40000000000003,
+          "height": 176,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "540"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 302,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 2970,
+          "y": 7456,
+          "width": 374.40000000000003,
+          "height": 176,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "541"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 303,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 3420,
+          "y": 7632,
+          "width": 374.40000000000003,
+          "height": 176,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "542"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 304,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 4850,
+          "y": 6864,
+          "width": 374.40000000000003,
+          "height": 176,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "543"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 305,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 4850,
+          "y": 6688,
+          "width": 374.40000000000003,
+          "height": 176,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "544"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 306,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 6470,
+          "y": 6864,
+          "width": 374.40000000000003,
+          "height": 176,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "545"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 307,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 8420,
+          "y": 7632,
+          "width": 374.40000000000003,
+          "height": 176,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "546"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 308,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 8420,
+          "y": 7456,
+          "width": 374.40000000000003,
+          "height": 176,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "547"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 309,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 24200,
+          "y": 7584,
+          "width": 476.50909090909096,
+          "height": 224,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "573"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 310,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 25800,
+          "y": 7584,
+          "width": 476.50909090909096,
+          "height": 224,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "574"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 311,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 26310,
+          "y": 7584,
+          "width": 476.50909090909096,
+          "height": 224,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "575"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 312,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 26900,
+          "y": 7584,
+          "width": 476.50909090909096,
+          "height": 224,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "576"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 313,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 11950,
+          "y": 7392,
+          "width": 476.50909090909096,
+          "height": 224,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "584"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 314,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 16090,
+          "y": 7424,
+          "width": 476.50909090909096,
+          "height": 224,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "585"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 315,
+          "name": "cargo",
+          "type": "cargo",
+          "x": 19800,
+          "y": 7680,
+          "width": 476.50909090909096,
+          "height": 224,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "586"
+            },
+            {
+              "name": "loose",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "explosive",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "objectgroup",
+      "name": "D04 controls",
+      "visible": true,
+      "opacity": 1,
+      "draworder": "topdown",
+      "objects": [
+        {
+          "id": 316,
+          "name": "G",
+          "type": "power",
+          "x": 2280,
+          "y": 6172,
+          "width": 90,
+          "height": 90,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "id",
+              "type": "string",
+              "value": "G"
+            }
+          ]
+        },
+        {
+          "id": 317,
+          "name": "shuttle-west",
+          "type": "shuttle",
+          "x": 3190,
+          "y": 4764,
+          "width": 90,
+          "height": 90,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "id",
+              "type": "string",
+              "value": "shuttle-west"
+            }
+          ]
+        },
+        {
+          "id": 318,
+          "name": "shuttle-cargo",
+          "type": "shuttle",
+          "x": 4570,
+          "y": 4764,
+          "width": 90,
+          "height": 90,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "id",
+              "type": "string",
+              "value": "shuttle-cargo"
+            }
+          ]
+        },
+        {
+          "id": 319,
+          "name": "A",
+          "type": "dial",
+          "x": 1950,
+          "y": 7708,
+          "width": 90,
+          "height": 90,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "id",
+              "type": "string",
+              "value": "A"
+            }
+          ]
+        },
+        {
+          "id": 320,
+          "name": "B",
+          "type": "dial",
+          "x": 10624,
+          "y": 6940,
+          "width": 90,
+          "height": 90,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "id",
+              "type": "string",
+              "value": "B"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "objectgroup",
+      "name": "D05 lifts",
+      "visible": true,
+      "opacity": 1,
+      "draworder": "topdown",
+      "objects": [
+        {
+          "id": 321,
+          "name": "west",
+          "type": "liftShaft",
+          "x": 400,
+          "y": 2560,
+          "width": 480,
+          "height": 3712,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "rule",
+              "type": "string",
+              "value": "west"
+            },
+            {
+              "name": "stops",
+              "type": "string",
+              "value": "G,1F,2F,3F,4F,5F"
+            },
+            {
+              "name": "requiresG",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 322,
+          "name": "crown",
+          "type": "liftShaft",
+          "x": 2770,
+          "y": 128,
+          "width": 300,
+          "height": 2432,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "rule",
+              "type": "string",
+              "value": "crown"
+            },
+            {
+              "name": "stops",
+              "type": "string",
+              "value": "5F,T"
+            },
+            {
+              "name": "requiresG",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 323,
+          "name": "east",
+          "type": "liftShaft",
+          "x": 31650,
+          "y": 6272,
+          "width": 440,
+          "height": 1536,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "rule",
+              "type": "string",
+              "value": "east"
+            },
+            {
+              "name": "stops",
+              "type": "string",
+              "value": "G,B2"
+            },
+            {
+              "name": "requiresG",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "type": "objectgroup",
+      "name": "D07 regions",
+      "visible": true,
+      "opacity": 1,
+      "draworder": "topdown",
+      "objects": [
+        {
+          "id": 324,
+          "name": "左塔",
+          "type": "region",
+          "x": 160,
+          "y": 224,
+          "width": 3072,
+          "height": 6048,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "west"
+            }
+          ]
+        },
+        {
+          "id": 325,
+          "name": "货物区",
+          "type": "region",
+          "x": 3232,
+          "y": 2700,
+          "width": 8032,
+          "height": 3572,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "cargo"
+            }
+          ]
+        },
+        {
+          "id": 326,
+          "name": "中央码头",
+          "type": "region",
+          "x": 11264,
+          "y": 3000,
+          "width": 10752,
+          "height": 3920,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "dock"
+            }
+          ]
+        },
+        {
+          "id": 327,
+          "name": "防御区",
+          "type": "region",
+          "x": 22016,
+          "y": 2400,
+          "width": 7360,
+          "height": 3872,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "defense"
+            }
+          ]
+        },
+        {
+          "id": 328,
+          "name": "右塔",
+          "type": "region",
+          "x": 29376,
+          "y": 224,
+          "width": 3072,
+          "height": 6048,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "east"
+            }
+          ]
+        },
+        {
+          "id": 329,
+          "name": "断桥",
+          "type": "region",
+          "x": 160,
+          "y": 0,
+          "width": 32288,
+          "height": 1500,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "bridge"
+            }
+          ]
+        },
+        {
+          "id": 330,
+          "name": "西地下",
+          "type": "region",
+          "x": 160,
+          "y": 6376,
+          "width": 11104,
+          "height": 1700,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "underWest"
+            }
+          ]
+        },
+        {
+          "id": 331,
+          "name": "东地下",
+          "type": "region",
+          "x": 11384,
+          "y": 6976,
+          "width": 21064,
+          "height": 1180,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "runtimeId",
+              "type": "string",
+              "value": "underEast"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "nextobjectid": 332,
+  "nextlayerid": 8,
+  "properties": [
+    {
+      "name": "source",
+      "type": "string",
+      "value": "FullPortLayout.js"
+    },
+    {
+      "name": "purpose",
+      "type": "string",
+      "value": "Construction object diagram; runtime source remains JavaScript"
+    },
+    {
+      "name": "playerHeight",
+      "type": "float",
+      "value": 70
+    },
+    {
+      "name": "containerHeight",
+      "type": "float",
+      "value": 256
+    }
+  ]
+}

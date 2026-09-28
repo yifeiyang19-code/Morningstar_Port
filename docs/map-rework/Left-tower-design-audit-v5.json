@@ -1,0 +1,48 @@
+{
+  "scope": "Standalone WestTowerWorld sample only; original Cargo and P7 full map not revalidated",
+  "overall": "needs-revision",
+  "method": "Source inspection plus controlled simulation; not an uninterrupted combat playthrough",
+  "passivePressureProbes": [
+    {
+      "location": "G",
+      "seconds": 120,
+      "playerHp": 5,
+      "bossWarnings": 0,
+      "bossX": 3800,
+      "bossY": 7808
+    },
+    {
+      "location": "5F",
+      "seconds": 120,
+      "playerHp": 5,
+      "bossWarnings": 0,
+      "bossX": 3800,
+      "bossY": 7808
+    },
+    {
+      "location": "B1-east",
+      "seconds": 120,
+      "playerHp": 5,
+      "bossWarnings": 0,
+      "bossX": 3800,
+      "bossY": 7808
+    }
+  ],
+  "bestCaseExplosives": {
+    "initialBossHp": 420,
+    "crateCount": 3,
+    "damage": 210,
+    "remainingHp": 210
+  },
+  "repair": {
+    "boxes": 9,
+    "secondsEach": 12,
+    "minimumTotalSeconds": 108
+  },
+  "limitations": [
+    "No other Boss damage source in this sample",
+    "No completed combat victory loop",
+    "No proof of Boss pursuit reaching the 2F shuttle",
+    "No full P7 integration or all-skills validation"
+  ]
+}

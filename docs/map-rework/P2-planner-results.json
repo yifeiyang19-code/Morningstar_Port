@@ -1,0 +1,296 @@
+[
+  {
+    "from": "ENTRY TOWER checkpoint",
+    "to": "ENTRY TOWER checkpoint",
+    "waypoints": 1,
+    "expanded": 1
+  },
+  {
+    "from": "ENTRY TOWER checkpoint",
+    "to": "DEFENSE TOWER checkpoint",
+    "waypoints": 13,
+    "expanded": 7346
+  },
+  {
+    "from": "ENTRY TOWER checkpoint",
+    "to": "Cargo checkpoint",
+    "waypoints": 1,
+    "expanded": 30
+  },
+  {
+    "from": "ENTRY TOWER checkpoint",
+    "to": "Dock checkpoint",
+    "waypoints": 8,
+    "expanded": 3529
+  },
+  {
+    "from": "ENTRY TOWER checkpoint",
+    "to": "Defense checkpoint",
+    "waypoints": 11,
+    "expanded": 5624
+  },
+  {
+    "from": "ENTRY TOWER checkpoint",
+    "to": "Underport checkpoint",
+    "waypoints": 8,
+    "expanded": 4172
+  },
+  {
+    "from": "ENTRY TOWER checkpoint",
+    "to": "Bridge checkpoint",
+    "waypoints": 4,
+    "expanded": 1507
+  },
+  {
+    "from": "DEFENSE TOWER checkpoint",
+    "to": "ENTRY TOWER checkpoint",
+    "waypoints": 13,
+    "expanded": 5452
+  },
+  {
+    "from": "DEFENSE TOWER checkpoint",
+    "to": "DEFENSE TOWER checkpoint",
+    "waypoints": 1,
+    "expanded": 2
+  },
+  {
+    "from": "DEFENSE TOWER checkpoint",
+    "to": "Cargo checkpoint",
+    "waypoints": 12,
+    "expanded": 10399
+  },
+  {
+    "from": "DEFENSE TOWER checkpoint",
+    "to": "Dock checkpoint",
+    "waypoints": 8,
+    "expanded": 2351
+  },
+  {
+    "from": "DEFENSE TOWER checkpoint",
+    "to": "Defense checkpoint",
+    "waypoints": 4,
+    "expanded": 1325
+  },
+  {
+    "from": "DEFENSE TOWER checkpoint",
+    "to": "Underport checkpoint",
+    "waypoints": 7,
+    "expanded": 4661
+  },
+  {
+    "from": "DEFENSE TOWER checkpoint",
+    "to": "Bridge checkpoint",
+    "waypoints": 11,
+    "expanded": 18987
+  },
+  {
+    "from": "Cargo checkpoint",
+    "to": "ENTRY TOWER checkpoint",
+    "waypoints": 1,
+    "expanded": 30
+  },
+  {
+    "from": "Cargo checkpoint",
+    "to": "DEFENSE TOWER checkpoint",
+    "waypoints": 13,
+    "expanded": 4461
+  },
+  {
+    "from": "Cargo checkpoint",
+    "to": "Cargo checkpoint",
+    "waypoints": 1,
+    "expanded": 1
+  },
+  {
+    "from": "Cargo checkpoint",
+    "to": "Dock checkpoint",
+    "waypoints": 7,
+    "expanded": 1589
+  },
+  {
+    "from": "Cargo checkpoint",
+    "to": "Defense checkpoint",
+    "waypoints": 9,
+    "expanded": 3072
+  },
+  {
+    "from": "Cargo checkpoint",
+    "to": "Underport checkpoint",
+    "waypoints": 9,
+    "expanded": 2535
+  },
+  {
+    "from": "Cargo checkpoint",
+    "to": "Bridge checkpoint",
+    "waypoints": 3,
+    "expanded": 331
+  },
+  {
+    "from": "Dock checkpoint",
+    "to": "ENTRY TOWER checkpoint",
+    "waypoints": 7,
+    "expanded": 1725
+  },
+  {
+    "from": "Dock checkpoint",
+    "to": "DEFENSE TOWER checkpoint",
+    "waypoints": 8,
+    "expanded": 3361
+  },
+  {
+    "from": "Dock checkpoint",
+    "to": "Cargo checkpoint",
+    "waypoints": 7,
+    "expanded": 1608
+  },
+  {
+    "from": "Dock checkpoint",
+    "to": "Dock checkpoint",
+    "waypoints": 1,
+    "expanded": 1
+  },
+  {
+    "from": "Dock checkpoint",
+    "to": "Defense checkpoint",
+    "waypoints": 6,
+    "expanded": 1697
+  },
+  {
+    "from": "Dock checkpoint",
+    "to": "Underport checkpoint",
+    "waypoints": 3,
+    "expanded": 376
+  },
+  {
+    "from": "Dock checkpoint",
+    "to": "Bridge checkpoint",
+    "waypoints": 5,
+    "expanded": 4621
+  },
+  {
+    "from": "Defense checkpoint",
+    "to": "ENTRY TOWER checkpoint",
+    "waypoints": 11,
+    "expanded": 5693
+  },
+  {
+    "from": "Defense checkpoint",
+    "to": "DEFENSE TOWER checkpoint",
+    "waypoints": 5,
+    "expanded": 456
+  },
+  {
+    "from": "Defense checkpoint",
+    "to": "Cargo checkpoint",
+    "waypoints": 9,
+    "expanded": 6265
+  },
+  {
+    "from": "Defense checkpoint",
+    "to": "Dock checkpoint",
+    "waypoints": 4,
+    "expanded": 1688
+  },
+  {
+    "from": "Defense checkpoint",
+    "to": "Defense checkpoint",
+    "waypoints": 1,
+    "expanded": 1
+  },
+  {
+    "from": "Defense checkpoint",
+    "to": "Underport checkpoint",
+    "waypoints": 5,
+    "expanded": 2109
+  },
+  {
+    "from": "Defense checkpoint",
+    "to": "Bridge checkpoint",
+    "waypoints": 8,
+    "expanded": 12704
+  },
+  {
+    "from": "Underport checkpoint",
+    "to": "ENTRY TOWER checkpoint",
+    "waypoints": 8,
+    "expanded": 3614
+  },
+  {
+    "from": "Underport checkpoint",
+    "to": "DEFENSE TOWER checkpoint",
+    "waypoints": 8,
+    "expanded": 4310
+  },
+  {
+    "from": "Underport checkpoint",
+    "to": "Cargo checkpoint",
+    "waypoints": 8,
+    "expanded": 4136
+  },
+  {
+    "from": "Underport checkpoint",
+    "to": "Dock checkpoint",
+    "waypoints": 3,
+    "expanded": 855
+  },
+  {
+    "from": "Underport checkpoint",
+    "to": "Defense checkpoint",
+    "waypoints": 6,
+    "expanded": 2220
+  },
+  {
+    "from": "Underport checkpoint",
+    "to": "Underport checkpoint",
+    "waypoints": 1,
+    "expanded": 1
+  },
+  {
+    "from": "Underport checkpoint",
+    "to": "Bridge checkpoint",
+    "waypoints": 6,
+    "expanded": 2694
+  },
+  {
+    "from": "Bridge checkpoint",
+    "to": "ENTRY TOWER checkpoint",
+    "waypoints": 4,
+    "expanded": 1328
+  },
+  {
+    "from": "Bridge checkpoint",
+    "to": "DEFENSE TOWER checkpoint",
+    "waypoints": 11,
+    "expanded": 19649
+  },
+  {
+    "from": "Bridge checkpoint",
+    "to": "Cargo checkpoint",
+    "waypoints": 3,
+    "expanded": 312
+  },
+  {
+    "from": "Bridge checkpoint",
+    "to": "Dock checkpoint",
+    "waypoints": 6,
+    "expanded": 5457
+  },
+  {
+    "from": "Bridge checkpoint",
+    "to": "Defense checkpoint",
+    "waypoints": 8,
+    "expanded": 13730
+  },
+  {
+    "from": "Bridge checkpoint",
+    "to": "Underport checkpoint",
+    "waypoints": 6,
+    "expanded": 5645
+  },
+  {
+    "from": "Bridge checkpoint",
+    "to": "Bridge checkpoint",
+    "waypoints": 1,
+    "expanded": 2
+  }
+]

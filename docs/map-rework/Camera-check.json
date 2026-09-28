@@ -1,0 +1,19 @@
+{
+  "normal": {
+    "zoom": 0.75,
+    "width": 1706.6666666666667,
+    "height": 960,
+    "hudZoom": 1,
+    "hudX": 18,
+    "hudY": 16,
+    "cameras": 2,
+    "aimError": -4.547473508864641e-13,
+    "maxCenterError": 0,
+    "sampleCount": 101
+  },
+  "edge": {
+    "dx": 0,
+    "dy": 0
+  },
+  "errors": []
+}

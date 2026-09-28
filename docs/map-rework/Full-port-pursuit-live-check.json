@@ -1,0 +1,2108 @@
+{
+  "scope": "Actual FullPortScene battle via visible controls; no forced attack or invulnerability. Initial player position is the normal spawn.",
+  "firstRun": {
+    "controls": [
+      "enter battle",
+      "stand still"
+    ],
+    "events": [
+      {
+        "at": 7512,
+        "kind": "arsenal-warning",
+        "attack": "missiles"
+      },
+      {
+        "at": 8612,
+        "kind": "missile-fired",
+        "index": 1
+      },
+      {
+        "at": 8712,
+        "kind": "missile-fired",
+        "index": 2
+      },
+      {
+        "at": 8796,
+        "kind": "missile-fired",
+        "index": 3
+      },
+      {
+        "at": 8879,
+        "kind": "missile-fired",
+        "index": 4
+      },
+      {
+        "at": 8962,
+        "kind": "missile-fired",
+        "index": 5
+      },
+      {
+        "at": 9046,
+        "kind": "missile-fired",
+        "index": 6
+      },
+      {
+        "at": 9129,
+        "kind": "missile-fired",
+        "index": 7
+      },
+      {
+        "at": 9212,
+        "kind": "missile-fired",
+        "index": 8
+      },
+      {
+        "at": 9296,
+        "kind": "missile-fired",
+        "index": 9
+      },
+      {
+        "at": 9379,
+        "kind": "missile-fired",
+        "index": 10
+      },
+      {
+        "at": 9479,
+        "kind": "missile-fired",
+        "index": 11
+      },
+      {
+        "at": 9562,
+        "kind": "missile-fired",
+        "index": 12
+      },
+      {
+        "at": 9645,
+        "kind": "missile-fired",
+        "index": 13
+      },
+      {
+        "at": 9729,
+        "kind": "missile-fired",
+        "index": 14
+      },
+      {
+        "at": 9812,
+        "kind": "missile-fired",
+        "index": 15
+      },
+      {
+        "at": 9812,
+        "kind": "player-hit",
+        "source": "Missile",
+        "hp": 5
+      },
+      {
+        "at": 9895,
+        "kind": "missile-fired",
+        "index": 16
+      },
+      {
+        "at": 9979,
+        "kind": "missile-fired",
+        "index": 17
+      },
+      {
+        "at": 10062,
+        "kind": "missile-fired",
+        "index": 18
+      },
+      {
+        "at": 10845,
+        "kind": "player-hit",
+        "source": "Missile",
+        "hp": 4
+      },
+      {
+        "at": 11795,
+        "kind": "arsenal-cancelled",
+        "attack": "missiles",
+        "reason": "complete"
+      },
+      {
+        "at": 11795,
+        "kind": "arsenal-ended",
+        "attack": "missiles"
+      },
+      {
+        "at": 13078,
+        "kind": "pressure-warning",
+        "attack": "gravity",
+        "x": 2210,
+        "y": 6237
+      },
+      {
+        "at": 14695,
+        "kind": "pressure-active",
+        "attack": "gravity"
+      },
+      {
+        "at": 18561,
+        "kind": "pressure-ended",
+        "attack": "gravity"
+      },
+      {
+        "at": 24010,
+        "kind": "arsenal-warning",
+        "attack": "slaughter"
+      },
+      {
+        "at": 25127,
+        "kind": "slash-lock",
+        "index": 0,
+        "unit": "purple",
+        "x": 2210,
+        "sx": 2040,
+        "ex": 2310,
+        "dir": 1
+      },
+      {
+        "at": 25343,
+        "kind": "slash-strike",
+        "index": 0,
+        "unit": "purple"
+      },
+      {
+        "at": 25377,
+        "kind": "player-hit",
+        "source": "Slaughter",
+        "hp": 3
+      },
+      {
+        "at": 25577,
+        "kind": "slash-lock",
+        "index": 1,
+        "unit": "green",
+        "x": 2210,
+        "sx": 2040,
+        "ex": 2310,
+        "dir": 1
+      },
+      {
+        "at": 25793,
+        "kind": "slash-strike",
+        "index": 1,
+        "unit": "green"
+      },
+      {
+        "at": 26043,
+        "kind": "slash-lock",
+        "index": 2,
+        "unit": "purple",
+        "x": 2210,
+        "sx": 2040,
+        "ex": 2310,
+        "dir": 1
+      },
+      {
+        "at": 26260,
+        "kind": "slash-strike",
+        "index": 2,
+        "unit": "purple"
+      },
+      {
+        "at": 26493,
+        "kind": "slash-lock",
+        "index": 3,
+        "unit": "green",
+        "x": 2210,
+        "sx": 2040,
+        "ex": 2310,
+        "dir": 1
+      },
+      {
+        "at": 26727,
+        "kind": "slash-strike",
+        "index": 3,
+        "unit": "green"
+      },
+      {
+        "at": 26760,
+        "kind": "player-hit",
+        "source": "Slaughter",
+        "hp": 2
+      },
+      {
+        "at": 26960,
+        "kind": "slash-lock",
+        "index": 4,
+        "unit": "purple",
+        "x": 2210,
+        "sx": 2040,
+        "ex": 2310,
+        "dir": 1
+      },
+      {
+        "at": 27176,
+        "kind": "slash-strike",
+        "index": 4,
+        "unit": "purple"
+      },
+      {
+        "at": 27426,
+        "kind": "slash-lock",
+        "index": 5,
+        "unit": "green",
+        "x": 2210,
+        "sx": 2040,
+        "ex": 2310,
+        "dir": 1
+      },
+      {
+        "at": 27643,
+        "kind": "slash-strike",
+        "index": 5,
+        "unit": "green"
+      },
+      {
+        "at": 27876,
+        "kind": "slash-lock",
+        "index": 6,
+        "unit": "purple",
+        "x": 2210,
+        "sx": 2040,
+        "ex": 2310,
+        "dir": 1
+      },
+      {
+        "at": 28093,
+        "kind": "slash-strike",
+        "index": 6,
+        "unit": "purple"
+      },
+      {
+        "at": 28126,
+        "kind": "player-hit",
+        "source": "Slaughter",
+        "hp": 1
+      },
+      {
+        "at": 28343,
+        "kind": "slash-lock",
+        "index": 7,
+        "unit": "green",
+        "x": 2210,
+        "sx": 2040,
+        "ex": 2310,
+        "dir": 1
+      },
+      {
+        "at": 28560,
+        "kind": "slash-strike",
+        "index": 7,
+        "unit": "green"
+      },
+      {
+        "at": 28793,
+        "kind": "slash-lock",
+        "index": 8,
+        "unit": "purple",
+        "x": 2210,
+        "sx": 2040,
+        "ex": 2310,
+        "dir": 1
+      },
+      {
+        "at": 29026,
+        "kind": "slash-strike",
+        "index": 8,
+        "unit": "purple"
+      },
+      {
+        "at": 29260,
+        "kind": "slash-lock",
+        "index": 9,
+        "unit": "green",
+        "x": 2210,
+        "sx": 2040,
+        "ex": 2310,
+        "dir": 1
+      },
+      {
+        "at": 29476,
+        "kind": "slash-strike",
+        "index": 9,
+        "unit": "green"
+      },
+      {
+        "at": 29510,
+        "kind": "player-hit",
+        "source": "Slaughter",
+        "hp": 0
+      },
+      {
+        "at": 29510,
+        "kind": "arsenal-cancelled",
+        "attack": "slaughter",
+        "reason": "encounter ended"
+      },
+      {
+        "at": 29510,
+        "kind": "defeat",
+        "hits": 0,
+        "parries": 0
+      }
+    ]
+  },
+  "geometryChanged": false,
+  "otherRuns": [
+    {
+      "controls": [
+        "enter battle",
+        "hold left",
+        "stop left"
+      ],
+      "events": [
+        {
+          "at": 18893,
+          "kind": "arsenal-warning",
+          "attack": "missiles"
+        },
+        {
+          "at": 20010,
+          "kind": "missile-fired",
+          "index": 1
+        },
+        {
+          "at": 20093,
+          "kind": "missile-fired",
+          "index": 2
+        },
+        {
+          "at": 20177,
+          "kind": "missile-fired",
+          "index": 3
+        },
+        {
+          "at": 20260,
+          "kind": "missile-fired",
+          "index": 4
+        },
+        {
+          "at": 20343,
+          "kind": "missile-fired",
+          "index": 5
+        },
+        {
+          "at": 20427,
+          "kind": "missile-fired",
+          "index": 6
+        },
+        {
+          "at": 20510,
+          "kind": "missile-fired",
+          "index": 7
+        },
+        {
+          "at": 20593,
+          "kind": "missile-fired",
+          "index": 8
+        },
+        {
+          "at": 20676,
+          "kind": "missile-fired",
+          "index": 9
+        },
+        {
+          "at": 20760,
+          "kind": "missile-fired",
+          "index": 10
+        },
+        {
+          "at": 20860,
+          "kind": "missile-fired",
+          "index": 11
+        },
+        {
+          "at": 20943,
+          "kind": "missile-fired",
+          "index": 12
+        },
+        {
+          "at": 21026,
+          "kind": "missile-fired",
+          "index": 13
+        },
+        {
+          "at": 21110,
+          "kind": "missile-fired",
+          "index": 14
+        },
+        {
+          "at": 21193,
+          "kind": "missile-fired",
+          "index": 15
+        },
+        {
+          "at": 21226,
+          "kind": "player-hit",
+          "source": "Missile",
+          "hp": 5
+        },
+        {
+          "at": 21276,
+          "kind": "missile-fired",
+          "index": 16
+        },
+        {
+          "at": 21360,
+          "kind": "missile-fired",
+          "index": 17
+        },
+        {
+          "at": 21443,
+          "kind": "missile-fired",
+          "index": 18
+        },
+        {
+          "at": 22243,
+          "kind": "player-hit",
+          "source": "Missile",
+          "hp": 4
+        },
+        {
+          "at": 22660,
+          "kind": "arsenal-cancelled",
+          "attack": "missiles",
+          "reason": "complete"
+        },
+        {
+          "at": 22660,
+          "kind": "arsenal-ended",
+          "attack": "missiles"
+        },
+        {
+          "at": 23776,
+          "kind": "pressure-warning",
+          "attack": "scare",
+          "x": 177,
+          "y": 6237
+        },
+        {
+          "at": 24693,
+          "kind": "pressure-active",
+          "attack": "scare"
+        },
+        {
+          "at": 25476,
+          "kind": "scare-stopped",
+          "blocked": false,
+          "x": 398.99737320583984
+        },
+        {
+          "at": 26143,
+          "kind": "pressure-ended",
+          "attack": "scare"
+        },
+        {
+          "at": 27259,
+          "kind": "arsenal-warning",
+          "attack": "slaughter"
+        },
+        {
+          "at": 28376,
+          "kind": "slash-lock",
+          "index": 0,
+          "unit": "purple",
+          "x": 177,
+          "sx": 347,
+          "ex": 221,
+          "dir": -1
+        },
+        {
+          "at": 28592,
+          "kind": "slash-strike",
+          "index": 0,
+          "unit": "purple"
+        },
+        {
+          "at": 28659,
+          "kind": "player-hit",
+          "source": "Slaughter",
+          "hp": 3
+        },
+        {
+          "at": 28826,
+          "kind": "slash-lock",
+          "index": 1,
+          "unit": "green",
+          "x": 177,
+          "sx": 347,
+          "ex": 221,
+          "dir": -1
+        },
+        {
+          "at": 29042,
+          "kind": "slash-strike",
+          "index": 1,
+          "unit": "green"
+        },
+        {
+          "at": 29292,
+          "kind": "slash-lock",
+          "index": 2,
+          "unit": "purple",
+          "x": 177,
+          "sx": 347,
+          "ex": 221,
+          "dir": -1
+        },
+        {
+          "at": 29509,
+          "kind": "slash-strike",
+          "index": 2,
+          "unit": "purple"
+        },
+        {
+          "at": 29742,
+          "kind": "slash-lock",
+          "index": 3,
+          "unit": "green",
+          "x": 177,
+          "sx": 347,
+          "ex": 221,
+          "dir": -1
+        },
+        {
+          "at": 29975,
+          "kind": "slash-strike",
+          "index": 3,
+          "unit": "green"
+        },
+        {
+          "at": 30042,
+          "kind": "player-hit",
+          "source": "Slaughter",
+          "hp": 2
+        },
+        {
+          "at": 30209,
+          "kind": "slash-lock",
+          "index": 4,
+          "unit": "purple",
+          "x": 177,
+          "sx": 347,
+          "ex": 221,
+          "dir": -1
+        },
+        {
+          "at": 30425,
+          "kind": "slash-strike",
+          "index": 4,
+          "unit": "purple"
+        },
+        {
+          "at": 30675,
+          "kind": "slash-lock",
+          "index": 5,
+          "unit": "green",
+          "x": 177,
+          "sx": 347,
+          "ex": 221,
+          "dir": -1
+        },
+        {
+          "at": 30892,
+          "kind": "slash-strike",
+          "index": 5,
+          "unit": "green"
+        },
+        {
+          "at": 31125,
+          "kind": "slash-lock",
+          "index": 6,
+          "unit": "purple",
+          "x": 177,
+          "sx": 347,
+          "ex": 221,
+          "dir": -1
+        },
+        {
+          "at": 31342,
+          "kind": "slash-strike",
+          "index": 6,
+          "unit": "purple"
+        },
+        {
+          "at": 31425,
+          "kind": "player-hit",
+          "source": "Slaughter",
+          "hp": 1
+        },
+        {
+          "at": 31592,
+          "kind": "slash-lock",
+          "index": 7,
+          "unit": "green",
+          "x": 177,
+          "sx": 347,
+          "ex": 221,
+          "dir": -1
+        },
+        {
+          "at": 31808,
+          "kind": "slash-strike",
+          "index": 7,
+          "unit": "green"
+        },
+        {
+          "at": 32042,
+          "kind": "slash-lock",
+          "index": 8,
+          "unit": "purple",
+          "x": 177,
+          "sx": 347,
+          "ex": 221,
+          "dir": -1
+        },
+        {
+          "at": 32275,
+          "kind": "slash-strike",
+          "index": 8,
+          "unit": "purple"
+        },
+        {
+          "at": 32508,
+          "kind": "slash-lock",
+          "index": 9,
+          "unit": "green",
+          "x": 177,
+          "sx": 347,
+          "ex": 221,
+          "dir": -1
+        },
+        {
+          "at": 32725,
+          "kind": "slash-strike",
+          "index": 9,
+          "unit": "green"
+        },
+        {
+          "at": 32792,
+          "kind": "player-hit",
+          "source": "Slaughter",
+          "hp": 0
+        },
+        {
+          "at": 32792,
+          "kind": "arsenal-cancelled",
+          "attack": "slaughter",
+          "reason": "encounter ended"
+        },
+        {
+          "at": 32792,
+          "kind": "defeat",
+          "hits": 0,
+          "parries": 0
+        }
+      ]
+    },
+    {
+      "controls": [
+        "enter battle",
+        "hold left during gravity"
+      ],
+      "events": [
+        {
+          "at": 10744,
+          "kind": "arsenal-warning",
+          "attack": "missiles"
+        },
+        {
+          "at": 11861,
+          "kind": "missile-fired",
+          "index": 1
+        },
+        {
+          "at": 11944,
+          "kind": "missile-fired",
+          "index": 2
+        },
+        {
+          "at": 12027,
+          "kind": "missile-fired",
+          "index": 3
+        },
+        {
+          "at": 12111,
+          "kind": "missile-fired",
+          "index": 4
+        },
+        {
+          "at": 12194,
+          "kind": "missile-fired",
+          "index": 5
+        },
+        {
+          "at": 12278,
+          "kind": "missile-fired",
+          "index": 6
+        },
+        {
+          "at": 12361,
+          "kind": "missile-fired",
+          "index": 7
+        },
+        {
+          "at": 12444,
+          "kind": "missile-fired",
+          "index": 8
+        },
+        {
+          "at": 12527,
+          "kind": "missile-fired",
+          "index": 9
+        },
+        {
+          "at": 12611,
+          "kind": "missile-fired",
+          "index": 10
+        },
+        {
+          "at": 12711,
+          "kind": "missile-fired",
+          "index": 11
+        },
+        {
+          "at": 12794,
+          "kind": "missile-fired",
+          "index": 12
+        },
+        {
+          "at": 12877,
+          "kind": "missile-fired",
+          "index": 13
+        },
+        {
+          "at": 12961,
+          "kind": "missile-fired",
+          "index": 14
+        },
+        {
+          "at": 13044,
+          "kind": "missile-fired",
+          "index": 15
+        },
+        {
+          "at": 13061,
+          "kind": "player-hit",
+          "source": "Missile",
+          "hp": 5
+        },
+        {
+          "at": 13127,
+          "kind": "missile-fired",
+          "index": 16
+        },
+        {
+          "at": 13211,
+          "kind": "missile-fired",
+          "index": 17
+        },
+        {
+          "at": 13294,
+          "kind": "missile-fired",
+          "index": 18
+        },
+        {
+          "at": 14077,
+          "kind": "player-hit",
+          "source": "Missile",
+          "hp": 4
+        },
+        {
+          "at": 15027,
+          "kind": "arsenal-cancelled",
+          "attack": "missiles",
+          "reason": "complete"
+        },
+        {
+          "at": 15027,
+          "kind": "arsenal-ended",
+          "attack": "missiles"
+        },
+        {
+          "at": 16310,
+          "kind": "pressure-warning",
+          "attack": "gravity",
+          "x": 2210,
+          "y": 6237
+        },
+        {
+          "at": 17927,
+          "kind": "pressure-active",
+          "attack": "gravity"
+        },
+        {
+          "at": 21793,
+          "kind": "pressure-ended",
+          "attack": "gravity"
+        },
+        {
+          "at": 24009,
+          "kind": "arsenal-warning",
+          "attack": "slaughter"
+        },
+        {
+          "at": 25126,
+          "kind": "slash-lock",
+          "index": 0,
+          "unit": "purple",
+          "x": 2210,
+          "sx": 2040,
+          "ex": 2310,
+          "dir": 1
+        },
+        {
+          "at": 25342,
+          "kind": "slash-strike",
+          "index": 0,
+          "unit": "purple"
+        },
+        {
+          "at": 25376,
+          "kind": "player-hit",
+          "source": "Slaughter",
+          "hp": 3
+        },
+        {
+          "at": 25576,
+          "kind": "slash-lock",
+          "index": 1,
+          "unit": "green",
+          "x": 2210,
+          "sx": 2040,
+          "ex": 2310,
+          "dir": 1
+        },
+        {
+          "at": 25807,
+          "kind": "slash-strike",
+          "index": 1,
+          "unit": "green"
+        },
+        {
+          "at": 26042,
+          "kind": "slash-lock",
+          "index": 2,
+          "unit": "purple",
+          "x": 2210,
+          "sx": 2040,
+          "ex": 2310,
+          "dir": 1
+        },
+        {
+          "at": 26259,
+          "kind": "slash-strike",
+          "index": 2,
+          "unit": "purple"
+        },
+        {
+          "at": 26492,
+          "kind": "slash-lock",
+          "index": 3,
+          "unit": "green",
+          "x": 2210,
+          "sx": 2040,
+          "ex": 2310,
+          "dir": 1
+        },
+        {
+          "at": 26725,
+          "kind": "slash-strike",
+          "index": 3,
+          "unit": "green"
+        },
+        {
+          "at": 26759,
+          "kind": "player-hit",
+          "source": "Slaughter",
+          "hp": 2
+        },
+        {
+          "at": 26959,
+          "kind": "slash-lock",
+          "index": 4,
+          "unit": "purple",
+          "x": 2127.6666666666647,
+          "sx": 1957.6666666666647,
+          "ex": 2227.6666666666647,
+          "dir": 1
+        },
+        {
+          "at": 27175,
+          "kind": "slash-strike",
+          "index": 4,
+          "unit": "purple"
+        },
+        {
+          "at": 27425,
+          "kind": "slash-lock",
+          "index": 5,
+          "unit": "green",
+          "x": 1950.3333333333314,
+          "sx": 1780.3333333333314,
+          "ex": 2050.333333333331,
+          "dir": 1
+        },
+        {
+          "at": 27642,
+          "kind": "slash-strike",
+          "index": 5,
+          "unit": "green"
+        },
+        {
+          "at": 27875,
+          "kind": "slash-lock",
+          "index": 6,
+          "unit": "purple",
+          "x": 1779.3333333333335,
+          "sx": 1609.3333333333335,
+          "ex": 1879.3333333333335,
+          "dir": 1
+        },
+        {
+          "at": 28092,
+          "kind": "slash-strike",
+          "index": 6,
+          "unit": "purple"
+        },
+        {
+          "at": 28109,
+          "kind": "player-hit",
+          "source": "Slaughter",
+          "hp": 1
+        },
+        {
+          "at": 28342,
+          "kind": "slash-lock",
+          "index": 7,
+          "unit": "green",
+          "x": 1602.0000000000023,
+          "sx": 1432.0000000000023,
+          "ex": 1702.0000000000023,
+          "dir": 1
+        },
+        {
+          "at": 28559,
+          "kind": "slash-strike",
+          "index": 7,
+          "unit": "green"
+        },
+        {
+          "at": 28792,
+          "kind": "slash-lock",
+          "index": 8,
+          "unit": "purple",
+          "x": 1431.0000000000043,
+          "sx": 1261.0000000000043,
+          "ex": 1531.0000000000043,
+          "dir": 1
+        },
+        {
+          "at": 29025,
+          "kind": "slash-strike",
+          "index": 8,
+          "unit": "purple"
+        },
+        {
+          "at": 29259,
+          "kind": "slash-lock",
+          "index": 9,
+          "unit": "green",
+          "x": 1253.666666666673,
+          "sx": 1083.666666666673,
+          "ex": 1353.666666666673,
+          "dir": 1
+        },
+        {
+          "at": 29475,
+          "kind": "slash-strike",
+          "index": 9,
+          "unit": "green"
+        },
+        {
+          "at": 29492,
+          "kind": "player-hit",
+          "source": "Slaughter",
+          "hp": 0
+        },
+        {
+          "at": 29492,
+          "kind": "arsenal-cancelled",
+          "attack": "slaughter",
+          "reason": "encounter ended"
+        },
+        {
+          "at": 29492,
+          "kind": "defeat",
+          "hits": 0,
+          "parries": 0
+        }
+      ]
+    },
+    {
+      "controls": [
+        "enter battle",
+        "hold right at slaughter warning"
+      ],
+      "events": [
+        {
+          "at": 9394,
+          "kind": "arsenal-warning",
+          "attack": "missiles"
+        },
+        {
+          "at": 10511,
+          "kind": "missile-fired",
+          "index": 1
+        },
+        {
+          "at": 10594,
+          "kind": "missile-fired",
+          "index": 2
+        },
+        {
+          "at": 10677,
+          "kind": "missile-fired",
+          "index": 3
+        },
+        {
+          "at": 10761,
+          "kind": "missile-fired",
+          "index": 4
+        },
+        {
+          "at": 10844,
+          "kind": "missile-fired",
+          "index": 5
+        },
+        {
+          "at": 10927,
+          "kind": "missile-fired",
+          "index": 6
+        },
+        {
+          "at": 11011,
+          "kind": "missile-fired",
+          "index": 7
+        },
+        {
+          "at": 11094,
+          "kind": "missile-fired",
+          "index": 8
+        },
+        {
+          "at": 11177,
+          "kind": "missile-fired",
+          "index": 9
+        },
+        {
+          "at": 11261,
+          "kind": "missile-fired",
+          "index": 10
+        },
+        {
+          "at": 11361,
+          "kind": "missile-fired",
+          "index": 11
+        },
+        {
+          "at": 11444,
+          "kind": "missile-fired",
+          "index": 12
+        },
+        {
+          "at": 11527,
+          "kind": "missile-fired",
+          "index": 13
+        },
+        {
+          "at": 11611,
+          "kind": "missile-fired",
+          "index": 14
+        },
+        {
+          "at": 11694,
+          "kind": "missile-fired",
+          "index": 15
+        },
+        {
+          "at": 11711,
+          "kind": "player-hit",
+          "source": "Missile",
+          "hp": 5
+        },
+        {
+          "at": 11777,
+          "kind": "missile-fired",
+          "index": 16
+        },
+        {
+          "at": 11861,
+          "kind": "missile-fired",
+          "index": 17
+        },
+        {
+          "at": 11944,
+          "kind": "missile-fired",
+          "index": 18
+        },
+        {
+          "at": 12727,
+          "kind": "player-hit",
+          "source": "Missile",
+          "hp": 4
+        },
+        {
+          "at": 13677,
+          "kind": "arsenal-cancelled",
+          "attack": "missiles",
+          "reason": "complete"
+        },
+        {
+          "at": 13677,
+          "kind": "arsenal-ended",
+          "attack": "missiles"
+        },
+        {
+          "at": 14960,
+          "kind": "pressure-warning",
+          "attack": "gravity",
+          "x": 2210,
+          "y": 6237
+        },
+        {
+          "at": 16577,
+          "kind": "pressure-active",
+          "attack": "gravity"
+        },
+        {
+          "at": 20443,
+          "kind": "pressure-ended",
+          "attack": "gravity"
+        },
+        {
+          "at": 24009,
+          "kind": "arsenal-warning",
+          "attack": "slaughter"
+        },
+        {
+          "at": 25125,
+          "kind": "slash-lock",
+          "index": 0,
+          "unit": "purple",
+          "x": 2590.000000000009,
+          "sx": 2420.000000000009,
+          "ex": 2690.000000000009,
+          "dir": 1
+        },
+        {
+          "at": 25342,
+          "kind": "slash-strike",
+          "index": 0,
+          "unit": "purple"
+        },
+        {
+          "at": 25409,
+          "kind": "player-hit",
+          "source": "Slaughter",
+          "hp": 3
+        },
+        {
+          "at": 25575,
+          "kind": "slash-lock",
+          "index": 1,
+          "unit": "green",
+          "x": 2761.000000000013,
+          "sx": 2591.000000000013,
+          "ex": 2861.000000000013,
+          "dir": 1
+        },
+        {
+          "at": 25792,
+          "kind": "slash-strike",
+          "index": 1,
+          "unit": "green"
+        },
+        {
+          "at": 26042,
+          "kind": "slash-lock",
+          "index": 2,
+          "unit": "purple",
+          "x": 2938.3333333333508,
+          "sx": 2768.3333333333508,
+          "ex": 3038.3333333333508,
+          "dir": 1
+        },
+        {
+          "at": 26259,
+          "kind": "slash-strike",
+          "index": 2,
+          "unit": "purple"
+        },
+        {
+          "at": 26492,
+          "kind": "slash-lock",
+          "index": 3,
+          "unit": "green",
+          "x": 3109.333333333355,
+          "sx": 2939.333333333355,
+          "ex": 3209.333333333355,
+          "dir": 1
+        },
+        {
+          "at": 26725,
+          "kind": "slash-strike",
+          "index": 3,
+          "unit": "green"
+        },
+        {
+          "at": 26792,
+          "kind": "player-hit",
+          "source": "Slaughter",
+          "hp": 2
+        },
+        {
+          "at": 26959,
+          "kind": "slash-lock",
+          "index": 4,
+          "unit": "purple",
+          "x": 3286.6666666666924,
+          "sx": 3116.6666666666924,
+          "ex": 3386.6666666666924,
+          "dir": 1
+        },
+        {
+          "at": 27175,
+          "kind": "slash-strike",
+          "index": 4,
+          "unit": "purple"
+        },
+        {
+          "at": 27425,
+          "kind": "slash-lock",
+          "index": 5,
+          "unit": "green",
+          "x": 3464.00000000003,
+          "sx": 3294.00000000003,
+          "ex": 3426.00000000003,
+          "dir": 1
+        },
+        {
+          "at": 27642,
+          "kind": "slash-strike",
+          "index": 5,
+          "unit": "green"
+        },
+        {
+          "at": 27875,
+          "kind": "slash-lock",
+          "index": 6,
+          "unit": "purple",
+          "x": 3494.604799999997,
+          "sx": 3324.604799999997,
+          "ex": 3450.604799999997,
+          "dir": 1
+        },
+        {
+          "at": 28092,
+          "kind": "slash-strike",
+          "index": 6,
+          "unit": "purple"
+        },
+        {
+          "at": 28175,
+          "kind": "player-hit",
+          "source": "Slaughter",
+          "hp": 1
+        },
+        {
+          "at": 28342,
+          "kind": "slash-lock",
+          "index": 7,
+          "unit": "green",
+          "x": 3508.1998399999957,
+          "sx": 3338.1998399999957,
+          "ex": 3464.1998399999957,
+          "dir": 1
+        },
+        {
+          "at": 28558,
+          "kind": "slash-strike",
+          "index": 7,
+          "unit": "green"
+        },
+        {
+          "at": 28792,
+          "kind": "slash-lock",
+          "index": 8,
+          "unit": "purple",
+          "x": 3508.1998399999957,
+          "sx": 3338.1998399999957,
+          "ex": 3464.1998399999957,
+          "dir": 1
+        },
+        {
+          "at": 29025,
+          "kind": "slash-strike",
+          "index": 8,
+          "unit": "purple"
+        },
+        {
+          "at": 29258,
+          "kind": "slash-lock",
+          "index": 9,
+          "unit": "green",
+          "x": 3508.1998399999957,
+          "sx": 3338.1998399999957,
+          "ex": 3464.1998399999957,
+          "dir": 1
+        },
+        {
+          "at": 29475,
+          "kind": "slash-strike",
+          "index": 9,
+          "unit": "green"
+        },
+        {
+          "at": 29542,
+          "kind": "player-hit",
+          "source": "Slaughter",
+          "hp": 0
+        },
+        {
+          "at": 29542,
+          "kind": "arsenal-cancelled",
+          "attack": "slaughter",
+          "reason": "encounter ended"
+        },
+        {
+          "at": 29542,
+          "kind": "defeat",
+          "hits": 0,
+          "parries": 0
+        }
+      ]
+    }
+  ],
+  "completedRun": {
+    "controls": [
+      "enter battle",
+      "jump via normal player input buffer immediately after first slash lock",
+      "stand until completion and following attack"
+    ],
+    "events": [
+      {
+        "at": 6512,
+        "kind": "arsenal-warning",
+        "attack": "missiles"
+      },
+      {
+        "at": 7628,
+        "kind": "missile-fired",
+        "index": 1
+      },
+      {
+        "at": 7712,
+        "kind": "missile-fired",
+        "index": 2
+      },
+      {
+        "at": 7745,
+        "kind": "player-hit",
+        "source": "Missile",
+        "hp": 5
+      },
+      {
+        "at": 7795,
+        "kind": "missile-fired",
+        "index": 3
+      },
+      {
+        "at": 7878,
+        "kind": "missile-fired",
+        "index": 4
+      },
+      {
+        "at": 7962,
+        "kind": "missile-fired",
+        "index": 5
+      },
+      {
+        "at": 8045,
+        "kind": "missile-fired",
+        "index": 6
+      },
+      {
+        "at": 8128,
+        "kind": "missile-fired",
+        "index": 7
+      },
+      {
+        "at": 8212,
+        "kind": "missile-fired",
+        "index": 8
+      },
+      {
+        "at": 8295,
+        "kind": "missile-fired",
+        "index": 9
+      },
+      {
+        "at": 8378,
+        "kind": "missile-fired",
+        "index": 10
+      },
+      {
+        "at": 8478,
+        "kind": "missile-fired",
+        "index": 11
+      },
+      {
+        "at": 8562,
+        "kind": "missile-fired",
+        "index": 12
+      },
+      {
+        "at": 8645,
+        "kind": "missile-fired",
+        "index": 13
+      },
+      {
+        "at": 8728,
+        "kind": "missile-fired",
+        "index": 14
+      },
+      {
+        "at": 8762,
+        "kind": "player-hit",
+        "source": "Missile",
+        "hp": 4
+      },
+      {
+        "at": 8812,
+        "kind": "missile-fired",
+        "index": 15
+      },
+      {
+        "at": 8895,
+        "kind": "missile-fired",
+        "index": 16
+      },
+      {
+        "at": 8978,
+        "kind": "missile-fired",
+        "index": 17
+      },
+      {
+        "at": 9061,
+        "kind": "missile-fired",
+        "index": 18
+      },
+      {
+        "at": 9628,
+        "kind": "arsenal-cancelled",
+        "attack": "missiles",
+        "reason": "complete"
+      },
+      {
+        "at": 9628,
+        "kind": "arsenal-ended",
+        "attack": "missiles"
+      },
+      {
+        "at": 10745,
+        "kind": "pressure-warning",
+        "attack": "gravity",
+        "x": 2210,
+        "y": 6237
+      },
+      {
+        "at": 12361,
+        "kind": "pressure-active",
+        "attack": "gravity"
+      },
+      {
+        "at": 16227,
+        "kind": "pressure-ended",
+        "attack": "gravity"
+      },
+      {
+        "at": 24010,
+        "kind": "arsenal-warning",
+        "attack": "slaughter"
+      },
+      {
+        "at": 25126,
+        "kind": "slash-lock",
+        "index": 0,
+        "unit": "purple",
+        "x": 2210,
+        "sx": 2040,
+        "ex": 2310,
+        "dir": 1
+      },
+      {
+        "at": 25343,
+        "kind": "slash-strike",
+        "index": 0,
+        "unit": "purple"
+      },
+      {
+        "at": 25576,
+        "kind": "slash-lock",
+        "index": 1,
+        "unit": "green",
+        "x": 2210,
+        "sx": 2040,
+        "ex": 2310,
+        "dir": 1
+      },
+      {
+        "at": 25793,
+        "kind": "slash-strike",
+        "index": 1,
+        "unit": "green"
+      },
+      {
+        "at": 25826,
+        "kind": "player-hit",
+        "source": "Slaughter",
+        "hp": 3
+      },
+      {
+        "at": 26043,
+        "kind": "slash-lock",
+        "index": 2,
+        "unit": "purple",
+        "x": 2210,
+        "sx": 2040,
+        "ex": 2310,
+        "dir": 1
+      },
+      {
+        "at": 26259,
+        "kind": "slash-strike",
+        "index": 2,
+        "unit": "purple"
+      },
+      {
+        "at": 26493,
+        "kind": "slash-lock",
+        "index": 3,
+        "unit": "green",
+        "x": 2210,
+        "sx": 2040,
+        "ex": 2310,
+        "dir": 1
+      },
+      {
+        "at": 26726,
+        "kind": "slash-strike",
+        "index": 3,
+        "unit": "green"
+      },
+      {
+        "at": 26959,
+        "kind": "slash-lock",
+        "index": 4,
+        "unit": "purple",
+        "x": 2210,
+        "sx": 2040,
+        "ex": 2310,
+        "dir": 1
+      },
+      {
+        "at": 27176,
+        "kind": "slash-strike",
+        "index": 4,
+        "unit": "purple"
+      },
+      {
+        "at": 27209,
+        "kind": "player-hit",
+        "source": "Slaughter",
+        "hp": 2
+      },
+      {
+        "at": 27426,
+        "kind": "slash-lock",
+        "index": 5,
+        "unit": "green",
+        "x": 2210,
+        "sx": 2040,
+        "ex": 2310,
+        "dir": 1
+      },
+      {
+        "at": 27642,
+        "kind": "slash-strike",
+        "index": 5,
+        "unit": "green"
+      },
+      {
+        "at": 27876,
+        "kind": "slash-lock",
+        "index": 6,
+        "unit": "purple",
+        "x": 2210,
+        "sx": 2040,
+        "ex": 2310,
+        "dir": 1
+      },
+      {
+        "at": 28092,
+        "kind": "slash-strike",
+        "index": 6,
+        "unit": "purple"
+      },
+      {
+        "at": 28342,
+        "kind": "slash-lock",
+        "index": 7,
+        "unit": "green",
+        "x": 2210,
+        "sx": 2040,
+        "ex": 2310,
+        "dir": 1
+      },
+      {
+        "at": 28559,
+        "kind": "slash-strike",
+        "index": 7,
+        "unit": "green"
+      },
+      {
+        "at": 28592,
+        "kind": "player-hit",
+        "source": "Slaughter",
+        "hp": 1
+      },
+      {
+        "at": 28792,
+        "kind": "slash-lock",
+        "index": 8,
+        "unit": "purple",
+        "x": 2210,
+        "sx": 2040,
+        "ex": 2310,
+        "dir": 1
+      },
+      {
+        "at": 29026,
+        "kind": "slash-strike",
+        "index": 8,
+        "unit": "purple"
+      },
+      {
+        "at": 29259,
+        "kind": "slash-lock",
+        "index": 9,
+        "unit": "green",
+        "x": 2210,
+        "sx": 2040,
+        "ex": 2310,
+        "dir": 1
+      },
+      {
+        "at": 29476,
+        "kind": "slash-strike",
+        "index": 9,
+        "unit": "green"
+      },
+      {
+        "at": 29975,
+        "kind": "arsenal-cancelled",
+        "attack": "slaughter",
+        "reason": "complete"
+      },
+      {
+        "at": 29975,
+        "kind": "arsenal-ended",
+        "attack": "slaughter"
+      },
+      {
+        "at": 31092,
+        "kind": "arsenal-warning",
+        "attack": "missiles"
+      },
+      {
+        "at": 32208,
+        "kind": "missile-fired",
+        "index": 1
+      },
+      {
+        "at": 32292,
+        "kind": "missile-fired",
+        "index": 2
+      },
+      {
+        "at": 32325,
+        "kind": "player-hit",
+        "source": "Missile",
+        "hp": 0
+      },
+      {
+        "at": 32325,
+        "kind": "arsenal-cancelled",
+        "attack": "missiles",
+        "reason": "encounter ended"
+      },
+      {
+        "at": 32325,
+        "kind": "defeat",
+        "hits": 0,
+        "parries": 0
+      }
+    ],
+    "firstJumpObservedFeet": 6200,
+    "spawnFeet": 6272
+  },
+  "verified": {
+    "alternatingStrikes": 10,
+    "endedNormally": true,
+    "nextAttackStarted": true,
+    "newSixStrikeBalanceImplemented": false
+  },
+  "reviewRun": {
+    "events": [
+      {
+        "at": 6511,
+        "kind": "arsenal-warning",
+        "attack": "missiles"
+      },
+      {
+        "at": 7628,
+        "kind": "missile-fired",
+        "index": 1
+      },
+      {
+        "at": 7711,
+        "kind": "missile-fired",
+        "index": 2
+      },
+      {
+        "at": 7744,
+        "kind": "player-hit",
+        "source": "Missile",
+        "hp": 5
+      },
+      {
+        "at": 7794,
+        "kind": "missile-fired",
+        "index": 3
+      },
+      {
+        "at": 7878,
+        "kind": "missile-fired",
+        "index": 4
+      },
+      {
+        "at": 7961,
+        "kind": "missile-fired",
+        "index": 5
+      },
+      {
+        "at": 8045,
+        "kind": "missile-fired",
+        "index": 6
+      },
+      {
+        "at": 8128,
+        "kind": "missile-fired",
+        "index": 7
+      },
+      {
+        "at": 8211,
+        "kind": "missile-fired",
+        "index": 8
+      },
+      {
+        "at": 8294,
+        "kind": "missile-fired",
+        "index": 9
+      },
+      {
+        "at": 8378,
+        "kind": "missile-fired",
+        "index": 10
+      },
+      {
+        "at": 8478,
+        "kind": "missile-fired",
+        "index": 11
+      },
+      {
+        "at": 8561,
+        "kind": "missile-fired",
+        "index": 12
+      },
+      {
+        "at": 8644,
+        "kind": "missile-fired",
+        "index": 13
+      },
+      {
+        "at": 8728,
+        "kind": "missile-fired",
+        "index": 14
+      },
+      {
+        "at": 8761,
+        "kind": "player-hit",
+        "source": "Missile",
+        "hp": 4
+      },
+      {
+        "at": 8811,
+        "kind": "missile-fired",
+        "index": 15
+      },
+      {
+        "at": 8894,
+        "kind": "missile-fired",
+        "index": 16
+      },
+      {
+        "at": 8978,
+        "kind": "missile-fired",
+        "index": 17
+      },
+      {
+        "at": 9061,
+        "kind": "missile-fired",
+        "index": 18
+      },
+      {
+        "at": 9628,
+        "kind": "arsenal-cancelled",
+        "attack": "missiles",
+        "reason": "complete"
+      },
+      {
+        "at": 9628,
+        "kind": "arsenal-ended",
+        "attack": "missiles"
+      },
+      {
+        "at": 10744,
+        "kind": "pressure-warning",
+        "attack": "gravity",
+        "x": 2210,
+        "y": 6237
+      },
+      {
+        "at": 12361,
+        "kind": "pressure-active",
+        "attack": "gravity"
+      },
+      {
+        "at": 16227,
+        "kind": "pressure-ended",
+        "attack": "gravity"
+      },
+      {
+        "at": 24009,
+        "kind": "arsenal-warning",
+        "attack": "slaughter"
+      },
+      {
+        "at": 25126,
+        "kind": "slash-lock",
+        "index": 0,
+        "unit": "purple",
+        "x": 2210,
+        "sx": 2040,
+        "ex": 2310,
+        "dir": 1
+      },
+      {
+        "at": 25342,
+        "kind": "slash-strike",
+        "index": 0,
+        "unit": "purple"
+      },
+      {
+        "at": 25575,
+        "kind": "slash-lock",
+        "index": 1,
+        "unit": "green",
+        "x": 2210,
+        "sx": 2040,
+        "ex": 2310,
+        "dir": 1
+      },
+      {
+        "at": 25792,
+        "kind": "slash-strike",
+        "index": 1,
+        "unit": "green"
+      },
+      {
+        "at": 25825,
+        "kind": "player-hit",
+        "source": "Slaughter",
+        "hp": 3
+      },
+      {
+        "at": 26042,
+        "kind": "slash-lock",
+        "index": 2,
+        "unit": "purple",
+        "x": 2210,
+        "sx": 2040,
+        "ex": 2310,
+        "dir": 1
+      },
+      {
+        "at": 26259,
+        "kind": "slash-strike",
+        "index": 2,
+        "unit": "purple"
+      },
+      {
+        "at": 26492,
+        "kind": "slash-lock",
+        "index": 3,
+        "unit": "green",
+        "x": 2210,
+        "sx": 2040,
+        "ex": 2310,
+        "dir": 1
+      },
+      {
+        "at": 26725,
+        "kind": "slash-strike",
+        "index": 3,
+        "unit": "green"
+      },
+      {
+        "at": 26959,
+        "kind": "slash-lock",
+        "index": 4,
+        "unit": "purple",
+        "x": 2210,
+        "sx": 2040,
+        "ex": 2310,
+        "dir": 1
+      },
+      {
+        "at": 27175,
+        "kind": "slash-strike",
+        "index": 4,
+        "unit": "purple"
+      },
+      {
+        "at": 27209,
+        "kind": "player-hit",
+        "source": "Slaughter",
+        "hp": 2
+      },
+      {
+        "at": 27425,
+        "kind": "slash-lock",
+        "index": 5,
+        "unit": "green",
+        "x": 2210,
+        "sx": 2040,
+        "ex": 2310,
+        "dir": 1
+      },
+      {
+        "at": 27642,
+        "kind": "slash-strike",
+        "index": 5,
+        "unit": "green"
+      },
+      {
+        "at": 27875,
+        "kind": "slash-lock",
+        "index": 6,
+        "unit": "purple",
+        "x": 2210,
+        "sx": 2040,
+        "ex": 2310,
+        "dir": 1
+      },
+      {
+        "at": 28092,
+        "kind": "slash-strike",
+        "index": 6,
+        "unit": "purple"
+      },
+      {
+        "at": 28342,
+        "kind": "slash-lock",
+        "index": 7,
+        "unit": "green",
+        "x": 2210,
+        "sx": 2040,
+        "ex": 2310,
+        "dir": 1
+      },
+      {
+        "at": 28558,
+        "kind": "slash-strike",
+        "index": 7,
+        "unit": "green"
+      },
+      {
+        "at": 28592,
+        "kind": "player-hit",
+        "source": "Slaughter",
+        "hp": 1
+      },
+      {
+        "at": 28792,
+        "kind": "slash-lock",
+        "index": 8,
+        "unit": "purple",
+        "x": 2210,
+        "sx": 2040,
+        "ex": 2310,
+        "dir": 1
+      },
+      {
+        "at": 29025,
+        "kind": "slash-strike",
+        "index": 8,
+        "unit": "purple"
+      },
+      {
+        "at": 29258,
+        "kind": "slash-lock",
+        "index": 9,
+        "unit": "green",
+        "x": 2210,
+        "sx": 2040,
+        "ex": 2310,
+        "dir": 1
+      },
+      {
+        "at": 29475,
+        "kind": "slash-strike",
+        "index": 9,
+        "unit": "green"
+      },
+      {
+        "at": 29975,
+        "kind": "arsenal-cancelled",
+        "attack": "slaughter",
+        "reason": "complete"
+      },
+      {
+        "at": 29975,
+        "kind": "arsenal-ended",
+        "attack": "slaughter"
+      }
+    ],
+    "controls": [
+      "enter battle",
+      "jump at first slash lock",
+      "return to inspection after arsenal-ended"
+    ],
+    "screenshot": "Full-port-pursuit-live.jpg",
+    "note": "Normal end captured before next attack; no invulnerability or forced skill start."
+  }
+}

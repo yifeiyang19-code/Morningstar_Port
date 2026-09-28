@@ -1,0 +1,272 @@
+{
+  "purple": {
+    "source": "assets\\images\\brothers\\purple_idle.png",
+    "sha256": "3d24ac754b573fe4b639c46c1c37e36e350c4bf69a88983b862b2309cc6a5f03",
+    "output": "assets\\images\\rework\\purple_melee_original_pixels_v1.png",
+    "frameSize": 128,
+    "frames": 8,
+    "neutralPixelIdentical": true,
+    "paletteSubsetOfOriginal": true,
+    "patches": [
+      [
+        [
+          [
+            26,
+            55
+          ],
+          [
+            36,
+            55
+          ],
+          [
+            40,
+            70
+          ],
+          [
+            33,
+            76
+          ],
+          [
+            26,
+            72
+          ]
+        ],
+        [
+          35,
+          68
+        ]
+      ],
+      [
+        [
+          [
+            29,
+            70
+          ],
+          [
+            42,
+            70
+          ],
+          [
+            44,
+            77
+          ],
+          [
+            28,
+            78
+          ]
+        ],
+        [
+          35,
+          68
+        ]
+      ]
+    ],
+    "pivots": {
+      "arm": [
+        33,
+        56
+      ],
+      "front": [
+        30,
+        74
+      ],
+      "back": [
+        38,
+        72
+      ]
+    },
+    "poses": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        16,
+        4,
+        -4,
+        -1,
+        1
+      ],
+      [
+        32,
+        8,
+        -7,
+        -2,
+        2
+      ],
+      [
+        10,
+        -8,
+        9,
+        0,
+        1
+      ],
+      [
+        -18,
+        -14,
+        14,
+        2,
+        0
+      ],
+      [
+        -32,
+        -11,
+        11,
+        3,
+        1
+      ],
+      [
+        -10,
+        -5,
+        5,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "green": {
+    "source": "assets\\images\\brothers\\green_idle.png",
+    "sha256": "b3f7c8ffb4635b9aad6cdc4016520e27f76cc6307daedc8059bc619c51c13def",
+    "output": "assets\\images\\rework\\green_melee_original_pixels_v1.png",
+    "frameSize": 128,
+    "frames": 8,
+    "neutralPixelIdentical": true,
+    "paletteSubsetOfOriginal": true,
+    "patches": [
+      [
+        [
+          [
+            17,
+            52
+          ],
+          [
+            40,
+            52
+          ],
+          [
+            42,
+            65
+          ],
+          [
+            35,
+            72
+          ],
+          [
+            20,
+            70
+          ]
+        ],
+        [
+          34,
+          73
+        ]
+      ],
+      [
+        [
+          [
+            23,
+            66
+          ],
+          [
+            42,
+            66
+          ],
+          [
+            43,
+            73
+          ],
+          [
+            24,
+            74
+          ]
+        ],
+        [
+          34,
+          73
+        ]
+      ]
+    ],
+    "pivots": {
+      "arm": [
+        18,
+        54
+      ],
+      "front": [
+        26,
+        68
+      ],
+      "back": [
+        35,
+        68
+      ]
+    },
+    "poses": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        6,
+        3,
+        -3,
+        -1,
+        1
+      ],
+      [
+        12,
+        6,
+        -6,
+        -2,
+        2
+      ],
+      [
+        3,
+        -4,
+        6,
+        0,
+        1
+      ],
+      [
+        -5,
+        -8,
+        9,
+        2,
+        0
+      ],
+      [
+        -9,
+        -6,
+        7,
+        3,
+        1
+      ],
+      [
+        -3,
+        -3,
+        3,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  }
+}

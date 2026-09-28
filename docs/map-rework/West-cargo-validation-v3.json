@@ -1,0 +1,37 @@
+{
+  "source": "Recorded live Phaser physics, via ordinary input playback",
+  "ramps": {
+    "ordinary": 112,
+    "unlockedB1": 4,
+    "passed": 116
+  },
+  "walk": {
+    "samples": 496,
+    "seconds": 8.265499999999998
+  },
+  "cargo": {
+    "samples": 1594,
+    "seconds": 26.5965,
+    "topY": 3456
+  },
+  "lift": {
+    "samples": 669,
+    "seconds": 11.148599999999998,
+    "phases": [
+      "calling",
+      "opening",
+      "open",
+      "closing",
+      "riding",
+      "unloading",
+      "idle"
+    ],
+    "speedLimit": 560,
+    "occupiedProtection": true
+  },
+  "limitations": [
+    "B1 route uses an already-unlocked test state; it does not certify the dial puzzle.",
+    "Damage immunity and timed-power edge cases are separately checked by the mechanism regression tests.",
+    "Other districts retain their previous art; this is not final art approval."
+  ]
+}

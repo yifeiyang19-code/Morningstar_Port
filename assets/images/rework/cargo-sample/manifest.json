@@ -1,0 +1,342 @@
+{
+  "sources": [
+    {
+      "name": "Free Seaport Tileset",
+      "url": "https://free-game-assets.itch.io/free-seaport-tileset-3232-pixel-art-for-platformer"
+    },
+    {
+      "name": "Bridge Constructor Tileset",
+      "url": "https://free-game-assets.itch.io/bridge-constructor-tileset-pixel-art",
+      "ownership": "Purchased CraftPix 10-Year Anniversary bundle"
+    }
+  ],
+  "license": "https://craftpix.net/file-licenses/",
+  "pixelEdits": false,
+  "files": [
+    {
+      "file": "cargo-01.png",
+      "source": "seaport/3 Objects/1 Cargos/1.png",
+      "sha256": "40d5614b079a6341299141ec4622657a9827c12deed2f6817f1bae8905c284ce",
+      "width": 47,
+      "height": 48
+    },
+    {
+      "file": "cargo-02.png",
+      "source": "seaport/3 Objects/1 Cargos/2.png",
+      "sha256": "fdcc9e4c646d0cdf5cd53485a63423a1a3386f1650522f496b7a9e5ac3be8eb0",
+      "width": 88,
+      "height": 48
+    },
+    {
+      "file": "cargo-03.png",
+      "source": "seaport/3 Objects/1 Cargos/3.png",
+      "sha256": "0829fc726fdc3d0ff0b86d3b61cb394dee3bc187ea219ba6abd39884c1bc8e02",
+      "width": 111,
+      "height": 48
+    },
+    {
+      "file": "cargo-04.png",
+      "source": "seaport/3 Objects/1 Cargos/4.png",
+      "sha256": "665dc6c8fce75ff9e6398bea18041d49680c0328fb2b8f4d0ae8c667ec28fc5c",
+      "width": 98,
+      "height": 48
+    },
+    {
+      "file": "cargo-05.png",
+      "source": "seaport/3 Objects/1 Cargos/5.png",
+      "sha256": "f313b65928e686bebe4201f1d97b8f3d9a035c2737fd68d73bc4767c547bb01a",
+      "width": 47,
+      "height": 48
+    },
+    {
+      "file": "cargo-06.png",
+      "source": "seaport/3 Objects/1 Cargos/6.png",
+      "sha256": "8355a6c31fa48bf86e40ab1410aeb0e8afc990cb9df5fe29954601358cdd50e2",
+      "width": 88,
+      "height": 48
+    },
+    {
+      "file": "cargo-07.png",
+      "source": "seaport/3 Objects/1 Cargos/7.png",
+      "sha256": "3a3598ba6230f07461d3bf4a253b8b2956380fee273afd1a785968662b4b507e",
+      "width": 111,
+      "height": 48
+    },
+    {
+      "file": "cargo-08.png",
+      "source": "seaport/3 Objects/1 Cargos/8.png",
+      "sha256": "aa63f24dd9ca9f712131065df626939857fecf11abd0820297c57d1c389ded85",
+      "width": 98,
+      "height": 48
+    },
+    {
+      "file": "cargo-09.png",
+      "source": "seaport/3 Objects/1 Cargos/9.png",
+      "sha256": "b1e9b2b5f25b3c662c609b3870099916eb51457aa3b62e9c0404f8d9c54170f9",
+      "width": 47,
+      "height": 48
+    },
+    {
+      "file": "cargo-10.png",
+      "source": "seaport/3 Objects/1 Cargos/10.png",
+      "sha256": "4cc2a31fe6363110a32e7aeff3fc051c679b7bc3c015bcc11aee6419ab402952",
+      "width": 88,
+      "height": 48
+    },
+    {
+      "file": "cargo-11.png",
+      "source": "seaport/3 Objects/1 Cargos/11.png",
+      "sha256": "c340c55d4055a847ba21803806e171762081c1934662ac23e0e7a104106d1a13",
+      "width": 111,
+      "height": 48
+    },
+    {
+      "file": "cargo-12.png",
+      "source": "seaport/3 Objects/1 Cargos/12.png",
+      "sha256": "ce8763db9bef3491f4470c63fdda5d75cdbf18401308720959625ae63ac4b659",
+      "width": 98,
+      "height": 48
+    },
+    {
+      "file": "cargo-13.png",
+      "source": "seaport/3 Objects/1 Cargos/13.png",
+      "sha256": "4807b213bc6e28525c725df9242d785742b55e4605f2ec3a2deffed228dbfd25",
+      "width": 47,
+      "height": 48
+    },
+    {
+      "file": "cargo-14.png",
+      "source": "seaport/3 Objects/1 Cargos/14.png",
+      "sha256": "ce93a9b7c526d7b61e2f63dc0767a10bb4c183db3e97a12230557550b16e1c77",
+      "width": 88,
+      "height": 48
+    },
+    {
+      "file": "cargo-15.png",
+      "source": "seaport/3 Objects/1 Cargos/15.png",
+      "sha256": "c47ed8598125bc9d48af4c97f42e24b9dce4e86b63140eb3fca3c356346bd346",
+      "width": 111,
+      "height": 48
+    },
+    {
+      "file": "cargo-16.png",
+      "source": "seaport/3 Objects/1 Cargos/16.png",
+      "sha256": "8004aeca4425143e75c46b055559a1f96a624cf92a427558bd31efc27a9826f7",
+      "width": 98,
+      "height": 48
+    },
+    {
+      "file": "cargo-17.png",
+      "source": "seaport/3 Objects/1 Cargos/17.png",
+      "sha256": "51f4cb68744f0a5df8724f5457cf18d6f6d60d25276a223d6fa80b7a5abb6ebb",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "file": "cargo-18.png",
+      "source": "seaport/3 Objects/1 Cargos/18.png",
+      "sha256": "cdcbe3e9b325b161f1d218bb8e372ed047964de04cefe492638e15373f5ff4ce",
+      "width": 93,
+      "height": 48
+    },
+    {
+      "file": "cargo-19.png",
+      "source": "seaport/3 Objects/1 Cargos/19.png",
+      "sha256": "1df97bcf43c82bf55c07c21be72cacda32fd0535b35ce78b3fecaca2d52e80b9",
+      "width": 113,
+      "height": 52
+    },
+    {
+      "file": "cargo-20.png",
+      "source": "seaport/3 Objects/1 Cargos/20.png",
+      "sha256": "65733077dd1c3977c30ed305dcd73e2873b2592dad8a914b444d407235ecb654",
+      "width": 100,
+      "height": 54
+    },
+    {
+      "file": "cargo-21.png",
+      "source": "seaport/3 Objects/1 Cargos/21.png",
+      "sha256": "010bbd81eedc76c52ab5cc7f5d3d863dd551675b9cdb81561ff83e1c54d442ce",
+      "width": 109,
+      "height": 47
+    },
+    {
+      "file": "cargo-22.png",
+      "source": "seaport/3 Objects/1 Cargos/22.png",
+      "sha256": "972f1533d47849e7bade3dc6cf154423cb3bfceaa7fc2970b57864172781ddf1",
+      "width": 86,
+      "height": 47
+    },
+    {
+      "file": "cargo-23.png",
+      "source": "seaport/3 Objects/1 Cargos/23.png",
+      "sha256": "c3f0df349d187c702cc932f0a4f744928cb6dc1cf4886ff970aa00f0bf8198b3",
+      "width": 96,
+      "height": 47
+    },
+    {
+      "file": "cargo-24.png",
+      "source": "seaport/3 Objects/1 Cargos/24.png",
+      "sha256": "3f2b1fdd25012cfeaf4177d56d489cd56c9d7c93f459f3003ef9b6f67148a037",
+      "width": 45,
+      "height": 47
+    },
+    {
+      "file": "cargo-25.png",
+      "source": "seaport/3 Objects/1 Cargos/25.png",
+      "sha256": "9bd6c1674c8a6c4bdcabdf393772937bcc4993062991880c29777d64c043e994",
+      "width": 46,
+      "height": 47
+    },
+    {
+      "file": "cargo-26.png",
+      "source": "seaport/3 Objects/1 Cargos/26.png",
+      "sha256": "809388d221307ffe02c88d3186a4f637ef00474a528abd0ce5d4b0774df982a9",
+      "width": 100,
+      "height": 47
+    },
+    {
+      "file": "cargo-27.png",
+      "source": "seaport/3 Objects/1 Cargos/27.png",
+      "sha256": "fe487bcd875a8002288b1330c931f2990c2389d66aac36fe1414feb8a90f6829",
+      "width": 56,
+      "height": 48
+    },
+    {
+      "file": "cargo-28.png",
+      "source": "seaport/3 Objects/1 Cargos/28.png",
+      "sha256": "8001192559121b8b090066e5f30e75a0d7634ce65c1e8f83d775c2f9e069aacf",
+      "width": 60,
+      "height": 48
+    },
+    {
+      "file": "cargo-29.png",
+      "source": "seaport/3 Objects/1 Cargos/29.png",
+      "sha256": "bd0af315acbcdfbdfef65b9856ca9f2964f91f76c0ccd457e9b28324741bf7fb",
+      "width": 115,
+      "height": 48
+    },
+    {
+      "file": "cargo-30.png",
+      "source": "seaport/3 Objects/1 Cargos/30.png",
+      "sha256": "5dda299fc738378ed52f4eef3efc12259064ed1dae81f999a9243b3a8c1cc495",
+      "width": 68,
+      "height": 48
+    },
+    {
+      "file": "crane-1.png",
+      "source": "seaport/3 Objects/4 Overhead crane/1 Base/Tile1.png",
+      "sha256": "52ca31129f5063fcd8c1a5e02a482bbb2ac8d542482e8497519f31a5ecf2ae67",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "file": "crane-2.png",
+      "source": "seaport/3 Objects/4 Overhead crane/1 Base/Tile2.png",
+      "sha256": "919d50ca09d0bd2c574e74b53b91e19ddebb923dd7729350f73353108e98ceb5",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "file": "crane-3.png",
+      "source": "seaport/3 Objects/4 Overhead crane/1 Base/Tile3.png",
+      "sha256": "325154244fb1499b947eb31c9ac01affc1f8beb63d0a435486567c81a0d9e811",
+      "width": 96,
+      "height": 32
+    },
+    {
+      "file": "crane-4.png",
+      "source": "seaport/3 Objects/4 Overhead crane/1 Base/Tile4.png",
+      "sha256": "1e3c785d9a65691cc54746f07f6a02a5e8b8d6f05061d05eb87a540bf3a1b649",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "file": "crane-5.png",
+      "source": "seaport/3 Objects/4 Overhead crane/1 Base/Tile5.png",
+      "sha256": "1246203677decb134793ab25803b28ded873b5fbef539839fcb751299d77d0b7",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "file": "crane-6.png",
+      "source": "seaport/3 Objects/4 Overhead crane/1 Base/Tile6.png",
+      "sha256": "8b0ab6eb0a855d9629320731790c822639d6e4fdc3cab3b51c3826958bbb8c0a",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "file": "crane-7.png",
+      "source": "seaport/3 Objects/4 Overhead crane/1 Base/Tile7.png",
+      "sha256": "574dd211a45e37da311d27d75c4d8931e80649c29f5fd98a51cb9f39cb568db0",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "file": "crane-8.png",
+      "source": "seaport/3 Objects/4 Overhead crane/1 Base/Tile8.png",
+      "sha256": "37fd8239d9fe3b901778f7ab3f46f61f398c09d074f65577e9ad0d3ebbebf529",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "file": "crane-9.png",
+      "source": "seaport/3 Objects/4 Overhead crane/1 Base/Tile9.png",
+      "sha256": "7e2a2cf51ebbd517517e004858e1655cb6c1ab4ee259366be2c907c4db6737a4",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "file": "crane-base.png",
+      "source": "seaport/3 Objects/4 Overhead crane/1 Base/Base.png",
+      "sha256": "c61faeb3a64db457a6dbac4aab695d94e32313137d9e5b3e49ed1d618d2f4681",
+      "width": 96,
+      "height": 64
+    },
+    {
+      "file": "crane-trolley.png",
+      "source": "seaport/3 Objects/4 Overhead crane/2 Cart/Move.png",
+      "sha256": "31b99f4cf6b5bf5505311278e9cd11fe88932cfdb14a04c8c19b0962a32cfa50",
+      "width": 384,
+      "height": 64
+    },
+    {
+      "file": "crane-grab.png",
+      "source": "seaport/3 Objects/4 Overhead crane/3 Grab/1Grab.png",
+      "sha256": "059a358db450ca56aa8c5eecd03acb582fac62669ff0f000ca1753865ba836e9",
+      "width": 384,
+      "height": 64
+    },
+    {
+      "file": "crane-rope.png",
+      "source": "seaport/3 Objects/4 Overhead crane/3 Grab/Rope1.png",
+      "sha256": "60499e0473f9f0268d8958f34752578f8ae87a5c7c6cc817382ed18721ceefe5",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "file": "night.png",
+      "source": "seaport/3 Background/Night/Background.png",
+      "sha256": "11a2b5c40c24dcce8489fe5a12a150a6af96a02e3d7901ba0be2ecfacce416f6",
+      "width": 576,
+      "height": 324
+    },
+    {
+      "file": "bridge.png",
+      "source": "bridge/1 Tiles/Bridge_tileset.png",
+      "sha256": "dbe03daddb105cca99117dde486fa77bb6352ee980c62afee8355e2a8ad8e410",
+      "width": 544,
+      "height": 352
+    },
+    {
+      "file": "bridge-license.txt",
+      "source": "bridge/License.txt",
+      "sha256": "0c0f673571adbb935c734ac17fbc6e51fb4368a225b915aa25031712b03960d4"
+    },
+    {
+      "file": "seaport-license.txt",
+      "source": "seaport/license.txt",
+      "sha256": "0c0f673571adbb935c734ac17fbc6e51fb4368a225b915aa25031712b03960d4"
+    }
+  ]
+}

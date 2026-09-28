@@ -1,0 +1,162 @@
+{
+  "samples": {
+    "player:player_idle_anim": {
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "sizes": [
+        [
+          34,
+          70
+        ]
+      ]
+    },
+    "boss:blue_idle_anim": {
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "sizes": [
+        [
+          117,
+          175.5
+        ]
+      ]
+    },
+    "player:p3_parry_raise": {
+      "frames": [
+        0
+      ],
+      "sizes": [
+        [
+          34,
+          70
+        ]
+      ]
+    },
+    "player:p3_parry_hold": {
+      "frames": [
+        1
+      ],
+      "sizes": [
+        [
+          34,
+          70
+        ]
+      ]
+    },
+    "player:p3_parry_recover": {
+      "frames": [
+        3,
+        4
+      ],
+      "sizes": [
+        [
+          34,
+          70
+        ]
+      ]
+    },
+    "boss:blue_fly_up_anim": {
+      "frames": [
+        0
+      ],
+      "sizes": [
+        [
+          117,
+          175.5
+        ]
+      ]
+    },
+    "boss:boss_walk_anim": {
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "sizes": [
+        [
+          117,
+          175.5
+        ]
+      ]
+    },
+    "player:p3_parry_success": {
+      "frames": [
+        2,
+        3,
+        4
+      ],
+      "sizes": [
+        [
+          34,
+          70
+        ]
+      ]
+    },
+    "boss:boss_hurt_anim": {
+      "frames": [
+        0,
+        1
+      ],
+      "sizes": [
+        [
+          117,
+          175.5
+        ]
+      ]
+    },
+    "player:player_hurt_anim": {
+      "frames": [
+        0,
+        1
+      ],
+      "sizes": [
+        [
+          34,
+          70
+        ]
+      ]
+    },
+    "boss:p3_boss_fire": {
+      "frames": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "sizes": [
+        [
+          117,
+          175.5
+        ]
+      ]
+    },
+    "player:player_dead_anim": {
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "sizes": [
+        [
+          34,
+          70
+        ]
+      ]
+    }
+  },
+  "errors": [],
+  "pause": true
+}

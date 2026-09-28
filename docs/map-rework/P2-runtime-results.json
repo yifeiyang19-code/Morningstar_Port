@@ -1,0 +1,368 @@
+{
+  "results": [
+    {
+      "name": "Entry ground",
+      "elapsedMs": 4055,
+      "x": 936.0365440472524,
+      "y": 2960.3970619630636,
+      "mode": "near",
+      "distance": 143.24054981321868,
+      "stats": {
+        "replans": 1,
+        "blocked": 0,
+        "maxSpeed": 220.00000000000003,
+        "solidOverlaps": 0
+      },
+      "path": 0,
+      "planMs": 2.700000047683716,
+      "clearPlatform": true,
+      "size": [
+        117,
+        175.5
+      ]
+    },
+    {
+      "name": "Entry tower upper",
+      "elapsedMs": 9029,
+      "x": 817.2410743631842,
+      "y": 1144.0917662054972,
+      "mode": "near",
+      "distance": 52.95567597109015,
+      "stats": {
+        "replans": 2,
+        "blocked": 0,
+        "maxSpeed": 220.00000000000003,
+        "solidOverlaps": 0
+      },
+      "path": 0,
+      "planMs": 7,
+      "clearPlatform": true,
+      "size": [
+        117,
+        175.5
+      ]
+    },
+    {
+      "name": "Bridge west",
+      "elapsedMs": 4680,
+      "x": 1515.28573543253,
+      "y": 676.0203618444676,
+      "mode": "near",
+      "distance": 143.51071965147727,
+      "stats": {
+        "replans": 3,
+        "blocked": 0,
+        "maxSpeed": 220.00000000000006,
+        "solidOverlaps": 0
+      },
+      "path": 0,
+      "planMs": 2.3000000715255737,
+      "clearPlatform": true,
+      "size": [
+        117,
+        175.5
+      ]
+    },
+    {
+      "name": "Bridge central",
+      "elapsedMs": 21461,
+      "x": 6060.424114933886,
+      "y": 809.0466019133817,
+      "mode": "near",
+      "distance": 144.2004378656512,
+      "stats": {
+        "replans": 4,
+        "blocked": 0,
+        "maxSpeed": 220.00000000000006,
+        "solidOverlaps": 0
+      },
+      "path": 0,
+      "planMs": 3.3000000715255737,
+      "clearPlatform": true,
+      "size": [
+        117,
+        175.5
+      ]
+    },
+    {
+      "name": "East tower upper",
+      "elapsedMs": 23951,
+      "x": 11191.61546155703,
+      "y": 679.6356122072215,
+      "mode": "near",
+      "distance": 130.76859677972746,
+      "stats": {
+        "replans": 5,
+        "blocked": 0,
+        "maxSpeed": 220.00000000000006,
+        "solidOverlaps": 0
+      },
+      "path": 0,
+      "planMs": 2.700000047683716,
+      "clearPlatform": true,
+      "size": [
+        117,
+        175.5
+      ]
+    },
+    {
+      "name": "East tower ground",
+      "elapsedMs": 11216,
+      "x": 11281.15248913368,
+      "y": 2897.3265000936276,
+      "mode": "near",
+      "distance": 142.8270299383507,
+      "stats": {
+        "replans": 6,
+        "blocked": 0,
+        "maxSpeed": 220.00000000000006,
+        "solidOverlaps": 0
+      },
+      "path": 0,
+      "planMs": 1.600000023841858,
+      "clearPlatform": true,
+      "size": [
+        117,
+        175.5
+      ]
+    },
+    {
+      "name": "Defense",
+      "elapsedMs": 12745,
+      "x": 9028.884805668638,
+      "y": 2902.031808051563,
+      "mode": "near",
+      "distance": 142.55464997354113,
+      "stats": {
+        "replans": 7,
+        "blocked": 0,
+        "maxSpeed": 220.00000000000006,
+        "solidOverlaps": 0
+      },
+      "path": 0,
+      "planMs": 2.200000047683716,
+      "clearPlatform": true,
+      "size": [
+        117,
+        175.5
+      ]
+    },
+    {
+      "name": "Underport east",
+      "elapsedMs": 7448,
+      "x": 9132.307880958968,
+      "y": 4182.546096801838,
+      "mode": "near",
+      "distance": 143.69252944426486,
+      "stats": {
+        "replans": 8,
+        "blocked": 0,
+        "maxSpeed": 220.00000000000006,
+        "solidOverlaps": 0
+      },
+      "path": 0,
+      "planMs": 1,
+      "clearPlatform": true,
+      "size": [
+        117,
+        175.5
+      ]
+    },
+    {
+      "name": "Underport power hall",
+      "elapsedMs": 17077,
+      "x": 5671.975569790843,
+      "y": 4202.691110354761,
+      "mode": "near",
+      "distance": 144.8557015499654,
+      "stats": {
+        "replans": 9,
+        "blocked": 0,
+        "maxSpeed": 220.00000000000006,
+        "solidOverlaps": 0
+      },
+      "path": 0,
+      "planMs": 1.899999976158142,
+      "clearPlatform": true,
+      "size": [
+        117,
+        175.5
+      ]
+    },
+    {
+      "name": "Dock",
+      "elapsedMs": 6854,
+      "x": 5850.662763214615,
+      "y": 2961.4423215739507,
+      "mode": "near",
+      "distance": 144.91874197290053,
+      "stats": {
+        "replans": 10,
+        "blocked": 0,
+        "maxSpeed": 220.00000000000006,
+        "solidOverlaps": 0
+      },
+      "path": 0,
+      "planMs": 3,
+      "clearPlatform": true,
+      "size": [
+        117,
+        175.5
+      ]
+    },
+    {
+      "name": "Cargo",
+      "elapsedMs": 20864,
+      "x": 1752.0222461931105,
+      "y": 2895.126859606216,
+      "mode": "near",
+      "distance": 144.06283618526675,
+      "stats": {
+        "replans": 11,
+        "blocked": 0,
+        "maxSpeed": 220.00000000000006,
+        "solidOverlaps": 0
+      },
+      "path": 0,
+      "planMs": 1.7000000476837158,
+      "clearPlatform": true,
+      "size": [
+        117,
+        175.5
+      ]
+    }
+  ],
+  "logs": [
+    {
+      "time": 17,
+      "kind": "plan",
+      "x": 1728,
+      "y": 2984,
+      "reason": "route",
+      "points": 2,
+      "ms": 2.7
+    },
+    {
+      "time": 4330,
+      "kind": "plan",
+      "x": 936,
+      "y": 2960,
+      "reason": "route",
+      "points": 2,
+      "ms": 7
+    },
+    {
+      "time": 13562,
+      "kind": "plan",
+      "x": 817,
+      "y": 1144,
+      "reason": "route",
+      "points": 2,
+      "ms": 2.3
+    },
+    {
+      "time": 17878,
+      "kind": "plan",
+      "x": 1515,
+      "y": 676,
+      "reason": "route",
+      "points": 5,
+      "ms": 3.3
+    },
+    {
+      "time": 18245,
+      "kind": "descent-warning",
+      "x": 1515,
+      "y": 676
+    },
+    {
+      "time": 39425,
+      "kind": "plan",
+      "x": 6060,
+      "y": 809,
+      "reason": "route",
+      "points": 6,
+      "ms": 2.7
+    },
+    {
+      "time": 63389,
+      "kind": "plan",
+      "x": 11192,
+      "y": 680,
+      "reason": "route",
+      "points": 3,
+      "ms": 1.6
+    },
+    {
+      "time": 63755,
+      "kind": "descent-warning",
+      "x": 11192,
+      "y": 680
+    },
+    {
+      "time": 75087,
+      "kind": "plan",
+      "x": 11281,
+      "y": 2897,
+      "reason": "route",
+      "points": 4,
+      "ms": 2.2
+    },
+    {
+      "time": 82453,
+      "kind": "descent-warning",
+      "x": 9877,
+      "y": 2544
+    },
+    {
+      "time": 87352,
+      "kind": "plan",
+      "x": 9029,
+      "y": 2902,
+      "reason": "route",
+      "points": 3,
+      "ms": 1
+    },
+    {
+      "time": 94718,
+      "kind": "plan",
+      "x": 9132,
+      "y": 4183,
+      "reason": "route",
+      "points": 5,
+      "ms": 1.9
+    },
+    {
+      "time": 105950,
+      "kind": "descent-warning",
+      "x": 6835,
+      "y": 3888
+    },
+    {
+      "time": 111899,
+      "kind": "plan",
+      "x": 5672,
+      "y": 4203,
+      "reason": "route",
+      "points": 3,
+      "ms": 3
+    },
+    {
+      "time": 119298,
+      "kind": "plan",
+      "x": 5851,
+      "y": 2961,
+      "reason": "route",
+      "points": 7,
+      "ms": 1.7
+    },
+    {
+      "time": 136113,
+      "kind": "descent-warning",
+      "x": 2323,
+      "y": 2576
+    }
+  ],
+  "errors": [],
+  "scope": "Boss is continuous, never reset; player targets repositioned as test fixtures. Not continuous player traversal."
+}

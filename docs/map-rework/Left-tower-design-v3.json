@@ -1,0 +1,60 @@
+{
+  "revision": 3,
+  "status": "design-proposal-not-implemented",
+  "confirmedInteractions": ["crownLift", "freightLift", "shuttle"],
+  "proposedRepairSeconds": 12,
+  "towerBoxes": ["E0", "E1", "E2", "E3", "E4", "E5"],
+  "undergroundBoxes": ["U1", "U2", "U3"],
+  "walkableFloors": ["B2", "B1", "G", "1F", "2F", "3F", "4F", "5F"],
+  "coordinateSystem": {
+    "units": "proposed local design pixels",
+    "origin": "tower top-left design boundary",
+    "yDirection": "down",
+    "boxAnchor": "top-left",
+    "boxSize": {"width": 64, "height": 96},
+    "cargoAlignmentOffsetY": -3584,
+    "note": "Proposed placement, not live game coordinates. Concept artwork and route diagram are not to scale."
+  },
+  "floors": [
+    {"id": "T", "surfaceY": 128, "diagramY": 210},
+    {"id": "5F", "surfaceY": 2560, "diagramY": 565},
+    {"id": "4F", "surfaceY": 3328, "diagramY": 660},
+    {"id": "3F", "surfaceY": 4096, "diagramY": 755},
+    {"id": "2F", "surfaceY": 4864, "diagramY": 850},
+    {"id": "1F", "surfaceY": 5568, "diagramY": 945},
+    {"id": "G", "surfaceY": 6272, "diagramY": 1040},
+    {"id": "B1", "surfaceY": 7040, "diagramY": 1135},
+    {"id": "B2", "surfaceY": 7808, "diagramY": 1230}
+  ],
+  "powerBoxes": [
+    {"id": "E5", "floor": "5F", "x": 1728, "y": 2464, "surfaceY": 2560, "diagram": {"x": 640, "y": 518}, "area": "上部机械大厅"},
+    {"id": "E4", "floor": "4F", "x": 1728, "y": 3232, "surfaceY": 3328, "diagram": {"x": 640, "y": 613}, "area": "控制回廊"},
+    {"id": "E3", "floor": "3F", "x": 1728, "y": 4000, "surfaceY": 4096, "diagram": {"x": 640, "y": 708}, "area": "机械间"},
+    {"id": "E2", "floor": "2F", "x": 1728, "y": 4768, "surfaceY": 4864, "diagram": {"x": 640, "y": 803}, "area": "Cargo 接驳层"},
+    {"id": "E1", "floor": "1F", "x": 1728, "y": 5472, "surfaceY": 5568, "diagram": {"x": 640, "y": 898}, "area": "维护层"},
+    {"id": "E0", "floor": "G", "x": 1728, "y": 6176, "surfaceY": 6272, "diagram": {"x": 640, "y": 993}, "area": "地面门厅"},
+    {"id": "U1", "floor": "B1", "x": 1728, "y": 6944, "surfaceY": 7040, "diagram": {"x": 640, "y": 1088}, "area": "地下维修廊"},
+    {"id": "U3", "floor": "B2", "x": 2624, "y": 7456, "surfaceY": 7552, "diagram": {"x": 1171, "y": 1138}, "area": "B2 抬高机房，短楼梯可达", "mezzanine": true},
+    {"id": "U2", "floor": "B2", "x": 1728, "y": 7712, "surfaceY": 7808, "diagram": {"x": 640, "y": 1183}, "area": "货梯下站外侧"}
+  ],
+  "crownLift": {
+    "stops": ["5F", "T"],
+    "requiresAll": ["E0", "E1", "E2", "E3", "E4", "E5", "U1", "U2", "U3"],
+    "stairsToT": false
+  },
+  "freightLift": {
+    "initialFloor": "5F",
+    "stops": ["B2", "G", "5F"],
+    "stationPower": {"B2": "U2", "G": "E0", "5F": "E5"},
+    "flow": ["call", "travelToCaller", "stop", "open", "board", "close", "selectUnlockedDestination", "travel", "stop", "open"]
+  },
+  "shuttle": {
+    "stations": ["S-T", "S-C"],
+    "heightFloor": "2F",
+    "activation": "either station",
+    "loops": true,
+    "bossDestructible": true,
+    "reactivation": "either station deploys one replacement",
+    "groundFallback": true
+  }
+}

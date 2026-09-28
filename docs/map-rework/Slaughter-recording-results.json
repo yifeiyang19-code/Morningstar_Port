@@ -1,0 +1,55 @@
+{
+  "audio": true,
+  "frames": 459,
+  "poses": {
+    "purple": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "green": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "maxGhosts": 3,
+  "hp": 2,
+  "order": [
+    "purple",
+    "green",
+    "purple",
+    "green",
+    "purple",
+    "green",
+    "purple",
+    "green",
+    "purple",
+    "green"
+  ],
+  "directions": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "objects": 0,
+  "scope": "Actual P4 renderer and ability. Recording fixture positions actors, starts the cast, frames camera, hides HUD and adds recording captions. Damage, ten same-direction attacks, articulated frames, arcs and afterimages run normally. No gameplay speed change.",
+  "errors": []
+}

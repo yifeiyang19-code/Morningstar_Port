@@ -1,0 +1,436 @@
+{
+  "results": [
+    {
+      "strategy": "parry",
+      "clock": 20759.97333333326,
+      "hp": 3,
+      "bossHp": 0,
+      "result": "victory",
+      "crane": "falling",
+      "parryReady": 21443.28333333326,
+      "action": null,
+      "playerX": 2288,
+      "bossX": 2392.6530992669514,
+      "logs": [
+        {
+          "at": 3745,
+          "kind": "attack-warning",
+          "attack": "pulse",
+          "zone": {
+            "x": 2244.3192198574643,
+            "y": 2937,
+            "width": 320,
+            "height": 200
+          }
+        },
+        {
+          "at": 3845,
+          "kind": "crane-armed"
+        },
+        {
+          "at": 4445,
+          "kind": "cargo-drop"
+        },
+        {
+          "at": 4562,
+          "kind": "parry-attempt"
+        },
+        {
+          "at": 4662,
+          "kind": "parry-success"
+        },
+        {
+          "at": 4962,
+          "kind": "cargo-hit",
+          "bossHp": 2,
+          "parries": 1
+        },
+        {
+          "at": 5195,
+          "kind": "cargo-land",
+          "hit": true
+        },
+        {
+          "at": 7678,
+          "kind": "attack-warning",
+          "attack": "breach",
+          "zone": {
+            "x": 2896,
+            "y": 2784,
+            "width": 448,
+            "height": 288
+          }
+        },
+        {
+          "at": 9095,
+          "kind": "shelter-destroyed"
+        },
+        {
+          "at": 9211,
+          "kind": "crane-ready"
+        },
+        {
+          "at": 11911,
+          "kind": "attack-warning",
+          "attack": "pulse",
+          "zone": {
+            "x": 2108.6530992669514,
+            "y": 2937,
+            "width": 320,
+            "height": 200
+          }
+        },
+        {
+          "at": 11978,
+          "kind": "crane-armed"
+        },
+        {
+          "at": 12594,
+          "kind": "cargo-drop"
+        },
+        {
+          "at": 12694,
+          "kind": "parry-attempt"
+        },
+        {
+          "at": 12828,
+          "kind": "parry-success"
+        },
+        {
+          "at": 13111,
+          "kind": "cargo-hit",
+          "bossHp": 1,
+          "parries": 2
+        },
+        {
+          "at": 13344,
+          "kind": "cargo-land",
+          "hit": true
+        },
+        {
+          "at": 15827,
+          "kind": "attack-warning",
+          "attack": "pulse",
+          "zone": {
+            "x": 2108.6530992669514,
+            "y": 2937,
+            "width": 320,
+            "height": 200
+          }
+        },
+        {
+          "at": 16577,
+          "kind": "parry-attempt"
+        },
+        {
+          "at": 16744,
+          "kind": "parry-success"
+        },
+        {
+          "at": 17360,
+          "kind": "crane-ready"
+        },
+        {
+          "at": 19560,
+          "kind": "attack-warning",
+          "attack": "pulse",
+          "zone": {
+            "x": 2108.6530992669514,
+            "y": 2937,
+            "width": 320,
+            "height": 200
+          }
+        },
+        {
+          "at": 19627,
+          "kind": "crane-armed"
+        },
+        {
+          "at": 20243,
+          "kind": "cargo-drop"
+        },
+        {
+          "at": 20343,
+          "kind": "parry-attempt"
+        },
+        {
+          "at": 20477,
+          "kind": "parry-success"
+        },
+        {
+          "at": 20760,
+          "kind": "cargo-hit",
+          "bossHp": 0,
+          "parries": 4
+        },
+        {
+          "at": 20760,
+          "kind": "victory",
+          "hits": 3,
+          "parries": 4
+        }
+      ],
+      "shelter": false,
+      "solids": 57
+    },
+    {
+      "strategy": "dodge",
+      "clock": 20713.889999999985,
+      "hp": 3,
+      "bossHp": 0,
+      "result": "victory",
+      "crane": "falling",
+      "parryReady": 0,
+      "action": null,
+      "playerX": 2288,
+      "bossX": 2392.6530992669514,
+      "logs": [
+        {
+          "at": 3750,
+          "kind": "attack-warning",
+          "attack": "pulse",
+          "zone": {
+            "x": 2244.3192198574643,
+            "y": 2937,
+            "width": 320,
+            "height": 200
+          }
+        },
+        {
+          "at": 3799,
+          "kind": "crane-armed"
+        },
+        {
+          "at": 4416,
+          "kind": "cargo-drop"
+        },
+        {
+          "at": 4666,
+          "kind": "attack-evaded"
+        },
+        {
+          "at": 4933,
+          "kind": "cargo-hit",
+          "bossHp": 2,
+          "parries": 0
+        },
+        {
+          "at": 5166,
+          "kind": "cargo-land",
+          "hit": true
+        },
+        {
+          "at": 7649,
+          "kind": "attack-warning",
+          "attack": "breach",
+          "zone": {
+            "x": 2896,
+            "y": 2784,
+            "width": 448,
+            "height": 288
+          }
+        },
+        {
+          "at": 9065,
+          "kind": "shelter-destroyed"
+        },
+        {
+          "at": 9182,
+          "kind": "crane-ready"
+        },
+        {
+          "at": 11882,
+          "kind": "attack-warning",
+          "attack": "pulse",
+          "zone": {
+            "x": 2108.6530992669514,
+            "y": 2937,
+            "width": 320,
+            "height": 200
+          }
+        },
+        {
+          "at": 11948,
+          "kind": "crane-armed"
+        },
+        {
+          "at": 12565,
+          "kind": "cargo-drop"
+        },
+        {
+          "at": 12798,
+          "kind": "attack-evaded"
+        },
+        {
+          "at": 13082,
+          "kind": "cargo-hit",
+          "bossHp": 1,
+          "parries": 0
+        },
+        {
+          "at": 13315,
+          "kind": "cargo-land",
+          "hit": true
+        },
+        {
+          "at": 15798,
+          "kind": "attack-warning",
+          "attack": "pulse",
+          "zone": {
+            "x": 2108.6530992669514,
+            "y": 2937,
+            "width": 320,
+            "height": 200
+          }
+        },
+        {
+          "at": 16715,
+          "kind": "attack-evaded"
+        },
+        {
+          "at": 17331,
+          "kind": "crane-ready"
+        },
+        {
+          "at": 19531,
+          "kind": "attack-warning",
+          "attack": "pulse",
+          "zone": {
+            "x": 2108.6530992669514,
+            "y": 2937,
+            "width": 320,
+            "height": 200
+          }
+        },
+        {
+          "at": 19581,
+          "kind": "crane-armed"
+        },
+        {
+          "at": 20197,
+          "kind": "cargo-drop"
+        },
+        {
+          "at": 20447,
+          "kind": "attack-evaded"
+        },
+        {
+          "at": 20714,
+          "kind": "cargo-hit",
+          "bossHp": 0,
+          "parries": 0
+        },
+        {
+          "at": 20714,
+          "kind": "victory",
+          "hits": 3,
+          "parries": 0
+        }
+      ],
+      "shelter": false,
+      "solids": 57
+    },
+    {
+      "strategy": "miss then idle defeat",
+      "clock": 12131.80999999998,
+      "hp": 0,
+      "bossHp": 3,
+      "result": "defeat",
+      "crane": "ready",
+      "parryReady": 0,
+      "action": null,
+      "playerX": 2288,
+      "bossX": 2392.6530992669514,
+      "logs": [
+        {
+          "at": 67,
+          "kind": "crane-armed"
+        },
+        {
+          "at": 667,
+          "kind": "cargo-drop"
+        },
+        {
+          "at": 1417,
+          "kind": "cargo-land",
+          "hit": false
+        },
+        {
+          "at": 3750,
+          "kind": "attack-warning",
+          "attack": "pulse",
+          "zone": {
+            "x": 2244.3192198574643,
+            "y": 2937,
+            "width": 320,
+            "height": 200
+          }
+        },
+        {
+          "at": 4666,
+          "kind": "player-hit",
+          "source": "Pulse",
+          "hp": 2
+        },
+        {
+          "at": 5433,
+          "kind": "crane-ready"
+        },
+        {
+          "at": 7483,
+          "kind": "attack-warning",
+          "attack": "pulse",
+          "zone": {
+            "x": 2108.6530992669514,
+            "y": 2937,
+            "width": 320,
+            "height": 200
+          }
+        },
+        {
+          "at": 8399,
+          "kind": "player-hit",
+          "source": "Pulse",
+          "hp": 1
+        },
+        {
+          "at": 11215,
+          "kind": "attack-warning",
+          "attack": "pulse",
+          "zone": {
+            "x": 2108.6530992669514,
+            "y": 2937,
+            "width": 320,
+            "height": 200
+          }
+        },
+        {
+          "at": 12132,
+          "kind": "player-hit",
+          "source": "Pulse",
+          "hp": 0
+        },
+        {
+          "at": 12132,
+          "kind": "defeat",
+          "hits": 0,
+          "parries": 0
+        }
+      ],
+      "shelter": true,
+      "solids": 58
+    }
+  ],
+  "errors": [],
+  "checks": [
+    "victory via timed parry",
+    "victory via movement-only evasion",
+    "actual swept cargo damage",
+    "roof collision removed",
+    "miss and renewable cargo",
+    "idle defeat",
+    "fresh restart after victory and defeat",
+    "overview pauses encounter"
+  ],
+  "scope": "All encounter actions executed through keyboard; no actor teleport, forced health or debug trigger."
+}

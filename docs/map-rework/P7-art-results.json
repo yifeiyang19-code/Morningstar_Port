@@ -1,0 +1,32 @@
+{
+  "geometryUnchanged": true,
+  "initial": {
+    "roof": "p7-shelter-intact",
+    "crate": [
+      160,
+      160
+    ],
+    "roofSize": [
+      352,
+      32
+    ],
+    "body": [
+      34,
+      70,
+      117,
+      175.5
+    ]
+  },
+  "falling": {
+    "state": "falling",
+    "y": 2583.0746413100005,
+    "art": 2583.0746413100005
+  },
+  "destroyed": {
+    "roof": false,
+    "rubble": true,
+    "collision": false
+  },
+  "errors": [],
+  "scope": "Actual E cargo, pause, two timed demolition attacks and reset. Review screenshots use a wider test camera. No P6 balance acceptance implied."
+}

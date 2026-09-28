@@ -1,0 +1,98 @@
+{
+  "initial": {
+    "width": 12288,
+    "height": 4480,
+    "solids": 60,
+    "platforms": 50,
+    "ladders": 30
+  },
+  "tower": {
+    "x": 751,
+    "feet": 2688.0833333333235,
+    "grounded": false,
+    "right": false,
+    "vy": 30,
+    "jumps": 0
+  },
+  "exit": {
+    "x": 1738.9999999999939,
+    "feet": 3072,
+    "grounded": true,
+    "right": false,
+    "vy": 0,
+    "jumps": 0
+  },
+  "underground": {
+    "x": 3695,
+    "feet": 4220.000000000018,
+    "grounded": false,
+    "right": false,
+    "vy": 560,
+    "jumps": 0
+  },
+  "returned": {
+    "x": 3695,
+    "feet": 2997.333333333331,
+    "grounded": false,
+    "right": false,
+    "vy": -560,
+    "jumps": 0
+  },
+  "checkpoints": [
+    {
+      "name": "ENTRY TOWER checkpoint",
+      "x": 832,
+      "y": 3072,
+      "blocked": false,
+      "supported": true
+    },
+    {
+      "name": "DEFENSE TOWER checkpoint",
+      "x": 11328,
+      "y": 3072,
+      "blocked": false,
+      "supported": true
+    },
+    {
+      "name": "Cargo checkpoint",
+      "x": 1744,
+      "y": 3072,
+      "blocked": false,
+      "supported": true
+    },
+    {
+      "name": "Dock checkpoint",
+      "x": 5744,
+      "y": 3072,
+      "blocked": false,
+      "supported": true
+    },
+    {
+      "name": "Defense checkpoint",
+      "x": 9000,
+      "y": 3072,
+      "blocked": false,
+      "supported": true
+    },
+    {
+      "name": "Underport checkpoint",
+      "x": 5600,
+      "y": 4352,
+      "blocked": false,
+      "supported": true
+    },
+    {
+      "name": "Bridge checkpoint",
+      "x": 1664,
+      "y": 768,
+      "blocked": false,
+      "supported": true
+    }
+  ],
+  "errors": [],
+  "limitations": [
+    "Boss is stationary; full pursuit is P2",
+    "checkpoint checks and shaft test include explicit test placement",
+    "continuous whole-map player traversal not yet verified"
+  ]
+}

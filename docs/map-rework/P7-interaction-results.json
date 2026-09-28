@@ -1,0 +1,97 @@
+{
+  "result": {
+    "door": {
+      "open": false,
+      "from": 1,
+      "to": 0,
+      "at": 4214.230000000001,
+      "progress": 0
+    },
+    "kit": true,
+    "hp": 5,
+    "lights": true,
+    "monitor": false,
+    "crane": "armed",
+    "logs": [
+      {
+        "at": 715,
+        "kind": "p7-store-toggle",
+        "open": true
+      },
+      {
+        "at": 1948,
+        "kind": "p7-store-toggle",
+        "open": false
+      },
+      {
+        "at": 3048,
+        "kind": "p7-store-toggle",
+        "open": true
+      },
+      {
+        "at": 4114,
+        "kind": "player-hit",
+        "source": "test damage",
+        "hp": 5
+      },
+      {
+        "at": 4131,
+        "kind": "p7-kit-collected",
+        "healed": 1,
+        "hp": 6
+      },
+      {
+        "at": 4198,
+        "kind": "player-hit",
+        "source": "test damage",
+        "hp": 5
+      },
+      {
+        "at": 4214,
+        "kind": "p7-store-toggle",
+        "open": false
+      },
+      {
+        "at": 4481,
+        "kind": "p7-lights-toggle",
+        "on": false
+      },
+      {
+        "at": 4564,
+        "kind": "p7-lights-toggle",
+        "on": true
+      },
+      {
+        "at": 4797,
+        "kind": "p7-diagnostics",
+        "visible": true
+      },
+      {
+        "at": 5031,
+        "kind": "p7-diagnostics",
+        "visible": false
+      },
+      {
+        "at": 5331,
+        "kind": "crane-armed"
+      }
+    ]
+  },
+  "reset": {
+    "door": {
+      "open": false,
+      "from": 0,
+      "to": 0,
+      "at": 0,
+      "progress": 0
+    },
+    "kit": false,
+    "hp": 6,
+    "lights": true,
+    "monitor": false,
+    "crane": "ready",
+    "logs": []
+  },
+  "errors": [],
+  "scope": "Position fixtures with real E key inputs: shutter animation/pause, full-health preservation, one-use healing, lighting, diagnostics, hoist priority and restart."
+}

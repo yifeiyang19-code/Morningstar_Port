@@ -1,0 +1,77 @@
+{
+  "checks": [
+    {
+      "shelter": true,
+      "gate": true,
+      "bridge": "retracted",
+      "pairs": 64
+    },
+    {
+      "shelter": true,
+      "gate": true,
+      "bridge": "intact",
+      "pairs": 64
+    },
+    {
+      "shelter": true,
+      "gate": true,
+      "bridge": "one-destroyed",
+      "pairs": 64
+    },
+    {
+      "shelter": true,
+      "gate": false,
+      "bridge": "retracted",
+      "pairs": 64
+    },
+    {
+      "shelter": true,
+      "gate": false,
+      "bridge": "intact",
+      "pairs": 64
+    },
+    {
+      "shelter": true,
+      "gate": false,
+      "bridge": "one-destroyed",
+      "pairs": 64
+    },
+    {
+      "shelter": false,
+      "gate": true,
+      "bridge": "retracted",
+      "pairs": 64
+    },
+    {
+      "shelter": false,
+      "gate": true,
+      "bridge": "intact",
+      "pairs": 64
+    },
+    {
+      "shelter": false,
+      "gate": true,
+      "bridge": "one-destroyed",
+      "pairs": 64
+    },
+    {
+      "shelter": false,
+      "gate": false,
+      "bridge": "retracted",
+      "pairs": 64
+    },
+    {
+      "shelter": false,
+      "gate": false,
+      "bridge": "intact",
+      "pairs": 64
+    },
+    {
+      "shelter": false,
+      "gate": false,
+      "bridge": "one-destroyed",
+      "pairs": 64
+    }
+  ],
+  "scope": "Actual 117x175.5 boss geometry planner across checkpoints, 12 distinct collision configurations, all returned segments checked. This is a navigation check, not a proof of player jumping reachability or executor behavior."
+}

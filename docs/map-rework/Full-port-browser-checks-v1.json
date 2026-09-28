@@ -1,0 +1,17 @@
+{
+  "date": "2026-09-27",
+  "entry": "http://127.0.0.1:8000/?scene=rework&map=full",
+  "mode": "inspection; UI inputs and explicit inspection waypoints, no browser-state injection",
+  "checks": [
+    {"check":"new scene loaded", "result":"Full map HUD and 77 cargo / 5 fan counts; not the old P7 scene"},
+    {"check":"left tower stair ascent", "beforeFeet":[1103,6272], "afterFeet":[1135,3209], "input":"W"},
+    {"check":"left tower stair descent", "afterFeet":[1052,6272], "input":"S"},
+    {"check":"G repair", "input":"hold E near G console", "result":"G online after sustained interaction"},
+    {"check":"ordinary lift without G power", "result":"called from G; entered with A; automatic arrival at 1F, y5568; called and entered again, automatic 5F arrival, y2560"},
+    {"check":"engine two-button cycle", "result":"first button alone stays idle; second button starts heating; observed 76% during cooling; later returned to idle", "image":"Full-port-heat-runtime-v1.png"},
+    {"check":"east ventilation gallery", "result":"three-piece fans and artwork lamps visible; successive observations show different rotor angles with fixed grille", "image":"Full-port-lights-runtime-v1.png"},
+    {"check":"all-map overview", "result":"all districts rendered from current layout and assembly sprites", "image":"Full-port-overview-runtime-v1.png"},
+    {"check":"final browser diagnostics", "result":"no errors or warnings returned"}
+  ],
+  "notClaimed": ["every natural route completed without inspection waypoints", "all post-destruction escape paths", "complete migration of all proposed Boss skills", "final art approval"]
+}

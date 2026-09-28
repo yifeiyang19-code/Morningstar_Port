@@ -1,0 +1,421 @@
+{
+  "result": {
+    "one": 1,
+    "longStay": {
+      "shelter": {
+        "score": 0.912,
+        "count": 1
+      }
+    },
+    "repeated": {
+      "shelter": {
+        "score": 2.826,
+        "count": 3
+      }
+    },
+    "blocked": {
+      "shelter": {
+        "score": 2.777,
+        "count": 3
+      }
+    },
+    "unseen": {
+      "shelter": {
+        "score": 2.73,
+        "count": 3
+      }
+    },
+    "sameAction": true,
+    "decision": {
+      "at": 17917,
+      "kind": "learning-decision",
+      "roll": 0.473638,
+      "candidates": [
+        {
+          "kind": "standard",
+          "weight": 3,
+          "reason": "existing attack schedule"
+        },
+        {
+          "kind": "breach",
+          "weight": 6,
+          "reason": "three recent visible visits with two walking exits"
+        }
+      ],
+      "memory": {
+        "shelter": {
+          "score": 4.73,
+          "count": 5
+        }
+      },
+      "selected": "breach"
+    },
+    "demolition": true,
+    "timing": {
+      "at": 17917,
+      "kind": "structure-warning",
+      "target": "shelter",
+      "warning": 1500,
+      "commit": 900
+    },
+    "cancelled": true,
+    "weapons": {
+      "shelter": {
+        "score": 4.73,
+        "count": 5
+      },
+      "weapon:cargo": {
+        "score": 2,
+        "count": 2
+      }
+    },
+    "weaponDecision": {
+      "at": 20218,
+      "kind": "learning-decision",
+      "roll": 0.473638,
+      "candidates": [
+        {
+          "kind": "standard",
+          "weight": 3,
+          "reason": "existing attack schedule"
+        },
+        {
+          "kind": "gravity",
+          "weight": 4,
+          "reason": "repeated received weapon hits; displace player at next action"
+        }
+      ],
+      "memory": {
+        "shelter": {
+          "score": 4.606,
+          "count": 5
+        },
+        "weapon:cargo": {
+          "score": 1.948,
+          "count": 2
+        }
+      },
+      "selected": "gravity"
+    },
+    "parrySafe": true,
+    "decayed": {
+      "shelter": {
+        "score": 0.288,
+        "count": 5
+      },
+      "weapon:cargo": {
+        "score": 0.122,
+        "count": 2
+      }
+    },
+    "deterministic": true,
+    "shellSource": true,
+    "fallback": {
+      "gun": true,
+      "cargo": true,
+      "shelter": true,
+      "door": true,
+      "bridgeDisabled": true
+    },
+    "audit": [
+      {
+        "at": 217,
+        "kind": "learning-opportunity",
+        "kindOfChoice": "shelter",
+        "visible": true,
+        "exits": [
+          2910,
+          3330
+        ],
+        "structure": "intact",
+        "player": {
+          "x": 3051,
+          "y": 3037
+        }
+      },
+      {
+        "at": 1517,
+        "kind": "learning-evidence",
+        "key": "shelter",
+        "score": 1,
+        "count": 1,
+        "observation": "visible shelter visit",
+        "alternatives": [
+          2910,
+          3330
+        ],
+        "structure": "intact"
+      },
+      {
+        "at": 10917,
+        "kind": "learning-opportunity",
+        "kindOfChoice": "shelter",
+        "visible": true,
+        "exits": [
+          2910,
+          3330
+        ],
+        "structure": "intact",
+        "player": {
+          "x": 3051,
+          "y": 3037
+        }
+      },
+      {
+        "at": 12217,
+        "kind": "learning-evidence",
+        "key": "shelter",
+        "score": 1.884,
+        "count": 2,
+        "observation": "visible shelter visit",
+        "alternatives": [
+          2910,
+          3330
+        ],
+        "structure": "intact"
+      },
+      {
+        "at": 13617,
+        "kind": "learning-opportunity",
+        "kindOfChoice": "shelter",
+        "visible": true,
+        "exits": [
+          2910,
+          3330
+        ],
+        "structure": "intact",
+        "player": {
+          "x": 3051,
+          "y": 3037
+        }
+      },
+      {
+        "at": 14917,
+        "kind": "learning-evidence",
+        "key": "shelter",
+        "score": 2.826,
+        "count": 3,
+        "observation": "visible shelter visit",
+        "alternatives": [
+          2910,
+          3330
+        ],
+        "structure": "intact"
+      },
+      {
+        "at": 17917,
+        "kind": "learning-evidence",
+        "key": "shelter",
+        "score": 3.73,
+        "count": 4,
+        "fixture": true
+      },
+      {
+        "at": 17917,
+        "kind": "learning-evidence",
+        "key": "shelter",
+        "score": 4.73,
+        "count": 5,
+        "fixture": true
+      },
+      {
+        "at": 17917,
+        "kind": "pressure-warning",
+        "attack": "gravity",
+        "x": 3051,
+        "y": 3037
+      },
+      {
+        "at": 17917,
+        "kind": "pressure-cancelled",
+        "attack": "gravity",
+        "reason": "test"
+      },
+      {
+        "at": 17917,
+        "kind": "learning-decision",
+        "roll": 0.473638,
+        "candidates": [
+          {
+            "kind": "standard",
+            "weight": 3,
+            "reason": "existing attack schedule"
+          },
+          {
+            "kind": "breach",
+            "weight": 6,
+            "reason": "three recent visible visits with two walking exits"
+          }
+        ],
+        "memory": {
+          "shelter": {
+            "score": 4.73,
+            "count": 5
+          }
+        },
+        "selected": "breach"
+      },
+      {
+        "at": 17917,
+        "kind": "structure-warning",
+        "target": "shelter",
+        "warning": 1500,
+        "commit": 900
+      },
+      {
+        "at": 17917,
+        "kind": "learning-evidence",
+        "key": "weapon:cargo",
+        "score": 1,
+        "count": 1,
+        "observation": "received weapon damage",
+        "amount": 1,
+        "facility": "cargo",
+        "inference": "weapon threat only"
+      },
+      {
+        "at": 17917,
+        "kind": "structure-cancelled",
+        "target": "shelter",
+        "reason": "environment hit"
+      },
+      {
+        "at": 17917,
+        "kind": "cargo-hit",
+        "bossHp": 11,
+        "parries": 0
+      },
+      {
+        "at": 17917,
+        "kind": "learning-evidence",
+        "key": "weapon:cargo",
+        "score": 2,
+        "count": 2,
+        "observation": "received weapon damage",
+        "amount": 1,
+        "facility": "cargo",
+        "inference": "weapon threat only"
+      },
+      {
+        "at": 17917,
+        "kind": "cargo-hit",
+        "bossHp": 10,
+        "parries": 0
+      },
+      {
+        "at": 20218,
+        "kind": "learning-decision",
+        "roll": 0.473638,
+        "candidates": [
+          {
+            "kind": "standard",
+            "weight": 3,
+            "reason": "existing attack schedule"
+          },
+          {
+            "kind": "gravity",
+            "weight": 4,
+            "reason": "repeated received weapon hits; displace player at next action"
+          }
+        ],
+        "memory": {
+          "shelter": {
+            "score": 4.606,
+            "count": 5
+          },
+          "weapon:cargo": {
+            "score": 1.948,
+            "count": 2
+          }
+        },
+        "selected": "gravity"
+      },
+      {
+        "at": 20218,
+        "kind": "pressure-warning",
+        "attack": "gravity",
+        "x": 3371,
+        "y": 3037
+      },
+      {
+        "at": 20218,
+        "kind": "pressure-cancelled",
+        "attack": "gravity",
+        "reason": "test"
+      },
+      {
+        "at": 20218,
+        "kind": "parry-success"
+      },
+      {
+        "at": 20234,
+        "kind": "turret-armed",
+        "id": 252,
+        "angle": 3.141592653589793
+      },
+      {
+        "at": 21234,
+        "kind": "turret-fired",
+        "id": 252
+      },
+      {
+        "at": 21234,
+        "kind": "structure-hit",
+        "target": "shelter",
+        "state": "damaged",
+        "hp": 1
+      },
+      {
+        "at": 21234,
+        "kind": "structure-hit",
+        "target": "shelter",
+        "state": "destroyed",
+        "hp": 0
+      },
+      {
+        "at": 21234,
+        "kind": "structure-hit",
+        "target": "door",
+        "state": "damaged",
+        "hp": 1
+      },
+      {
+        "at": 21234,
+        "kind": "structure-hit",
+        "target": "door",
+        "state": "destroyed",
+        "hp": 0
+      },
+      {
+        "at": 21234,
+        "kind": "structure-hit",
+        "target": "bridge",
+        "state": "damaged",
+        "hp": 1
+      },
+      {
+        "at": 21234,
+        "kind": "structure-hit",
+        "target": "bridge",
+        "state": "destroyed",
+        "hp": 0
+      },
+      {
+        "at": 21234,
+        "kind": "structure-hit",
+        "target": "battery",
+        "state": "damaged",
+        "hp": 1
+      },
+      {
+        "at": 21234,
+        "kind": "structure-hit",
+        "target": "battery",
+        "state": "destroyed",
+        "hp": 0
+      }
+    ]
+  },
+  "errors": [],
+  "scope": "Controlled position/time fixtures validate observation gates, weighted decisions, decay, commitments, damage interruption, Parry, reset and pause; not a continuous full-map playthrough."
+}

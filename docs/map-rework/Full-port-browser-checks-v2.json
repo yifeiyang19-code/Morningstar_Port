@@ -1,0 +1,61 @@
+{
+  "date": "2026-09-27",
+  "page": "http://127.0.0.1:8000/docs/map-rework/Full-port-review.html?v=whole-port-2",
+  "checks": [
+    {
+      "error": "",
+      "region": "左塔",
+      "viewBox": "-160 -400 4400 7200"
+    },
+    {
+      "error": "",
+      "region": "Cargo 货场",
+      "viewBox": "3100 2600 8400 4200"
+    },
+    {
+      "error": "",
+      "region": "Central Dock 中央船坞",
+      "viewBox": "10800 2450 11600 4600"
+    },
+    {
+      "error": "",
+      "region": "Defense 高位防线",
+      "viewBox": "21600 1500 8150 5150"
+    },
+    {
+      "error": "",
+      "region": "右塔",
+      "viewBox": "28900 -260 4200 8700"
+    },
+    {
+      "error": "",
+      "region": "Broken Bridge 整个顶层",
+      "viewBox": "-100 -720 32900 2450"
+    },
+    {
+      "error": "",
+      "region": "Underport 东西地下",
+      "viewBox": "0 6100 32768 2500"
+    },
+    {
+      "routesHidden": true
+    },
+    {
+      "resetTitle": "完整港口 · 第二稿",
+      "viewBox": "-520 -1000 33808 9860"
+    }
+  ],
+  "finalImage": {
+    "width": 2172,
+    "height": 724,
+    "loaded": true
+  },
+  "visualChecks": [
+    "Whole illustration: entire top Broken Bridge, two left elevators, elevated Defense, enlarged Central Dock.",
+    "Art and structure: solid stepped ceiling at Dock/East junction; lower horizontal route remains open.",
+    "East basement: pressure vessels, crate bypass with stairs, fan gallery and right elevator."
+  ],
+  "consoleWarningsOrErrors": [],
+  "proof": "Full-port-east-repair-v2.png",
+  "scope": "Design viewer only. No runtime reachability, collision or combat claim."
+}

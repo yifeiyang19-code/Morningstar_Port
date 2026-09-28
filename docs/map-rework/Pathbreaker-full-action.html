@@ -1,0 +1,9 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>开路者 · 完整动作录像</title>
+<style>body{margin:32px auto;padding:0 24px;max-width:1280px;background:#101923;color:#edf4fa;font:16px system-ui}h1{font-size:26px}p{color:#adc0d0;line-height:1.7}video{width:100%;background:#17242f;border:1px solid #43596a}button,a{display:inline-block;background:#243a4a;color:#e3f2fc;border:1px solid #5d778a;border-radius:5px;padding:10px 16px;margin:12px 10px 0 0;text-decoration:none}button{cursor:pointer}#state{margin-left:12px}</style>
+<h1>开路者 · 蓝色机体地面注能</h1>
+<p>完整游戏内录制：右臂先向前伸出 → 前臂向下转动 → 电能汇聚 → 悬空注能 → 三簇电弧沿地形前进 → 抬臂收势。右臂逐帧像素绘制，固定机身沿用原像素与配色，含游戏音效。</p>
+<p><a href="Blue-pathbreaker-drawn-preview.png">查看 11 帧绘制对照图</a></p>
+<video id="clip" controls preload="auto" playsinline poster="Pathbreaker-full-action-poster.png?v=energy-pass-6" src="Pathbreaker-full-action.webm?v=energy-pass-6"></video>
+<div><button onclick="playAt(1)">正常速度重播</button><button onclick="playAt(.35)">0.35× 慢放重播</button><button onclick="clip.pause();clip.currentTime=Math.min(clip.duration,clip.currentTime+1/60)">前进一帧</button><a href="Pathbreaker-full-action.webm?v=energy-pass-6" download>下载原始录像</a><span id="state">正常速度</span></div>
+<p>录制使用固定站位展示整套招式；玩家受伤、机体动作、地面注能与移动电弧均由实际游戏逻辑运行。慢放只改变录像播放速度。</p>
+<script>function playAt(rate){clip.currentTime=0;clip.playbackRate=rate;document.getElementById('state').textContent=rate===1?'正常速度':'0.35× 慢放';clip.play();}</script></html>

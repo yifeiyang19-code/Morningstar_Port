@@ -1,0 +1,20 @@
+{
+  "status": "未完成",
+  "observed": {
+    "timestamp": "2026-09-28T09:15:03.537Z",
+    "message": "Uncaught TypeError: Cannot read properties of null (reading 'totalTargets')",
+    "source": "https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js",
+    "context": "旧场景兼容检查用的浏览器标签；发生时未保留调用栈，不能确定具体场景和原因"
+  },
+  "rechecks": [
+    {
+      "scene": "BossScene",
+      "result": "自然战斗至失败提示，未复现错误"
+    },
+    {
+      "scene": "MapReworkScene P4",
+      "result": "重新加载后自然战斗，未复现错误"
+    }
+  ],
+  "limitation": "没有将一次未复现视为已修复。"
+}

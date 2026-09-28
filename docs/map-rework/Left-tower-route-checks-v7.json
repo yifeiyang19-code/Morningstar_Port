@@ -1,0 +1,12 @@
+{
+  "status": "pass",
+  "scope": "Uninterrupted model traversal from reset using movement, double jump, S, climbing, repair and gauge inputs. Boss disabled to isolate navigation; no player coordinate writes or review teleports.",
+  "elapsed": 122.32,
+  "route": [
+    "Reset → G E0 / repair",
+    "Double-jump across Cargo stacks → unlocked Cargo shaft → B2",
+    "Pushable / explosive crate route → S through stair → A lighting",
+    "B2 stairs → B1 crates → push low-duct blocker → B calibration / turret 2",
+    "B1 drop to B2 → Cargo ladder back to G → powered Defense turret fires"
+  ]
+}

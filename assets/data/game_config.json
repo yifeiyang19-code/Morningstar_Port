@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "physics": {
+    "gravityY": 900,
+    "friction": 0.8,
+    "fixedStepSeconds": 0.0166667,
+    "maxFixedStepsPerFrame": 4
+  },
+  "player": {
+    "maxHp": 7,
+    "iframeMs": 1250,
+    "contactDamage": 1,
+    "states": {
+      "idle": {
+        "animation": "player_idle_anim",
+        "layer": "movement"
+      },
+      "run": {
+        "animation": "player_run_anim",
+        "layer": "movement"
+      },
+      "jump": {
+        "animation": "player_jump_anim",
+        "layer": "movement"
+      },
+      "fall": {
+        "animation": "player_jump_anim",
+        "layer": "movement"
+      },
+      "climb": {
+        "animation": "player_walk_anim",
+        "layer": "movement"
+      },
+      "hurt": {
+        "animation": "player_hurt_anim",
+        "layer": "action",
+        "lockMs": 180
+      },
+      "dead": {
+        "animation": "player_dead_anim",
+        "layer": "action",
+        "lockMs": 999999
+      }
+    }
+  },
+  "boss": {
+    "maxIntegrity": 100,
+    "phase2Threshold": 0.7,
+    "phase3Threshold": 0.35,
+    "phase1DecayRate": 0.75,
+    "phase2DecayRate": 0.875,
+    "phase3DecayRate": 0.333,
+    "phase4Threshold": 0.1,
+    "phase4DecayRate": 0.0,
+    "phaseTimelineSeconds": {
+      "phase2": 43,
+      "phase3": 83,
+      "phase4": 133
+    },
+    "phase4CountdownSeconds": 38
+  },
+  "input": {
+    "bufferMs": 140
+  },
+  "accessibility": {
+    "colorBlindMode": false,
+    "screenShakeMultiplier": 1.0,
+    "colorBlindPalette": {
+      "phase2": {
+        "fill": "0xe6d04a",
+        "glow": "0xf6e58d",
+        "stroke": "0xe6d04a",
+        "subtitle": "#fff0a8"
+      },
+      "phase3": {
+        "fill": "0xb56cff",
+        "glow": "0xd8b4ff",
+        "stroke": "0xb56cff",
+        "subtitle": "#e1c4ff"
+      }
+    }
+  },
+  "rendering": {
+    "backgroundChunkSize": 512,
+    "cullingPadding": 256,
+    "parallax": {
+      "far": 0.2,
+      "mid": 0.5
+    }
+  },
+  "assets": {
+    "images": {
+      "dead_port_bg": "assets/backgrounds/MorningStarPort_Background.png",
+      "hud_panel": "assets/images/ui/hud_panel.png",
+      "hp_cell": "assets/images/ui/hp_cell.png",
+      "collision_tiles": "assets/tilesets/collision_warning_clear_32.png",
+      "arena_background": "assets/backgrounds/MorningStarPort_Background.png"
+    },
+    "json": {
+      "sprite_metadata": "assets/data/sprite_metadata.json"
+    },
+    "tilemaps": {
+      "arena_map": "assets/tilemaps/MorningStarPort.json"
+    },
+    "audio": {
+      "bgm_boss_main": "assets/audio/Iron_Liturgy.mp3"
+    }
+  },
+  "collision": {
+    "oneWayPlatformTolerance": 18,
+    "platformEdgeInset": 18,
+    "notes": "Runtime collision separates full blockers from top-only invisible platform colliders to reduce side snagging.",
+    "source": "assets/tilemaps/MorningStarPort.json",
+    "runtimeContract": "Solid tilelayer creates hard Arcade bodies. Ladders objectgroup creates climb zones. Spawns objectgroup creates PlayerSpawn, BossSpawn entry point, and BossLandingPoint. BackgroundImage is visual only."
+  },
+  "audio": {
+    "enabled": true,
+    "masterVolume": 0.35,
+    "cues": {},
+    "bgm": {
+      "key": "bgm_boss_main",
+      "volume": 0.3,
+      "loop": false,
+      "fadeInMs": 1000
+    },
+    "playerSfxEnabled": true
+  }
+}

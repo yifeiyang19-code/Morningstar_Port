@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1060" viewBox="0 0 1440 1060" role="img" aria-labelledby="title desc">
+<title id="title">左塔与 Cargo 的通路关系提案</title><desc id="desc">左塔在左，Cargo 在右。高空主桥、箱顶接货桥、地面入口和地下服务通路分别连接。图中强调固定绕行通路，不按施工比例绘制。</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto-start-reverse"><path d="M0 1 6 4 0 7" fill="none" stroke="#73d6d0" stroke-width="1.6"/></marker><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#152a36" stroke-width=".7"/></pattern></defs>
+<style>text{font-family:'Microsoft YaHei','Segoe UI',sans-serif;fill:#c6d4da;font-size:17px}.muted{fill:#7e98a6;font-size:14px}.small{font-size:14px}.head{font-size:28px;font-weight:600}.amber{fill:#dfb770}.label{font-size:19px;fill:#91e0d7}.deck{fill:#203643;stroke:#a4bdc4;stroke-width:2}.route{fill:none;stroke:#73d6d0;stroke-width:3;marker-end:url(#arrow);stroke-linejoin:round}.fallback{fill:none;stroke:#73d6d0;stroke-width:2;stroke-dasharray:7 6}.node{fill:#d7af68}.number{fill:#14212a;font-size:16px;font-weight:700;text-anchor:middle}</style>
+<rect width="1440" height="1060" fill="#07151f"/><rect x="35" y="135" width="1370" height="790" fill="url(#grid)"/>
+<text x="44" y="44" class="muted" letter-spacing="3">MORNINGSTAR PORT / CONNECTION LOGIC 01</text><text x="44" y="86" class="head">左塔 × Cargo · 主路与备用路线</text><text x="44" y="115" class="muted">这是连接关系示意，不按施工比例绘制；图中箭头不代表已经通过通行测试。</text>
+<rect x="80" y="156" width="480" height="620" rx="5" fill="#0d2230" stroke="#36515e" stroke-width="2"/>
+<text x="95" y="182" class="small">LEFT TOWER / 重型装卸塔</text>
+<rect x="84" y="203" width="30" height="550" fill="#344750"/><rect x="529" y="205" width="26" height="550" fill="#344750"/>
+<path d="M355 221V748M506 221V748" stroke="#576c76" stroke-width="5"/><path d="M366 224V735M495 224V735" stroke="#a48148" stroke-width="2"/>
+<rect x="365" y="615" width="133" height="118" fill="#162e3d" stroke="#a98a51" stroke-width="2"/><rect x="357" y="730" width="149" height="16" class="deck"/>
+<text x="382" y="659" class="small">宽货梯井</text><text x="382" y="686" class="muted">双方可搭乘</text>
+<circle cx="432" cy="709" r="14" class="node"/><text x="432" y="715" class="number">02</text>
+<path d="M520 695V263" class="route"/>
+<g class="deck"><rect x="120" y="712" width="128" height="12"/><rect x="235" y="651" width="111" height="12"/><rect x="120" y="590" width="128" height="12"/><rect x="235" y="529" width="111" height="12"/><rect x="120" y="468" width="128" height="12"/><rect x="235" y="407" width="111" height="12"/><rect x="120" y="346" width="128" height="12"/><rect x="235" y="285" width="111" height="12"/><rect x="120" y="224" width="226" height="12"/></g>
+<path d="M161 748 192 696 282 636 192 575 282 514 192 453 282 392 192 331 282 270 192 209" class="fallback"/>
+<text x="121" y="805" class="muted">固定错层踏台：货梯停机时仍可上下</text>
+<rect x="559" y="191" width="463" height="23" class="deck"/><rect x="1085" y="191" width="259" height="23" class="deck"/>
+<path d="M581 176H1008M1025 175Q1052 140 1082 175M1090 176H1323" class="route"/>
+<text x="653" y="153" class="label">R4 高空主桥 → Broken Bridge</text>
+<text x="646" y="248" class="muted">桥面高于 Cargo 箱堆与吊机主梁</text>
+<rect x="559" y="436" width="131" height="17" class="deck"/><rect x="690" y="436" width="130" height="17" fill="#695332" stroke="#dfb770" stroke-width="2"/>
+<path d="M690 470H817" stroke="#dfb770" stroke-width="2" stroke-dasharray="5 4"/><text x="671" y="493" class="muted">伸缩段 / 下方可绕行</text>
+<path d="M579 418H805" class="route"/><text x="693" y="359" class="label">R2 中层接货桥 ↔ 箱顶</text>
+<circle cx="651" cy="411" r="15" class="node"/><text x="651" y="417" class="number">03</text>
+<g class="deck"><rect x="577" y="555" width="87" height="13"/><rect x="700" y="515" width="80" height="13"/></g>
+<path d="M563 584 619 539 739 498 839 427" class="fallback"/>
+<g stroke="#497183" stroke-width="2" fill="#19394a"><rect x="820" y="436" width="132" height="66"/><rect x="820" y="502" width="132" height="66"/><rect x="977" y="568" width="144" height="72"/><rect x="1147" y="503" width="132" height="66"/><rect x="1147" y="569" width="132" height="66"/><rect x="977" y="640" width="144" height="72"/></g>
+<g stroke="#805852" fill="#4b3030" stroke-width="2"><rect x="967" y="413" width="130" height="65"/><rect x="1139" y="360" width="140" height="70"/></g>
+<g class="deck"><rect x="807" y="568" width="165" height="16"/><rect x="954" y="478" width="155" height="16"/><rect x="1127" y="430" width="165" height="16"/><rect x="1127" y="635" width="165" height="16"/><rect x="961" y="712" width="169" height="16"/></g>
+<path d="M833 433 950 398 1072 398 1162 345" class="fallback"/>
+<text x="1175" y="306" class="small">CARGO →</text><text x="1147" y="327" class="muted">继续向东展开</text>
+<rect x="563" y="275" width="84" height="94" fill="#1b303c" stroke="#bd9770" stroke-dasharray="7 5" stroke-width="2"/><rect x="559" y="369" width="96" height="12" class="deck"/>
+<circle cx="605" cy="311" r="15" class="node"/><text x="605" y="317" class="number">04</text><text x="664" y="289" class="muted">维修间可破外墙</text><text x="664" y="313" class="muted">承重底板保留</text>
+<rect x="41" y="280" width="32" height="426" fill="#362b20" stroke="#c3a363" stroke-dasharray="6 5"/>
+<rect x="43" y="291" width="28" height="61" fill="#687277"/><circle cx="56" cy="382" r="15" class="node"/><text x="56" y="388" class="number">05</text><path d="M56 419V666" stroke="#d7af68" stroke-width="2"/><text x="91" y="870" class="muted">配重落在独立凹槽，避开主路与地下廊道</text>
+<rect x="335" y="750" width="1007" height="22" class="deck"/>
+<rect x="543" y="673" width="17" height="77" fill="#ad894e"/><circle cx="577" cy="711" r="15" class="node"/><text x="577" y="717" class="number">01</text>
+<path d="M586 736H917" class="route"/><text x="632" y="683" class="label">R1 地面门厅 ↔ Cargo 入口</text><text x="631" y="710" class="muted">地面齐平；门闸旁另留固定绕行口</text>
+<path d="M496 737V602H575V722" class="fallback"/>
+<rect x="321" y="817" width="1019" height="81" fill="#0b2630" stroke="#315361" stroke-width="2"/>
+<path d="M565 880H1285" class="route"/><text x="643" y="848" class="label">R3 塔基服务廊 ↔ Underport（拟建）</text>
+<path d="M743 818V779" stroke="#73d6d0" stroke-width="3"/><text x="774" y="802" class="muted">接缝服务井可返回地面</text>
+<path d="M369 809V776" stroke="#73d6d0" stroke-width="3"/>
+<path d="M47 953H1393" stroke="#344955"/>
+<path d="M50 982H105" class="route"/><text x="120" y="988" class="small">主要连接</text><path d="M285 982H341" class="fallback"/><text x="355" y="988" class="small">固定备用路线</text><rect x="557" y="974" width="40" height="13" fill="#ad894e"/><text x="610" y="988" class="small">可操作结构</text><text x="840" y="988" class="muted">门关闭 / 桥收回 / 货梯制动，都需保留回路</text>
+<text x="50" y="1031" class="muted">确认后先制作：塔底 → 上升路线 → 中层接货口 → Cargo 西侧箱顶。Boss 净空与动态状态另行实跑。</text>
+</svg>

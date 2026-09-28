@@ -1,0 +1,104 @@
+{
+  "result": "pass",
+  "cargoCount": 56,
+  "route": [
+    {
+      "surface": "lower-west",
+      "x": 408.66666666666754,
+      "y": 2304,
+      "delay": 0.6,
+      "second": 0.4
+    },
+    {
+      "surface": "lower-blue",
+      "x": 912.1666666666633,
+      "y": 2112,
+      "delay": 0,
+      "second": -1
+    },
+    {
+      "surface": "lower-west",
+      "x": 1678.500000000011,
+      "y": 2304,
+      "delay": 0,
+      "second": -1
+    },
+    {
+      "surface": "middle-foot",
+      "x": 1580.9999999999977,
+      "y": 1952,
+      "delay": 0.45,
+      "second": 0.4
+    },
+    {
+      "surface": "right-step",
+      "x": 2198.500000000002,
+      "y": 1888,
+      "delay": 0,
+      "second": -1
+    },
+    {
+      "surface": "middle-turn",
+      "x": 1999.4999999999993,
+      "y": 1664,
+      "delay": 0,
+      "second": -1
+    },
+    {
+      "surface": "middle-blue",
+      "x": 1935.6666666666656,
+      "y": 1472,
+      "delay": 0,
+      "second": -1
+    },
+    {
+      "surface": "upper-turn",
+      "x": 1831.6666666666656,
+      "y": 1312,
+      "delay": 0,
+      "second": -1
+    },
+    {
+      "surface": "upper-right",
+      "x": 1759.6666666666656,
+      "y": 1056,
+      "delay": 0,
+      "second": 0.2
+    },
+    {
+      "surface": "tower-blue",
+      "x": 2149.179487179485,
+      "y": 608,
+      "delay": 0,
+      "second": 0.55
+    },
+    {
+      "surface": "gantry",
+      "x": 2798.3461538461206,
+      "y": 512,
+      "delay": 0,
+      "second": -1
+    }
+  ],
+  "hoist": {
+    "boardSecondJump": -1,
+    "tenSecondSwingTravel": 208.76322692438725,
+    "relativeSlipTravel": 211.43054060800569,
+    "edgeInterruptSeconds": 1.1166666666666667,
+    "edgeFallSeconds": 1.4916666666666667,
+    "releaseSeconds": 15
+  },
+  "checks": [
+    "Cargo source proportions, no overlaps, continuous entry-to-gantry route",
+    "Falling cargo hits player/Boss, lands and becomes solid",
+    "Stronger claw remains reachable from adjacent cargo",
+    "Large swing produces real relative sliding and natural edge fall",
+    "Operation blocks walking/jumping but preserves physical sliding",
+    "Same-tick geometric exit interrupts progress, including completion tick",
+    "Holding E after forced interruption cannot restart until released",
+    "15 seconds cumulative operation; interruption and distance preserve progress",
+    "Center stance can complete release; empty claw remains walkable and moving",
+    "Reset clears progress, input latch and slide velocity"
+  ],
+  "limits": "Standalone sample simulation; Boss remains a scale/damage target, not full AI."
+}

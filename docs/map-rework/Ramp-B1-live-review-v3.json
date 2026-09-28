@@ -1,0 +1,82 @@
+[
+  {
+    "name": "B1 return lower",
+    "id": 532,
+    "up": true,
+    "pass": true,
+    "start": [
+      1880,
+      7040
+    ],
+    "target": [
+      2600,
+      6656
+    ],
+    "actual": [
+      2589.3333333333426,
+      6661.688888888884
+    ],
+    "contacts": 106,
+    "elapsed": 1883.2000000000007
+  },
+  {
+    "name": "B1 return lower",
+    "id": 532,
+    "up": false,
+    "pass": true,
+    "start": [
+      2600,
+      6656
+    ],
+    "target": [
+      1880,
+      7040
+    ],
+    "actual": [
+      1892.9999999999886,
+      7033.066666666673
+    ],
+    "contacts": 114,
+    "elapsed": 1949.5999999999985
+  },
+  {
+    "name": "B1 return upper",
+    "id": 534,
+    "up": true,
+    "pass": true,
+    "start": [
+      2160,
+      6656
+    ],
+    "target": [
+      1788,
+      6272
+    ],
+    "actual": [
+      1799.0000000000011,
+      6283.354838709679
+    ],
+    "contacts": 57,
+    "elapsed": 949.9000000000015
+  },
+  {
+    "name": "B1 return upper",
+    "id": 534,
+    "up": false,
+    "pass": true,
+    "start": [
+      1788,
+      6272
+    ],
+    "target": [
+      2160,
+      6656
+    ],
+    "actual": [
+      2146.666666666664,
+      6642.236559139782
+    ],
+    "contacts": 59,
+    "elapsed": 1033.2999999999993
+  }
+]

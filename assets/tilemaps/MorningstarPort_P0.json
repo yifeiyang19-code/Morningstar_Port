@@ -1,0 +1,248 @@
+{
+  "type": "map",
+  "version": "1.10",
+  "tiledversion": "1.11.2",
+  "orientation": "orthogonal",
+  "renderorder": "right-down",
+  "infinite": false,
+  "width": 80,
+  "height": 32,
+  "tilewidth": 32,
+  "tileheight": 32,
+  "nextlayerid": 7,
+  "nextobjectid": 15,
+  "backgroundcolor": "#101c28",
+  "layers": [
+    {
+      "id": 1,
+      "name": "REFERENCE",
+      "type": "objectgroup",
+      "draworder": "topdown",
+      "opacity": 1,
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "objects": []
+    },
+    {
+      "id": 2,
+      "name": "COLLISION_SOLID",
+      "type": "objectgroup",
+      "draworder": "topdown",
+      "opacity": 1,
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "objects": [
+        {
+          "id": 1,
+          "name": "Floor",
+          "type": "",
+          "x": 0,
+          "y": 960,
+          "width": 2560,
+          "height": 64,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 2,
+          "name": "Left boundary",
+          "type": "",
+          "x": 0,
+          "y": 0,
+          "width": 32,
+          "height": 960,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 3,
+          "name": "Right boundary",
+          "type": "",
+          "x": 2528,
+          "y": 0,
+          "width": 32,
+          "height": 960,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 4,
+          "name": "Solid step 128",
+          "type": "",
+          "x": 1568,
+          "y": 832,
+          "width": 192,
+          "height": 128,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 5,
+          "name": "Solid wall / blink test",
+          "type": "",
+          "x": 2080,
+          "y": 640,
+          "width": 64,
+          "height": 320,
+          "rotation": 0,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "COLLISION_ONEWAY",
+      "type": "objectgroup",
+      "draworder": "topdown",
+      "opacity": 1,
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "objects": [
+        {
+          "id": 6,
+          "name": "One-way 160",
+          "type": "",
+          "x": 576,
+          "y": 800,
+          "width": 320,
+          "height": 16,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 7,
+          "name": "One-way 320",
+          "type": "",
+          "x": 960,
+          "y": 640,
+          "width": 320,
+          "height": 16,
+          "rotation": 0,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "DYNAMIC",
+      "type": "objectgroup",
+      "draworder": "topdown",
+      "opacity": 1,
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "objects": []
+    },
+    {
+      "id": 5,
+      "name": "MARKERS",
+      "type": "objectgroup",
+      "draworder": "topdown",
+      "opacity": 1,
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "objects": [
+        {
+          "id": 8,
+          "name": "PlayerSpawn",
+          "type": "",
+          "x": 256,
+          "y": 960,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 9,
+          "name": "BossSpawn",
+          "type": "",
+          "x": 1344,
+          "y": 960,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 10,
+          "name": "BossLandingPoint",
+          "type": "",
+          "x": 1344,
+          "y": 960,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 11,
+          "name": "MOVE / JUMP / FOUR-WAY DASH",
+          "type": "label",
+          "x": 128,
+          "y": 704,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 12,
+          "name": "ONE-WAY: jump through from below",
+          "type": "label",
+          "x": 544,
+          "y": 560,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 13,
+          "name": "BOSS SIZE / CLEARANCE",
+          "type": "label",
+          "x": 1216,
+          "y": 480,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 14,
+          "name": "SOLID / BLINK",
+          "type": "label",
+          "x": 1920,
+          "y": 544,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "ROUTES",
+      "type": "objectgroup",
+      "draworder": "topdown",
+      "opacity": 1,
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "objects": []
+    }
+  ],
+  "tilesets": []
+}

@@ -1,0 +1,15 @@
+{
+  "checks": [
+    "Standing in rush path takes exactly one damage",
+    "Contact parry cancels rush and preserves 2300ms stagger",
+    "Rush stops before an inserted solid wall",
+    "Active gravity applies inward velocity without direct damage",
+    "M freezes pressure clock",
+    "Normal movement escapes active gravity",
+    "Environment hit immediately cancels gravity",
+    "Solid wall shields player from gravity pull",
+    "Restart clears both skills"
+  ],
+  "errors": [],
+  "scope": "Browser integration fixtures position actors and start skill states; actual physics, keyboard parry, damage, obstacles, escape and pause run normally."
+}
