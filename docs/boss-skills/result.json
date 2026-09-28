@@ -1,0 +1,3590 @@
+{
+  "status": "PASS",
+  "started": "2026-09-28T19:08:05.164Z",
+  "steps": [
+    {
+      "name": "boot-health-and-retired-skill",
+      "status": "PASS",
+      "ms": 1049,
+      "state": {
+        "ready": true,
+        "frame": 55,
+        "clock": 183.21333333333337,
+        "x": 2210,
+        "y": 6272,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": true,
+        "hp": 2000,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": []
+      }
+    },
+    {
+      "name": "natural-scavenger-warning",
+      "status": "PASS",
+      "ms": 5683,
+      "state": {
+        "ready": true,
+        "frame": 406,
+        "clock": 6030.219999999994,
+        "x": 2210,
+        "y": 6272,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": false,
+        "hp": 2000,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": [
+          {
+            "at": 6014,
+            "kind": "skill-warning",
+            "attack": "scavenger",
+            "castId": "scavenger-1",
+            "x": 2210,
+            "y": 6272,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "natural-scavenger-jump-and-resolve",
+      "status": "PASS",
+      "ms": 2137,
+      "state": {
+        "ready": true,
+        "frame": 530,
+        "clock": 8096.5399999999845,
+        "x": 2336.6666666666697,
+        "y": 6272,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": false,
+        "hp": 2000,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": [
+          {
+            "at": 6014,
+            "kind": "skill-warning",
+            "attack": "scavenger",
+            "castId": "scavenger-1",
+            "x": 2210,
+            "y": 6272,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 7630,
+            "kind": "scavenger-released",
+            "castId": "scavenger-1",
+            "x": 2210,
+            "y": 6272,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 8097,
+            "kind": "scavenger-impact",
+            "castId": "scavenger-1",
+            "x": 2210,
+            "y": 5713.828571428571,
+            "duration": 6000,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "natural-piercing-lock",
+      "status": "PASS",
+      "ms": 10198,
+      "state": {
+        "ready": true,
+        "frame": 1133,
+        "clock": 18145.279999999955,
+        "x": 2336.6666666666697,
+        "y": 6272,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": false,
+        "hp": 2000,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": [
+          {
+            "at": 6014,
+            "kind": "skill-warning",
+            "attack": "scavenger",
+            "castId": "scavenger-1",
+            "x": 2210,
+            "y": 6272,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 7630,
+            "kind": "scavenger-released",
+            "castId": "scavenger-1",
+            "x": 2210,
+            "y": 6272,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 8097,
+            "kind": "scavenger-impact",
+            "castId": "scavenger-1",
+            "x": 2210,
+            "y": 5713.828571428571,
+            "duration": 6000,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 9113,
+            "kind": "skill-ended",
+            "attack": "scavenger",
+            "castId": "scavenger-1",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 14112,
+            "kind": "scavenger-surface-ended",
+            "castId": "scavenger-1",
+            "reason": "expired",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 18129,
+            "kind": "piercing-lock",
+            "castId": "piercing-2",
+            "index": 0,
+            "ray": {
+              "x": 2435.1950862909603,
+              "y": 6149.920614351876,
+              "dx": -0.7492998054704392,
+              "dy": 0.6622309276392654,
+              "range": 4400
+            },
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 18129,
+            "kind": "skill-warning",
+            "attack": "piercing",
+            "castId": "piercing-2",
+            "x": 2336.6666666666697,
+            "y": 6272,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "piercing-fixed-ray-real-dodge",
+      "status": "PASS",
+      "ms": 4403,
+      "state": {
+        "ready": true,
+        "frame": 1397,
+        "clock": 22544.79999999996,
+        "x": 2165.6666666666656,
+        "y": 6272,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": false,
+        "hp": 1821.0332099999994,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": [
+          {
+            "at": 6014,
+            "kind": "skill-warning",
+            "attack": "scavenger",
+            "castId": "scavenger-1",
+            "x": 2210,
+            "y": 6272,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 7630,
+            "kind": "scavenger-released",
+            "castId": "scavenger-1",
+            "x": 2210,
+            "y": 6272,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 8097,
+            "kind": "scavenger-impact",
+            "castId": "scavenger-1",
+            "x": 2210,
+            "y": 5713.828571428571,
+            "duration": 6000,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 9113,
+            "kind": "skill-ended",
+            "attack": "scavenger",
+            "castId": "scavenger-1",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 14112,
+            "kind": "scavenger-surface-ended",
+            "castId": "scavenger-1",
+            "reason": "expired",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 18129,
+            "kind": "piercing-lock",
+            "castId": "piercing-2",
+            "index": 0,
+            "ray": {
+              "x": 2435.1950862909603,
+              "y": 6149.920614351876,
+              "dx": -0.7492998054704392,
+              "dy": 0.6622309276392654,
+              "range": 4400
+            },
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 18129,
+            "kind": "skill-warning",
+            "attack": "piercing",
+            "castId": "piercing-2",
+            "x": 2336.6666666666697,
+            "y": 6272,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 19045,
+            "kind": "piercing-fired",
+            "castId": "piercing-2",
+            "index": 0,
+            "ray": {
+              "x": 2435.1950862909603,
+              "y": 6149.920614351876,
+              "dx": -0.7492998054704392,
+              "dy": 0.6622309276392654,
+              "range": 4400
+            },
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 19362,
+            "kind": "piercing-lock",
+            "castId": "piercing-2",
+            "index": 1,
+            "ray": {
+              "x": 2435.1950862909603,
+              "y": 6149.920614351876,
+              "dx": -0.8744794759632875,
+              "dy": -0.48506251774278974,
+              "range": 4400
+            },
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 20278,
+            "kind": "piercing-fired",
+            "castId": "piercing-2",
+            "index": 1,
+            "ray": {
+              "x": 2435.1950862909603,
+              "y": 6149.920614351876,
+              "dx": -0.8744794759632875,
+              "dy": -0.48506251774278974,
+              "range": 4400
+            },
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 20595,
+            "kind": "piercing-lock",
+            "castId": "piercing-2",
+            "index": 2,
+            "ray": {
+              "x": 2435.1950862909603,
+              "y": 6149.920614351876,
+              "dx": -0.951569537780586,
+              "dy": 0.30743359407852927,
+              "range": 4400
+            },
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 21512,
+            "kind": "player-hit",
+            "source": "穿刺强光",
+            "amount": 180,
+            "hp": 1820,
+            "castId": "piercing-2",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 21512,
+            "kind": "piercing-fired",
+            "castId": "piercing-2",
+            "index": 2,
+            "ray": {
+              "x": 2435.1950862909603,
+              "y": 6149.920614351876,
+              "dx": -0.951569537780586,
+              "dy": 0.30743359407852927,
+              "range": 4400
+            },
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 22528,
+            "kind": "skill-ended",
+            "attack": "piercing",
+            "castId": "piercing-2",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "fixture-phantom-six-and-single-parry",
+      "status": "PASS",
+      "ms": 5758,
+      "state": {
+        "ready": true,
+        "frame": 1739,
+        "clock": 28244.029999999966,
+        "x": 2210,
+        "y": 6272,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": false,
+        "hp": 1376.7324399999961,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": [
+          {
+            "at": 18129,
+            "kind": "skill-warning",
+            "attack": "piercing",
+            "castId": "piercing-2",
+            "x": 2336.6666666666697,
+            "y": 6272,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 19045,
+            "kind": "piercing-fired",
+            "castId": "piercing-2",
+            "index": 0,
+            "ray": {
+              "x": 2435.1950862909603,
+              "y": 6149.920614351876,
+              "dx": -0.7492998054704392,
+              "dy": 0.6622309276392654,
+              "range": 4400
+            },
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 19362,
+            "kind": "piercing-lock",
+            "castId": "piercing-2",
+            "index": 1,
+            "ray": {
+              "x": 2435.1950862909603,
+              "y": 6149.920614351876,
+              "dx": -0.8744794759632875,
+              "dy": -0.48506251774278974,
+              "range": 4400
+            },
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 20278,
+            "kind": "piercing-fired",
+            "castId": "piercing-2",
+            "index": 1,
+            "ray": {
+              "x": 2435.1950862909603,
+              "y": 6149.920614351876,
+              "dx": -0.8744794759632875,
+              "dy": -0.48506251774278974,
+              "range": 4400
+            },
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 20595,
+            "kind": "piercing-lock",
+            "castId": "piercing-2",
+            "index": 2,
+            "ray": {
+              "x": 2435.1950862909603,
+              "y": 6149.920614351876,
+              "dx": -0.951569537780586,
+              "dy": 0.30743359407852927,
+              "range": 4400
+            },
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 21512,
+            "kind": "player-hit",
+            "source": "穿刺强光",
+            "amount": 180,
+            "hp": 1820,
+            "castId": "piercing-2",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 21512,
+            "kind": "piercing-fired",
+            "castId": "piercing-2",
+            "index": 2,
+            "ray": {
+              "x": 2435.1950862909603,
+              "y": 6149.920614351876,
+              "dx": -0.951569537780586,
+              "dy": 0.30743359407852927,
+              "range": 4400
+            },
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 22528,
+            "kind": "skill-ended",
+            "attack": "piercing",
+            "castId": "piercing-2",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 23178,
+            "kind": "arsenal-warning",
+            "attack": "slaughter",
+            "castId": "arsenal-slaughter-1",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 24295,
+            "kind": "slash-lock",
+            "index": 0,
+            "unit": "purple",
+            "x": 2210,
+            "sx": 2312,
+            "ex": 2150,
+            "dir": -1,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 24511,
+            "kind": "slash-strike",
+            "index": 0,
+            "unit": "purple",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 24528,
+            "kind": "arsenal-projectile-parried",
+            "attack": "Slaughter",
+            "castId": "arsenal-slaughter-1",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 24528,
+            "kind": "parry-success",
+            "phantom": true,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 24994,
+            "kind": "slash-lock",
+            "index": 1,
+            "unit": "green",
+            "x": 2210,
+            "sx": 2312,
+            "ex": 2150,
+            "dir": -1,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 25211,
+            "kind": "slash-strike",
+            "index": 1,
+            "unit": "green",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 25228,
+            "kind": "player-hit",
+            "source": "Slaughter",
+            "amount": 90,
+            "hp": 1733.716089999998,
+            "castId": "arsenal-slaughter-1",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 25694,
+            "kind": "slash-lock",
+            "index": 2,
+            "unit": "purple",
+            "x": 2210,
+            "sx": 2312,
+            "ex": 2150,
+            "dir": -1,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 25911,
+            "kind": "slash-strike",
+            "index": 2,
+            "unit": "purple",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 25928,
+            "kind": "player-hit",
+            "source": "Slaughter",
+            "amount": 90,
+            "hp": 1644.4160699999975,
+            "castId": "arsenal-slaughter-1",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 26394,
+            "kind": "slash-lock",
+            "index": 3,
+            "unit": "green",
+            "x": 2210,
+            "sx": 2312,
+            "ex": 2150,
+            "dir": -1,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 26611,
+            "kind": "slash-strike",
+            "index": 3,
+            "unit": "green",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 26628,
+            "kind": "player-hit",
+            "source": "Slaughter",
+            "amount": 90,
+            "hp": 1555.1159599999971,
+            "castId": "arsenal-slaughter-1",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 27094,
+            "kind": "slash-lock",
+            "index": 4,
+            "unit": "purple",
+            "x": 2210,
+            "sx": 2312,
+            "ex": 2150,
+            "dir": -1,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 27311,
+            "kind": "slash-strike",
+            "index": 4,
+            "unit": "purple",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 27327,
+            "kind": "player-hit",
+            "source": "Slaughter",
+            "amount": 90,
+            "hp": 1465.8158099999969,
+            "castId": "arsenal-slaughter-1",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 27794,
+            "kind": "slash-lock",
+            "index": 5,
+            "unit": "green",
+            "x": 2210,
+            "sx": 2312,
+            "ex": 2150,
+            "dir": -1,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 28011,
+            "kind": "slash-strike",
+            "index": 5,
+            "unit": "green",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 28027,
+            "kind": "player-hit",
+            "source": "Slaughter",
+            "amount": 90,
+            "hp": 1376.5158099999962,
+            "castId": "arsenal-slaughter-1",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 28244,
+            "kind": "arsenal-cancelled",
+            "attack": "slaughter",
+            "reason": "complete",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 28244,
+            "kind": "arsenal-ended",
+            "attack": "slaughter",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "fixture-missile-salvo",
+      "status": "PASS",
+      "ms": 3131,
+      "state": {
+        "ready": true,
+        "frame": 1926,
+        "clock": 31360.199999999968,
+        "x": 2210,
+        "y": 6272,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": false,
+        "hp": 899.8486099999946,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": [
+          {
+            "at": 30477,
+            "kind": "player-hit",
+            "source": "Missile",
+            "amount": 60,
+            "hp": 1258.9655399999947,
+            "castId": "arsenal-missiles-2",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 30510,
+            "kind": "missile-fired",
+            "index": 7,
+            "castId": "arsenal-missiles-2",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 30510,
+            "kind": "missile-blocked",
+            "index": 3,
+            "castId": "arsenal-missiles-2",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 30510,
+            "kind": "missile-trajectory-locked",
+            "index": 7,
+            "castId": "arsenal-missiles-2",
+            "x": 2339.7263716648304,
+            "y": 6185.170484217067,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 30544,
+            "kind": "player-hit",
+            "source": "Missile",
+            "amount": 60,
+            "hp": 1199.0321699999947,
+            "castId": "arsenal-missiles-2",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 30594,
+            "kind": "missile-fired",
+            "index": 8,
+            "castId": "arsenal-missiles-2",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 30594,
+            "kind": "missile-trajectory-locked",
+            "index": 8,
+            "castId": "arsenal-missiles-2",
+            "x": 2339.7263716648304,
+            "y": 6185.170484217067,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 30627,
+            "kind": "player-hit",
+            "source": "Missile",
+            "amount": 60,
+            "hp": 1139.1154399999948,
+            "castId": "arsenal-missiles-2",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 30677,
+            "kind": "missile-fired",
+            "index": 9,
+            "castId": "arsenal-missiles-2",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 30677,
+            "kind": "missile-trajectory-locked",
+            "index": 9,
+            "castId": "arsenal-missiles-2",
+            "x": 2339.7263716648304,
+            "y": 6185.170484217067,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 30710,
+            "kind": "player-hit",
+            "source": "Missile",
+            "amount": 60,
+            "hp": 1079.1987699999947,
+            "castId": "arsenal-missiles-2",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 30760,
+            "kind": "missile-fired",
+            "index": 10,
+            "castId": "arsenal-missiles-2",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 30760,
+            "kind": "missile-trajectory-locked",
+            "index": 10,
+            "castId": "arsenal-missiles-2",
+            "x": 2339.7263716648304,
+            "y": 6185.170484217067,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 30777,
+            "kind": "player-hit",
+            "source": "Missile",
+            "amount": 60,
+            "hp": 1019.2653999999948,
+            "castId": "arsenal-missiles-2",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 30844,
+            "kind": "missile-fired",
+            "index": 11,
+            "castId": "arsenal-missiles-2",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 30844,
+            "kind": "missile-trajectory-locked",
+            "index": 11,
+            "castId": "arsenal-missiles-2",
+            "x": 2339.7263716648304,
+            "y": 6185.170484217067,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 30877,
+            "kind": "player-hit",
+            "source": "Missile",
+            "amount": 60,
+            "hp": 959.3653799999947,
+            "castId": "arsenal-missiles-2",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 30910,
+            "kind": "missile-fired",
+            "index": 12,
+            "castId": "arsenal-missiles-2",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 30910,
+            "kind": "missile-trajectory-locked",
+            "index": 12,
+            "castId": "arsenal-missiles-2",
+            "x": 2339.7263716648304,
+            "y": 6185.170484217067,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 30960,
+            "kind": "player-hit",
+            "source": "Missile",
+            "amount": 60,
+            "hp": 899.4487199999946,
+            "castId": "arsenal-missiles-2",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 30994,
+            "kind": "missile-fired",
+            "index": 13,
+            "castId": "arsenal-missiles-2",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 30994,
+            "kind": "missile-trajectory-locked",
+            "index": 13,
+            "castId": "arsenal-missiles-2",
+            "x": 2339.7263716648304,
+            "y": 6185.170484217067,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 31077,
+            "kind": "missile-fired",
+            "index": 14,
+            "castId": "arsenal-missiles-2",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 31077,
+            "kind": "missile-trajectory-locked",
+            "index": 14,
+            "castId": "arsenal-missiles-2",
+            "x": 2339.7263716648304,
+            "y": 6185.170484217067,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 31160,
+            "kind": "missile-fired",
+            "index": 15,
+            "castId": "arsenal-missiles-2",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 31160,
+            "kind": "missile-trajectory-locked",
+            "index": 15,
+            "castId": "arsenal-missiles-2",
+            "x": 2339.7263716648304,
+            "y": 6185.170484217067,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 31244,
+            "kind": "missile-fired",
+            "index": 16,
+            "castId": "arsenal-missiles-2",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 31244,
+            "kind": "missile-trajectory-locked",
+            "index": 16,
+            "castId": "arsenal-missiles-2",
+            "x": 2339.7263716648304,
+            "y": 6185.170484217067,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 31360,
+            "kind": "arsenal-cancelled",
+            "attack": "missiles",
+            "reason": "complete",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 31360,
+            "kind": "arsenal-ended",
+            "attack": "missiles",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "fixture-offscreen-warning-cancels",
+      "status": "PASS",
+      "ms": 1599,
+      "state": {
+        "ready": true,
+        "frame": 1976,
+        "clock": 32208.46999999997,
+        "x": 30000,
+        "y": 6272,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": false,
+        "hp": 900.6968799999939,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": [
+          {
+            "at": 30510,
+            "kind": "missile-trajectory-locked",
+            "index": 7,
+            "castId": "arsenal-missiles-2",
+            "x": 2339.7263716648304,
+            "y": 6185.170484217067,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 30544,
+            "kind": "player-hit",
+            "source": "Missile",
+            "amount": 60,
+            "hp": 1199.0321699999947,
+            "castId": "arsenal-missiles-2",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 30594,
+            "kind": "missile-fired",
+            "index": 8,
+            "castId": "arsenal-missiles-2",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 30594,
+            "kind": "missile-trajectory-locked",
+            "index": 8,
+            "castId": "arsenal-missiles-2",
+            "x": 2339.7263716648304,
+            "y": 6185.170484217067,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 30627,
+            "kind": "player-hit",
+            "source": "Missile",
+            "amount": 60,
+            "hp": 1139.1154399999948,
+            "castId": "arsenal-missiles-2",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 30677,
+            "kind": "missile-fired",
+            "index": 9,
+            "castId": "arsenal-missiles-2",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 30677,
+            "kind": "missile-trajectory-locked",
+            "index": 9,
+            "castId": "arsenal-missiles-2",
+            "x": 2339.7263716648304,
+            "y": 6185.170484217067,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 30710,
+            "kind": "player-hit",
+            "source": "Missile",
+            "amount": 60,
+            "hp": 1079.1987699999947,
+            "castId": "arsenal-missiles-2",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 30760,
+            "kind": "missile-fired",
+            "index": 10,
+            "castId": "arsenal-missiles-2",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 30760,
+            "kind": "missile-trajectory-locked",
+            "index": 10,
+            "castId": "arsenal-missiles-2",
+            "x": 2339.7263716648304,
+            "y": 6185.170484217067,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 30777,
+            "kind": "player-hit",
+            "source": "Missile",
+            "amount": 60,
+            "hp": 1019.2653999999948,
+            "castId": "arsenal-missiles-2",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 30844,
+            "kind": "missile-fired",
+            "index": 11,
+            "castId": "arsenal-missiles-2",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 30844,
+            "kind": "missile-trajectory-locked",
+            "index": 11,
+            "castId": "arsenal-missiles-2",
+            "x": 2339.7263716648304,
+            "y": 6185.170484217067,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 30877,
+            "kind": "player-hit",
+            "source": "Missile",
+            "amount": 60,
+            "hp": 959.3653799999947,
+            "castId": "arsenal-missiles-2",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 30910,
+            "kind": "missile-fired",
+            "index": 12,
+            "castId": "arsenal-missiles-2",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 30910,
+            "kind": "missile-trajectory-locked",
+            "index": 12,
+            "castId": "arsenal-missiles-2",
+            "x": 2339.7263716648304,
+            "y": 6185.170484217067,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 30960,
+            "kind": "player-hit",
+            "source": "Missile",
+            "amount": 60,
+            "hp": 899.4487199999946,
+            "castId": "arsenal-missiles-2",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 30994,
+            "kind": "missile-fired",
+            "index": 13,
+            "castId": "arsenal-missiles-2",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 30994,
+            "kind": "missile-trajectory-locked",
+            "index": 13,
+            "castId": "arsenal-missiles-2",
+            "x": 2339.7263716648304,
+            "y": 6185.170484217067,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 31077,
+            "kind": "missile-fired",
+            "index": 14,
+            "castId": "arsenal-missiles-2",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 31077,
+            "kind": "missile-trajectory-locked",
+            "index": 14,
+            "castId": "arsenal-missiles-2",
+            "x": 2339.7263716648304,
+            "y": 6185.170484217067,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 31160,
+            "kind": "missile-fired",
+            "index": 15,
+            "castId": "arsenal-missiles-2",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 31160,
+            "kind": "missile-trajectory-locked",
+            "index": 15,
+            "castId": "arsenal-missiles-2",
+            "x": 2339.7263716648304,
+            "y": 6185.170484217067,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 31244,
+            "kind": "missile-fired",
+            "index": 16,
+            "castId": "arsenal-missiles-2",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 31244,
+            "kind": "missile-trajectory-locked",
+            "index": 16,
+            "castId": "arsenal-missiles-2",
+            "x": 2339.7263716648304,
+            "y": 6185.170484217067,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 31360,
+            "kind": "arsenal-cancelled",
+            "attack": "missiles",
+            "reason": "complete",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 31360,
+            "kind": "arsenal-ended",
+            "attack": "missiles",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 32060,
+            "kind": "piercing-lock",
+            "castId": "piercing-3",
+            "index": 0,
+            "ray": {
+              "x": 2439,
+              "y": 6183.5,
+              "dx": -0.9737784410119037,
+              "dy": 0.2274984567429556,
+              "range": 4400
+            },
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 32060,
+            "kind": "skill-warning",
+            "attack": "piercing",
+            "castId": "piercing-3",
+            "x": 2210,
+            "y": 6272,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 32077,
+            "kind": "skill-cancelled",
+            "attack": "piercing",
+            "castId": "piercing-3",
+            "reason": "outside-view",
+            "view": {
+              "inside": false,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "restart-health-and-hazard-cleanup",
+      "status": "PASS",
+      "ms": 1361,
+      "state": {
+        "ready": true,
+        "frame": 2035,
+        "clock": 113.26999999999825,
+        "x": 2210,
+        "y": 6272,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": true,
+        "hp": 2000,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": []
+      }
+    }
+  ],
+  "errors": [],
+  "console": [
+    {
+      "type": "log",
+      "text": "%c %c %c %c %c Phaser v3.80.1 (WebGL | Web Audio) %c https://phaser.io background: #ff0000 background: #ffff00 background: #00ff00 background: #00ffff color: #ffffff; background: #000000 background: transparent"
+    }
+  ],
+  "scope": "Natural scavenger/piercing with real dodge keys; explicit isolated phantom/missile/view fixtures.",
+  "sourceHashes": {
+    "src\\AudioKeys.js": "1758978ed375a39b89d5d2c160fec064823e3acc4ae557b2e266f9d6357dc9a5",
+    "src\\BossSequences\\BossDeathSequence.js": "06b1522687ad780103f1de0b14dbfbb1071f4470fbf0b36c49e4c4bd3a1498b6",
+    "src\\BossSequences\\BossIntroSequence.js": "86e8c37a82e1fee7b57f63decf454137ccd542db929b58b6dba3e453299590dd",
+    "src\\BossSkills\\AnnihilationSlashSkill.js": "c645915bc967fb5b4459e34334c4db4f86ed0e9311e4e2d77cafe034ef48796a",
+    "src\\BossSkills\\DestructionBlastSkill.js": "eec14b35386a4dae3734a951763c2a626957146b25a604b529cfbb0bcbdc1085",
+    "src\\BossSkills\\GravityFieldSkill.js": "32a570b0b89e2344f0f4f301755a4d74243a2fb8649296664be6f835fb5644f5",
+    "src\\BossSkills\\HolyClearance.js": "8696240ea1467893df97491110b331d27c462175c329f38c202b7294bc098e98",
+    "src\\BossSkills\\MassEnergyTurretsSkill.js": "c66b9bbdb1b9402d6e6b4093aae0d1f70001545eba02d75f482b14843f5031b1",
+    "src\\BossSkills\\MenacingAdvance.js": "ad95ddd06d07017716210d43b8cc4009ace66616c794440add4920c31e4cf181",
+    "src\\BossSkills\\PurgeProtocolSkill.js": "3c543fa7543751f882d6937f26f683c5b80c39db35004a43d3a3190d2c299b41",
+    "src\\BossSkills\\RayOfOblivion.js": "684b11f007c13fe7661f46fcfbfc42c5839681ce8f4eced30eecd966e70cfb0a",
+    "src\\Controllers\\BossMovementController.js": "ce49ec082496ccc87cf63649f65286bfec4b2d80c1dfedb39ebe2f41f00f6517",
+    "src\\Controllers\\PlayerController.js": "b68f91c20c3963cd6d6ff5870763fceb443e1842b5236776c3149fab2a3adf71",
+    "src\\main.js": "74b7923ead0da2daba335a77ad4d41ebd0e9690635c02ab959e6eb22ae6b1040",
+    "src\\Managers\\AssetManager.js": "8131afda5fb62256f98e9b67dec06af7da9e766d5b4bb5bf78f8e43dec626cfc",
+    "src\\Managers\\AudioCueManager.js": "fd0b0801a37dee822fdcdee8cb92c60261fb8fd7e1da015dcd407007e4b89a3e",
+    "src\\PlayerAbilities\\BlessingTreeAbility.js": "35af3aea140a8311e5b6458213da6b975d82bb3d24a12a4fc3b222939265a9e2",
+    "src\\PlayerAbilities\\BlinkAbility.js": "2c2dc6243fb9f4c4a13c3bc205629c96ebbfaa89b997ff673158ef01879912a4",
+    "src\\PlayerAbilities\\DirectionalDash.js": "c279622dfcf2117cd6bd2a76446701085b273ab38b1ee95e5cd4e66eeb7e97c6",
+    "src\\PlayerAbilities\\PlayerAbilityConfig.js": "04d74d3e8a66bc07e9d6fed81329b9cf73ce476e2473ce29e78f5faf99854a4d",
+    "src\\PlayerAbilities\\PlayerMovement.js": "a5e2f3559f239e7f38c678d704f9ef48f400103032dfa840d94aeff6c8c8db6f",
+    "src\\Scenes\\BootScene.js": "ffbd99565b872b488a9512158630479e3298bd0d6dfca1665b67baf1baa4ba91",
+    "src\\Scenes\\BossScene.js": "3243d512ff960b7880f58481b15c844ec9fff0e960dc2e271c13ab330a0e1623",
+    "src\\Scenes\\FullPortScene.js": "4116f02e7e3ef092bc4e04a35cff6134538d61f8e565a2c5adfca1117dd8e332",
+    "src\\Scenes\\MapReworkScene.js": "42253c0e2b7e6385e9e4559ea442530036b057c26184b91580b36077be6f4338",
+    "src\\Scenes\\MenuScene.js": "4eab3e91f5b6a76d21d89e14820ff6f1d0dfea260ea367b56544f2818e1acaa5",
+    "src\\Scenes\\TrainingScene.js": "f701ffc3d3c762f754aeb6f301634864675a2a0d14ce5f500bf3e232c5150acc",
+    "src\\Systems\\ArenaBuilder.js": "f3d99abcaab4b4c7050d5d3c5c6dd11d073ff4ceebe872257bc95d71433c5cb0",
+    "src\\Systems\\BossAttackLoop.js": "aab5e983f31291b5619187b80146931fb385e8bcaa4a9b80f467ad6be19bb40e",
+    "src\\Systems\\BossBgmManager.js": "6055072f509d55d4a011a657567c9b562c721f3f26bed4cd7159043a641d91b9",
+    "src\\Systems\\BossLearningMemory.js": "1899fcf992ab0884bf5198a3eb63d6bbaf092a581cff6226b23aaa3d18f533dc",
+    "src\\Systems\\BossPhaseAttacker.js": "a758d6a2c676c008921704fd433793b1c14cc0005feb704c9315add2ebaf5623",
+    "src\\Systems\\BossTraversalController.js": "278da591505dda3e6953a44edc3d0db517a6d279d7fbf56ef44a2fd43e1c06cc",
+    "src\\Systems\\BossTraversalPlanner.js": "7714b0746f8e66417d2c27f6c2d9e155e621df9e66fbba20f228b2c71a43cd98",
+    "src\\Systems\\BossUiManager.js": "646a351aeae48941bb306d769e06e6ffa1cc42923b87d34e632335952c52eb28",
+    "src\\Systems\\CargoArtPass.js": "156163f2a10cd1eba923d728e96d9752c44cb822ef62f7a68914d68cb151676d",
+    "src\\Systems\\CargoEncounter.js": "002388dccb25e92af69b7af0c89a50a72edfaf4cf87b9df84cbcd86bf966bfa1",
+    "src\\Systems\\CombatView.js": "b310e9de3d8b042e18c5499a8c8960c4c0aa5ad16c387e79b9021c13aab70b67",
+    "src\\Systems\\DebugDraw.js": "7a00bc86d0e8485ffd8100f50805e55420f1956faf46df8dd3cc6ff3b5a16666",
+    "src\\Systems\\DialogueManager.js": "2e15e356186b746ada5ed9319d3e6ac147b39b9ad0bb764b61f0b350aa9e7c52",
+    "src\\Systems\\EffectManager.js": "5fc7c096dba19b2bfc8212cf4d755292436af46dfb8dfe1a1ed310cc73cb5d9a",
+    "src\\Systems\\FixedStepRunner.js": "f45cabe27a47e0b9f406dd1250fce30969b3f59ecce27fcda297f1aa9488408e",
+    "src\\Systems\\full-port\\CargoWestSlice.js": "bcb545e04e94d8f9acf646597bbe0ddd326f8412834e2b538d89bf580cc6968d",
+    "src\\Systems\\full-port\\FullPortArena.js": "fa7647ea3bc6f53761d13de567af671bb98614741a2d89d1d0c9e2cef9a45c55",
+    "src\\Systems\\full-port\\FullPortArsenal.js": "283a39e860a8d8bf82c87ae2e1c49ffc4fa26a84cd8ee22e4696cd861e05e166",
+    "src\\Systems\\full-port\\FullPortArt.js": "f521d17e1998e4a8f810943a76c83b9ca07a29f01305e0361e6fae1c929db3a5",
+    "src\\Systems\\full-port\\FullPortCapture.js": "fd627006834f2e35a1478dc2e48bbc8766772aa4fc2f19a37bd7479e6214ac04",
+    "src\\Systems\\full-port\\FullPortDamage.js": "ad084875fd404d688fbd06f547dbbbdb7280fac1010e99e9b5890cedf4611170",
+    "src\\Systems\\full-port\\FullPortEncounter.js": "42e2bc78b84073ee98fa37562a516266c94ecf5bb9338546621a2462cfff88a1",
+    "src\\Systems\\full-port\\FullPortFacilities.js": "86af82d8a9d244b354bf57dfae6b323f22029c8730658ad04c56a86fb373d3fe",
+    "src\\Systems\\full-port\\FullPortLayout.js": "f1ffa14a90e47fdd9ec5374aa6ba29aea78b7340db8f684e9ee8c3212e311a20",
+    "src\\Systems\\full-port\\FullPortPressure.js": "666f8a04bdbfb922574f6a9457438ce282663a2e8f4a08e286bc598677d5e24a",
+    "src\\Systems\\full-port\\FullPortPursuit.js": "39589549119d8d30fa91acbbc0ba1e5fab1f2dba009ac8c200233f47c06680d1",
+    "src\\Systems\\full-port\\FullPortSkills.js": "cff532e454ef17c1baa0a98d429c341c6dab09aebdd3ca6c874ff5e672a7a4d4",
+    "src\\Systems\\full-port\\FullPortWalkReview.js": "950f11cafe052674564cbfa3681fed41c70afd3a36ee078447b0c1f6d2c46821",
+    "src\\Systems\\full-port\\LiftMotion.js": "9e530983b80d37c939148cb53d416454636002a436fca075a825bd9efdc4db6d",
+    "src\\Systems\\full-port\\RampTraversal.js": "cfa829eb1d59522121c61f7c639aee2301e710e1c3b07058896c8201877d8f6d",
+    "src\\Systems\\GhostTrail.js": "a38c8c9df64b182940a6c8c3ec101217b9ec5cbd9de4e9a3d7a8a9ff6e369361",
+    "src\\Systems\\HealthPackManager.js": "a3605f0db2d9f259dda02dc2356d889637b4f5ba68e6bd52b4c0cd0920fab7e8",
+    "src\\Systems\\HitStopManager.js": "3293d36ebf245217a99fe9ec4f39eaa740aaf9e2ed076ca71dbee5a72a2977fe",
+    "src\\Systems\\InputBuffer.js": "fabf9bfd489632cbbe76a1967365111d0d5e5774ad201a86e20b5352a9c6d96a",
+    "src\\Systems\\Phase4ThunderstormSystem.js": "7cecf43a01d0dfa8c68269501d8c29d3d4d8198109f344e90ed9611e42b48652",
+    "src\\Systems\\PhaseAtmosphereManager.js": "c5f2660ace83e65af14d943f5ca1a6aeb68350ee6c7bc3966d997b4c05017db7",
+    "src\\Systems\\PlayerAnimationStateMachine.js": "413e946643f06058ab3c4d694465ad0af651adfcbfb3685b9718b717843964d6",
+    "src\\Systems\\PlayerParticleJuice.js": "0a4891af9fe37a708da90ea441e8901d2e9b7e6fc4da2925f5e1b275eafbea37",
+    "src\\Systems\\port-mechanisms\\EngineHeat.js": "7c8fa0eef8562f5959c6574468afc7d2dc9c4f60058f2ba3ef1f71e2d7c13be8",
+    "src\\Systems\\port-mechanisms\\FireControl.js": "72c6386c36df9fabe27170765fc1c0a9dfc4d111bbb5fad85b868ca81b3e4510",
+    "src\\Systems\\port-mechanisms\\Layout.js": "8908c4a89141f738c7e6d6116479da0e9e04388709271d973c3a23a7d154df9d",
+    "src\\Systems\\port-mechanisms\\PartsRenderer.js": "25051a6472058b54f885efb8eeeadf8334931d9ff47429c03f626dfa7d5a2715",
+    "src\\Systems\\PortArtPass.js": "b09ab9bd54ec8cbca042a1bbc552b67629bcc6456e2d8707f5e9dae4cf2c213a",
+    "src\\Systems\\PortDestructionEncounter.js": "0126bf29790a2ff0f2940d23de4adf92187404bade07ff25887068a7fd39b747",
+    "src\\Systems\\PortLearningEncounter.js": "b430bef1aae94ad8a05bdb126b935091015d6ab5f30cc5839d00af1db53afab5",
+    "src\\Systems\\PortMechanisms.js": "d28dd8ffb7f2beb0125f3335b2f74d96bd324fd39691e5b348eeb3ee70b39d08",
+    "src\\Systems\\PortMinimap.js": "367b57af1ba89c6db2525b840bb01fa9b70588a14eb555188267c16b5045b917",
+    "src\\Systems\\PortNetworkEncounter.js": "dd473a5e80e4d6782eaf180c619cdb9f98d2bcec59c1f57d3d8a9d3f990dd2f8",
+    "src\\Systems\\ReworkArenaBuilder.js": "61ef76879fd93013f5999746318ade458e08631bc5ae205238ecc50cf736d9a8",
+    "src\\Systems\\ReworkBossArsenal.js": "d643c9481346c5f454898e49b06d44806188affda943670fb39da60a4bca60a6",
+    "src\\Systems\\ReworkBossPressure.js": "df5e8759485a0e92b75566eab6f010b9439fda3e7d3a8e2c0710f4d7f03df50a",
+    "src\\Systems\\ScreenLayout.js": "989e655dd19f6962aabf968667d05fa19d576a8f094808b369871feab434bb65",
+    "src\\Systems\\SpriteMetadataRegistry.js": "4161039a030b53163da1ca435b8daabc861fa191efe8ac076e0b62108fd6d4e6",
+    "src\\Systems\\TerrainCurrentPath.js": "debf845cb285aee268302b68fd561b39a626b9a0743c39c88b6f79883beaa167",
+    "src\\Systems\\WestTowerWorld.js": "6d6f8d4206fa50f130f25daaee19e53f16497875d1414db38c2c72d1dbd2ba31",
+    "src\\Utils\\constants.js": "7c5acd4e34e5be23a9f5cdbb096c469e5914aae282dc411eb7e482193bab760f",
+    "index.html": "3bfc9065e8b7e619783326206602786a2916f67cc47fa1bcf4d32fe1edf33b91"
+  },
+  "gitHead": "0609ad6c547f27772afcc0e081f91cbfb645da44",
+  "gitStatus": " M src/Scenes/FullPortScene.js\n M src/Systems/full-port/FullPortEncounter.js\n?? src/Systems/full-port/FullPortArsenal.js\n?? src/Systems/full-port/FullPortDamage.js\n?? src/Systems/full-port/FullPortPressure.js\n?? src/Systems/full-port/FullPortSkills.js\n?? tools/acceptance_boss.cjs\n?? tools/check_full_port_arsenal.mjs\n?? tools/check_full_port_damage.mjs\n?? tools/check_full_port_skills.mjs\n",
+  "lockedRay": {
+    "x": 2435.1950862909603,
+    "y": 6149.920614351876,
+    "dx": -0.7492998054704392,
+    "dy": 0.6622309276392654,
+    "range": 4400
+  },
+  "piercingCast": "piercing-2",
+  "combatLog": [
+    {
+      "at": 6014,
+      "kind": "skill-warning",
+      "attack": "scavenger",
+      "castId": "scavenger-1",
+      "x": 2210,
+      "y": 6272,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 7630,
+      "kind": "scavenger-released",
+      "castId": "scavenger-1",
+      "x": 2210,
+      "y": 6272,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 8097,
+      "kind": "scavenger-impact",
+      "castId": "scavenger-1",
+      "x": 2210,
+      "y": 5713.828571428571,
+      "duration": 6000,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 9113,
+      "kind": "skill-ended",
+      "attack": "scavenger",
+      "castId": "scavenger-1",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 14112,
+      "kind": "scavenger-surface-ended",
+      "castId": "scavenger-1",
+      "reason": "expired",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 18129,
+      "kind": "piercing-lock",
+      "castId": "piercing-2",
+      "index": 0,
+      "ray": {
+        "x": 2435.1950862909603,
+        "y": 6149.920614351876,
+        "dx": -0.7492998054704392,
+        "dy": 0.6622309276392654,
+        "range": 4400
+      },
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 18129,
+      "kind": "skill-warning",
+      "attack": "piercing",
+      "castId": "piercing-2",
+      "x": 2336.6666666666697,
+      "y": 6272,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 19045,
+      "kind": "piercing-fired",
+      "castId": "piercing-2",
+      "index": 0,
+      "ray": {
+        "x": 2435.1950862909603,
+        "y": 6149.920614351876,
+        "dx": -0.7492998054704392,
+        "dy": 0.6622309276392654,
+        "range": 4400
+      },
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 19362,
+      "kind": "piercing-lock",
+      "castId": "piercing-2",
+      "index": 1,
+      "ray": {
+        "x": 2435.1950862909603,
+        "y": 6149.920614351876,
+        "dx": -0.8744794759632875,
+        "dy": -0.48506251774278974,
+        "range": 4400
+      },
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 20278,
+      "kind": "piercing-fired",
+      "castId": "piercing-2",
+      "index": 1,
+      "ray": {
+        "x": 2435.1950862909603,
+        "y": 6149.920614351876,
+        "dx": -0.8744794759632875,
+        "dy": -0.48506251774278974,
+        "range": 4400
+      },
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 20595,
+      "kind": "piercing-lock",
+      "castId": "piercing-2",
+      "index": 2,
+      "ray": {
+        "x": 2435.1950862909603,
+        "y": 6149.920614351876,
+        "dx": -0.951569537780586,
+        "dy": 0.30743359407852927,
+        "range": 4400
+      },
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 21512,
+      "kind": "player-hit",
+      "source": "穿刺强光",
+      "amount": 180,
+      "hp": 1820,
+      "castId": "piercing-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 21512,
+      "kind": "piercing-fired",
+      "castId": "piercing-2",
+      "index": 2,
+      "ray": {
+        "x": 2435.1950862909603,
+        "y": 6149.920614351876,
+        "dx": -0.951569537780586,
+        "dy": 0.30743359407852927,
+        "range": 4400
+      },
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 22528,
+      "kind": "skill-ended",
+      "attack": "piercing",
+      "castId": "piercing-2",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 23178,
+      "kind": "arsenal-warning",
+      "attack": "slaughter",
+      "castId": "arsenal-slaughter-1",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 24295,
+      "kind": "slash-lock",
+      "index": 0,
+      "unit": "purple",
+      "x": 2210,
+      "sx": 2312,
+      "ex": 2150,
+      "dir": -1,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 24511,
+      "kind": "slash-strike",
+      "index": 0,
+      "unit": "purple",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 24528,
+      "kind": "arsenal-projectile-parried",
+      "attack": "Slaughter",
+      "castId": "arsenal-slaughter-1",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 24528,
+      "kind": "parry-success",
+      "phantom": true,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 24994,
+      "kind": "slash-lock",
+      "index": 1,
+      "unit": "green",
+      "x": 2210,
+      "sx": 2312,
+      "ex": 2150,
+      "dir": -1,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 25211,
+      "kind": "slash-strike",
+      "index": 1,
+      "unit": "green",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 25228,
+      "kind": "player-hit",
+      "source": "Slaughter",
+      "amount": 90,
+      "hp": 1733.716089999998,
+      "castId": "arsenal-slaughter-1",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 25694,
+      "kind": "slash-lock",
+      "index": 2,
+      "unit": "purple",
+      "x": 2210,
+      "sx": 2312,
+      "ex": 2150,
+      "dir": -1,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 25911,
+      "kind": "slash-strike",
+      "index": 2,
+      "unit": "purple",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 25928,
+      "kind": "player-hit",
+      "source": "Slaughter",
+      "amount": 90,
+      "hp": 1644.4160699999975,
+      "castId": "arsenal-slaughter-1",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 26394,
+      "kind": "slash-lock",
+      "index": 3,
+      "unit": "green",
+      "x": 2210,
+      "sx": 2312,
+      "ex": 2150,
+      "dir": -1,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 26611,
+      "kind": "slash-strike",
+      "index": 3,
+      "unit": "green",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 26628,
+      "kind": "player-hit",
+      "source": "Slaughter",
+      "amount": 90,
+      "hp": 1555.1159599999971,
+      "castId": "arsenal-slaughter-1",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 27094,
+      "kind": "slash-lock",
+      "index": 4,
+      "unit": "purple",
+      "x": 2210,
+      "sx": 2312,
+      "ex": 2150,
+      "dir": -1,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 27311,
+      "kind": "slash-strike",
+      "index": 4,
+      "unit": "purple",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 27327,
+      "kind": "player-hit",
+      "source": "Slaughter",
+      "amount": 90,
+      "hp": 1465.8158099999969,
+      "castId": "arsenal-slaughter-1",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 27794,
+      "kind": "slash-lock",
+      "index": 5,
+      "unit": "green",
+      "x": 2210,
+      "sx": 2312,
+      "ex": 2150,
+      "dir": -1,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 28011,
+      "kind": "slash-strike",
+      "index": 5,
+      "unit": "green",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 28027,
+      "kind": "player-hit",
+      "source": "Slaughter",
+      "amount": 90,
+      "hp": 1376.5158099999962,
+      "castId": "arsenal-slaughter-1",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 28244,
+      "kind": "arsenal-cancelled",
+      "attack": "slaughter",
+      "reason": "complete",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 28244,
+      "kind": "arsenal-ended",
+      "attack": "slaughter",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 28927,
+      "kind": "arsenal-warning",
+      "attack": "missiles",
+      "castId": "arsenal-missiles-2",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 30044,
+      "kind": "missile-fired",
+      "index": 1,
+      "castId": "arsenal-missiles-2",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 30044,
+      "kind": "missile-trajectory-locked",
+      "index": 1,
+      "castId": "arsenal-missiles-2",
+      "x": 2339.7263716648304,
+      "y": 6185.170484217067,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 30110,
+      "kind": "missile-fired",
+      "index": 2,
+      "castId": "arsenal-missiles-2",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 30110,
+      "kind": "missile-trajectory-locked",
+      "index": 2,
+      "castId": "arsenal-missiles-2",
+      "x": 2339.7263716648304,
+      "y": 6185.170484217067,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 30194,
+      "kind": "missile-fired",
+      "index": 3,
+      "castId": "arsenal-missiles-2",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 30194,
+      "kind": "missile-trajectory-locked",
+      "index": 3,
+      "castId": "arsenal-missiles-2",
+      "x": 2339.7263716648304,
+      "y": 6185.170484217067,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 30277,
+      "kind": "missile-fired",
+      "index": 4,
+      "castId": "arsenal-missiles-2",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 30277,
+      "kind": "missile-trajectory-locked",
+      "index": 4,
+      "castId": "arsenal-missiles-2",
+      "x": 2339.7263716648304,
+      "y": 6185.170484217067,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 30294,
+      "kind": "missile-blocked",
+      "index": 1,
+      "castId": "arsenal-missiles-2",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 30360,
+      "kind": "missile-fired",
+      "index": 5,
+      "castId": "arsenal-missiles-2",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 30360,
+      "kind": "missile-trajectory-locked",
+      "index": 5,
+      "castId": "arsenal-missiles-2",
+      "x": 2339.7263716648304,
+      "y": 6185.170484217067,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 30394,
+      "kind": "missile-blocked",
+      "index": 2,
+      "castId": "arsenal-missiles-2",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 30394,
+      "kind": "player-hit",
+      "source": "Missile",
+      "amount": 60,
+      "hp": 1318.8821599999949,
+      "castId": "arsenal-missiles-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 30444,
+      "kind": "missile-fired",
+      "index": 6,
+      "castId": "arsenal-missiles-2",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 30444,
+      "kind": "missile-trajectory-locked",
+      "index": 6,
+      "castId": "arsenal-missiles-2",
+      "x": 2339.7263716648304,
+      "y": 6185.170484217067,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 30477,
+      "kind": "player-hit",
+      "source": "Missile",
+      "amount": 60,
+      "hp": 1258.9655399999947,
+      "castId": "arsenal-missiles-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 30510,
+      "kind": "missile-fired",
+      "index": 7,
+      "castId": "arsenal-missiles-2",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 30510,
+      "kind": "missile-blocked",
+      "index": 3,
+      "castId": "arsenal-missiles-2",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 30510,
+      "kind": "missile-trajectory-locked",
+      "index": 7,
+      "castId": "arsenal-missiles-2",
+      "x": 2339.7263716648304,
+      "y": 6185.170484217067,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 30544,
+      "kind": "player-hit",
+      "source": "Missile",
+      "amount": 60,
+      "hp": 1199.0321699999947,
+      "castId": "arsenal-missiles-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 30594,
+      "kind": "missile-fired",
+      "index": 8,
+      "castId": "arsenal-missiles-2",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 30594,
+      "kind": "missile-trajectory-locked",
+      "index": 8,
+      "castId": "arsenal-missiles-2",
+      "x": 2339.7263716648304,
+      "y": 6185.170484217067,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 30627,
+      "kind": "player-hit",
+      "source": "Missile",
+      "amount": 60,
+      "hp": 1139.1154399999948,
+      "castId": "arsenal-missiles-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 30677,
+      "kind": "missile-fired",
+      "index": 9,
+      "castId": "arsenal-missiles-2",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 30677,
+      "kind": "missile-trajectory-locked",
+      "index": 9,
+      "castId": "arsenal-missiles-2",
+      "x": 2339.7263716648304,
+      "y": 6185.170484217067,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 30710,
+      "kind": "player-hit",
+      "source": "Missile",
+      "amount": 60,
+      "hp": 1079.1987699999947,
+      "castId": "arsenal-missiles-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 30760,
+      "kind": "missile-fired",
+      "index": 10,
+      "castId": "arsenal-missiles-2",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 30760,
+      "kind": "missile-trajectory-locked",
+      "index": 10,
+      "castId": "arsenal-missiles-2",
+      "x": 2339.7263716648304,
+      "y": 6185.170484217067,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 30777,
+      "kind": "player-hit",
+      "source": "Missile",
+      "amount": 60,
+      "hp": 1019.2653999999948,
+      "castId": "arsenal-missiles-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 30844,
+      "kind": "missile-fired",
+      "index": 11,
+      "castId": "arsenal-missiles-2",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 30844,
+      "kind": "missile-trajectory-locked",
+      "index": 11,
+      "castId": "arsenal-missiles-2",
+      "x": 2339.7263716648304,
+      "y": 6185.170484217067,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 30877,
+      "kind": "player-hit",
+      "source": "Missile",
+      "amount": 60,
+      "hp": 959.3653799999947,
+      "castId": "arsenal-missiles-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 30910,
+      "kind": "missile-fired",
+      "index": 12,
+      "castId": "arsenal-missiles-2",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 30910,
+      "kind": "missile-trajectory-locked",
+      "index": 12,
+      "castId": "arsenal-missiles-2",
+      "x": 2339.7263716648304,
+      "y": 6185.170484217067,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 30960,
+      "kind": "player-hit",
+      "source": "Missile",
+      "amount": 60,
+      "hp": 899.4487199999946,
+      "castId": "arsenal-missiles-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 30994,
+      "kind": "missile-fired",
+      "index": 13,
+      "castId": "arsenal-missiles-2",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 30994,
+      "kind": "missile-trajectory-locked",
+      "index": 13,
+      "castId": "arsenal-missiles-2",
+      "x": 2339.7263716648304,
+      "y": 6185.170484217067,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 31077,
+      "kind": "missile-fired",
+      "index": 14,
+      "castId": "arsenal-missiles-2",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 31077,
+      "kind": "missile-trajectory-locked",
+      "index": 14,
+      "castId": "arsenal-missiles-2",
+      "x": 2339.7263716648304,
+      "y": 6185.170484217067,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 31160,
+      "kind": "missile-fired",
+      "index": 15,
+      "castId": "arsenal-missiles-2",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 31160,
+      "kind": "missile-trajectory-locked",
+      "index": 15,
+      "castId": "arsenal-missiles-2",
+      "x": 2339.7263716648304,
+      "y": 6185.170484217067,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 31244,
+      "kind": "missile-fired",
+      "index": 16,
+      "castId": "arsenal-missiles-2",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 31244,
+      "kind": "missile-trajectory-locked",
+      "index": 16,
+      "castId": "arsenal-missiles-2",
+      "x": 2339.7263716648304,
+      "y": 6185.170484217067,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 31360,
+      "kind": "arsenal-cancelled",
+      "attack": "missiles",
+      "reason": "complete",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 31360,
+      "kind": "arsenal-ended",
+      "attack": "missiles",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 32060,
+      "kind": "piercing-lock",
+      "castId": "piercing-3",
+      "index": 0,
+      "ray": {
+        "x": 2439,
+        "y": 6183.5,
+        "dx": -0.9737784410119037,
+        "dy": 0.2274984567429556,
+        "range": 4400
+      },
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 32060,
+      "kind": "skill-warning",
+      "attack": "piercing",
+      "castId": "piercing-3",
+      "x": 2210,
+      "y": 6272,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 32077,
+      "kind": "skill-cancelled",
+      "attack": "piercing",
+      "castId": "piercing-3",
+      "reason": "outside-view",
+      "view": {
+        "inside": false,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    }
+  ],
+  "finished": "2026-09-28T19:08:51.568Z"
+}

@@ -1,0 +1,1576 @@
+{
+  "status": "PASS",
+  "started": "2026-09-28T19:09:39.490Z",
+  "steps": [
+    {
+      "name": "boot",
+      "status": "PASS",
+      "ms": 1024,
+      "state": {
+        "ready": true,
+        "frame": 56,
+        "clock": 266.3366666666664,
+        "x": 2210,
+        "y": 6272,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": true,
+        "hp": 2000,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": []
+      }
+    },
+    {
+      "name": "map-pause-resume",
+      "status": "PASS",
+      "ms": 1019,
+      "state": {
+        "ready": true,
+        "frame": 118,
+        "clock": 1064.2566666666655,
+        "x": 2210,
+        "y": 6272,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": true,
+        "hp": 2000,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": []
+      }
+    },
+    {
+      "name": "route-01",
+      "status": "PASS",
+      "ms": 3477,
+      "state": {
+        "ready": true,
+        "frame": 340,
+        "clock": 4763.636666666659,
+        "x": 1082.6666666666752,
+        "y": 6272,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": true,
+        "hp": 2000,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": []
+      }
+    },
+    {
+      "name": "route-02",
+      "status": "PASS",
+      "ms": 2079,
+      "state": {
+        "ready": true,
+        "frame": 459,
+        "clock": 6746.706666666653,
+        "x": 1633.6666666666686,
+        "y": 6003.641904761904,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": true,
+        "hp": 2000,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": []
+      }
+    },
+    {
+      "name": "route-03",
+      "status": "PASS",
+      "ms": 2088,
+      "state": {
+        "ready": true,
+        "frame": 586,
+        "clock": 8863.15666666665,
+        "x": 1633.6666666666686,
+        "y": 6003.641904761904,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": true,
+        "hp": 2000,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": []
+      }
+    },
+    {
+      "name": "route-04",
+      "status": "PASS",
+      "ms": 2445,
+      "state": {
+        "ready": true,
+        "frame": 723,
+        "clock": 11179.476666666642,
+        "x": 2292.333333333335,
+        "y": 5672.426666666666,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": true,
+        "hp": 2000,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": []
+      }
+    },
+    {
+      "name": "route-05",
+      "status": "PASS",
+      "ms": 2131,
+      "state": {
+        "ready": true,
+        "frame": 856,
+        "clock": 13395.866666666636,
+        "x": 2292.333333333335,
+        "y": 5672.426666666666,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": true,
+        "hp": 2000,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": []
+      }
+    },
+    {
+      "name": "route-06",
+      "status": "PASS",
+      "ms": 2029,
+      "state": {
+        "ready": true,
+        "frame": 975,
+        "clock": 15378.90666666663,
+        "x": 2805.333333333347,
+        "y": 5568,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": true,
+        "hp": 2000,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": []
+      }
+    },
+    {
+      "name": "route-07",
+      "status": "PASS",
+      "ms": 5095,
+      "state": {
+        "ready": true,
+        "frame": 1288,
+        "clock": 20594.896666666555,
+        "x": 1082.6666666666747,
+        "y": 6272,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": true,
+        "hp": 2000,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": []
+      }
+    },
+    {
+      "name": "route-08",
+      "status": "PASS",
+      "ms": 786,
+      "state": {
+        "ready": true,
+        "frame": 1335,
+        "clock": 21378.136666666553,
+        "x": 1165.000000000007,
+        "y": 6239.314285714282,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": true,
+        "hp": 2000,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": []
+      }
+    },
+    {
+      "name": "route-09",
+      "status": "PASS",
+      "ms": 6598,
+      "state": {
+        "ready": true,
+        "frame": 1716,
+        "clock": 27777.29666666648,
+        "x": 3362.666666666693,
+        "y": 6272,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": true,
+        "hp": 2000,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": []
+      }
+    },
+    {
+      "name": "route-10",
+      "status": "PASS",
+      "ms": 2620,
+      "state": {
+        "ready": true,
+        "frame": 1874,
+        "clock": 30410.306666666467,
+        "x": 3751.6666666666733,
+        "y": 6016,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": true,
+        "hp": 2000,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": []
+      }
+    },
+    {
+      "name": "route-11",
+      "status": "PASS",
+      "ms": 1305,
+      "state": {
+        "ready": true,
+        "frame": 1951,
+        "clock": 31693.486666666453,
+        "x": 3954.333333333345,
+        "y": 6016,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": true,
+        "hp": 2000,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": []
+      }
+    },
+    {
+      "name": "route-12",
+      "status": "PASS",
+      "ms": 2409,
+      "state": {
+        "ready": true,
+        "frame": 2099,
+        "clock": 34209.79666666647,
+        "x": 4350.666666666657,
+        "y": 5760,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": true,
+        "hp": 2000,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": []
+      }
+    },
+    {
+      "name": "route-13",
+      "status": "PASS",
+      "ms": 2224,
+      "state": {
+        "ready": true,
+        "frame": 2228,
+        "clock": 36409.52666666653,
+        "x": 3767.999999999993,
+        "y": 6016,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": true,
+        "hp": 2000,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": []
+      }
+    },
+    {
+      "name": "route-14",
+      "status": "PASS",
+      "ms": 2279,
+      "state": {
+        "ready": true,
+        "frame": 2366,
+        "clock": 38709.226666666626,
+        "x": 3147.3333333333117,
+        "y": 5568,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": true,
+        "hp": 2000,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": []
+      }
+    },
+    {
+      "name": "route-15",
+      "status": "PASS",
+      "ms": 2226,
+      "state": {
+        "ready": true,
+        "frame": 2499,
+        "clock": 40925.62666666668,
+        "x": 3736.3333333333258,
+        "y": 6016,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": true,
+        "hp": 2000,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": []
+      }
+    },
+    {
+      "name": "route-16",
+      "status": "PASS",
+      "ms": 2274,
+      "state": {
+        "ready": true,
+        "frame": 2635,
+        "clock": 43191.98666666674,
+        "x": 3147.3333333333117,
+        "y": 5568,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": true,
+        "hp": 2000,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": []
+      }
+    },
+    {
+      "name": "route-17",
+      "status": "PASS",
+      "ms": 1494,
+      "state": {
+        "ready": true,
+        "frame": 2725,
+        "clock": 44691.74666666679,
+        "x": 2836.999999999971,
+        "y": 5568,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": true,
+        "hp": 2000,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": []
+      }
+    },
+    {
+      "name": "route-18",
+      "status": "PASS",
+      "ms": 1436,
+      "state": {
+        "ready": true,
+        "frame": 2810,
+        "clock": 46108.24666666683,
+        "x": 2551.999999999964,
+        "y": 5568,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": true,
+        "hp": 2000,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": []
+      }
+    },
+    {
+      "name": "route-19",
+      "status": "PASS",
+      "ms": 4358,
+      "state": {
+        "ready": true,
+        "frame": 3077,
+        "clock": 50657.69666666697,
+        "x": 1082.666666666631,
+        "y": 5568,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": true,
+        "hp": 2000,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": []
+      }
+    },
+    {
+      "name": "route-20",
+      "status": "PASS",
+      "ms": 2018,
+      "state": {
+        "ready": true,
+        "frame": 3195,
+        "clock": 52624.07666666701,
+        "x": 1627.3333333332912,
+        "y": 5302.826666666688,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": true,
+        "hp": 2000,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": []
+      }
+    },
+    {
+      "name": "route-21",
+      "status": "PASS",
+      "ms": 2037,
+      "state": {
+        "ready": true,
+        "frame": 3315,
+        "clock": 54690.49666666705,
+        "x": 1633.6666666666245,
+        "y": 5299.641904761926,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": true,
+        "hp": 2000,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": []
+      }
+    },
+    {
+      "name": "route-22",
+      "status": "PASS",
+      "ms": 2350,
+      "state": {
+        "ready": true,
+        "frame": 3447,
+        "clock": 56956.8566666671,
+        "x": 2292.3333333332903,
+        "y": 4968.426666666688,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": true,
+        "hp": 2000,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": []
+      }
+    },
+    {
+      "name": "route-23",
+      "status": "PASS",
+      "ms": 2115,
+      "state": {
+        "ready": true,
+        "frame": 3575,
+        "clock": 59089.89666666715,
+        "x": 2298.6666666666238,
+        "y": 4965.241904761926,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": true,
+        "hp": 2000,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": []
+      }
+    },
+    {
+      "name": "route-24",
+      "status": "PASS",
+      "ms": 1932,
+      "state": {
+        "ready": true,
+        "frame": 3691,
+        "clock": 61022.97666666722,
+        "x": 2805.3333333333026,
+        "y": 4864,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": true,
+        "hp": 2000,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": []
+      }
+    },
+    {
+      "name": "route-25",
+      "status": "PASS",
+      "ms": 5075,
+      "state": {
+        "ready": true,
+        "frame": 3996,
+        "clock": 66172.36666666716,
+        "x": 1082.6666666666301,
+        "y": 5568,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": true,
+        "hp": 2000,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": []
+      }
+    },
+    {
+      "name": "route-26",
+      "status": "PASS",
+      "ms": 782,
+      "state": {
+        "ready": true,
+        "frame": 4042,
+        "clock": 66938.90666666716,
+        "x": 1164.9999999999625,
+        "y": 5535.314285714305,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": true,
+        "hp": 2000,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": []
+      }
+    },
+    {
+      "name": "route-27",
+      "status": "PASS",
+      "ms": 5071,
+      "state": {
+        "ready": true,
+        "frame": 4333,
+        "clock": 71871.56666666735,
+        "x": 2805.3333333333017,
+        "y": 5568,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": true,
+        "hp": 2000,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": []
+      }
+    },
+    {
+      "name": "route-28",
+      "status": "PASS",
+      "ms": 5066,
+      "state": {
+        "ready": true,
+        "frame": 4647,
+        "clock": 77104.24666666743,
+        "x": 1082.6666666666292,
+        "y": 6272,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": true,
+        "hp": 2000,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": []
+      }
+    },
+    {
+      "name": "route-29",
+      "status": "PASS",
+      "ms": 2776,
+      "state": {
+        "ready": true,
+        "frame": 4806,
+        "clock": 79753.91666666754,
+        "x": 1886.999999999953,
+        "y": 5876.251428571452,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": true,
+        "hp": 2000,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": []
+      }
+    },
+    {
+      "name": "route-30",
+      "status": "PASS",
+      "ms": 1462,
+      "state": {
+        "ready": true,
+        "frame": 4892,
+        "clock": 81187.04666666758,
+        "x": 1893.3333333332862,
+        "y": 6272,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": true,
+        "hp": 2000,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": []
+      }
+    },
+    {
+      "name": "route-31",
+      "status": "PASS",
+      "ms": 1527,
+      "state": {
+        "ready": true,
+        "frame": 4981,
+        "clock": 82681.83666666764,
+        "x": 2197.333333333286,
+        "y": 6272,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": true,
+        "hp": 2000,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": []
+      }
+    },
+    {
+      "name": "g-power-keyboard",
+      "status": "PASS",
+      "ms": 782,
+      "state": {
+        "ready": true,
+        "frame": 5027,
+        "clock": 83453.37666666767,
+        "x": 2209.999999999953,
+        "y": 6272,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": true,
+        "hp": 2000,
+        "parryStart": null,
+        "g": true,
+        "gRemaining": 89.91671,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": []
+      }
+    },
+    {
+      "name": "parry-input",
+      "status": "PASS",
+      "ms": 702,
+      "state": {
+        "ready": true,
+        "frame": 5074,
+        "clock": 84236.62666666768,
+        "x": 2209.999999999953,
+        "y": 6272,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": true,
+        "hp": 2000,
+        "parryStart": 84119.96666666768,
+        "g": true,
+        "gRemaining": 89.1334599999999,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": []
+      }
+    },
+    {
+      "name": "fixture-dial-A",
+      "status": "PASS",
+      "ms": 5335,
+      "state": {
+        "ready": true,
+        "frame": 5408,
+        "clock": 89802.60666666778,
+        "x": 1943.6666666666667,
+        "y": 7808,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": true,
+        "hp": 2000,
+        "parryStart": 84119.96666666768,
+        "g": true,
+        "gRemaining": 83.56747999999926,
+        "a": true,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": []
+      }
+    },
+    {
+      "name": "fixture-dial-B",
+      "status": "PASS",
+      "ms": 5782,
+      "state": {
+        "ready": true,
+        "frame": 5721,
+        "clock": 95275.23666666777,
+        "x": 10598.666666666664,
+        "y": 7040,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": true,
+        "hp": 2000,
+        "parryStart": 84119.96666666768,
+        "g": true,
+        "gRemaining": 78.09484999999863,
+        "a": true,
+        "b": true,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": [
+          {
+            "at": 95119,
+            "kind": "turret-powered",
+            "id": "A",
+            "seconds": 14,
+            "view": {
+              "inside": false,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "combat-toggle",
+      "status": "PASS",
+      "ms": 714,
+      "state": {
+        "ready": true,
+        "frame": 5767,
+        "clock": 96135.09666666781,
+        "x": 10598.666666666664,
+        "y": 7040,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": true,
+        "hp": 2000,
+        "parryStart": 84119.96666666768,
+        "g": true,
+        "gRemaining": 77.23498999999852,
+        "a": true,
+        "b": true,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": [
+          {
+            "at": 95119,
+            "kind": "turret-powered",
+            "id": "A",
+            "seconds": 14,
+            "view": {
+              "inside": false,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "fixture-crane-release",
+      "status": "PASS",
+      "ms": 34006,
+      "state": {
+        "ready": true,
+        "frame": 7803,
+        "clock": 130330.71666666743,
+        "x": 6289.155751581908,
+        "y": 4152.37037938899,
+        "grounded": false,
+        "vy": 300,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": true,
+        "hp": 2000,
+        "parryStart": 84119.96666666768,
+        "g": true,
+        "gRemaining": 43.039369999997675,
+        "a": true,
+        "b": true,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": [
+          {
+            "at": 95119,
+            "kind": "turret-powered",
+            "id": "A",
+            "seconds": 14,
+            "view": {
+              "inside": false,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "restart-clears-state",
+      "status": "PASS",
+      "ms": 1257,
+      "state": {
+        "ready": true,
+        "frame": 7832,
+        "clock": 206.59000000000816,
+        "x": 2210,
+        "y": 6272,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": true,
+        "hp": 2000,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": []
+      }
+    }
+  ],
+  "errors": [],
+  "console": [
+    {
+      "type": "log",
+      "text": "%c %c %c %c %c Phaser v3.80.1 (WebGL | Web Audio) %c https://phaser.io background: #ff0000 background: #ffff00 background: #00ff00 background: #00ffff color: #ffffff; background: #000000 background: transparent"
+    }
+  ],
+  "scope": "Input-only west/Cargo route; isolated dial fixtures explicitly labelled.",
+  "sourceHashes": {
+    "src\\AudioKeys.js": "1758978ed375a39b89d5d2c160fec064823e3acc4ae557b2e266f9d6357dc9a5",
+    "src\\BossSequences\\BossDeathSequence.js": "06b1522687ad780103f1de0b14dbfbb1071f4470fbf0b36c49e4c4bd3a1498b6",
+    "src\\BossSequences\\BossIntroSequence.js": "86e8c37a82e1fee7b57f63decf454137ccd542db929b58b6dba3e453299590dd",
+    "src\\BossSkills\\AnnihilationSlashSkill.js": "c645915bc967fb5b4459e34334c4db4f86ed0e9311e4e2d77cafe034ef48796a",
+    "src\\BossSkills\\DestructionBlastSkill.js": "eec14b35386a4dae3734a951763c2a626957146b25a604b529cfbb0bcbdc1085",
+    "src\\BossSkills\\GravityFieldSkill.js": "32a570b0b89e2344f0f4f301755a4d74243a2fb8649296664be6f835fb5644f5",
+    "src\\BossSkills\\HolyClearance.js": "8696240ea1467893df97491110b331d27c462175c329f38c202b7294bc098e98",
+    "src\\BossSkills\\MassEnergyTurretsSkill.js": "c66b9bbdb1b9402d6e6b4093aae0d1f70001545eba02d75f482b14843f5031b1",
+    "src\\BossSkills\\MenacingAdvance.js": "ad95ddd06d07017716210d43b8cc4009ace66616c794440add4920c31e4cf181",
+    "src\\BossSkills\\PurgeProtocolSkill.js": "3c543fa7543751f882d6937f26f683c5b80c39db35004a43d3a3190d2c299b41",
+    "src\\BossSkills\\RayOfOblivion.js": "684b11f007c13fe7661f46fcfbfc42c5839681ce8f4eced30eecd966e70cfb0a",
+    "src\\Controllers\\BossMovementController.js": "ce49ec082496ccc87cf63649f65286bfec4b2d80c1dfedb39ebe2f41f00f6517",
+    "src\\Controllers\\PlayerController.js": "b68f91c20c3963cd6d6ff5870763fceb443e1842b5236776c3149fab2a3adf71",
+    "src\\main.js": "74b7923ead0da2daba335a77ad4d41ebd0e9690635c02ab959e6eb22ae6b1040",
+    "src\\Managers\\AssetManager.js": "8131afda5fb62256f98e9b67dec06af7da9e766d5b4bb5bf78f8e43dec626cfc",
+    "src\\Managers\\AudioCueManager.js": "fd0b0801a37dee822fdcdee8cb92c60261fb8fd7e1da015dcd407007e4b89a3e",
+    "src\\PlayerAbilities\\BlessingTreeAbility.js": "35af3aea140a8311e5b6458213da6b975d82bb3d24a12a4fc3b222939265a9e2",
+    "src\\PlayerAbilities\\BlinkAbility.js": "2c2dc6243fb9f4c4a13c3bc205629c96ebbfaa89b997ff673158ef01879912a4",
+    "src\\PlayerAbilities\\DirectionalDash.js": "c279622dfcf2117cd6bd2a76446701085b273ab38b1ee95e5cd4e66eeb7e97c6",
+    "src\\PlayerAbilities\\PlayerAbilityConfig.js": "04d74d3e8a66bc07e9d6fed81329b9cf73ce476e2473ce29e78f5faf99854a4d",
+    "src\\PlayerAbilities\\PlayerMovement.js": "a5e2f3559f239e7f38c678d704f9ef48f400103032dfa840d94aeff6c8c8db6f",
+    "src\\Scenes\\BootScene.js": "ffbd99565b872b488a9512158630479e3298bd0d6dfca1665b67baf1baa4ba91",
+    "src\\Scenes\\BossScene.js": "3243d512ff960b7880f58481b15c844ec9fff0e960dc2e271c13ab330a0e1623",
+    "src\\Scenes\\FullPortScene.js": "4116f02e7e3ef092bc4e04a35cff6134538d61f8e565a2c5adfca1117dd8e332",
+    "src\\Scenes\\MapReworkScene.js": "42253c0e2b7e6385e9e4559ea442530036b057c26184b91580b36077be6f4338",
+    "src\\Scenes\\MenuScene.js": "4eab3e91f5b6a76d21d89e14820ff6f1d0dfea260ea367b56544f2818e1acaa5",
+    "src\\Scenes\\TrainingScene.js": "f701ffc3d3c762f754aeb6f301634864675a2a0d14ce5f500bf3e232c5150acc",
+    "src\\Systems\\ArenaBuilder.js": "f3d99abcaab4b4c7050d5d3c5c6dd11d073ff4ceebe872257bc95d71433c5cb0",
+    "src\\Systems\\BossAttackLoop.js": "aab5e983f31291b5619187b80146931fb385e8bcaa4a9b80f467ad6be19bb40e",
+    "src\\Systems\\BossBgmManager.js": "6055072f509d55d4a011a657567c9b562c721f3f26bed4cd7159043a641d91b9",
+    "src\\Systems\\BossLearningMemory.js": "1899fcf992ab0884bf5198a3eb63d6bbaf092a581cff6226b23aaa3d18f533dc",
+    "src\\Systems\\BossPhaseAttacker.js": "a758d6a2c676c008921704fd433793b1c14cc0005feb704c9315add2ebaf5623",
+    "src\\Systems\\BossTraversalController.js": "278da591505dda3e6953a44edc3d0db517a6d279d7fbf56ef44a2fd43e1c06cc",
+    "src\\Systems\\BossTraversalPlanner.js": "7714b0746f8e66417d2c27f6c2d9e155e621df9e66fbba20f228b2c71a43cd98",
+    "src\\Systems\\BossUiManager.js": "646a351aeae48941bb306d769e06e6ffa1cc42923b87d34e632335952c52eb28",
+    "src\\Systems\\CargoArtPass.js": "156163f2a10cd1eba923d728e96d9752c44cb822ef62f7a68914d68cb151676d",
+    "src\\Systems\\CargoEncounter.js": "002388dccb25e92af69b7af0c89a50a72edfaf4cf87b9df84cbcd86bf966bfa1",
+    "src\\Systems\\CombatView.js": "b310e9de3d8b042e18c5499a8c8960c4c0aa5ad16c387e79b9021c13aab70b67",
+    "src\\Systems\\DebugDraw.js": "7a00bc86d0e8485ffd8100f50805e55420f1956faf46df8dd3cc6ff3b5a16666",
+    "src\\Systems\\DialogueManager.js": "2e15e356186b746ada5ed9319d3e6ac147b39b9ad0bb764b61f0b350aa9e7c52",
+    "src\\Systems\\EffectManager.js": "5fc7c096dba19b2bfc8212cf4d755292436af46dfb8dfe1a1ed310cc73cb5d9a",
+    "src\\Systems\\FixedStepRunner.js": "f45cabe27a47e0b9f406dd1250fce30969b3f59ecce27fcda297f1aa9488408e",
+    "src\\Systems\\full-port\\CargoWestSlice.js": "bcb545e04e94d8f9acf646597bbe0ddd326f8412834e2b538d89bf580cc6968d",
+    "src\\Systems\\full-port\\FullPortArena.js": "fa7647ea3bc6f53761d13de567af671bb98614741a2d89d1d0c9e2cef9a45c55",
+    "src\\Systems\\full-port\\FullPortArsenal.js": "283a39e860a8d8bf82c87ae2e1c49ffc4fa26a84cd8ee22e4696cd861e05e166",
+    "src\\Systems\\full-port\\FullPortArt.js": "f521d17e1998e4a8f810943a76c83b9ca07a29f01305e0361e6fae1c929db3a5",
+    "src\\Systems\\full-port\\FullPortCapture.js": "fd627006834f2e35a1478dc2e48bbc8766772aa4fc2f19a37bd7479e6214ac04",
+    "src\\Systems\\full-port\\FullPortDamage.js": "ad084875fd404d688fbd06f547dbbbdb7280fac1010e99e9b5890cedf4611170",
+    "src\\Systems\\full-port\\FullPortEncounter.js": "42e2bc78b84073ee98fa37562a516266c94ecf5bb9338546621a2462cfff88a1",
+    "src\\Systems\\full-port\\FullPortFacilities.js": "86af82d8a9d244b354bf57dfae6b323f22029c8730658ad04c56a86fb373d3fe",
+    "src\\Systems\\full-port\\FullPortLayout.js": "f1ffa14a90e47fdd9ec5374aa6ba29aea78b7340db8f684e9ee8c3212e311a20",
+    "src\\Systems\\full-port\\FullPortPressure.js": "666f8a04bdbfb922574f6a9457438ce282663a2e8f4a08e286bc598677d5e24a",
+    "src\\Systems\\full-port\\FullPortPursuit.js": "39589549119d8d30fa91acbbc0ba1e5fab1f2dba009ac8c200233f47c06680d1",
+    "src\\Systems\\full-port\\FullPortSkills.js": "cff532e454ef17c1baa0a98d429c341c6dab09aebdd3ca6c874ff5e672a7a4d4",
+    "src\\Systems\\full-port\\FullPortWalkReview.js": "950f11cafe052674564cbfa3681fed41c70afd3a36ee078447b0c1f6d2c46821",
+    "src\\Systems\\full-port\\LiftMotion.js": "9e530983b80d37c939148cb53d416454636002a436fca075a825bd9efdc4db6d",
+    "src\\Systems\\full-port\\RampTraversal.js": "cfa829eb1d59522121c61f7c639aee2301e710e1c3b07058896c8201877d8f6d",
+    "src\\Systems\\GhostTrail.js": "a38c8c9df64b182940a6c8c3ec101217b9ec5cbd9de4e9a3d7a8a9ff6e369361",
+    "src\\Systems\\HealthPackManager.js": "a3605f0db2d9f259dda02dc2356d889637b4f5ba68e6bd52b4c0cd0920fab7e8",
+    "src\\Systems\\HitStopManager.js": "3293d36ebf245217a99fe9ec4f39eaa740aaf9e2ed076ca71dbee5a72a2977fe",
+    "src\\Systems\\InputBuffer.js": "fabf9bfd489632cbbe76a1967365111d0d5e5774ad201a86e20b5352a9c6d96a",
+    "src\\Systems\\Phase4ThunderstormSystem.js": "7cecf43a01d0dfa8c68269501d8c29d3d4d8198109f344e90ed9611e42b48652",
+    "src\\Systems\\PhaseAtmosphereManager.js": "c5f2660ace83e65af14d943f5ca1a6aeb68350ee6c7bc3966d997b4c05017db7",
+    "src\\Systems\\PlayerAnimationStateMachine.js": "413e946643f06058ab3c4d694465ad0af651adfcbfb3685b9718b717843964d6",
+    "src\\Systems\\PlayerParticleJuice.js": "0a4891af9fe37a708da90ea441e8901d2e9b7e6fc4da2925f5e1b275eafbea37",
+    "src\\Systems\\port-mechanisms\\EngineHeat.js": "7c8fa0eef8562f5959c6574468afc7d2dc9c4f60058f2ba3ef1f71e2d7c13be8",
+    "src\\Systems\\port-mechanisms\\FireControl.js": "72c6386c36df9fabe27170765fc1c0a9dfc4d111bbb5fad85b868ca81b3e4510",
+    "src\\Systems\\port-mechanisms\\Layout.js": "8908c4a89141f738c7e6d6116479da0e9e04388709271d973c3a23a7d154df9d",
+    "src\\Systems\\port-mechanisms\\PartsRenderer.js": "25051a6472058b54f885efb8eeeadf8334931d9ff47429c03f626dfa7d5a2715",
+    "src\\Systems\\PortArtPass.js": "b09ab9bd54ec8cbca042a1bbc552b67629bcc6456e2d8707f5e9dae4cf2c213a",
+    "src\\Systems\\PortDestructionEncounter.js": "0126bf29790a2ff0f2940d23de4adf92187404bade07ff25887068a7fd39b747",
+    "src\\Systems\\PortLearningEncounter.js": "b430bef1aae94ad8a05bdb126b935091015d6ab5f30cc5839d00af1db53afab5",
+    "src\\Systems\\PortMechanisms.js": "d28dd8ffb7f2beb0125f3335b2f74d96bd324fd39691e5b348eeb3ee70b39d08",
+    "src\\Systems\\PortMinimap.js": "367b57af1ba89c6db2525b840bb01fa9b70588a14eb555188267c16b5045b917",
+    "src\\Systems\\PortNetworkEncounter.js": "dd473a5e80e4d6782eaf180c619cdb9f98d2bcec59c1f57d3d8a9d3f990dd2f8",
+    "src\\Systems\\ReworkArenaBuilder.js": "61ef76879fd93013f5999746318ade458e08631bc5ae205238ecc50cf736d9a8",
+    "src\\Systems\\ReworkBossArsenal.js": "d643c9481346c5f454898e49b06d44806188affda943670fb39da60a4bca60a6",
+    "src\\Systems\\ReworkBossPressure.js": "df5e8759485a0e92b75566eab6f010b9439fda3e7d3a8e2c0710f4d7f03df50a",
+    "src\\Systems\\ScreenLayout.js": "989e655dd19f6962aabf968667d05fa19d576a8f094808b369871feab434bb65",
+    "src\\Systems\\SpriteMetadataRegistry.js": "4161039a030b53163da1ca435b8daabc861fa191efe8ac076e0b62108fd6d4e6",
+    "src\\Systems\\TerrainCurrentPath.js": "debf845cb285aee268302b68fd561b39a626b9a0743c39c88b6f79883beaa167",
+    "src\\Systems\\WestTowerWorld.js": "6d6f8d4206fa50f130f25daaee19e53f16497875d1414db38c2c72d1dbd2ba31",
+    "src\\Utils\\constants.js": "7c5acd4e34e5be23a9f5cdbb096c469e5914aae282dc411eb7e482193bab760f",
+    "index.html": "3bfc9065e8b7e619783326206602786a2916f67cc47fa1bcf4d32fe1edf33b91"
+  },
+  "gitHead": "0609ad6c547f27772afcc0e081f91cbfb645da44",
+  "gitStatus": " M src/Scenes/FullPortScene.js\n M src/Systems/full-port/FullPortEncounter.js\n?? src/Systems/full-port/FullPortArsenal.js\n?? src/Systems/full-port/FullPortDamage.js\n?? src/Systems/full-port/FullPortPressure.js\n?? src/Systems/full-port/FullPortSkills.js\n?? tools/acceptance_boss.cjs\n?? tools/check_full_port_arsenal.mjs\n?? tools/check_full_port_damage.mjs\n?? tools/check_full_port_skills.mjs\n",
+  "route": [
+    {
+      "name": "从出生点走到斜坡底",
+      "x": 1070,
+      "y": 6272
+    },
+    {
+      "name": "走到 G 通道楼板端头下方",
+      "x": 1640,
+      "y": 6000.457
+    },
+    {
+      "name": "G 通道端头下方原地单跳",
+      "x": 1640,
+      "y": 6000.457,
+      "jump": "single",
+      "minRise": 240
+    },
+    {
+      "name": "走到原 G 红圈位置",
+      "x": 2300,
+      "y": 5668.571
+    },
+    {
+      "name": "原 G 红圈位置原地单跳",
+      "x": 2300,
+      "y": 5668.571,
+      "jump": "single",
+      "minRise": 240
+    },
+    {
+      "name": "沿左下至右上的通道走到 1F",
+      "x": 2820,
+      "y": 5568
+    },
+    {
+      "name": "沿同一通道走回 G",
+      "x": 1070,
+      "y": 6272
+    },
+    {
+      "name": "走到 G 坡底选择地面路线",
+      "x": 1180,
+      "y": 6231.771
+    },
+    {
+      "name": "S 离坡后沿地面进入 Cargo",
+      "x": 3380,
+      "y": 6272,
+      "drop": true
+    },
+    {
+      "name": "二段跳登上第一只货箱",
+      "x": 3750,
+      "y": 6016,
+      "jump": true
+    },
+    {
+      "name": "走到货箱右端",
+      "x": 3960,
+      "y": 6016
+    },
+    {
+      "name": "二段跳登上双层箱堆",
+      "x": 4350,
+      "y": 5760,
+      "jump": true
+    },
+    {
+      "name": "返回第一只货箱",
+      "x": 3750,
+      "y": 6016
+    },
+    {
+      "name": "从货箱二段跳越过空隙直接接入 1F",
+      "x": 3150,
+      "y": 5568,
+      "jump": true,
+      "doubleAfter": 650
+    },
+    {
+      "name": "从 1F 向右走出并落回 Cargo 单箱",
+      "x": 3750,
+      "y": 6016
+    },
+    {
+      "name": "再次二段跳回左塔 1F",
+      "x": 3150,
+      "y": 5568,
+      "jump": true,
+      "doubleAfter": 650
+    },
+    {
+      "name": "从 Cargo 走入左塔 1F 到达平台",
+      "x": 2820,
+      "y": 5568
+    },
+    {
+      "name": "走近 1F 楼梯口右缘",
+      "x": 2540,
+      "y": 5568
+    },
+    {
+      "name": "二段跳跨过楼梯口回到 1F 通道起点",
+      "x": 1070,
+      "y": 5568,
+      "jump": true,
+      "doubleAfter": 800
+    },
+    {
+      "name": "走到 1F 通道楼板端头下方",
+      "x": 1640,
+      "y": 5296.457
+    },
+    {
+      "name": "1F 通道端头下方原地单跳",
+      "x": 1640,
+      "y": 5296.457,
+      "jump": "single",
+      "minRise": 240
+    },
+    {
+      "name": "走到原 1F 红圈位置",
+      "x": 2300,
+      "y": 4964.571
+    },
+    {
+      "name": "原 1F 红圈位置原地单跳",
+      "x": 2300,
+      "y": 4964.571,
+      "jump": "single",
+      "minRise": 240
+    },
+    {
+      "name": "A/D 沿同向通道走到 2F",
+      "x": 2820,
+      "y": 4864
+    },
+    {
+      "name": "A/D 沿原通道走回 1F",
+      "x": 1070,
+      "y": 5568
+    },
+    {
+      "name": "走到 1F 坡底选择平层路线",
+      "x": 1180,
+      "y": 5527.771
+    },
+    {
+      "name": "S 离坡后跨回 1F 到达平台",
+      "x": 2820,
+      "y": 5568,
+      "drop": true,
+      "jump": true,
+      "takeoff": 1640,
+      "doubleAfter": 800
+    },
+    {
+      "name": "沿通道走回 G",
+      "x": 1070,
+      "y": 6272
+    },
+    {
+      "name": "走到通道中段测试 S",
+      "x": 1900,
+      "y": 5869.714
+    },
+    {
+      "name": "S 一次下穿至 G",
+      "x": 1900,
+      "y": 6272,
+      "drop": true
+    },
+    {
+      "name": "走回出生点",
+      "x": 2210,
+      "y": 6272
+    }
+  ],
+  "craneFixture": {
+    "reboards": 3,
+    "continuousStandingVerified": false,
+    "last": {
+      "phase": "landed",
+      "progress": 18,
+      "releaseSeconds": 18
+    }
+  },
+  "finished": "2026-09-28T19:12:24.023Z"
+}

@@ -1,0 +1,121 @@
+// Formal-scene skills. Timings other than confirmed damage/duration are tuning defaults.
+export const SKILL_TUNING = Object.freeze({scavenger:{warning:1600,fall:450,recover:1000,cooldown:22000,duration:6000},piercing:{warning:900,gap:300,recover:1000,cooldown:35000,range:4400,width:48}});
+export function beamHitsBody(ray,body,width=48) {
+  // Slab intersection with the player AABB expanded by beam half-width.
+  let lo=0,hi=ray.range;
+  for(const [origin,unit,min,max] of [[ray.x,ray.dx,body.x-width/2,body.right+width/2],[ray.y,ray.dy,body.y-width/2,body.bottom+width/2]]) {
+    if(Math.abs(unit)<1e-9){if(origin<min||origin>max)return false;continue;}
+    const a=(min-origin)/unit,b=(max-origin)/unit;lo=Math.max(lo,Math.min(a,b));hi=Math.min(hi,Math.max(a,b));if(lo>hi)return false;
+  }return true;
+}
+export function surfaceBelow(scene,x,y) {
+  const surfaces=scene.arena.allRects.filter(r=>x>=r[0]&&x<=r[0]+r[2]&&r[1]>=y-8).map(rect=>({rect,y:rect[1]}));
+  for(const ramp of scene.layout.stairs){if(ramp.requiresB&&!scene.facilities?.bDone)continue;const lo=Math.min(ramp.x1,ramp.x2),hi=Math.max(ramp.x1,ramp.x2);if(x<lo||x>hi)continue;const ry=ramp.y1+(ramp.y2-ramp.y1)*(x-ramp.x1)/(ramp.x2-ramp.x1);if(ry>=y-8)surfaces.push({ramp,y:ry});}
+  return surfaces.sort((a,b)=>a.y-b.y)[0]||null;
+}
+export function surfaceSpan(scene,field) {
+  if(field.rect){const r=field.rect;if(!scene.arena.allRects.includes(r))return null;const cx=r[0]+field.offset;return {left:Math.max(r[0],cx-450),right:Math.min(r[0]+r[2],cx+450),y:()=>r[1]};}
+  const r=field.ramp;if(!scene.layout.stairs.includes(r)||(r.requiresB&&!scene.facilities?.bDone))return null;
+  return {left:Math.max(Math.min(r.x1,r.x2),field.x-450),right:Math.min(Math.max(r.x1,r.x2),field.x+450),y:x=>r.y1+(r.y2-r.y1)*(x-r.x1)/(r.x2-r.x1)};
+}
+
+export default class FullPortSkills {
+ constructor(pressure){
+  this.owner=pressure;this.e=pressure.e;this.s=pressure.scene;this.action=null;this.fields=[];this.beams=[];this.samples=[];this.nextSample=0;this.hiddenSince=null;this.serial=0;this.ready={scavenger:6000,piercing:18000};
+  this.warning=this.s.add.graphics().setDepth(54);this.label=this.s.add.text(0,0,'',{fontSize:'25px',color:'#e5faff',stroke:'#102030',strokeThickness:5}).setOrigin(.5,1).setDepth(55).setVisible(false);
+  this.s.events.once('shutdown',()=>this.clear());
+ }
+ spark(x,y,tint=0x99eaff){return this.s.add.sprite(x,y,'pathbreaker_energy',0).setDepth(53).setScale(.8).setTint(tint).play('pathbreaker_arc_loop');}
+ traceMovement(){
+  const now=this.e.clock,p=this.s.player.body;
+  if(now>=this.nextSample){this.samples.push({at:now,x:p.center.x,y:p.center.y});this.nextSample=now+200;while(this.samples.length>1&&this.samples[1].at<now-8000)this.samples.shift();}
+  if(this.owner.clearLine(this.s.boss.body.center,p.center))this.hiddenSince=null;else this.hiddenSince??=now;
+ }
+ stationary(){const points=this.samples;if(points.length<2||this.e.clock-points[0].at<7800)return false;let distance=0;for(let i=1;i<points.length;i++)distance+=Math.hypot(points[i].x-points[i-1].x,points[i].y-points[i-1].y);return distance<400;}
+ choose(){
+  const e=this.e;if(!e.canBossAttack())return null;
+  const penetrating=this.s.facilities.turrets.some(t=>t.model.owner==='boss'||t.model.state==='linking')||this.s.facilities.beams.length;
+  if(e.clock>=this.ready.piercing&&!penetrating&&(this.stationary()||(this.hiddenSince!==null&&e.clock-this.hiddenSince>=6000)))return 'piercing';
+  if(e.clock>=this.ready.scavenger&&!this.fields.length)return 'scavenger';
+  return null;
+ }
+ start(kind){
+  if(!Object.hasOwn(this.ready,kind)||this.action||!this.e.canBossAttack())return false;
+  if(kind==='scavenger'&&this.fields.length)return false;
+  const e=this.e,b=this.s.boss.body,p=this.s.player.body;
+  const a=this.action={kind,id:`${kind}-${++this.serial}`,at:e.clock,stage:'warning',shots:0,x:p.center.x,y:p.bottom};
+  this.ready[kind]=e.clock+SKILL_TUNING[kind].cooldown;
+  b.setVelocity(0,0);this.s.bossTraversal.fx.clear();this.s.boss.play('boss_attack_anim',true);
+  if(kind==='piercing')this.lockRay(a);
+  else {a.flare=this.spark(b.center.x,b.top,0xffb36b);a.surface=surfaceBelow(this.s,a.x,p.bottom-8);a.y=a.surface?.y??p.bottom;}
+  e.log('skill-warning',{attack:kind,castId:a.id,x:a.x,y:a.y});e.sound('destruction_charge_clean');
+  e.say(kind==='scavenger'?'清道夫：落点已锁定；电面持续 6 秒，跳跃或 Dash 穿过。':'穿刺强光：射线已锁定；离开预警线，不能格挡。');return true;
+ }
+ lockRay(a){
+  const b=this.s.boss.body.center,p=this.s.player.body.center,angle=Math.atan2(p.y-b.y,p.x-b.x);
+  a.ray={x:b.x,y:b.y,dx:Math.cos(angle),dy:Math.sin(angle),range:SKILL_TUNING.piercing.range};a.lockAt=this.e.clock;a.stage='warning';
+  this.e.log('piercing-lock',{castId:a.id,index:a.shots,ray:{...a.ray}});
+ }
+ tick(){
+  if(this.s.inspection||this.e.result)return;
+  this.traceMovement();const now=this.e.clock,p=this.s.player.body;
+  for(const field of [...this.fields]){
+   const span=surfaceSpan(this.s,field);
+   if(!span){field.sprites.forEach(s=>s.destroy());this.fields.splice(this.fields.indexOf(field),1);this.e.damage.clearCast(field.id);this.e.log('scavenger-surface-ended',{castId:field.id,reason:'removed'});continue;}
+   field.sprites.forEach((s,i)=>{const x=span.left+(span.right-span.left)*i/Math.max(1,field.sprites.length-1);s.setPosition(x,span.y(x)-20).setAlpha(.6+.3*Math.sin(now*.012+i));});
+   while(now>=field.nextTick&&field.nextTick<=field.until){field.nextTick+=250;const on=p.right>=span.left&&p.left<=span.right&&Math.abs(p.bottom-span.y(p.center.x))<=22&&p.velocity.y>=-20;
+    if(on&&!this.s.playerController.directionalDash.isDashing&&!this.s.playerController.blinkAbility.isBlinking)this.e.hurt('清道夫电面',{amount:12.5,castId:field.id,cap:450,dot:true});}
+   if(now>=field.until){field.sprites.forEach(s=>s.destroy());this.fields.splice(this.fields.indexOf(field),1);this.e.damage.clearCast(field.id);this.e.log('scavenger-surface-ended',{castId:field.id,reason:'expired'});}
+  }
+  for(const beam of [...this.beams])if(now>=beam.until){beam.sprites.forEach(s=>s.destroy());this.beams.splice(this.beams.indexOf(beam),1);}
+  if(this.action?.stage==='falling'&&now<this.e.stunUntil)this.update();
+ }
+ update(){
+  const a=this.action;if(!a)return false;const e=this.e,s=this.s,now=e.clock,t=SKILL_TUNING[a.kind];
+  // A falling discharge is already released and must reach the surface even offscreen.
+  if(!e.canBossAttack()&&a.stage!=='falling'){this.cancel('outside-view');return false;}
+  s.boss.setVelocity(0,0);s.bossTraversal.fx.clear();this.warning.clear();this.label.setVisible(true);
+  const b=s.boss.body;this.label.setPosition(b.center.x,b.top-45).setText(a.kind==='scavenger'?'清道夫 · '+a.stage:'穿刺强光 · '+(a.shots+1)+'/3');
+  if(a.kind==='scavenger'){
+   if(a.stage==='warning'){
+    a.flare.setPosition(b.center.x,b.top-Math.min(300,(now-a.at)*.25));this.warning.lineStyle(4,0xffbd73,.9).strokeEllipse(a.x,a.y,300,45);
+    if(now-a.at>=t.warning){a.stage='falling';a.releasedAt=now;a.fallTop=a.y-650;a.flare.setTint(0xa0eaff);e.log('scavenger-released',{castId:a.id,x:a.x,y:a.y});}
+   }else if(a.stage==='falling'){
+    a.flare.setPosition(a.x,a.fallTop+650*Math.min(1,(now-a.releasedAt)/t.fall));
+    if(now-a.releasedAt>=t.fall){
+     // Resolve first live surface along the falling ray, not a stale crate position.
+     const surface=surfaceBelow(s,a.x,a.fallTop);
+     a.flare.destroy();a.flare=null;
+     if(surface){
+      const field={...surface,id:a.id,x:a.x,offset:surface.rect?a.x-surface.rect[0]:0,until:now+t.duration,nextTick:now+250,sprites:[]};
+      const span=surfaceSpan(s,field);for(let x=span.left;x<=span.right;x+=64)field.sprites.push(this.spark(x,span.y(x)-20));this.fields.push(field);
+      const p=s.player.body;if(p.right>=a.x-150&&p.left<=a.x+150&&p.bottom>=surface.y-90&&p.top<=surface.y+12&&!s.playerController.blinkAbility.isBlinking)e.hurt('清道夫冲击',{amount:150,castId:a.id,cap:450});
+      e.log('scavenger-impact',{castId:a.id,x:a.x,y:surface.y,duration:t.duration});
+     }else{e.damage.clearCast(a.id);e.log('scavenger-miss',{castId:a.id});}
+     a.stage='recover';a.recoverAt=now;
+    }
+   }else if(now-a.recoverAt>=t.recover)this.finish();
+  }else{
+   if(a.stage==='warning'){
+    const r=a.ray;this.warning.lineStyle(4,0xff557b,.8).lineBetween(r.x,r.y,r.x+r.dx*r.range,r.y+r.dy*r.range);
+    if(now-a.lockAt>=t.warning){
+     const sprites=[];for(let d=0;d<r.range;d+=56)sprites.push(this.spark(r.x+r.dx*d,r.y+r.dy*d,0xffa5e5).setRotation(Math.atan2(r.dy,r.dx)));
+     this.beams.push({sprites,until:now+180});
+     if(beamHitsBody(r,s.player.body,t.width)&&!s.playerController.blinkAbility.isBlinking)e.hurt('穿刺强光',{amount:180,castId:a.id,cap:540});
+     e.log('piercing-fired',{castId:a.id,index:a.shots,ray:{...r}});e.sound('destruction_fire_clean');a.shots++;a.stage=a.shots<3?'gap':'recover';a.recoverAt=now;
+    }
+   }else if(a.stage==='gap'&&now-a.recoverAt>=t.gap)this.lockRay(a);
+   else if(a.stage==='recover'&&now-a.recoverAt>=t.recover)this.finish();
+  }
+  return true;
+ }
+ finish(){const a=this.action;if(!a)return;this.e.log('skill-ended',{attack:a.kind,castId:a.id});if(a.kind==='piercing')this.e.damage.clearCast(a.id);this.action=null;this.warning.clear();this.label.setVisible(false);this.s.boss.play('blue_idle_anim',true);this.e.nextAttack=this.e.clock+9000;}
+ cancel(reason){
+  const a=this.action;
+  if(a?.stage==='falling'&&reason!=='inspection'&&reason!=='encounter ended'){this.e.log('skill-release-retained',{attack:a.kind,castId:a.id,reason});return;}
+  if(a){a.flare?.destroy();if(!this.fields.some(f=>f.id===a.id))this.e.damage.clearCast(a.id);this.e.log('skill-cancelled',{attack:a.kind,castId:a.id,reason});}
+  this.action=null;this.warning.clear();this.label.setVisible(false);this.e.nextAttack=Math.max(this.e.nextAttack,this.e.clock+1200);
+  if(reason==='inspection'||reason==='encounter ended')this.clear();
+ }
+ clear(){this.action?.flare?.destroy();this.action=null;for(const f of this.fields){f.sprites.forEach(s=>s.destroy());this.e.damage?.clearCast(f.id);}for(const b of this.beams)b.sprites.forEach(s=>s.destroy());this.fields=[];this.beams=[];this.warning.clear();this.label.setVisible(false);}
+}
