@@ -53,3 +53,5 @@ node tools/acceptance_boss.cjs
 - `boss-skills/route-regression.json`：既有路线和机关回归结果。
 
 以上为开发自测证据，状态仍为已实现待验收，未标记用户已通过。
+
+正式目录合入后复验：在 C:\Morningstar_Port 当前地图上重新运行 Boss 浏览器验收，9步骤全部PASS（2026-09-28T19-14-56-161Z）。报告为 boss-skills/integrated-result.json；两张实机PNG已更新为此次组合运行的截图。地图美术及共享设计文档的其他未提交工作保留。
