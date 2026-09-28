@@ -111,10 +111,12 @@ window.__acceptance = {
   });
   await step('combat-toggle',async()=>{await page.locator('[data-combat]').click();await frames();assert.equal((await read()).inspection,false);await page.locator('[data-combat]').click();assert.equal((await read()).inspection,true);});
   await step('fixture-crane-release',async()=>{
-   await page.getByRole('button',{name:'巡览：吊爪 C1',exact:true}).click();await frames(5);
    const before=await page.evaluate(()=>window.__acceptance.scene().crateSprites.length);
    await page.keyboard.down('e');
-   try{await wait(()=>window.__acceptance.scene().facilities.cranes[0].phase==='landed',null,35000);}finally{await page.keyboard.up('e');}
+   // Spawn above the moving one-way surface so physics establishes a landing.
+   // Placing exactly on its previous-frame Y can miss collision as the claw rises.
+   await page.evaluate(()=>{const s=window.__acceptance.scene(),c=s.facilities.cranes[0];s.place(s.player,c.x+272,c.cy-50);});
+   try{await wait(()=>window.__acceptance.scene().facilities.cranes[0].progress>0,null,5000);await wait(()=>window.__acceptance.scene().facilities.cranes[0].phase==='landed',null,35000);}finally{await page.keyboard.up('e');}
    assert.equal(await page.evaluate(()=>window.__acceptance.scene().crateSprites.length),before+1);
   });
   await step('restart-clears-state',async()=>{await tap('r');await wait(()=>{const s=window.__acceptance.read();return s.ready&&!s.a&&!s.b&&!s.g&&Math.abs(s.x-2210)<5;});});
