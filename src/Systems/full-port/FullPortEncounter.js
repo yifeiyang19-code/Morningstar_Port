@@ -47,10 +47,11 @@ export default class FullPortEncounter {
    if(Phaser.Input.Keyboard.JustDown(this.keyE))this.dropCargo();
    if(Phaser.Input.Keyboard.JustDown(this.keyF)&&this.clock>=this.parryReady&&!this.parryPending){this.parryStart=this.clock-50;this.parryUntil=this.clock+170;this.parryReady=this.parryUntil;this.parryPending=true;}
    this.pressure.skills.tick();
+   this.pressure.support.tick(delta);
    if(this.result)return;
    if(this.scene.inspection){this.scene.boss.setVelocity(0,0);this.scene.bossTraversal.cue.setText('巡览 · Boss 待机');}
    else if(this.clock<this.stunUntil)this.scene.boss.setVelocity(0,0);
-   else if(this.pressure.skills.action)this.pressure.update(delta);
+   else if(this.pressure.skills.action||this.pressure.support.action||this.pressure.support.bombs.length||this.pressure.support.bullets.length)this.pressure.update(delta);
    else if(!this.scene.facilities?.updateBoss(delta)&&!this.pressure.update(delta))this.scene.bossTraversal.update(delta);
    CargoEncounter.prototype.presentPlayerAction.call(this);CargoEncounter.prototype.drawParryFeedback.call(this);
  }

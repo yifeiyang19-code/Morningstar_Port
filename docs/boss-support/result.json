@@ -1,0 +1,7102 @@
+{
+  "status": "PASS",
+  "started": "2026-09-28T19:28:52.564Z",
+  "steps": [
+    {
+      "name": "boot-support-assets",
+      "status": "PASS",
+      "ms": 942,
+      "state": {
+        "ready": true,
+        "frame": 42,
+        "clock": 149.8400000000001,
+        "x": 2210,
+        "y": 6272,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": true,
+        "hp": 2000,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": []
+      }
+    },
+    {
+      "name": "natural-drone-warning",
+      "status": "PASS",
+      "ms": 43562,
+      "state": {
+        "ready": true,
+        "frame": 2655,
+        "clock": 43691.463333333406,
+        "x": 2210,
+        "y": 6272,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": false,
+        "hp": 1484.6466999999864,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": [
+          {
+            "at": 6013,
+            "kind": "skill-warning",
+            "attack": "scavenger",
+            "castId": "scavenger-1",
+            "x": 2210,
+            "y": 6272,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 7630,
+            "kind": "scavenger-released",
+            "castId": "scavenger-1",
+            "x": 2210,
+            "y": 6272,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 8096,
+            "kind": "scavenger-impact",
+            "castId": "scavenger-1",
+            "x": 2210,
+            "y": 5713.828571428571,
+            "duration": 6000,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 9113,
+            "kind": "skill-ended",
+            "attack": "scavenger",
+            "castId": "scavenger-1",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 14112,
+            "kind": "scavenger-surface-ended",
+            "castId": "scavenger-1",
+            "reason": "expired",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 18128,
+            "kind": "piercing-lock",
+            "castId": "piercing-2",
+            "index": 0,
+            "ray": {
+              "x": 2435.1950862909603,
+              "y": 6149.920614351876,
+              "dx": -0.9326975787162759,
+              "dy": 0.3606594330622676,
+              "range": 4400
+            },
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 18128,
+            "kind": "skill-warning",
+            "attack": "piercing",
+            "castId": "piercing-2",
+            "x": 2210,
+            "y": 6272,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 19045,
+            "kind": "player-hit",
+            "source": "穿刺强光",
+            "amount": 180,
+            "hp": 1820,
+            "castId": "piercing-2",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 19045,
+            "kind": "piercing-fired",
+            "castId": "piercing-2",
+            "index": 0,
+            "ray": {
+              "x": 2435.1950862909603,
+              "y": 6149.920614351876,
+              "dx": -0.9326975787162759,
+              "dy": 0.3606594330622676,
+              "range": 4400
+            },
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 19361,
+            "kind": "piercing-lock",
+            "castId": "piercing-2",
+            "index": 1,
+            "ray": {
+              "x": 2435.1950862909603,
+              "y": 6149.920614351876,
+              "dx": -0.9326975787162759,
+              "dy": 0.3606594330622676,
+              "range": 4400
+            },
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 20278,
+            "kind": "player-hit",
+            "source": "穿刺强光",
+            "amount": 180,
+            "hp": 1641.2331999999992,
+            "castId": "piercing-2",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 20278,
+            "kind": "piercing-fired",
+            "castId": "piercing-2",
+            "index": 1,
+            "ray": {
+              "x": 2435.1950862909603,
+              "y": 6149.920614351876,
+              "dx": -0.9326975787162759,
+              "dy": 0.3606594330622676,
+              "range": 4400
+            },
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 20595,
+            "kind": "piercing-lock",
+            "castId": "piercing-2",
+            "index": 2,
+            "ray": {
+              "x": 2435.1950862909603,
+              "y": 6149.920614351876,
+              "dx": -0.9326975787162759,
+              "dy": 0.3606594330622676,
+              "range": 4400
+            },
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 21511,
+            "kind": "player-hit",
+            "source": "穿刺强光",
+            "amount": 180,
+            "hp": 1462.4662699999988,
+            "castId": "piercing-2",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 21511,
+            "kind": "piercing-fired",
+            "castId": "piercing-2",
+            "index": 2,
+            "ray": {
+              "x": 2435.1950862909603,
+              "y": 6149.920614351876,
+              "dx": -0.9326975787162759,
+              "dy": 0.3606594330622676,
+              "range": 4400
+            },
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 22528,
+            "kind": "skill-ended",
+            "attack": "piercing",
+            "castId": "piercing-2",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 31543,
+            "kind": "skill-warning",
+            "attack": "scavenger",
+            "castId": "scavenger-3",
+            "x": 2210,
+            "y": 6272,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 33160,
+            "kind": "scavenger-released",
+            "castId": "scavenger-3",
+            "x": 2210,
+            "y": 6272,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 33626,
+            "kind": "scavenger-impact",
+            "castId": "scavenger-3",
+            "x": 2210,
+            "y": 5713.828571428571,
+            "duration": 6000,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 34643,
+            "kind": "skill-ended",
+            "attack": "scavenger",
+            "castId": "scavenger-3",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 39642,
+            "kind": "scavenger-surface-ended",
+            "castId": "scavenger-3",
+            "reason": "expired",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 43658,
+            "kind": "support-warning",
+            "attack": "drones",
+            "castId": "support-drones-1",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 43658,
+            "kind": "drone-lock",
+            "castId": "support-drones-1",
+            "index": 0,
+            "x": 2210,
+            "y": 6272,
+            "releaseAt": 44898.1633333334,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "drone-real-jump-and-fixed-locks",
+      "status": "PASS",
+      "ms": 5294,
+      "state": {
+        "ready": true,
+        "frame": 2973,
+        "clock": 48990.77333333342,
+        "x": 2457.000000000006,
+        "y": 6272,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": false,
+        "hp": 1009.9460099999835,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": [
+          {
+            "at": 43658,
+            "kind": "drone-lock",
+            "castId": "support-drones-1",
+            "index": 0,
+            "x": 2210,
+            "y": 6272,
+            "releaseAt": 44898.1633333334,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 44141,
+            "kind": "drone-lock",
+            "castId": "support-drones-1",
+            "index": 1,
+            "x": 2030,
+            "y": 6272,
+            "releaseAt": 45381.43333333341,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 44625,
+            "kind": "drone-lock",
+            "castId": "support-drones-1",
+            "index": 2,
+            "x": 2390,
+            "y": 6272,
+            "releaseAt": 45864.67333333343,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 44908,
+            "kind": "bomb-released",
+            "castId": "support-drones-1",
+            "index": 0,
+            "x": 2210,
+            "y": 6272,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 45108,
+            "kind": "drone-lock",
+            "castId": "support-drones-1",
+            "index": 3,
+            "x": 1916.3333333333335,
+            "y": 6272,
+            "releaseAt": 46347.87333333344,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 45391,
+            "kind": "bomb-released",
+            "castId": "support-drones-1",
+            "index": 1,
+            "x": 2030,
+            "y": 6272,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 45575,
+            "kind": "bomb-exploded",
+            "castId": "support-drones-1",
+            "index": 0,
+            "x": 2210,
+            "y": 6272,
+            "blocked": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 45591,
+            "kind": "drone-lock",
+            "castId": "support-drones-1",
+            "index": 4,
+            "x": 2700.0000000000045,
+            "y": 6272,
+            "releaseAt": 46831.19333333344,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 45874,
+            "kind": "bomb-released",
+            "castId": "support-drones-1",
+            "index": 2,
+            "x": 2390,
+            "y": 6272,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 46058,
+            "kind": "bomb-exploded",
+            "castId": "support-drones-1",
+            "index": 1,
+            "x": 2030,
+            "y": 6272,
+            "blocked": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 46074,
+            "kind": "drone-lock",
+            "castId": "support-drones-1",
+            "index": 5,
+            "x": 2457.000000000006,
+            "y": 6272,
+            "releaseAt": 47314.48333333345,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 46358,
+            "kind": "bomb-released",
+            "castId": "support-drones-1",
+            "index": 3,
+            "x": 1916.3333333333335,
+            "y": 6272,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 46524,
+            "kind": "player-hit",
+            "source": "无人机爆破",
+            "amount": 120,
+            "hp": 1367.4797099999846,
+            "castId": "support-drones-1",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 46524,
+            "kind": "bomb-exploded",
+            "castId": "support-drones-1",
+            "index": 2,
+            "x": 2390,
+            "y": 6272,
+            "blocked": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 46558,
+            "kind": "drone-lock",
+            "castId": "support-drones-1",
+            "index": 6,
+            "x": 2337.000000000006,
+            "y": 6272,
+            "releaseAt": 47797.77333333345,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 46841,
+            "kind": "bomb-released",
+            "castId": "support-drones-1",
+            "index": 4,
+            "x": 2700.0000000000045,
+            "y": 6272,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 47024,
+            "kind": "bomb-exploded",
+            "castId": "support-drones-1",
+            "index": 3,
+            "x": 1916.3333333333335,
+            "y": 6272,
+            "blocked": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 47041,
+            "kind": "drone-lock",
+            "castId": "support-drones-1",
+            "index": 7,
+            "x": 2577.000000000006,
+            "y": 6272,
+            "releaseAt": 48281.01333333344,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 47324,
+            "kind": "bomb-released",
+            "castId": "support-drones-1",
+            "index": 5,
+            "x": 2457.000000000006,
+            "y": 6272,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 47508,
+            "kind": "bomb-exploded",
+            "castId": "support-drones-1",
+            "index": 4,
+            "x": 2700.0000000000045,
+            "y": 6272,
+            "blocked": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 47808,
+            "kind": "bomb-released",
+            "castId": "support-drones-1",
+            "index": 6,
+            "x": 2337.000000000006,
+            "y": 6272,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 47991,
+            "kind": "player-hit",
+            "source": "无人机爆破",
+            "amount": 120,
+            "hp": 1248.9461199999841,
+            "castId": "support-drones-1",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 47991,
+            "kind": "bomb-exploded",
+            "castId": "support-drones-1",
+            "index": 5,
+            "x": 2457.000000000006,
+            "y": 6272,
+            "blocked": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 48291,
+            "kind": "bomb-released",
+            "castId": "support-drones-1",
+            "index": 7,
+            "x": 2577.000000000006,
+            "y": 6272,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 48474,
+            "kind": "player-hit",
+            "source": "无人机爆破",
+            "amount": 120,
+            "hp": 1129.4294099999838,
+            "castId": "support-drones-1",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 48474,
+            "kind": "bomb-exploded",
+            "castId": "support-drones-1",
+            "index": 6,
+            "x": 2337.000000000006,
+            "y": 6272,
+            "blocked": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 48957,
+            "kind": "player-hit",
+            "source": "无人机爆破",
+            "amount": 120,
+            "hp": 1009.9126899999835,
+            "castId": "support-drones-1",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 48957,
+            "kind": "bomb-exploded",
+            "castId": "support-drones-1",
+            "index": 7,
+            "x": 2577.000000000006,
+            "y": 6272,
+            "blocked": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 48957,
+            "kind": "support-ended",
+            "attack": "drones",
+            "castId": "support-drones-1",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 48957,
+            "kind": "support-cancelled",
+            "attack": "drones",
+            "castId": "support-drones-1",
+            "reason": "complete",
+            "released": 0,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "fixture-suppression-rise-and-scan",
+      "status": "PASS",
+      "ms": 2581,
+      "state": {
+        "ready": true,
+        "frame": 3127,
+        "clock": 51557.083333333474,
+        "x": 2210,
+        "y": 6272,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": false,
+        "hp": 1012.5123199999828,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": [
+          {
+            "at": 44625,
+            "kind": "drone-lock",
+            "castId": "support-drones-1",
+            "index": 2,
+            "x": 2390,
+            "y": 6272,
+            "releaseAt": 45864.67333333343,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 44908,
+            "kind": "bomb-released",
+            "castId": "support-drones-1",
+            "index": 0,
+            "x": 2210,
+            "y": 6272,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 45108,
+            "kind": "drone-lock",
+            "castId": "support-drones-1",
+            "index": 3,
+            "x": 1916.3333333333335,
+            "y": 6272,
+            "releaseAt": 46347.87333333344,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 45391,
+            "kind": "bomb-released",
+            "castId": "support-drones-1",
+            "index": 1,
+            "x": 2030,
+            "y": 6272,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 45575,
+            "kind": "bomb-exploded",
+            "castId": "support-drones-1",
+            "index": 0,
+            "x": 2210,
+            "y": 6272,
+            "blocked": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 45591,
+            "kind": "drone-lock",
+            "castId": "support-drones-1",
+            "index": 4,
+            "x": 2700.0000000000045,
+            "y": 6272,
+            "releaseAt": 46831.19333333344,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 45874,
+            "kind": "bomb-released",
+            "castId": "support-drones-1",
+            "index": 2,
+            "x": 2390,
+            "y": 6272,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 46058,
+            "kind": "bomb-exploded",
+            "castId": "support-drones-1",
+            "index": 1,
+            "x": 2030,
+            "y": 6272,
+            "blocked": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 46074,
+            "kind": "drone-lock",
+            "castId": "support-drones-1",
+            "index": 5,
+            "x": 2457.000000000006,
+            "y": 6272,
+            "releaseAt": 47314.48333333345,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 46358,
+            "kind": "bomb-released",
+            "castId": "support-drones-1",
+            "index": 3,
+            "x": 1916.3333333333335,
+            "y": 6272,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 46524,
+            "kind": "player-hit",
+            "source": "无人机爆破",
+            "amount": 120,
+            "hp": 1367.4797099999846,
+            "castId": "support-drones-1",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 46524,
+            "kind": "bomb-exploded",
+            "castId": "support-drones-1",
+            "index": 2,
+            "x": 2390,
+            "y": 6272,
+            "blocked": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 46558,
+            "kind": "drone-lock",
+            "castId": "support-drones-1",
+            "index": 6,
+            "x": 2337.000000000006,
+            "y": 6272,
+            "releaseAt": 47797.77333333345,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 46841,
+            "kind": "bomb-released",
+            "castId": "support-drones-1",
+            "index": 4,
+            "x": 2700.0000000000045,
+            "y": 6272,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 47024,
+            "kind": "bomb-exploded",
+            "castId": "support-drones-1",
+            "index": 3,
+            "x": 1916.3333333333335,
+            "y": 6272,
+            "blocked": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 47041,
+            "kind": "drone-lock",
+            "castId": "support-drones-1",
+            "index": 7,
+            "x": 2577.000000000006,
+            "y": 6272,
+            "releaseAt": 48281.01333333344,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 47324,
+            "kind": "bomb-released",
+            "castId": "support-drones-1",
+            "index": 5,
+            "x": 2457.000000000006,
+            "y": 6272,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 47508,
+            "kind": "bomb-exploded",
+            "castId": "support-drones-1",
+            "index": 4,
+            "x": 2700.0000000000045,
+            "y": 6272,
+            "blocked": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 47808,
+            "kind": "bomb-released",
+            "castId": "support-drones-1",
+            "index": 6,
+            "x": 2337.000000000006,
+            "y": 6272,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 47991,
+            "kind": "player-hit",
+            "source": "无人机爆破",
+            "amount": 120,
+            "hp": 1248.9461199999841,
+            "castId": "support-drones-1",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 47991,
+            "kind": "bomb-exploded",
+            "castId": "support-drones-1",
+            "index": 5,
+            "x": 2457.000000000006,
+            "y": 6272,
+            "blocked": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 48291,
+            "kind": "bomb-released",
+            "castId": "support-drones-1",
+            "index": 7,
+            "x": 2577.000000000006,
+            "y": 6272,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 48474,
+            "kind": "player-hit",
+            "source": "无人机爆破",
+            "amount": 120,
+            "hp": 1129.4294099999838,
+            "castId": "support-drones-1",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 48474,
+            "kind": "bomb-exploded",
+            "castId": "support-drones-1",
+            "index": 6,
+            "x": 2337.000000000006,
+            "y": 6272,
+            "blocked": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 48957,
+            "kind": "player-hit",
+            "source": "无人机爆破",
+            "amount": 120,
+            "hp": 1009.9126899999835,
+            "castId": "support-drones-1",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 48957,
+            "kind": "bomb-exploded",
+            "castId": "support-drones-1",
+            "index": 7,
+            "x": 2577.000000000006,
+            "y": 6272,
+            "blocked": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 48957,
+            "kind": "support-ended",
+            "attack": "drones",
+            "castId": "support-drones-1",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 48957,
+            "kind": "support-cancelled",
+            "attack": "drones",
+            "castId": "support-drones-1",
+            "reason": "complete",
+            "released": 0,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 49624,
+            "kind": "support-warning",
+            "attack": "suppression",
+            "castId": "support-suppression-2",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 51557,
+            "kind": "suppression-scan",
+            "castId": "support-suppression-2",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "suppression-fire-real-dodge",
+      "status": "PASS",
+      "ms": 5690,
+      "state": {
+        "ready": true,
+        "frame": 3469,
+        "clock": 57256.39333333347,
+        "x": 1981.9999999999977,
+        "y": 6272,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": false,
+        "hp": 518.2116299999813,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": [
+          {
+            "at": 55357,
+            "kind": "player-hit",
+            "source": "火力压制",
+            "amount": 25,
+            "hp": 741.3118499999816,
+            "castId": "support-suppression-2",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 55407,
+            "kind": "bullet-fired",
+            "castId": "support-suppression-2",
+            "index": 29,
+            "target": {
+              "x": 1981.9999999999977,
+              "y": 6237
+            },
+            "lastKnown": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 55457,
+            "kind": "player-hit",
+            "source": "火力压制",
+            "amount": 25,
+            "hp": 716.4118299999816,
+            "castId": "support-suppression-2",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 55507,
+            "kind": "bullet-fired",
+            "castId": "support-suppression-2",
+            "index": 30,
+            "target": {
+              "x": 1981.9999999999977,
+              "y": 6237
+            },
+            "lastKnown": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 55557,
+            "kind": "player-hit",
+            "source": "火力压制",
+            "amount": 25,
+            "hp": 691.5117799999816,
+            "castId": "support-suppression-2",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 55607,
+            "kind": "bullet-fired",
+            "castId": "support-suppression-2",
+            "index": 31,
+            "target": {
+              "x": 1981.9999999999977,
+              "y": 6237
+            },
+            "lastKnown": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 55657,
+            "kind": "player-hit",
+            "source": "火力压制",
+            "amount": 25,
+            "hp": 666.6118299999814,
+            "castId": "support-suppression-2",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 55707,
+            "kind": "bullet-fired",
+            "castId": "support-suppression-2",
+            "index": 32,
+            "target": {
+              "x": 1981.9999999999977,
+              "y": 6237
+            },
+            "lastKnown": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 55757,
+            "kind": "player-hit",
+            "source": "火力压制",
+            "amount": 25,
+            "hp": 641.7117699999815,
+            "castId": "support-suppression-2",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 55807,
+            "kind": "bullet-fired",
+            "castId": "support-suppression-2",
+            "index": 33,
+            "target": {
+              "x": 1981.9999999999977,
+              "y": 6237
+            },
+            "lastKnown": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 55857,
+            "kind": "player-hit",
+            "source": "火力压制",
+            "amount": 25,
+            "hp": 616.8117799999815,
+            "castId": "support-suppression-2",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 55907,
+            "kind": "bullet-fired",
+            "castId": "support-suppression-2",
+            "index": 34,
+            "target": {
+              "x": 1981.9999999999977,
+              "y": 6237
+            },
+            "lastKnown": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 55957,
+            "kind": "player-hit",
+            "source": "火力压制",
+            "amount": 25,
+            "hp": 591.9118199999814,
+            "castId": "support-suppression-2",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 56007,
+            "kind": "bullet-fired",
+            "castId": "support-suppression-2",
+            "index": 35,
+            "target": {
+              "x": 1981.9999999999977,
+              "y": 6237
+            },
+            "lastKnown": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 56057,
+            "kind": "player-hit",
+            "source": "火力压制",
+            "amount": 25,
+            "hp": 567.0117699999814,
+            "castId": "support-suppression-2",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 56107,
+            "kind": "bullet-fired",
+            "castId": "support-suppression-2",
+            "index": 36,
+            "target": {
+              "x": 1981.9999999999977,
+              "y": 6237
+            },
+            "lastKnown": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 56157,
+            "kind": "player-hit",
+            "source": "火力压制",
+            "amount": 25,
+            "hp": 542.1117899999815,
+            "castId": "support-suppression-2",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 56207,
+            "kind": "bullet-fired",
+            "castId": "support-suppression-2",
+            "index": 37,
+            "target": {
+              "x": 1981.9999999999977,
+              "y": 6237
+            },
+            "lastKnown": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 56257,
+            "kind": "player-hit",
+            "source": "火力压制",
+            "amount": 25,
+            "hp": 517.2117899999816,
+            "castId": "support-suppression-2",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 56307,
+            "kind": "bullet-fired",
+            "castId": "support-suppression-2",
+            "index": 38,
+            "target": {
+              "x": 1981.9999999999977,
+              "y": 6237
+            },
+            "lastKnown": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 56406,
+            "kind": "bullet-fired",
+            "castId": "support-suppression-2",
+            "index": 39,
+            "target": {
+              "x": 1981.9999999999977,
+              "y": 6237
+            },
+            "lastKnown": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 56506,
+            "kind": "bullet-fired",
+            "castId": "support-suppression-2",
+            "index": 40,
+            "target": {
+              "x": 1981.9999999999977,
+              "y": 6237
+            },
+            "lastKnown": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 56606,
+            "kind": "bullet-fired",
+            "castId": "support-suppression-2",
+            "index": 41,
+            "target": {
+              "x": 1981.9999999999977,
+              "y": 6237
+            },
+            "lastKnown": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 56706,
+            "kind": "bullet-fired",
+            "castId": "support-suppression-2",
+            "index": 42,
+            "target": {
+              "x": 1981.9999999999977,
+              "y": 6237
+            },
+            "lastKnown": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 56806,
+            "kind": "bullet-fired",
+            "castId": "support-suppression-2",
+            "index": 43,
+            "target": {
+              "x": 1981.9999999999977,
+              "y": 6237
+            },
+            "lastKnown": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 56906,
+            "kind": "bullet-fired",
+            "castId": "support-suppression-2",
+            "index": 44,
+            "target": {
+              "x": 1981.9999999999977,
+              "y": 6237
+            },
+            "lastKnown": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 57006,
+            "kind": "bullet-fired",
+            "castId": "support-suppression-2",
+            "index": 45,
+            "target": {
+              "x": 1981.9999999999977,
+              "y": 6237
+            },
+            "lastKnown": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 57106,
+            "kind": "bullet-fired",
+            "castId": "support-suppression-2",
+            "index": 46,
+            "target": {
+              "x": 1981.9999999999977,
+              "y": 6237
+            },
+            "lastKnown": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 57140,
+            "kind": "support-ended",
+            "attack": "suppression",
+            "castId": "support-suppression-2",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 57140,
+            "kind": "support-cancelled",
+            "attack": "suppression",
+            "castId": "support-suppression-2",
+            "reason": "complete",
+            "released": 8,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "fixture-offscreen-stops-new-fire",
+      "status": "PASS",
+      "ms": 1159,
+      "state": {
+        "ready": true,
+        "frame": 3516,
+        "clock": 58059.523333333476,
+        "x": 30000,
+        "y": 6272,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": false,
+        "hp": 519.0147599999812,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": [
+          {
+            "at": 55457,
+            "kind": "player-hit",
+            "source": "火力压制",
+            "amount": 25,
+            "hp": 716.4118299999816,
+            "castId": "support-suppression-2",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 55507,
+            "kind": "bullet-fired",
+            "castId": "support-suppression-2",
+            "index": 30,
+            "target": {
+              "x": 1981.9999999999977,
+              "y": 6237
+            },
+            "lastKnown": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 55557,
+            "kind": "player-hit",
+            "source": "火力压制",
+            "amount": 25,
+            "hp": 691.5117799999816,
+            "castId": "support-suppression-2",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 55607,
+            "kind": "bullet-fired",
+            "castId": "support-suppression-2",
+            "index": 31,
+            "target": {
+              "x": 1981.9999999999977,
+              "y": 6237
+            },
+            "lastKnown": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 55657,
+            "kind": "player-hit",
+            "source": "火力压制",
+            "amount": 25,
+            "hp": 666.6118299999814,
+            "castId": "support-suppression-2",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 55707,
+            "kind": "bullet-fired",
+            "castId": "support-suppression-2",
+            "index": 32,
+            "target": {
+              "x": 1981.9999999999977,
+              "y": 6237
+            },
+            "lastKnown": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 55757,
+            "kind": "player-hit",
+            "source": "火力压制",
+            "amount": 25,
+            "hp": 641.7117699999815,
+            "castId": "support-suppression-2",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 55807,
+            "kind": "bullet-fired",
+            "castId": "support-suppression-2",
+            "index": 33,
+            "target": {
+              "x": 1981.9999999999977,
+              "y": 6237
+            },
+            "lastKnown": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 55857,
+            "kind": "player-hit",
+            "source": "火力压制",
+            "amount": 25,
+            "hp": 616.8117799999815,
+            "castId": "support-suppression-2",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 55907,
+            "kind": "bullet-fired",
+            "castId": "support-suppression-2",
+            "index": 34,
+            "target": {
+              "x": 1981.9999999999977,
+              "y": 6237
+            },
+            "lastKnown": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 55957,
+            "kind": "player-hit",
+            "source": "火力压制",
+            "amount": 25,
+            "hp": 591.9118199999814,
+            "castId": "support-suppression-2",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 56007,
+            "kind": "bullet-fired",
+            "castId": "support-suppression-2",
+            "index": 35,
+            "target": {
+              "x": 1981.9999999999977,
+              "y": 6237
+            },
+            "lastKnown": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 56057,
+            "kind": "player-hit",
+            "source": "火力压制",
+            "amount": 25,
+            "hp": 567.0117699999814,
+            "castId": "support-suppression-2",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 56107,
+            "kind": "bullet-fired",
+            "castId": "support-suppression-2",
+            "index": 36,
+            "target": {
+              "x": 1981.9999999999977,
+              "y": 6237
+            },
+            "lastKnown": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 56157,
+            "kind": "player-hit",
+            "source": "火力压制",
+            "amount": 25,
+            "hp": 542.1117899999815,
+            "castId": "support-suppression-2",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 56207,
+            "kind": "bullet-fired",
+            "castId": "support-suppression-2",
+            "index": 37,
+            "target": {
+              "x": 1981.9999999999977,
+              "y": 6237
+            },
+            "lastKnown": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 56257,
+            "kind": "player-hit",
+            "source": "火力压制",
+            "amount": 25,
+            "hp": 517.2117899999816,
+            "castId": "support-suppression-2",
+            "dot": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 56307,
+            "kind": "bullet-fired",
+            "castId": "support-suppression-2",
+            "index": 38,
+            "target": {
+              "x": 1981.9999999999977,
+              "y": 6237
+            },
+            "lastKnown": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 56406,
+            "kind": "bullet-fired",
+            "castId": "support-suppression-2",
+            "index": 39,
+            "target": {
+              "x": 1981.9999999999977,
+              "y": 6237
+            },
+            "lastKnown": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 56506,
+            "kind": "bullet-fired",
+            "castId": "support-suppression-2",
+            "index": 40,
+            "target": {
+              "x": 1981.9999999999977,
+              "y": 6237
+            },
+            "lastKnown": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 56606,
+            "kind": "bullet-fired",
+            "castId": "support-suppression-2",
+            "index": 41,
+            "target": {
+              "x": 1981.9999999999977,
+              "y": 6237
+            },
+            "lastKnown": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 56706,
+            "kind": "bullet-fired",
+            "castId": "support-suppression-2",
+            "index": 42,
+            "target": {
+              "x": 1981.9999999999977,
+              "y": 6237
+            },
+            "lastKnown": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 56806,
+            "kind": "bullet-fired",
+            "castId": "support-suppression-2",
+            "index": 43,
+            "target": {
+              "x": 1981.9999999999977,
+              "y": 6237
+            },
+            "lastKnown": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 56906,
+            "kind": "bullet-fired",
+            "castId": "support-suppression-2",
+            "index": 44,
+            "target": {
+              "x": 1981.9999999999977,
+              "y": 6237
+            },
+            "lastKnown": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 57006,
+            "kind": "bullet-fired",
+            "castId": "support-suppression-2",
+            "index": 45,
+            "target": {
+              "x": 1981.9999999999977,
+              "y": 6237
+            },
+            "lastKnown": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 57106,
+            "kind": "bullet-fired",
+            "castId": "support-suppression-2",
+            "index": 46,
+            "target": {
+              "x": 1981.9999999999977,
+              "y": 6237
+            },
+            "lastKnown": false,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 57140,
+            "kind": "support-ended",
+            "attack": "suppression",
+            "castId": "support-suppression-2",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 57140,
+            "kind": "support-cancelled",
+            "attack": "suppression",
+            "castId": "support-suppression-2",
+            "reason": "complete",
+            "released": 8,
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 57906,
+            "kind": "support-warning",
+            "attack": "suppression",
+            "castId": "support-suppression-3",
+            "view": {
+              "inside": true,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          },
+          {
+            "at": 57923,
+            "kind": "support-cancelled",
+            "attack": "suppression",
+            "castId": "support-suppression-3",
+            "reason": "outside-view",
+            "released": 0,
+            "view": {
+              "inside": false,
+              "zoom": 0.48,
+              "canvas": [
+                1920,
+                1080
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "restart-cleans-support",
+      "status": "PASS",
+      "ms": 1294,
+      "state": {
+        "ready": true,
+        "frame": 3571,
+        "clock": 266.6800000000003,
+        "x": 2210,
+        "y": 6272,
+        "grounded": true,
+        "vy": 0,
+        "jumps": 0,
+        "overview": false,
+        "paused": false,
+        "inspection": true,
+        "hp": 2000,
+        "parryStart": null,
+        "g": false,
+        "gRemaining": 0,
+        "a": false,
+        "b": false,
+        "qte": null,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ],
+        "logs": []
+      }
+    }
+  ],
+  "errors": [],
+  "console": [
+    {
+      "type": "log",
+      "text": "%c %c %c %c %c Phaser v3.80.1 (WebGL | Web Audio) %c https://phaser.io background: #ff0000 background: #ffff00 background: #00ff00 background: #00ffff color: #ffffff; background: #000000 background: transparent"
+    }
+  ],
+  "scope": "Natural drones with real dodge keys; explicit suppression ascent/firing/offscreen fixtures.",
+  "sourceHashes": {
+    "src\\AudioKeys.js": "3097351af4e93669181d32460c50f8a61ece1cb2d0e1d00e9bc02b514914db37",
+    "src\\BossSequences\\BossDeathSequence.js": "06b1522687ad780103f1de0b14dbfbb1071f4470fbf0b36c49e4c4bd3a1498b6",
+    "src\\BossSequences\\BossIntroSequence.js": "e102d6d3f92802b2f5fc0f65e03ad368a16f9f1ba96f41ea494773b63506fdc8",
+    "src\\BossSkills\\AnnihilationSlashSkill.js": "88db1c182b569e45326d200e2caea0f0b46daa7cb8277a5f6caef4c7e466b347",
+    "src\\BossSkills\\DestructionBlastSkill.js": "77a72539330e2077b8e251e2f08adde996edc15095caeb09e41062b769dda08b",
+    "src\\BossSkills\\GravityFieldSkill.js": "127845a64a8168faf5ff3bf7680ed0bb920f638b687d2db4aedbdd31b4bd6d95",
+    "src\\BossSkills\\HolyClearance.js": "65c2ba79057356c4030135d6717c065362e21ab76a2ed140384cc4c0cdb53540",
+    "src\\BossSkills\\MassEnergyTurretsSkill.js": "e8673657d8fdc9a90a76e78f106a5eee932e110ab6e8dbfccc5c69c277e67ee4",
+    "src\\BossSkills\\MenacingAdvance.js": "18f1b33f919a1dc8f94f9ce1f5e6f7f91d82894378ee5c800bd500ac61510b05",
+    "src\\BossSkills\\PurgeProtocolSkill.js": "4f366b159aef86a6276aad78c25017d0cac1d11d42c0de8e3362f47436fb5ac1",
+    "src\\BossSkills\\RayOfOblivion.js": "fec7d6102b2b6eb22777b21957c33aeac2df02ef71314af511e2d50f7e20a34c",
+    "src\\Controllers\\BossMovementController.js": "ff76580d59d5834641acbcf9115c8dd191f6d01e6351461493714779fd210751",
+    "src\\Controllers\\PlayerController.js": "1b6682877475fa33e08f933ea2cdd80a03ff3f5099a688304c29bf27f9fdf76e",
+    "src\\main.js": "5e484881619d4c12c2db5a4cad6f0384f755164e7441b7328ae6cba916b77612",
+    "src\\Managers\\AssetManager.js": "c0ac646c01f128aa0b40a4ac401c1b19533a473c253b4f920bcd25e5372d54f6",
+    "src\\Managers\\AudioCueManager.js": "e545e26160a4f1c681daf0d7468d25a9b2401dc5da3614b03afb0ddc3ac31d24",
+    "src\\PlayerAbilities\\BlessingTreeAbility.js": "12b31b4b9c12a07fe3b845c0cac8bbe3f7b8a3c85c2348cac94ecd70b6d343d9",
+    "src\\PlayerAbilities\\BlinkAbility.js": "12c28b8a671d73ece4709e0d527d3b8cb290339c6253ff38e2ca6a1d6a656140",
+    "src\\PlayerAbilities\\DirectionalDash.js": "e778b2e65805fb650ad0fdf8809034c694a1b1cfd6d406fefd47b16c4c5c72cb",
+    "src\\PlayerAbilities\\PlayerAbilityConfig.js": "63ec963800fd36127f2f99a6cfa5015f90487e20094397437cbf07180cb3bf76",
+    "src\\PlayerAbilities\\PlayerMovement.js": "b2fd946402a45077324aaaab733fac8950650b4db508376d98710407728c5bbc",
+    "src\\Scenes\\BootScene.js": "a71b3339bc4769d48e159d2926f2ba7fc6e84ad85a919ba12db907ff17b3cf82",
+    "src\\Scenes\\BossScene.js": "c1cf097e6d477ef168dabbb79239d2512aa7e14e3a8332ec13fb58499c2c2517",
+    "src\\Scenes\\FullPortScene.js": "4116f02e7e3ef092bc4e04a35cff6134538d61f8e565a2c5adfca1117dd8e332",
+    "src\\Scenes\\MapReworkScene.js": "650d102fc1b7aeed59e3a6c9a43e534cc4316021c2399747d7c151e01e15b292",
+    "src\\Scenes\\MenuScene.js": "13fd55735c8f7bf96c6601d72dd6e8890cfc5fbc4e4dd14ad1c054d251e3fe07",
+    "src\\Scenes\\TrainingScene.js": "26739785982e3e80caef84d86af83f02bf7e2f5f67adb020b2ffff66fa5b18c7",
+    "src\\Systems\\ArenaBuilder.js": "0fbcca7f1248a24251257481523655d49b4135ed09dbd41c09ab6a697ceab94c",
+    "src\\Systems\\BossAttackLoop.js": "cf400ae81cdf5aab2611f54c69bf03134f4fb4b7019ba395097636c09a00659f",
+    "src\\Systems\\BossBgmManager.js": "40241e68ea2d2caba00840b9b970140bfef78d20a90f9566a2374e247710de7f",
+    "src\\Systems\\BossLearningMemory.js": "b9cc35f8ec06e4090e3976e3fc0ac23336e943c383d71799cdfb0dbb13210d3a",
+    "src\\Systems\\BossPhaseAttacker.js": "4de1d4b7a9e2fabf4befa07f30a00bf126aba86539956d1f568fa0211f1bfed6",
+    "src\\Systems\\BossTraversalController.js": "4a87d216fb59e5e6ae8e0cf4816ca61310c9fe3a83ff734de9bc61b04a061097",
+    "src\\Systems\\BossTraversalPlanner.js": "8d35d4522d24488d599126e3a889c3feaf5a1a240617c3be9d88b6f34f640cc5",
+    "src\\Systems\\BossUiManager.js": "55075d96fcd74c4e7cac4162740eb7d85770d67292c29b5b58e43a26dd170aea",
+    "src\\Systems\\CargoArtPass.js": "b6561ca9c85ada0dab0b01bc929cea8e79bcf2ba73c5420e6109c67ca2547919",
+    "src\\Systems\\CargoEncounter.js": "fcf35fd06e4bc36972d8c4cc774715e00756baf1301b2741ce99f9a3da99a23c",
+    "src\\Systems\\CombatView.js": "110706fb7cb62729108b7f7c4413297ce3cfef505ae21000fdcd975083bfcdaa",
+    "src\\Systems\\DebugDraw.js": "695419e34a3772b849ccefb340e6c7d16a4b06d35489e03795217d1f3a2612ac",
+    "src\\Systems\\DialogueManager.js": "b045326ba1725ab53a36d86751da9ec58c4ce69cfe85edb887b5affc1a7451e5",
+    "src\\Systems\\EffectManager.js": "19dd5774c8246efce7e08d9dac947d723082b9233ddc6b83636f69962e98ef3c",
+    "src\\Systems\\FixedStepRunner.js": "b7edf5843c232eac51230922605dfda665968eff8578f173474fdb504399cc44",
+    "src\\Systems\\full-port\\CargoWestSlice.js": "72b31f7800a7a943099a998a40ea06f9fbf1f92a70fd3c1f294b48e5d56921d0",
+    "src\\Systems\\full-port\\FullPortArena.js": "d771a461f5d2856a485f06c0b2ec79a1ba11390d0015ed742ac08807f048243e",
+    "src\\Systems\\full-port\\FullPortArsenal.js": "4416ceda3810e7f58b096af9d80527111b7deb9b8fd94609f991d7c9490355ac",
+    "src\\Systems\\full-port\\FullPortArt.js": "a2092787a4447722c5368f4af0fd27cfd3b6a61b0651de9d798ca49cc23f1017",
+    "src\\Systems\\full-port\\FullPortCapture.js": "cab4796a3e0b7dbce426e3c811fc2db7d0fbe856c8e351f0da66106847d1b921",
+    "src\\Systems\\full-port\\FullPortDamage.js": "978608b7e406c33d5509e67a3d742cd87d975910765830e01aa5988719d3ac84",
+    "src\\Systems\\full-port\\FullPortEncounter.js": "e72991359cf57a38f40c153c97dd0f2dd511df69b2e6a988b48d7b17f310c2be",
+    "src\\Systems\\full-port\\FullPortFacilities.js": "51a65d8816ba03bb55b777dda94653fd9bec75f1a98ed9796cca6910e0cb0aaf",
+    "src\\Systems\\full-port\\FullPortLayout.js": "55596176a498491dfcd9fabffdc6bfd9086eabeb98f19984c964ff034cdc7645",
+    "src\\Systems\\full-port\\FullPortPressure.js": "3500dae204369398172f8391af86ebc73369a610165a62ee8fbf2176c751219a",
+    "src\\Systems\\full-port\\FullPortPursuit.js": "33c97db3e2ac9ed5cf83f0743e68520027e0ff1f50e159307ef282e38482d98d",
+    "src\\Systems\\full-port\\FullPortSkills.js": "329d5ea3a56735620953608eb888e3c9173395d5330deab5443ab95cb3f5e687",
+    "src\\Systems\\full-port\\FullPortSupport.js": "aa697adb0bead77cec2f4e3d2fcba1ce52aa12e025d6e674d8bc667c4a3b8a7a",
+    "src\\Systems\\full-port\\FullPortWalkReview.js": "929dcc598333a786bd8b351ec8f882aeae28767612c524b46797b3e83ce81efa",
+    "src\\Systems\\full-port\\LiftMotion.js": "30d633af87f576852c6e3fa0043967c9750e2d9b0fee2e7abe53ff93a0130a0b",
+    "src\\Systems\\full-port\\RampTraversal.js": "9429a3b81daf5cfbb2f0d09537372cc2fdd732b8cc23c215116e1be36ad5202f",
+    "src\\Systems\\GhostTrail.js": "6856450c008295ca77d73b478ab4c3e7c731dd41b6d1f4738b4606116ccd5bba",
+    "src\\Systems\\HealthPackManager.js": "345688f2bbadd376f959c8a7c8b9b6b1b5bfde5a152b7fed7be6ba82d5dd5ce2",
+    "src\\Systems\\HitStopManager.js": "41c71e184a6f3e864a84b3a2043ab202c265dae937506c658023bc65f0617ced",
+    "src\\Systems\\InputBuffer.js": "a94b8f421e8bf519d1248f61f439299bcc49eceb6f42ad67b5b8ca1059fa0d63",
+    "src\\Systems\\Phase4ThunderstormSystem.js": "7cecf43a01d0dfa8c68269501d8c29d3d4d8198109f344e90ed9611e42b48652",
+    "src\\Systems\\PhaseAtmosphereManager.js": "7b2265139046e171c972586d8eec0bc403b2f88e4605a4dd3cf6dcb181165e18",
+    "src\\Systems\\PlayerAnimationStateMachine.js": "7db3dd6f8ebc170ea5efabc56ad468801205fafe3110ece2c1fa1f0955efc13f",
+    "src\\Systems\\PlayerParticleJuice.js": "814974714fab767370ecc3de73049d834a4623766aab37e574172ecbea5c8f0a",
+    "src\\Systems\\port-mechanisms\\EngineHeat.js": "748b6ed966d760d9405fdd2e8eab35cc00ce828d6daaa16861047a2b5c440148",
+    "src\\Systems\\port-mechanisms\\FireControl.js": "32f43b11981686ba4fd29170d99e5b7d443a83f3f4f3c1a17bb7498e5661e7b4",
+    "src\\Systems\\port-mechanisms\\Layout.js": "f388b2d9e2df7253289510927d6c9a11594f6aaa0ebca833070383a2b0e4e0d7",
+    "src\\Systems\\port-mechanisms\\PartsRenderer.js": "e2e40f5388efeaf42b24d0c08286d0bdf22a38cef09dc9e6c7ac2cc2c92c53ca",
+    "src\\Systems\\PortArtPass.js": "caec03bb1999c157d175fd4c0af95d70b671820574f822c2d58612d309eab88e",
+    "src\\Systems\\PortDestructionEncounter.js": "8bb74476cfa2a07e8a23acebfb7200abd8a77306413d335aac636e186c487405",
+    "src\\Systems\\PortLearningEncounter.js": "b771736a691b69853bd7cf0abaefaf98e5e627e4a653cef8221d7dd3cd0209d5",
+    "src\\Systems\\PortMechanisms.js": "e94fea8669eedcf31f15f29391282131d36438d33cfa4cf055c9c8253ef72b01",
+    "src\\Systems\\PortMinimap.js": "c9e0a87271f1d214fecca595023187e9cf26979749e3eeeee1d38cd0d5ab48c8",
+    "src\\Systems\\PortNetworkEncounter.js": "d5d0ee1e08a188a58c3eb22fbfdd5892d88eaa7fe5616c43b6c8e076565d1a7c",
+    "src\\Systems\\ReworkArenaBuilder.js": "d09cbfc11fe81b3d6436280cca07b1e6e3157537edd0e2d597c733194190267e",
+    "src\\Systems\\ReworkBossArsenal.js": "d643c9481346c5f454898e49b06d44806188affda943670fb39da60a4bca60a6",
+    "src\\Systems\\ReworkBossPressure.js": "4aefc7c89cd7c85c066b23f3ede8768b127d94e66bd5b5d3c1d482486631643d",
+    "src\\Systems\\ScreenLayout.js": "5f7b620a16031578859a50a55f268a5dd37d5d64da98cee24ed20726337f55d0",
+    "src\\Systems\\SpriteMetadataRegistry.js": "d245ff49e5d0b5b18991eac4536921a0a0950e47f04eecb304914b91236d3b47",
+    "src\\Systems\\TerrainCurrentPath.js": "dc21eefccebea842d228e5cef6637410e0bb8c35eb1de0d386490465304ef72d",
+    "src\\Systems\\WestTowerWorld.js": "18211c4aeb88c6bf54b1393d132f0f008bd1d06309ae020fb43d193dce2ba6f9",
+    "src\\Utils\\constants.js": "d534b0bedf272da2c3cde3234f72eb48e1453f1cc748fe9ed0d07c1ddb6e7e4d",
+    "index.html": "6ee3b4cdec7ec7902febb4af2ac8376d0dcb88da40434e343c4a29f46692c9bb"
+  },
+  "gitHead": "3949ef2eccc7f371c71e98a6145c5a2f4c7dfa6c",
+  "gitStatus": " M AGENTS.md\n M docs/design-spec.md\n M docs/implementation-gaps.md\n M docs/map-rework/Cargo-west-slice-review.md\n M docs/map-rework/Full-port-runtime-layout.json\n M docs/map-rework/cargo-west-slice/Cargo-west-first-floor-grayscale.png\n M docs/map-rework/cargo-west-slice/Cargo-west-first-floor-live.png\n M docs/map-rework/cargo-west-slice/MorningstarPort-full-capture.json\n M docs/numbers-prototype.md\n M src/Systems/full-port/FullPortEncounter.js\n M src/Systems/full-port/FullPortLayout.js\n M src/Systems/full-port/FullPortPressure.js\n M tools/check_cargo_west_slice.mjs\n?? assets/palettes/\n?? docs/Boss-support-integration.md\n?? docs/boss-utility-ai.md\n?? docs/map-rework/cargo-west-slice/Cargo-natural-climb.json\n?? docs/map-rework/cargo-west-slice/Cargo-natural-climb.webm\n?? docs/map-rework/cargo-west-slice/Cargo-west-before-upper-platform-removal.png\n?? docs/map-rework/cargo-west-slice/Cargo-west-material-concept-grayscale.png\n?? docs/map-rework/cargo-west-slice/Cargo-west-material-concept.json\n?? docs/map-rework/cargo-west-slice/Cargo-west-material-concept.png\n?? docs/map-rework/cargo-west-slice/Cargo-west-material-detail-comparison.png\n?? src/Systems/full-port/FullPortSupport.js\n?? tools/acceptance_support.cjs\n?? tools/check_full_port_support.mjs\n",
+  "droneCast": "support-drones-1",
+  "terrainBeforeDrones": "{\"solids\":[{\"id\":1,\"name\":\"west ground\",\"x\":160,\"y\":6272,\"w\":1600,\"h\":104},{\"id\":2,\"name\":\"B1 return hatch\",\"x\":1760,\"y\":6272,\"w\":450,\"h\":104},{\"id\":3,\"name\":\"west ground east\",\"x\":2210,\"y\":6272,\"w\":8734,\"h\":104},{\"id\":4,\"name\":\"east ground west\",\"x\":22016,\"y\":6272,\"w\":9634,\"h\":104},{\"id\":5,\"name\":\"east ground end\",\"x\":32090,\"y\":6272,\"w\":358,\"h\":104},{\"id\":6,\"name\":\"west boundary\",\"x\":96,\"y\":128,\"w\":64,\"h\":8000},{\"id\":7,\"name\":\"east boundary\",\"x\":32448,\"y\":128,\"w\":64,\"h\":8000},{\"id\":170,\"name\":\"dock west rim\",\"x\":11264,\"y\":6272,\"w\":1350,\"h\":100},{\"id\":171,\"name\":\"dock east rim\",\"x\":21020,\"y\":6272,\"w\":996,\"h\":100},{\"id\":172,\"name\":\"drydock floor\",\"x\":12500,\"y\":6848,\"w\":8450,\"h\":128},{\"id\":182,\"name\":\"Ship bow wall\",\"x\":13392.592592592593,\"y\":5408,\"w\":70,\"h\":32},{\"id\":183,\"name\":\"Ship stern wall\",\"x\":20670,\"y\":5408,\"w\":70,\"h\":32},{\"id\":184,\"name\":\"Ship bow wall\",\"x\":13397.777777777777,\"y\":5440,\"w\":70,\"h\":32},{\"id\":185,\"name\":\"Ship stern wall\",\"x\":20670,\"y\":5440,\"w\":70,\"h\":32},{\"id\":186,\"name\":\"Ship bow wall\",\"x\":13402.962962962964,\"y\":5472,\"w\":70,\"h\":32},{\"id\":187,\"name\":\"Ship stern wall\",\"x\":20670,\"y\":5472,\"w\":70,\"h\":32},{\"id\":188,\"name\":\"Ship bow wall\",\"x\":13408.148148148148,\"y\":5504,\"w\":70,\"h\":32},{\"id\":189,\"name\":\"Ship stern wall\",\"x\":20670,\"y\":5504,\"w\":70,\"h\":32},{\"id\":190,\"name\":\"Ship bow wall\",\"x\":13413.333333333334,\"y\":5536,\"w\":70,\"h\":32},{\"id\":191,\"name\":\"Ship stern wall\",\"x\":20670,\"y\":5536,\"w\":70,\"h\":32},{\"id\":192,\"name\":\"Ship bow wall\",\"x\":13418.518518518518,\"y\":5568,\"w\":70,\"h\":32},{\"id\":193,\"name\":\"Ship stern wall\",\"x\":20670,\"y\":5568,\"w\":70,\"h\":32},{\"id\":194,\"name\":\"Ship bow wall\",\"x\":13423.703703703704,\"y\":5600,\"w\":70,\"h\":32},{\"id\":195,\"name\":\"Ship stern wall\",\"x\":20670,\"y\":5600,\"w\":70,\"h\":32},{\"id\":196,\"name\":\"Ship bow wall\",\"x\":13428.888888888889,\"y\":5632,\"w\":70,\"h\":32},{\"id\":197,\"name\":\"Ship stern wall\",\"x\":20670,\"y\":5632,\"w\":70,\"h\":32},{\"id\":198,\"name\":\"Ship bow wall\",\"x\":13434.074074074075,\"y\":5664,\"w\":70,\"h\":32},{\"id\":199,\"name\":\"Ship stern wall\",\"x\":20670,\"y\":5664,\"w\":70,\"h\":32},{\"id\":200,\"name\":\"Ship bow wall\",\"x\":13439.25925925926,\"y\":5696,\"w\":70,\"h\":32},{\"id\":201,\"name\":\"Ship stern wall\",\"x\":20670,\"y\":5696,\"w\":70,\"h\":32},{\"id\":202,\"name\":\"Ship bow wall\",\"x\":13444.444444444445,\"y\":5728,\"w\":70,\"h\":32},{\"id\":203,\"name\":\"Ship stern wall\",\"x\":20670,\"y\":5728,\"w\":70,\"h\":32},{\"id\":204,\"name\":\"Ship bow wall\",\"x\":13449.62962962963,\"y\":5760,\"w\":70,\"h\":32},{\"id\":205,\"name\":\"Ship stern wall\",\"x\":20670,\"y\":5760,\"w\":70,\"h\":32},{\"id\":206,\"name\":\"Ship bow wall\",\"x\":13454.814814814816,\"y\":5792,\"w\":70,\"h\":32},{\"id\":207,\"name\":\"Ship stern wall\",\"x\":20670,\"y\":5792,\"w\":70,\"h\":32},{\"id\":208,\"name\":\"Ship bow wall\",\"x\":13460,\"y\":5824,\"w\":70,\"h\":32},{\"id\":209,\"name\":\"Ship stern wall\",\"x\":20670,\"y\":5824,\"w\":70,\"h\":32},{\"id\":210,\"name\":\"Ship bow wall\",\"x\":13471.733333333334,\"y\":5856,\"w\":70,\"h\":32},{\"id\":211,\"name\":\"Ship stern wall\",\"x\":20660.78787878788,\"y\":5856,\"w\":70,\"h\":32},{\"id\":212,\"name\":\"Ship bow wall\",\"x\":13483.466666666667,\"y\":5888,\"w\":70,\"h\":32},{\"id\":213,\"name\":\"Ship stern wall\",\"x\":20651.575757575756,\"y\":5888,\"w\":70,\"h\":32},{\"id\":214,\"name\":\"Ship bow wall\",\"x\":13495.2,\"y\":5920,\"w\":70,\"h\":32},{\"id\":215,\"name\":\"Ship stern wall\",\"x\":20642.363636363636,\"y\":5920,\"w\":70,\"h\":32},{\"id\":216,\"name\":\"Ship bow wall\",\"x\":13506.933333333332,\"y\":5952,\"w\":70,\"h\":32},{\"id\":217,\"name\":\"Ship stern wall\",\"x\":20633.151515151516,\"y\":5952,\"w\":70,\"h\":32},{\"id\":218,\"name\":\"Ship bow wall\",\"x\":13518.666666666666,\"y\":5984,\"w\":70,\"h\":32},{\"id\":219,\"name\":\"Ship stern wall\",\"x\":20623.939393939392,\"y\":5984,\"w\":70,\"h\":32},{\"id\":220,\"name\":\"Ship bow wall\",\"x\":13530.4,\"y\":6016,\"w\":70,\"h\":32},{\"id\":221,\"name\":\"Ship stern wall\",\"x\":20614.727272727272,\"y\":6016,\"w\":70,\"h\":32},{\"id\":222,\"name\":\"Ship bow wall\",\"x\":13542.133333333333,\"y\":6048,\"w\":70,\"h\":32},{\"id\":223,\"name\":\"Ship stern wall\",\"x\":20605.515151515152,\"y\":6048,\"w\":70,\"h\":32},{\"id\":224,\"name\":\"Ship bow wall\",\"x\":13553.866666666667,\"y\":6080,\"w\":70,\"h\":32},{\"id\":225,\"name\":\"Ship stern wall\",\"x\":20596.303030303032,\"y\":6080,\"w\":70,\"h\":32},{\"id\":226,\"name\":\"Ship bow wall\",\"x\":13565.6,\"y\":6112,\"w\":70,\"h\":32},{\"id\":227,\"name\":\"Ship stern wall\",\"x\":20587.090909090908,\"y\":6112,\"w\":70,\"h\":32},{\"id\":228,\"name\":\"Ship bow wall\",\"x\":13590.952380952382,\"y\":6144,\"w\":70,\"h\":32},{\"id\":229,\"name\":\"Ship stern wall\",\"x\":20577.878787878788,\"y\":6144,\"w\":70,\"h\":32},{\"id\":230,\"name\":\"Ship bow wall\",\"x\":13624.47619047619,\"y\":6176,\"w\":70,\"h\":32},{\"id\":231,\"name\":\"Ship stern wall\",\"x\":20548.285714285714,\"y\":6176,\"w\":70,\"h\":32},{\"id\":232,\"name\":\"Ship bow wall\",\"x\":13658,\"y\":6208,\"w\":70,\"h\":32},{\"id\":233,\"name\":\"Ship stern wall\",\"x\":20509.428571428572,\"y\":6208,\"w\":70,\"h\":32},{\"id\":234,\"name\":\"Ship bow wall\",\"x\":13691.52380952381,\"y\":6240,\"w\":70,\"h\":32},{\"id\":235,\"name\":\"Ship stern wall\",\"x\":20470.571428571428,\"y\":6240,\"w\":70,\"h\":32},{\"id\":236,\"name\":\"Ship bow wall\",\"x\":13725.047619047618,\"y\":6272,\"w\":70,\"h\":32},{\"id\":237,\"name\":\"Ship stern wall\",\"x\":20431.714285714286,\"y\":6272,\"w\":70,\"h\":32},{\"id\":238,\"name\":\"Ship bow wall\",\"x\":13758.57142857143,\"y\":6304,\"w\":70,\"h\":32},{\"id\":239,\"name\":\"Ship stern wall\",\"x\":20392.85714285714,\"y\":6304,\"w\":70,\"h\":32},{\"id\":240,\"name\":\"Ship bow wall\",\"x\":13795.964912280702,\"y\":6336,\"w\":70,\"h\":32},{\"id\":241,\"name\":\"Ship stern wall\",\"x\":20354,\"y\":6336,\"w\":70,\"h\":32},{\"id\":242,\"name\":\"Ship bow wall\",\"x\":13891.40350877193,\"y\":6368,\"w\":70,\"h\":32},{\"id\":243,\"name\":\"Ship stern wall\",\"x\":20300.95238095238,\"y\":6368,\"w\":70,\"h\":32},{\"id\":244,\"name\":\"Ship bow wall\",\"x\":13986.842105263158,\"y\":6400,\"w\":70,\"h\":32},{\"id\":245,\"name\":\"Ship stern wall\",\"x\":20148.571428571428,\"y\":6400,\"w\":70,\"h\":32},{\"id\":246,\"name\":\"Ship bow wall\",\"x\":14082.280701754386,\"y\":6432,\"w\":70,\"h\":32},{\"id\":247,\"name\":\"Ship stern wall\",\"x\":19996.190476190477,\"y\":6432,\"w\":70,\"h\":32},{\"id\":248,\"name\":\"Ship inner keel\",\"x\":14200,\"y\":6464,\"w\":5720,\"h\":56},{\"id\":447,\"name\":\"East elevator ground sill\",\"x\":31650,\"y\":6272,\"w\":440,\"h\":104},{\"id\":506,\"name\":\"West B2\",\"x\":160,\"y\":7808,\"w\":11104,\"h\":80,\"rail\":false},{\"id\":511,\"name\":\"Cargo chute gate\",\"x\":10944,\"y\":6272,\"w\":320,\"h\":64},{\"id\":512,\"name\":\"Cargo chute left wall\",\"x\":10844,\"y\":6376,\"w\":100,\"h\":1244},{\"id\":513,\"name\":\"Cargo chute right wall\",\"x\":11264,\"y\":6272,\"w\":120,\"h\":1920},{\"id\":515,\"name\":\"Chute foot\",\"x\":10800,\"y\":7808,\"w\":464,\"h\":80},{\"id\":527,\"name\":\"Dock sealed basement roof\",\"x\":11384,\"y\":6976,\"w\":10632,\"h\":64},{\"id\":528,\"name\":\"Dock/Defense sealed riser\",\"x\":21880,\"y\":6272,\"w\":136,\"h\":768},{\"id\":529,\"name\":\"East basement passage\",\"x\":11384,\"y\":7616,\"w\":1780,\"h\":64},{\"id\":530,\"name\":\"East basement passage\",\"x\":13640,\"y\":7936,\"w\":1900,\"h\":64},{\"id\":531,\"name\":\"East basement passage\",\"x\":16080,\"y\":7648,\"w\":2320,\"h\":64},{\"id\":532,\"name\":\"East basement passage\",\"x\":19000,\"y\":7904,\"w\":1760,\"h\":64},{\"id\":533,\"name\":\"East basement passage\",\"x\":21120,\"y\":7808,\"w\":11328,\"h\":64},{\"id\":538,\"name\":\"East basement foundation\",\"x\":11384,\"y\":8070,\"w\":21064,\"h\":122}],\"platforms\":[{\"id\":20,\"name\":\"West 1F west\",\"x\":880,\"y\":5568,\"w\":800,\"h\":64,\"rail\":false},{\"id\":21,\"name\":\"West 1F arrival\",\"x\":2500,\"y\":5568,\"w\":732,\"h\":64,\"rail\":false},{\"id\":26,\"name\":\"West 2F west\",\"x\":880,\"y\":4864,\"w\":800,\"h\":64,\"rail\":false},{\"id\":27,\"name\":\"West 2F arrival\",\"x\":2500,\"y\":4864,\"w\":732,\"h\":64,\"rail\":false},{\"id\":32,\"name\":\"West 3F\",\"x\":880,\"y\":4096,\"w\":2352,\"h\":64,\"rail\":false},{\"id\":37,\"name\":\"West 4F\",\"x\":880,\"y\":3328,\"w\":2352,\"h\":64,\"rail\":false},{\"id\":42,\"name\":\"West 5F\",\"x\":880,\"y\":2560,\"w\":2352,\"h\":64,\"rail\":false},{\"id\":50,\"name\":\"West landing 2\",\"x\":1760,\"y\":4480,\"w\":220,\"h\":30,\"rail\":false},{\"id\":53,\"name\":\"West landing 3\",\"x\":1760,\"y\":3712,\"w\":220,\"h\":30,\"rail\":false},{\"id\":56,\"name\":\"West landing 4\",\"x\":1760,\"y\":2944,\"w\":220,\"h\":30,\"rail\":false},{\"id\":58,\"name\":\"west lift landing\",\"x\":400,\"y\":2560,\"w\":480,\"h\":30,\"rail\":false},{\"id\":59,\"name\":\"roof lift lower landing\",\"x\":2730,\"y\":2560,\"w\":410,\"h\":30,\"rail\":false},{\"id\":60,\"name\":\"Cargo load deck\",\"x\":3490,\"y\":5504,\"w\":1780,\"h\":96},{\"id\":63,\"name\":\"Cargo load deck\",\"x\":5700,\"y\":5504,\"w\":1920,\"h\":96},{\"id\":66,\"name\":\"Cargo load deck\",\"x\":8090,\"y\":5504,\"w\":2450,\"h\":96},{\"id\":69,\"name\":\"Cargo load deck\",\"x\":4110,\"y\":4736,\"w\":1780,\"h\":96},{\"id\":72,\"name\":\"Cargo load deck\",\"x\":6280,\"y\":4736,\"w\":1780,\"h\":96},{\"id\":75,\"name\":\"Cargo load deck\",\"x\":8500,\"y\":4736,\"w\":1930,\"h\":96},{\"id\":78,\"name\":\"Cargo load deck\",\"x\":4780,\"y\":3968,\"w\":1320,\"h\":96},{\"id\":81,\"name\":\"Cargo load deck\",\"x\":7010,\"y\":3968,\"w\":1650,\"h\":96},{\"id\":84,\"name\":\"Cargo load deck\",\"x\":9220,\"y\":3968,\"w\":1550,\"h\":96},{\"id\":154,\"name\":\"Cargo gantry\",\"x\":4880,\"y\":3456,\"w\":1920,\"h\":94},{\"id\":159,\"name\":\"Cargo gantry\",\"x\":7560,\"y\":3104,\"w\":2270,\"h\":94},{\"id\":164,\"name\":\"Cargo gantry\",\"x\":9710,\"y\":3760,\"w\":1320,\"h\":94},{\"id\":167,\"name\":\"Cargo transfer ledge\",\"x\":5950,\"y\":4480,\"w\":320,\"h\":64,\"rail\":true},{\"id\":168,\"name\":\"Cargo transfer ledge\",\"x\":7850,\"y\":3500,\"w\":320,\"h\":64,\"rail\":true},{\"id\":169,\"name\":\"Cargo transfer ledge\",\"x\":10500,\"y\":4320,\"w\":300,\"h\":64,\"rail\":true},{\"id\":173,\"name\":\"dock stair landing\",\"x\":12920,\"y\":6464,\"w\":200,\"h\":55},{\"id\":174,\"name\":\"dock stair landing\",\"x\":13220,\"y\":6656,\"w\":220,\"h\":55},{\"id\":175,\"name\":\"dock stair landing\",\"x\":20300,\"y\":6656,\"w\":240,\"h\":55},{\"id\":276,\"name\":\"Ship deck\",\"x\":13320,\"y\":5408,\"w\":3100,\"h\":42},{\"id\":277,\"name\":\"Ship deck\",\"x\":17040,\"y\":5408,\"w\":3630,\"h\":42},{\"id\":278,\"name\":\"Ship deck\",\"x\":13680,\"y\":5888,\"w\":1940,\"h\":42},{\"id\":279,\"name\":\"Ship deck\",\"x\":16200,\"y\":5888,\"w\":1320,\"h\":42},{\"id\":280,\"name\":\"Ship deck\",\"x\":19100,\"y\":5888,\"w\":1250,\"h\":42},{\"id\":281,\"name\":\"Ship deck\",\"x\":13960,\"y\":6432,\"w\":2570,\"h\":42},{\"id\":282,\"name\":\"Ship deck\",\"x\":17600,\"y\":6432,\"w\":2500,\"h\":42},{\"id\":283,\"name\":\"engine foundation floor\",\"x\":16530,\"y\":6432,\"w\":1070,\"h\":42},{\"id\":289,\"name\":\"Wheelhouse roof\",\"x\":19080,\"y\":4290,\"w\":1180,\"h\":40},{\"id\":290,\"name\":\"Wheelhouse balcony\",\"x\":18880,\"y\":5020,\"w\":1640,\"h\":40},{\"id\":295,\"name\":\"Dock portal crane\",\"x\":12680,\"y\":3200,\"w\":8500,\"h\":150},{\"id\":296,\"name\":\"Portal service ledge\",\"x\":12800,\"y\":4512,\"w\":980,\"h\":64},{\"id\":297,\"name\":\"Portal service ledge\",\"x\":20020,\"y\":4512,\"w\":980,\"h\":64},{\"id\":298,\"name\":\"Portal service ledge\",\"x\":14600,\"y\":4048,\"w\":1100,\"h\":64},{\"id\":301,\"name\":\"Portal mid landing\",\"x\":12780,\"y\":3860,\"w\":500,\"h\":42},{\"id\":305,\"name\":\"Ship stern boarding lip\",\"x\":20600,\"y\":5408,\"w\":220,\"h\":42},{\"id\":321,\"name\":\"Battery roof 1\",\"x\":22176,\"y\":2816,\"w\":2120,\"h\":84},{\"id\":322,\"name\":\"Battery floor 1\",\"x\":22376,\"y\":6272,\"w\":1640,\"h\":45},{\"id\":326,\"name\":\"Battery floor 1\",\"x\":22376,\"y\":5568,\"w\":1640,\"h\":45},{\"id\":330,\"name\":\"Battery floor 1\",\"x\":22376,\"y\":4864,\"w\":1640,\"h\":45},{\"id\":334,\"name\":\"Battery floor 1\",\"x\":22376,\"y\":4096,\"w\":1640,\"h\":45},{\"id\":347,\"name\":\"Battery roof 2\",\"x\":24536,\"y\":2560,\"w\":2120,\"h\":84},{\"id\":348,\"name\":\"Battery floor 2\",\"x\":24736,\"y\":6272,\"w\":1640,\"h\":45},{\"id\":352,\"name\":\"Battery floor 2\",\"x\":24736,\"y\":5568,\"w\":1640,\"h\":45},{\"id\":356,\"name\":\"Battery floor 2\",\"x\":24736,\"y\":4864,\"w\":1640,\"h\":45},{\"id\":360,\"name\":\"Battery floor 2\",\"x\":24736,\"y\":4096,\"w\":1640,\"h\":45},{\"id\":364,\"name\":\"Battery floor 2\",\"x\":24736,\"y\":2816,\"w\":1640,\"h\":45},{\"id\":377,\"name\":\"Battery roof 3\",\"x\":27016,\"y\":2816,\"w\":2120,\"h\":84},{\"id\":378,\"name\":\"Battery floor 3\",\"x\":27216,\"y\":6272,\"w\":1640,\"h\":45},{\"id\":382,\"name\":\"Battery floor 3\",\"x\":27216,\"y\":5568,\"w\":1640,\"h\":45},{\"id\":386,\"name\":\"Battery floor 3\",\"x\":27216,\"y\":4864,\"w\":1640,\"h\":45},{\"id\":390,\"name\":\"Battery floor 3\",\"x\":27216,\"y\":4096,\"w\":1640,\"h\":45},{\"id\":394,\"name\":\"Cross battery bridge\",\"x\":24140,\"y\":4864,\"w\":630,\"h\":44},{\"id\":395,\"name\":\"Cross battery bridge\",\"x\":26500,\"y\":4864,\"w\":750,\"h\":44},{\"id\":396,\"name\":\"Cross battery bridge\",\"x\":24140,\"y\":2816,\"w\":630,\"h\":44},{\"id\":397,\"name\":\"Cross battery bridge\",\"x\":26500,\"y\":2816,\"w\":750,\"h\":44},{\"id\":412,\"name\":\"East floor 0\",\"x\":29496,\"y\":6272,\"w\":2850,\"h\":64},{\"id\":416,\"name\":\"East floor 1\",\"x\":29496,\"y\":5568,\"w\":1900,\"h\":64},{\"id\":420,\"name\":\"East floor 2\",\"x\":29496,\"y\":4800,\"w\":2850,\"h\":64},{\"id\":424,\"name\":\"East floor 3\",\"x\":29496,\"y\":4064,\"w\":1900,\"h\":64},{\"id\":428,\"name\":\"East floor 4\",\"x\":29496,\"y\":3296,\"w\":2850,\"h\":64},{\"id\":432,\"name\":\"East floor 5\",\"x\":29496,\"y\":2560,\"w\":1900,\"h\":64},{\"id\":436,\"name\":\"East floor 6\",\"x\":29496,\"y\":1792,\"w\":2850,\"h\":64},{\"id\":440,\"name\":\"East floor 7\",\"x\":29496,\"y\":1024,\"w\":1900,\"h\":64},{\"id\":444,\"name\":\"East floor 8\",\"x\":29496,\"y\":128,\"w\":2850,\"h\":64},{\"id\":448,\"name\":\"Broken bridge main\",\"x\":160,\"y\":128,\"w\":3072,\"h\":80,\"breakable\":true},{\"id\":450,\"name\":\"Broken bridge main\",\"x\":3232,\"y\":128,\"w\":1952,\"h\":80,\"breakable\":true},{\"id\":452,\"name\":\"Broken bridge main\",\"x\":5510,\"y\":320,\"w\":2960,\"h\":80,\"breakable\":true},{\"id\":454,\"name\":\"Broken bridge main\",\"x\":8830,\"y\":192,\"w\":3760,\"h\":80,\"breakable\":true},{\"id\":456,\"name\":\"Broken bridge main\",\"x\":12960,\"y\":480,\"w\":4180,\"h\":80,\"breakable\":true},{\"id\":458,\"name\":\"Broken bridge main\",\"x\":17500,\"y\":288,\"w\":3640,\"h\":80,\"breakable\":true},{\"id\":460,\"name\":\"Broken bridge main\",\"x\":21500,\"y\":128,\"w\":4096,\"h\":80,\"breakable\":true},{\"id\":462,\"name\":\"Broken bridge main\",\"x\":25956,\"y\":128,\"w\":3420,\"h\":80,\"breakable\":true},{\"id\":464,\"name\":\"Broken bridge main\",\"x\":29376,\"y\":128,\"w\":3072,\"h\":80,\"breakable\":true},{\"id\":466,\"name\":\"Bridge recovery catwalk\",\"x\":4640,\"y\":880,\"w\":1580,\"h\":40},{\"id\":467,\"name\":\"Bridge recovery catwalk\",\"x\":7820,\"y\":1056,\"w\":1700,\"h\":40},{\"id\":468,\"name\":\"Bridge recovery catwalk\",\"x\":12040,\"y\":1080,\"w\":1560,\"h\":40},{\"id\":469,\"name\":\"Bridge recovery catwalk\",\"x\":13500,\"y\":1392,\"w\":1260,\"h\":40},{\"id\":470,\"name\":\"Bridge recovery catwalk\",\"x\":14590,\"y\":1136,\"w\":1280,\"h\":40},{\"id\":471,\"name\":\"Bridge recovery catwalk\",\"x\":16400,\"y\":1040,\"w\":1900,\"h\":40},{\"id\":472,\"name\":\"Bridge recovery catwalk\",\"x\":20700,\"y\":512,\"w\":1900,\"h\":40},{\"id\":473,\"name\":\"Bridge recovery catwalk\",\"x\":24900,\"y\":512,\"w\":1900,\"h\":40},{\"id\":505,\"name\":\"West B1\",\"x\":960,\"y\":7040,\"w\":9984,\"h\":50,\"rail\":false},{\"id\":509,\"name\":\"B1 return landing\",\"x\":2100,\"y\":6656,\"w\":660,\"h\":30,\"requiresB\":true,\"rail\":false},{\"id\":545,\"name\":\"East bypass deck\",\"x\":25800,\"y\":7104,\"w\":1700,\"h\":45},{\"id\":556,\"name\":\"Fan inspection balcony\",\"x\":29180,\"y\":7424,\"w\":1330,\"h\":42}],\"crates\":[[87,3],[88,3],[89,3],[90,3],[91,3],[92,3],[93,3],[94,3],[95,3],[96,3],[97,3],[98,3],[99,3],[100,3],[101,3],[102,3],[103,3],[104,3],[105,3],[106,3],[107,3],[108,3],[109,3],[110,3],[111,3],[112,3],[113,3],[114,3],[115,3],[116,3],[117,3],[118,3],[119,3],[120,3],[121,3],[122,3],[123,3],[124,3],[125,3],[126,3],[127,3],[128,3],[129,3],[130,3],[131,3],[132,3],[133,3],[308,3],[309,3],[310,3],[311,3],[516,3],[517,3],[518,3],[519,3],[520,3],[521,3],[522,3],[523,3],[548,3],[549,3],[550,3],[551,3],[559,3],[560,3],[561,3]]}",
+  "droneEvents": [
+    {
+      "at": 43658,
+      "kind": "support-warning",
+      "attack": "drones",
+      "castId": "support-drones-1",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 43658,
+      "kind": "drone-lock",
+      "castId": "support-drones-1",
+      "index": 0,
+      "x": 2210,
+      "y": 6272,
+      "releaseAt": 44898.1633333334,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 44141,
+      "kind": "drone-lock",
+      "castId": "support-drones-1",
+      "index": 1,
+      "x": 2030,
+      "y": 6272,
+      "releaseAt": 45381.43333333341,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 44625,
+      "kind": "drone-lock",
+      "castId": "support-drones-1",
+      "index": 2,
+      "x": 2390,
+      "y": 6272,
+      "releaseAt": 45864.67333333343,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 44908,
+      "kind": "bomb-released",
+      "castId": "support-drones-1",
+      "index": 0,
+      "x": 2210,
+      "y": 6272,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 45108,
+      "kind": "drone-lock",
+      "castId": "support-drones-1",
+      "index": 3,
+      "x": 1916.3333333333335,
+      "y": 6272,
+      "releaseAt": 46347.87333333344,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 45391,
+      "kind": "bomb-released",
+      "castId": "support-drones-1",
+      "index": 1,
+      "x": 2030,
+      "y": 6272,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 45575,
+      "kind": "bomb-exploded",
+      "castId": "support-drones-1",
+      "index": 0,
+      "x": 2210,
+      "y": 6272,
+      "blocked": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 45591,
+      "kind": "drone-lock",
+      "castId": "support-drones-1",
+      "index": 4,
+      "x": 2700.0000000000045,
+      "y": 6272,
+      "releaseAt": 46831.19333333344,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 45874,
+      "kind": "bomb-released",
+      "castId": "support-drones-1",
+      "index": 2,
+      "x": 2390,
+      "y": 6272,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 46058,
+      "kind": "bomb-exploded",
+      "castId": "support-drones-1",
+      "index": 1,
+      "x": 2030,
+      "y": 6272,
+      "blocked": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 46074,
+      "kind": "drone-lock",
+      "castId": "support-drones-1",
+      "index": 5,
+      "x": 2457.000000000006,
+      "y": 6272,
+      "releaseAt": 47314.48333333345,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 46358,
+      "kind": "bomb-released",
+      "castId": "support-drones-1",
+      "index": 3,
+      "x": 1916.3333333333335,
+      "y": 6272,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 46524,
+      "kind": "player-hit",
+      "source": "无人机爆破",
+      "amount": 120,
+      "hp": 1367.4797099999846,
+      "castId": "support-drones-1",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 46524,
+      "kind": "bomb-exploded",
+      "castId": "support-drones-1",
+      "index": 2,
+      "x": 2390,
+      "y": 6272,
+      "blocked": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 46558,
+      "kind": "drone-lock",
+      "castId": "support-drones-1",
+      "index": 6,
+      "x": 2337.000000000006,
+      "y": 6272,
+      "releaseAt": 47797.77333333345,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 46841,
+      "kind": "bomb-released",
+      "castId": "support-drones-1",
+      "index": 4,
+      "x": 2700.0000000000045,
+      "y": 6272,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 47024,
+      "kind": "bomb-exploded",
+      "castId": "support-drones-1",
+      "index": 3,
+      "x": 1916.3333333333335,
+      "y": 6272,
+      "blocked": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 47041,
+      "kind": "drone-lock",
+      "castId": "support-drones-1",
+      "index": 7,
+      "x": 2577.000000000006,
+      "y": 6272,
+      "releaseAt": 48281.01333333344,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 47324,
+      "kind": "bomb-released",
+      "castId": "support-drones-1",
+      "index": 5,
+      "x": 2457.000000000006,
+      "y": 6272,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 47508,
+      "kind": "bomb-exploded",
+      "castId": "support-drones-1",
+      "index": 4,
+      "x": 2700.0000000000045,
+      "y": 6272,
+      "blocked": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 47808,
+      "kind": "bomb-released",
+      "castId": "support-drones-1",
+      "index": 6,
+      "x": 2337.000000000006,
+      "y": 6272,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 47991,
+      "kind": "player-hit",
+      "source": "无人机爆破",
+      "amount": 120,
+      "hp": 1248.9461199999841,
+      "castId": "support-drones-1",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 47991,
+      "kind": "bomb-exploded",
+      "castId": "support-drones-1",
+      "index": 5,
+      "x": 2457.000000000006,
+      "y": 6272,
+      "blocked": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 48291,
+      "kind": "bomb-released",
+      "castId": "support-drones-1",
+      "index": 7,
+      "x": 2577.000000000006,
+      "y": 6272,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 48474,
+      "kind": "player-hit",
+      "source": "无人机爆破",
+      "amount": 120,
+      "hp": 1129.4294099999838,
+      "castId": "support-drones-1",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 48474,
+      "kind": "bomb-exploded",
+      "castId": "support-drones-1",
+      "index": 6,
+      "x": 2337.000000000006,
+      "y": 6272,
+      "blocked": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 48957,
+      "kind": "player-hit",
+      "source": "无人机爆破",
+      "amount": 120,
+      "hp": 1009.9126899999835,
+      "castId": "support-drones-1",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 48957,
+      "kind": "bomb-exploded",
+      "castId": "support-drones-1",
+      "index": 7,
+      "x": 2577.000000000006,
+      "y": 6272,
+      "blocked": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 48957,
+      "kind": "support-ended",
+      "attack": "drones",
+      "castId": "support-drones-1",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 48957,
+      "kind": "support-cancelled",
+      "attack": "drones",
+      "castId": "support-drones-1",
+      "reason": "complete",
+      "released": 0,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    }
+  ],
+  "suppressionCast": "support-suppression-2",
+  "risenBoss": {
+    "x": 2600,
+    "y": 5723.5,
+    "blocked": false
+  },
+  "suppressionEvents": [
+    {
+      "at": 49624,
+      "kind": "support-warning",
+      "attack": "suppression",
+      "castId": "support-suppression-2",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 51557,
+      "kind": "suppression-scan",
+      "castId": "support-suppression-2",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 52140,
+      "kind": "suppression-target",
+      "castId": "support-suppression-2",
+      "target": {
+        "x": 2210,
+        "y": 6237
+      },
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 52607,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 1,
+      "target": {
+        "x": 2210,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 52707,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 2,
+      "target": {
+        "x": 2210,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 52807,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 3,
+      "target": {
+        "x": 2210,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 52907,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 4,
+      "target": {
+        "x": 2210,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 53007,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 5,
+      "target": {
+        "x": 2210,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 53107,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 6,
+      "target": {
+        "x": 2210,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 53207,
+      "kind": "player-hit",
+      "source": "火力压制",
+      "amount": 25,
+      "hp": 989.162099999982,
+      "castId": "support-suppression-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 53207,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 7,
+      "target": {
+        "x": 2210,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 53307,
+      "kind": "player-hit",
+      "source": "火力压制",
+      "amount": 25,
+      "hp": 964.2620799999821,
+      "castId": "support-suppression-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 53307,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 8,
+      "target": {
+        "x": 2210,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 53407,
+      "kind": "player-hit",
+      "source": "火力压制",
+      "amount": 25,
+      "hp": 939.362069999982,
+      "castId": "support-suppression-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 53407,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 9,
+      "target": {
+        "x": 2210,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 53507,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 10,
+      "target": {
+        "x": 2190.9999999999995,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 53573,
+      "kind": "player-hit",
+      "source": "火力压制",
+      "amount": 25,
+      "hp": 914.528689999982,
+      "castId": "support-suppression-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 53607,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 11,
+      "target": {
+        "x": 2152.9999999999986,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 53673,
+      "kind": "bullet-blocked",
+      "castId": "support-suppression-2",
+      "index": 5,
+      "x": 2187.253057384763,
+      "y": 6268,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 53707,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 12,
+      "target": {
+        "x": 2114.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 53773,
+      "kind": "bullet-blocked",
+      "castId": "support-suppression-2",
+      "index": 6,
+      "x": 2187.2530573847644,
+      "y": 6268,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 53807,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 13,
+      "target": {
+        "x": 2076.999999999997,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 53873,
+      "kind": "bullet-blocked",
+      "castId": "support-suppression-2",
+      "index": 7,
+      "x": 2187.2530573847644,
+      "y": 6268,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 53907,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 14,
+      "target": {
+        "x": 2038.999999999997,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 53973,
+      "kind": "bullet-blocked",
+      "castId": "support-suppression-2",
+      "index": 8,
+      "x": 2187.253057384764,
+      "y": 6268,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 54007,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 15,
+      "target": {
+        "x": 2000.9999999999975,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 54073,
+      "kind": "bullet-blocked",
+      "castId": "support-suppression-2",
+      "index": 9,
+      "x": 2187.253057384763,
+      "y": 6268,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 54107,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 16,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 54190,
+      "kind": "bullet-blocked",
+      "castId": "support-suppression-2",
+      "index": 10,
+      "x": 2167.1448730009392,
+      "y": 6268,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 54207,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 17,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 54307,
+      "kind": "bullet-blocked",
+      "castId": "support-suppression-2",
+      "index": 11,
+      "x": 2126.9285042333063,
+      "y": 6268,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 54307,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 18,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 54407,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 19,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 54440,
+      "kind": "bullet-blocked",
+      "castId": "support-suppression-2",
+      "index": 12,
+      "x": 2086.712135465669,
+      "y": 6268,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 54507,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 20,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 54573,
+      "kind": "bullet-blocked",
+      "castId": "support-suppression-2",
+      "index": 13,
+      "x": 2046.4957666980201,
+      "y": 6268,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 54607,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 21,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 54690,
+      "kind": "bullet-blocked",
+      "castId": "support-suppression-2",
+      "index": 14,
+      "x": 2006.2793979303838,
+      "y": 6268,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 54707,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 22,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 54773,
+      "kind": "player-hit",
+      "source": "火力压制",
+      "amount": 25,
+      "hp": 890.7285799999819,
+      "castId": "support-suppression-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 54807,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 23,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 54857,
+      "kind": "player-hit",
+      "source": "火力压制",
+      "amount": 25,
+      "hp": 865.8118999999818,
+      "castId": "support-suppression-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 54907,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 24,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 54957,
+      "kind": "player-hit",
+      "source": "火力压制",
+      "amount": 25,
+      "hp": 840.9118799999819,
+      "castId": "support-suppression-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 55007,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 25,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 55057,
+      "kind": "player-hit",
+      "source": "火力压制",
+      "amount": 25,
+      "hp": 816.0118299999818,
+      "castId": "support-suppression-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 55107,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 26,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 55157,
+      "kind": "player-hit",
+      "source": "火力压制",
+      "amount": 25,
+      "hp": 791.1118999999817,
+      "castId": "support-suppression-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 55207,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 27,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 55257,
+      "kind": "player-hit",
+      "source": "火力压制",
+      "amount": 25,
+      "hp": 766.2118699999817,
+      "castId": "support-suppression-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 55307,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 28,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 55357,
+      "kind": "player-hit",
+      "source": "火力压制",
+      "amount": 25,
+      "hp": 741.3118499999816,
+      "castId": "support-suppression-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 55407,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 29,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 55457,
+      "kind": "player-hit",
+      "source": "火力压制",
+      "amount": 25,
+      "hp": 716.4118299999816,
+      "castId": "support-suppression-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 55507,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 30,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 55557,
+      "kind": "player-hit",
+      "source": "火力压制",
+      "amount": 25,
+      "hp": 691.5117799999816,
+      "castId": "support-suppression-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 55607,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 31,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 55657,
+      "kind": "player-hit",
+      "source": "火力压制",
+      "amount": 25,
+      "hp": 666.6118299999814,
+      "castId": "support-suppression-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 55707,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 32,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 55757,
+      "kind": "player-hit",
+      "source": "火力压制",
+      "amount": 25,
+      "hp": 641.7117699999815,
+      "castId": "support-suppression-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 55807,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 33,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 55857,
+      "kind": "player-hit",
+      "source": "火力压制",
+      "amount": 25,
+      "hp": 616.8117799999815,
+      "castId": "support-suppression-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 55907,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 34,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 55957,
+      "kind": "player-hit",
+      "source": "火力压制",
+      "amount": 25,
+      "hp": 591.9118199999814,
+      "castId": "support-suppression-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 56007,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 35,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 56057,
+      "kind": "player-hit",
+      "source": "火力压制",
+      "amount": 25,
+      "hp": 567.0117699999814,
+      "castId": "support-suppression-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 56107,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 36,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 56157,
+      "kind": "player-hit",
+      "source": "火力压制",
+      "amount": 25,
+      "hp": 542.1117899999815,
+      "castId": "support-suppression-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 56207,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 37,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 56257,
+      "kind": "player-hit",
+      "source": "火力压制",
+      "amount": 25,
+      "hp": 517.2117899999816,
+      "castId": "support-suppression-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 56307,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 38,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 56406,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 39,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 56506,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 40,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 56606,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 41,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 56706,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 42,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 56806,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 43,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 56906,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 44,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 57006,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 45,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 57106,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 46,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 57140,
+      "kind": "support-ended",
+      "attack": "suppression",
+      "castId": "support-suppression-2",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 57140,
+      "kind": "support-cancelled",
+      "attack": "suppression",
+      "castId": "support-suppression-2",
+      "reason": "complete",
+      "released": 8,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    }
+  ],
+  "combatLog": [
+    {
+      "at": 6013,
+      "kind": "skill-warning",
+      "attack": "scavenger",
+      "castId": "scavenger-1",
+      "x": 2210,
+      "y": 6272,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 7630,
+      "kind": "scavenger-released",
+      "castId": "scavenger-1",
+      "x": 2210,
+      "y": 6272,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 8096,
+      "kind": "scavenger-impact",
+      "castId": "scavenger-1",
+      "x": 2210,
+      "y": 5713.828571428571,
+      "duration": 6000,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 9113,
+      "kind": "skill-ended",
+      "attack": "scavenger",
+      "castId": "scavenger-1",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 14112,
+      "kind": "scavenger-surface-ended",
+      "castId": "scavenger-1",
+      "reason": "expired",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 18128,
+      "kind": "piercing-lock",
+      "castId": "piercing-2",
+      "index": 0,
+      "ray": {
+        "x": 2435.1950862909603,
+        "y": 6149.920614351876,
+        "dx": -0.9326975787162759,
+        "dy": 0.3606594330622676,
+        "range": 4400
+      },
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 18128,
+      "kind": "skill-warning",
+      "attack": "piercing",
+      "castId": "piercing-2",
+      "x": 2210,
+      "y": 6272,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 19045,
+      "kind": "player-hit",
+      "source": "穿刺强光",
+      "amount": 180,
+      "hp": 1820,
+      "castId": "piercing-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 19045,
+      "kind": "piercing-fired",
+      "castId": "piercing-2",
+      "index": 0,
+      "ray": {
+        "x": 2435.1950862909603,
+        "y": 6149.920614351876,
+        "dx": -0.9326975787162759,
+        "dy": 0.3606594330622676,
+        "range": 4400
+      },
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 19361,
+      "kind": "piercing-lock",
+      "castId": "piercing-2",
+      "index": 1,
+      "ray": {
+        "x": 2435.1950862909603,
+        "y": 6149.920614351876,
+        "dx": -0.9326975787162759,
+        "dy": 0.3606594330622676,
+        "range": 4400
+      },
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 20278,
+      "kind": "player-hit",
+      "source": "穿刺强光",
+      "amount": 180,
+      "hp": 1641.2331999999992,
+      "castId": "piercing-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 20278,
+      "kind": "piercing-fired",
+      "castId": "piercing-2",
+      "index": 1,
+      "ray": {
+        "x": 2435.1950862909603,
+        "y": 6149.920614351876,
+        "dx": -0.9326975787162759,
+        "dy": 0.3606594330622676,
+        "range": 4400
+      },
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 20595,
+      "kind": "piercing-lock",
+      "castId": "piercing-2",
+      "index": 2,
+      "ray": {
+        "x": 2435.1950862909603,
+        "y": 6149.920614351876,
+        "dx": -0.9326975787162759,
+        "dy": 0.3606594330622676,
+        "range": 4400
+      },
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 21511,
+      "kind": "player-hit",
+      "source": "穿刺强光",
+      "amount": 180,
+      "hp": 1462.4662699999988,
+      "castId": "piercing-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 21511,
+      "kind": "piercing-fired",
+      "castId": "piercing-2",
+      "index": 2,
+      "ray": {
+        "x": 2435.1950862909603,
+        "y": 6149.920614351876,
+        "dx": -0.9326975787162759,
+        "dy": 0.3606594330622676,
+        "range": 4400
+      },
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 22528,
+      "kind": "skill-ended",
+      "attack": "piercing",
+      "castId": "piercing-2",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 31543,
+      "kind": "skill-warning",
+      "attack": "scavenger",
+      "castId": "scavenger-3",
+      "x": 2210,
+      "y": 6272,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 33160,
+      "kind": "scavenger-released",
+      "castId": "scavenger-3",
+      "x": 2210,
+      "y": 6272,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 33626,
+      "kind": "scavenger-impact",
+      "castId": "scavenger-3",
+      "x": 2210,
+      "y": 5713.828571428571,
+      "duration": 6000,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 34643,
+      "kind": "skill-ended",
+      "attack": "scavenger",
+      "castId": "scavenger-3",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 39642,
+      "kind": "scavenger-surface-ended",
+      "castId": "scavenger-3",
+      "reason": "expired",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 43658,
+      "kind": "support-warning",
+      "attack": "drones",
+      "castId": "support-drones-1",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 43658,
+      "kind": "drone-lock",
+      "castId": "support-drones-1",
+      "index": 0,
+      "x": 2210,
+      "y": 6272,
+      "releaseAt": 44898.1633333334,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 44141,
+      "kind": "drone-lock",
+      "castId": "support-drones-1",
+      "index": 1,
+      "x": 2030,
+      "y": 6272,
+      "releaseAt": 45381.43333333341,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 44625,
+      "kind": "drone-lock",
+      "castId": "support-drones-1",
+      "index": 2,
+      "x": 2390,
+      "y": 6272,
+      "releaseAt": 45864.67333333343,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 44908,
+      "kind": "bomb-released",
+      "castId": "support-drones-1",
+      "index": 0,
+      "x": 2210,
+      "y": 6272,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 45108,
+      "kind": "drone-lock",
+      "castId": "support-drones-1",
+      "index": 3,
+      "x": 1916.3333333333335,
+      "y": 6272,
+      "releaseAt": 46347.87333333344,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 45391,
+      "kind": "bomb-released",
+      "castId": "support-drones-1",
+      "index": 1,
+      "x": 2030,
+      "y": 6272,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 45575,
+      "kind": "bomb-exploded",
+      "castId": "support-drones-1",
+      "index": 0,
+      "x": 2210,
+      "y": 6272,
+      "blocked": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 45591,
+      "kind": "drone-lock",
+      "castId": "support-drones-1",
+      "index": 4,
+      "x": 2700.0000000000045,
+      "y": 6272,
+      "releaseAt": 46831.19333333344,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 45874,
+      "kind": "bomb-released",
+      "castId": "support-drones-1",
+      "index": 2,
+      "x": 2390,
+      "y": 6272,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 46058,
+      "kind": "bomb-exploded",
+      "castId": "support-drones-1",
+      "index": 1,
+      "x": 2030,
+      "y": 6272,
+      "blocked": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 46074,
+      "kind": "drone-lock",
+      "castId": "support-drones-1",
+      "index": 5,
+      "x": 2457.000000000006,
+      "y": 6272,
+      "releaseAt": 47314.48333333345,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 46358,
+      "kind": "bomb-released",
+      "castId": "support-drones-1",
+      "index": 3,
+      "x": 1916.3333333333335,
+      "y": 6272,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 46524,
+      "kind": "player-hit",
+      "source": "无人机爆破",
+      "amount": 120,
+      "hp": 1367.4797099999846,
+      "castId": "support-drones-1",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 46524,
+      "kind": "bomb-exploded",
+      "castId": "support-drones-1",
+      "index": 2,
+      "x": 2390,
+      "y": 6272,
+      "blocked": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 46558,
+      "kind": "drone-lock",
+      "castId": "support-drones-1",
+      "index": 6,
+      "x": 2337.000000000006,
+      "y": 6272,
+      "releaseAt": 47797.77333333345,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 46841,
+      "kind": "bomb-released",
+      "castId": "support-drones-1",
+      "index": 4,
+      "x": 2700.0000000000045,
+      "y": 6272,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 47024,
+      "kind": "bomb-exploded",
+      "castId": "support-drones-1",
+      "index": 3,
+      "x": 1916.3333333333335,
+      "y": 6272,
+      "blocked": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 47041,
+      "kind": "drone-lock",
+      "castId": "support-drones-1",
+      "index": 7,
+      "x": 2577.000000000006,
+      "y": 6272,
+      "releaseAt": 48281.01333333344,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 47324,
+      "kind": "bomb-released",
+      "castId": "support-drones-1",
+      "index": 5,
+      "x": 2457.000000000006,
+      "y": 6272,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 47508,
+      "kind": "bomb-exploded",
+      "castId": "support-drones-1",
+      "index": 4,
+      "x": 2700.0000000000045,
+      "y": 6272,
+      "blocked": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 47808,
+      "kind": "bomb-released",
+      "castId": "support-drones-1",
+      "index": 6,
+      "x": 2337.000000000006,
+      "y": 6272,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 47991,
+      "kind": "player-hit",
+      "source": "无人机爆破",
+      "amount": 120,
+      "hp": 1248.9461199999841,
+      "castId": "support-drones-1",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 47991,
+      "kind": "bomb-exploded",
+      "castId": "support-drones-1",
+      "index": 5,
+      "x": 2457.000000000006,
+      "y": 6272,
+      "blocked": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 48291,
+      "kind": "bomb-released",
+      "castId": "support-drones-1",
+      "index": 7,
+      "x": 2577.000000000006,
+      "y": 6272,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 48474,
+      "kind": "player-hit",
+      "source": "无人机爆破",
+      "amount": 120,
+      "hp": 1129.4294099999838,
+      "castId": "support-drones-1",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 48474,
+      "kind": "bomb-exploded",
+      "castId": "support-drones-1",
+      "index": 6,
+      "x": 2337.000000000006,
+      "y": 6272,
+      "blocked": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 48957,
+      "kind": "player-hit",
+      "source": "无人机爆破",
+      "amount": 120,
+      "hp": 1009.9126899999835,
+      "castId": "support-drones-1",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 48957,
+      "kind": "bomb-exploded",
+      "castId": "support-drones-1",
+      "index": 7,
+      "x": 2577.000000000006,
+      "y": 6272,
+      "blocked": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 48957,
+      "kind": "support-ended",
+      "attack": "drones",
+      "castId": "support-drones-1",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 48957,
+      "kind": "support-cancelled",
+      "attack": "drones",
+      "castId": "support-drones-1",
+      "reason": "complete",
+      "released": 0,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 49624,
+      "kind": "support-warning",
+      "attack": "suppression",
+      "castId": "support-suppression-2",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 51557,
+      "kind": "suppression-scan",
+      "castId": "support-suppression-2",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 52140,
+      "kind": "suppression-target",
+      "castId": "support-suppression-2",
+      "target": {
+        "x": 2210,
+        "y": 6237
+      },
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 52607,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 1,
+      "target": {
+        "x": 2210,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 52707,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 2,
+      "target": {
+        "x": 2210,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 52807,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 3,
+      "target": {
+        "x": 2210,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 52907,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 4,
+      "target": {
+        "x": 2210,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 53007,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 5,
+      "target": {
+        "x": 2210,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 53107,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 6,
+      "target": {
+        "x": 2210,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 53207,
+      "kind": "player-hit",
+      "source": "火力压制",
+      "amount": 25,
+      "hp": 989.162099999982,
+      "castId": "support-suppression-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 53207,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 7,
+      "target": {
+        "x": 2210,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 53307,
+      "kind": "player-hit",
+      "source": "火力压制",
+      "amount": 25,
+      "hp": 964.2620799999821,
+      "castId": "support-suppression-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 53307,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 8,
+      "target": {
+        "x": 2210,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 53407,
+      "kind": "player-hit",
+      "source": "火力压制",
+      "amount": 25,
+      "hp": 939.362069999982,
+      "castId": "support-suppression-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 53407,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 9,
+      "target": {
+        "x": 2210,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 53507,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 10,
+      "target": {
+        "x": 2190.9999999999995,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 53573,
+      "kind": "player-hit",
+      "source": "火力压制",
+      "amount": 25,
+      "hp": 914.528689999982,
+      "castId": "support-suppression-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 53607,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 11,
+      "target": {
+        "x": 2152.9999999999986,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 53673,
+      "kind": "bullet-blocked",
+      "castId": "support-suppression-2",
+      "index": 5,
+      "x": 2187.253057384763,
+      "y": 6268,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 53707,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 12,
+      "target": {
+        "x": 2114.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 53773,
+      "kind": "bullet-blocked",
+      "castId": "support-suppression-2",
+      "index": 6,
+      "x": 2187.2530573847644,
+      "y": 6268,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 53807,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 13,
+      "target": {
+        "x": 2076.999999999997,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 53873,
+      "kind": "bullet-blocked",
+      "castId": "support-suppression-2",
+      "index": 7,
+      "x": 2187.2530573847644,
+      "y": 6268,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 53907,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 14,
+      "target": {
+        "x": 2038.999999999997,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 53973,
+      "kind": "bullet-blocked",
+      "castId": "support-suppression-2",
+      "index": 8,
+      "x": 2187.253057384764,
+      "y": 6268,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 54007,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 15,
+      "target": {
+        "x": 2000.9999999999975,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 54073,
+      "kind": "bullet-blocked",
+      "castId": "support-suppression-2",
+      "index": 9,
+      "x": 2187.253057384763,
+      "y": 6268,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 54107,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 16,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 54190,
+      "kind": "bullet-blocked",
+      "castId": "support-suppression-2",
+      "index": 10,
+      "x": 2167.1448730009392,
+      "y": 6268,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 54207,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 17,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 54307,
+      "kind": "bullet-blocked",
+      "castId": "support-suppression-2",
+      "index": 11,
+      "x": 2126.9285042333063,
+      "y": 6268,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 54307,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 18,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 54407,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 19,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 54440,
+      "kind": "bullet-blocked",
+      "castId": "support-suppression-2",
+      "index": 12,
+      "x": 2086.712135465669,
+      "y": 6268,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 54507,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 20,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 54573,
+      "kind": "bullet-blocked",
+      "castId": "support-suppression-2",
+      "index": 13,
+      "x": 2046.4957666980201,
+      "y": 6268,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 54607,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 21,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 54690,
+      "kind": "bullet-blocked",
+      "castId": "support-suppression-2",
+      "index": 14,
+      "x": 2006.2793979303838,
+      "y": 6268,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 54707,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 22,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 54773,
+      "kind": "player-hit",
+      "source": "火力压制",
+      "amount": 25,
+      "hp": 890.7285799999819,
+      "castId": "support-suppression-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 54807,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 23,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 54857,
+      "kind": "player-hit",
+      "source": "火力压制",
+      "amount": 25,
+      "hp": 865.8118999999818,
+      "castId": "support-suppression-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 54907,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 24,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 54957,
+      "kind": "player-hit",
+      "source": "火力压制",
+      "amount": 25,
+      "hp": 840.9118799999819,
+      "castId": "support-suppression-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 55007,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 25,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 55057,
+      "kind": "player-hit",
+      "source": "火力压制",
+      "amount": 25,
+      "hp": 816.0118299999818,
+      "castId": "support-suppression-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 55107,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 26,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 55157,
+      "kind": "player-hit",
+      "source": "火力压制",
+      "amount": 25,
+      "hp": 791.1118999999817,
+      "castId": "support-suppression-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 55207,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 27,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 55257,
+      "kind": "player-hit",
+      "source": "火力压制",
+      "amount": 25,
+      "hp": 766.2118699999817,
+      "castId": "support-suppression-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 55307,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 28,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 55357,
+      "kind": "player-hit",
+      "source": "火力压制",
+      "amount": 25,
+      "hp": 741.3118499999816,
+      "castId": "support-suppression-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 55407,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 29,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 55457,
+      "kind": "player-hit",
+      "source": "火力压制",
+      "amount": 25,
+      "hp": 716.4118299999816,
+      "castId": "support-suppression-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 55507,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 30,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 55557,
+      "kind": "player-hit",
+      "source": "火力压制",
+      "amount": 25,
+      "hp": 691.5117799999816,
+      "castId": "support-suppression-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 55607,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 31,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 55657,
+      "kind": "player-hit",
+      "source": "火力压制",
+      "amount": 25,
+      "hp": 666.6118299999814,
+      "castId": "support-suppression-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 55707,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 32,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 55757,
+      "kind": "player-hit",
+      "source": "火力压制",
+      "amount": 25,
+      "hp": 641.7117699999815,
+      "castId": "support-suppression-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 55807,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 33,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 55857,
+      "kind": "player-hit",
+      "source": "火力压制",
+      "amount": 25,
+      "hp": 616.8117799999815,
+      "castId": "support-suppression-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 55907,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 34,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 55957,
+      "kind": "player-hit",
+      "source": "火力压制",
+      "amount": 25,
+      "hp": 591.9118199999814,
+      "castId": "support-suppression-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 56007,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 35,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 56057,
+      "kind": "player-hit",
+      "source": "火力压制",
+      "amount": 25,
+      "hp": 567.0117699999814,
+      "castId": "support-suppression-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 56107,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 36,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 56157,
+      "kind": "player-hit",
+      "source": "火力压制",
+      "amount": 25,
+      "hp": 542.1117899999815,
+      "castId": "support-suppression-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 56207,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 37,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 56257,
+      "kind": "player-hit",
+      "source": "火力压制",
+      "amount": 25,
+      "hp": 517.2117899999816,
+      "castId": "support-suppression-2",
+      "dot": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 56307,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 38,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 56406,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 39,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 56506,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 40,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 56606,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 41,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 56706,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 42,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 56806,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 43,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 56906,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 44,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 57006,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 45,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 57106,
+      "kind": "bullet-fired",
+      "castId": "support-suppression-2",
+      "index": 46,
+      "target": {
+        "x": 1981.9999999999977,
+        "y": 6237
+      },
+      "lastKnown": false,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 57140,
+      "kind": "support-ended",
+      "attack": "suppression",
+      "castId": "support-suppression-2",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 57140,
+      "kind": "support-cancelled",
+      "attack": "suppression",
+      "castId": "support-suppression-2",
+      "reason": "complete",
+      "released": 8,
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 57906,
+      "kind": "support-warning",
+      "attack": "suppression",
+      "castId": "support-suppression-3",
+      "view": {
+        "inside": true,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "at": 57923,
+      "kind": "support-cancelled",
+      "attack": "suppression",
+      "castId": "support-suppression-3",
+      "reason": "outside-view",
+      "released": 0,
+      "view": {
+        "inside": false,
+        "zoom": 0.48,
+        "canvas": [
+          1920,
+          1080
+        ]
+      }
+    }
+  ],
+  "finished": "2026-09-28T19:30:01.152Z"
+}
