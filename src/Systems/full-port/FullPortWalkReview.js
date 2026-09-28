@@ -20,17 +20,18 @@ export default class FullPortWalkReview {
  }
  updateSlice(a,b,elapsed){
   const s=this.s,step=CARGO_WEST_ROUTE[a.index],grounded=b.blocked.down||b.touching.down;
-  if(!a.entered){a.entered=true;a.stepAt=s.time.now;a.second=false;a.jumpAt=null;
+  if(!a.entered){a.entered=true;a.stepAt=s.time.now;a.second=false;a.jumpAt=null;a.airborne=false;a.startY=b.bottom;a.minY=b.bottom;
    if(step.drop){s.keyS.isDown=true;s.keyS.isUp=false;a.dropAt=s.time.now;}
   }
   if(a.dropAt!=null&&s.time.now-a.dropAt>180){s.keyS.isDown=false;s.keyS.isUp=true;a.dropAt=null;}
   this.hold(Math.abs(step.x-b.center.x)>8?Math.sign(step.x-b.center.x):0);
   if(step.jump&&a.jumpAt===null&&grounded&&(step.takeoff==null||Math.abs(step.takeoff-b.center.x)<12)){s.playerController.inputBuffer.push('jump',{},140);a.jumpAt=s.time.now;}
   if(step.jump!=='single'&&a.jumpAt!==null&&!a.second&&s.time.now-a.jumpAt>=(step.doubleAfter??500)&&!grounded){s.playerController.inputBuffer.push('jump',{},140);a.second=true;}
-  this.samples.push({t:elapsed,step:a.index,x:b.center.x,y:b.bottom,vx:b.velocity.x,vy:b.velocity.y,grounded,contact:s.rampContact,jumps:s.jumpCount,input:{A:s.keyA.isDown,D:s.keyD.isDown,S:s.keyS.isDown},dash:s.playerController.directionalDash.isDashing,blink:s.playerController.blinkAbility.isBlinking});
+  if(a.jumpAt!==null&&!grounded)a.airborne=true;a.minY=Math.min(a.minY,b.bottom);
+  this.samples.push({t:elapsed,step:a.index,x:b.center.x,y:b.bottom,vx:b.velocity.x,vy:b.velocity.y,grounded,ceiling:b.blocked.up||b.touching.up,contact:s.rampContact,jumps:s.jumpCount,input:{A:s.keyA.isDown,D:s.keyD.isDown,S:s.keyS.isDown},dash:s.playerController.directionalDash.isDashing,blink:s.playerController.blinkAbility.isBlinking});
   this.out.textContent=`一屏连续核对 ${a.index+1}/${CARGO_WEST_ROUTE.length} · ${step.name} · ${b.center.x.toFixed(0)},${b.bottom.toFixed(0)} → ${step.x},${step.y}`;
-  if(Math.abs(step.x-b.center.x)<14&&Math.abs(step.y-b.bottom)<8&&grounded){
-   this.results.push({name:step.name,t:elapsed,actual:[b.center.x,b.bottom],pass:true});a.index++;a.entered=false;
+  if(Math.abs(step.x-b.center.x)<14&&Math.abs(step.y-b.bottom)<8&&grounded&&(!step.jump||a.airborne)&&a.startY-a.minY>=(step.minRise??0)){
+   this.results.push({name:step.name,t:elapsed,actual:[b.center.x,b.bottom],rise:a.startY-a.minY,pass:true});a.index++;a.entered=false;
    if(a.index===CARGO_WEST_ROUTE.length)this.finishSlice(true);
   }else if(s.time.now-a.stepAt>10000||elapsed>110000)this.finishSlice(false,step.name);
  }

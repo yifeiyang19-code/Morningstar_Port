@@ -63,7 +63,7 @@ export default class FullPortArt {
      if(o.part==='lamp'){const g=c.createRadialGradient(o.x+25,o.y+50,3,o.x+25,o.y+75,160);g.addColorStop(0,'#ffc37427');g.addColorStop(1,'#ffbc5800');c.fillStyle=g;c.fillRect(o.x-140,o.y-50,330,300);}
      this.part(c,o.part,o.x,o.y,o.scale);
    }else if(o.kind==='roomBay'){
-     c.save();c.globalAlpha=.36;const sc=o.h/552;this.repeat(c,'sampleWall',o.x,o.y,o.w,sc);c.restore();
+     c.save();c.globalAlpha=o.tone??.36;const sc=o.h/552;this.repeat(c,'sampleWall',o.x,o.y,o.w,sc);c.restore();
    }else if(o.kind==='sampleDeck'){
      this.repeat(c,'sampleBeam',o.x,o.y,o.w,o.h/155);
    }else if(o.kind==='sampleColumn'){
