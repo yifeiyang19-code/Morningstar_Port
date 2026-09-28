@@ -190,6 +190,7 @@ export default class PlayerController {
     if (!this.player || !this.player.active) return;
 
     this.sampleInput();
+    scene.facilities?.handleLiftInput?.(this);
 
     this.animationStateMachine?.update();
     this.ghostTrail?.update(time);

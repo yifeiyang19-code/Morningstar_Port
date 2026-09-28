@@ -49,43 +49,46 @@ export function buildFullPort(){
  solid('west boundary',96,128,64,8000);solid('east boundary',32448,128,64,8000);
  // WEST: six reachable positive floors, a separate ordinary and roof lift.
  // West tower: recessed rooms, readable lift shaft and substantial outside frame.
- wall(160,128,3072,4720,.24);
+ // Recessed room artwork owns the storey walls. Keep the old plated backing
+ // only above 5F and in the lift shaft; stacking both patterns creates ghosts.
+ wall(160,128,3072,4720,.24,[[160,128],[3232,128],[3232,2560],[960,2560],[960,4848],[160,4848]]);
  for(const x of [160,920])column(x,128,6144,x===920?112:180);
  // One exterior pier, wholly inside the region edge. Rear structure does not
  // block the G / 1F exits or hide a jumping actor. No duplicate portal legs.
  const westEdge=REGIONS.find(r=>r.id==='west').bounds;
  d.art.push({kind:'sampleColumn',name:'West exterior pier',x:westEdge[0]+westEdge[2]-180,y:128,w:160,h:6144,layer:8,id:++id});
- for(const [y,h] of [[4864,704],[5568,704]])d.art.push({kind:'roomBay',name:'West enclosed interior',x:960,y,w:2112,h,tone:.42,layer:6,id:++id});
+ for(const [y,h] of [[2560,768],[3328,768],[4096,768],[4864,704],[5568,704]])d.art.push({kind:'roomBay',name:'West enclosed interior',x:960,y,w:2112,h,tone:.42,layer:6,id:++id});
  for(const [x,w] of [[900,860],[2210,1022]])d.art.push({kind:'sampleDeck',x,y:6272,w,h:112,layer:11,id:++id});
  const fs=['G','1F','2F','3F','4F','5F'];
  for(const f of fs){const y=FLOORS[f];
-   if(f==='1F'||f==='2F'){
+   if(f!=='G'){
      // The stairwell is a real opening. The diagonal ends flush at the right landing,
      // A full single-jump envelope (680^2 / (2*900)), actor height and fascia
      // fit beneath the cut-back west lip; the opening is crossed with two jumps.
      for(const [x,w,suffix] of [[880,800,'west'],[2500,732,'arrival']]){
        const r=deck('West '+f+' '+suffix,x,y,w,64,false,{rail:false});d.art.find(o=>o.id===r.id).kind='sampleDeck';
      }
-   }else if(f!=='G')deck('West '+f,880,y,2352,64,false,{rail:false});
+   }
    label(f,995,y-145,120);for(const x of [1030,2070,2820])light(x,y-230);
  }
- for(let i=0;i<fs.length-1;i++){const low=FLOORS[fs[i]],high=FLOORS[fs[i+1]],mid=(low+high)/2;
-   if(i<2)stair('West corridor '+fs[i]+'-'+fs[i+1],1100,low,2500,high,{rail:false});
-   else{stair('West stair '+i+'a',1100,low,1820,mid,{rail:false});deck('West landing '+i,1760,mid,220,30,false,{rail:false});stair('West stair '+i+'b',1900,mid,1180,high,{rail:false});}
+ for(let i=0;i<fs.length-1;i++){const low=FLOORS[fs[i]],high=FLOORS[fs[i+1]];
+   stair('West corridor '+fs[i]+'-'+fs[i+1],1100,low,2500,high,{rail:false});
  }
  d.lifts.push({id:'west',x:400,w:480,stops:fs,ys:fs.map(f=>FLOORS[f]),initial:'5F',rule:'west'});
  d.lifts.push({id:'crown',x:2770,w:300,stops:['5F','T'],ys:[2560,128],initial:'5F',rule:'crown',requiresG:true});
  d.controls.push({id:'G',kind:'power',x:2280,y:6272,seconds:90});
  deck('west lift landing',400,2560,480,30,false,{rail:false});deck('roof lift lower landing',2730,2560,410,30,false,{rail:false});
- d.shuttle={x:3260,y:4864,w:270,min:3260,max:4560};deck('Cargo shuttle stop',4420,4864,360,40);
+ // Cargo already has a load deck here. Do not add a second dangling station
+ // beneath it; the shuttle and its existing activation controls remain.
+ d.shuttle={x:3260,y:4864,w:270,min:3260,max:4560};
  d.controls.push({id:'shuttle-west',kind:'shuttle',x:3190,y:4864},{id:'shuttle-cargo',kind:'shuttle',x:4570,y:4864});
  // CARGO: load-bearing shelves with vertical wells, alternating box heights and roof paths.
  // Crates retain their source aspect; each load rests on a real crate or structural shelf.
  const cargoShelf=(x,y,w)=>{const r=deck('Cargo load deck',x,y,w,96);const a=d.art.find(o=>o.id===r.id);a.kind='sampleDeck';
    for(const xx of [x+28,x+w-136]){
-     // In the review slice, terminate each upright on the first real supporting
-     // deck; the lower bay has its own legs. Other Cargo bays stay unchanged.
-     const support=xx<4960?d.platforms.filter(p=>p.name==='Cargo load deck'&&p.y>y&&xx>=p.x&&xx+136<=p.x+p.w).sort((a,b)=>a.y-b.y)[0]:null;
+     // Approved bearing rule across Cargo: each shelf post ends on the first
+     // actual load deck beneath it, instead of duplicating legs through a stack.
+     const support=d.platforms.filter(p=>p.name==='Cargo load deck'&&p.y>y&&xx>=p.x&&xx+136<=p.x+p.w).sort((a,b)=>a.y-b.y)[0];
      d.art.push({kind:'sampleColumn',name:'Cargo shelf upright',supports:r.id,bearing:support?.id??'ground',x:xx,y:y+96,w:136,h:(support?.y??6272)-y-96,layer:8,id:++id});
    }};
  const stack=(x,feet,n,color=0)=>{for(let j=0;j<n;j++)crate(x,feet-j*256,256,(j+color)%3,{loose:j===0,cluster:'cargo'});};
@@ -95,13 +98,13 @@ export function buildFullPort(){
  for(const [x,n,c] of [[4500,1,0],[5090,2,1],[6330,1,2],[6920,2,0],[7510,1,1],[8560,1,0],[9220,2,1],[9820,1,2]])stack(x,4736,n,c);
  for(const [x,n,c] of [[4830,1,1],[7060,1,0],[7650,2,1],[8260,1,0],[9270,1,2],[9860,2,0]])stack(x,3968,n,c);
  // Low-contrast warehouse bays sit behind cargo; foreground shelf edges remain dominant.
- for(const [x,y,w,h] of [[3510,5632,1720,590],[5710,5632,1860,590],[4130,4864,1710,590],[6300,4864,1710,590]])d.art.push({kind:'roomBay',x,y,w,h,tone:x<4960?.13:.36,layer:6,id:++id});
- for(const [x,y] of [[3570,5480],[5190,5480],[5780,5480],[7490,5480],[4180,4710],[5800,4710],[6370,4710],[7950,4710]]){light(x,y+125);if(x>=5000)part('sampleEquipment',x+100,y+210,.48,7);}
+ for(const [x,y,w,h] of [[3510,5632,1720,590],[5710,5632,1860,590],[4130,4864,1710,590],[6300,4864,1710,590]])d.art.push({kind:'roomBay',x,y,w,h,tone:.13,layer:6,id:++id});
+ for(const [x,y] of [[3570,5480],[5190,5480],[5780,5480],[7490,5480],[4180,4710],[5800,4710],[6370,4710],[7950,4710]])light(x,y+125);
  for(const [x,top,w,loadX,loadBottom] of [[4880,3456,1920,6150,4480],[7560,3104,2270,8250,4190],[9710,3760,1320,9950,5130]]){
    column(x,top,6272-top,104);column(x+w-104,top,6272-top,104);deck('Cargo gantry',x,top,w,94);
    d.cranes.push({id:'C'+(d.cranes.length+1),x,top,w,loadX,loadY:loadBottom-304,loadW:545,loadH:256,clawY:loadBottom-370});light(x+80,top+100);light(x+w-130,top+100);
  }
- for(const [x,y,w] of [[4520,4864,360],[5950,4480,320],[7850,3500,320],[10500,4320,300]])deck('Cargo transfer ledge',x,y,w,64,false,{rail:x>=5000});
+ for(const [x,y,w] of [[5950,4480,320],[7850,3500,320],[10500,4320,300]])deck('Cargo transfer ledge',x,y,w,64,false,{rail:x>=5000});
  // CENTRAL DOCK: deep drydock, three cutaway decks, actual ship hull and wheelhouse.
  deck('dock west rim',11264,6272,1350,100,true);deck('dock east rim',21020,6272,996,100,true);
  deck('drydock floor',12500,6848,8450,128,true);

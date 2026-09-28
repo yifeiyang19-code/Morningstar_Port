@@ -91,6 +91,7 @@ export default class FullPortScene extends Phaser.Scene {
      const inspectCamera=()=>{if(this.exporting)return;const c=this.cameras.main,v=c.worldView,b=this.player.body.center;const state={canvas:[this.scale.width,this.scale.height],zoom:c.zoom,world:[v.width,v.height],playerScreen:[(b.x-v.x)*c.zoom,(b.y-v.y)*c.zoom],bossInView:this.canBossAttack(),overview:this.overviewOpen};cameraStatus.dataset.camera=JSON.stringify(state);cameraStatus.textContent=`画布 ${state.canvas.join(' × ')} · 世界视野 ${state.world.map(Math.round).join(' × ')} · 玩家中心 ${state.playerScreen.map(Math.round).join(', ')} · Boss ${state.bossInView?'完整入镜':'未完整入镜'}`;};
      this.game.events.on('postrender',inspectCamera);this.events.once('shutdown',()=>this.game.events.off('postrender',inspectCamera));
      const jump=document.createElement('button');jump.textContent='跳跃（空格）';jump.onclick=()=>this.playerController.inputBuffer.push('jump',{},140);p.querySelector('[data-move]').append(jump);
+     for(const [key,label] of [['W','电梯上行（W）'],['S','电梯下行（S）']]){const b=document.createElement('button');b.textContent=label;b.onclick=()=>this.playerController.inputBuffer.push('dash:'+key,{},140);p.querySelector('[data-move]').append(b);}
    }
    document.body.append(p);
  }

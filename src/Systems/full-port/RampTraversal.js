@@ -29,7 +29,7 @@ export default class RampTraversal {
     const now=s.time.now;
     for(const [id,until] of this.excluded)if(now>=until)this.excluded.delete(id);
     const held=!!s.keyS?.isDown,drop=held&&!this.sHeld;this.sHeld=held;
-    if(drop&&this.contact!==null){this.excluded.set(this.contact,now+900);this.contact=null;b.setVelocityY(150);}
+    if(drop&&!s.liftInputActive&&this.contact!==null){this.excluded.set(this.contact,now+900);this.contact=null;b.setVelocityY(150);}
     if(s.playerController?.directionalDash?.isDashing||s.playerController?.blinkAbility?.isBlinking){this.contact=null;record();return;}
     const prev=this.previous||{x:b.prev.x+b.halfWidth,bottom:b.prev.y+b.height};
     // A teleport must never be mistaken for a sweep through a ramp.

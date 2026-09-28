@@ -3,7 +3,8 @@ import {EngineHeatStudy} from '../port-mechanisms/EngineHeat.js';
 import {FireControlStudy} from '../port-mechanisms/FireControl.js';
 import {gunPivot,intersects} from '../port-mechanisms/Layout.js';
 import {CABIN,bodyInCabin,FLOORS} from './FullPortLayout.js';
-import {advanceLift,liftDestination,pushLiftToTop,G_POWER_SECONDS} from './LiftMotion.js';
+import {advanceLift,liftDestination,canSelectLift,selectLiftDirection,pushLiftToTop,callLift,updateLiftExit,G_POWER_SECONDS} from './LiftMotion.js';
+import LiftPresentation from './LiftPresentation.js';
 
 const overlap=(a,b)=>intersects({x:a.x,y:a.y,width:a.width??a.w,height:a.height??a.h},b);
 export default class FullPortFacilities {
@@ -27,7 +28,7 @@ export default class FullPortFacilities {
  createLifts(){
   this.lifts=this.d.lifts.map(spec=>{
    const l={...spec,at:spec.stops.indexOf(spec.initial),moving:false,target:null,ready:false,phase:'idle',door:0,passenger:false};l.y=spec.ys[l.at];l.scale=spec.w/591;
-   l.car=this.renderer.sprite('cabin',l.x,l.y-369*l.scale,l.scale,-4);l.left=this.renderer.sprite('doorLeft',l.x+70*l.scale,l.y-359*l.scale,l.scale*.88,26);l.right=this.renderer.sprite('doorRight',l.x+307*l.scale,l.y-359*l.scale,l.scale*.88,26);
+   l.view=new LiftPresentation(this.s,l);l.car=l.view.back;l.left=l.view.left;l.right=l.view.right;
    l.floor=this.s.arena.createStaticRect(spec.id+' car floor',l.x,l.y,l.w,22,this.s.platformBodies,{kind:'platform',oneWay:true});l.floorValues=[l.x,l.y,l.w,22];this.s.arena.platformRects.push(l.floorValues);
    for(let y=Math.min(...l.ys)-220;y<Math.max(...l.ys);y+=430*l.scale)this.renderer.sprite('rail',l.x+l.w*.35,y,l.scale,-20);
    spec.stops.forEach((f,i)=>{const n=this.node('lift',`${spec.id} ${f}`,l.x+l.w+90,l.ys[i]);n.lift=l;n.stop=i;});return l;
@@ -74,8 +75,8 @@ export default class FullPortFacilities {
   }else if(n.kind==='shuttle'){this.shuttle.active=true;this.shuttle.sprite.setAlpha(1);if(!this.s.arena.platformRects.includes(this.shuttle.values))this.s.arena.platformRects.push(this.shuttle.values);this.s.arena.sync();this.e.say('往返平台已启动；被毁后可在两侧站点重启。');}
   else if(n.kind==='lift'){
    const l=n.lift;if(l.requiresG&&!this.gDone){this.e.say('天台电梯需要先开启 G 层电源。');return;}
-   if(l.jetDriven||l.passenger||l.phase==='closing'||l.phase==='riding'||l.phase==='unloading'){this.e.say('电梯正在运行，请等候。');return;}
-   l.target=n.stop;l.ready=false;l.moving=true;l.door=0;l.phase='calling';this.e.say('电梯正在到达当前楼层；开门后进入，关门后升降。');
+   if(!callLift(l,n.stop)){this.e.say('电梯正在运行，请等候。');return;}
+   this.e.say('已按铃：进舱后 W 到顶层 / S 到底层，选择后关门运行。');
   }else this.interact(n);
  }
  moveBody(obj,x,y,w,h){obj.setPosition(x+w/2,y+h/2);obj.body.updateFromGameObject();}
@@ -102,14 +103,29 @@ export default class FullPortFacilities {
   if(inside&&!this.playerLift){l.passenger=true;this.playerLift=l;this.s.clearHeldKeys?.();this.s.playerController?.directionalDash.interrupt();this.s.playerController?.blinkAbility.interrupt();this.s.ramps?.reset();this.s.playerLiftInvulnerable=true;}
   this.e.log?.('lift-jet-push',{lift:l.id,to:l.stops[l.target],passenger:l.passenger});return true;
  }
+ handleLiftInput(controller){
+  const l=this.lifts.find(l=>canSelectLift(l,this.s.player.body));
+  this.s.liftInputActive=!!l;
+  if(!l)return;
+  l.hasBoarded=true;l.awaitingChoice=true;
+  const taps=this.s.inputState.dashTap,up=taps.W,down=taps.S;
+  taps.W=taps.S=false;
+  // Lift selection owns vertical taps before movement and dash consume them.
+  for(const k of ['W','S'])controller.directionalDash.lastTap[k]=-Infinity;
+  if(up===down)return;
+  if(l.requiresG&&!this.gDone){this.e.say('天台电梯需要先开启 G 层电源。');return;}
+  const direction=up?'W':'S',target=liftDestination(l,direction);
+  if(!selectLiftDirection(l,direction)){this.e.say(`已在${up?'最高':'最低'}停靠层 ${l.stops[target]}。`);return;}
+  l.awaitingChoice=false;this.playerLift=l;this.s.clearHeldKeys?.();controller.directionalDash.interrupt();controller.blinkAbility.interrupt();this.s.ramps?.reset();
+  this.s.controlsLocked=true;this.s.playerLiftInvulnerable=true;
+  this.e.log?.('lift-board',{lift:l.id,from:l.stops[l.at],to:l.stops[l.target],direction});
+ }
  updateLifts(dt){
   for(const l of this.lifts){
    const p=this.s.player.body,inside=p.center.x>l.x+45&&p.center.x<l.x+l.w-45&&Math.abs(p.bottom-l.y)<120;
    if(l.jetDriven&&l.phase==='closing'&&inside&&Math.abs(p.bottom-l.y)<32&&!l.passenger&&!this.playerLift){l.passenger=true;this.playerLift=l;this.s.clearHeldKeys?.();this.s.playerLiftInvulnerable=true;}
-   if(l.phase==='open'&&inside&&(!l.requiresG||this.gDone)){
-    l.target=liftDestination(l);l.ready=false;l.passenger=true;l.phase='closing';this.playerLift=l;this.s.clearHeldKeys?.();this.s.playerController?.directionalDash.interrupt();this.s.playerController?.blinkAbility.interrupt();this.s.ramps?.reset();this.e.log?.('lift-board',{lift:l.id,from:l.stops[l.at],to:l.stops[l.target]});
-   }
-   advanceLift(l,dt);
+   l.awaitingChoice=canSelectLift(l,p);if(l.awaitingChoice){l.hasBoarded=true;this.prompt=`电梯 · W 上行至 ${l.stops[liftDestination(l,'W')]} / S 下行至 ${l.stops[liftDestination(l,'S')]} · A/D 离舱`;}
+   updateLiftExit(l,p);advanceLift(l,dt);
    if(l.passenger){
     this.s.controlsLocked=true;this.s.playerLiftInvulnerable=true;p.enable=false;p.allowGravity=false;p.setVelocity(0,0);
     this.s.place(this.s.player,l.x+l.w/2,l.y);this.s.player.x+=l.x+l.w/2-p.center.x;p.updateFromGameObject();
@@ -119,9 +135,8 @@ export default class FullPortFacilities {
     l.passenger=false;this.playerLift=null;this.s.playerLiftInvulnerable=false;this.s.controlsLocked=false;p.enable=true;p.allowGravity=true;
     this.e.log?.('lift-arrival',{lift:l.id,floor:l.stops[l.at]});this.e.say(`电梯到达 ${l.stops[l.at]}，已开门。`);
    }
-   if(l.phase==='unloading'&&!inside)l.phase='idle';
    if(l.floor){this.moveBody(l.floor,l.x,l.y,l.w,22);l.floorValues[1]=l.y;}
-   l.car.y=l.y-369*l.scale;l.left.y=l.right.y=l.y-359*l.scale;l.left.x=l.x+(70-65*l.door)*l.scale;l.right.x=l.x+(307+103*l.door)*l.scale;
+   l.view.update();
   }
  }
  standingOnCrane(c){const p=this.s.player.body;return p.center.x>=c.x-10&&p.center.x<=c.x+545+10&&Math.abs(p.bottom-(c.cy+20))<25&&p.velocity.y>=-20;}
@@ -194,7 +209,7 @@ export default class FullPortFacilities {
  }
  update(delta){
   const dt=Math.min(delta,50)/1000;this.s.controlsLocked=false;this.cables.clear();if(!this.e.result){this.updateControls(dt);this.updateLifts(dt);this.updateCranes(dt);this.updateShuttle(dt);this.updateCrates(dt);this.updateTurrets(dt);this.updateHeat(dt);}this.draw();
-  this.status=`G ${this.gDone?Math.ceil(this.gRemaining)+' 秒':'关闭 / E 开启'} · B2 ${this.aDone?'已供电':'离线'} · B1 ${this.bDone?'已供电':'离线'} · 主机 ${Math.round(this.heat.temperature*100)}% · ${this.turrets.map(t=>t.id+':'+t.model.state).join(' / ')}\n电梯 ${this.lifts.map(l=>l.id+':'+({idle:l.stops[l.at],calling:'到站中',open:'已开门',closing:'关门',riding:'运行→'+l.stops[l.target],opening:'开门',unloading:'请出舱'}[l.phase]||l.phase)).join(' / ')}${this.playerLift?' · 乘梯无敌':''}`;
+  this.status=`G ${this.gDone?Math.ceil(this.gRemaining)+' 秒':'关闭 / E 开启'} · B2 ${this.aDone?'已供电':'离线'} · B1 ${this.bDone?'已供电':'离线'} · 主机 ${Math.round(this.heat.temperature*100)}% · ${this.turrets.map(t=>t.id+':'+t.model.state).join(' / ')}\n电梯 ${this.lifts.map(l=>l.id+':'+(l.awaitingChoice?'W 顶层 / S 底层':({idle:l.stops[l.at]+' / 已关门',calling:'到站中','call-closing':'呼叫关门',sealing:'离舱关门',open:'已开门',closing:'关门',riding:'运行→'+l.stops[l.target],opening:'开门',unloading:'请出舱'}[l.phase]||l.phase))).join(' / ')}${this.playerLift?' · 乘梯无敌':''}`;
  }
 }
 // Shared weapon state, ray collision and finite-ammo rules. No legacy map construction.

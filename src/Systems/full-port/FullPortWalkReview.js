@@ -1,5 +1,7 @@
 import {CARGO_WEST_ROUTE,CARGO_WEST_SLICE} from './CargoWestSlice.js';
-import {captureFacilityState} from './FullPortCapture.js';
+import captureFullPort,{captureFacilityState} from './FullPortCapture.js';
+import {westTowerRoute} from './WestTowerRoute.js';
+import LiftDoorReview from './LiftDoorReview.js';
 // Development review controls drive the same movement keys and real Arcade bodies.
 // Only each isolated test's starting location is placed; travel is never teleported.
 export default class FullPortWalkReview {
@@ -8,18 +10,46 @@ export default class FullPortWalkReview {
   const box=document.createElement('details'),summary=document.createElement('summary');summary.textContent='通行与电梯验证';box.append(summary);s.panel.append(box);this.box=box;
   for(const [title,fn] of [['实测：全图斜坡',()=>this.startRamps()],['实测：B1 解锁后坡道',()=>this.startRamps(true)],['实测：左塔往返录像',()=>this.startRoute()],['实测：Cargo 攀登录像',()=>this.startCargo()],['实测：电梯升降录像',()=>this.startLift()],['停止实测',()=>this.stop()]]){const b=document.createElement('button');b.textContent=title;b.onclick=fn;box.append(b);}
   const slice=document.createElement('button');slice.textContent='连续核对：Cargo—左塔首层';slice.onclick=()=>this.startSlice();box.append(slice);
+  const tower=document.createElement('button');tower.textContent='连续核对：左塔 G—5F 往返';tower.onclick=()=>this.startTower();box.append(tower);
+  const upper=document.createElement('button');upper.textContent='导出左塔上层一屏';upper.onclick=()=>captureFullPort(s,{bounds:[960,2350,4000,2250],zoom:.48,filename:'West-tower-upper-live.png'});box.append(upper);
+  const broken=document.createElement('button');broken.textContent='实测：断桥移除后落下（测试定位）';broken.onclick=()=>this.startBrokenBridge();box.append(broken);
   this.out=document.createElement('output');this.out.setAttribute('aria-label','通行实测');this.out.style.display='block';box.append(this.out);
+  this.liftDoors=new LiftDoorReview(this);
   s.events.once('shutdown',()=>this.stop());
  }
  hold(dir){for(const [key,n] of [['A',-1],['D',1]]){this.s['key'+key].isDown=dir===n;this.s['key'+key].isUp=dir!==n;}}
  startSlice(){
   this.stop();const s=this.s,b=s.player.body;
   if(!s.inspection||s.overviewOpen||Math.abs(b.center.x-2210)>30||Math.abs(b.bottom-6272)>5){this.out.textContent='请按 R 从出生点重新开始巡览，再运行连续核对；本项不会传送玩家。';return;}
-  s.clearHeldKeys();this.mode='slice';this.samples=[];this.results=[];
+  s.clearHeldKeys();this.mode='slice';this.samples=[];this.results=[];this.sliceRoute=CARGO_WEST_ROUTE;this.sliceTitle='一屏';this.sliceFile='Cargo-west-continuous-route.json';
   this.sliceInitial=captureFacilityState(s);this.active={at:s.time.now,index:0,stepAt:s.time.now,entered:false};this.record('Cargo-west-continuous-route.webm');
  }
+ startTower(){
+  this.stop();const s=this.s,b=s.player.body;
+  if(!s.inspection||s.overviewOpen||Math.abs(b.center.x-2210)>30||Math.abs(b.bottom-6272)>5){this.out.textContent='请从正常出生点启动左塔往返；本项不传送、不改供电或机关状态。';return;}
+  s.clearHeldKeys();this.mode='slice';this.samples=[];this.results=[];this.sliceRoute=westTowerRoute();this.sliceTitle='左塔全层';
+  this.sliceFile=`West-tower-${s.facilities.gDone?'power-cycle':'initial'}-route.json`;
+  this.sliceInitial=captureFacilityState(s);this.active={at:s.time.now,index:0,stepAt:s.time.now,entered:false};
+ }
+ startBrokenBridge(){
+  this.stop();const s=this.s;if(!s.inspection||s.overviewOpen)return;
+  s.clearHeldKeys();s.gotoRegion('bridge');const b=s.player.body;
+  const surface=s.layout.platforms.find(r=>r.breakable&&b.center.x>r.x&&b.center.x<r.x+r.w&&Math.abs(b.bottom-r.y)<5);
+  if(!surface){this.out.textContent='当前桥段已移除；请按R重试。';return;}
+  this.mode='brokenBridge';this.samples=[];const row=s.arena.rectBindings.get(surface.id);
+  this.active={at:s.time.now,surface,row,feet:b.bottom,initial:captureFacilityState(s)};s.arena.open(surface);
+ }
+ updateBrokenBridge(a,b,elapsed){
+  const s=this.s;this.samples.push({t:elapsed,x:b.center.x,y:b.bottom,vy:b.velocity.y});
+  this.out.textContent=`断桥局部测试（起点使用测试定位）· 实际下落 ${Math.round(b.bottom-a.feet)} 世界单位`;
+  if(b.bottom-a.feet<500&&elapsed<4000)return;
+  const pass=b.bottom-a.feet>=500&&!s.arena.allRects.includes(a.row)&&!s.arena.bindings.has(a.surface.id)&&!s.layout.art.some(o=>o.id===a.surface.id);
+  this.download('Broken-bridge-local-state.json',JSON.stringify({pass,source:'fixture start on bridge, then actual gravity; not full-map traversal',initial:a.initial,final:captureFacilityState(s),surface:a.surface,samples:this.samples}),'application/json');
+  this.stop();this.out.textContent=pass?'断桥局部测试通过：实际下落超过500，图像、物理和导航表面均已移除；不计作全图通行。':'断桥局部测试未通过，已保留实际数据。';
+  captureFullPort(s,{bounds:[20800,0,4000,2250],zoom:.48,filename:'Broken-bridge-removed-live.png'});
+ }
  updateSlice(a,b,elapsed){
-  const s=this.s,step=CARGO_WEST_ROUTE[a.index],grounded=b.blocked.down||b.touching.down;
+  const s=this.s,route=this.sliceRoute,step=route[a.index],grounded=b.blocked.down||b.touching.down;
   if(!a.entered){a.entered=true;a.stepAt=s.time.now;a.second=false;a.jumpAt=null;a.airborne=false;a.startY=b.bottom;a.minY=b.bottom;
    if(step.drop){s.keyS.isDown=true;s.keyS.isUp=false;a.dropAt=s.time.now;}
   }
@@ -28,17 +58,17 @@ export default class FullPortWalkReview {
   if(step.jump&&a.jumpAt===null&&grounded&&(step.takeoff==null||Math.abs(step.takeoff-b.center.x)<12)){s.playerController.inputBuffer.push('jump',{},140);a.jumpAt=s.time.now;}
   if(step.jump!=='single'&&a.jumpAt!==null&&!a.second&&s.time.now-a.jumpAt>=(step.doubleAfter??500)&&!grounded){s.playerController.inputBuffer.push('jump',{},140);a.second=true;}
   if(a.jumpAt!==null&&!grounded)a.airborne=true;a.minY=Math.min(a.minY,b.bottom);
-  this.samples.push({t:elapsed,step:a.index,x:b.center.x,y:b.bottom,vx:b.velocity.x,vy:b.velocity.y,grounded,ceiling:b.blocked.up||b.touching.up,contact:s.rampContact,jumps:s.jumpCount,input:{A:s.keyA.isDown,D:s.keyD.isDown,S:s.keyS.isDown},dash:s.playerController.directionalDash.isDashing,blink:s.playerController.blinkAbility.isBlinking});
-  this.out.textContent=`一屏连续核对 ${a.index+1}/${CARGO_WEST_ROUTE.length} · ${step.name} · ${b.center.x.toFixed(0)},${b.bottom.toFixed(0)} → ${step.x},${step.y}`;
+  this.samples.push({t:elapsed,step:a.index,x:b.center.x,y:b.bottom,vx:b.velocity.x,vy:b.velocity.y,grounded,ceiling:b.blocked.up||b.touching.up,contact:s.rampContact,jumps:s.jumpCount,input:{A:s.keyA.isDown,D:s.keyD.isDown,S:s.keyS.isDown},dash:s.playerController.directionalDash.isDashing,blink:s.playerController.blinkAbility.isBlinking,gPower:s.facilities.gDone,gRemaining:s.facilities.gRemaining});
+  this.out.textContent=`${this.sliceTitle}连续核对 ${a.index+1}/${route.length} · ${step.name} · ${b.center.x.toFixed(0)},${b.bottom.toFixed(0)} → ${step.x},${step.y}`;
   if(Math.abs(step.x-b.center.x)<14&&Math.abs(step.y-b.bottom)<8&&grounded&&(!step.jump||a.airborne)&&a.startY-a.minY>=(step.minRise??0)){
    this.results.push({name:step.name,t:elapsed,actual:[b.center.x,b.bottom],rise:a.startY-a.minY,pass:true});a.index++;a.entered=false;
-   if(a.index===CARGO_WEST_ROUTE.length)this.finishSlice(true);
-  }else if(s.time.now-a.stepAt>10000||elapsed>110000)this.finishSlice(false,step.name);
+   if(a.index===route.length)this.finishSlice(true);
+  }else if(s.time.now-a.stepAt>10000||elapsed>180000)this.finishSlice(false,step.name);
  }
  finishSlice(pass,failedStep){
-  const report={pass,failedStep,source:'FullPortScene / real Arcade movement, normal A/D/S and jump input buffer',start:'normal west spawn; no place(), teleport, Dash or Blink',slice:CARGO_WEST_SLICE,route:CARGO_WEST_ROUTE,initial:this.sliceInitial,final:captureFacilityState(this.s),checkpoints:this.results,samples:this.samples};
-  this.stop();this.out.textContent=pass?'一屏连续核对完成：G/1F/2F 同向通道往返→Cargo 箱堆与 1F 连接→单次 S 下穿→出生点；无传送、Dash 或 Blink。':`一屏连续核对未通过：${failedStep}；已保存真实停滞位置。`;
-  this.download('Cargo-west-continuous-route.json',JSON.stringify(report),'application/json');
+  const report={pass,failedStep,source:'FullPortScene / real Arcade movement, normal A/D/S and jump input buffer',start:'normal west spawn; no place(), teleport, Dash or Blink',slice:this.sliceTitle==='一屏'?CARGO_WEST_SLICE:undefined,route:this.sliceRoute,initial:this.sliceInitial,final:captureFacilityState(this.s),checkpoints:this.results,samples:this.samples};
+  this.stop();this.out.textContent=pass?`${this.sliceTitle}连续核对完成：${this.results.length}/${this.sliceRoute.length} 点，已返回出生点；无传送、Dash 或 Blink。`:`${this.sliceTitle}连续核对未通过：${failedStep}；已保存真实停滞位置。`;
+  this.download(this.sliceFile,JSON.stringify(report),'application/json');
  }
  startRamps(gatedOnly=false){
   this.stop();this.results=[];if(gatedOnly){this.s.facilities.bDone=true;this.s.arena.unlockReturn();}
@@ -82,15 +112,18 @@ export default class FullPortWalkReview {
   const l=this.s.facilities.lifts.find(l=>l.id==='west');this.samples.push({t:elapsed,x:b.center.x,y:b.bottom,carY:l.y,phase:l.phase,door:l.door,immune:!!this.s.playerLiftInvulnerable,hp:this.s.encounter.hp,power:this.s.facilities.gRemaining});
   this.out.textContent=`电梯 ${l.phase} · Y ${l.y.toFixed(0)} · 乘梯保护 ${this.s.playerLiftInvulnerable?'开启':'关闭'}`;
   if(l.phase==='open'&&!a.boarded)this.hold(-1);
+  if(l.awaitingChoice&&!a.boarded)this.s.playerController.inputBuffer.push('dash:W',{},140);
   if(l.passenger){a.boarded=true;this.hold(0);}
   if(a.boarded&&l.phase==='unloading')this.hold(1);
-  if(a.boarded&&l.phase==='idle'&&b.center.x>l.x+l.w+20&&Math.abs(b.bottom-5568)<5){this.stop();this.out.textContent='呼叫→进舱关门→实际升降→1F 开门离舱完成';this.download('West-lift-ride.json',JSON.stringify(this.samples),'application/json');}
+  if(a.boarded&&l.phase==='idle'&&b.center.x>l.x+l.w+20&&Math.abs(b.bottom-2560)<5){this.stop();this.out.textContent='呼叫→进舱按 W→关门升降→5F 开门离舱完成';this.download('West-lift-ride.json',JSON.stringify(this.samples),'application/json');}
   else if(elapsed>25000){this.stop();this.out.textContent='乘梯实测未通过';this.download('West-lift-ride.json',JSON.stringify(this.samples),'application/json');}
  }
  download(name,data,type){const a=document.createElement('a');a.textContent='下载 '+name;a.download=name;const blob=data instanceof Blob?data:new Blob([data],{type});a.href=URL.createObjectURL(blob);a.style.marginRight='12px';this.box.append(a);const reader=new FileReader();reader.onload=()=>{a.dataset.localArtifact=reader.result;};reader.readAsDataURL(blob);if(type==='application/json'){const details=document.createElement('details'),summary=document.createElement('summary'),pre=document.createElement('pre');summary.textContent=name+' 数据';pre.textContent=data;details.append(summary,pre);this.box.append(details);}}
- stop(){this.hold(0);this.s.keyS.isDown=false;this.s.keyS.isUp=true;this.active=null;if(this.recorder?.state==='recording')this.recorder.stop();}
+ stop(){this.hold(0);this.s.keyS.isDown=false;this.s.keyS.isUp=true;this.active=null;if(this.liftDoors)this.liftDoors.active=null;if(this.recorder?.state==='recording')this.recorder.stop();}
  update(){
+  this.liftDoors.update();
   const a=this.active;if(!a)return;const b=this.s.player.body,elapsed=this.s.time.now-a.at;
+  if(this.mode==='brokenBridge'){this.updateBrokenBridge(a,b,elapsed);return;}
   if(this.mode==='slice'){this.updateSlice(a,b,elapsed);return;}
   if(this.mode==='cargo'){this.updateCargo(a,b,elapsed);return;}
   if(this.mode==='lift'){this.updateLift(a,b,elapsed);return;}

@@ -1,4 +1,5 @@
 import PartsRenderer from '../port-mechanisms/PartsRenderer.js';
+import LiftPresentation from './LiftPresentation.js';
 import {CABIN,WORLD} from './FullPortLayout.js';
 
 export const EXTRA_PARTS={
@@ -13,6 +14,7 @@ export const EXTRA_PARTS={
 const hit=(a,b)=>a.x+a.w>b.x&&a.x<b.x+b.w&&a.y+a.h>b.y&&a.y<b.y+b.h;
 export default class FullPortArt {
  static preload(s){
+   LiftPresentation.preload(s);
    s.load.json('port-production-parts','assets/images/rework/production-study-v1/parts.json');
    for(const [key,file] of Object.entries({steel:'steel-atlas',cargo:'cargo-short-atlas','cargo-long':'cargo-long-atlas',elevator:'elevator-atlas',turret:'turret-atlas','turret-mount':'turret-outrigger-v2',engine:'engine-atlas-v1','engine-buttons':'engine-buttons-v1'}))s.load.image(`production-${key}`,`assets/images/rework/production-study-v1/${file}.png`);
    for(const [key,file] of Object.entries({hull:'hull-kit-v1',interior:'interior-kit-v1',fan:'fan-parts-v1'}))s.load.image(`production-${key}`,`assets/images/rework/full-port/${file}.png`);
