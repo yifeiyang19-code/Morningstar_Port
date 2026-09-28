@@ -1,3 +1,4 @@
+import BossVfx from '../Systems/vfx/BossVfx.js';
 import FullPortArena from '../Systems/full-port/FullPortArena.js';
 import FullPortArt from '../Systems/full-port/FullPortArt.js';
 import FullPortEncounter from '../Systems/full-port/FullPortEncounter.js';
@@ -16,7 +17,7 @@ import {portScreenLayout} from '../Systems/ScreenLayout.js';
 export default class FullPortScene extends Phaser.Scene {
  constructor(){super('FullPortScene');}
  preload(){
-   FullPortArt.preload(this);
+   FullPortArt.preload(this);BossVfx.preload(this);
    this.load.spritesheet('fullport_steam','assets/images/rework/full-port/steam-smoke.png',{frameWidth:48,frameHeight:48});
    this.load.image('fullport_steam_nozzle','assets/images/rework/full-port/steam-nozzle.png');
    this.load.image('rework_arsenal','assets/images/rework/boss_arsenal_v1.png');this.load.image('rework_projectile_frames','assets/images/rework/missile_current_frames_v1.png');
@@ -42,6 +43,7 @@ export default class FullPortScene extends Phaser.Scene {
    const uiRoots=[this.hud,this.overview,this.miniMap,this.miniMarker,this.encounter.banner];this.uiCamera=this.cameras.add(0,0,this.scale.width,this.scale.height);this.cameras.main.ignore(uiRoots);const seen=new WeakSet();
    this.routeCameras=()=>{for(const o of this.children.list){if(seen.has(o))continue;seen.add(o);if(!uiRoots.includes(o))this.uiCamera.ignore(o);}};this.routeCameras();this.events.on('postupdate',this.routeCameras);
    this.events.once('shutdown',()=>{this.panel?.remove();this.events.off('postupdate',this.routeCameras);});
+   this.vfx=new BossVfx(this);
    this.ready=true;this.art.update(0);this.gotoRegion(new URLSearchParams(location.search).get('area')||'west');
  }
  place(actor,x,feet){

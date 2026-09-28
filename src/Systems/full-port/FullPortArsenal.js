@@ -29,10 +29,11 @@ export default class FullPortArsenal extends ReworkBossArsenal {
     b.setVelocity(0,0);this.s.bossTraversal.fx.clear();this.s.boss.play('boss_attack_anim',true);
     e.log('arsenal-warning',{attack:kind,castId:this.action.castId});
     e.say(kind==='slaughter'?'PHANTOM ASSAULT — 6 locked-direction slashes. Parry blocks only one slash.':'MISSILE SALVO — limited homing; missiles lock near you. Use cover or parry.');
+    if(kind==='missiles')this.s.vfx?.play('missile.charge',{castId:this.action.castId,action:this.action,arsenal:this,x:b.center.x,y:b.center.y-18});
     e.sound('destruction_charge_clean');return true;
   }
   cancel(reason){
-    const castId=this.action?.castId;super.cancel(reason);
+    const castId=this.action?.castId;this.s.vfx?.play('missile.cancel',{castId});super.cancel(reason);
     if(castId)this.e.damage?.clearCast(castId);
   }
   contact(source,canParry=true){
@@ -52,6 +53,7 @@ export default class FullPortArsenal extends ReworkBossArsenal {
     while(!a.viewStopped&&a.fired<MISSILE_TUNING.count&&age>=1100+a.fired*MISSILE_TUNING.interval){
       const angle=a.angle+(a.fired%3-1)*.035,px=x+Math.cos(a.angle)*66,py=y+Math.sin(a.angle)*66;
       a.missiles.push({index:a.fired+1,x:px,y:py,angle,locked:false,travel:0,sprite:this.sprite('missile',px,py,62,25).setRotation(angle)});
+      this.s.vfx?.play('missile.launch',{castId:a.castId,missile:a.missiles[a.missiles.length-1],x:px,y:py,angle});
       a.fired++;this.e.log('missile-fired',{index:a.fired,castId:a.castId});if(a.fired%3===1)this.e.sound('destruction_fire_clean');
       this.cannon.setX(x-Math.cos(a.angle)*7);
     }
@@ -72,6 +74,7 @@ export default class FullPortArsenal extends ReworkBossArsenal {
         else if(hit!==null){m.done=true;this.contact('Missile');if(!this.action)return;}
         else if(m.travel>MISSILE_TUNING.range)m.done=true;
       }
+      this.s.vfx?.play('missile.flight',{castId:a.castId,missile:m,range:MISSILE_TUNING.range});
       m.sprite.setPosition(m.x,m.y).setRotation(m.angle);if(m.done)m.sprite.destroy();
     }
     if((a.viewStopped||a.fired===MISSILE_TUNING.count)&&a.missiles.every(m=>m.done))this.finish();

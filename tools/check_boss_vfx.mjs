@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import {EventEmitter} from 'node:events';
+import BossVfx,{VFX_LIMITS} from '../src/Systems/vfx/BossVfx.js';
+globalThis.location={search:''};globalThis.Phaser={BlendModes:{ADD:1}};
+const sprite=()=>new Proxy({active:true,x:0,y:0,destroy(){this.active=false;}},{get(o,k){return k in o?o[k]:(...args)=>{if(k==='setZoom')o.zoom=args[0];return o.proxy;};}});
+function image(){const p=sprite();p.proxy=p;return p;}
+let paused=false;const camera={zoom:.48,width:1920,height:1080,setZoom(z){this.zoom=z;return this;}};
+const s={events:new EventEmitter(),game:{events:new EventEmitter()},add:{sprite:image,image},player:{body:{center:{x:100,y:100}}},cameras:{main:camera},uiCamera:{ignore(){}},cache:{audio:{exists:()=>false}},sys:{isActive:()=>!paused,isPaused:()=>paused,pause(){paused=true;},resume(){paused=false;}}};
+const v=new BossVfx(s);
+for(let i=0;i<400;i++)v.spawn('dust',0,0,{castId:'budget'});
+assert.equal(v.effects.length,300);assert.equal(v.budgets.get('budget'),300);
+v.update(0,50);assert.equal(v.metrics.peak,300);
+s.overviewOpen=true;const at=v.now;v.update(0,50);assert.equal(v.now,at);s.overviewOpen=false;
+v.accent();assert.equal(paused,true);assert.equal(camera.zoom,.48*1.02);assert.equal(s.game.events.listenerCount('postrender'),1);
+s.game.events.emit('postrender');assert.equal(s.game.events.listenerCount('postrender'),0);
+await new Promise(r=>setTimeout(r,VFX_LIMITS.hitstop+30));assert.equal(paused,false);
+for(let i=0;i<4;i++)v.update(0,50);assert.equal(camera.zoom,.48);
+for(let i=0;i<30;i++)v.update(0,50);assert.equal(v.effects.length,0);assert.equal(v.budgets.size,0);
+v.spawn('dust',0,0,{castId:'cancel'});v.play('missile.cancel',{castId:'cancel'});assert.equal(v.effects.length,1,'impact residue survives completion');
+v.destroy();assert.equal(v.effects.length,0);assert.equal(s.events.listenerCount('postupdate'),0);
+console.log('PASS VFX: cap, overview freeze, 80ms pause/resume, one-render flash, 150ms zoom recovery, residue lifetime, shutdown cleanup');

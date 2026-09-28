@@ -1,0 +1,119 @@
+{
+  "explosion": {
+    "frameWidth": 288,
+    "frameHeight": 160,
+    "count": 10,
+    "fps": 24,
+    "scale": 4.166666666666667,
+    "source": "assets/images/effects/Explosion_0..9.png",
+    "category": "改造"
+  },
+  "core": {
+    "frameWidth": 288,
+    "frameHeight": 160,
+    "count": 10,
+    "fps": 24,
+    "scale": 4.166666666666667,
+    "source": "Explosion bright regions, separate additive layer",
+    "category": "改造"
+  },
+  "charge": {
+    "frameWidth": 96,
+    "frameHeight": 54,
+    "count": 8,
+    "fps": 14,
+    "scale": 2.0833333333333335,
+    "source": "Explosion frames reversed and palette converted",
+    "category": "改造"
+  },
+  "smoke": {
+    "frameWidth": 48,
+    "frameHeight": 48,
+    "count": 6,
+    "fps": 12,
+    "scale": 2.0833333333333335,
+    "source": "CraftPix Basement / 4 Animated objects/Smoke.png",
+    "category": "已购"
+  },
+  "missile-0": {
+    "frameWidth": 80,
+    "frameHeight": 80,
+    "count": 72,
+    "fps": 20,
+    "scale": 2.0833333333333335,
+    "source": "missile_current_frames_v1.png / top row",
+    "category": "改造"
+  },
+  "missile-1": {
+    "frameWidth": 80,
+    "frameHeight": 80,
+    "count": 72,
+    "fps": 20,
+    "scale": 2.0833333333333335,
+    "source": "missile_current_frames_v1.png / top row",
+    "category": "改造"
+  },
+  "missile-2": {
+    "frameWidth": 80,
+    "frameHeight": 80,
+    "count": 72,
+    "fps": 20,
+    "scale": 2.0833333333333335,
+    "source": "missile_current_frames_v1.png / top row",
+    "category": "改造"
+  },
+  "missile-3": {
+    "frameWidth": 80,
+    "frameHeight": 80,
+    "count": 72,
+    "fps": 20,
+    "scale": 2.0833333333333335,
+    "source": "missile_current_frames_v1.png / top row",
+    "category": "改造"
+  },
+  "debris": {
+    "frameWidth": 6,
+    "frameHeight": 6,
+    "count": 4,
+    "fps": 12,
+    "scale": 2.0833333333333335,
+    "source": "blue_attack.png: original metal fragments",
+    "category": "改造"
+  },
+  "muzzle": {
+    "frameWidth": 72,
+    "frameHeight": 40,
+    "count": 8,
+    "fps": 24,
+    "scale": 2.0833333333333335,
+    "source": "Explosion frames, small fixed scale",
+    "category": "改造"
+  },
+  "white": {
+    "frameWidth": 1,
+    "frameHeight": 1,
+    "count": 1,
+    "fps": 1,
+    "scale": 2.0833333333333335,
+    "source": "single white overlay pixel",
+    "category": "新做"
+  },
+  "fireball": {
+    "frameWidth": 96,
+    "frameHeight": 96,
+    "count": 8,
+    "fps": 24,
+    "scale": 4.166666666666667,
+    "source": "CraftPix Bombs and Explosions / 3 Effects/4 High/2.png",
+    "category": "已购"
+  },
+  "dust": {
+    "frameWidth": 128,
+    "frameHeight": 128,
+    "count": 8,
+    "fps": 12,
+    "scale": 2.0833333333333335,
+    "source": "CraftPix Smoke Effects / PNG/Circle_smoke",
+    "category": "已购"
+  }
+}
