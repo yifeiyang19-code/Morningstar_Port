@@ -1,0 +1,31 @@
+# 浏览器自动验收
+
+在项目根目录运行：
+
+```powershell
+node tools/acceptance.cjs
+```
+
+也可使用 `npm run test:acceptance`。脚本自动启动只监听 127.0.0.1 的临时端口服务器、启动 Edge、验收并关闭进程，无需另开服务器。当前 Codex 环境自带 Playwright，脚本自动查找；其他电脑先 `npm install`。默认使用已安装的 Edge；可设 `BROWSER_CHANNEL=chrome`。`--headed` 显示浏览器。
+
+输出：`artifacts/acceptance/<UTC时间>/`，包含每步 PNG、`result.json`（PASS/FAIL、失败步骤、状态、浏览器错误、控制台、源码 SHA256 和 Git 状态）、`trace.zip`。成功退出码 0，失败 1。每次运行独立目录，不覆盖历史失败。可用 `npx playwright show-trace <trace.zip>` 查看追踪。`--verify-failure` 在启动后故意失败，用于验证退出码和 FAIL.png；不能用于正常验收。
+
+## 覆盖范围
+
+- 正式 FullPortScene 启动，1920×1080、0.48 镜头，默认出生点。
+- M 打开/关闭全图，物理暂停、游戏时间暂停与恢复。
+- `CARGO_WEST_ROUTE` 固定路线：出生点、G↔1F↔2F 往返、Cargo 箱堆二段跳、S 下穿、回出生点。每个检查点要求坐标与接地状态，跳跃项必须实际发出 Space；配置 minRise 时必须达到高度。
+- E 开 G 电源，F 进入格挡状态。
+- A/B 仪表：**独立位置 fixture**，通过真实 E 和提示 A/D 按键，在观测到指针亮区后完成六次输入；不算连续全图通行。
+- 巡览/战斗 UI 切换；吊爪 C1 巡览定位 fixture 后按住 E，等待真实释放和落地，断言新增箱体。
+- R 重启，验证 A/B/G 与出生点恢复。
+
+同步使用游戏帧、坐标、接地、场景时钟、QTE 和机关状态；没有用固定睡眠假定动画完成。启动时把 src 和 index.html 读成内存快照，避免并行编辑令一次运行混合多个源码版本。资产仍从本地磁盘读取；运行时请勿替换素材。
+
+## 测试接口与边界
+
+通过 Playwright 拦截 `src/main.js`（含查询参数），仅在测试浏览器安装 `window.__acceptance`。普通游戏无接口、无源码改动。标记不匹配会失败，不会悄悄跳过。read() 为序列化只读观测；scene() 仅供明确标注的位置 fixture 与机关观察使用。真实路线不改 actor 坐标，不调用移动/跳跃内部方法。重启期间允许短暂缺少物理/相机对象。
+
+这是一套基础设施回归，不等于全图多状态里程碑验收或用户视觉通过。未覆盖：全图连续通行、所有楼层电梯组合、Dash/Blink、箱子推移、支撑破坏、断桥切断、炮台断电、Boss 全技能及伤害平衡、完整战斗中的成功 Parry、完整图与八机位导出、视觉像素差异。已知 gameplay 差异见 `docs/implementation-gaps.md`；本测试不将尚未实现的目标数值冒充通过。
+
+当前网页从 CDN 加载 Phaser 3.80.1，故启动需要网络；CDN/资源失败被记录为 FAIL。机器较慢可在脚本中调整状态超时，不能删除断言。新截图默认不进 Git；有价值的人工验收证据可选择性复制至 `docs/map-rework/` 后提交。

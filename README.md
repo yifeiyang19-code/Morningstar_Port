@@ -223,3 +223,10 @@ The boss phase system now uses a pure music timeline rather than player damage o
 - Phase IV now uses a 38 second final protocol window so the last phase runs close to the end of `Iron_Liturgy.mp3` instead of ending early.
 - Phase transitions now force-clear active hostile skills, projectiles, ray visuals, gravity visuals, turrets, and pending attack timers before the pulse animation plays. This prevents old attacks from continuing through a phase-change animation.
 - Scripted Phase IV laser walls are no longer stored as normal hostile cleanup objects, so another skill cleanup cannot delete a left/right or top/down laser wall before it reaches the far side of the screen.
+
+## Automated FullPort acceptance
+
+Run `node tools/acceptance.cjs` (or `npm run test:acceptance`) from this project root.
+The command starts its own server and browser, prints PASS/FAIL, and saves screenshots,
+state logs and a Playwright trace under `artifacts/acceptance/<timestamp>/`.
+See [coverage, setup and limitations](docs/acceptance.md).

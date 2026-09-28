@@ -1,0 +1,6 @@
+{
+  "name": "morningstar-port",
+  "private": true,
+  "scripts": {"test:acceptance": "node tools/acceptance.cjs"},
+  "devDependencies": {"playwright": "1.62.1"}
+}
