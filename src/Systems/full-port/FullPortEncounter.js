@@ -16,7 +16,7 @@ export default class FullPortEncounter {
    this.learning=new FullPortLearning(this);
    CargoEncounter.prototype.createActions.call(this);this.pressure=new FullPortPressure(this);
  }
- log(kind,data={}){const row={at:Math.round(this.clock),kind,...data};if(this.traceCombat)row.view={inside:this.scene.canBossAttack(),zoom:this.scene.cameras.main.zoom,canvas:[this.scene.scale.width,this.scene.scale.height]};this.logs.push(row);if(this.logs.length>3000)this.logs.shift();this.audit.push(row);if(this.audit.length>3000)this.audit.shift();if(this.combatOutput)this.combatOutput.textContent=this.audit.slice(-80).map(r=>JSON.stringify(r)).join('\n');}
+ log(kind,data={}){const row={at:Math.round(this.clock),kind,...data};if(this.traceCombat)row.view={inside:!!(this.scene.player?.body&&this.scene.boss?.body&&this.scene.cameras?.main&&this.scene.canBossAttack()),zoom:this.scene.cameras?.main?.zoom??null,canvas:[this.scene.scale?.width??0,this.scene.scale?.height??0]};this.logs.push(row);if(this.logs.length>3000)this.logs.shift();this.audit.push(row);if(this.audit.length>3000)this.audit.shift();if(this.combatOutput)this.combatOutput.textContent=this.audit.slice(-80).map(r=>JSON.stringify(r)).join('\n');}
  say(message){this.message=message;this.messageUntil=this.clock+5500;}
  sound(key){if(this.scene.cache.audio.exists(key))this.scene.sound.play(key,{volume:.25});}
  canBossAttack(){const b=this.scene.boss.body;return !this.scene.inspection&&!this.scene.bossTraversal.phasing&&!this.scene.bossTraversal.blocked(b.center.x,b.center.y)&&this.scene.canBossAttack();}
@@ -55,10 +55,11 @@ export default class FullPortEncounter {
    this.pressure.prediction.tick(delta);
    this.pressure.barrier.tick(delta);
    this.pressure.anchorSweep.tick(delta);
+   this.pressure.airspace.tick(delta);
    if(this.result)return;
    if(this.scene.inspection){this.scene.boss.setVelocity(0,0);this.scene.bossTraversal.cue.setText('巡览 · Boss 待机');}
    else if(this.clock<this.stunUntil)this.scene.boss.setVelocity(0,0);
-   else if(this.pressure.skills.action||this.pressure.support.action||this.pressure.support.bombs.length||this.pressure.support.bullets.length||this.pressure.prediction.action||this.pressure.prediction.projectile||this.pressure.barrier.action||this.pressure.magnetic.action||this.pressure.shaftJet.action||this.pressure.anchorSweep.action||this.pressure.anchorSweep.hasDangerousFlights())this.pressure.update(delta);
+   else if(this.pressure.skills.action||this.pressure.support.action||this.pressure.support.bombs.length||this.pressure.support.bullets.length||this.pressure.prediction.action||this.pressure.prediction.projectile||this.pressure.barrier.action||this.pressure.magnetic.action||this.pressure.shaftJet.action||this.pressure.anchorSweep.action||this.pressure.anchorSweep.hasDangerousFlights()||this.pressure.airspace.action)this.pressure.update(delta);
    else if(!this.scene.facilities?.updateBoss(delta)&&!this.pressure.update(delta))this.scene.bossTraversal.update(delta);
    CargoEncounter.prototype.presentPlayerAction.call(this);CargoEncounter.prototype.drawParryFeedback.call(this);
  }

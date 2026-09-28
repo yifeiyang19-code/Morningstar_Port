@@ -42,7 +42,7 @@ export default class FullPortSkills {
  start(kind){
   if(!Object.hasOwn(this.ready,kind)||this.action||!this.e.canBossAttack())return false;
   if(kind==='piercing'&&this.owner.shaftJet?.action)return false;
-  if(kind==='scavenger'&&this.fields.length)return false;
+  if(kind==='scavenger'&&(this.fields.length||this.owner.airspace?.occupied()))return false;
   const e=this.e,b=this.s.boss.body,p=this.s.player.body;
   const a=this.action={kind,id:`${kind}-${++this.serial}`,at:e.clock,stage:'warning',shots:0,x:p.center.x,y:p.bottom};
   this.ready[kind]=e.clock+SKILL_TUNING[kind].cooldown;

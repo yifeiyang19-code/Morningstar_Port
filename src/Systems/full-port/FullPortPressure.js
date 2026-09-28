@@ -7,6 +7,7 @@ import FullPortBarrier from './FullPortBarrier.js';
 import FullPortMagnetic from './FullPortMagnetic.js';
 import FullPortShaftJet from './FullPortShaftJet.js';
 import FullPortAnchorSweep from './FullPortAnchorSweep.js';
+import FullPortAirspace from './FullPortAirspace.js';
 
 export default class FullPortPressure extends ReworkBossPressure {
  constructor(e){
@@ -19,6 +20,11 @@ export default class FullPortPressure extends ReworkBossPressure {
   this.magnetic=new FullPortMagnetic(this);
   this.shaftJet=new FullPortShaftJet(this);
   this.anchorSweep=new FullPortAnchorSweep(this);
+  this.airspace=new FullPortAirspace(this);
+ }
+ start(kind){
+  if(kind==='gravity'&&this.airspace?.occupied())return false;
+  return super.start(kind);
  }
  update(delta){
   if(this.support.action)return this.support.update(delta);
@@ -30,20 +36,22 @@ export default class FullPortPressure extends ReworkBossPressure {
   if(this.shaftJet?.action)return this.shaftJet.update(delta);
   if(this.anchorSweep?.action)return this.anchorSweep.update(delta);
   if(this.anchorSweep?.hasDangerousFlights())return true;
+  if(this.airspace?.action)return this.airspace.update(delta);
   if(this.barrier?.action)return this.barrier.update(delta);
   if(this.skills.action)return this.skills.update(delta);
   // One persistent surface hazard maximum. Avoid concurrent gravity/second surface cast.
-  if(this.skills.fields.length||this.barrier.barrier)this.nextGravity=Math.max(this.nextGravity,this.e.clock+500);
+  if(this.skills.fields.length||this.barrier.barrier||this.airspace?.occupied())this.nextGravity=Math.max(this.nextGravity,this.e.clock+500);
   if(!this.action&&!this.arsenal.action&&!this.e.action&&this.e.clock>=this.e.nextAttack&&this.e.clock>=this.e.stunUntil){
    if(this.magnetic?.choose()&&this.magnetic.start())return this.magnetic.update(delta);
    if(this.shaftJet?.choose()&&this.shaftJet.start())return this.shaftJet.update(delta);
    if(this.anchorSweep?.choose()&&this.anchorSweep.start())return this.anchorSweep.update(delta);
+   if(this.airspace?.choose()&&this.airspace.start())return this.airspace.update(delta);
    if(this.prediction.choose()&&this.prediction.start())return this.prediction.update(delta);
-   if(!this.skills.fields.length&&this.barrier.choose()&&this.barrier.start())return this.barrier.update(delta);
-   const kind=this.skills.choose();if(kind&&!(kind==='scavenger'&&this.barrier.barrier)&&this.skills.start(kind))return this.skills.update(delta);
+   if(!this.skills.fields.length&&!this.airspace?.occupied()&&this.barrier.choose()&&this.barrier.start())return this.barrier.update(delta);
+   const kind=this.skills.choose();if(kind&&!(kind==='scavenger'&&(this.barrier.barrier||this.airspace?.occupied()))&&this.skills.start(kind))return this.skills.update(delta);
    const supportKind=this.support.choose();if(supportKind&&this.support.start(supportKind))return this.support.update(delta);
   }
   return super.update(delta);
  }
- cancel(reason='interrupted'){this.anchorSweep?.cancel(reason);this.shaftJet?.cancel(reason);this.magnetic?.cancel(reason);this.prediction?.cancel(reason);this.barrier?.cancel(reason);this.support?.cancel(reason);this.skills?.cancel(reason);super.cancel(reason);}
+ cancel(reason='interrupted'){this.airspace?.cancel(reason);this.anchorSweep?.cancel(reason);this.shaftJet?.cancel(reason);this.magnetic?.cancel(reason);this.prediction?.cancel(reason);this.barrier?.cancel(reason);this.support?.cancel(reason);this.skills?.cancel(reason);super.cancel(reason);}
 }
