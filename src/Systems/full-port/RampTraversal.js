@@ -18,8 +18,9 @@ export function chooseRamp(ramps, b, previous, contact, excluded, enabled = () =
 export default class RampTraversal {
   constructor(s) {
     this.s=s;this.contact=null;this.previous=null;this.excluded=new Map();this.sHeld=false;
-    this.onStep=()=>this.step();s.physics.world.on('worldstep',this.onStep);
-    s.events.once('shutdown',()=>s.physics.world.off('worldstep',this.onStep));
+    // Retain the subscribed emitter: Arcade can clear s.physics.world before shutdown.
+    const world=s.physics.world;this.onStep=()=>this.step();world.on('worldstep',this.onStep);
+    s.events.once('shutdown',()=>world.off('worldstep',this.onStep));
   }
   reset(){this.contact=null;this.previous=null;this.excluded.clear();this.s.rampContact=null;}
   step(){
