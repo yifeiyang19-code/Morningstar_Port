@@ -54,10 +54,11 @@ export default class FullPortEncounter {
    this.pressure.support.tick(delta);
    this.pressure.prediction.tick(delta);
    this.pressure.barrier.tick(delta);
+   this.pressure.anchorSweep.tick(delta);
    if(this.result)return;
    if(this.scene.inspection){this.scene.boss.setVelocity(0,0);this.scene.bossTraversal.cue.setText('巡览 · Boss 待机');}
    else if(this.clock<this.stunUntil)this.scene.boss.setVelocity(0,0);
-   else if(this.pressure.skills.action||this.pressure.support.action||this.pressure.support.bombs.length||this.pressure.support.bullets.length||this.pressure.prediction.action||this.pressure.prediction.projectile||this.pressure.barrier.action||this.pressure.magnetic.action||this.pressure.shaftJet.action)this.pressure.update(delta);
+   else if(this.pressure.skills.action||this.pressure.support.action||this.pressure.support.bombs.length||this.pressure.support.bullets.length||this.pressure.prediction.action||this.pressure.prediction.projectile||this.pressure.barrier.action||this.pressure.magnetic.action||this.pressure.shaftJet.action||this.pressure.anchorSweep.action||this.pressure.anchorSweep.hasDangerousFlights())this.pressure.update(delta);
    else if(!this.scene.facilities?.updateBoss(delta)&&!this.pressure.update(delta))this.scene.bossTraversal.update(delta);
    CargoEncounter.prototype.presentPlayerAction.call(this);CargoEncounter.prototype.drawParryFeedback.call(this);
  }

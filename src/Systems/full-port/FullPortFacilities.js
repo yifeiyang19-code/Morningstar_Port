@@ -154,14 +154,14 @@ export default class FullPortFacilities {
  updateCrates(dt){
   const p=this.s.player.body;
   for(const b of this.s.crateSprites.filter(b=>b.hp>0).sort((a,b)=>b.y-a.y)){
-   if(b.magneticLocked)continue;
+   if(b.magneticLocked||b.anchorFlying)continue;
    const bottom=b.y+b.h,floor=this.s.arena.allRects.filter(r=>r!==b.values&&r[0]<b.x+b.w-4&&r[0]+r[2]>b.x+4&&r[1]>=bottom-3).reduce((y,r)=>Math.min(y,r[1]),8120);
    if(floor-bottom<3){b.vy=0;b.fallHit=false;continue;}b.vy=Math.min(1000,(b.vy||0)+1000*dt);const old=b.y;b.y=Math.min(floor-b.h,b.y+b.vy*dt);
    if(b.vy>220){const sweep={x:b.x,y:old,w:b.w,h:b.y-old+b.h};if(overlap(sweep,p))this.e.hurt('下落货箱');if(!b.fallHit&&overlap(sweep,this.s.boss.body)){b.fallHit=true;this.e.damageBoss(4,'箱堆坠落');}}
    b.values[1]=b.y;b.sprite.y=b.y;this.moveBody(b.obj,b.x,b.y,b.w,b.h);
   }
   const dir=(this.s.keyD?.isDown?1:0)-(this.s.keyA?.isDown?1:0);if(!dir||this.s.controlsLocked)return;
-  for(const b of this.s.crateSprites){if(b.magneticLocked||!b.loose||b.hp<=0||Math.abs(p.bottom-b.y-b.h)>55)continue;const touching=dir>0?Math.abs(p.right-b.x)<12:Math.abs(p.left-b.x-b.w)<12;if(!touching)continue;
+  for(const b of this.s.crateSprites){if(b.magneticLocked||b.anchorFlying||!b.loose||b.hp<=0||Math.abs(p.bottom-b.y-b.h)>55)continue;const touching=dir>0?Math.abs(p.right-b.x)<12:Math.abs(p.left-b.x-b.w)<12;if(!touching)continue;
    const dx=dir*48*dt,next={x:b.x+dx,y:b.y,width:b.w,height:b.h};if(this.s.arena.solidRects.some(r=>r!==b.values&&overlap({x:r[0],y:r[1],w:r[2],h:r[3]}, {x:next.x+.5,y:next.y+.5,width:next.width-1,height:next.height-1})))continue;
    b.x+=dx;b.sprite.x=b.x;b.values[0]=b.x;this.moveBody(b.obj,b.x,b.y,b.w,b.h);
   }
