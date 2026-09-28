@@ -8,6 +8,7 @@ import FullPortMagnetic from './FullPortMagnetic.js';
 import FullPortShaftJet from './FullPortShaftJet.js';
 import FullPortAnchorSweep from './FullPortAnchorSweep.js';
 import FullPortAirspace from './FullPortAirspace.js';
+import FullPortFracture from './FullPortFracture.js';
 
 export default class FullPortPressure extends ReworkBossPressure {
  constructor(e){
@@ -21,6 +22,7 @@ export default class FullPortPressure extends ReworkBossPressure {
   this.shaftJet=new FullPortShaftJet(this);
   this.anchorSweep=new FullPortAnchorSweep(this);
   this.airspace=new FullPortAirspace(this);
+  this.fracture=new FullPortFracture(this);
  }
  start(kind){
   if(kind==='gravity'&&this.airspace?.occupied())return false;
@@ -37,6 +39,7 @@ export default class FullPortPressure extends ReworkBossPressure {
   if(this.anchorSweep?.action)return this.anchorSweep.update(delta);
   if(this.anchorSweep?.hasDangerousFlights())return true;
   if(this.airspace?.action)return this.airspace.update(delta);
+  if(this.fracture?.action)return this.fracture.update(delta);
   if(this.barrier?.action)return this.barrier.update(delta);
   if(this.skills.action)return this.skills.update(delta);
   // One persistent surface hazard maximum. Avoid concurrent gravity/second surface cast.
@@ -46,6 +49,7 @@ export default class FullPortPressure extends ReworkBossPressure {
    if(this.shaftJet?.choose()&&this.shaftJet.start())return this.shaftJet.update(delta);
    if(this.anchorSweep?.choose()&&this.anchorSweep.start())return this.anchorSweep.update(delta);
    if(this.airspace?.choose()&&this.airspace.start())return this.airspace.update(delta);
+   if(this.fracture?.choose()&&this.fracture.start())return this.fracture.update(delta);
    if(this.prediction.choose()&&this.prediction.start())return this.prediction.update(delta);
    if(!this.skills.fields.length&&!this.airspace?.occupied()&&this.barrier.choose()&&this.barrier.start())return this.barrier.update(delta);
    const kind=this.skills.choose();if(kind&&!(kind==='scavenger'&&(this.barrier.barrier||this.airspace?.occupied()))&&this.skills.start(kind))return this.skills.update(delta);
@@ -53,5 +57,5 @@ export default class FullPortPressure extends ReworkBossPressure {
   }
   return super.update(delta);
  }
- cancel(reason='interrupted'){this.airspace?.cancel(reason);this.anchorSweep?.cancel(reason);this.shaftJet?.cancel(reason);this.magnetic?.cancel(reason);this.prediction?.cancel(reason);this.barrier?.cancel(reason);this.support?.cancel(reason);this.skills?.cancel(reason);super.cancel(reason);}
+ cancel(reason='interrupted'){this.fracture?.cancel(reason);this.airspace?.cancel(reason);this.anchorSweep?.cancel(reason);this.shaftJet?.cancel(reason);this.magnetic?.cancel(reason);this.prediction?.cancel(reason);this.barrier?.cancel(reason);this.support?.cancel(reason);this.skills?.cancel(reason);super.cancel(reason);}
 }
