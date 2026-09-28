@@ -121,7 +121,14 @@ window.__acceptance = {
   });
   await step('restart-clears-state',async()=>{await tap('r');await wait(()=>{const s=window.__acceptance.read();return s.ready&&!s.a&&!s.b&&!s.g&&Math.abs(s.x-2210)<5;});});
   report.status='PASS';console.log('PASS acceptance');
- }catch(error){report.failedStep=current;report.failure=error.stack||String(error);console.error(`FAIL ${current}: ${error.message}`);process.exitCode=1;if(page){try{report.failureState=await read();await page.screenshot({path:path.join(out,'FAIL.png')});}catch{}}}
+ }catch(error){
+  report.failedStep=current;report.failure=error.stack||String(error);console.error(`FAIL ${current}: ${error.message}`);process.exitCode=1;
+  if(page){
+   try{report.failureState=await read();}catch(e){report.stateReadError=String(e);}
+   // Boot failures may have no hook; still preserve the visible error panel.
+   try{await page.screenshot({path:path.join(out,'FAIL.png')});}catch(e){report.screenshotError=String(e);}
+  }
+ }
  finally{
   if(context)try{await context.tracing.stop({path:path.join(out,'trace.zip')});}catch(e){report.traceError=String(e);}
   if(browser)await browser.close();if(server)await new Promise(resolve=>server.close(resolve));
