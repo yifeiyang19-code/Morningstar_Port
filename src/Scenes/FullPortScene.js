@@ -14,11 +14,13 @@ import {COMBAT_ZOOM,centeredCombatView,bossInsideCombatView} from '../Systems/Co
 import {REGIONS,WORLD} from '../Systems/full-port/FullPortLayout.js';
 import {portScreenLayout} from '../Systems/ScreenLayout.js';
 import AnchorGuardBreakVfx from '../Systems/vfx/AnchorGuardBreakVfx.js';
+import ScavengerPresentation from '../Systems/vfx/ScavengerPresentation.js';
 
 export default class FullPortScene extends Phaser.Scene {
  constructor(){super('FullPortScene');}
  preload(){
    AnchorGuardBreakVfx.preload(this);
+   ScavengerPresentation.preload(this);
    FullPortPlayerTurret.preload(this);
    FullPortArt.preload(this);
    this.load.spritesheet('fullport_steam','assets/images/rework/full-port/steam-smoke.png',{frameWidth:48,frameHeight:48});
@@ -42,6 +44,7 @@ export default class FullPortScene extends Phaser.Scene {
    this.cameras.main.removeBounds().setZoom(COMBAT_ZOOM).startFollow(this.player.body.center,false,1,1);this.cameras.main.shake=()=>this.cameras.main;
    this.art.makeOverview(true);this.createOverview();this.createPanel();
    this.walkReview=new FullPortWalkReview(this);
+   this.scavengerPresentation=new ScavengerPresentation(this);
    this.input.keyboard.on('keydown-M',()=>this.toggleOverview());this.input.keyboard.on('keydown-R',()=>{if(!this.exporting)this.scene.restart();});
    this.input.keyboard.on('keydown-ESC',()=>{if(!this.exporting)this.overviewOpen?this.toggleOverview():this.scene.start('MenuScene');});
    const uiRoots=[this.hud,this.overview,this.miniMap,this.miniMarker,this.encounter.banner,this.encounter.energyView.root];this.uiCamera=this.cameras.add(0,0,this.scale.width,this.scale.height);this.cameras.main.ignore(uiRoots);const seen=new WeakSet();

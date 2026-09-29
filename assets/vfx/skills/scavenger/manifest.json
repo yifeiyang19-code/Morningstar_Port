@@ -1,0 +1,630 @@
+{
+  "schemaVersion": 1,
+  "packageId": "skill.scavenger",
+  "kind": "skill",
+  "status": "incomplete",
+  "sheets": [
+    {
+      "id": "lightning-core",
+      "file": "draft/main-lightning-core.png",
+      "frameWidth": 384,
+      "frameHeight": 576,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 192,
+        "y": 552
+      },
+      "mirrorX": false,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "core",
+      "stretch": "none",
+      "palette": "palettes/effect.png"
+    },
+    {
+      "id": "lightning-body",
+      "file": "draft/main-lightning-body.png",
+      "frameWidth": 384,
+      "frameHeight": 576,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 192,
+        "y": 552
+      },
+      "mirrorX": false,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/effect.png"
+    },
+    {
+      "id": "lightning-edge",
+      "file": "draft/main-lightning-edge.png",
+      "frameWidth": 384,
+      "frameHeight": 576,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 192,
+        "y": 552
+      },
+      "mirrorX": false,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "edge",
+      "stretch": "none",
+      "palette": "palettes/effect.png"
+    },
+    {
+      "id": "signal-flare-trail-preview",
+      "file": "draft/signal-flare-trail-sheet.png",
+      "frameWidth": 192,
+      "frameHeight": 288,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 96,
+        "y": 276
+      },
+      "mirrorX": false,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/signal-purple.png"
+    }
+  ],
+  "animations": [
+    {
+      "id": "lightning-core-preview",
+      "sheet": "lightning-core",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        220,
+        230,
+        100,
+        90,
+        120,
+        150,
+        200,
+        240
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "lightning-body-preview",
+      "sheet": "lightning-body",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        220,
+        230,
+        100,
+        90,
+        120,
+        150,
+        200,
+        240
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "lightning-edge-preview",
+      "sheet": "lightning-edge",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        220,
+        230,
+        100,
+        90,
+        120,
+        150,
+        200,
+        240
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "signal-ascent-and-smoke-preview",
+      "sheet": "signal-flare-trail-preview",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        125,
+        125,
+        125,
+        125,
+        500,
+        450,
+        400,
+        350
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": []
+    }
+  ],
+  "frameData": {
+    "lightning-core": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 134,
+          "y": 0,
+          "width": 131,
+          "height": 558
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 134,
+          "y": 0,
+          "width": 147,
+          "height": 558
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 89,
+          "y": 0,
+          "width": 222,
+          "height": 558
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 125,
+          "y": 0,
+          "width": 187,
+          "height": 558
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 112,
+          "y": 2,
+          "width": 164,
+          "height": 558
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 135,
+          "y": 3,
+          "width": 150,
+          "height": 557
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 119,
+          "y": 3,
+          "width": 153,
+          "height": 557
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 143,
+          "y": 7,
+          "width": 139,
+          "height": 553
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "lightning-body": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 129,
+          "y": 0,
+          "width": 139,
+          "height": 558
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 128,
+          "y": 0,
+          "width": 158,
+          "height": 558
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 84,
+          "y": 0,
+          "width": 231,
+          "height": 558
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 119,
+          "y": 0,
+          "width": 196,
+          "height": 558
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 108,
+          "y": 2,
+          "width": 171,
+          "height": 557
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 128,
+          "y": 2,
+          "width": 163,
+          "height": 558
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 115,
+          "y": 2,
+          "width": 163,
+          "height": 558
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 138,
+          "y": 2,
+          "width": 152,
+          "height": 558
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "lightning-edge": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 124,
+          "y": 0,
+          "width": 151,
+          "height": 558
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 123,
+          "y": 0,
+          "width": 168,
+          "height": 558
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 78,
+          "y": 0,
+          "width": 243,
+          "height": 558
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 116,
+          "y": 0,
+          "width": 204,
+          "height": 558
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 103,
+          "y": 3,
+          "width": 181,
+          "height": 557
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 123,
+          "y": 3,
+          "width": 172,
+          "height": 557
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 109,
+          "y": 3,
+          "width": 174,
+          "height": 557
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 134,
+          "y": 2,
+          "width": 161,
+          "height": 558
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "signal-flare-trail-preview": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 71,
+          "y": 199,
+          "width": 49,
+          "height": 88
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 73,
+          "y": 155,
+          "width": 55,
+          "height": 132
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 68,
+          "y": 80,
+          "width": 63,
+          "height": 207
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 67,
+          "y": 9,
+          "width": 63,
+          "height": 278
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 69,
+          "y": 22,
+          "width": 64,
+          "height": 259
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 68,
+          "y": 12,
+          "width": 62,
+          "height": 269
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 71,
+          "y": 23,
+          "width": 52,
+          "height": 258
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 81,
+          "y": 15,
+          "width": 43,
+          "height": 266
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ]
+  },
+  "audio": [],
+  "sources": [
+    {
+      "files": [
+        "draft/main-lightning-core.png"
+      ],
+      "classification": "modified",
+      "origin": "source/main-lightning-tall-source.png",
+      "license": "AI output derived from existing project references; source rights retained",
+      "changes": "Built-in imagegen reference edit adds upper lightning length; uniform offline resize, locked palette, binary alpha, layer separation; no nonuniform scaling.",
+      "reference": "assets/images/effects/phase_lightning_3.png; assets/images/rework/pathbreaker_energy_frames_v2.png"
+    },
+    {
+      "files": [
+        "draft/main-lightning-body.png"
+      ],
+      "classification": "modified",
+      "origin": "source/main-lightning-tall-source.png",
+      "license": "AI output derived from existing project references; source rights retained",
+      "changes": "Built-in imagegen reference edit adds upper lightning length; uniform offline resize, locked palette, binary alpha, layer separation; no nonuniform scaling.",
+      "reference": "assets/images/effects/phase_lightning_3.png; assets/images/rework/pathbreaker_energy_frames_v2.png"
+    },
+    {
+      "files": [
+        "draft/main-lightning-edge.png"
+      ],
+      "classification": "modified",
+      "origin": "source/main-lightning-tall-source.png",
+      "license": "AI output derived from existing project references; source rights retained",
+      "changes": "Built-in imagegen reference edit adds upper lightning length; uniform offline resize, locked palette, binary alpha, layer separation; no nonuniform scaling.",
+      "reference": "assets/images/effects/phase_lightning_3.png; assets/images/rework/pathbreaker_energy_frames_v2.png"
+    },
+    {
+      "files": [
+        "draft/signal-flare-trail-sheet.png"
+      ],
+      "classification": "new",
+      "origin": "source/signal-flare-trail-source.png",
+      "license": "AI output using existing project/owned CraftPix reference assets",
+      "changes": "Built-in imagegen reference editing; uniform offline pixel resize, ten-color violet palette, four-level alpha. Preview-only combined signal and smoke.",
+      "reference": "assets/source-packs/craftpix/basement/original/4 Animated objects/Smoke.png; approved scavenger lightning pixel style"
+    }
+  ],
+  "approvals": [
+    {
+      "date": "2026-09-29",
+      "scope": "Main lightning 384x576 tall draft: vertical length, silhouette and cyan-white color direction only; no gameplay integration or final timing approval",
+      "status": "user-approved"
+    }
+  ]
+}
