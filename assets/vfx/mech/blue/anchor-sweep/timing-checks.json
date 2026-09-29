@@ -1,0 +1,29 @@
+{
+  "status": "implemented-awaiting-review",
+  "request": "Effortful slower raise; sweep starts slow and accelerates",
+  "windupMs": 1600,
+  "movingRaiseMs": 1380,
+  "raisedHoldMs": 220,
+  "sweepMs": 350,
+  "sweepNormalizedVelocityPerMs": [
+    0.0007999999999999999,
+    0.0024,
+    0.006400000000000001,
+    0.007333333333333332,
+    0.009999999999999998
+  ],
+  "strictSweepAcceleration": true,
+  "approvedKeysUnchanged": true,
+  "phaseTotalsUnchanged": true,
+  "smearAlignment": {
+    "sweepFrames": [
+      3,
+      4
+    ],
+    "startMs": 300,
+    "durationsMs": [
+      30,
+      10
+    ]
+  }
+}
