@@ -1,5 +1,6 @@
+import ScavengerCue from './ScavengerCue.js';
 // Formal-scene skills. Timings other than confirmed damage/duration are tuning defaults.
-export const SKILL_TUNING = Object.freeze({scavenger:{warning:1600,fall:450,recover:1000,cooldown:22000,duration:6000},piercing:{warning:900,gap:300,recover:1000,cooldown:35000,range:4400,width:48}});
+export const SKILL_TUNING = Object.freeze({scavenger:{warning:2400,fall:800,recover:1000,cooldown:22000,duration:6000},piercing:{warning:900,gap:300,recover:1000,cooldown:35000,range:4400,width:48}});
 export function beamHitsBody(ray,body,width=48) {
   // Slab intersection with the player AABB expanded by beam half-width.
   let lo=0,hi=ray.range;
@@ -47,8 +48,14 @@ export default class FullPortSkills {
   const a=this.action={kind,id:`${kind}-${++this.serial}`,at:e.clock,stage:'warning',shots:0,x:p.center.x,y:p.bottom};
   this.ready[kind]=e.clock+SKILL_TUNING[kind].cooldown;
   b.setVelocity(0,0);this.s.bossTraversal.fx.clear();this.s.boss.play('boss_attack_anim',true);
-  if(kind==='piercing')this.lockRay(a);
-  else {a.flare=this.spark(b.center.x,b.top,0xffb36b);a.surface=surfaceBelow(this.s,a.x,p.bottom-8);a.y=a.surface?.y??p.bottom;}
+  if(kind==='piercing'){this.label.setDepth(55);this.lockRay(a);}
+  else {
+   a.surface=surfaceBelow(this.s,a.x,p.bottom-8);a.y=a.surface?.y??p.bottom;a.fallTop=a.y-650;a.fallMs=SKILL_TUNING.scavenger.fall;
+   a.surface=surfaceBelow(this.s,a.x,a.fallTop);a.y=a.surface?.y??a.y;
+   const dir=p.center.x>=b.center.x?1:-1;this.s.boss.setFlipX(dir<0);a.origin={x:b.center.x+dir*b.width*.38,y:b.top+b.height*.32};
+   a.cue=new ScavengerCue(this.s,a);this.label.setDepth(453);
+   e.log('scavenger-call',{castId:a.id,origin:{...a.origin},fallTop:a.fallTop,warningMs:SKILL_TUNING.scavenger.warning});
+  }
   e.log('skill-warning',{attack:kind,castId:a.id,x:a.x,y:a.y});e.sound('destruction_charge_clean');
   e.say(kind==='scavenger'?'清道夫：落点已锁定；电面持续 6 秒，跳跃或 Dash 穿过。':'穿刺强光：射线已锁定；离开预警线，不能格挡。');return true;
  }
@@ -78,18 +85,23 @@ export default class FullPortSkills {
   s.boss.setVelocity(0,0);s.bossTraversal.fx.clear();this.warning.clear();this.label.setVisible(true);
   const b=s.boss.body;this.label.setPosition(b.center.x,b.top-45).setText(a.kind==='scavenger'?'清道夫 · '+a.stage:'穿刺强光 · '+(a.shots+1)+'/3');
   if(a.kind==='scavenger'){
+   if(a.stage==='warning'||a.stage==='falling'){
+    const surface=surfaceBelow(s,a.x,a.fallTop);a.y=surface?.y??a.y;
+    const preview=surface&&{...surface,x:a.x,offset:surface.rect?a.x-surface.rect[0]:0},span=preview&&surfaceSpan(s,preview);
+    a.cue?.update(now,span,Math.max(0,a.stage==='warning'?(t.warning-now+a.at+t.fall)/1000:(t.fall-now+a.releasedAt)/1000));
+    this.label.setText(a.stage==='warning'?'清道夫 · 呼叫电流支援':'清道夫 · 电流落下');
+   }
    if(a.stage==='warning'){
-    a.flare.setPosition(b.center.x,b.top-Math.min(300,(now-a.at)*.25));this.warning.lineStyle(4,0xffbd73,.9).strokeEllipse(a.x,a.y,300,45);
-    if(now-a.at>=t.warning){a.stage='falling';a.releasedAt=now;a.fallTop=a.y-650;a.flare.setTint(0xa0eaff);e.log('scavenger-released',{castId:a.id,x:a.x,y:a.y});}
+    if(now-a.at>=t.warning){a.stage='falling';a.releasedAt=now;e.log('scavenger-released',{castId:a.id,x:a.x,y:a.y});e.sound('destruction_fire_clean');}
    }else if(a.stage==='falling'){
-    a.flare.setPosition(a.x,a.fallTop+650*Math.min(1,(now-a.releasedAt)/t.fall));
     if(now-a.releasedAt>=t.fall){
      // Resolve first live surface along the falling ray, not a stale crate position.
      const surface=surfaceBelow(s,a.x,a.fallTop);
-     a.flare.destroy();a.flare=null;
+     a.cue?.destroy();a.cue=null;a.flare?.destroy();a.flare=null;
      if(surface){
       const field={...surface,id:a.id,x:a.x,offset:surface.rect?a.x-surface.rect[0]:0,until:now+t.duration,nextTick:now+250,sprites:[]};
-      const span=surfaceSpan(s,field);for(let x=span.left;x<=span.right;x+=64)field.sprites.push(this.spark(x,span.y(x)-20));this.fields.push(field);
+      const span=surfaceSpan(s,field);for(let x=span.left;x<=span.right;x+=100)field.sprites.push(this.spark(x,span.y(x)-20).setScale(25/12).setDepth(451));this.fields.push(field);
+      const burst=s.add.sprite(a.x,surface.y-28,'pathbreaker_energy',16).setScale(25/6).setDepth(452).play('scavenger_burst');this.beams.push({sprites:[burst],until:now+450});e.sound('destruction_fire_clean');
       const p=s.player.body;if(p.right>=a.x-150&&p.left<=a.x+150&&p.bottom>=surface.y-90&&p.top<=surface.y+12&&!s.playerController.blinkAbility.isBlinking)e.hurt('清道夫冲击',{amount:150,castId:a.id,cap:450});
       e.log('scavenger-impact',{castId:a.id,x:a.x,y:surface.y,duration:t.duration});
      }else{e.damage.clearCast(a.id);e.log('scavenger-miss',{castId:a.id});}
@@ -110,13 +122,13 @@ export default class FullPortSkills {
   }
   return true;
  }
- finish(){const a=this.action;if(!a)return;this.e.log('skill-ended',{attack:a.kind,castId:a.id});if(a.kind==='piercing')this.e.damage.clearCast(a.id);this.action=null;this.warning.clear();this.label.setVisible(false);this.s.boss.play('blue_idle_anim',true);this.e.nextAttack=this.e.clock+9000;}
+ finish(){const a=this.action;if(!a)return;a.cue?.destroy();this.e.log('skill-ended',{attack:a.kind,castId:a.id});if(a.kind==='piercing')this.e.damage.clearCast(a.id);this.action=null;this.warning.clear();this.label.setVisible(false);this.label.setDepth?.(55);this.s.boss.play('blue_idle_anim',true);this.e.nextAttack=this.e.clock+9000;}
  cancel(reason){
   const a=this.action;
   if(a?.stage==='falling'&&reason!=='inspection'&&reason!=='encounter ended'){this.e.log('skill-release-retained',{attack:a.kind,castId:a.id,reason});return;}
-  if(a){a.flare?.destroy();if(!this.fields.some(f=>f.id===a.id))this.e.damage.clearCast(a.id);this.e.log('skill-cancelled',{attack:a.kind,castId:a.id,reason});}
+  if(a){a.cue?.destroy();a.flare?.destroy();if(!this.fields.some(f=>f.id===a.id))this.e.damage.clearCast(a.id);this.e.log('skill-cancelled',{attack:a.kind,castId:a.id,reason});}
   this.action=null;this.warning.clear();this.label.setVisible(false);this.e.nextAttack=Math.max(this.e.nextAttack,this.e.clock+1200);
   if(reason==='inspection'||reason==='encounter ended')this.clear();
  }
- clear(){this.action?.flare?.destroy();this.action=null;for(const f of this.fields){f.sprites.forEach(s=>s.destroy());this.e.damage?.clearCast(f.id);}for(const b of this.beams)b.sprites.forEach(s=>s.destroy());this.fields=[];this.beams=[];this.warning.clear();this.label.setVisible(false);}
+ clear(){this.action?.cue?.destroy();this.action?.flare?.destroy();this.action=null;for(const f of this.fields){f.sprites.forEach(s=>s.destroy());this.e.damage?.clearCast(f.id);}for(const b of this.beams)b.sprites.forEach(s=>s.destroy());this.fields=[];this.beams=[];this.warning.clear();this.label.setVisible(false);}
 }

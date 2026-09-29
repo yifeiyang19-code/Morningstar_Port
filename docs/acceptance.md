@@ -26,7 +26,7 @@ Boss 主动出招专项：`node tools/acceptance_aggression.cjs`。默认12分�
 - M 打开/关闭全图，物理暂停、游戏时间暂停与恢复。
 - `CARGO_WEST_ROUTE` 固定路线：出生点、G↔1F↔2F 往返、Cargo 箱堆二段跳、S 下穿、回出生点。每个检查点要求坐标与接地状态，跳跃项必须实际发出 Space；配置 minRise 时必须达到高度。
 - E 开 G 电源，F 进入格挡状态。
-- A/B 仪表：**独立位置 fixture**，通过真实 E 和提示 A/D 按键，在观测到指针亮区后完成六次输入；不算连续全图通行。
+- A/B 仪表：**独立位置 fixture**，真实 E 与提示 A/D 按键完成三次累计成功，并验证错键不扣、E退出走开返回后保留进度；不算连续全图通行。`node tools/acceptance_dials.cjs`单独验证以上行为及Space / Q退出躲避。
 - 巡览/战斗 UI 切换；吊爪 C1 上方位置 fixture 后真实落地并按住 E，等待真实释放和落地，断言新增箱体。
 - R 重启，验证 A/B/G 与出生点恢复。
 
@@ -43,3 +43,5 @@ Boss 主动出招专项：`node tools/acceptance_aggression.cjs`。默认12分�
 本轮自动验收发现 R 重启时斜坡清理回调访问已销毁物理世界，已将回调绑定到原订阅对象；不改变斜坡几何或运动规则。
 
 吊爪边界：实测角色会在摆动平台上滑落，因此机关 fixture 在进度停滞时重新放置到吊爪上方，继续用真实 E 累计释放；result.json 的 craneFixture 记录重新上爪次数与释放进度。不改计时、不直接触发释放、不改角色或箱体规则。此项不证明连续站稳；连续站立实测失败，留给 Cargo 后续任务处理。
+
+清道夫可读性专项：node tools/acceptance_scavenger.cjs。分别在B2与未供电B1验证呼叫、升空、锁定、下落、冲击截图，预警零伤、真实D与Space逃离、6秒电面消退；单次施放采用明确技能fixture，关闭其他自动出招，不代表自然调度或全场难度。输出artifacts/acceptance/scavenger-cues/<UTC时间>/，包含PASS/FAIL、各阶段PNG与trace.zip。数值和中断检查：node tools/check_scavenger_cue.mjs。
