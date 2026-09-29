@@ -20,8 +20,8 @@ assert.equal(signalPosition(origin,target,399).y,origin.y);
 assert.equal(signalPosition(origin,target,650).x,origin.x);
 assert(signalPosition(origin,target,650).y<origin.y);
 assert.equal(signalPosition(origin,target,900).y,target.y);
-assert.deepEqual(scavengerPlan(),{learningStrength:.3,width:690,lockMs:1300,learningSource:'default'});
-assert.deepEqual(scavengerPlan({strength:-1,lockMs:2000}),{learningStrength:0,width:600,lockMs:1300,learningSource:'profile'});
+assert.deepEqual(scavengerPlan(),{learningStrength:.3,width:900,lockMs:1300,learningSource:'default'});
+assert.deepEqual(scavengerPlan({strength:-1,lockMs:2000}),{learningStrength:0,width:900,lockMs:1300,learningSource:'profile'});
 assert.deepEqual(scavengerPlan({strength:2,lockMs:10}),{learningStrength:1,width:900,lockMs:1000,learningSource:'profile'});
 assert.equal(scavengerPlan({strength:NaN,lockMs:1000}).learningSource,'default');
 console.log('PASS signal launches vertically in 500ms; absent/invalid profile has explicit default and valid profile clamps');
@@ -29,13 +29,13 @@ function advance(q,now){q.e.clock=now;q.skills.update();}
 function release(q){for(const time of [400,900,2200])advance(q,time);}
 {
  const q=fixture();q.skills.start('scavenger');const a=q.skills.action;
- assert.equal(a.phase,'call');assert.equal(a.width,690);
+ assert.equal(a.phase,'call');assert.equal(a.width,900);
  advance(q,400);assert.equal(a.phase,'signal');q.scene.player.body.center.x=1017;advance(q,899);assert.equal(a.phase,'signal');assert(!q.vfx.some(e=>e.type==='lock'));
  advance(q,900);assert.equal(a.phase,'locked');assert.equal(a.lockedAt,900);assert.equal(a.x,1017);const lockedX=a.x;
  q.scene.player.body.center.x=1517;advance(q,2199);assert.equal(a.x,lockedX);assert.equal(a.stage,'warning');assert.equal(q.hits.length,0);
  advance(q,2200);assert.equal(a.stage,'falling');advance(q,2649);assert.equal(q.hits.length,0);
  assert.deepEqual(q.vfx.filter(e=>['call','launch','search-start','lock','fall'].includes(e.type)).map(e=>e.type),['call','launch','search-start','lock','fall']);
- const lock=q.vfx.find(e=>e.type==='lock');assert.equal(lock.span.right-lock.span.left,690);const oldRect=[...lock.surface.rect];q.scene.arena.allRects[0][0]+=20;assert.deepEqual(lock.surface.rect,oldRect);assert.doesNotThrow(()=>JSON.stringify(q.vfx));
+ const lock=q.vfx.find(e=>e.type==='lock');assert.equal(lock.span.right-lock.span.left,900);const oldRect=[...lock.surface.rect];q.scene.arena.allRects[0][0]+=20;assert.deepEqual(lock.surface.rect,oldRect);assert.doesNotThrow(()=>JSON.stringify(q.vfx));
  console.log('PASS screen exit locks current player position immediately; lock stays fixed; 1300ms locked warning and 450ms descent deal no early damage; events copy geometry');
 }
 {

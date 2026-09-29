@@ -78,10 +78,10 @@ window.__acceptance = {
 
 
 
-  async function fixture(feet) {
+  async function fixture(feet,x=6500) {
    await page.goto(`http://127.0.0.1:${server.address().port}/?scene=rework&combatLog=1`);
    await wait(()=>window.__acceptance?.read().ready,null,60000);
-   await page.evaluate(feet=>{const s=window.__acceptance.scene();s.place(s.player,6500,feet);s.place(s.boss,5950,feet);s.encounter.nextAttack=Infinity;s.encounter.pressure.selectAttack=()=>false;window.__scavengerEvents=[];window.__dashHealth=[];s.events.on('postupdate',()=>{if(s.playerController.directionalDash.isDashing)window.__dashHealth.push({at:s.encounter.clock,hp:s.encounter.hp});});s.events.on('scavenger-vfx',data=>window.__scavengerEvents.push(JSON.parse(JSON.stringify(data))));},feet);
+   await page.evaluate(({feet,x})=>{const s=window.__acceptance.scene();s.place(s.player,x,feet);s.place(s.boss,x-550,feet);s.encounter.nextAttack=Infinity;s.encounter.pressure.selectAttack=()=>false;window.__scavengerEvents=[];window.__dashHealth=[];s.events.on('postupdate',()=>{if(s.playerController.directionalDash.isDashing)window.__dashHealth.push({at:s.encounter.clock,hp:s.encounter.hp});});s.events.on('scavenger-vfx',data=>window.__scavengerEvents.push(JSON.parse(JSON.stringify(data))));},{feet,x});
    await frames(5);await page.locator('[data-combat]').click();
    assert.equal(await page.evaluate(()=>window.__acceptance.scene().encounter.pressure.skills.start('scavenger')),true);
   }
@@ -140,11 +140,18 @@ window.__acceptance = {
    const required=['call','launch','search-start','lock','fall','impact','field-start','field-end'];let previous=-Infinity;
    for(const type of required){const e=events.find(e=>e.type===type);assert(e,'Missing VFX event '+type);assert(e.at>=previous,'VFX order '+type);previous=e.at;assert(e.castId);assert(Number.isFinite(e.x)&&Number.isFinite(e.y),'Finite landing '+type);}
    const locked=events.find(e=>e.type==='lock'),end=events.find(e=>e.type==='field-end'),start=events.find(e=>e.type==='field-start');
-   assert(events.some(e=>e.type==='field-update'),'Field handoff retained');const launch=events.find(e=>e.type==='launch');assert(locked.at-launch.at>=500&&locked.at-launch.at<550,'Screen exit immediately locks after actual 500ms flight');assert.equal(events.find(e=>e.type==='search-start').at,locked.at,'No extra search delay');assert.equal(locked.width,690,'Default strength .3 gives 690px surface');
+   assert(events.some(e=>e.type==='field-update'),'Field handoff retained');const launch=events.find(e=>e.type==='launch');assert(locked.at-launch.at>=500&&locked.at-launch.at<550,'Screen exit immediately locks after actual 500ms flight');assert.equal(events.find(e=>e.type==='search-start').at,locked.at,'No extra search delay');assert.equal(locked.width,900,'Contour budget is fixed at 900 regardless of learning');
    assert(locked.surface&&locked.span,'Lock exports surface and complete field extent');assert(locked.span.right>locked.span.left);
    assert(end.at-start.at>=6000&&end.at-start.at<6100,'Six-second expiry reflected in event contract');assert.equal(end.reason,'expired');
    assert(report.stationary.vfx.some(e=>e.type==='player-dash'),'Actual Dash emits VFX cue');
    report.contract={required,fieldDuration:end.at-start.at,lockSpan:locked.span};
+  });
+  for(const [name,x,feet] of [['Cargo-crate',4772,4480],['Cargo-west-ramp',1800,5920]])await step(name+'-contour-and-real-move',async()=>{
+   await fixture(feet,x);await wait(()=>window.__acceptance.scene().encounter.pressure.skills.fields.length>0);await frames(35);
+   const field=await page.evaluate(()=>{const s=window.__acceptance.scene(),f=s.encounter.pressure.skills.fields[0];return {contour:f.contour,legacy:f.sprites.length,ramp:!!f.ramp};});
+   assert(field.contour.length<=900.01&&field.contour.length>0);assert(field.contour.leftLength<=450.01&&field.contour.rightLength<=450.01);assert.equal(field.legacy,0,'Dedicated renderer creates no legacy electric fallback');
+   if(name==='Cargo-crate')assert(field.contour.segments.some(e=>Math.abs(e.x2-e.x1)<.01&&Math.abs(e.y2-e.y1)>10),'Cargo electricity wraps crate walls');else assert(field.ramp&&field.contour.segments.some(e=>Math.abs(e.x2-e.x1)>10&&Math.abs(e.y2-e.y1)>10),'Real ramp uses contour');
+   await capture(name+'-new-current');const before=await read();await page.keyboard.down('d');await tap('Space');await wait(x=>window.__acceptance.read().x>x+200,before.x,7000);await page.keyboard.up('d');report[name]={field,after:await read()};
   });
   await step('R-destroys-active-presentation-and-resets-metrics',async()=>{
    await fixture(7808);await age(550);await page.evaluate(()=>{window.__oldPresentation=window.__acceptance.scene().scavengerPresentation;});
