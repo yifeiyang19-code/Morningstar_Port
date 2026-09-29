@@ -24,20 +24,24 @@ export default class AnchorSkillEffects {
   }
  }
  updateCrates(c){
-  for(const o of this.outlines)o.sprite.destroy();this.outlines=[];
+  const previous=new Map(this.outlines.map(o=>[o.b,o]));this.outlines=[];
   for(const b of this.s.crateSprites||[]) {
-   if(b.hp<=0||!b.loose||b.anchorFlying)continue;
+   const core=this.s.encounter.pressure?.anchorSweep;
+   if(core?.action?.id===c.id?!core.launchable(b,core.action):(b.hp<=0||!b.loose||b.fixed||b.magneticLocked||b.anchorFlying))continue;
    const x=b.x+b.w/2,y=b.y+b.h/2,dx=x-c.origin.x,dy=y-c.origin.y;
-   if(dx*c.facing<0||Math.hypot(dx,dy)>REACH)continue;
+   const coreTargets=core?.action?.id===c.id;
+   if(!coreTargets&&(dx*c.facing<0||Math.hypot(dx,dy)>REACH))continue;
    // Confirmed silhouette is the first blue short cargo; other sizes must get native art.
    const texture=b.sprite?.texture?.key;
    if(texture!=='port-part-boxBlue'||Math.abs(b.h*.48-123)>1||Math.abs(b.w*.48-262)>1){this.missingCrateTypes.add(`${texture}:${b.w}x${b.h}`);continue;}
-   this.outlines.push({b,sprite:this.create('crate-warning-outline',x,b.y+b.h,1,439)});
+   const existing=previous.get(b);this.outlines.push(existing||{b,sprite:this.create('crate-warning-outline',x,b.y+b.h,1,439)});previous.delete(b);
   }
+  for(const o of previous.values())o.sprite.destroy();
  }
  update(c){
   const now=this.s.encounter.clock,age=now-c.at;
   if(c.releaseAt===null&&this.warning?.length){
+   this.updateCrates(c);
    const progress=Math.max(.001,Math.min(1,age/c.warningMs));this.warning[0].setScale(S*progress);
    this.warning[2].setVisible(age>=c.warningMs-200).setAlpha(Math.floor((c.warningMs-age)/50)%2?.35:1);
    for(const {b,sprite}of this.outlines){sprite.setPosition(b.x+b.w/2,b.y+b.h).setFrame(Math.floor(age/75)%4);if(b.hp<=0||b.anchorFlying)sprite.setVisible(false);}

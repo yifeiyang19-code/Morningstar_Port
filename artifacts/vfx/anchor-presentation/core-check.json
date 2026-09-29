@@ -1,0 +1,64 @@
+{
+  "events": [
+    {
+      "name": "anchor-windup",
+      "clock": 598.3066666666664,
+      "castId": "anchor-1",
+      "x": 15338.888888888889,
+      "y": 5179.583333333333,
+      "facing": 1,
+      "aimAngle": 0.23869437821948689,
+      "radius": 1428,
+      "warningMs": 1600
+    },
+    {
+      "name": "anchor-release",
+      "clock": 2212.7299999999964,
+      "castId": "anchor-1",
+      "aimAngle": 0.23869437821948689,
+      "endX": 16726.401514027322,
+      "endY": 5517.211405450352
+    },
+    {
+      "name": "anchor-hit",
+      "clock": 2212.7299999999964,
+      "castId": "anchor-1",
+      "x": 15900,
+      "y": 5373,
+      "amount": 200
+    },
+    {
+      "name": "anchor-cargo-launch",
+      "clock": 2212.7299999999964,
+      "castId": "anchor-1",
+      "x": 15138.254545454545,
+      "y": 6320,
+      "vx": -850,
+      "vy": -420
+    },
+    {
+      "name": "anchor-endpoint",
+      "clock": 2396.049999999995,
+      "castId": "anchor-1",
+      "x": 16726.401514027322,
+      "y": 5517.211405450352,
+      "grounded": false
+    },
+    {
+      "name": "anchor-end",
+      "clock": 3695.889999999994,
+      "castId": "anchor-1",
+      "reason": "complete"
+    }
+  ],
+  "cast": null,
+  "metrics": {
+    "casts": 1,
+    "endpointMismatch": 0
+  },
+  "missingCrateTypes": [
+    "port-part-boxYellow:476.50909090909096x224"
+  ],
+  "errors": [],
+  "scope": "Isolated actual core cast; no damage or clock overrides."
+}

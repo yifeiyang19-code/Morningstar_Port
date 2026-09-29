@@ -84,10 +84,13 @@ export default class AnchorPresentation {
    const lift=clamp((age-500)/Math.max(1,c.warningMs-850));
    const frame=age<500?0:Math.min(13,Math.floor(lift*14));
    hand=this.setActor(c,'blue-anchor-full-motion',frame);
+   // The confirmed chain is twice the old preview length: keep its rear eye above the foot plane.
+   angle=Math.PI-Math.asin(clamp((c.foot.y-150-hand.y)/CHAIN_LENGTH,-1,1));
   } else if(since<180) {
    const q=clamp(since/180),frames=[13,14,15,16,17,20];
    hand=q<.8?this.setActor(c,'blue-anchor-full-motion',frames[Math.min(5,Math.floor(q/.8*6))]):this.setActor(c,'directional-release',poseFrame(c.aim));
-   angle=163*Math.PI/180+(Math.PI*2+c.aim-163*Math.PI/180)*q*q;
+   const rear=Math.PI-Math.asin((61*SCALE-150)/CHAIN_LENGTH);
+   angle=rear+(Math.PI*2+c.aim-rear)*q*q;
   } else {
    const endAge=since-180;
    hand=this.setActor(c,'directional-release',poseFrame(c.aim));angle=c.aim;
