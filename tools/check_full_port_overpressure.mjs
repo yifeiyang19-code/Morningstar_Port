@@ -1,3 +1,4 @@
+import { pressureFixture } from './pressure-fixture.mjs';
 import assert from 'node:assert/strict';
 import FullPortPressure from '../src/Systems/full-port/FullPortPressure.js';
 import FullPortOverpressure,{OVERPRESSURE_TUNING as T,overpressurePlacement} from '../src/Systems/full-port/FullPortOverpressure.js';
@@ -28,11 +29,11 @@ check('region exit stops pending nozzles, released tail resolves without reset',
 check('lifecycle cancellation destroys sprites and clears budget',()=>{for(const reason of ['inspection','restart','encounter ended','shutdown']){const q=setup();q.skill.start();advance(q,2300);const labels=q.skill.cast.nozzles.map(n=>n.label);q.skill.cancel(reason);assert(!q.skill.occupied());assert.equal(q.e.damage.casts.size,0);assert(labels.every(x=>x.destroyed));}});
 check('natural expiration clears persistent occupancy',()=>{const q=setup();q.skill.start();advance(q,11000);assert.equal(q.skill.cast,null);assert.equal(q.skill.action,null);});
 check('normal pressure selector starts eligible overpressure',()=>{
- let starts=0;const p={support:{bombs:[],bullets:[]},prediction:{},barrier:{},skills:{fields:[]},arsenal:{},e:{clock:100,nextAttack:0,stunUntil:0},overpressure:{occupied:()=>false,choose:()=>true,start(){starts++;return true;},update:()=>true}};
+ let starts=0;const p=pressureFixture({support:{bombs:[],bullets:[]},prediction:{},barrier:{},skills:{fields:[]},arsenal:{},e:{clock:100,nextAttack:0,stunUntil:0},overpressure:{occupied:()=>false,choose:()=>true,start(){starts++;return true;},update:()=>true}});
  assert.equal(FullPortPressure.prototype.update.call(p,16),true);assert.equal(starts,1);
 });
 check('released steam permits direct attacks but suppresses a second blockade',()=>{
- let direct=0;const p={support:{bombs:[],bullets:[],choose:()=> 'drones',start(){direct++;return true;},update:()=>true},prediction:{choose:()=>false},barrier:{choose(){throw Error('barrier overlap');}},skills:{fields:[],choose:()=> 'scavenger',start(){throw Error('scavenger overlap');}},arsenal:{},e:{clock:100,nextAttack:0,stunUntil:0},nextGravity:0,overpressure:{occupied:()=>true,choose:()=>false}};
+ let direct=0;const p=pressureFixture({support:{bombs:[],bullets:[],choose:()=> 'drones',start(){direct++;return true;},update:()=>true},prediction:{choose:()=>false},barrier:{choose(){throw Error('barrier overlap');}},skills:{fields:[],choose:()=> 'scavenger',start(){throw Error('scavenger overlap');}},arsenal:{},e:{clock:100,nextAttack:0,stunUntil:0},nextGravity:0,overpressure:{occupied:()=>true,choose:()=>false}});
  assert.equal(FullPortPressure.prototype.update.call(p,16),true);assert.equal(direct,1);assert.equal(p.nextGravity,600);assert.equal(FullPortPressure.prototype.start.call(p,'gravity'),false);
 });
 console.log(`PASS full-port overpressure: ${passed} scenarios`);

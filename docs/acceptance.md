@@ -6,7 +6,7 @@
 
 右塔空域封锁专项：`node tools/check_full_port_airspace.mjs` 检查规则；`node tools/acceptance_airspace.cjs` 自动启动实机，显式定位到右塔 G 层后用 A/D 进入和撤离警戒圈，检查分批武装、延迟伤害、M 暂停、封锁互斥和 R 清理。截图、失败步骤、日志在 `artifacts/acceptance/boss-airspace/<UTC时间>/`。此项不代表全图通行或自由战斗平衡验收；狭窄、坡道或无法证明普通行走退路的位置不部署。
 
-Boss 能源与炮台专项：`node tools/check_full_port_energy.mjs`、`node tools/check_full_port_player_turret.mjs` 检查数值；`node tools/acceptance_energy.cjs` 检查环境加算、热区满 3 秒、狂暴通路限制、E 操纵/退出和鼠标 10Hz 连射，并刷新场景后以真实 A/D、空格、F 操作走完主能源 → 狂暴 → 扫描 → 撤离 → 胜利。截图、日志和失败步骤位于 `artifacts/acceptance/boss-energy/<UTC时间>/`。数值/机关分项使用明确标注的 fixture；完整流程不修改角色生命、位置、Boss AI 或能源时钟。浏览器使用 `?scene=rework&debugEnergySeconds=60` 可把主能源缩短到 60 秒，狂暴仍为 60 秒；巡览与 M 全图暂停能源。此项不代表全技能自由战斗平衡或全图通行已验收。
+Boss 能源与炮台专项：`node tools/check_full_port_energy.mjs`、`node tools/check_full_port_player_turret.mjs` 检查数值；`node tools/acceptance_energy.cjs` 检查环境加算、热区满 3 秒、狂暴通路限制、E 操纵/退出和鼠标 10Hz 连射，并刷新场景后以真实 A/D、空格、F 操作走完主能源 → 狂暴 → 扫描 → 撤离 → 胜利。截图、日志和失败步骤位于 `artifacts/acceptance/boss-energy/<UTC时间>/`。数值/机关分项使用明确标注的 fixture；完整流程不修改角色生命、位置、Boss AI 或能源时钟。浏览器使用 `?scene=rework&debug=1&debugEnergySeconds=60` 可把主能源缩短到 60 秒，狂暴仍为 60 秒；巡览与 M 全图暂停能源。此项不代表全技能自由战斗平衡或全图通行已验收。
 
 在项目根目录运行：
 
@@ -19,6 +19,8 @@ node tools/acceptance.cjs
 输出：`artifacts/acceptance/<UTC时间>/`，包含每步 PNG、`result.json`（PASS/FAIL、失败步骤、状态、浏览器错误、控制台、源码 SHA256 和 Git 状态）、`trace.zip`。成功退出码 0，失败 1。每次运行独立目录，不覆盖历史失败。可用 `npx playwright show-trace <trace.zip>` 查看追踪。`--verify-failure` 在启动后故意失败，用于验证退出码和 FAIL.png；不能用于正常验收。
 
 ## 覆盖范围
+
+Boss 主动出招专项：`node tools/acceptance_aggression.cjs`。默认12分钟与旧调试链接防误入、400世界单位体型、真实A/D/Space/F操作下自然恐吓突进和完整六斩、同场景普通/狂暴40秒频率与速度对比，以及窄缝旁完整现身。输出位于`artifacts/acceptance/boss-aggression/<UTC时间>/`，保留截图、源码哈希和日志。自然战斗段不改生命或AI；频率对照段明确使用免伤fixture避免死亡截断，并直接设定阶段，不能代替12分钟生存或全流程验收。
 
 - 正式 FullPortScene 启动，1920×1080、0.48 镜头，默认出生点。
 - M 打开/关闭全图，物理暂停、游戏时间暂停与恢复。

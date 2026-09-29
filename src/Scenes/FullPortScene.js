@@ -29,7 +29,7 @@ export default class FullPortScene extends Phaser.Scene {
    this.ready=false;this.gameOver=false;this.controlsLocked=false;this.overviewOpen=false;this.inspection=true;this.facilities=null;this.stableMovementBody=true;this.playerLiftInvulnerable=false;this.tweens.resumeAll();this.physics.world.gravity.y=900;
    this.arena=new FullPortArena(this).build();this.layout=this.arena.data;
    this.playerController=new PlayerController(this);this.player=this.playerController.create();this.playerController.blessingTreeAbility.destroy();this.playerController.blessingTreeAbility=null;
-   BossScene.prototype.createBoss.call(this);this.boss.clearTint();this.bossMetadata=this.boss.getData('spriteMetadata');this.bossMetadata.options.applyHitbox=false;this.bossMetadata.options.applyRegistration=false;
+   BossScene.prototype.createBoss.call(this);this.boss.setScale(25/6).clearTint();this.bossMetadata=this.boss.getData('spriteMetadata');this.bossMetadata.options.applyHitbox=false;this.bossMetadata.options.applyRegistration=false;
    this.place(this.player,2150,6272);this.place(this.boss,3900,6020);
    this.physics.add.collider(this.player,this.solidBodies);this.physics.add.collider(this.player,this.platformBodies,null,this.arena.processOneWayPlatform,this.arena);
    this.bossTraversal=new FullPortPursuit(this);this.encounter=new FullPortEncounter(this);

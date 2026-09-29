@@ -9,7 +9,7 @@ export default class FullPortEncounter {
    this.scene=scene;this.clock=0;this.damage=new FullPortDamage();this.maxHp=this.damage.maxHp;
    Object.defineProperty(this,'hp',{get:()=>this.damage.hp,set:value=>{this.damage.hp=Math.max(0,Math.min(this.maxHp,value));}});
    const debugSeconds=Number(new URLSearchParams(location.search).get('debugEnergySeconds'));
-   this.debugEnergy=debugSeconds===60;this.energy=new FullPortEnergy({primaryMs:this.debugEnergy?60000:720000});
+   this.debugEnergy=new URLSearchParams(location.search).get('debug')==='1'&&debugSeconds===60;this.energy=new FullPortEnergy({primaryMs:this.debugEnergy?60000:720000});
    // Read-only compatibility for existing observation tools; Boss no longer has HP.
    Object.defineProperty(this,'bossHp',{get:()=>this.energy.remaining*100});this.maxBossHp=100;this.result=null;this.logs=[];this.audit=[];
    this.traceCombat=new URLSearchParams(location.search).get('combatLog')==='1';
@@ -69,7 +69,7 @@ export default class FullPortEncounter {
        this.scene.boss.setVelocity(0,0).setAlpha(1);this.scene.bossTraversal.phasing=false;
      }
      if(phase==='transition'){this.scene.boss.play('boss_hurt_anim',false);this.say('主能源耗尽 · 应急储能启动中');this.sound('boss_core_shutdown_clean');}
-     if(phase==='berserk'){this.stunUntil=this.clock;this.nextAttack=this.clock;this.scene.boss.clearTint().play('blue_activate',false);this.say('应急储能 60 秒 · 狂暴追击 · 武器仍可操作');}
+     if(phase==='berserk'){this.pressure.onBerserk();this.stunUntil=this.clock;this.nextAttack=this.clock;this.scene.boss.clearTint().play('blue_activate',false);this.say('应急储能 60 秒 · 狂暴追击 · 武器仍可操作');}
      if(phase==='scan'){this.scene.boss.clearTint().play('blue_idle_anim',true);this.say('应急储能耗尽 · 正在扫描 Morningstar');}
      if(phase==='retreat'){this.scene.boss.setCollideWorldBounds(false).play('blue_fly_up_anim',true);this.say('扫描完成：需要修复 · Boss 撤离');}
      if(phase==='victory')this.finish('victory');

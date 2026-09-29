@@ -1,3 +1,4 @@
+import { pressureFixture } from './pressure-fixture.mjs';
 import assert from 'node:assert/strict';
 import FullPortAirspace,{AIRSPACE_TUNING as T,airspacePlacement} from '../src/Systems/full-port/FullPortAirspace.js';
 import FullPortDamage from '../src/Systems/full-port/FullPortDamage.js';
@@ -37,7 +38,7 @@ check('ordinary stagger stops pending batches, keeps released mines',()=>{const 
 check('untriggered mines expire and release persistent slot',()=>{const q=setup();q.skill.start();q.s.player.body=body(31550);advance(q,2200);advance(q,12000);assert.equal(q.skill.occupied(),false);assert.equal(q.skill.cast,null);});
 check('restart and encounter end destroy sprites and budgets immediately',()=>{for(const reason of ['restart','encounter ended','shutdown']){const q=setup();q.skill.start();const sprites=q.skill.mines.map(m=>m.sprite);q.skill.cancel(reason);assert.equal(q.skill.occupied(),false);assert.equal(q.e.damage.casts.size,0);assert(sprites.every(s=>s.destroyed));}});
 check('persistent mines exclude another blockade but allow a direct attack',()=>{
- let direct=0;const p={e:{clock:40000,nextAttack:0,stunUntil:0},action:null,arsenal:{action:null},support:{action:null,bombs:[],bullets:[],choose:()=> 'drones',start(){direct++;return true;},update:()=>true},prediction:{choose:()=>false},barrier:{barrier:null,choose(){throw Error('second blockade selected');}},skills:{fields:[],choose:()=> 'scavenger',start(){throw Error('second field started');}},airspace:{occupied:()=>true,choose:()=>false},nextGravity:0};
+ let direct=0;const p=pressureFixture({e:{clock:40000,nextAttack:0,stunUntil:0},action:null,arsenal:{action:null},support:{action:null,bombs:[],bullets:[],choose:()=> 'drones',start(){direct++;return true;},update:()=>true},prediction:{choose:()=>false},barrier:{barrier:null,choose(){throw Error('second blockade selected');}},skills:{fields:[],choose:()=> 'scavenger',start(){throw Error('second field started');}},airspace:{occupied:()=>true,choose:()=>false},nextGravity:0});
  assert.equal(FullPortPressure.prototype.update.call(p,16),true);assert.equal(direct,1);assert.equal(p.nextGravity,40500);assert.equal(FullPortPressure.prototype.start.call(p,'gravity'),false);
 });
 check('shutdown audit remains safe after actors and camera are destroyed',()=>{

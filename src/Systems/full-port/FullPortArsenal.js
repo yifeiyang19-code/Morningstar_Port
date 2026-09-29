@@ -77,7 +77,7 @@ export default class FullPortArsenal extends ReworkBossArsenal {
     if((a.viewStopped||a.fired===MISSILE_TUNING.count)&&a.missiles.every(m=>m.done))this.finish();
   }
   prepareStrike(a,index) {
-    const p=this.s.player.body,dir=a.slashDir,sy=p.bottom-100;
+    const p=this.s.player.body,dir=a.slashDir,sy=p.bottom-this.s.boss.body.height/2;
     let sx=p.center.x-dir*102,ex=p.center.x+dir*63;
     // Spawn only with room for a whole mech; stop the slash before any blocking structure.
     if(!this.s.bossTraversal.planner.clearAt(sx,sy)){
@@ -90,9 +90,10 @@ export default class FullPortArsenal extends ReworkBossArsenal {
     const purple=index%2===0,color=purple?0xdb9aff:0x8cff92;
     // 128px canvas adds 16px padding around the original 96px sprite on all sides.
     // Same center, source-pixel scale and original machine parts; only joints move.
-    const mech=this.s.add.sprite(sx,sy,purple?'purple_melee_original':'green_melee_original',0).setScale(2.0).setFlipX(facing<0).setDepth(49);
+    const feet=p.bottom;
+    const mech=this.s.add.sprite(sx,feet,purple?'purple_melee_original':'green_melee_original',0).setOrigin(.5,112/128).setScale(25/6).setFlipX(facing<0).setDepth(49);
     this.objects.push(mech);
-    const strike={index,sx,ex:clearX,sy,facing,color,mech,previous:sx,ghosts:[]};
+    const strike={index,sx,ex:clearX,sy,feet,hitY:feet-45,facing,color,mech,previous:sx,ghosts:[]};
     this.e.log('slash-lock',{index,unit:purple?'purple':'green',x:p.center.x,sx,ex:clearX,dir});return strike;
   }
   updateSlaughter(a,age) {
@@ -109,23 +110,23 @@ export default class FullPortArsenal extends ReworkBossArsenal {
       const pose=t<220?Math.min(2,Math.floor(t/74)):t<310?3+Math.min(2,Math.floor((t-220)/30)):t<385?6:7;
       strike.mech.setFrame(pose);
       if(t<220){
-        this.fx.lineStyle(3,strike.color,.9).lineBetween(strike.sx,strike.sy+55,strike.ex,strike.sy+55);
+        this.fx.lineStyle(3,strike.color,.9).lineBetween(strike.sx,strike.hitY,strike.ex,strike.hitY);
         strike.mech.setAlpha(.55+t/550);continue;
       }
       if(!strike.slash){
-        strike.slash=this.sprite('slash',strike.sx,strike.sy-35,220,270).setTint(strike.color).setFlipX(strike.facing<0);
+        strike.slash=this.sprite('slash',strike.sx,strike.feet-200,440,520).setTint(strike.color).setFlipX(strike.facing<0);
         // Weapon articulation uses source-pixel frames; the energy arc stays separate.
         this.e.log('slash-strike',{index:strike.index,unit:strike.index%2?'green':'purple'});this.e.sound('destruction_fire_clean');
       }
       const progress=Math.min(1,(t-220)/90),x=Phaser.Math.Linear(strike.sx,strike.ex,progress);
-      strike.mech.setPosition(x,strike.sy);strike.slash.setPosition(x+strike.facing*36,strike.sy-35);
+      strike.mech.setPosition(x,strike.feet);strike.slash.setPosition(x+strike.facing*36,strike.feet-200);
       strike.slash.setRotation(strike.facing*(progress-.5)*1.1);
       if(t<310)strike.mech.setAlpha(1);
       // Capture the actual articulated silhouette along the lunge, not a recolored substitute.
       while(strike.ghosts.length<3&&progress>=[.15,.45,.75][strike.ghosts.length]){
         const fraction=[.15,.45,.75][strike.ghosts.length];
-        const ghost=this.s.add.sprite(Phaser.Math.Linear(strike.sx,strike.ex,fraction),strike.sy,strike.mech.texture.key,3+strike.ghosts.length)
-          .setScale(2).setFlipX(strike.facing<0).setDepth(48).setAlpha(.32);
+        const ghost=this.s.add.sprite(Phaser.Math.Linear(strike.sx,strike.ex,fraction),strike.feet,strike.mech.texture.key,3+strike.ghosts.length)
+          .setOrigin(.5,112/128).setScale(25/6).setFlipX(strike.facing<0).setDepth(48).setAlpha(.32);
         strike.ghosts.push({sprite:ghost,at:220+fraction*90});this.objects.push(ghost);
       }
       for(const ghost of strike.ghosts){
@@ -134,7 +135,7 @@ export default class FullPortArsenal extends ReworkBossArsenal {
         ghost.sprite.setAlpha(opacity);if(opacity===0)ghost.sprite.destroy();
       }
       if(!strike.hit&&t<340){
-        const p=this.s.player.body,line=new Phaser.Geom.Line(strike.previous,strike.sy+55,x+strike.facing*40,strike.sy+55);
+        const p=this.s.player.body,line=new Phaser.Geom.Line(strike.previous,strike.hitY,x+strike.facing*40,strike.hitY);
         if(Phaser.Geom.Intersects.LineToRectangle(line,new Phaser.Geom.Rectangle(p.x-12,p.y-22,p.width+24,p.height+44))){strike.hit=true;this.contact('Slaughter');if(!this.action)return;}
       }
       strike.previous=x;

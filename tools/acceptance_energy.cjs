@@ -156,7 +156,7 @@ window.__acceptance = {
   });
   if(!process.argv.includes('--fixtures-only')) {
   // Fresh game: fixture mutations above cannot affect the real-time lifecycle.
-  await page.goto(`http://127.0.0.1:${server.address().port}/?scene=rework&combatLog=1&debugEnergySeconds=60`);
+  await page.goto(`http://127.0.0.1:${server.address().port}/?scene=rework&combatLog=1&debug=1&debugEnergySeconds=60`);
   await wait(()=>window.__acceptance?.read().ready,null,60000);
   await step('real-enter-combat-and-M-pauses-energy',async()=>{
    assert.equal((await read()).energy.phase,'primary');

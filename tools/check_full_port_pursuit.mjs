@@ -87,9 +87,25 @@ body.center={x:500,y:927.9};scene.bossTraversal.update();
 assert.equal(scene.bossTraversal.phasing,false,'near-target probe cannot overshoot into the floor');
 console.log('PASS FullPort pursuit/slash integration: whole-body occupancy, wall contact, zero-length path, both slash directions, blocked spawn, live moved/destroyed cargo and narrow gaps.');
 console.log('PASS pursuit feet alignment: recovers from floor overlap, permits grounded attacks and avoids near-target probe overshoot.');
-scene.encounter={energy:{phase:'berserk'}};body.center={x:1000,y:928};scene.bossTraversal.update();
-assert(Math.abs(Math.hypot(body.velocity.x,body.velocity.y)-504)<1e-8,'Berserk idle pursuit is 20% faster');
+scene.encounter={energy:{phase:'primary'}};body.center={x:1000,y:928};body.setVelocity(0,0);
+for(let i=0;i<30;i++)scene.bossTraversal.update();
+assert(Math.abs(Math.hypot(body.velocity.x,body.velocity.y)-1050)<1e-8);
+scene.encounter.energy.phase='berserk';for(let i=0;i<30;i++)scene.bossTraversal.update();
+assert(Math.abs(Math.hypot(body.velocity.x,body.velocity.y)-2400)<1e-8,'Berserk pursuit exceeds twice normal speed');
 scene.facilities={playerTurret:{aimLockMs:1001,ray:{unit:[1,0]}}};scene.bossTraversal.update();
 assert.equal(body.velocity.x,0);assert.equal(body.velocity.y,-420,'Sustained aim causes an unobstructed perpendicular evade');
 assert.equal(scene.bossTraversal.phasing,false,'Evade must not phase through terrain');
 console.log('PASS berserk pursuit speed and sustained aim evasion.');
+scene.facilities=null;scene.encounter.energy.phase='primary';
+body.width=216.6667;body.height=325;body.center={x:500,y:837.5};body.setVelocity(0,0);
+scene.arena.solidRects=[[0,1000,2000,80],[390,650,60,350],[550,650,60,350]];
+scene.arena.allRects=scene.arena.solidRects;
+assert.equal(scene.bossTraversal.pursuitTarget().staging,true,'100-unit player gap requires a full-size staging position');
+for(let i=0;i<180;i++){
+  scene.time.now+=1000/60;scene.bossTraversal.update();
+  body.center.x+=body.velocity.x/60;body.center.y+=body.velocity.y/60;
+}
+assert.equal(scene.bossTraversal.phasing,false,'large Boss must emerge beside a narrow player gap');
+assert.equal(scene.bossTraversal.blocked(body.center.x,body.center.y),false);
+assert(body.bottom<=1000,'staging preserves floor clearance');
+console.log('PASS enlarged Boss exits narrow cargo gap and materializes at a clear staging position.');
