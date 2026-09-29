@@ -253,6 +253,206 @@
       "layerRole": "body",
       "stretch": "none",
       "palette": "palettes/effect.png"
+    },
+    {
+      "id": "surface-corner-tl-loop",
+      "file": "surface-corner-tl-loop.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 12,
+        "y": 12
+      },
+      "mirrorX": false,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/effect.png"
+    },
+    {
+      "id": "surface-corner-tr-loop",
+      "file": "surface-corner-tr-loop.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 12,
+        "y": 12
+      },
+      "mirrorX": false,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/effect.png"
+    },
+    {
+      "id": "surface-corner-bl-loop",
+      "file": "surface-corner-bl-loop.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 12,
+        "y": 12
+      },
+      "mirrorX": false,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/effect.png"
+    },
+    {
+      "id": "surface-corner-br-loop",
+      "file": "surface-corner-br-loop.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 12,
+        "y": 12
+      },
+      "mirrorX": false,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/effect.png"
+    },
+    {
+      "id": "surface-endcap-right-loop",
+      "file": "surface-endcap-right-loop.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 12,
+        "y": 12
+      },
+      "mirrorX": false,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/effect.png"
+    },
+    {
+      "id": "surface-endcap-left-loop",
+      "file": "surface-endcap-left-loop.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 12,
+        "y": 12
+      },
+      "mirrorX": false,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/effect.png"
+    },
+    {
+      "id": "surface-endcap-down-loop",
+      "file": "surface-endcap-down-loop.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 12,
+        "y": 12
+      },
+      "mirrorX": false,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/effect.png"
+    },
+    {
+      "id": "surface-endcap-up-loop",
+      "file": "surface-endcap-up-loop.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 12,
+        "y": 12
+      },
+      "mirrorX": false,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/effect.png"
     }
   ],
   "animations": [
@@ -488,6 +688,222 @@
     {
       "id": "surface-slope-loop",
       "sheet": "surface-slope-loop",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        100,
+        80,
+        60,
+        60,
+        100,
+        80,
+        60,
+        100
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "surface-corner-tl-loop",
+      "sheet": "surface-corner-tl-loop",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        100,
+        80,
+        60,
+        60,
+        100,
+        80,
+        60,
+        100
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "surface-corner-tr-loop",
+      "sheet": "surface-corner-tr-loop",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        100,
+        80,
+        60,
+        60,
+        100,
+        80,
+        60,
+        100
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "surface-corner-bl-loop",
+      "sheet": "surface-corner-bl-loop",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        100,
+        80,
+        60,
+        60,
+        100,
+        80,
+        60,
+        100
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "surface-corner-br-loop",
+      "sheet": "surface-corner-br-loop",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        100,
+        80,
+        60,
+        60,
+        100,
+        80,
+        60,
+        100
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "surface-endcap-right-loop",
+      "sheet": "surface-endcap-right-loop",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        100,
+        80,
+        60,
+        60,
+        100,
+        80,
+        60,
+        100
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "surface-endcap-left-loop",
+      "sheet": "surface-endcap-left-loop",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        100,
+        80,
+        60,
+        60,
+        100,
+        80,
+        60,
+        100
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "surface-endcap-down-loop",
+      "sheet": "surface-endcap-down-loop",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        100,
+        80,
+        60,
+        60,
+        100,
+        80,
+        60,
+        100
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "surface-endcap-up-loop",
+      "sheet": "surface-endcap-up-loop",
       "frames": [
         0,
         1,
@@ -1347,6 +1763,726 @@
         "sockets": {},
         "contacts": []
       }
+    ],
+    "surface-corner-tl-loop": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 11,
+          "y": 11,
+          "width": 13,
+          "height": 13
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 10,
+          "y": 10,
+          "width": 14,
+          "height": 14
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 10,
+          "y": 7,
+          "width": 14,
+          "height": 17
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 10,
+          "y": 7,
+          "width": 14,
+          "height": 17
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 10,
+          "y": 0,
+          "width": 14,
+          "height": 24
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 10,
+          "y": 0,
+          "width": 14,
+          "height": 24
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 10,
+          "y": 0,
+          "width": 14,
+          "height": 24
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 11,
+          "y": 0,
+          "width": 13,
+          "height": 24
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "surface-corner-tr-loop": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 0,
+          "y": 11,
+          "width": 13,
+          "height": 13
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 0,
+          "y": 10,
+          "width": 14,
+          "height": 14
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 0,
+          "y": 7,
+          "width": 14,
+          "height": 17
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 0,
+          "y": 7,
+          "width": 14,
+          "height": 17
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 14,
+          "height": 24
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 14,
+          "height": 24
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 14,
+          "height": 24
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 13,
+          "height": 24
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "surface-corner-bl-loop": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 11,
+          "y": 0,
+          "width": 13,
+          "height": 13
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 10,
+          "y": 0,
+          "width": 14,
+          "height": 14
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 10,
+          "y": 0,
+          "width": 14,
+          "height": 17
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 10,
+          "y": 0,
+          "width": 14,
+          "height": 17
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 10,
+          "y": 0,
+          "width": 14,
+          "height": 24
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 10,
+          "y": 0,
+          "width": 14,
+          "height": 24
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 10,
+          "y": 0,
+          "width": 14,
+          "height": 24
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 11,
+          "y": 0,
+          "width": 13,
+          "height": 24
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "surface-corner-br-loop": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 13,
+          "height": 13
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 14,
+          "height": 14
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 14,
+          "height": 17
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 14,
+          "height": 17
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 14,
+          "height": 24
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 14,
+          "height": 24
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 14,
+          "height": 24
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 13,
+          "height": 24
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "surface-endcap-right-loop": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 0,
+          "y": 11,
+          "width": 12,
+          "height": 4
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 0,
+          "y": 11,
+          "width": 12,
+          "height": 4
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 0,
+          "y": 11,
+          "width": 12,
+          "height": 4
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 0,
+          "y": 10,
+          "width": 12,
+          "height": 5
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 0,
+          "y": 8,
+          "width": 12,
+          "height": 7
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 0,
+          "y": 11,
+          "width": 12,
+          "height": 4
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 0,
+          "y": 11,
+          "width": 12,
+          "height": 4
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 0,
+          "y": 11,
+          "width": 12,
+          "height": 4
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "surface-endcap-left-loop": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 12,
+          "y": 11,
+          "width": 12,
+          "height": 4
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 12,
+          "y": 11,
+          "width": 12,
+          "height": 4
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 12,
+          "y": 11,
+          "width": 12,
+          "height": 4
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 12,
+          "y": 10,
+          "width": 12,
+          "height": 5
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 12,
+          "y": 8,
+          "width": 12,
+          "height": 7
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 12,
+          "y": 11,
+          "width": 12,
+          "height": 4
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 12,
+          "y": 11,
+          "width": 12,
+          "height": 4
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 12,
+          "y": 11,
+          "width": 12,
+          "height": 4
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "surface-endcap-down-loop": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 11,
+          "y": 0,
+          "width": 3,
+          "height": 12
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 11,
+          "y": 0,
+          "width": 3,
+          "height": 12
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 11,
+          "y": 0,
+          "width": 3,
+          "height": 12
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 11,
+          "y": 0,
+          "width": 3,
+          "height": 12
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 11,
+          "y": 0,
+          "width": 5,
+          "height": 12
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 11,
+          "y": 0,
+          "width": 3,
+          "height": 12
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 11,
+          "y": 0,
+          "width": 3,
+          "height": 12
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 11,
+          "y": 0,
+          "width": 3,
+          "height": 12
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "surface-endcap-up-loop": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 11,
+          "y": 12,
+          "width": 3,
+          "height": 12
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 11,
+          "y": 12,
+          "width": 3,
+          "height": 12
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 11,
+          "y": 12,
+          "width": 3,
+          "height": 12
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 10,
+          "y": 12,
+          "width": 4,
+          "height": 12
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 8,
+          "y": 12,
+          "width": 6,
+          "height": 12
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 11,
+          "y": 12,
+          "width": 3,
+          "height": 12
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 11,
+          "y": 12,
+          "width": 3,
+          "height": 12
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 11,
+          "y": 12,
+          "width": 3,
+          "height": 12
+        },
+        "sockets": {},
+        "contacts": []
+      }
     ]
   },
   "audio": [],
@@ -1450,6 +2586,32 @@
       "license": "AI output based on approved project VFX reference",
       "changes": "Built-in imagegen edit into prepainted approximate 31-degree slope direction; uniform offline downsample, existing seven-color palette, binary alpha. No runtime rotation or stretching.",
       "reference": "source/surface-flat-loop-active-source.png; FullPortLayout B2 to B1 rise/run 768/1280 for angle target"
+    },
+    {
+      "files": [
+        "surface-corner-tl-loop.png",
+        "surface-corner-tr-loop.png",
+        "surface-corner-bl-loop.png",
+        "surface-corner-br-loop.png"
+      ],
+      "classification": "modified",
+      "origin": "source/contour-corner-loop-source.png",
+      "license": "AI output based on existing project references",
+      "changes": "Built-in imagegen reference editing; measured anchors, uniform offline downsample, seven-color quantization, binary alpha, approved source-pixel seam ports; offline lossless flips and quarter-turns.",
+      "reference": "source/contour-corner-source.png; draft/surface-flat-loop-sheet.png; draft/surface-wall-loop-sheet.png"
+    },
+    {
+      "files": [
+        "surface-endcap-right-loop.png",
+        "surface-endcap-left-loop.png",
+        "surface-endcap-down-loop.png",
+        "surface-endcap-up-loop.png"
+      ],
+      "classification": "modified",
+      "origin": "source/contour-endcap-loop-source.png",
+      "license": "AI output based on existing project references",
+      "changes": "Built-in imagegen reference editing; measured anchors, uniform offline downsample, seven-color quantization, binary alpha, approved source-pixel seam ports; offline lossless flips and quarter-turns.",
+      "reference": "source/contour-corner-source.png; draft/surface-flat-loop-sheet.png; draft/surface-wall-loop-sheet.png"
     }
   ],
   "approvals": [

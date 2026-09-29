@@ -85,5 +85,33 @@
     "allocationAssumption": "450 each direction from impact; no transfer between directions",
     "closedContourAssumption": "union without overlap; stop when covered once",
     "runtimeImplementedHere": false
+  },
+  "contourDetailDelivery": {
+    "status": "implemented-awaiting-review",
+    "preview": "draft/contour-detail.gif",
+    "cornerDirections": [
+      "tl",
+      "tr",
+      "bl",
+      "br"
+    ],
+    "endcapDirections": [
+      "right",
+      "left",
+      "down",
+      "up"
+    ],
+    "frameSize": [
+      24,
+      24
+    ],
+    "frameCountPerSheet": 8,
+    "loopMs": 640,
+    "runtimeImplementedHere": false,
+    "limitations": [
+      "convex right-angle corners only",
+      "short edges and reveal masks require core integration validation",
+      "no gameplay collision changes"
+    ]
   }
 }
