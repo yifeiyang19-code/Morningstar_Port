@@ -130,3 +130,8 @@
 - 已核对特效核心线程中用户原文“预警和判定一起旋转”；共享握点/1428不变，中轴按锁定局部aimAngle与facing旋转。以半平面裁剪矩形，再测到圆心的最小距离，玩家和货箱共用；修正核心提示与规则。
 - 34项检查通过，覆盖37角度镜像、仅圆弧擦边、旋转直径交叉及相交区域必须重合。正式场景真实A双击/D/Space/F回归PASS：300/600旧路线可躲，900旧单次Dash路线被旋转下斩覆盖（不再算躲避成功）；1.6秒与伤害/预算等数值未改。第二次Dash尝试也未证实可靠躲避，不据此宣称安全。专项证据`boss-anchor-v2/rotated-results.json`、`rotated-single-dash-900-hit.png`、`rotated-airborne-hit.png`。演出联调待特效核心，不纳入尚未确认演出。
 - 合并前同步main后，node tools/acceptance.cjs PASS；证据 artifacts/acceptance/2026-09-29T23-42-33-271Z/。
+
+### 2026-09-29 集束火箭监视窗口（已实现待视觉验收）
+- 用400×400世界单位（正式镜头192×192画布像素）橙红正方形UI替换旧长瞄准线，显示原文invader targeted；蓄力跟随玩家、1100ms开始发射即隐藏、取消/重试清理。原有数量、半追踪、伤害与预算不变。假设窗口标记被瞄准目标而非伤害范围。
+- `node tools/check_full_port_arsenal.mjs` PASS；`node tools/acceptance_missile_target.cjs` 实际D移动、正常发射隐藏、R重试PASS。截图 `boss-missile/target-window.png`；完整证据 `artifacts/acceptance/missile-target/2026-09-29T23-50-41-195Z/`。
+- 合并前同步main后，node tools/acceptance.cjs PASS；证据 artifacts/acceptance/2026-09-29T23-51-39-843Z/。

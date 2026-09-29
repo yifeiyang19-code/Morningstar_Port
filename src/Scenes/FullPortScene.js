@@ -19,6 +19,7 @@ import ScavengerPresentation from '../Systems/vfx/ScavengerPresentation.js';
 export default class FullPortScene extends Phaser.Scene {
  constructor(){super('FullPortScene');}
  preload(){
+   this.load.svg('missile_target_window','assets/ui/missile-target-window.svg');
    AnchorGuardBreakVfx.preload(this);
    ScavengerPresentation.preload(this);
    FullPortPlayerTurret.preload(this);
