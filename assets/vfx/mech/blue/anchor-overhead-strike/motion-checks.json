@@ -1,5 +1,5 @@
 {
-  "status": "full-motion-awaiting-user-review",
+  "status": "endpoint-and-direction-adaptation-awaiting-review",
   "celCount": 42,
   "approvedKeysPixelDifference": 0,
   "allOriginalMechPalette": true,
@@ -20,15 +20,50 @@
     "strike": 180,
     "impact": 80,
     "sweep": 350,
-    "endhit": 80,
-    "recover": 850,
-    "rest": 300,
-    "dissolve": 520
+    "endpoint-fade": 420,
+    "recover": 430,
+    "rest": 200
   },
   "hitstopMs": 80,
-  "normalGifDurationMs": 4430,
-  "quarterSpeedDurationMs": 17720,
+  "normalGifDurationMs": 3730,
+  "quarterSpeedDurationMs": 14920,
   "gifsPixelIdentical": true,
   "gifFrames": 229,
-  "gameCodeChanged": false
+  "gameCodeChanged": false,
+  "terminalAnchorPositionCount": 1,
+  "terminalAnchorOrientationCount": 1,
+  "terminalBounce": false,
+  "normalRecoveryMs": 850,
+  "directionPoseCount": 37,
+  "continuousAngleChecks": 181,
+  "directionRangeDegrees": [
+    -90,
+    90
+  ],
+  "gifPairs": [
+    {
+      "file": "full-motion.gif",
+      "normalMs": 3730,
+      "quarterMs": 14920,
+      "pixelsIdentical": true
+    },
+    {
+      "file": "direction-up.gif",
+      "normalMs": 2050,
+      "quarterMs": 8200,
+      "pixelsIdentical": true
+    },
+    {
+      "file": "direction-forward.gif",
+      "normalMs": 2050,
+      "quarterMs": 8200,
+      "pixelsIdentical": true
+    },
+    {
+      "file": "direction-down.gif",
+      "normalMs": 2050,
+      "quarterMs": 8200,
+      "pixelsIdentical": true
+    }
+  ]
 }

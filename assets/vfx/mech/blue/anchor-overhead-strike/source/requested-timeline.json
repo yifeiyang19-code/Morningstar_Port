@@ -42,7 +42,7 @@
     },
     {
       "id": "K7",
-      "phase": "贴地横扫，刮地火花，末端再砸",
+      "phase": "贴地横扫、刮地火花；到末端逐渐消失，不再砸地",
       "durationMs": 350
     },
     {
@@ -54,5 +54,6 @@
   "chainLengthCanvasPixels": 288,
   "physicalSegments": 12,
   "segmentRestLengthCanvasPixels": 24,
-  "implementedMotionData": "motion-data.json"
+  "implementedMotionData": "motion-data.json",
+  "endpointRule": "到达横扫终点后固定锚位和朝向，立即逐渐消失；删除末端再砸与弹地"
 }
