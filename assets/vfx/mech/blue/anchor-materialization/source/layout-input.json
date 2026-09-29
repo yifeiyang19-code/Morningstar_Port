@@ -13,5 +13,18 @@
   ],
   "baseDirection": "0 right; clockwise positive; upright hanging anchor is 90",
   "formationMs": 500,
-  "dissolveMs": 500
+  "dissolveMs": 500,
+  "emissionSocket": "grip",
+  "returnSocket": "grip",
+  "previewSequence": [
+    {
+      "phase": "form",
+      "durationMs": 500
+    },
+    {
+      "phase": "approved-windup",
+      "durationMs": 1600
+    }
+  ],
+  "gameplayTimingModified": false
 }

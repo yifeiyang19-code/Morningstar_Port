@@ -80,5 +80,11 @@
   "chainEmissionStartMs": 20,
   "chainEmissionLastMs": 200,
   "chainFullySolidByMs": 360,
-  "anchorFullySolidByMs": 500
+  "anchorFullySolidByMs": 500,
+  "emissionSocket": "grip",
+  "returnSocket": "grip",
+  "raiseStartsAfterFormation": true,
+  "previewFormationMs": 500,
+  "previewRaiseMs": 1600,
+  "previewNotGameplayTiming": true
 }

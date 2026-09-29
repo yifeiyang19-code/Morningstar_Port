@@ -255,8 +255,8 @@
       "palette": "palettes/quantum.png"
     },
     {
-      "id": "back-spark",
-      "file": "back-spark.png",
+      "id": "hand-spark",
+      "file": "hand-spark.png",
       "frameWidth": 48,
       "frameHeight": 48,
       "columns": 8,
@@ -2010,8 +2010,8 @@
       "markers": []
     },
     {
-      "id": "back-spark",
-      "sheet": "back-spark",
+      "id": "hand-spark",
+      "sheet": "hand-spark",
       "frames": [
         0,
         1,
@@ -12618,7 +12618,7 @@
         "contacts": []
       }
     ],
-    "back-spark": [
+    "hand-spark": [
       {
         "frame": 0,
         "bounds": {
@@ -12718,7 +12718,7 @@
         "anchor-form-glow.png",
         "anchor-dissolve-metal.png",
         "anchor-dissolve-glow.png",
-        "back-spark.png"
+        "hand-spark.png"
       ],
       "classification": "new",
       "origin": "Generated anchor edited from existing CraftPix chain reference, then offline 80px scaling and palette cleanup; quantum shards derived from its pixels",
