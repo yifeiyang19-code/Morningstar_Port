@@ -126,6 +126,8 @@ window.__acceptance = {
    await capture('06-B1-dark-locked-warning');
    await frames(12);const afterLock=await action();assert.equal(afterLock.x,locked.x,'Locked landing must not chase subsequent movement');
    assert((await read()).x>locked.x+30,'Player really moved after lock');
+   report.followingCloud=await page.evaluate(()=>{const s=window.__acceptance.scene(),q=s.scavengerPresentation.scavengerAftermath.sky,b=s.player.body;return {x:q.sprite.x,y:q.sprite.y,visible:q.sprite.visible,playerX:b.center.x,playerTop:b.top,landing:s.encounter.pressure.skills.action.x};});
+   assert(report.followingCloud.visible);assert(Math.abs(report.followingCloud.x-report.followingCloud.playerX)<1,'Cloud follows actual player movement after ground lock');assert(Math.abs(report.followingCloud.y-(report.followingCloud.playerTop-1000))<1,'Cloud stays overhead');assert.equal(report.followingCloud.landing,locked.x);await capture('08-cloud-follows-fixed-ground');
    await tap('Space');await wait(x=>window.__acceptance.read().x>x+650,locked.x,7000);
    await page.keyboard.up('d');await capture('07-real-key-escape');
    await wait(()=>window.__acceptance.scene().encounter.audit.some(r=>r.kind==='scavenger-impact'));

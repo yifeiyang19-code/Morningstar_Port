@@ -45,5 +45,95 @@
       "scope": "Main lightning 384x576 tall draft: vertical length, silhouette and cyan-white color direction only; no gameplay integration or final timing approval",
       "status": "user-approved"
     }
-  ]
+  ],
+  "signalDelivery": {
+    "status": "implemented-awaiting-review",
+    "directionApproval": "88035ca / 2026-09-29",
+    "body": {
+      "sheet": "signal-flare-loop",
+      "animation": "signal-flare-loop",
+      "file": "signal-flare-loop.png",
+      "frameSize": [
+        96,
+        144
+      ],
+      "pivot": {
+        "x": 48,
+        "y": 48
+      },
+      "durationsMs": [
+        80,
+        80,
+        80,
+        80
+      ],
+      "loop": true
+    },
+    "smoke": {
+      "sheet": "signal-smoke-puff",
+      "animation": "signal-smoke-puff",
+      "file": "signal-smoke-puff.png",
+      "frameSize": [
+        48,
+        48
+      ],
+      "pivot": {
+        "x": 24,
+        "y": 24
+      },
+      "durationsMs": [
+        100,
+        140,
+        180,
+        220,
+        260,
+        300
+      ],
+      "loop": false,
+      "alphaMaxByFrame": [
+        144,
+        112,
+        104,
+        80,
+        48,
+        24
+      ]
+    },
+    "scale": {
+      "numerator": 25,
+      "denominator": 12
+    },
+    "preview": "draft/signal-separated.gif",
+    "runtimeImplementedHere": false,
+    "placement": "Core samples actual projectile path; no baked flight path in either sheet",
+    "reviewScope": "Approved direction preserved; new split frames and gameplay integration not yet visually accepted"
+  },
+  "runtimeIntegration": {
+    "status": "implemented-awaiting-review",
+    "module": "src/Systems/vfx/ScavengerAftermath.js",
+    "scope": [
+      "sky-response",
+      "afterbolt",
+      "current-spread",
+      "surface-flat-loop",
+      "lightning-scorch"
+    ],
+    "surfaceSupport": "horizontal only; ramps retain core cue",
+    "geometry": "authoritative live surfaceSpan; no invented contour",
+    "scorchLifetimeAssumptionMs": [
+      10000,
+      1000
+    ],
+    "signalSmokeMultiplier": 0.9
+  },
+  "contourCoverageHandoff": {
+    "status": "approved-to-implement",
+    "totalArcLengthWorld": 900,
+    "distanceMetric": "actual-contour-arc-length",
+    "earlyStop": "true-contour-end-or-gap",
+    "cornerBehavior": "continue",
+    "allocationAssumption": "450 each direction from impact; no transfer between directions",
+    "closedContourAssumption": "union without overlap; stop when covered once",
+    "runtimeImplementedHere": false
+  }
 }

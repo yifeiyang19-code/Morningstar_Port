@@ -103,6 +103,181 @@
       "layerRole": "body",
       "stretch": "none",
       "palette": "palettes/signal-purple.png"
+    },
+    {
+      "id": "signal-flare-loop",
+      "file": "signal-flare-loop.png",
+      "frameWidth": 96,
+      "frameHeight": 144,
+      "columns": 4,
+      "rows": 1,
+      "frameCount": 4,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 48,
+        "y": 48
+      },
+      "mirrorX": false,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/signal-purple.png"
+    },
+    {
+      "id": "signal-smoke-puff",
+      "file": "signal-smoke-puff.png",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "columns": 3,
+      "rows": 2,
+      "frameCount": 6,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 24,
+        "y": 24
+      },
+      "mirrorX": false,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "smoke",
+      "stretch": "none",
+      "palette": "palettes/signal-purple.png"
+    },
+    {
+      "id": "sky-response",
+      "file": "draft/sky-response-sheet.png",
+      "frameWidth": 576,
+      "frameHeight": 192,
+      "columns": 2,
+      "rows": 3,
+      "frameCount": 6,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 288,
+        "y": 0
+      },
+      "mirrorX": false,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/sky-response.png"
+    },
+    {
+      "id": "afterbolt",
+      "file": "draft/afterbolt-sheet.png",
+      "frameWidth": 192,
+      "frameHeight": 288,
+      "columns": 3,
+      "rows": 2,
+      "frameCount": 6,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 96,
+        "y": 276
+      },
+      "mirrorX": false,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/effect.png"
+    },
+    {
+      "id": "current-spread",
+      "file": "draft/current-spread-sheet.png",
+      "frameWidth": 432,
+      "frameHeight": 144,
+      "columns": 2,
+      "rows": 3,
+      "frameCount": 6,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 216,
+        "y": 132
+      },
+      "mirrorX": false,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/effect.png"
+    },
+    {
+      "id": "surface-flat-loop",
+      "file": "draft/surface-flat-loop-sheet.png",
+      "frameWidth": 168,
+      "frameHeight": 72,
+      "columns": 2,
+      "rows": 4,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 0,
+        "y": 60
+      },
+      "mirrorX": false,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/effect.png"
+    },
+    {
+      "id": "lightning-scorch",
+      "file": "lightning-scorch.png",
+      "frameWidth": 144,
+      "frameHeight": 48,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 72,
+        "y": 12
+      },
+      "mirrorX": false,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "decal",
+      "stretch": "none",
+      "palette": "palettes/scorch.png"
     }
   ],
   "animations": [
@@ -212,6 +387,155 @@
       ],
       "loop": false,
       "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "signal-flare-loop",
+      "sheet": "signal-flare-loop",
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "durationsMs": [
+        80,
+        80,
+        80,
+        80
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "signal-smoke-puff",
+      "sheet": "signal-smoke-puff",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        100,
+        140,
+        180,
+        220,
+        260,
+        300
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "sky-response-preview",
+      "sheet": "sky-response",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        140,
+        140,
+        100,
+        220,
+        400,
+        400
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "afterbolt-preview",
+      "sheet": "afterbolt",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "current-spread-preview",
+      "sheet": "current-spread",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        5
+      ],
+      "durationsMs": [
+        140,
+        80,
+        40,
+        20,
+        20
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "surface-flat-loop",
+      "sheet": "surface-flat-loop",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        100,
+        80,
+        60,
+        60,
+        100,
+        80,
+        60,
+        100
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "lightning-scorch",
+      "sheet": "lightning-scorch",
+      "frames": [
+        0
+      ],
+      "durationsMs": [
+        100
+      ],
+      "loop": false,
+      "holdLast": true,
       "markers": []
     }
   ],
@@ -575,6 +899,447 @@
         "sockets": {},
         "contacts": []
       }
+    ],
+    "signal-smoke-puff": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 19,
+          "y": 20,
+          "width": 10,
+          "height": 17
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 18,
+          "y": 17,
+          "width": 12,
+          "height": 23
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 16,
+          "y": 18,
+          "width": 12,
+          "height": 20
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 20,
+          "y": 15,
+          "width": 10,
+          "height": 18
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 19,
+          "y": 19,
+          "width": 9,
+          "height": 10
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 22,
+          "y": 23,
+          "width": 2,
+          "height": 2
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "signal-flare-loop": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 22,
+          "y": 12,
+          "width": 52,
+          "height": 94
+        },
+        "sockets": {
+          "core": {
+            "x": 48,
+            "y": 48
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 22,
+          "y": 10,
+          "width": 54,
+          "height": 97
+        },
+        "sockets": {
+          "core": {
+            "x": 48,
+            "y": 48
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 17,
+          "y": 11,
+          "width": 63,
+          "height": 97
+        },
+        "sockets": {
+          "core": {
+            "x": 48,
+            "y": 48
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 23,
+          "y": 13,
+          "width": 52,
+          "height": 94
+        },
+        "sockets": {
+          "core": {
+            "x": 48,
+            "y": 48
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "current-spread": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 196,
+          "y": 100,
+          "width": 43,
+          "height": 28
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 146,
+          "y": 99,
+          "width": 141,
+          "height": 29
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 101,
+          "y": 99,
+          "width": 232,
+          "height": 30
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 44,
+          "y": 99,
+          "width": 344,
+          "height": 30
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 15,
+          "y": 93,
+          "width": 403,
+          "height": 35
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 11,
+          "y": 91,
+          "width": 410,
+          "height": 37
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "sky-response": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 16,
+          "y": 66,
+          "width": 544,
+          "height": 123
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 17,
+          "y": 66,
+          "width": 547,
+          "height": 121
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 16,
+          "y": 53,
+          "width": 547,
+          "height": 121
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 16,
+          "y": 53,
+          "width": 547,
+          "height": 122
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 16,
+          "y": 40,
+          "width": 543,
+          "height": 122
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 18,
+          "y": 36,
+          "width": 536,
+          "height": 120
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "lightning-scorch": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 3,
+          "y": 12,
+          "width": 141,
+          "height": 20
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "surface-flat-loop": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 0,
+          "y": 48,
+          "width": 168,
+          "height": 16
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 0,
+          "y": 41,
+          "width": 168,
+          "height": 23
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 0,
+          "y": 34,
+          "width": 168,
+          "height": 29
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 0,
+          "y": 22,
+          "width": 168,
+          "height": 42
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 0,
+          "y": 25,
+          "width": 168,
+          "height": 38
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 0,
+          "y": 39,
+          "width": 168,
+          "height": 25
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 0,
+          "y": 40,
+          "width": 168,
+          "height": 23
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 0,
+          "y": 55,
+          "width": 168,
+          "height": 8
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "afterbolt": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 83,
+          "y": 7,
+          "width": 36,
+          "height": 152
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 73,
+          "y": 7,
+          "width": 51,
+          "height": 275
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 70,
+          "y": 7,
+          "width": 63,
+          "height": 275
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 80,
+          "y": 7,
+          "width": 40,
+          "height": 272
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 79,
+          "y": 15,
+          "width": 37,
+          "height": 265
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 80,
+          "y": 112,
+          "width": 34,
+          "height": 167
+        },
+        "sockets": {},
+        "contacts": []
+      }
     ]
   },
   "audio": [],
@@ -618,6 +1383,76 @@
       "license": "AI output using existing project/owned CraftPix reference assets",
       "changes": "Built-in imagegen reference editing; uniform offline pixel resize, ten-color violet palette, four-level alpha. Preview-only combined signal and smoke.",
       "reference": "assets/source-packs/craftpix/basement/original/4 Animated objects/Smoke.png; approved scavenger lightning pixel style"
+    },
+    {
+      "files": [
+        "signal-flare-loop.png"
+      ],
+      "classification": "modified",
+      "origin": "source/signal-flare-loop-source.png",
+      "license": "AI output based on approved project reference",
+      "reference": "draft/signal-flare-trail-sheet.png; approved direction 88035ca",
+      "changes": "Built-in imagegen reference edit into independent local animation; uniform offline resize, locked signal-purple palette, fixed core registration / graded particle opacity. No baked ascent path."
+    },
+    {
+      "files": [
+        "signal-smoke-puff.png"
+      ],
+      "classification": "modified",
+      "origin": "source/signal-smoke-puff-source.png",
+      "license": "AI output based on approved project reference",
+      "reference": "draft/signal-flare-trail-sheet.png; approved direction 88035ca",
+      "changes": "Built-in imagegen reference edit into independent local animation; uniform offline resize, locked signal-purple palette, fixed core registration / graded particle opacity. No baked ascent path."
+    },
+    {
+      "files": [
+        "draft/sky-response-sheet.png"
+      ],
+      "classification": "new",
+      "origin": "source/sky-response-flat-source.png",
+      "license": "AI output using existing project VFX references",
+      "changes": "Built-in imagegen restyle: flat large pixel clusters, dark outline, two cloud fills, ten-color quantization, uniform offline resize, stepped fade. Preserved timing and purple-to-cyan response.",
+      "reference": "source/sky-response-source.png for timing/composition; assets/images/boss/blue_idle.png for pixel-art contour and flat shading"
+    },
+    {
+      "files": [
+        "draft/afterbolt-sheet.png"
+      ],
+      "classification": "modified",
+      "origin": "source/afterbolt-source.png",
+      "license": "AI output derived from approved existing project lightning artwork",
+      "changes": "Built-in imagegen reference edit into thin six-stage afterbolt, equal-axis offline pixel resize and same seven-color cyan palette; hard alpha.",
+      "reference": "draft/main-lightning-sheet.png approved tall lightning direction"
+    },
+    {
+      "files": [
+        "draft/current-spread-sheet.png"
+      ],
+      "classification": "modified",
+      "origin": "source/current-spread-source.png",
+      "license": "AI output based on existing project effect references",
+      "changes": "Built-in imagegen reference editing, uniform offline downsample, existing cyan palette quantization, binary alpha. Six visual stages spreading from center; no runtime or gameplay logic.",
+      "reference": "assets/images/rework/pathbreaker_energy_frames_v2.png; draft/afterbolt-sheet.png"
+    },
+    {
+      "files": [
+        "draft/surface-flat-loop-sheet.png"
+      ],
+      "classification": "modified",
+      "origin": "source/surface-flat-loop-active-source.png",
+      "license": "AI output based on existing project effect references",
+      "changes": "Reference-based imagegen revision: traveling pulse, raised arc, fork snap, falling fragments and quiet return; uniform pixel resize, palette snap, baseline alignment and reused source seam pixels.",
+      "reference": "assets/images/rework/pathbreaker_energy_frames_v2.png; draft/current-spread-sheet.png"
+    },
+    {
+      "files": [
+        "lightning-scorch.png"
+      ],
+      "classification": "modified",
+      "origin": "source/lightning-scorch-source.png",
+      "license": "AI output based on existing project references",
+      "changes": "Built-in imagegen reference edit; uniform offline downsample, six cold charcoal colors, hard alpha and surface registration. Exact approved draft pixels promoted without visual changes.",
+      "reference": "draft/main-lightning-sheet.png; assets/images/rework/production-study-v1/cargo-short-atlas.png"
     }
   ],
   "approvals": [
@@ -625,6 +1460,31 @@
       "date": "2026-09-29",
       "scope": "Main lightning 384x576 tall draft: vertical length, silhouette and cyan-white color direction only; no gameplay integration or final timing approval",
       "status": "user-approved"
+    },
+    {
+      "date": "2026-09-29",
+      "scope": "Signal flare direction: emphasized purple-white head and reduced broken spiral smoke in 88035ca; not final in-between frames or gameplay integration",
+      "status": "user-approved"
+    },
+    {
+      "date": "2026-09-29",
+      "scope": "Sky response flat pixel-art direction in 0f927d5: large flat cloud shapes, dark outlines, purple spread then cyan fade; not final full-view sizing or gameplay integration",
+      "status": "user-approved"
+    },
+    {
+      "date": "2026-09-29",
+      "scope": "Flat electric surface loop in 30307d3: traveling pulse, raised arc, fork snap, falling fragments and staggered rhythm; visual direction approval, not gameplay integration",
+      "status": "user-approved"
+    },
+    {
+      "date": "2026-09-29",
+      "scope": "Lightning scorch direction in 750b153: local cold charcoal branching residue attached to the struck surface, with fade-out as shown on blue and red metal. Visual direction approved; four-second preview is not a confirmed runtime lifetime, and gameplay integration remains pending.",
+      "status": "user-approved"
+    },
+    {
+      "date": "2026-09-29",
+      "scope": "User authorized delivery of current signal flare, sky response, ground scorch residue, afterbolt and ground electricity spread assets to VFX core. Includes flat-loop continuation for spread. Authorization does not certify pending full-standard refinement or gameplay acceptance.",
+      "status": "approved-to-implement"
     }
   ]
 }
