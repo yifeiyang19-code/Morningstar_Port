@@ -2872,6 +2872,11 @@
       "date": "2026-09-29",
       "scope": "previous anchor lift rejected; fixed 12-link physics and new raise key poses requested",
       "status": "revision-requested"
+    },
+    {
+      "date": "2026-09-29",
+      "status": "user-approved",
+      "scope": "凝聚和挂链；作为后续挥斩K1起手，未确认后续甩后/挥斩新姿势"
     }
   ],
   "directionConvention": {

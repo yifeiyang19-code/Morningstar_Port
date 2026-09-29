@@ -1,0 +1,53 @@
+{
+  "keys": [
+    {
+      "pose": "K2",
+      "lockedPalette": true,
+      "rigidArmLengths": [
+        12,
+        16
+      ],
+      "rigidLegLengths": true,
+      "feetMatchTranslatedSource": true,
+      "groundClear": true,
+      "chainLinks": 12,
+      "linkLength": 4,
+      "maxChainLengthError": 0.0007246248672867495,
+      "frontStepCanvasPixels": 0
+    },
+    {
+      "pose": "K4",
+      "lockedPalette": true,
+      "rigidArmLengths": [
+        12,
+        16
+      ],
+      "rigidLegLengths": true,
+      "feetMatchTranslatedSource": true,
+      "groundClear": true,
+      "chainLinks": 12,
+      "linkLength": 4,
+      "maxChainLengthError": 3.952393967665557e-14,
+      "frontStepCanvasPixels": 0
+    },
+    {
+      "pose": "K5",
+      "lockedPalette": true,
+      "rigidArmLengths": [
+        12,
+        16
+      ],
+      "rigidLegLengths": true,
+      "feetMatchTranslatedSource": true,
+      "groundClear": true,
+      "chainLinks": 12,
+      "linkLength": 4,
+      "maxChainLengthError": 6.483702463810914e-14,
+      "frontStepCanvasPixels": 24
+    }
+  ],
+  "approvedFormationHangHashesUnchanged": true,
+  "originalPixelsOnly": true,
+  "inbetweensProduced": false,
+  "runtimeCodeChanged": false
+}

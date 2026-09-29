@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "packageId": "mech.blue.anchor-overhead-strike",
+  "kind": "mech",
+  "status": "implemented-awaiting-review",
+  "sheets": [
+    {
+      "id": "blue-anchor-strike-keys",
+      "file": "keyposes.png",
+      "frameWidth": 192,
+      "frameHeight": 192,
+      "columns": 3,
+      "rows": 1,
+      "frameCount": 3,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 6
+      },
+      "pivot": {
+        "x": 96,
+        "y": 128
+      },
+      "mirrorX": true,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "actor",
+      "stretch": "none",
+      "palette": "palettes/blue.png"
+    }
+  ],
+  "animations": [],
+  "frameData": {
+    "blue-anchor-strike-keys": [
+      {
+        "frame": 0,
+        "pose": "K2",
+        "bounds": {
+          "x": 54,
+          "y": 67,
+          "width": 78,
+          "height": 61
+        },
+        "sockets": {
+          "grip": {
+            "x": 126.8506238606496,
+            "y": 80.672582025892
+          },
+          "near-grip": {
+            "x": 126.8506238606496,
+            "y": 80.672582025892
+          }
+        },
+        "contacts": [
+          {
+            "x": 62,
+            "y": 128
+          },
+          {
+            "x": 97,
+            "y": 128
+          }
+        ]
+      },
+      {
+        "frame": 1,
+        "pose": "K4",
+        "bounds": {
+          "x": 46,
+          "y": 54,
+          "width": 63,
+          "height": 74
+        },
+        "sockets": {
+          "grip": {
+            "x": 57,
+            "y": 67
+          },
+          "far-grip": {
+            "x": 51.6,
+            "y": 64.3846606338756
+          },
+          "near-grip": {
+            "x": 57,
+            "y": 67
+          }
+        },
+        "contacts": [
+          {
+            "x": 62,
+            "y": 128
+          },
+          {
+            "x": 97,
+            "y": 128
+          }
+        ]
+      },
+      {
+        "frame": 2,
+        "pose": "K5",
+        "bounds": {
+          "x": 54,
+          "y": 65,
+          "width": 67,
+          "height": 63
+        },
+        "sockets": {
+          "grip": {
+            "x": 106,
+            "y": 75
+          },
+          "far-grip": {
+            "x": 106,
+            "y": 75
+          },
+          "near-grip": {
+            "x": 109.9,
+            "y": 70.4403947539288
+          }
+        },
+        "contacts": [
+          {
+            "x": 62,
+            "y": 128
+          },
+          {
+            "x": 109,
+            "y": 128
+          }
+        ]
+      }
+    ]
+  },
+  "audio": [],
+  "sources": [
+    {
+      "files": [
+        "keyposes.png",
+        "K2.png",
+        "K4.png",
+        "K5.png"
+      ],
+      "classification": "modified",
+      "origin": "blue_idle.png original-pixel kit; existing anchor-sweep gripping-hand and limb parts",
+      "license": "existing-project-asset",
+      "changes": "RotSprite articulation, rigid two-bone IK, K5 front-foot step; no AI redraw"
+    }
+  ],
+  "approvals": [],
+  "review": {
+    "keys": [
+      "K2",
+      "K4",
+      "K5"
+    ],
+    "reference": "tmp/handoff/anchor-swing-path.png",
+    "keyPosesOnly": true,
+    "inbetweensProduced": false,
+    "fullGifProduced": false,
+    "chainLinks": 12,
+    "linkLengthCanvasPixels": 4,
+    "anchorMotion": "keyframed curve; twelve physical links fill between hand and anchor",
+    "k4HoldMs": 400
+  }
+}
