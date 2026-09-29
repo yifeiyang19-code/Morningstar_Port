@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';import fs from 'node:fs';import {EventEmitter} from 'node:events';
+import Targeting,{shadowSlices,TARGET_DEPTH} from '../src/Systems/vfx/ScavengerTargeting.js';
+import {validatePackage} from '../src/Systems/vfx/VfxAssetPackage.js';
+const manifest=validatePackage(JSON.parse(fs.readFileSync(new URL('../assets/vfx/common/targeting/manifest.json',import.meta.url))));
+globalThis.Phaser={BlendModes:{MULTIPLY:2}};
+const sprite=()=>{const o={active:true};for(const method of ['setOrigin','setScale','setDisplaySize','setDepth','setFrame','setAlpha','setVisible','setPosition','setFlipX','setBlendMode','setCrop','setTintFill','clearTint','setText'])o[method]=(...args)=>{o[method+'Args']=args;return o;};o.destroy=()=>o.active=false;return o;};
+const floor=[0,500,2000,40],ramp={x1:0,y1:700,x2:1000,y2:200},view={x:0,y:0,bottom:1000,height:1000};
+const action={id:'a',surface:{rect:floor}},s={cache:{json:{get:()=>manifest}},add:{sprite,text:sprite},game:{events:new EventEmitter()},cameras:{main:{worldView:view}},arena:{allRects:[floor]},layout:{stairs:[ramp]},encounter:{clock:0,pressure:{skills:{action}}}};
+let played=0,stopped=0,destroyed=0;s.sound={add:()=>({play:()=>played++,stop:()=>stopped++,destroy:()=>destroyed++})};
+const sounds=[],fx=new Targeting(s,{sound:(...v)=>sounds.push(v)}),p={castId:'a',at:0,x:400,y:500,width:690,span:{left:55,right:745,leftY:500,rightY:500}};
+fx.play('search-start',p);fx.play('search-update',{...p,x:450});assert.equal(fx.state.x,450);s.encounter.clock=200;fx.update();assert.equal(fx.state.phase,'search');assert.equal(fx.ranges.length,0);assert.ok(fx.shadows.length>0);assert.equal(fx.dim.setAlphaArgs[0],.2);
+fx.play('lock',{...p,x:475,at:300,lockMs:1300});fx.play('search-update',{...p,x:999});assert.equal(fx.state.x,475,'lock never follows late search/player updates');s.encounter.clock=650;fx.update();assert.ok(fx.ranges.length>0);assert.ok(fx.shadows[0].setAlphaArgs[0]>.4);const frame=fx.countdown.setFrameArgs[0];fx.update();assert.equal(fx.countdown.setFrameArgs[0],frame,'frozen clock preserves countdown');
+floor[1]=520;fx.update();assert.equal(fx.state.y,520,'receiving surface position remains live');
+fx.play('fall',{...p,at:1600,x:475,y:520});s.encounter.clock=1600;fx.update();assert.equal(fx.dim.setVisibleArgs[0],false);assert.ok(fx.shadows.every(o=>o.setVisibleArgs[0]===false));assert.equal(fx.beams[0].setTintFillArgs[0],0xffffff);s.game.events.emit('postrender');fx.update();assert.deepEqual(fx.beams[0].clearTintArgs,[]);
+fx.play('cancel',{castId:'other'});assert.ok(fx.state);fx.play('impact',{castId:'a'});assert.equal(fx.state,null);assert.equal(s.game.events.listenerCount('postrender'),0);
+fx.play('search-start',p);s.inspection=true;fx.update();assert.equal(fx.state,null);fx.destroy();assert.ok(played>=2);assert.ok(stopped>=played);assert.equal(destroyed,1);
+assert.ok(TARGET_DEPTH.range>TARGET_DEPTH.dim&&TARGET_DEPTH.dim>TARGET_DEPTH.shadow&&TARGET_DEPTH.range>562);
+const slices=shadowSlices(s,500,1500,view);assert.ok(slices.some(x=>x.y===520));assert.ok(slices.some(x=>x.y!==520));assert.ok(slices.length<=96);
+for(const sheet of manifest.sheets){const png=fs.readFileSync(new URL('../assets/vfx/common/targeting/'+sheet.file,import.meta.url));assert.equal(png.readUInt32BE(16),sheet.frameWidth*sheet.columns);assert.equal(png.readUInt32BE(20),sheet.frameHeight*sheet.rows);}
+console.log('PASS targeting: search/lock boundary, live surface, pause, one-render preflash, shadow removal, depth, texture dimensions, pool cap and cleanup');

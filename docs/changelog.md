@@ -101,3 +101,10 @@
 - 技能素材交由boss-vfx-fx，取入截至e4c2cfe的素材包。用户通过范围仅雷柱比例/轮廓/青白配色；包仍incomplete，信号粗稿和锚链粗稿未启用。核心接入三层雷柱，用裁切自上而下揭示450ms，真实impact切峰值并100ms顿帧；不改伤害和技能时序。预警/阴影通用库仍待制作，保留现有预警及电面提示，不代表整招完成。
 - 相关素材契约、清道夫起手/雷柱、原飞弹播放、技能时序/伤害及破防检查通过。共享设计/差异文件需要维护者将“关键姿势尚待确认”更新为三姿势已通过；本任务按边界不直接改这些文件。
 - 雷柱自然施法已实测，正式1920×1080画布导出 artifacts/vfx/scavenger/package-fall.png、package-impact.png及灰度版；浏览器零错误。前缘裁切偏硬，原素材落点仍有轻微漂移，待素材精修；旧落点爆发图由新雷柱接管隐藏，备用电面保留。
+
+### 2026-09-29 清道夫通用预警与冷蓝阴影（已实现待验收）
+- 用户“允许制作”后，制作assets/vfx/common/targeting：四帧空心橙红准星、离线四档倒计时、逐帧扫描束、表面范围条、冷蓝阴影/空间遮暗；内置imagegen以现有blast、warning、已购烟雾为参考，离线量化和alpha清理，来源/重建脚本/manifest齐全。仅制作授权，不记为视觉通过。
+- 核心ScavengerTargeting订阅现有事件：寻找跟随，锁定固定x并显示真实表面全范围，短暂加亮并180ms展开；40→60%表面阴影、20%空间遮暗，投射到可站立顶面，fall立即移除并一帧白色预闪。预警深度高于阴影和雷柱。无技能判定/数值/时序改动。
+- 原0.945s锁定音改为80ms片段与8ms淡化，锁定提示渐快、同实例不叠音，取消/销毁停止。尚未验证主观听感。
+- check_scavenger_targeting_vfx、check_boss_vfx、check_scavenger_call_vfx、check_scavenger_lightning_vfx及check_scavenger_cue均PASS。8004通过真实A输入从Cargo左行至左塔，自然施法捕获寻找/锁定；R重启恢复初始巡览。不是传送通行验收或强制技能fixture。
+- 同取景对照：artifacts/vfx/scavenger/targeting-concept.png（生成概念参考，不是实机）、targeting-lock.png（真实1920×1080画布）、targeting-lock-gray.png；寻找截图targeting-search.png。实机比概念更克制，阴影在深色背景上偏含蓄；斜坡/移动箱的视觉覆盖仅逻辑检查，尚需完整实机补测。整招仍缺天空回应、电面扩散与最终录像，未合main。

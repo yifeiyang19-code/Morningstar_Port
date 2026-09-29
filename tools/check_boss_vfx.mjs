@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-const packages=new Map(['mech/blue/scavenger-call','skills/scavenger'].map(path=>{const m=JSON.parse(fs.readFileSync(new URL('../assets/vfx/'+path+'/manifest.json',import.meta.url)));return ['vfx-package:'+m.packageId,m];}));
+const packages=new Map(['mech/blue/scavenger-call','skills/scavenger','common/targeting'].map(path=>{const m=JSON.parse(fs.readFileSync(new URL('../assets/vfx/'+path+'/manifest.json',import.meta.url)));return ['vfx-package:'+m.packageId,m];}));
 import assert from 'node:assert/strict';
 import {EventEmitter} from 'node:events';
 import BossVfx,{VFX_LIMITS,READABILITY,layerOpacity} from '../src/Systems/vfx/BossVfx.js';

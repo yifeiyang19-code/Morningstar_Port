@@ -1,0 +1,508 @@
+{
+  "schemaVersion": 1,
+  "packageId": "common.targeting",
+  "kind": "common",
+  "status": "implemented-awaiting-review",
+  "sheets": [
+    {
+      "id": "reticle",
+      "file": "reticle.png",
+      "frameWidth": 144,
+      "frameHeight": 144,
+      "columns": 4,
+      "rows": 1,
+      "frameCount": 4,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 72,
+        "y": 72
+      },
+      "mirrorX": false,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "warning",
+      "stretch": "none",
+      "palette": "palettes/targeting.png"
+    },
+    {
+      "id": "countdown",
+      "file": "countdown.png",
+      "frameWidth": 144,
+      "frameHeight": 144,
+      "columns": 4,
+      "rows": 1,
+      "frameCount": 4,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 72,
+        "y": 72
+      },
+      "mirrorX": false,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "warning",
+      "stretch": "none",
+      "palette": "palettes/targeting.png"
+    },
+    {
+      "id": "beam",
+      "file": "beam.png",
+      "frameWidth": 24,
+      "frameHeight": 240,
+      "columns": 4,
+      "rows": 1,
+      "frameCount": 4,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 12,
+        "y": 240
+      },
+      "mirrorX": false,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "warning",
+      "stretch": "none",
+      "palette": "palettes/targeting.png"
+    },
+    {
+      "id": "range-strip",
+      "file": "range-strip.png",
+      "frameWidth": 24,
+      "frameHeight": 12,
+      "columns": 4,
+      "rows": 1,
+      "frameCount": 4,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 0,
+        "y": 6
+      },
+      "mirrorX": false,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "warning",
+      "stretch": "none",
+      "palette": "palettes/targeting.png"
+    },
+    {
+      "id": "shadow",
+      "file": "shadow.png",
+      "frameWidth": 240,
+      "frameHeight": 60,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 120,
+        "y": 30
+      },
+      "mirrorX": false,
+      "alphaMode": "blended",
+      "blendMode": "multiply",
+      "layerRole": "shadow",
+      "stretch": "x",
+      "palette": "palettes/targeting.png"
+    },
+    {
+      "id": "space-dim",
+      "file": "space-dim.png",
+      "frameWidth": 240,
+      "frameHeight": 24,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 120,
+        "y": 24
+      },
+      "mirrorX": false,
+      "alphaMode": "blended",
+      "blendMode": "multiply",
+      "layerRole": "shadow",
+      "stretch": "xy",
+      "palette": "palettes/targeting.png"
+    }
+  ],
+  "animations": [
+    {
+      "id": "reticle",
+      "sheet": "reticle",
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "durationsMs": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "countdown",
+      "sheet": "countdown",
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "durationsMs": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "beam",
+      "sheet": "beam",
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "durationsMs": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "range-strip",
+      "sheet": "range-strip",
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "durationsMs": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "shadow",
+      "sheet": "shadow",
+      "frames": [
+        0
+      ],
+      "durationsMs": [
+        100
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "space-dim",
+      "sheet": "space-dim",
+      "frames": [
+        0
+      ],
+      "durationsMs": [
+        100
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    }
+  ],
+  "frameData": {
+    "reticle": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 12,
+          "y": 45,
+          "width": 127,
+          "height": 53
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 10,
+          "y": 45,
+          "width": 126,
+          "height": 53
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 7,
+          "y": 45,
+          "width": 127,
+          "height": 53
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 5,
+          "y": 44,
+          "width": 127,
+          "height": 55
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "countdown": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 22,
+          "y": 49,
+          "width": 106,
+          "height": 45
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 32,
+          "y": 54,
+          "width": 85,
+          "height": 35
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 42,
+          "y": 58,
+          "width": 63,
+          "height": 27
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 52,
+          "y": 63,
+          "width": 42,
+          "height": 18
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "beam": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 7,
+          "y": 0,
+          "width": 10,
+          "height": 240
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 7,
+          "y": 0,
+          "width": 10,
+          "height": 240
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 7,
+          "y": 0,
+          "width": 10,
+          "height": 240
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 7,
+          "y": 0,
+          "width": 10,
+          "height": 240
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "range-strip": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 0,
+          "y": 1,
+          "width": 24,
+          "height": 10
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 0,
+          "y": 1,
+          "width": 24,
+          "height": 10
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 0,
+          "y": 1,
+          "width": 24,
+          "height": 10
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 0,
+          "y": 1,
+          "width": 24,
+          "height": 10
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "shadow": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 11,
+          "y": 2,
+          "width": 225,
+          "height": 57
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "space-dim": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 11,
+          "y": 0,
+          "width": 222,
+          "height": 24
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ]
+  },
+  "audio": [
+    {
+      "id": "tick",
+      "file": "target-tick.wav",
+      "loop": false,
+      "gain": 0.14
+    }
+  ],
+  "sources": [
+    {
+      "files": [
+        "reticle.png",
+        "countdown.png",
+        "beam.png",
+        "range-strip.png",
+        "shadow.png",
+        "space-dim.png"
+      ],
+      "classification": "modified",
+      "origin": "Existing blast.png, purple_warning.png and owned CraftPix smoke reference; built-in imagegen reference edits",
+      "license": "project-reference plus generated derivative",
+      "changes": "Equal-cell extraction; nearest grid reduction; locked palette; alpha cleanup; derived range strip, offline countdown sizes, shadow center-row dim band"
+    },
+    {
+      "files": [
+        "target-tick.wav"
+      ],
+      "classification": "modified",
+      "origin": "assets/audio/drone_locking_beep_clean.wav",
+      "license": "existing-project-asset",
+      "changes": "80ms active excerpt with 8ms fades; no overlapping long beeps"
+    }
+  ],
+  "approvals": []
+}
