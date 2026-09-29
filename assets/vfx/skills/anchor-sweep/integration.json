@@ -1,0 +1,134 @@
+{
+  "date": "2026-09-29",
+  "status": "user-approved",
+  "authorization": "已授权交给核心接入",
+  "scope": [
+    "warning-fill-1428",
+    "warning-edge-1428",
+    "warning-flash-1428",
+    "crate-warning-outline",
+    "wind-radius-1428-up-part-1",
+    "wind-radius-1428-up-part-2",
+    "wind-radius-1428-up-part-3",
+    "wind-radius-1428-up-part-4",
+    "wind-radius-1428-up-part-5",
+    "wind-radius-1428-up-part-6",
+    "wind-radius-1428-flat-part-1",
+    "wind-radius-1428-flat-part-2",
+    "wind-radius-1428-flat-part-3",
+    "wind-radius-1428-flat-part-4",
+    "wind-radius-1428-flat-part-5",
+    "wind-radius-1428-flat-part-6",
+    "wind-radius-1428-down-part-1",
+    "wind-radius-1428-down-part-2",
+    "wind-radius-1428-down-part-3",
+    "wind-radius-1428-down-part-4",
+    "wind-radius-1428-down-part-5",
+    "wind-radius-1428-down-part-6"
+  ],
+  "notApprovedByThisConfirmation": [
+    "anchor-angles",
+    "other first-batch effects"
+  ],
+  "radiusWorld": 1428,
+  "warning": {
+    "pivot": [
+      4,
+      689
+    ],
+    "finalBoundaryFromWindupStart": true,
+    "fill": "warning-fill-1428",
+    "edge": "warning-edge-1428",
+    "whiteFlash": "warning-flash-1428",
+    "preReleaseWhiteMs": 200,
+    "timingAuthority": "actual skill windup/release events; do not use placeholder100ms static texture duration as lifecycle",
+    "scalePolicy": "edge fixed25/12; fill expands uniformly from grip; final radius changes require native edge variant",
+    "dustProtection": "preserve warning boundary with local dust alpha mask"
+  },
+  "crateOutline": {
+    "animation": "crate-warning-outline",
+    "boxCanvasSize": [
+      262,
+      123
+    ],
+    "pivot": [
+      137,
+      129
+    ],
+    "removeOn": "release/cancel or no longer targeted",
+    "instancesAt12Crates": 12,
+    "supportedBoxCanvasSizes": [
+      [
+        262,
+        123
+      ]
+    ],
+    "otherSizes": "unsupported; never stretch; additional silhouette variants pending"
+  },
+  "wind": {
+    "directionsClockwise": {
+      "up": -60,
+      "flat": 0,
+      "down": 60
+    },
+    "masterSize": [
+      1392,
+      1392
+    ],
+    "masterPivot": [
+      696,
+      696
+    ],
+    "parts": 6,
+    "sameEventAndFrameClock": true,
+    "durationMs": 180,
+    "attachTo": "same locked grip/aim used by mech action; never rotate mech sprite as a whole",
+    "blankTileFrames": "expected; keep frame clock synchronized even when a tile is transparent",
+    "mirrorPolicy": "flipX with origin.x=(frameWidth-pivot.x)/frameWidth; mirror offsetX once only",
+    "partPivot": [
+      0,
+      0
+    ],
+    "partSize": [
+      696,
+      464
+    ],
+    "partOffsetsCanvasPx": [
+      [
+        -696,
+        -696
+      ],
+      [
+        0,
+        -696
+      ],
+      [
+        -696,
+        -232
+      ],
+      [
+        0,
+        -232
+      ],
+      [
+        -696,
+        232
+      ],
+      [
+        0,
+        232
+      ]
+    ],
+    "offsetReference": "part local pivot relative to masterPivot; indexed part1..6, same for all directions",
+    "placement": "worldAnchor=grip+(facingSign*offsetX,offsetY)*25/12; then VfxAssetPackage.place mirrors texture around its own pivot"
+  },
+  "layerOrder": [
+    "crack",
+    "warning/outline",
+    "anchor/chain",
+    "sparks/dust",
+    "white-flash"
+  ],
+  "runtimeAcceptance": "pending; material approval does not approve integrated action",
+  "mergeMain": false
+}

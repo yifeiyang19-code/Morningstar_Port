@@ -28,6 +28,556 @@
       "layerRole": "actor",
       "stretch": "none",
       "palette": "palettes/effect.png"
+    },
+    {
+      "id": "warning-fill-1428",
+      "file": "warning-fill-1428.png",
+      "frameWidth": 694,
+      "frameHeight": 1379,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 4,
+        "y": 689
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "warning",
+      "stretch": "none",
+      "palette": "palettes/warning.png"
+    },
+    {
+      "id": "warning-edge-1428",
+      "file": "warning-edge-1428.png",
+      "frameWidth": 694,
+      "frameHeight": 1379,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 4,
+        "y": 689
+      },
+      "mirrorX": true,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "warning",
+      "stretch": "none",
+      "palette": "palettes/warning.png"
+    },
+    {
+      "id": "warning-flash-1428",
+      "file": "warning-flash-1428.png",
+      "frameWidth": 694,
+      "frameHeight": 1379,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 4,
+        "y": 689
+      },
+      "mirrorX": true,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "core",
+      "stretch": "none",
+      "palette": "palettes/warning.png"
+    },
+    {
+      "id": "crate-warning-outline",
+      "file": "crate-warning-outline.png",
+      "frameWidth": 274,
+      "frameHeight": 135,
+      "columns": 4,
+      "rows": 1,
+      "frameCount": 4,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 137,
+        "y": 129
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "warning",
+      "stretch": "none",
+      "palette": "palettes/warning.png"
+    },
+    {
+      "id": "wind-radius-1428-up-part-1",
+      "file": "wind-radius-1428-up-part-1.png",
+      "frameWidth": 696,
+      "frameHeight": 464,
+      "columns": 2,
+      "rows": 3,
+      "frameCount": 6,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/dust.png"
+    },
+    {
+      "id": "wind-radius-1428-up-part-2",
+      "file": "wind-radius-1428-up-part-2.png",
+      "frameWidth": 696,
+      "frameHeight": 464,
+      "columns": 2,
+      "rows": 3,
+      "frameCount": 6,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/dust.png"
+    },
+    {
+      "id": "wind-radius-1428-up-part-3",
+      "file": "wind-radius-1428-up-part-3.png",
+      "frameWidth": 696,
+      "frameHeight": 464,
+      "columns": 2,
+      "rows": 3,
+      "frameCount": 6,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/dust.png"
+    },
+    {
+      "id": "wind-radius-1428-up-part-4",
+      "file": "wind-radius-1428-up-part-4.png",
+      "frameWidth": 696,
+      "frameHeight": 464,
+      "columns": 2,
+      "rows": 3,
+      "frameCount": 6,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/dust.png"
+    },
+    {
+      "id": "wind-radius-1428-up-part-5",
+      "file": "wind-radius-1428-up-part-5.png",
+      "frameWidth": 696,
+      "frameHeight": 464,
+      "columns": 2,
+      "rows": 3,
+      "frameCount": 6,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/dust.png"
+    },
+    {
+      "id": "wind-radius-1428-up-part-6",
+      "file": "wind-radius-1428-up-part-6.png",
+      "frameWidth": 696,
+      "frameHeight": 464,
+      "columns": 2,
+      "rows": 3,
+      "frameCount": 6,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/dust.png"
+    },
+    {
+      "id": "wind-radius-1428-flat-part-1",
+      "file": "wind-radius-1428-flat-part-1.png",
+      "frameWidth": 696,
+      "frameHeight": 464,
+      "columns": 2,
+      "rows": 3,
+      "frameCount": 6,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/dust.png"
+    },
+    {
+      "id": "wind-radius-1428-flat-part-2",
+      "file": "wind-radius-1428-flat-part-2.png",
+      "frameWidth": 696,
+      "frameHeight": 464,
+      "columns": 2,
+      "rows": 3,
+      "frameCount": 6,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/dust.png"
+    },
+    {
+      "id": "wind-radius-1428-flat-part-3",
+      "file": "wind-radius-1428-flat-part-3.png",
+      "frameWidth": 696,
+      "frameHeight": 464,
+      "columns": 2,
+      "rows": 3,
+      "frameCount": 6,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/dust.png"
+    },
+    {
+      "id": "wind-radius-1428-flat-part-4",
+      "file": "wind-radius-1428-flat-part-4.png",
+      "frameWidth": 696,
+      "frameHeight": 464,
+      "columns": 2,
+      "rows": 3,
+      "frameCount": 6,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/dust.png"
+    },
+    {
+      "id": "wind-radius-1428-flat-part-5",
+      "file": "wind-radius-1428-flat-part-5.png",
+      "frameWidth": 696,
+      "frameHeight": 464,
+      "columns": 2,
+      "rows": 3,
+      "frameCount": 6,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/dust.png"
+    },
+    {
+      "id": "wind-radius-1428-flat-part-6",
+      "file": "wind-radius-1428-flat-part-6.png",
+      "frameWidth": 696,
+      "frameHeight": 464,
+      "columns": 2,
+      "rows": 3,
+      "frameCount": 6,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/dust.png"
+    },
+    {
+      "id": "wind-radius-1428-down-part-1",
+      "file": "wind-radius-1428-down-part-1.png",
+      "frameWidth": 696,
+      "frameHeight": 464,
+      "columns": 2,
+      "rows": 3,
+      "frameCount": 6,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/dust.png"
+    },
+    {
+      "id": "wind-radius-1428-down-part-2",
+      "file": "wind-radius-1428-down-part-2.png",
+      "frameWidth": 696,
+      "frameHeight": 464,
+      "columns": 2,
+      "rows": 3,
+      "frameCount": 6,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/dust.png"
+    },
+    {
+      "id": "wind-radius-1428-down-part-3",
+      "file": "wind-radius-1428-down-part-3.png",
+      "frameWidth": 696,
+      "frameHeight": 464,
+      "columns": 2,
+      "rows": 3,
+      "frameCount": 6,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/dust.png"
+    },
+    {
+      "id": "wind-radius-1428-down-part-4",
+      "file": "wind-radius-1428-down-part-4.png",
+      "frameWidth": 696,
+      "frameHeight": 464,
+      "columns": 2,
+      "rows": 3,
+      "frameCount": 6,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/dust.png"
+    },
+    {
+      "id": "wind-radius-1428-down-part-5",
+      "file": "wind-radius-1428-down-part-5.png",
+      "frameWidth": 696,
+      "frameHeight": 464,
+      "columns": 2,
+      "rows": 3,
+      "frameCount": 6,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/dust.png"
+    },
+    {
+      "id": "wind-radius-1428-down-part-6",
+      "file": "wind-radius-1428-down-part-6.png",
+      "frameWidth": 696,
+      "frameHeight": 464,
+      "columns": 2,
+      "rows": 3,
+      "frameCount": 6,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/dust.png"
     }
   ],
   "animations": [
@@ -53,6 +603,478 @@
         200,
         200,
         700
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "warning-fill-1428",
+      "sheet": "warning-fill-1428",
+      "frames": [
+        0
+      ],
+      "durationsMs": [
+        100
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "warning-edge-1428",
+      "sheet": "warning-edge-1428",
+      "frames": [
+        0
+      ],
+      "durationsMs": [
+        100
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "warning-flash-1428",
+      "sheet": "warning-flash-1428",
+      "frames": [
+        0
+      ],
+      "durationsMs": [
+        100
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "crate-warning-outline",
+      "sheet": "crate-warning-outline",
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "durationsMs": [
+        120,
+        120,
+        120,
+        120
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "wind-radius-1428-up-part-1",
+      "sheet": "wind-radius-1428-up-part-1",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "wind-radius-1428-up-part-2",
+      "sheet": "wind-radius-1428-up-part-2",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "wind-radius-1428-up-part-3",
+      "sheet": "wind-radius-1428-up-part-3",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "wind-radius-1428-up-part-4",
+      "sheet": "wind-radius-1428-up-part-4",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "wind-radius-1428-up-part-5",
+      "sheet": "wind-radius-1428-up-part-5",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "wind-radius-1428-up-part-6",
+      "sheet": "wind-radius-1428-up-part-6",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "wind-radius-1428-flat-part-1",
+      "sheet": "wind-radius-1428-flat-part-1",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "wind-radius-1428-flat-part-2",
+      "sheet": "wind-radius-1428-flat-part-2",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "wind-radius-1428-flat-part-3",
+      "sheet": "wind-radius-1428-flat-part-3",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "wind-radius-1428-flat-part-4",
+      "sheet": "wind-radius-1428-flat-part-4",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "wind-radius-1428-flat-part-5",
+      "sheet": "wind-radius-1428-flat-part-5",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "wind-radius-1428-flat-part-6",
+      "sheet": "wind-radius-1428-flat-part-6",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "wind-radius-1428-down-part-1",
+      "sheet": "wind-radius-1428-down-part-1",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "wind-radius-1428-down-part-2",
+      "sheet": "wind-radius-1428-down-part-2",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "wind-radius-1428-down-part-3",
+      "sheet": "wind-radius-1428-down-part-3",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "wind-radius-1428-down-part-4",
+      "sheet": "wind-radius-1428-down-part-4",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "wind-radius-1428-down-part-5",
+      "sheet": "wind-radius-1428-down-part-5",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "wind-radius-1428-down-part-6",
+      "sheet": "wind-radius-1428-down-part-6",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
       ],
       "loop": false,
       "holdLast": false,
@@ -149,6 +1171,1315 @@
         "sockets": {},
         "contacts": []
       }
+    ],
+    "warning-fill-1428": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 4,
+          "y": 4,
+          "width": 686,
+          "height": 1371
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "warning-edge-1428": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 4,
+          "y": 4,
+          "width": 686,
+          "height": 1371
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "warning-flash-1428": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 4,
+          "y": 4,
+          "width": 686,
+          "height": 1371
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "crate-warning-outline": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 6,
+          "y": 6,
+          "width": 262,
+          "height": 123
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 6,
+          "y": 6,
+          "width": 262,
+          "height": 123
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 6,
+          "y": 6,
+          "width": 262,
+          "height": 123
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 6,
+          "y": 6,
+          "width": 262,
+          "height": 123
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "wind-radius-1428-up-part-1": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 395,
+          "y": 160,
+          "width": 261,
+          "height": 143
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 301,
+          "y": 152,
+          "width": 395,
+          "height": 232
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 209,
+          "y": 149,
+          "width": 487,
+          "height": 280
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 457,
+          "y": 174,
+          "width": 237,
+          "height": 49
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 682,
+          "y": 246,
+          "width": 14,
+          "height": 10
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "wind-radius-1428-up-part-2": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 0,
+          "y": 129,
+          "width": 207,
+          "height": 55
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 0,
+          "y": 112,
+          "width": 584,
+          "height": 352
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 65,
+          "y": 153,
+          "width": 530,
+          "height": 311
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 263,
+          "y": 240,
+          "width": 286,
+          "height": 171
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 0,
+          "y": 246,
+          "width": 408,
+          "height": 218
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "wind-radius-1428-up-part-3": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "wind-radius-1428-up-part-4": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 564,
+          "y": 0,
+          "width": 104,
+          "height": 344
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 490,
+          "y": 0,
+          "width": 156,
+          "height": 285
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 458,
+          "y": 47,
+          "width": 179,
+          "height": 161
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 502,
+          "y": 107,
+          "width": 12,
+          "height": 22
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "wind-radius-1428-up-part-5": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "wind-radius-1428-up-part-6": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "wind-radius-1428-flat-part-1": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 685,
+          "y": 139,
+          "width": 8,
+          "height": 5
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "wind-radius-1428-flat-part-2": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 198,
+          "y": 191,
+          "width": 241,
+          "height": 206
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 74,
+          "y": 196,
+          "width": 442,
+          "height": 268
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 61,
+          "y": 199,
+          "width": 477,
+          "height": 265
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 291,
+          "y": 251,
+          "width": 148,
+          "height": 190
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 379,
+          "y": 460,
+          "width": 5,
+          "height": 4
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "wind-radius-1428-flat-part-3": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "wind-radius-1428-flat-part-4": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 467,
+          "y": 0,
+          "width": 93,
+          "height": 149
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 467,
+          "y": 0,
+          "width": 162,
+          "height": 464
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 486,
+          "y": 20,
+          "width": 162,
+          "height": 444
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 469,
+          "y": 235,
+          "width": 138,
+          "height": 229
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 379,
+          "y": 0,
+          "width": 102,
+          "height": 464
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "wind-radius-1428-flat-part-5": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "wind-radius-1428-flat-part-6": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 214,
+          "y": 0,
+          "width": 392,
+          "height": 364
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 261,
+          "y": 0,
+          "width": 387,
+          "height": 328
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 329,
+          "y": 0,
+          "width": 278,
+          "height": 306
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 343,
+          "y": 0,
+          "width": 68,
+          "height": 158
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "wind-radius-1428-down-part-1": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "wind-radius-1428-down-part-2": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 473,
+          "y": 408,
+          "width": 5,
+          "height": 9
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "wind-radius-1428-down-part-3": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "wind-radius-1428-down-part-4": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 470,
+          "y": 182,
+          "width": 107,
+          "height": 280
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 444,
+          "y": 47,
+          "width": 102,
+          "height": 417
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 424,
+          "y": 36,
+          "width": 110,
+          "height": 428
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 447,
+          "y": 262,
+          "width": 87,
+          "height": 202
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 373,
+          "y": 443,
+          "width": 23,
+          "height": 21
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "wind-radius-1428-down-part-5": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 288,
+          "y": 250,
+          "width": 408,
+          "height": 178
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 342,
+          "y": 265,
+          "width": 354,
+          "height": 177
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 400,
+          "y": 251,
+          "width": 296,
+          "height": 140
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 531,
+          "y": 235,
+          "width": 165,
+          "height": 37
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "wind-radius-1428-down-part-6": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 349,
+          "y": 0,
+          "width": 132,
+          "height": 209
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 492,
+          "height": 416
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 459,
+          "height": 450
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 0,
+          "y": 219,
+          "width": 259,
+          "height": 205
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 385,
+          "height": 265
+        },
+        "sockets": {},
+        "contacts": []
+      }
     ]
   },
   "audio": [],
@@ -162,7 +2493,211 @@
       "license": "AI output derived from existing project references; source rights retained",
       "changes": "Built-in imagegen reference edit; offline equal-axis downsample, locked palette and binary alpha. Anchor uses single master and 8x Scale2x rotation.",
       "reference": "assets/images/boss/blue_idle.png"
+    },
+    {
+      "files": [
+        "warning-fill-1428.png"
+      ],
+      "classification": "new",
+      "origin": "source/semicircle-warning-source.png; imagegen with existing wind reference",
+      "license": "existing-project-reference; generated/edit output",
+      "changes": "Offline raster cleanup, palette quantization and fixed registration. See README."
+    },
+    {
+      "files": [
+        "warning-edge-1428.png"
+      ],
+      "classification": "new",
+      "origin": "source/semicircle-warning-source.png; imagegen with existing wind reference",
+      "license": "existing-project-reference; generated/edit output",
+      "changes": "Offline raster cleanup, palette quantization and fixed registration. See README."
+    },
+    {
+      "files": [
+        "warning-flash-1428.png"
+      ],
+      "classification": "new",
+      "origin": "source/semicircle-warning-source.png; imagegen with existing wind reference",
+      "license": "existing-project-reference; generated/edit output",
+      "changes": "Offline raster cleanup, palette quantization and fixed registration. See README."
+    },
+    {
+      "files": [
+        "crate-warning-outline.png"
+      ],
+      "classification": "modified",
+      "origin": "Existing cargo silhouette and source/crate-outline-source.png imagegen reference edit",
+      "license": "existing-project-reference; generated/edit output",
+      "changes": "Offline raster cleanup, palette quantization and fixed registration. See README."
+    },
+    {
+      "files": [
+        "wind-radius-1428-up-part-1.png"
+      ],
+      "classification": "modified",
+      "origin": "source/wind-pressure-source.png; existing six-frame reference-edited imagegen art",
+      "license": "existing-project-reference; generated/edit output",
+      "changes": "Offline raster cleanup, palette quantization and fixed registration. See README."
+    },
+    {
+      "files": [
+        "wind-radius-1428-up-part-2.png"
+      ],
+      "classification": "modified",
+      "origin": "source/wind-pressure-source.png; existing six-frame reference-edited imagegen art",
+      "license": "existing-project-reference; generated/edit output",
+      "changes": "Offline raster cleanup, palette quantization and fixed registration. See README."
+    },
+    {
+      "files": [
+        "wind-radius-1428-up-part-3.png"
+      ],
+      "classification": "modified",
+      "origin": "source/wind-pressure-source.png; existing six-frame reference-edited imagegen art",
+      "license": "existing-project-reference; generated/edit output",
+      "changes": "Offline raster cleanup, palette quantization and fixed registration. See README."
+    },
+    {
+      "files": [
+        "wind-radius-1428-up-part-4.png"
+      ],
+      "classification": "modified",
+      "origin": "source/wind-pressure-source.png; existing six-frame reference-edited imagegen art",
+      "license": "existing-project-reference; generated/edit output",
+      "changes": "Offline raster cleanup, palette quantization and fixed registration. See README."
+    },
+    {
+      "files": [
+        "wind-radius-1428-up-part-5.png"
+      ],
+      "classification": "modified",
+      "origin": "source/wind-pressure-source.png; existing six-frame reference-edited imagegen art",
+      "license": "existing-project-reference; generated/edit output",
+      "changes": "Offline raster cleanup, palette quantization and fixed registration. See README."
+    },
+    {
+      "files": [
+        "wind-radius-1428-up-part-6.png"
+      ],
+      "classification": "modified",
+      "origin": "source/wind-pressure-source.png; existing six-frame reference-edited imagegen art",
+      "license": "existing-project-reference; generated/edit output",
+      "changes": "Offline raster cleanup, palette quantization and fixed registration. See README."
+    },
+    {
+      "files": [
+        "wind-radius-1428-flat-part-1.png"
+      ],
+      "classification": "modified",
+      "origin": "source/wind-pressure-source.png; existing six-frame reference-edited imagegen art",
+      "license": "existing-project-reference; generated/edit output",
+      "changes": "Offline raster cleanup, palette quantization and fixed registration. See README."
+    },
+    {
+      "files": [
+        "wind-radius-1428-flat-part-2.png"
+      ],
+      "classification": "modified",
+      "origin": "source/wind-pressure-source.png; existing six-frame reference-edited imagegen art",
+      "license": "existing-project-reference; generated/edit output",
+      "changes": "Offline raster cleanup, palette quantization and fixed registration. See README."
+    },
+    {
+      "files": [
+        "wind-radius-1428-flat-part-3.png"
+      ],
+      "classification": "modified",
+      "origin": "source/wind-pressure-source.png; existing six-frame reference-edited imagegen art",
+      "license": "existing-project-reference; generated/edit output",
+      "changes": "Offline raster cleanup, palette quantization and fixed registration. See README."
+    },
+    {
+      "files": [
+        "wind-radius-1428-flat-part-4.png"
+      ],
+      "classification": "modified",
+      "origin": "source/wind-pressure-source.png; existing six-frame reference-edited imagegen art",
+      "license": "existing-project-reference; generated/edit output",
+      "changes": "Offline raster cleanup, palette quantization and fixed registration. See README."
+    },
+    {
+      "files": [
+        "wind-radius-1428-flat-part-5.png"
+      ],
+      "classification": "modified",
+      "origin": "source/wind-pressure-source.png; existing six-frame reference-edited imagegen art",
+      "license": "existing-project-reference; generated/edit output",
+      "changes": "Offline raster cleanup, palette quantization and fixed registration. See README."
+    },
+    {
+      "files": [
+        "wind-radius-1428-flat-part-6.png"
+      ],
+      "classification": "modified",
+      "origin": "source/wind-pressure-source.png; existing six-frame reference-edited imagegen art",
+      "license": "existing-project-reference; generated/edit output",
+      "changes": "Offline raster cleanup, palette quantization and fixed registration. See README."
+    },
+    {
+      "files": [
+        "wind-radius-1428-down-part-1.png"
+      ],
+      "classification": "modified",
+      "origin": "source/wind-pressure-source.png; existing six-frame reference-edited imagegen art",
+      "license": "existing-project-reference; generated/edit output",
+      "changes": "Offline raster cleanup, palette quantization and fixed registration. See README."
+    },
+    {
+      "files": [
+        "wind-radius-1428-down-part-2.png"
+      ],
+      "classification": "modified",
+      "origin": "source/wind-pressure-source.png; existing six-frame reference-edited imagegen art",
+      "license": "existing-project-reference; generated/edit output",
+      "changes": "Offline raster cleanup, palette quantization and fixed registration. See README."
+    },
+    {
+      "files": [
+        "wind-radius-1428-down-part-3.png"
+      ],
+      "classification": "modified",
+      "origin": "source/wind-pressure-source.png; existing six-frame reference-edited imagegen art",
+      "license": "existing-project-reference; generated/edit output",
+      "changes": "Offline raster cleanup, palette quantization and fixed registration. See README."
+    },
+    {
+      "files": [
+        "wind-radius-1428-down-part-4.png"
+      ],
+      "classification": "modified",
+      "origin": "source/wind-pressure-source.png; existing six-frame reference-edited imagegen art",
+      "license": "existing-project-reference; generated/edit output",
+      "changes": "Offline raster cleanup, palette quantization and fixed registration. See README."
+    },
+    {
+      "files": [
+        "wind-radius-1428-down-part-5.png"
+      ],
+      "classification": "modified",
+      "origin": "source/wind-pressure-source.png; existing six-frame reference-edited imagegen art",
+      "license": "existing-project-reference; generated/edit output",
+      "changes": "Offline raster cleanup, palette quantization and fixed registration. See README."
+    },
+    {
+      "files": [
+        "wind-radius-1428-down-part-6.png"
+      ],
+      "classification": "modified",
+      "origin": "source/wind-pressure-source.png; existing six-frame reference-edited imagegen art",
+      "license": "existing-project-reference; generated/edit output",
+      "changes": "Offline raster cleanup, palette quantization and fixed registration. See README."
     }
   ],
-  "approvals": []
+  "approvals": [
+    {
+      "date": "2026-09-29",
+      "scope": "1428 semicircle warning, four-frame crate outline, six-frame directional wind; exact ids in integration.json",
+      "status": "user-approved"
+    }
+  ]
 }
