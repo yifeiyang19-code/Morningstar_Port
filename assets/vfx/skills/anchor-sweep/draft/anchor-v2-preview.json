@@ -1,0 +1,96 @@
+{
+  "status": "implemented-awaiting-review",
+  "camera": {
+    "canvas": [
+      1920,
+      1080
+    ],
+    "zoom": 0.48,
+    "vfxScale": "25/12",
+    "offlinePreview": true
+  },
+  "crateLaunch": {
+    "source": "direct mech friction-sparks + impact-dust",
+    "frames": 8,
+    "instancesPerCrate": 4,
+    "instancesAt12Crates": 48,
+    "extraEmitterParticles": 0
+  },
+  "groundImpact": {
+    "source": "reference-edited new art",
+    "frames": 8,
+    "frameSize": [
+      192,
+      96
+    ],
+    "pivot": [
+      96,
+      80
+    ],
+    "durationsMs": [
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60
+    ]
+  },
+  "groundCrack": {
+    "source": "reference-edited new art",
+    "frames": 1,
+    "frameSize": [
+      192,
+      48
+    ],
+    "pivot": [
+      96,
+      12
+    ],
+    "holdMs": 8000,
+    "fadeMsAssumption": 1000
+  },
+  "windPressure": {
+    "source": "reference-edited new art",
+    "frames": 6,
+    "frameSize": [
+      384,
+      384
+    ],
+    "pivot": [
+      192,
+      192
+    ],
+    "durationsMs": [
+      30,
+      30,
+      30,
+      30,
+      30,
+      30
+    ],
+    "previewsDegrees": [
+      -60,
+      0,
+      60
+    ],
+    "radiusIsGameplayAuthority": false
+  },
+  "layerOrder": [
+    "crack",
+    "warning/outline",
+    "anchor/chain",
+    "sparks/dust",
+    "white-flash"
+  ],
+  "warningProtection": "core must protect warning boundary through effect alpha/mask; no new warning art in batch1",
+  "authorizedForCoreIntegration": false,
+  "pending": [
+    "user visual approval",
+    "formal manifest packaging",
+    "core measured radius for batch2",
+    "runtime performance and visibility checks"
+  ]
+}

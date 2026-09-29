@@ -45,5 +45,18 @@
   "gaps": [
     "Outline manual cleanup and attachment-eye offsets pending",
     "Chain links and all action effects not delivered"
-  ]
+  ],
+  "v2Batch1": {
+    "date": "2026-09-29",
+    "status": "implemented-awaiting-review",
+    "previewSpec": "draft/anchor-v2-preview.json",
+    "authorizedForCoreIntegration": false,
+    "secondBatch": "waiting for core measured radius",
+    "confirmedRules": "front 180-degree semicircle; not terrain-clipped; all movable crates radial launch; no ground sweep; outside radius or behind boss is safe",
+    "scope": [
+      "crate launch sparks and dust",
+      "ground shockwave and debris with eight-second crack",
+      "six-frame directional wind pressure"
+    ]
+  }
 }
