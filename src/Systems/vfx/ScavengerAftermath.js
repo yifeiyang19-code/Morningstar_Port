@@ -1,3 +1,4 @@
+import ScavengerContourVfx from './ScavengerContourVfx.js';
 import VfxAssetPackage from './VfxAssetPackage.js';
 import {surfaceSpan} from '../full-port/FullPortSkills.js';
 const ID='skill.scavenger',SCALE=25/12;
@@ -15,10 +16,11 @@ export default class ScavengerAftermath {
    const horizontal=!!live.rect,field={id:p.castId,at:p.at,live,rect:live.rect,offset:live.offset,x:p.x,y:p.y,width:p.width,active:true,horizontal,loops:[],bolts:[],capture:!!this.vfx.scavengerCall?.recording};
    if(horizontal){field.spread=this.make('current-spread',p.x,p.y+4*SCALE,550);field.scorch=this.make('lightning-scorch',p.x,p.y,28);}
    for(const [index,ratio] of [[0,-.28],[1,.22],[2,-.08]])field.bolts.push({sprite:this.make('afterbolt',p.x,p.y,555).setVisible(false).setAlpha(.7),delay:80+index*80,ratio});
-   this.fields.set(p.castId,field);this.renderField(field,p.at);return;
+   field.contour=p.contour;field.contourFx=new ScavengerContourVfx(this.assets,550);this.fields.set(p.castId,field);this.renderField(field,p.at);return;
   }
+  if(type==='field-update'){const f=this.fields.get(p.castId);if(f){f.contour=p.contour;f.spreadProgress=p.spread;}return;}
   if(type==='field-end'){
-   const f=this.fields.get(p.castId);if(p.reason==='expired'&&f){f.active=false;f.spread?.setVisible(false);f.loops.forEach(s=>s.setVisible(false));}else this.remove(p.castId);
+   const f=this.fields.get(p.castId);if(p.reason==='expired'&&f){f.active=false;f.spread?.setVisible(false);f.loops.forEach(s=>s.setVisible(false));f.contourFx.hide();}else this.remove(p.castId);
    this.ended.add(p.castId);
   }
  }
@@ -29,7 +31,14 @@ export default class ScavengerAftermath {
   const x=f.rect?f.rect[0]+f.offset:f.live.x,y=span.y(x);f.x=x;f.y=y;
   if(f.scorch){f.scorch.setPosition(x,y).setAlpha(Math.max(0,Math.min(1,(AFTERMATH.scorchHoldMs+AFTERMATH.scorchFadeMs-age)/AFTERMATH.scorchFadeMs)));this.crop(f.scorch,'lightning-scorch',x,f.rect[0],f.rect[0]+f.rect[2]);const spec=this.assets.sheets.get('lightning-scorch'),c=textureCrop(spec,x,f.rect[0],f.rect[0]+f.rect[2]);f.scorch.setCrop(c.x,0,c.width,Math.min(spec.frameHeight,spec.pivot.y+f.rect[3]/SCALE));}
   for(const bolt of f.bolts){const t=age-bolt.delay;if(t<0||t>=300){bolt.sprite.setVisible(false);continue;}const bx=Math.max(span.left,Math.min(span.right,x+(span.right-span.left)*bolt.ratio));this.assets.sample(bolt.sprite,'afterbolt-preview',t);bolt.sprite.setPosition(bx,span.y(bx)).setCrop(0,0,192,276);}
-  if(f.horizontal&&f.active){
+  const hasContour='contour' in f.live||f.contour!==undefined;
+  if(hasContour){
+   const contour='contour' in f.live?f.live.contour:f.contour;
+   f.spread?.setVisible(false);f.loops.forEach(o=>o.setVisible(false));
+   for(const sprite of f.live.sprites||[])sprite.setVisible(false);
+   if(!contour?.segments?.length){this.remove(f.id);return;}
+   if(f.active){const remaining=Math.max(0,f.live.until-now),fade=remaining<1500?(.28+.72*remaining/1500)*(.7+.3*Math.sin(age*.025)):1;f.contourFx.render(contour,Math.min(1,age/AFTERMATH.spreadMs),age,fade);}else f.contourFx.hide();
+  }else if(f.horizontal&&f.active){
    // A flat-only replacement; ramps deliberately keep the existing authoritative cue.
    f.live.sprites.forEach(sprite=>sprite.setVisible(false));
    if(age<AFTERMATH.spreadMs){this.assets.sample(f.spread,'current-spread-preview',age);f.spread.setPosition(x,y+4*SCALE);this.crop(f.spread,'current-spread',x,span.left,span.right);f.loops.forEach(o=>o.setVisible(false));}
@@ -48,7 +57,7 @@ export default class ScavengerAftermath {
   while(this.ended.size>32)this.ended.delete(this.ended.values().next().value);
  }
  clearSky(){this.sky?.sprite.destroy();this.sky=null;}
- remove(id){const f=this.fields.get(id);if(!f)return;for(const sprite of f.live.sprites||[])if(sprite.active)sprite.setVisible(true);f.spread?.destroy();f.scorch?.destroy();f.loops.forEach(s=>s.destroy());f.bolts.forEach(b=>b.sprite.destroy());this.fields.delete(id);}
+ remove(id){const f=this.fields.get(id);if(!f)return;for(const sprite of f.live.sprites||[])if(sprite.active)sprite.setVisible(true);f.contourFx?.destroy();f.spread?.destroy();f.scorch?.destroy();f.loops.forEach(s=>s.destroy());f.bolts.forEach(b=>b.sprite.destroy());this.fields.delete(id);}
  clear(){this.clearSky();for(const id of [...this.fields.keys()])this.remove(id);this.ended.clear();}
  destroy(){this.clear();}
 }
