@@ -1,3 +1,4 @@
+import ScavengerLightning from './ScavengerLightning.js';
 import ScavengerCall from './ScavengerCall.js';
 import installPoseReview, {preloadPoseReview} from './ScavengerPoseReview.js';
 import MissileWarning from './MissileWarning.js';
@@ -18,13 +19,13 @@ export function layerOpacity(layer,layers,player){
 const SHEETS={explosion:[288,160,10,24,25/6],core:[288,160,10,24,25/6],charge:[96,54,8,14,VFX_SCALE],smoke:[48,48,6,12,VFX_SCALE],dust:[128,128,8,12,VFX_SCALE],fireball:[96,96,8,24,25/6],debris:[6,6,4,12,VFX_SCALE],muzzle:[72,40,8,24,VFX_SCALE]};
 export default class BossVfx {
  static preload(s){
-  preloadPoseReview(s);ScavengerCall.preload(s);
+  preloadPoseReview(s);ScavengerCall.preload(s);ScavengerLightning.preload(s);
   for(const [name,[frameWidth,frameHeight]] of Object.entries(SHEETS))s.load.spritesheet('vfx-'+name,`assets/vfx/${name}.png`,{frameWidth,frameHeight});
   for(let i=0;i<4;i++)s.load.spritesheet('vfx-missile-'+i,`assets/vfx/missile-${i}.png`,{frameWidth:80,frameHeight:80});
   s.load.image('vfx-white','assets/vfx/white.png');
  }
  constructor(s){
-  this.s=s;this.scavengerCall=new ScavengerCall(s,this);this.effects=[];this.missiles=new Map();this.budgets=new Map();this.now=0;this.lastImpact=-Infinity;this.metrics={peak:0,impacts:0,flashes:0,hitstops:0};
+  this.s=s;this.scavengerLightning=new ScavengerLightning(s,this);this.scavengerCall=new ScavengerCall(s,this);this.effects=[];this.missiles=new Map();this.budgets=new Map();this.now=0;this.lastImpact=-Infinity;this.metrics={peak:0,impacts:0,flashes:0,hitstops:0};
   this.tick=this.update.bind(this);s.events.on('postupdate',this.tick);installVfxCapture(s,this);installPoseReview(s);
   s.events.once('shutdown',()=>this.destroy());
  }
@@ -36,7 +37,7 @@ export default class BossVfx {
   const fx={sprite,name,at:this.now+delay,life:life??spec[2]/spec[3]*1000,alpha,vx,vy,gravity,frame,castId,group};this.effects.push(fx);if(delay)sprite.setVisible(false);return fx;
  }
  play(name,p={}){
-  if(name.startsWith('scavenger.')){this.scavengerCall.play(name.slice(10),p);return;}
+  if(name.startsWith('scavenger.')){this.scavengerCall.play(name.slice(10),p);this.scavengerLightning.play(name.slice(10),p);return;}
   const {castId='standalone',x=0,y=0,angle=0}=p;
   if(name==='missile.charge'){
    this.charge={castId,action:p.action,arsenal:p.arsenal,at:this.now};
@@ -72,7 +73,7 @@ export default class BossVfx {
   }
  }
  sound(key,volume){if(this.s.cache.audio.exists(key))this.s.sound.play(key,{volume});}
- accent(){
+ accent({hitstop=VFX_LIMITS.hitstop}={}){
   const s=this.s,c=s.cameras.main;if(s.overviewOpen||s.exporting||!s.sys.isActive())return;
   this.zoomBase??=c.zoom;this.zoomAt=this.now;c.setZoom(this.zoomBase*VFX_LIMITS.zoom);
   const p=s.player.body.center;
@@ -82,10 +83,10 @@ export default class BossVfx {
   const hide=()=>{flash.destroy();};s.game.events.once('postrender',hide);
   this.flashCleanup=()=>{s.game.events.off('postrender',hide);if(flash.active)flash.destroy();};
   this.metrics.hitstops++;s.sys.pause();
-  this.resumeTimer=setTimeout(()=>{this.resumeTimer=null;if(!this.dead&&s.sys.isPaused())s.sys.resume();},VFX_LIMITS.hitstop);
+  this.resumeTimer=setTimeout(()=>{this.resumeTimer=null;if(!this.dead&&s.sys.isPaused())s.sys.resume();},hitstop);
  }
  update(time,delta){
-  const s=this.s;if(s.overviewOpen||s.exporting)return;const dt=Math.min(delta,50);this.now+=dt;this.scavengerCall.update();
+  const s=this.s;if(s.overviewOpen||s.exporting)return;const dt=Math.min(delta,50);this.now+=dt;this.scavengerCall.update();this.scavengerLightning.update();
   if(this.zoomBase!==undefined){const t=Math.min(1,(this.now-this.zoomAt)/VFX_LIMITS.rebound);s.cameras.main.setZoom(this.zoomBase*(1+.02*(1-t)*(1-t)));if(t===1)this.zoomBase=undefined;}
   if(this.arsenal?.action?.kind==='missiles')this.arsenal.cannon.setVisible(false);
   const q=this.charge;
@@ -110,5 +111,5 @@ export default class BossVfx {
   for(const layer of layers)layer.f.sprite.setAlpha(layerOpacity(layer,layers,player));this.metrics.peak=Math.max(this.metrics.peak,this.effects.length+this.missiles.size);
   for(const key of this.budgets.keys())if(!this.effects.some(f=>f.castId===key)&&![...this.missiles.values()].some(m=>m.castId===key)&&this.charge?.castId!==key)this.budgets.delete(key);
  }
- destroy(){this.scavengerCall.destroy();this.dead=true;this.warning?.destroy();clearTimeout(this.resumeTimer);this.flashCleanup?.();this.s.events.off('postupdate',this.tick);if(this.zoomBase!==undefined)this.s.cameras.main.setZoom(this.zoomBase);for(const f of this.effects)f.sprite.destroy();for(const v of this.missiles.values())v.sprite.destroy();this.effects=[];this.missiles.clear();this.budgets.clear();}
+ destroy(){this.scavengerLightning.destroy();this.scavengerCall.destroy();this.dead=true;this.warning?.destroy();clearTimeout(this.resumeTimer);this.flashCleanup?.();this.s.events.off('postupdate',this.tick);if(this.zoomBase!==undefined)this.s.cameras.main.setZoom(this.zoomBase);for(const f of this.effects)f.sprite.destroy();for(const v of this.missiles.values())v.sprite.destroy();this.effects=[];this.missiles.clear();this.budgets.clear();}
 }

@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+const packages=new Map(['mech/blue/scavenger-call','skills/scavenger'].map(path=>{const m=JSON.parse(fs.readFileSync(new URL('../assets/vfx/'+path+'/manifest.json',import.meta.url)));return ['vfx-package:'+m.packageId,m];}));
 import assert from 'node:assert/strict';
 import {EventEmitter} from 'node:events';
 import BossVfx,{VFX_LIMITS,READABILITY,layerOpacity} from '../src/Systems/vfx/BossVfx.js';
@@ -5,7 +7,7 @@ globalThis.location={search:''};globalThis.Phaser={BlendModes:{ADD:1}};
 const sprite=()=>new Proxy({active:true,x:0,y:0,destroy(){this.active=false;}},{get(o,k){return k in o?o[k]:(...args)=>{if(k==='setZoom')o.zoom=args[0];return o.proxy;};}});
 function image(){const p=sprite();p.proxy=p;return p;}
 let paused=false;const camera={zoom:.48,width:1920,height:1080,setZoom(z){this.zoom=z;return this;}};
-const s={events:new EventEmitter(),game:{events:new EventEmitter()},add:{sprite:image,image,text:image},player:{body:{center:{x:100,y:100}}},cameras:{main:camera},uiCamera:{ignore(){}},cache:{audio:{exists:()=>false}},sys:{isActive:()=>!paused,isPaused:()=>paused,pause(){paused=true;},resume(){paused=false;}}};
+const s={events:new EventEmitter(),game:{events:new EventEmitter()},add:{sprite:image,image,text:image},player:{body:{center:{x:100,y:100}}},cameras:{main:camera},uiCamera:{ignore(){}},encounter:{clock:0,pressure:{skills:{action:null}}},cache:{json:{get:key=>packages.get(key)},audio:{exists:()=>false}},sys:{isActive:()=>!paused,isPaused:()=>paused,pause(){paused=true;},resume(){paused=false;}}};
 const v=new BossVfx(s);
 for(let i=0;i<400;i++)v.spawn('dust',0,0,{castId:'budget'});
 assert.equal(v.effects.length,300);assert.equal(v.budgets.get('budget'),300);

@@ -94,3 +94,10 @@
 - 独立取入boss-vfx的7cb333d素材包（本分支1a49f8b），正式FullPortScene预加载并订阅anchor-guard-break；未合入其他未完成特效。盾碎六帧/破裂声/空中尘迹/实际落地尘，不改200伤害、650/-420或400/600ms锁。
 - `node tools/check_anchor_guard_break_vfx.mjs` PASS；`node tools/acceptance_anchor_guard.cjs --vfx` 最终PASS（artifacts/acceptance/boss-anchor-guard/2026-09-29T19-11-13-586Z）：真实F破防、音画各一次、实际落地一次、普通命中零触发、M冻结寿命、R清理。音效加载与调用已验证，金属断裂听感仍待用户；旧巨大刀光尚在，完整锚链重置不属于本轮。
 - 同步main后基础acceptance全部PASS：artifacts/acceptance/2026-09-29T19-06-55-596Z。补截图时一次错过短暂落地动画帧导致超时，失败证据19-10-04-839Z保留；改用postrender捕获指定动画阶段后复跑通过，未改玩法或删除断言。[盾碎](boss-anchor/guard-break-shield.png)、[落地尘](boss-anchor/guard-break-landing.png)。素材来源见assets/vfx/anchor-guard-break/README.md；视觉效果未标为用户通过。
+
+### 2026-09-29 特效核心分工与交付接口（已实现待验收）
+- `assets/vfx/README.md` 定义 v1 精灵表、逐帧时长、固定锚点/炮口、精确缩放、命名与来源格式；仅契约先独立提交1d4b921，同步main后验收全部PASS（artifacts/acceptance/2026-09-29T19-15-21-631Z），快进并推送main 4444457。原飞弹素材说明保存在assets/vfx/missile-notes.md。
+- 机体动画交由boss-vfx-mech，取入7191501；核心按manifest加载清道夫举臂，并读取逐帧muzzle与固定脚底，已确认三姿势未改。8004自然施法截图artifacts/vfx/scavenger/package-call-fired.png；R真实重启后无加载错误。
+- 技能素材交由boss-vfx-fx，取入截至e4c2cfe的素材包。用户通过范围仅雷柱比例/轮廓/青白配色；包仍incomplete，信号粗稿和锚链粗稿未启用。核心接入三层雷柱，用裁切自上而下揭示450ms，真实impact切峰值并100ms顿帧；不改伤害和技能时序。预警/阴影通用库仍待制作，保留现有预警及电面提示，不代表整招完成。
+- 相关素材契约、清道夫起手/雷柱、原飞弹播放、技能时序/伤害及破防检查通过。共享设计/差异文件需要维护者将“关键姿势尚待确认”更新为三姿势已通过；本任务按边界不直接改这些文件。
+- 雷柱自然施法已实测，正式1920×1080画布导出 artifacts/vfx/scavenger/package-fall.png、package-impact.png及灰度版；浏览器零错误。前缘裁切偏硬，原素材落点仍有轻微漂移，待素材精修；旧落点爆发图由新雷柱接管隐藏，备用电面保留。
