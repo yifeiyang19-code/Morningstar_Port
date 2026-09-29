@@ -478,6 +478,56 @@
       "layerRole": "decal",
       "stretch": "none",
       "palette": "palettes/scorch.png"
+    },
+    {
+      "id": "signal-flare-loop",
+      "file": "signal-flare-loop.png",
+      "frameWidth": 96,
+      "frameHeight": 144,
+      "columns": 4,
+      "rows": 1,
+      "frameCount": 4,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 48,
+        "y": 48
+      },
+      "mirrorX": false,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/signal-purple.png"
+    },
+    {
+      "id": "signal-smoke-puff",
+      "file": "signal-smoke-puff.png",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "columns": 3,
+      "rows": 2,
+      "frameCount": 6,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 24,
+        "y": 24
+      },
+      "mirrorX": false,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "smoke",
+      "stretch": "none",
+      "palette": "palettes/signal-purple.png"
     }
   ],
   "animations": [
@@ -964,6 +1014,48 @@
       ],
       "loop": false,
       "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "signal-flare-loop",
+      "sheet": "signal-flare-loop",
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "durationsMs": [
+        80,
+        80,
+        80,
+        80
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "signal-smoke-puff",
+      "sheet": "signal-smoke-puff",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        100,
+        140,
+        180,
+        220,
+        260,
+        300
+      ],
+      "loop": false,
+      "holdLast": false,
       "markers": []
     }
   ],
@@ -2534,6 +2626,140 @@
         "sockets": {},
         "contacts": []
       }
+    ],
+    "signal-flare-loop": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 22,
+          "y": 12,
+          "width": 52,
+          "height": 94
+        },
+        "sockets": {
+          "core": {
+            "x": 48,
+            "y": 48
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 22,
+          "y": 10,
+          "width": 54,
+          "height": 97
+        },
+        "sockets": {
+          "core": {
+            "x": 48,
+            "y": 48
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 17,
+          "y": 11,
+          "width": 63,
+          "height": 97
+        },
+        "sockets": {
+          "core": {
+            "x": 48,
+            "y": 48
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 23,
+          "y": 13,
+          "width": 52,
+          "height": 94
+        },
+        "sockets": {
+          "core": {
+            "x": 48,
+            "y": 48
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "signal-smoke-puff": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 19,
+          "y": 20,
+          "width": 10,
+          "height": 17
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 18,
+          "y": 17,
+          "width": 12,
+          "height": 23
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 16,
+          "y": 18,
+          "width": 12,
+          "height": 20
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 20,
+          "y": 15,
+          "width": 10,
+          "height": 18
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 19,
+          "y": 19,
+          "width": 9,
+          "height": 10
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 22,
+          "y": 23,
+          "width": 2,
+          "height": 2
+        },
+        "sockets": {},
+        "contacts": []
+      }
     ]
   },
   "audio": [],
@@ -2673,6 +2899,26 @@
       "license": "AI output based on existing project references",
       "changes": "Built-in imagegen reference edit; uniform offline downsample, six cold charcoal colors, hard alpha and surface registration. Exact approved draft pixels promoted without visual changes.",
       "reference": "draft/main-lightning-sheet.png; assets/images/rework/production-study-v1/cargo-short-atlas.png"
+    },
+    {
+      "files": [
+        "signal-flare-loop.png"
+      ],
+      "classification": "modified",
+      "origin": "source/signal-flare-loop-source.png",
+      "license": "AI output based on approved project reference",
+      "reference": "draft/signal-flare-trail-sheet.png; approved direction 88035ca",
+      "changes": "Built-in imagegen reference edit into independent local animation; uniform offline resize, locked signal-purple palette, fixed core registration / graded particle opacity. No baked ascent path."
+    },
+    {
+      "files": [
+        "signal-smoke-puff.png"
+      ],
+      "classification": "modified",
+      "origin": "source/signal-smoke-puff-source.png",
+      "license": "AI output based on approved project reference",
+      "reference": "draft/signal-flare-trail-sheet.png; approved direction 88035ca",
+      "changes": "Built-in imagegen reference edit into independent local animation; uniform offline resize, locked signal-purple palette, fixed core registration / graded particle opacity. No baked ascent path."
     }
   ],
   "approvals": [
