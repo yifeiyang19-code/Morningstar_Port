@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {EventEmitter} from 'node:events';
-import BossVfx,{VFX_LIMITS} from '../src/Systems/vfx/BossVfx.js';
+import BossVfx,{VFX_LIMITS,READABILITY,layerOpacity} from '../src/Systems/vfx/BossVfx.js';
 globalThis.location={search:''};globalThis.Phaser={BlendModes:{ADD:1}};
 const sprite=()=>new Proxy({active:true,x:0,y:0,destroy(){this.active=false;}},{get(o,k){return k in o?o[k]:(...args)=>{if(k==='setZoom')o.zoom=args[0];return o.proxy;};}});
 function image(){const p=sprite();p.proxy=p;return p;}
@@ -19,3 +19,25 @@ for(let i=0;i<30;i++)v.update(0,50);assert.equal(v.effects.length,0);assert.equa
 v.spawn('dust',0,0,{castId:'cancel'});v.play('missile.cancel',{castId:'cancel'});assert.equal(v.effects.length,1,'impact residue survives completion');
 v.destroy();assert.equal(v.effects.length,0);assert.equal(s.events.listenerCount('postupdate'),0);
 console.log('PASS VFX: cap, overview freeze, 80ms pause/resume, one-render flash, 150ms zoom recovery, residue lifetime, shutdown cleanup');
+
+const layer=(x=0,group='impact')=>({x,y:0,w:1200,h:667,weight:.68,group});
+const stacked=Array.from({length:16},()=>layer());
+const total=(layers,player)=>layers.reduce((sum,l)=>sum+layerOpacity(l,layers,player),0);
+assert(total(stacked)<=READABILITY.impactAlpha+1e-9,'16 simultaneous impacts share one opacity budget');
+assert(total(stacked,{x:0,y:0,w:66,h:102})<=READABILITY.playerImpactAlpha+1e-9,'player remains readable through stacked effects');
+const apart=[layer(0),layer(2000)];assert.equal(layerOpacity(apart[0],apart),.68,'distant impact keeps its own peak');
+const smoke=Array.from({length:16},()=>layer(0,'smoke'));assert(total(smoke)<=READABILITY.smokeAlpha+1e-9);
+const core=new BossVfx(s);core.accent=()=>{};core.play('missile.impact',{castId:'core',x:0,y:0});
+assert(core.effects.some(f=>f.name==='core'));core.update(0,50);core.update(0,50);
+assert(!core.effects.some(f=>f.name==='core'),'white core ends within two 24fps frames');
+assert(core.effects.some(f=>f.name==='explosion'),'colored explosion keeps its full animation');core.destroy();
+const flight=new BossVfx(s);flight.accent=()=>{};
+for(let i=0;i<16;i++){
+ const m={sprite:image(),x:0,y:0,angle:0,travel:0};flight.play('missile.launch',{castId:'full-range',missile:m});
+ for(let t=0;t<2200;t+=25){m.x=t;m.travel=t;flight.play('missile.flight',{castId:'full-range',missile:m,range:2200});}
+ assert.equal(flight.missiles.get(m).trail,8);assert(flight.missiles.get(m).trailAt>2000,'tail continues through long flight');
+ m.done=true;flight.play('missile.flight',{castId:'full-range',missile:m,range:2200});
+}
+assert.equal(flight.metrics.impacts,16);assert(flight.budgets.get('full-range')<300,'trail leaves room for all sixteen explosions');
+assert.equal(flight.effects.filter(f=>f.name==='core').length,16,'last impact not dropped by budget');flight.destroy();
+console.log('PASS readability: 16-hit overlap/player caps, separate impacts, smoke cap, 2-frame cores, full-range trails, last-impact reservation');
