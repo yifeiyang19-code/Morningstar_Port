@@ -64,6 +64,21 @@
       "date": "2026-09-29",
       "scope": "Wall electric loop in 8ba53c4: climbing pulse, outward arc/fork/fragments and mirrored wall directions; visual direction approval only, not gameplay integration",
       "status": "user-approved"
+    },
+    {
+      "date": "2026-09-29",
+      "scope": "Scavenger coverage fixed to total 900 world units measured along actual object contour, ending early at true boundary; rule approved, runtime not implemented here",
+      "status": "user-approved"
     }
-  ]
+  ],
+  "contourCoverageHandoff": {
+    "status": "approved-to-implement",
+    "totalArcLengthWorld": 900,
+    "distanceMetric": "actual-contour-arc-length",
+    "earlyStop": "true-contour-end-or-gap",
+    "cornerBehavior": "continue",
+    "allocationAssumption": "450 each direction from impact; no transfer between directions",
+    "closedContourAssumption": "union without overlap; stop when covered once",
+    "runtimeImplementedHere": false
+  }
 }
