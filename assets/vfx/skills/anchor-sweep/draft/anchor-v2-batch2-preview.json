@@ -1,7 +1,7 @@
 {
   "date": "2026-09-29",
-  "status": "implemented-awaiting-review",
-  "authorizedForCoreIntegration": false,
+  "status": "user-approved",
+  "authorizedForCoreIntegration": true,
   "confirmedRadiusWorld": 1428,
   "radiusConfirmation": "Latest user confirmation relayed by VFX core; supersedes1314.1430 is optional only.",
   "optionalRadiusWorld": 1430,
@@ -156,8 +156,9 @@
     ]
   },
   "pending": [
-    "user visual approval",
-    "formal manifest packaging and integration authorization",
-    "core runtime visibility and final radius acceptance"
-  ]
+    "core runtime action integration and visual acceptance"
+  ],
+  "approvalDate": "2026-09-29",
+  "authorization": "已授权交给核心接入",
+  "runtimeAcceptance": "pending"
 }

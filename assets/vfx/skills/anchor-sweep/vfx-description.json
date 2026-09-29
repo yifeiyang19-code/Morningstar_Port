@@ -70,10 +70,13 @@
   },
   "v2Batch2": {
     "date": "2026-09-29",
-    "status": "implemented-awaiting-review",
+    "status": "user-approved",
     "confirmedRadiusWorld": 1428,
     "optionalRadiusWorld": 1430,
     "previewSpec": "draft/anchor-v2-batch2-preview.json",
-    "authorizedForCoreIntegration": false
+    "authorizedForCoreIntegration": true,
+    "approvalDate": "2026-09-29",
+    "authorization": "已授权交给核心接入",
+    "runtimeAcceptance": "pending"
   }
 }
