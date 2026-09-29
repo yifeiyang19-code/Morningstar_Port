@@ -52,7 +52,7 @@ def angle(a,b):return math.degrees(math.atan2(b[1]-a[1],b[0]-a[0]))
 ink=(34,42,92,255);steel=(55,68,110,255)
 feet={'left':((24,62),(22,70),(20,81),-1),'right':((41,62),(47,70),(43,81),1)}
 frames=[];checks=[]
-for label,sink,armangle,recoil in [('lower',4,0,0),('raise',2,90,0),('fire',4,90,-2)]:
+def render_pose(label,sink,armangle,recoil):
  c=Image.new('RGBA',(128,128)); joints=[]
  for side,(hip,knee,ankle,sign) in feet.items():
   hp=(hip[0]+recoil,hip[1]+sink);l1=math.dist(hip,knee);l2=math.dist(knee,ankle);kn=ik(hp,ankle,l1,l2,sign)
@@ -69,10 +69,10 @@ for label,sink,armangle,recoil in [('lower',4,0,0),('raise',2,90,0),('fire',4,90
  d.rectangle((43+recoil,63+sink,47+recoil,72+sink),fill=steel)
  if armangle:
   # Pre-baked cardinal weapon version: exact 90 degree orientation, no interpolated giant swing.
-  paste(c,rot(parts['right_upper_arm'],35,(28,50)),recoil+2,sink-1)
-  paste(c,rot(parts['weapon'],90,(40,52)),recoil-1,sink-7)
+  paste(c,rot(parts['right_upper_arm'],35*armangle/90,(28,50)),recoil+2*armangle/90,sink-armangle/90)
+  paste(c,rot(parts['weapon'],armangle,(40,52)),recoil-armangle/90,sink-7*armangle/90)
   # Two collar halves translated outward expose the existing emitter aperture; no scaling.
-  if label=='fire':
+  if label in ('fire','recoil'):
    # aperture lips reuse the weapon's source metal strips
    lip=src.crop((57,46,60,54)).transpose(Image.Transpose.ROTATE_90)
    c.alpha_composite(lip,(49+recoil,31+sink));c.alpha_composite(lip,(62+recoil,31+sink))
@@ -87,10 +87,38 @@ for label,sink,armangle,recoil in [('lower',4,0,0),('raise',2,90,0),('fire',4,90
  for side in feet:
   mask=parts[side+'_foot'].getchannel('A'); original=src.crop((0,85,96,96)); pose=c.crop((16,101,112,112))
   assert pose.tobytes()==original.tobytes()
- c.save(O/f'{label}.png');frames.append(c);checks.append({'pose':label,'joints':joints,'opaqueBounds':c.getbbox()})
+ return c,{'pose':label,'joints':joints,'opaqueBounds':c.getbbox()}
+for label,sink,armangle,recoil in [('lower',4,0,0),('raise',2,90,0),('fire',4,90,-2)]:
+ c,check=render_pose(label,sink,armangle,recoil);c.save(O/f'{label}.png');frames.append(c);checks.append(check)
 sheet=Image.new('RGBA',(384,128))
 for i,f in enumerate(frames):sheet.alpha_composite(f,(128*i,0))
 sheet.save(O/'keyposes.png')
 kit={'source':'assets/images/boss/blue_idle.png frame 0','neutralDifferentPixels':0,'palette':palette,'parts':list(parts),'pivotAndLimits':{'head':[[39,43],[-8,8]],'torso':[[33,62],[-8,8]],'right_upper_arm':[[28,50],[-20,95]],'weapon':[[40,52],[0,90]],'left_arm':[[20,49],[-20,35]],'thruster':[[18,39],[0,0]],'left_thigh':[[24,62],[-45,45]],'left_shin':[[22,70],[-45,45]],'left_foot':[[20,81],[0,0]],'right_thigh':[[41,62],[-45,45]],'right_shin':[[47,70],[-45,45]],'right_foot':[[43,81],[0,0]]},'checks':checks,'method':'Original pixels / disjoint neutral reconstruction / Scale2x x3 RotSprite / locked palette / fixed feet / two-link IK'}
 (O/'rig/kit.json').write_text(json.dumps(kit,indent=2),encoding='utf-8')
 print('PASS neutral difference 0; three poses; palette; sole pixels; mathematical joint lengths; ground clearance')
+
+# Eight authored cels, with locked key poses preserved byte-for-byte.
+specs=[('lower',4,0,0),('lift',4,30,0),('swing',3,70,0),('raise',2,90,0),('fire',4,90,-2),('recoil',3,90,-1),('return',3,45,0)]
+animation=[];animationChecks=[]
+for label,sink,a,recoil in specs:
+ im,check=render_pose(label,sink,a,recoil);animation.append(im);animationChecks.append(check)
+animation.append(base)
+for index,name in [(0,'lower'),(3,'raise'),(4,'fire')]:assert animation[index].tobytes()==Image.open(O/(name+'.png')).tobytes()
+atlas=Image.new('RGBA',(1024,128))
+for i,im in enumerate(animation):atlas.alpha_composite(im,(i*128,0))
+atlas.save(O/'call-frames.png')
+# One fast swing cel carries a separate 2-sample original-weapon arc, never a runtime line.
+smear=Image.new('RGBA',(128,128))
+for a in [45,58]:
+ part=rot(parts['weapon'],a,(40,52));paste(smear,part,-a/90,3-7*a/90)
+smear.save(O/'arm-smear.png')
+(O/'animation-checks.json').write_text(json.dumps({'frames':8,'approvedKeysUnchanged':True,'checks':animationChecks,'groundY':112,'originalPaletteOnly':True},indent=2),encoding='utf-8')
+# Reuse existing pixel VFX, only reorient / recolor offline into the confirmed purple-white palette.
+colors=[tuple(bytes.fromhex(c)) for c in ['211b36','45305f','754a99','ad75cf','ddacf4','fff4ff']]
+muzzle=Image.open(R/'assets/vfx/muzzle.png').convert('RGBA'); muzzleSheet=Image.new('RGBA',(80*6,80))
+for i in range(6):
+ cel=muzzle.crop((i*72,0,(i+1)*72,40)).transpose(Image.Transpose.ROTATE_90)
+ cel.putdata([(*colors[min(5,int((.2126*r+.7152*g+.0722*b)/256*6))],a) if a else (0,0,0,0) for r,g,b,a in cel.get_flattened_data()])
+ muzzleSheet.alpha_composite(cel,(i*80+20,4))
+muzzleSheet.save(O/'signal-muzzle.png')
+print('PASS 8 animation cels, approved keys preserved, fixed feet, palette, joint lengths and ground')

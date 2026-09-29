@@ -64,3 +64,6 @@
 
 ## 2026-09-29 飞弹爆炸透明度：用户暂时通过
 - 范围仅本轮爆炸不透明度与重叠淡化：主体基础 alpha 0.95、火球 0.90，重叠总预算 1.80、玩家附近 1.25。烟雾仍保持较淡。用户原话“这部分暂时通过”，不等于完整技能或新机体动作通过。证据：`artifacts/vfx/missile-opacity-impact.png`；规则记录在 `docs/vfx-plan.md`。
+
+## 2026-09-29 清道夫三姿势用户已通过
+用户回复“姿势确认”。确认压低、举臂、发射三张原像素关键姿势；证据 `artifacts/vfx/scavenger/keyposes-live.png`，规则记录在 vfx-plan。按既定分工未改 AGENTS/design-spec。后续动作与特效仍待验收。
