@@ -2,6 +2,15 @@
 
 > 从 AGENTS.md 移出的详细进度、验收证据和一次性确认（2026-09-28 起）。执行者不需要每轮读取；需要查历史证据时再看。
 
+## 2026-09-29
+
+### B1/B2累计判定与清道夫可读性（已实现待验收）
+- 用户反馈战斗运行正常但整体仍未达标。本轮只改A/B判定和清道夫，狂暴地图封锁保留。A/B由6轮改3次累计成功（次数试调）；失败不扣，E退出 / 超距暂停保留，Space / Q先退出再真实躲避，回设备E继续；B完成后的新校准从0开始。A/D在操作时仍专用于判定，设备常驻退出提示。
+- 清道夫复用现有像素弹体 / 电流帧，呼叫400ms、连续1200ms升空移向锁定上空、2400ms释放后800ms下降；橙红真实电面范围和倒计时高于B1暗幕。修正Boss朝向与信号弹出口一致；伤害150+50/秒×6秒、锁点、地形拦截与已释放中断规则不变。
+- 判定单测及真实按键专项PASS：A/B各3次、错键保留、E退出实际走开返回、Space真实跳起、Q退出保留。证据`artifacts/acceptance/2026-09-29T17-53-46-677Z/`；[设备进度截图](boss-scavenger/dial-progress.png)。
+- 清道夫专项与原14项规则检查PASS；实机`artifacts/acceptance/scavenger-cues/2026-09-29T17-56-38-645Z/`验证预警无伤、各阶段可见、B1黑暗预警、真实D+Space逃离与电面6秒消退。单招fixture关闭其他自动技能，不代表自然调度或整体生存平衡；未改生命和游戏时钟。[升空](boss-scavenger/ascent.png) / [下落](boss-scavenger/falling.png) / [B1暗场预警](boss-scavenger/dark-warning.png)。早期绿辉光信号弹已弃用，复核朝向修正后重跑。
+- 同步main后完整`node tools/acceptance.cjs` PASS：31个路线节点、三次累计A/B、错键保留、退出走开返回、电源、格挡、吊箱、重启；证据`artifacts/acceptance/2026-09-29T17-57-06-286Z/`。
+
 ## 2026-09-28
 
 ### Boss 体验返修：体型、追击与主动出招
@@ -67,3 +76,8 @@
 
 ## 2026-09-29 清道夫三姿势用户已通过
 用户回复“姿势确认”。确认压低、举臂、发射三张原像素关键姿势；证据 `artifacts/vfx/scavenger/keyposes-live.png`，规则记录在 vfx-plan。按既定分工未改 AGENTS/design-spec。后续动作与特效仍待验收。
+### 2026-09-29 清道夫更新交接（已实现待验收）
+- 按主目录 tmp/handoff/scavenger-vfx-brief.md 更新逻辑：呼叫400ms→垂直紫色信号500ms→寻找300ms→锁定1300ms（最低1000ms）→坠落450ms；寻找不占最低锁定预警，按交接推荐口径先实现，待用户确认。此时序替代上一轮2400/800ms试配。
+- 提供完整特效事件、独立位置/表面快照、移动表面范围及销毁/结束清理，外部渲染器接管时关闭旧提示。伤害150+24×12.5、6秒电面、Dash免伤保持。动态学习尚未实现，默认宽690；完整美术和三张抬臂关键姿势仍归boss-vfx。
+- check_scavenger_cue.mjs、check_full_port_skills.mjs PASS。专项实机 artifacts/acceptance/scavenger-cues/2026-09-29T18-40-50-447Z 全部PASS：实测锁定1316.5ms、坠落466.2ms；真实D寻找跟随/锁定固定，双击D免伤，B1跑跳逃离保持2000HP，电面6015.9ms结束。初始定位/强制单技能是fixture，不代表自然调度或视觉通过。[锁定实机](boss-scavenger/handoff-locked.png)。
+- merge main 后 node tools/acceptance.cjs 全部PASS，证据 artifacts/acceptance/2026-09-29T18-42-20-378Z；31个路线节点、G电源、格挡、A/B判定、吊爪、重启覆盖。源码与专项记录哈希核对一致。
