@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "rule": "Locked aim rotates both warning and exact semicircle hit test; old behind-Boss route no longer guaranteed.",
+  "dodge": [
+    {
+      "distance": 300,
+      "warning": 1600,
+      "escaped": true,
+      "xAtRelease": 14787.34925090909,
+      "bossX": 15300
+    },
+    {
+      "distance": 600,
+      "warning": 1600,
+      "escaped": true,
+      "xAtRelease": 15043.333333333281,
+      "bossX": 15300
+    },
+    {
+      "distance": 900,
+      "warning": 1600,
+      "escaped": false,
+      "xAtRelease": 15343.333333333281,
+      "bossX": 15300
+    }
+  ],
+  "steps": [
+    {
+      "name": "dash-300-1600ms",
+      "status": "PASS"
+    },
+    {
+      "name": "dash-600-1600ms",
+      "status": "PASS"
+    },
+    {
+      "name": "dash-900-1600ms",
+      "status": "PASS"
+    },
+    {
+      "name": "inside-direct-hit",
+      "status": "PASS"
+    },
+    {
+      "name": "real-double-jump-high-hit",
+      "status": "PASS"
+    },
+    {
+      "name": "real-D-radius-escape",
+      "status": "PASS"
+    },
+    {
+      "name": "dock-cargo-all-launch",
+      "status": "PASS"
+    },
+    {
+      "name": "sixteen-cargo-FPS-and-collision-cap",
+      "status": "PASS"
+    },
+    {
+      "name": "real-F-guard-break",
+      "status": "PASS"
+    }
+  ],
+  "evidence": "artifacts/acceptance/boss-anchor/2026-09-29T23-43-30-546Z"
+}
