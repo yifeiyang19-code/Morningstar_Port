@@ -16,7 +16,7 @@ function playwright() {
 }
 const out = path.join(root, 'artifacts/acceptance/scavenger-cues', new Date().toISOString().replace(/[:.]/g, '-'));
 fs.mkdirSync(out, {recursive:true});
-const report = {status:'FAIL', started:new Date().toISOString(), steps:[], errors:[], console:[], scope:'Explicit B1/B2 arena and single skill fixture (other automatic casts disabled). Real D/Space avoidance; no damage or clock override. Screenshots verify cue stages, not full-map traversal or AI balance.'};
+const report = {status:'FAIL', started:new Date().toISOString(), steps:[], errors:[], console:[], scope:'Explicit B1/B2 arena and single skill fixture (other automatic casts disabled). Real D/Space avoidance and real double-tap Dash; search tracking versus locked landing and scene-event handoff; no damage or clock override. Screenshots verify cue stages, not full-map traversal or AI balance.'};
 const sources=new Map();
 function snapshot(dir) { for(const item of fs.readdirSync(dir,{withFileTypes:true})) {const p=path.join(dir,item.name);if(item.isDirectory())snapshot(p);else if(/\.(js|json)$/.test(p))sources.set(p,fs.readFileSync(p));} }
 snapshot(path.join(root,'src'));sources.set(path.join(root,'index.html'),fs.readFileSync(path.join(root,'index.html')));
@@ -37,7 +37,7 @@ async function step(name, action) {
   assert.deepEqual(report.errors, [], 'Browser errors / failed resources');
   const state=await read();
   await page.screenshot({path:path.join(out, `${String(report.steps.length+1).padStart(2,'0')}-${name}.png`)});
-  report.steps.push({name,status:'PASS',ms:Date.now()-start,state}); write(); console.log('PASS '+name); }catch(error){report.steps.push({name,status:'FAIL',failure:error.stack||String(error)});report.failedStep??=name;await page.screenshot({path:path.join(out,'FAIL-'+name+'.png')});write();console.error('FAIL '+name+': '+error.message);}
+  report.steps.push({name,status:'PASS',ms:Date.now()-start,state}); write(); console.log('PASS '+name); }catch(error){await page.keyboard.up('d');report.steps.push({name,status:'FAIL',failure:error.stack||String(error)});report.failedStep??=name;await page.screenshot({path:path.join(out,'FAIL-'+name+'.png')});write();console.error('FAIL '+name+': '+error.message);}
 }
 (async()=>{
  try {
@@ -81,41 +81,67 @@ window.__acceptance = {
   async function fixture(feet) {
    await page.goto(`http://127.0.0.1:${server.address().port}/?scene=rework&combatLog=1`);
    await wait(()=>window.__acceptance?.read().ready,null,60000);
-   await page.evaluate(feet=>{const s=window.__acceptance.scene();s.place(s.player,6500,feet);s.place(s.boss,5950,feet);s.encounter.nextAttack=Infinity;s.encounter.pressure.selectAttack=()=>false;},feet);
+   await page.evaluate(feet=>{const s=window.__acceptance.scene();s.place(s.player,6500,feet);s.place(s.boss,5950,feet);s.encounter.nextAttack=Infinity;s.encounter.pressure.selectAttack=()=>false;window.__scavengerEvents=[];window.__dashHealth=[];s.events.on('postupdate',()=>{if(s.playerController.directionalDash.isDashing)window.__dashHealth.push({at:s.encounter.clock,hp:s.encounter.hp});});s.events.on('scavenger-vfx',data=>window.__scavengerEvents.push(JSON.parse(JSON.stringify(data))));},feet);
    await frames(5);await page.locator('[data-combat]').click();
    assert.equal(await page.evaluate(()=>window.__acceptance.scene().encounter.pressure.skills.start('scavenger')),true);
   }
   async function age(ms){await wait(ms=>{const s=window.__acceptance.scene(),a=s.encounter.pressure.skills.action;return a&&s.encounter.clock-a.at>=ms;},ms);}
   async function capture(name){await page.screenshot({path:path.join(out,name+'.png')});}
-  await step('B2-call-ascent-fall-impact',async()=>{
+  const vfx=()=>page.evaluate(()=>window.__scavengerEvents);
+  const action=()=>page.evaluate(()=>{const a=window.__acceptance.scene().encounter.pressure.skills.action;return a?{playerX:window.__acceptance.scene().player.body.center.x,x:a.x,y:a.y,at:a.at,phase:a.phase,stage:a.stage,lockedAt:a.lockedAt,lockMs:a.lockMs,releasedAt:a.releasedAt}:null;});
+  await step('B2-handoff-order-lock-duration-fall-and-real-dash',async()=>{
    await fixture(7808);const initialHp=(await read()).hp;
    await age(100);await capture('01-call');
-   await age(900);await capture('02-ascent');
-   await age(2050);await capture('03-locked-warning');
+   await age(550);await capture('02-signal');
+   await wait(()=>window.__acceptance.scene().encounter.pressure.skills.action?.phase==='locked');
+   const locked=await action();assert.equal(locked.lockMs,1300,'Unlearned default locks for 1300ms');await capture('03-locked-warning');
    assert((await read()).hp>=initialHp,'Warning cannot cause damage');
    await wait(()=>window.__acceptance.scene().encounter.pressure.skills.action?.stage==='falling');
-   await frames(10);await capture('04-falling');
-   await wait(()=>window.__acceptance.scene().encounter.pressure.skills.fields.length>0);
-   await capture('05-impact-field');
-   report.stationary=await page.evaluate(()=>{const s=window.__acceptance.scene();return {hp:s.encounter.hp,events:s.encounter.audit,fields:s.encounter.pressure.skills.fields.map(f=>({until:f.until,x:f.x}))};});
-   assert(report.stationary.events.some(e=>e.kind==='scavenger-impact'));
+   const falling=await action();assert(falling.releasedAt-locked.lockedAt>=1300,'Full locked warning must finish before falling');
+   assert((await read()).hp>=initialHp,'Falling start cannot cause damage');await capture('04-falling');
+   await wait(()=>window.__acceptance.scene().encounter.pressure.skills.fields.length>0);await capture('05-impact-field');
+   const impact=await page.evaluate(()=>window.__acceptance.scene().encounter.audit.find(e=>e.kind==='scavenger-impact'));
+   assert(impact.at-falling.releasedAt>=450,'Full 450ms fall precedes impact');
+   assert(impact.at-falling.releasedAt<550,'Fall timing must not drift to the old 800ms');
+   assert((await read()).hp<initialHp,'Stationary player actually receives impact damage');
+   // A real double-tap D crosses the live field. Damage and HP remain unmodified.
+   await tap('d');const dashBefore=await read();await page.keyboard.down('d');
+   await wait(()=>window.__scavengerEvents.some(e=>e.type==='player-dash'),null,3000);
+   await frames(12);await page.keyboard.up('d');const dashAfter=await read();
+   const dashHealth=await page.evaluate(()=>window.__dashHealth);assert(dashHealth.length>=2,'Observed actual Dash frames');for(let i=1;i<dashHealth.length;i++)assert(dashHealth[i].hp>=dashHealth[i-1].hp,'Live Dash frames cannot lose HP');
+   report.stationary={locked,falling,impact,dashBefore,dashAfter,dashHealth,vfx:await vfx()};
   });
-  await step('B1-darkness-warning-and-real-escape',async()=>{
+  await step('B1-darkness-search-follows-lock-stops-and-real-escape',async()=>{
    await fixture(7040);const before=await read();
-   await age(900);await capture('06-B1-dark-warning');
-   await page.keyboard.down('d');await tap('Space');
-   await wait(x=>window.__acceptance.read().x>x+600,before.x,7000);
+   await age(800);await page.keyboard.down('d');
+   await wait(()=>window.__acceptance.scene().encounter.pressure.skills.action?.phase==='search');
+   const search=await action();await wait(()=>window.__acceptance.scene().encounter.pressure.skills.action?.phase==='locked');
+   const locked=await action();assert(locked.x>before.x+100,'Real D movement carries the searching landing point away from the initial target');assert(Math.abs(locked.x-locked.playerX)<30,'Search settles onto the current player position, not the original position');
+   await capture('06-B1-dark-locked-warning');
+   await frames(12);const afterLock=await action();assert.equal(afterLock.x,locked.x,'Locked landing must not chase subsequent movement');
+   assert((await read()).x>locked.x+30,'Player really moved after lock');
+   await tap('Space');await wait(x=>window.__acceptance.read().x>x+650,locked.x,7000);
    await page.keyboard.up('d');await capture('07-real-key-escape');
    await wait(()=>window.__acceptance.scene().encounter.audit.some(r=>r.kind==='scavenger-impact'));
-   const impactClock=(await read()).clock;
-   await wait(at=>window.__acceptance.read().clock>=at+6500,impactClock,15000);
-   report.escape=await read();
-   assert(report.escape.hp>=before.hp,'Real movement avoids the locked impact and electric field');
+   const impact=await page.evaluate(()=>window.__acceptance.scene().encounter.audit.find(r=>r.kind==='scavenger-impact'));
+   await wait(at=>window.__acceptance.read().clock>=at+6100,impact.at,15000);
+   report.escape={state:await read(),search,locked,afterLock,impact,vfx:await vfx()};
+   assert(report.escape.state.hp>=before.hp,'Real movement avoids locked impact and electric field');
    assert.equal(await page.evaluate(()=>window.__acceptance.scene().encounter.pressure.skills.fields.length),0,'Electric surface ends after six seconds');
+  });
+  await step('scene-vfx-payload-and-expiry-contract',async()=>{
+   const events=report.escape.vfx;
+   const required=['call','launch','search-start','lock','fall','impact','field-start','field-end'];let previous=-Infinity;
+   for(const type of required){const e=events.find(e=>e.type===type);assert(e,'Missing VFX event '+type);assert(e.at>=previous,'VFX order '+type);previous=e.at;assert(e.castId);assert(Number.isFinite(e.x)&&Number.isFinite(e.y),'Finite landing '+type);}
+   const locked=events.find(e=>e.type==='lock'),end=events.find(e=>e.type==='field-end'),start=events.find(e=>e.type==='field-start');
+   assert(events.some(e=>e.type==='search-update')&&events.some(e=>e.type==='field-update'),'Per-frame search and field handoff');assert.equal(locked.width,690,'Default strength .3 gives 690px surface');
+   assert(locked.surface&&locked.span,'Lock exports surface and complete field extent');assert(locked.span.right>locked.span.left);
+   assert(end.at-start.at>=6000&&end.at-start.at<6100,'Six-second expiry reflected in event contract');assert.equal(end.reason,'expired');
+   assert(report.stationary.vfx.some(e=>e.type==='player-dash'),'Actual Dash emits VFX cue');
+   report.contract={required,fieldDuration:end.at-start.at,lockSpan:locked.span};
   });
   if(report.steps.some(s=>s.status!=='PASS'))throw new Error('One or more cue checks failed');
   report.status='PASS';console.log('PASS scavenger cue acceptance');
  }catch(error){report.failedStep??=current;report.failure=error.stack||String(error);process.exitCode=1;console.error('FAIL '+current+': '+error.message);if(page)try{await page.screenshot({path:path.join(out,'FAIL.png')});}catch{}}
  finally{if(context)try{await context.tracing.stop({path:path.join(out,'trace.zip')});}catch{}if(browser)await browser.close();if(server)await new Promise(resolve=>server.close(resolve));report.finished=new Date().toISOString();write();console.log('Evidence: '+out);}
 })();
-
