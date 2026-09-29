@@ -54,4 +54,4 @@ Boss 主动出招专项：`node tools/acceptance_aggression.cjs`。默认12分�
 可选 `encounter.learning.scavengerProfile()` 返回有限 strength / lockMs；每次施放只采样一次，限制s=0–1、长度600–900、锁定1000–1300ms。当前无该正式学习接口，默认s=.3、长度690、锁定1300ms；不声称已实现动态学习。完整天空响应、阴影、电柱、电流铺展及新抬臂动作由boss-vfx接入，目前保留可用的旧素材提示。
 
 锚链A4专项：`node tools/acceptance_anchor_guard.cjs`。明确初始位置与单技能fixture，真实F打开格挡窗口后命中，断言200伤害、650/-420速度、400ms内A/D/Space/Q/F无效、600ms后F恢复，以及学习失败恰一次。输出 `artifacts/acceptance/boss-anchor-guard/<UTC时间>/`（截图/result.json/trace.zip）。不代表A1–A3低位横扫/批量飞箱或破盾美术已完成。
-破防特效订阅 `scene.events.on('anchor-guard-break', data => ...)`，数据含castId、x/y、direction、amount、vx/vy、lockMs、parryLockMs。核心负责伤害和操作锁，特效不应重复结算。当前保留既有受击动作与HUD文字；破盾、断裂声、尘迹/落地尘由boss-vfx制作。
+破防特效订阅 `scene.events.on('anchor-guard-break', data => ...)`，数据含castId、x/y、direction、amount、vx/vy、lockMs、parryLockMs。核心负责伤害和操作锁，特效不应重复结算。已安装独立AnchorGuardBreakVfx；运行 `node tools/acceptance_anchor_guard.cjs --vfx` 额外验证六帧盾碎存在、音效调用、实际落地一次、普通受击零触发、M暂停寿命与R清理，并输出盾碎/落地截图。音效加载和调用断言不替代人工听感验收。

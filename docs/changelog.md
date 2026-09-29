@@ -81,3 +81,8 @@
 - 记录anchor-guard-break与学习记忆parry-failure:anchorSweep各一次；发出专用特效事件。未实施A1–A3与B部分美术，已交接boss-vfx；现有刀光/扇区仍待重置，不冒充完整锚链验收。
 - check_full_port_anchor_sweep.mjs（21项）、check_full_port_learning.mjs、check_full_port_skills.mjs PASS；专项真实F、A/D/Space/Q输入与恢复测试PASS：artifacts/acceptance/boss-anchor-guard/2026-09-29T18-51-19-518Z。实测200伤害、650/-420、400/600ms、失败恰一次。[实机](boss-anchor/guard-break.png)。
 - 同步main后基础acceptance全部PASS（artifacts/acceptance/2026-09-29T18-52-10-836Z）；补齐机关层操作锁后专项复跑PASS（boss-anchor-guard/2026-09-29T18-54-46-040Z），保留截图更新为此轮。基础验收快照之后仅清理设施文件尾部空行，逻辑无变化。
+
+### 2026-09-29 破防特效联调（已实现待验收）
+- 独立取入boss-vfx的7cb333d素材包（本分支1a49f8b），正式FullPortScene预加载并订阅anchor-guard-break；未合入其他未完成特效。盾碎六帧/破裂声/空中尘迹/实际落地尘，不改200伤害、650/-420或400/600ms锁。
+- `node tools/check_anchor_guard_break_vfx.mjs` PASS；`node tools/acceptance_anchor_guard.cjs --vfx` 最终PASS（artifacts/acceptance/boss-anchor-guard/2026-09-29T19-11-13-586Z）：真实F破防、音画各一次、实际落地一次、普通命中零触发、M冻结寿命、R清理。音效加载与调用已验证，金属断裂听感仍待用户；旧巨大刀光尚在，完整锚链重置不属于本轮。
+- 同步main后基础acceptance全部PASS：artifacts/acceptance/2026-09-29T19-06-55-596Z。补截图时一次错过短暂落地动画帧导致超时，失败证据19-10-04-839Z保留；改用postrender捕获指定动画阶段后复跑通过，未改玩法或删除断言。[盾碎](boss-anchor/guard-break-shield.png)、[落地尘](boss-anchor/guard-break-landing.png)。素材来源见assets/vfx/anchor-guard-break/README.md；视觉效果未标为用户通过。
