@@ -228,6 +228,31 @@
       "layerRole": "body",
       "stretch": "none",
       "palette": "palettes/effect.png"
+    },
+    {
+      "id": "surface-slope-loop",
+      "file": "draft/surface-slope-loop-sheet.png",
+      "frameWidth": 192,
+      "frameHeight": 192,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 20,
+        "y": 150
+      },
+      "mirrorX": true,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/effect.png"
     }
   ],
   "animations": [
@@ -436,6 +461,33 @@
     {
       "id": "surface-wall-loop",
       "sheet": "surface-wall-loop",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        100,
+        80,
+        60,
+        60,
+        100,
+        80,
+        60,
+        100
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "surface-slope-loop",
+      "sheet": "surface-slope-loop",
       "frames": [
         0,
         1,
@@ -1205,6 +1257,96 @@
         "sockets": {},
         "contacts": []
       }
+    ],
+    "surface-slope-loop": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 13,
+          "y": 53,
+          "width": 167,
+          "height": 104
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 13,
+          "y": 53,
+          "width": 167,
+          "height": 104
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 13,
+          "y": 53,
+          "width": 167,
+          "height": 104
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 13,
+          "y": 53,
+          "width": 167,
+          "height": 104
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 13,
+          "y": 43,
+          "width": 167,
+          "height": 114
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 13,
+          "y": 53,
+          "width": 167,
+          "height": 104
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 13,
+          "y": 53,
+          "width": 167,
+          "height": 104
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 13,
+          "y": 53,
+          "width": 167,
+          "height": 104
+        },
+        "sockets": {},
+        "contacts": []
+      }
     ]
   },
   "audio": [],
@@ -1298,6 +1440,16 @@
       "license": "AI output based on approved project VFX reference",
       "changes": "Built-in imagegen reference edit into vertical wall loop; uniform pixel resize, same seven-color palette, fixed wall spine alignment, source-pixel seam cleanup. Wider transparent frame retains outward fragments.",
       "reference": "source/surface-flat-loop-active-source.png"
+    },
+    {
+      "files": [
+        "draft/surface-slope-loop-sheet.png"
+      ],
+      "classification": "modified",
+      "origin": "source/surface-slope-loop-source.png",
+      "license": "AI output based on approved project VFX reference",
+      "changes": "Built-in imagegen edit into prepainted approximate 31-degree slope direction; uniform offline downsample, existing seven-color palette, binary alpha. No runtime rotation or stretching.",
+      "reference": "source/surface-flat-loop-active-source.png; FullPortLayout B2 to B1 rise/run 768/1280 for angle target"
     }
   ],
   "approvals": [
@@ -1319,6 +1471,11 @@
     {
       "date": "2026-09-29",
       "scope": "Flat electric surface loop in 30307d3: traveling pulse, raised arc, fork snap, falling fragments and staggered rhythm; visual direction approval, not gameplay integration",
+      "status": "user-approved"
+    },
+    {
+      "date": "2026-09-29",
+      "scope": "Wall electric loop in 8ba53c4: climbing pulse, outward arc/fork/fragments and mirrored wall directions; visual direction approval only, not gameplay integration",
       "status": "user-approved"
     }
   ]
