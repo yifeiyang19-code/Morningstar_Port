@@ -2710,6 +2710,11 @@
       "date": "2026-09-29",
       "scope": "Contour detail in 042e2e0: four convex 90-degree corner loops and four directional endcap loops, eight frames each; visual connections and inward endpoint finish approved. Runtime integration, short-edge/reveal clipping, concave and sloped corners are outside this approval.",
       "status": "user-approved"
+    },
+    {
+      "date": "2026-09-29",
+      "scope": "Lightning scorch direction in 750b153: local cold charcoal branching residue attached to the struck surface, with fade-out as shown on blue and red metal. Visual direction approved; four-second preview is not a confirmed runtime lifetime, and gameplay integration remains pending.",
+      "status": "user-approved"
     }
   ]
 }
