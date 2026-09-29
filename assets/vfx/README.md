@@ -1,8 +1,8 @@
-# Missile VFX — first slice, awaiting visual acceptance
+# Missile VFX — fan revision, awaiting visual acceptance
 
 API: `scene.vfx.play(name, params)`; names: `missile.charge`, `missile.launch`, `missile.flight`, `missile.impact`, `missile.cancel`.
 
-The FullPortArsenal hooks only forward cast identity, visual pose and projectile position; collision, steering, damage and terrain destruction remain in the skill code. Current main still renders the old Boss size. Effects target the confirmed 400-world-unit Boss, with a measured 645.8-world-unit peak explosion silhouette.
+The FullPortArsenal hooks only forward cast identity, visual pose and projectile position; collision, steering, damage and terrain destruction remain in the skill code. Main was synchronized on 2026-09-29, including its 25/6 Boss size. Effects target the confirmed 400-world-unit Boss, with a measured 645.8-world-unit peak explosion silhouette.
 
 ## Sources
 | Output | Classification | Source |
@@ -40,3 +40,16 @@ Owned source PNGs used for reproducibility are under `source/`. Purchase links a
 - Evidence: [normal recording](../../artifacts/vfx/missile-distance-live.webm), [0.25x recording](../../artifacts/vfx/missile-distance-slow-025.mp4), [flight](../../artifacts/vfx/missile-distance-flight.png), [first impact/white flash](../../artifacts/vfx/missile-distance-impact.png), [overlap at 2.9s](../../artifacts/vfx/missile-distance-overlap.png), [same-frame grayscale](../../artifacts/vfx/missile-distance-overlap-gray.png), [read-only capture measurements](../../artifacts/vfx/missile-distance-data.json). The input event list contains keyboard events only; this run used the existing on-screen movement controls, so position samples document the movement.
 - Original recording is about 5.13s, slow recording about 20.5s with time-stretched game audio. No generated images substitute for gameplay evidence; no new art source was added in this pass.
 - Checks: check_boss_vfx.mjs (including overlap, player, smoke, core lifetime, full-range allocation); check_full_port_arsenal.mjs; check_full_port_skills.mjs. Both videos fully decoded without reported errors. These checks are not user acceptance.
+
+## Fan / warning revision (2026-09-29, 已实现待验收)
+The user rejected the straight-looking salvo and explicitly authorized this agent to change this skill’s actual trajectories. The previous overlap recordings remain historical evidence, not an accepted version.
+
+- Launch 16 missiles across eight interleaved directions spanning 130 degrees. Aim inclination is limited to ±20 degrees, keeping every initial direction in the facing half-plane even for vertical targets. Three launch heights use the current body size.
+- Missiles boost straight outward for 120 world units, then guide at no more than 180 degrees/second (previous prototype: 90). Within 500 units they lock only once within 15 degrees of the target bearing. Damage 60, per-cast cap 480, speed 920, range 2200, 80ms emission cadence, terrain collision and parry behavior retained.
+- A full 1400ms windup precedes the first missile. Existing pixel missile frames, tinted orange-red, preview the eight launch directions; an orange-red countdown above Boss states the impending dispersed homing salvo. No straight laser warning remains in the VFX presentation. No new raster artwork, purchases, or generated art were used.
+- Source classifications: direction previews = 改造 (runtime tint of existing four-frame pixel missile atlases); countdown = 新做 (text UI); charge / muzzle / flight / impacts retain the sources listed above.
+- Final live capture: Cargo start, normal left/right movement toggles and jump controls, natural skill selection, no forced attack or combat teleport. 1920x1080, combat zoom 0.48, enlarged Boss. 16 shots / 16 impacts, peak 97 visual objects, 3 shared accents; separation grew from 246.47 to 1158.18, longest observed flight 1293.91 world units.
+- Evidence: [normal](../../artifacts/vfx/missile-fan-live.webm), [0.25x](../../artifacts/vfx/missile-fan-slow-025.mp4), [warning](../../artifacts/vfx/missile-fan-warning.png), [fan flight](../../artifacts/vfx/missile-fan-flight.png), [warning grayscale](../../artifacts/vfx/missile-fan-warning-gray.png), [flight grayscale](../../artifacts/vfx/missile-fan-flight-gray.png), [trajectory samples and held controls](../../artifacts/vfx/missile-fan-data.json). Both videos fully decoded without errors.
+- Checks cover the entire warning before emission, eight initial angles / both facings, targets above and below, outward boost before steering, close-target guidance before locking, terrain blocking, damage caps, parry, offscreen retirement, warning lifecycle and existing VFX budgets. FullPortSkills regression also passed.
+- Documentation handoff: design-spec 4.1 should specify the user-requested forward fan followed by homing and clear prelaunch warning. This agent did not rewrite design-spec / AGENTS / implementation-gaps; their only changes came from merging main. Numeric trajectory settings remain prototype values, not user-approved standards.
+- Remaining full-skill gaps still apply: original gun/attack animation has no new launcher/hatch rig; orange impact body is subtle under the earlier readability limits; scorch/local surface reaction needs impact reason and surface data. This revision is not user-approved, merged to main, or pushed.

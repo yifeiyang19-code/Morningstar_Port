@@ -1,3 +1,4 @@
+import MissileWarning from './MissileWarning.js';
 import installVfxCapture from './VfxCapture.js';
 /** Visual-only missile presentation. Collision and damage stay with FullPortArsenal. */
 export const VFX_SCALE=25/12;
@@ -36,8 +37,8 @@ export default class BossVfx {
   if(name==='missile.charge'){
    this.charge={castId,action:p.action,arsenal:p.arsenal,at:this.now};
    this.arsenal=p.arsenal;
-   this.warning=this.s.add.image(x,y,'vfx-white').setOrigin(0,.5).setTint(0xff491f).setDisplaySize(1500,6).setDepth(700);
-   this.charge.fx=this.spawn('charge',x,y,{castId,depth:445,life:1100,add:true});
+   this.warning?.destroy();this.warning=new MissileWarning(this.s,p.action);
+   this.charge.fx=this.spawn('charge',x,y,{castId,depth:445,life:p.action.warningMs||1400,add:true});
   }else if(name==='missile.launch'){
    this.spawn('muzzle',x,y,{castId,depth:447,add:true});
    const m=p.missile;m.sprite.setVisible(false);
@@ -87,9 +88,9 @@ export default class BossVfx {
   if(q){
    if(q.arsenal.action!==q.action||q.action.viewStopped||q.action.fired){q.fx?.sprite.destroy();this.warning?.destroy();this.charge=null;}
    else if(q.fx?.sprite.active){const b=s.boss.body;q.fx.sprite.setPosition(b.center.x,b.center.y-18);}
-   // Preserve gameplay warning geometry, raise it above all damage art, unify its color.
+   // Suppress the legacy straight ray: it misrepresents a fan of guided missiles.
    q.arsenal.fx.clear();q.arsenal.cannon.setVisible(false);
-   if(this.warning?.active){const b=s.boss.body;this.warning.setPosition(b.center.x+Math.cos(q.action.angle)*38,b.center.y-18).setRotation(q.action.angle).setAlpha(.55+.3*Math.sin(this.now*.06));}
+   if(this.warning?.active)this.warning.update(this.now-q.at);
   }
   for(const f of this.effects){
    const age=this.now-f.at;if(!f.sprite.active)continue;if(age<0)continue;

@@ -5,7 +5,7 @@ globalThis.location={search:''};globalThis.Phaser={BlendModes:{ADD:1}};
 const sprite=()=>new Proxy({active:true,x:0,y:0,destroy(){this.active=false;}},{get(o,k){return k in o?o[k]:(...args)=>{if(k==='setZoom')o.zoom=args[0];return o.proxy;};}});
 function image(){const p=sprite();p.proxy=p;return p;}
 let paused=false;const camera={zoom:.48,width:1920,height:1080,setZoom(z){this.zoom=z;return this;}};
-const s={events:new EventEmitter(),game:{events:new EventEmitter()},add:{sprite:image,image},player:{body:{center:{x:100,y:100}}},cameras:{main:camera},uiCamera:{ignore(){}},cache:{audio:{exists:()=>false}},sys:{isActive:()=>!paused,isPaused:()=>paused,pause(){paused=true;},resume(){paused=false;}}};
+const s={events:new EventEmitter(),game:{events:new EventEmitter()},add:{sprite:image,image,text:image},player:{body:{center:{x:100,y:100}}},cameras:{main:camera},uiCamera:{ignore(){}},cache:{audio:{exists:()=>false}},sys:{isActive:()=>!paused,isPaused:()=>paused,pause(){paused=true;},resume(){paused=false;}}};
 const v=new BossVfx(s);
 for(let i=0;i<400;i++)v.spawn('dust',0,0,{castId:'budget'});
 assert.equal(v.effects.length,300);assert.equal(v.budgets.get('budget'),300);
@@ -41,3 +41,14 @@ for(let i=0;i<16;i++){
 assert.equal(flight.metrics.impacts,16);assert(flight.budgets.get('full-range')<300,'trail leaves room for all sixteen explosions');
 assert.equal(flight.effects.filter(f=>f.name==='core').length,16,'last impact not dropped by budget');flight.destroy();
 console.log('PASS readability: 16-hit overlap/player caps, separate impacts, smoke cap, 2-frame cores, full-range trails, last-impact reservation');
+
+// The warning remains visible through the whole prelaunch phase and is removed on release/cancel.
+s.boss={body:{center:{x:0,y:0},top:-160,height:325,width:100}};
+const warningVfx=new BossVfx(s),action={angle:0,dir:1,warningMs:1400,fired:0},weapon={action,fx:{clear(){}},cannon:image()};
+warningVfx.play('missile.charge',{castId:'warn',action,arsenal:weapon});
+const warning=warningVfx.warning;assert.equal(warning.sprites.length,8);assert(warning.active);
+for(let i=0;i<27;i++)warningVfx.update(0,50);assert(warning.active,'warning lasts until release');
+action.fired=1;warningVfx.update(0,16);assert(!warning.active,'remove warning on first real launch');
+warningVfx.play('missile.charge',{castId:'cancel-warning',action:{...action,fired:0},arsenal:weapon});
+const cancelled=warningVfx.warning;warningVfx.play('missile.cancel',{castId:'cancel-warning'});assert(!cancelled.active);warningVfx.destroy();
+console.log('PASS warning: eight textured directions, full windup visibility, launch and cancellation cleanup');

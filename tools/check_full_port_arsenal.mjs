@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
-import FullPortArsenal,{PHANTOM_COUNT,PHANTOM_INTERVAL,steerMissile,segmentRectFraction} from '../src/Systems/full-port/FullPortArsenal.js';
+import FullPortArsenal,{PHANTOM_COUNT,PHANTOM_INTERVAL,MISSILE_TUNING,MISSILE_FAN_DEGREES,missileLaunchPose,steerMissile,segmentRectFraction} from '../src/Systems/full-port/FullPortArsenal.js';
 
 assert.equal(PHANTOM_COUNT,6);assert.equal(PHANTOM_INTERVAL,700);
-assert.ok(Math.abs(steerMissile(0,Math.PI,.1)-Math.PI/20)<1e-9,'turn cap is 90 degrees/sec');
+assert.ok(Math.abs(steerMissile(0,Math.PI,.1)-Math.PI/10)<1e-9,'turn cap is 180 degrees/sec');
 assert.ok(steerMissile(Math.PI-.01,-Math.PI+.01,.1)>Math.PI,'takes short turn across angle wrap');
 assert.equal(segmentRectFraction(0,0,100,0,[50,-1,.1,2]),.5,'cannot tunnel through a subpixel wall');
 assert.equal(segmentRectFraction(0,0,100,0,[50,1,1,1]),null);
@@ -42,3 +42,27 @@ for(simulatedAge=0;simulatedAge<=5100;simulatedAge+=10)arsenal.updateSlaughter(a
 assert.equal(strikeTimes.length,6);assert.deepEqual(strikeTimes.slice(1).map((t,i)=>t-strikeTimes[i]),[700,700,700,700,700]);
 let cleared=null;e.damage={clearCast:id=>cleared=id};arsenal.action.castId='cleanup';arsenal.cancel('test');assert.equal(cleared,'cleanup');assert.equal(arsenal.action,null);
 console.log('PASS FullPortArsenal: production 6-slash frame replay/700 ms interval and cancelled-cast cleanup');
+
+// Production launch cadence, both facing directions, burst before guidance.
+for(const dir of [1,-1]){
+ player.center.x=dir*1500;player.center.y=0;player.left=player.center.x-17;player.right=player.center.x+17;
+ e.clock=0;arsenal.start('missiles');const a=arsenal.action;
+ arsenal.updateMissiles(a,MISSILE_TUNING.warningMs-1,.01);assert.equal(a.fired,0,'no missile before full visible warning');
+ arsenal.updateMissiles(a,MISSILE_TUNING.warningMs+15*MISSILE_TUNING.interval,.01);
+ assert.equal(a.fired,16);assert.equal(new Set(a.missiles.map(m=>m.angle.toFixed(3))).size,8,'eight alternating initial directions');
+ for(const m of a.missiles){assert(Math.cos(m.angle)*dir>0,'all launch into forward half-plane');assert(!m.locked,'outward burst cannot prematurely lock');}
+ assert(Math.max(...a.missiles.map(m=>m.angle))-Math.min(...a.missiles.map(m=>m.angle))>2,'fan spans 130 degrees');
+ const m=a.missiles[0],initial=m.angle;
+ arsenal.updateMissiles(a,2800,.1);assert.equal(m.angle,initial,'boost retains distinct launch direction');
+ arsenal.updateMissiles(a,2900,.1);assert.notEqual(m.angle,initial,'guidance bends the real projectile after boost');
+}
+player.center.x=200;player.center.y=0;player.left=183;player.right=217;
+m=missile(100,-1);m.boostRemaining=0;a=salvo(m);arsenal.action=a;arsenal.updateMissiles(a,3000,.01);
+assert(!m.locked,'nearby outward-facing missile must turn before final lock');assert(m.angle>-1,'near missile still guides toward player');
+console.log('PASS missile fan: warning gate, 16 rounds, 8 directions, mirrored front fan, boost then real guidance, no premature close lock');
+
+for(const dir of [-1,1])for(const angle of [-Math.PI/2,Math.PI/2])for(let i=0;i<16;i++){
+ const pose=missileLaunchPose(s.boss.body,{dir,angle},i);
+ assert(Math.cos(pose.angle)*dir>0,'vertical target cannot turn launch fan behind Boss');
+}
+console.log('PASS front fan stays forward for targets above/below Boss');
