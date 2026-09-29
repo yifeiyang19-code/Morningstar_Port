@@ -1,7 +1,7 @@
 {
   "date": "2026-09-29",
   "source": "explicit-user-request",
-  "status": "requested-not-yet-animated",
+  "status": "implemented-awaiting-full-motion-review",
   "phases": [
     {
       "id": "K1",
@@ -53,5 +53,6 @@
   ],
   "chainLengthCanvasPixels": 288,
   "physicalSegments": 12,
-  "segmentRestLengthCanvasPixels": 24
+  "segmentRestLengthCanvasPixels": 24,
+  "implementedMotionData": "motion-data.json"
 }

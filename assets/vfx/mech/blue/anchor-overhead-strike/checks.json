@@ -37,6 +37,7 @@
   "approvedFormationHangImagesUnchanged": true,
   "originalPixelsOnly": true,
   "textureStretch": false,
-  "inbetweensProduced": false,
-  "runtimeCodeChanged": false
+  "inbetweensProduced": true,
+  "runtimeCodeChanged": false,
+  "fullMotionChecks": "motion-checks.json"
 }
