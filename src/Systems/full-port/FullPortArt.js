@@ -96,7 +96,7 @@ export default class FullPortArt {
  }
  render(c,view,layer){
    if(layer==='back')for(const w of this.d.walls)this.wall(c,w,view);
-   for(const o of this.d.art)if((!o.requiresB||this.s.facilities?.bDone)&&(layer==='back'?o.layer<=8:o.layer>8))this.object(c,o,view);
+   for(const o of this.d.art)if((!o.requiresB||this.s.facilities?.returnUnlocked)&&(layer==='back'?o.layer<=8:o.layer>8))this.object(c,o,view);
  }
  makeOverview(includeLive=false){
    const key='full-port-overview';if(this.s.textures.exists(key))this.s.textures.remove(key);

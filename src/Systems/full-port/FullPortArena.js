@@ -19,6 +19,8 @@ export default class FullPortArena extends ArenaBuilder {
  }
  open(r){const obj=this.bindings.get(r.id);if(obj)obj.destroy();this.bindings.delete(r.id);this.solidRects=this.solidRects.filter(a=>!(a[0]===r.x&&a[1]===r.y&&a[2]===r.w&&a[3]===r.h));this.data.art=this.data.art.filter(o=>o.id!==r.id);this.scene.art?.invalidate();this.sync();}
  unlockReturn(){
+   if(this.scene.encounter?.energy?.routeInteractionsLocked)return;
+   if(this.scene.facilities)this.scene.facilities.returnUnlocked=true;
    this.open(this.data.gate);
    for(const r of this.data.platforms.filter(r=>r.requiresB))if(!this.bindings.has(r.id)){this.platformRects.push([r.x,r.y,r.w,r.h]);this.bindings.set(r.id,this.createStaticRect(r.name,r.x,r.y,r.w,r.h,this.scene.platformBodies,{kind:'platform',oneWay:true}));}
    this.sync();
@@ -29,5 +31,5 @@ export default class FullPortArena extends ArenaBuilder {
    if(actor===this.scene.boss)return false;
    return super.processOneWayPlatform(actor,platform);
  }
- nearStair(b){return this.data.stairs.some(r=>!r.requiresB||this.scene.facilities?.bDone?b.center.x>Math.min(r.x1,r.x2)-70&&b.center.x<Math.max(r.x1,r.x2)+70&&Math.abs(b.bottom-(r.y1+(r.y2-r.y1)*(b.center.x-r.x1)/(r.x2-r.x1)))<110:false);}
+ nearStair(b){return this.data.stairs.some(r=>!r.requiresB||this.scene.facilities?.returnUnlocked?b.center.x>Math.min(r.x1,r.x2)-70&&b.center.x<Math.max(r.x1,r.x2)+70&&Math.abs(b.bottom-(r.y1+(r.y2-r.y1)*(b.center.x-r.x1)/(r.x2-r.x1)))<110:false);}
 }

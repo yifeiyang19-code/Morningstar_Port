@@ -6,6 +6,8 @@
 
 右塔空域封锁专项：`node tools/check_full_port_airspace.mjs` 检查规则；`node tools/acceptance_airspace.cjs` 自动启动实机，显式定位到右塔 G 层后用 A/D 进入和撤离警戒圈，检查分批武装、延迟伤害、M 暂停、封锁互斥和 R 清理。截图、失败步骤、日志在 `artifacts/acceptance/boss-airspace/<UTC时间>/`。此项不代表全图通行或自由战斗平衡验收；狭窄、坡道或无法证明普通行走退路的位置不部署。
 
+Boss 能源与炮台专项：`node tools/check_full_port_energy.mjs`、`node tools/check_full_port_player_turret.mjs` 检查数值；`node tools/acceptance_energy.cjs` 检查环境加算、热区满 3 秒、狂暴通路限制、E 操纵/退出和鼠标 10Hz 连射，并刷新场景后以真实 A/D、空格、F 操作走完主能源 → 狂暴 → 扫描 → 撤离 → 胜利。截图、日志和失败步骤位于 `artifacts/acceptance/boss-energy/<UTC时间>/`。数值/机关分项使用明确标注的 fixture；完整流程不修改角色生命、位置、Boss AI 或能源时钟。浏览器使用 `?scene=rework&debugEnergySeconds=60` 可把主能源缩短到 60 秒，狂暴仍为 60 秒；巡览与 M 全图暂停能源。此项不代表全技能自由战斗平衡或全图通行已验收。
+
 在项目根目录运行：
 
 ```powershell

@@ -10,12 +10,12 @@ export function beamHitsBody(ray,body,width=48) {
 }
 export function surfaceBelow(scene,x,y) {
   const surfaces=scene.arena.allRects.filter(r=>x>=r[0]&&x<=r[0]+r[2]&&r[1]>=y-8).map(rect=>({rect,y:rect[1]}));
-  for(const ramp of scene.layout.stairs){if(ramp.requiresB&&!scene.facilities?.bDone)continue;const lo=Math.min(ramp.x1,ramp.x2),hi=Math.max(ramp.x1,ramp.x2);if(x<lo||x>hi)continue;const ry=ramp.y1+(ramp.y2-ramp.y1)*(x-ramp.x1)/(ramp.x2-ramp.x1);if(ry>=y-8)surfaces.push({ramp,y:ry});}
+  for(const ramp of scene.layout.stairs){if(ramp.requiresB&&!scene.facilities?.returnUnlocked)continue;const lo=Math.min(ramp.x1,ramp.x2),hi=Math.max(ramp.x1,ramp.x2);if(x<lo||x>hi)continue;const ry=ramp.y1+(ramp.y2-ramp.y1)*(x-ramp.x1)/(ramp.x2-ramp.x1);if(ry>=y-8)surfaces.push({ramp,y:ry});}
   return surfaces.sort((a,b)=>a.y-b.y)[0]||null;
 }
 export function surfaceSpan(scene,field) {
   if(field.rect){const r=field.rect;if(!scene.arena.allRects.includes(r))return null;const cx=r[0]+field.offset;return {left:Math.max(r[0],cx-450),right:Math.min(r[0]+r[2],cx+450),y:()=>r[1]};}
-  const r=field.ramp;if(!scene.layout.stairs.includes(r)||(r.requiresB&&!scene.facilities?.bDone))return null;
+  const r=field.ramp;if(!scene.layout.stairs.includes(r)||(r.requiresB&&!scene.facilities?.returnUnlocked))return null;
   return {left:Math.max(Math.min(r.x1,r.x2),field.x-450),right:Math.min(Math.max(r.x1,r.x2),field.x+450),y:x=>r.y1+(r.y2-r.y1)*(x-r.x1)/(r.x2-r.x1)};
 }
 
