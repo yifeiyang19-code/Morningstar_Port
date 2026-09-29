@@ -144,8 +144,8 @@
         "denominator": 12
       },
       "pivot": {
-        "x": 696,
-        "y": 696
+        "x": 0,
+        "y": 0
       },
       "mirrorX": true,
       "alphaMode": "blended",
@@ -170,7 +170,7 @@
       },
       "pivot": {
         "x": 0,
-        "y": 696
+        "y": 0
       },
       "mirrorX": true,
       "alphaMode": "blended",
@@ -194,8 +194,8 @@
         "denominator": 12
       },
       "pivot": {
-        "x": 696,
-        "y": 232
+        "x": 0,
+        "y": 0
       },
       "mirrorX": true,
       "alphaMode": "blended",
@@ -220,7 +220,7 @@
       },
       "pivot": {
         "x": 0,
-        "y": 232
+        "y": 0
       },
       "mirrorX": true,
       "alphaMode": "blended",
@@ -244,8 +244,8 @@
         "denominator": 12
       },
       "pivot": {
-        "x": 696,
-        "y": -232
+        "x": 0,
+        "y": 0
       },
       "mirrorX": true,
       "alphaMode": "blended",
@@ -270,7 +270,7 @@
       },
       "pivot": {
         "x": 0,
-        "y": -232
+        "y": 0
       },
       "mirrorX": true,
       "alphaMode": "blended",
@@ -294,8 +294,8 @@
         "denominator": 12
       },
       "pivot": {
-        "x": 696,
-        "y": 696
+        "x": 0,
+        "y": 0
       },
       "mirrorX": true,
       "alphaMode": "blended",
@@ -320,7 +320,7 @@
       },
       "pivot": {
         "x": 0,
-        "y": 696
+        "y": 0
       },
       "mirrorX": true,
       "alphaMode": "blended",
@@ -344,8 +344,8 @@
         "denominator": 12
       },
       "pivot": {
-        "x": 696,
-        "y": 232
+        "x": 0,
+        "y": 0
       },
       "mirrorX": true,
       "alphaMode": "blended",
@@ -370,7 +370,7 @@
       },
       "pivot": {
         "x": 0,
-        "y": 232
+        "y": 0
       },
       "mirrorX": true,
       "alphaMode": "blended",
@@ -394,8 +394,8 @@
         "denominator": 12
       },
       "pivot": {
-        "x": 696,
-        "y": -232
+        "x": 0,
+        "y": 0
       },
       "mirrorX": true,
       "alphaMode": "blended",
@@ -420,7 +420,7 @@
       },
       "pivot": {
         "x": 0,
-        "y": -232
+        "y": 0
       },
       "mirrorX": true,
       "alphaMode": "blended",
@@ -444,8 +444,8 @@
         "denominator": 12
       },
       "pivot": {
-        "x": 696,
-        "y": 696
+        "x": 0,
+        "y": 0
       },
       "mirrorX": true,
       "alphaMode": "blended",
@@ -470,7 +470,7 @@
       },
       "pivot": {
         "x": 0,
-        "y": 696
+        "y": 0
       },
       "mirrorX": true,
       "alphaMode": "blended",
@@ -494,8 +494,8 @@
         "denominator": 12
       },
       "pivot": {
-        "x": 696,
-        "y": 232
+        "x": 0,
+        "y": 0
       },
       "mirrorX": true,
       "alphaMode": "blended",
@@ -520,7 +520,7 @@
       },
       "pivot": {
         "x": 0,
-        "y": 232
+        "y": 0
       },
       "mirrorX": true,
       "alphaMode": "blended",
@@ -544,8 +544,8 @@
         "denominator": 12
       },
       "pivot": {
-        "x": 696,
-        "y": -232
+        "x": 0,
+        "y": 0
       },
       "mirrorX": true,
       "alphaMode": "blended",
@@ -570,7 +570,7 @@
       },
       "pivot": {
         "x": 0,
-        "y": -232
+        "y": 0
       },
       "mirrorX": true,
       "alphaMode": "blended",

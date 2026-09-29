@@ -56,7 +56,14 @@
       129
     ],
     "removeOn": "release/cancel or no longer targeted",
-    "instancesAt12Crates": 12
+    "instancesAt12Crates": 12,
+    "supportedBoxCanvasSizes": [
+      [
+        262,
+        123
+      ]
+    ],
+    "otherSizes": "unsupported; never stretch; additional silhouette variants pending"
   },
   "wind": {
     "directionsClockwise": {
@@ -77,7 +84,43 @@
     "durationMs": 180,
     "attachTo": "same locked grip/aim used by mech action; never rotate mech sprite as a whole",
     "blankTileFrames": "expected; keep frame clock synchronized even when a tile is transparent",
-    "mirrorPolicy": "mirror offsets and pivots with facing, not texture alone"
+    "mirrorPolicy": "flipX with origin.x=(frameWidth-pivot.x)/frameWidth; mirror offsetX once only",
+    "partPivot": [
+      0,
+      0
+    ],
+    "partSize": [
+      696,
+      464
+    ],
+    "partOffsetsCanvasPx": [
+      [
+        -696,
+        -696
+      ],
+      [
+        0,
+        -696
+      ],
+      [
+        -696,
+        -232
+      ],
+      [
+        0,
+        -232
+      ],
+      [
+        -696,
+        232
+      ],
+      [
+        0,
+        232
+      ]
+    ],
+    "offsetReference": "part local pivot relative to masterPivot; indexed part1..6, same for all directions",
+    "placement": "worldAnchor=grip+(facingSign*offsetX,offsetY)*25/12; then VfxAssetPackage.place mirrors texture around its own pivot"
   },
   "layerOrder": [
     "crack",
