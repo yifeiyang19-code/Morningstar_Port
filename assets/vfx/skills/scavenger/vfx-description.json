@@ -89,6 +89,11 @@
       "date": "2026-09-29",
       "scope": "User authorized core integration of split signal-flare-loop and signal-smoke-puff from 5d2a8b2. Authorization to integrate does not constitute gameplay visual acceptance.",
       "status": "approved-to-implement"
+    },
+    {
+      "date": "2026-09-29",
+      "scope": "User authorized delivery of current signal flare, sky response, ground scorch residue, afterbolt and ground electricity spread assets to VFX core. Includes flat-loop continuation for spread. Authorization does not certify pending full-standard refinement or gameplay acceptance.",
+      "status": "approved-to-implement"
     }
   ],
   "contourCoverageHandoff": {
@@ -239,5 +244,63 @@
       "owner": "vfx-core",
       "runtimeVerified": false
     }
+  },
+  "authorizedDeliveryBatch": {
+    "date": "2026-09-29",
+    "status": "approved-to-implement",
+    "items": [
+      {
+        "name": "信号弹",
+        "sheets": [
+          "signal-flare-loop",
+          "signal-smoke-puff"
+        ],
+        "animations": [
+          "signal-flare-loop",
+          "signal-smoke-puff"
+        ]
+      },
+      {
+        "name": "天空回应",
+        "sheets": [
+          "sky-response"
+        ],
+        "animations": [
+          "sky-response-preview"
+        ]
+      },
+      {
+        "name": "地面残留（雷击焦痕）",
+        "sheets": [
+          "lightning-scorch"
+        ],
+        "animations": [
+          "lightning-scorch"
+        ]
+      },
+      {
+        "name": "余雷",
+        "sheets": [
+          "afterbolt"
+        ],
+        "animations": [
+          "afterbolt-preview"
+        ]
+      },
+      {
+        "name": "地面铺电动画",
+        "sheets": [
+          "current-spread",
+          "surface-flat-loop"
+        ],
+        "animations": [
+          "current-spread-preview",
+          "surface-flat-loop"
+        ]
+      }
+    ],
+    "assumption": "ground residue means lightning scorch; ground spreading includes flat loop continuation",
+    "runtimeOwner": "vfx-core",
+    "runtimeAcceptanceComplete": false
   }
 }

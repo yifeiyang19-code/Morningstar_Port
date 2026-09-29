@@ -2966,6 +2966,11 @@
       "date": "2026-09-29",
       "scope": "User authorized core integration of split signal-flare-loop and signal-smoke-puff from 5d2a8b2. Authorization to integrate does not constitute gameplay visual acceptance.",
       "status": "approved-to-implement"
+    },
+    {
+      "date": "2026-09-29",
+      "scope": "User authorized delivery of current signal flare, sky response, ground scorch residue, afterbolt and ground electricity spread assets to VFX core. Includes flat-loop continuation for spread. Authorization does not certify pending full-standard refinement or gameplay acceptance.",
+      "status": "approved-to-implement"
     }
   ]
 }

@@ -202,3 +202,20 @@
 核心最小取用：signal-flare-loop.png、signal-smoke-puff.png、已有palettes/signal-purple.png，以及manifest中同名两组sheets/animations/frameData和sources。不要把旧signal-flare-trail-preview接成真实飞行路线。独立提交同时带本节、vfx-description中的signalDelivery、制作源和预览供追溯；无引擎/技能修改。
 
 （2026-09-29 确认：信号弹拆分素材接入许可）用户允许特效核心接入5d2a8b2中的signal-flare-loop与signal-smoke-puff，沿用本节固定尺寸、锚点和独立烟粒路径采样。此为接入授权，不代表8004实机效果或取消/释放行为已验收；素材任务不改运行时。
+
+
+## 五项素材交付许可（2026-09-29，已批准待实现：核心接入）
+
+用户明确允许交付信号弹、天空回应、地面残留、余雷、地面铺电动画。这里“地面残留”按本线程刚完成的雷击焦痕解释，“地面铺电动画”交铺开及其平面循环续接；不新增墙面/斜坡或锚链任务。按现有版本交付，保留路径和ID避免破坏核心引用，不以交付许可覆盖未完成的精修与实机验收。
+
+| 项目 | 最小PNG（相对本包） | sheet → animation | 接入限制 |
+|---|---|---|---|
+| 信号弹 | signal-flare-loop.png；signal-smoke-puff.png | 同文件基名 | 核心已反馈8004自然施法检查；保持本轮像素不变，运行烟alpha乘数0.9由核心管理，待用户实机审阅 |
+| 天空回应 | draft/sky-response-sheet.png | sky-response → sky-response-preview | 576×192局部光带，1400ms；不能横向拉满视野，全屏覆盖与拆层尚未完成 |
+| 地面残留 | lightning-scorch.png | lightning-scorch → lightning-scorch | 水平材质贴花；寿命/淡出仍为建议，其他表面未交 |
+| 余雷 | draft/afterbolt-sheet.png | afterbolt → afterbolt-preview | 192×288、6×50ms；落点精对齐、分叉变体及主雷同屏强弱仍待检查 |
+| 地面铺电 | draft/current-spread-sheet.png；draft/surface-flat-loop-sheet.png | current-spread → current-spread-preview；surface-flat-loop → surface-flat-loop | 铺开帧0/1/2/3/5，140/80/40/20/20ms共300ms；平面循环640ms。直段repeat/crop，不能把整宽铺开图拉伸/弯折充当复杂轮廓传播 |
+
+共同依赖：manifest对应sheets/animations/frameData/sources，以及palettes/signal-purple.png、sky-response.png、scorch.png、effect.png；全部固定25/12。source、tools与GIF为制作/审阅文件，不需运行时加载。现有draft路径表示实际精修进度，本轮没有把粗稿改名冒充全标准完成。正式复杂轮廓仍须核心按已确认沿路程总900、每侧450和真实端点裁切；现有平面贴图不能替代轮廓/判定数据。
+
+（2026-09-29 确认：五项交付范围）上述五项当前素材允许交给特效核心取用与接入；交付许可不等于实机已通过。保持已有视觉方向，未覆盖的全视野尺寸、余雷精修、贴花寿命和地形适配按各节缺项跟进。核心负责共享规格同步、运行时、实机验证与最终合并；本分支仅更新专属描述，不改引擎或技能代码。
