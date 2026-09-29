@@ -203,6 +203,31 @@
       "layerRole": "body",
       "stretch": "none",
       "palette": "palettes/effect.png"
+    },
+    {
+      "id": "surface-wall-loop",
+      "file": "draft/surface-wall-loop-sheet.png",
+      "frameWidth": 96,
+      "frameHeight": 168,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 24,
+        "y": 0
+      },
+      "mirrorX": true,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/effect.png"
     }
   ],
   "animations": [
@@ -384,6 +409,33 @@
     {
       "id": "surface-flat-loop",
       "sheet": "surface-flat-loop",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        100,
+        80,
+        60,
+        60,
+        100,
+        80,
+        60,
+        100
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "surface-wall-loop",
+      "sheet": "surface-wall-loop",
       "frames": [
         0,
         1,
@@ -1063,6 +1115,96 @@
         "sockets": {},
         "contacts": []
       }
+    ],
+    "surface-wall-loop": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 20,
+          "y": 0,
+          "width": 23,
+          "height": 168
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 20,
+          "y": 0,
+          "width": 35,
+          "height": 168
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 20,
+          "y": 0,
+          "width": 40,
+          "height": 168
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 19,
+          "y": 0,
+          "width": 38,
+          "height": 168
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 20,
+          "y": 0,
+          "width": 55,
+          "height": 168
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 42,
+          "height": 168
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 20,
+          "y": 0,
+          "width": 23,
+          "height": 168
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 19,
+          "y": 0,
+          "width": 14,
+          "height": 168
+        },
+        "sockets": {},
+        "contacts": []
+      }
     ]
   },
   "audio": [],
@@ -1146,6 +1288,16 @@
       "license": "AI output based on existing project effect references",
       "changes": "Reference-based imagegen revision: traveling pulse, raised arc, fork snap, falling fragments and quiet return; uniform pixel resize, palette snap, baseline alignment and reused source seam pixels.",
       "reference": "assets/images/rework/pathbreaker_energy_frames_v2.png; draft/current-spread-sheet.png"
+    },
+    {
+      "files": [
+        "draft/surface-wall-loop-sheet.png"
+      ],
+      "classification": "modified",
+      "origin": "source/surface-wall-loop-source.png",
+      "license": "AI output based on approved project VFX reference",
+      "changes": "Built-in imagegen reference edit into vertical wall loop; uniform pixel resize, same seven-color palette, fixed wall spine alignment, source-pixel seam cleanup. Wider transparent frame retains outward fragments.",
+      "reference": "source/surface-flat-loop-active-source.png"
     }
   ],
   "approvals": [
@@ -1162,6 +1314,11 @@
     {
       "date": "2026-09-29",
       "scope": "Sky response flat pixel-art direction in 0f927d5: large flat cloud shapes, dark outlines, purple spread then cyan fade; not final full-view sizing or gameplay integration",
+      "status": "user-approved"
+    },
+    {
+      "date": "2026-09-29",
+      "scope": "Flat electric surface loop in 30307d3: traveling pulse, raised arc, fork snap, falling fragments and staggered rhythm; visual direction approval, not gameplay integration",
       "status": "user-approved"
     }
   ]
