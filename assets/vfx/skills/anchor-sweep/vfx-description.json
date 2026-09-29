@@ -52,7 +52,7 @@
     "previewSpec": "draft/anchor-v2-preview.json",
     "authorizedForCoreIntegration": false,
     "secondBatch": "preview ready at1428;1314 superseded",
-    "confirmedRules": "front 180-degree semicircle; not terrain-clipped; all movable crates radial launch; no ground sweep; outside radius or behind boss is safe",
+    "confirmedRules": "R1428 full180-degree semicircle about locked grip; warning and hit region rotate with aim; axis=(facing*cos(aim),sin(aim)); no terrain clipping; movable crates radial launch; outside radius or rotated half-plane is safe",
     "scope": [
       "crate launch sparks and dust",
       "ground shockwave and debris with eight-second crack",
@@ -77,6 +77,24 @@
     "authorizedForCoreIntegration": true,
     "approvalDate": "2026-09-29",
     "authorization": "已授权交给核心接入",
-    "runtimeAcceptance": "pending"
+    "runtimeAcceptance": "pending",
+    "orientation": {
+      "confirmationDate": "2026-09-29",
+      "confirmationSource": "latest user confirmation relayed by VFX core",
+      "radiusWorld": 1428,
+      "center": "locked grip",
+      "semicircleDegrees": 180,
+      "warningAndHitRegionRotateTogether": true,
+      "axis": "(facing*cos(aim), sin(aim))",
+      "textureRotationRadians": "facing*aim after facing mirror",
+      "layers": [
+        "warning-fill-1428",
+        "warning-edge-1428",
+        "warning-flash-1428"
+      ],
+      "rotationPivot": "each warning layer own pivot aligned at locked grip",
+      "safety": "outside radius or outside rotated half-plane; behind Boss is not always safe",
+      "runtimeVisualAcceptance": "pending; reuse approved PNG and colors, no new art"
+    }
   }
 }

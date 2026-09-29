@@ -63,7 +63,26 @@
     "preReleaseWhiteFlashMs": 200,
     "runtimeStrategy": "choose baked exact radius edge; fill scales nearest independently; never scale edge bitmap; offline exporter can regenerate intermediate radii with same2px width",
     "collisionAuthority": "core, not texture",
-    "layerProtection": "core must mask dust alpha within3px guard band around edge, preserving specified layer order"
+    "layerProtection": "core must mask dust alpha within3px guard band around edge, preserving specified layer order",
+    "orientation": {
+      "confirmationDate": "2026-09-29",
+      "confirmationSource": "latest user confirmation relayed by VFX core",
+      "radiusWorld": 1428,
+      "center": "locked grip",
+      "semicircleDegrees": 180,
+      "warningAndHitRegionRotateTogether": true,
+      "axis": "(facing*cos(aim), sin(aim))",
+      "textureRotationRadians": "facing*aim after facing mirror",
+      "layers": [
+        "warning-fill-1428",
+        "warning-edge-1428",
+        "warning-flash-1428"
+      ],
+      "rotationPivot": "each warning layer own pivot aligned at locked grip",
+      "safety": "outside radius or outside rotated half-plane; behind Boss is not always safe",
+      "runtimeVisualAcceptance": "pending; reuse approved PNG and colors, no new art"
+    },
+    "existingGifLimit": "Historical fixed-horizontal warning demonstration; no longer orientation acceptance evidence"
   },
   "crateOutline": {
     "source": "modified cargo alpha silhouette plus imagegen warning treatment",
