@@ -38,5 +38,12 @@
     "Need top-down leader progression; first two source frames already touch ground",
     "Need strike-anchor alignment cleanup",
     "Need 288+ canvas-pixel peak against Boss silhouette after integration"
+  ],
+  "approvals": [
+    {
+      "date": "2026-09-29",
+      "scope": "Main lightning 384x576 tall draft: vertical length, silhouette and cyan-white color direction only; no gameplay integration or final timing approval",
+      "status": "user-approved"
+    }
   ]
 }
