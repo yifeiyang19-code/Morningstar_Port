@@ -175,3 +175,7 @@
 - 74方向/镜像与固定链长、终点锁定、取消/shutdown清理专项PASS；正式场景手动事件夹具的真实M/R检查PASS。另运行真实核心单次施法，无伤害或时钟覆盖，windup/release/hit/cargo/endpoint/end联通、200直击及外缘坐标核对PASS。
 - 正式1920×1080/0.48六方向录像及原速、0.25倍GIF在 artifacts/vfx/anchor-presentation/。六方向为手动事件演出夹具，不是自然AI或自由战斗验收；core-check.json为真实核心单次施法。
 - 已知差距：链节凝聚仍为金属渐显+紫光点，未完成逐节轮廓两闪；非标准蓝箱缺描边档位；货箱火花尘爆、落地冲击/裂纹授权待补，槽位留空；尘雾遮边遮罩未验收；核心文字与旧待机动作保留。此轮只试接入，不合main。
+### 2026-09-29 锚链v2旋转半圆（本日最新确认）
+- 已核对特效核心线程中用户原文“预警和判定一起旋转”；共享握点/1428不变，中轴按锁定局部aimAngle与facing旋转。以半平面裁剪矩形，再测到圆心的最小距离，玩家和货箱共用；修正核心提示与规则。
+- 34项检查通过，覆盖37角度镜像、仅圆弧擦边、旋转直径交叉及相交区域必须重合。正式场景真实A双击/D/Space/F回归PASS：300/600旧路线可躲，900旧单次Dash路线被旋转下斩覆盖（不再算躲避成功）；1.6秒与伤害/预算等数值未改。第二次Dash尝试也未证实可靠躲避，不据此宣称安全。专项证据`boss-anchor-v2/rotated-results.json`、`rotated-single-dash-900-hit.png`、`rotated-airborne-hit.png`。演出联调待特效核心，不纳入尚未确认演出。
+- 合并前同步main后，node tools/acceptance.cjs PASS；证据 artifacts/acceptance/2026-09-29T23-42-33-271Z/。

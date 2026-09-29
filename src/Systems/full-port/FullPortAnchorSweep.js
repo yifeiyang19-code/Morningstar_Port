@@ -6,10 +6,24 @@ export const ANCHOR_TUNING=Object.freeze({warning:1600,minWarning:1600,active:18
 const box=b=>[b.left,b.top,b.right-b.left,b.bottom-b.top];
 const overlaps=(a,b)=>a[0]<b[0]+b[2]-.01&&a[0]+a[2]>b[0]+.01&&a[1]<b[1]+b[3]-.01&&a[1]+a[3]>b[1]+.01;
 export function anchorArcHits(a,r){
- const left=a.direction>0?Math.max(r[0],a.x):r[0],right=a.direction<0?Math.min(r[0]+r[2],a.x):r[0]+r[2];
- if(left>right)return false;
- const x=Math.max(left,Math.min(a.x,right)),y=Math.max(r[1],Math.min(a.y,r[1]+r[3]));
- return Math.hypot(x-a.x,y-a.y)<=ANCHOR_TUNING.radius;
+ // Clip the rectangle against the locked diameter half-plane, then measure
+ // the closest polygon edge to the circle centre (not just its corners).
+ const angle=a.aimAngle??0,nx=a.direction*Math.cos(angle),ny=Math.sin(angle),eps=1e-8;
+ const x=r[0]-a.x,y=r[1]-a.y,w=r[2],h=r[3];
+ if(x<=0&&x+w>=0&&y<=0&&y+h>=0)return true;
+ const corners=[[x,y],[x+w,y],[x+w,y+h],[x,y+h]],polygon=[];
+ for(let i=0;i<4;i++){
+  const p=corners[i],q=corners[(i+1)%4],dp=p[0]*nx+p[1]*ny,dq=q[0]*nx+q[1]*ny;
+  if(dp>=-eps)polygon.push(p);
+  if((dp>=0)!==(dq>=0)){const t=dp/(dp-dq);polygon.push([p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t]);}
+ }
+ const radius2=ANCHOR_TUNING.radius**2;
+ for(let i=0;i<polygon.length;i++){
+  const p=polygon[i],q=polygon[(i+1)%polygon.length],dx=q[0]-p[0],dy=q[1]-p[1],length2=dx*dx+dy*dy;
+  const t=length2?Math.max(0,Math.min(1,-(p[0]*dx+p[1]*dy)/length2)):0;
+  if((p[0]+t*dx)**2+(p[1]+t*dy)**2<=radius2+eps)return true;
+ }
+ return false;
 }
 export function anchorSweepFraction(r,dx,dy,o){return segmentRectFraction(r[0]+r[2]/2,r[1]+r[3]/2,r[0]+r[2]/2+dx,r[1]+r[3]/2+dy,[o[0]-r[2]/2+.001,o[1]-r[3]/2+.001,o[2]+r[2]-.002,o[3]+r[3]-.002]);}
 export default class FullPortAnchorSweep {
@@ -31,7 +45,7 @@ export default class FullPortAnchorSweep {
   this.readyAt=this.e.clock+ANCHOR_TUNING.cooldown;b.setVelocity(0,0);this.s.boss.play('boss_attack_anim',true);
   this.e.log('anchor-warning',{...a,warningMs:a.warningMs});
   this.emit('anchor-windup',{castId:a.id,x:a.x,y:a.y,facing,aimAngle,radius:ANCHOR_TUNING.radius,warningMs:a.warningMs});
-  this.e.say('锚链横扫：离开半径或绕到身后；高处与墙后不安全。');this.e.sound('destruction_charge_clean');this.draw();return true;
+  this.e.say('锚链横扫：离开锁定半圆；预警随瞄准方向旋转，墙体不挡。');this.e.sound('destruction_charge_clean');this.draw();return true;
  }
  launchable(b,a){return !!(b.loose&&!b.fixed&&b.hp>0&&!b.anchorFlying&&!b.magneticLocked&&anchorArcHits(a,b.values));}
  launch(b,a){
@@ -45,7 +59,7 @@ export default class FullPortAnchorSweep {
   this.emit('anchor-cargo-launch',{castId:a.id,x:b.x+b.w/2,y:b.y+b.h/2,vx,vy});return true;
  }
  draw(){const a=this.action;this.fx.clear();if(!a||a.stage!=='warning'){this.label.setVisible(false);return;}
-  this.label.setVisible(true).setPosition(a.x,a.y-260).setText(`锚链横扫 ${Math.max(0,(a.warningMs-this.e.clock+a.at)/1000).toFixed(1)} 秒\n半径 ${ANCHOR_TUNING.radius} · 绕到身后`);
+  this.label.setVisible(true).setPosition(a.x,a.y-260).setText(`锚链横扫 ${Math.max(0,(a.warningMs-this.e.clock+a.at)/1000).toFixed(1)} 秒\n半径 ${ANCHOR_TUNING.radius} · 离开锁定半圆`);
  }
  update(){const a=this.action;if(!a)return false;if(!this.inRegion()||!this.e.canBossAttack()){this.cancel('region/view changed');return false;}this.s.boss.body.setVelocity(0,0);this.s.bossTraversal.fx.clear();this.s.bossTraversal.cue?.setText('锚链横扫 · 实体暴露');const t=ANCHOR_TUNING,elapsed=this.e.clock-a.at;
   if(a.stage==='warning'&&elapsed>=a.warningMs){a.stage='active';a.firedAt=this.e.clock;this.e.log('anchor-fired',{castId:a.id});this.e.sound('destruction_fire_clean');

@@ -108,7 +108,7 @@ window.__acceptance = {
    try{await finished();}finally{await page.keyboard.up('a');}
    const data=await capture(),release=data.events.find(e=>e.name==='anchor-release'),sample=data.samples.find(s=>s.at>=release.clock);
    report.initial=initial;report.lastDodge=data;assert(data.samples.some(s=>s.dash),'Real double-A must trigger Dash');
-   assert(!data.events.some(e=>e.name==='anchor-hit'),'Safety minimum must allow the real Dash escape');
+   if(distance===900)assert(data.events.some(e=>e.name==='anchor-hit'),'Rotated down-strike covers the former single-Dash behind-Boss route');else assert(!data.events.some(e=>e.name==='anchor-hit'),'Shorter real Dash route leaves the rotated semicircle');
    report.dodge.push({distance,warning:initial.warningMs,escaped:!data.events.some(e=>e.name==='anchor-hit'),xAtRelease:sample.x,bossX:initial.bossX,...data});
   });
   await step('inside-direct-hit',async()=>{await fixture(600,1600);await wait(()=>window.__events.some(e=>e.name==='anchor-hit'));const d=await capture();assert.equal(d.events.find(e=>e.name==='anchor-hit').amount,200);report.direct=d;});
