@@ -107,5 +107,23 @@
     "runtimeImplementedHere": false,
     "placement": "Core samples actual projectile path; no baked flight path in either sheet",
     "reviewScope": "Approved direction preserved; new split frames and gameplay integration not yet visually accepted"
+  },
+  "runtimeIntegration": {
+    "status": "implemented-awaiting-review",
+    "module": "src/Systems/vfx/ScavengerAftermath.js",
+    "scope": [
+      "sky-response",
+      "afterbolt",
+      "current-spread",
+      "surface-flat-loop",
+      "lightning-scorch"
+    ],
+    "surfaceSupport": "horizontal only; ramps retain core cue",
+    "geometry": "authoritative live surfaceSpan; no invented contour",
+    "scorchLifetimeAssumptionMs": [
+      10000,
+      1000
+    ],
+    "signalSmokeMultiplier": 0.9
   }
 }
