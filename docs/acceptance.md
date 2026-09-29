@@ -51,9 +51,11 @@ Boss 主动出招专项：`node tools/acceptance_aggression.cjs`。默认12分�
 
 特效可订阅 `scene.events.on('scavenger-vfx', data => ...)`，或在施放前安装 `scene.scavengerVfx.play(type, data)`；后者接管显示并关闭旧提示，避免双重特效。事件：call / launch / search-start / search-update / lock / fall / impact / field-start / field-update / field-end / player-hurt / player-dash / cancel。数据包含独立快照 castId、at、phase、boss(x/y/facing)、origin、x/y、span(left/right/leftY/rightY)、surface、remainingMs、width、learningStrength；lock 附 lockMs，field-start 附 spreadMs=300，field-update 附 spread，结束附 reason。移动表面实时更新span；摧毁表面与场景清理发结束事件。只有真实扣血才发player-hurt。
 
-可选 `encounter.learning.scavengerProfile()` 返回有限 strength / lockMs；每次施放只采样一次，限制s=0–1、长度600–900、锁定1000–1300ms。当前无该正式学习接口，默认s=.3、长度690、锁定1300ms；不声称已实现动态学习。完整天空响应、阴影、电柱、电流铺展及新抬臂动作由boss-vfx接入，目前保留可用的旧素材提示。
+可选 `encounter.learning.scavengerProfile()` 返回有限 strength / lockMs；每次施放只采样一次，限制s=0–1、锁定1000–1300ms；轮廓长度固定总900/每侧450，不再受strength影响。当前无该正式学习接口，默认s=.3、锁定1300ms；不声称已实现动态学习。云层已取消，正式场景电面和冲击不再生成旧备用精灵。
 
 锚链A4专项：`node tools/acceptance_anchor_guard.cjs`。明确初始位置与单技能fixture，真实F打开格挡窗口后命中，断言200伤害、650/-420速度、400ms内A/D/Space/Q/F无效、600ms后F恢复，以及学习失败恰一次。输出 `artifacts/acceptance/boss-anchor-guard/<UTC时间>/`（截图/result.json/trace.zip）。不代表A1–A3低位横扫/批量飞箱或破盾美术已完成。
 破防特效订阅 `scene.events.on('anchor-guard-break', data => ...)`，数据含castId、x/y、direction、amount、vx/vy、lockMs、parryLockMs。核心负责伤害和操作锁，特效不应重复结算。已安装独立AnchorGuardBreakVfx；运行 `node tools/acceptance_anchor_guard.cjs --vfx` 额外验证六帧盾碎存在、音效调用、实际落地一次、普通受击零触发、M暂停寿命与R清理，并输出盾碎/落地截图。音效加载和调用断言不替代人工听感验收。
 
-清道夫局部特效接入（2026-09-29）：使用独立ScavengerPresentation适配层，仅订阅现有事件一次；保留未完成阶段fallback，不设置全接管scene.scavengerVfx。模块检查：check_vfx_asset_package.mjs、check_scavenger_call_vfx.mjs、check_scavenger_lightning_vfx.mjs、check_scavenger_targeting_vfx.mjs。素材来自boss-vfx 4b9ed08，未取飞弹/锚链；signal-flare-trail粗稿仅随manifest预载，不播放；特效核心已另行确认新信号方向获通过，正式信号、余雷及水平电面已从c9e53ac定点接入，另跑check_scavenger_signal_vfx.mjs和check_scavenger_aftermath_vfx.mjs；最新规则取消云层；实机验证信号出屏与固定红圈锁定同帧、没有额外寻找延迟。当前不代表完整清道夫美术、主观音效或全场平衡通过。
+清道夫局部特效接入（2026-09-29）：使用独立ScavengerPresentation适配层，仅订阅现有事件一次；不设置全接管scene.scavengerVfx；轮廓接口供预警、电流与伤害共用，正式场景不再走坡面旧电弧回退。模块检查：check_vfx_asset_package.mjs、check_scavenger_call_vfx.mjs、check_scavenger_lightning_vfx.mjs、check_scavenger_targeting_vfx.mjs。素材来自boss-vfx 4b9ed08，未取飞弹/锚链；signal-flare-trail粗稿仅随manifest预载，不播放；特效核心已另行确认新信号方向获通过，正式信号、余雷及水平电面已从c9e53ac定点接入，另跑check_scavenger_signal_vfx.mjs和check_scavenger_aftermath_vfx.mjs；最新规则取消云层；实机验证信号出屏与固定红圈锁定同帧、没有额外寻找延迟。当前不代表完整清道夫美术、主观音效或全场平衡通过。
+
+轮廓专项：`node tools/check_scavenger_contour.mjs`、`node tools/check_scavenger_contour_vfx.mjs`，以及 `node tools/acceptance_scavenger.cjs` 的Cargo真箱/入口斜坡真实D+Space步骤。初始定位和单招隔离明确为fixture；移动箱及移除目前是逻辑验证，凸角/端帽精修和坡面裁片接缝待视觉审阅。

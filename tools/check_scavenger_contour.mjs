@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {surfaceContour,contourContact} from '../src/Systems/full-port/ScavengerContour.js';
+const scene=(rects,stairs=[])=>({arena:{allRects:rects},layout:{stairs}});
+const close=(a,b)=>assert(Math.abs(a-b)<.01,`${a} != ${b}`);
+const ground=[0,500,2000,40],box=[850,300,300,200],s=scene([ground,box]),f={rect:box,offset:150};
+let c=surfaceContour(s,f);close(c.length,900);close(c.leftLength,450);close(c.rightLength,450);
+assert(c.segments.some(e=>e.x1===850&&e.x2===850),'turn down box wall');assert(c.segments.some(e=>e.y1===500&&e.y2===500),'continue on touching floor');assert(!c.segments.some(e=>e.y1===500&&e.y2===500&&Math.min(e.x1,e.x2)>=850&&Math.max(e.x1,e.x2)<=1150),'no buried shared edge');
+assert(contourContact(c,{left:825,right:849,top:370,bottom:440}),'wall-side contact');assert(!contourContact(c,{left:900,right:930,top:370,bottom:440}),'cannot hurt through box interior');assert(!contourContact(c,{left:825,right:849,top:370,bottom:440},50),'unreached front cannot damage');
+const solo=[0,0,100,100],ss=scene([solo]);c=surfaceContour(ss,{rect:solo,offset:50});close(c.length,400);close(c.leftLength,200);close(c.rightLength,200);
+c=surfaceContour(ss,{rect:solo,offset:0});close(c.length,400);assert(c.segments.some(e=>e.x1===0&&e.x2===0),'exact corner also wraps');
+const long=[0,0,32768,40];c=surfaceContour(scene([long]),{rect:long,offset:1});assert(c);close(c.length,900);assert(c.segments.some(e=>e.length===1),'short edge on a long platform is not lost to normalized tolerance');
+const ramp={x1:0,y1:300,x2:300,y2:0};c=surfaceContour(scene([], [ramp]),{ramp,x:30});close(c.leftLength,Math.hypot(30,30));close(c.rightLength,Math.hypot(270,270));assert(c.length<900,'no transfer of unused side budget');
+const gapRamp={x1:400,y1:0,x2:500,y2:0};c=surfaceContour(scene([], [ramp,gapRamp]),{ramp,x:150});assert(c.segments.every(e=>Math.max(e.x1,e.x2)<=300),'never jumps air gap');
+const joint={x1:300,y1:0,x2:700,y2:0};c=surfaceContour(scene([], [ramp,joint]),{ramp,x:150});close(c.rightLength,450);assert(c.segments.some(e=>e.x2>300),'connected ramp continues along real surface');
+const before=surfaceContour(s,f);box[0]+=80;box[1]-=100;const moved=surfaceContour(s,f);close(moved.origin.x,before.origin.x+80);close(moved.origin.y,before.origin.y-100);s.arena.allRects=[ground];assert.equal(surfaceContour(s,f),null,'destroyed anchor ends field');
+const a=[0,100,500,50],b=[250,100,500,50];c=surfaceContour(scene([a,b]),{rect:a,offset:400});assert(c.segments.every(e=>!(e.x1===250&&e.x2===250)||e.y1===e.y2),'union hides overlap seams');assert(c.length<=900.01);
+console.log('PASS contour: 900/450 path lengths, box corners/floor union, walls/contact/front, short loop once, slope distance, true gaps, connected ramps, moving/removing anchor, overlap seams');

@@ -103,7 +103,7 @@ function harness() {
 check('actual tick applies all 24 DOT ticks under jitter and clears finished cast', () => {
     const {skills,rect,damage,hits,e}=harness();
     damage.take({amount:150,castId:'electric',cap:450},0);
-    skills.fields.push({rect,id:'electric',offset:100,until:6000,nextTick:250,sprites:[]});
+    skills.fields.push({rect,id:'electric',offset:100,startedAt:0,until:6000,nextTick:250,sprites:[]});
     let at=0,index=0;
     const jitter=[16,33,27,50,19];
     while(at<6020){at+=jitter[index++%jitter.length];e.clock=at;skills.tick();}
@@ -114,7 +114,7 @@ check('actual tick applies all 24 DOT ticks under jitter and clears finished cas
 });
 check('actual tick skips Dash and Blink immunity without deferred damage', () => {
     const {skills,rect,damage,hits,e,s}=harness();
-    skills.fields.push({rect,id:'electric',offset:100,until:1000,nextTick:250,sprites:[]});
+    skills.fields.push({rect,id:'electric',offset:100,startedAt:0,until:1000,nextTick:250,sprites:[]});
     s.playerController.directionalDash.isDashing=true;e.clock=250;skills.tick();
     s.playerController.directionalDash.isDashing=false;s.playerController.blinkAbility.isBlinking=true;e.clock=500;skills.tick();
     s.playerController.blinkAbility.isBlinking=false;e.clock=750;skills.tick();
@@ -124,7 +124,7 @@ check('actual tick skips Dash and Blink immunity without deferred damage', () =>
 });
 check('actual tick never damages after support removal', () => {
     const {skills,rect,hits,e,s}=harness();
-    skills.fields.push({rect,id:'electric',offset:100,until:6000,nextTick:250,sprites:[]});
+    skills.fields.push({rect,id:'electric',offset:100,startedAt:0,until:6000,nextTick:250,sprites:[]});
     s.arena.allRects=[];e.clock=250;skills.tick();
     assert.equal(hits.length,0);
     assert.equal(skills.fields.length,0);

@@ -1,8 +1,9 @@
+import {surfaceContour,contourContact} from './ScavengerContour.js';
 import ScavengerCue from './ScavengerCue.js';
 // Formal-scene skills. Timings other than confirmed damage/duration are tuning defaults.
 export const SKILL_TUNING = Object.freeze({scavenger:{call:400,signal:500,search:0,lock:1300,warning:2200,fall:450,recover:1000,cooldown:22000,duration:6000},piercing:{warning:900,gap:300,recover:1000,cooldown:35000,range:4400,width:48}});
 // Learning is not implemented by the VFX bridge. A future learning profile is sampled once.
-export function scavengerPlan(profile){const valid=profile&&Number.isFinite(profile.strength)&&Number.isFinite(profile.lockMs),learningStrength=valid?Math.max(0,Math.min(1,profile.strength)):.3;return {learningStrength,width:600+300*learningStrength,lockMs:valid?Math.max(1000,Math.min(1300,profile.lockMs)):1300,learningSource:valid?'profile':'default'};}
+export function scavengerPlan(profile){const valid=profile&&Number.isFinite(profile.strength)&&Number.isFinite(profile.lockMs),learningStrength=valid?Math.max(0,Math.min(1,profile.strength)):.3;return {learningStrength,width:900,lockMs:valid?Math.max(1000,Math.min(1300,profile.lockMs)):1300,learningSource:valid?'profile':'default'};}
 export function beamHitsBody(ray,body,width=48) {
   // Slab intersection with the player AABB expanded by beam half-width.
   let lo=0,hi=ray.range;
@@ -30,9 +31,11 @@ export default class FullPortSkills {
   this.s.events.once('shutdown',()=>this.clear('shutdown'));
  }
  spark(x,y,tint=0x99eaff){return this.s.add.sprite(x,y,'pathbreaker_energy',0).setDepth(53).setScale(.8).setTint(tint).play('pathbreaker_arc_loop');}
+ contourFor(a){const surface=a.surface||a,source=a.rect||a.ramp?a:(a._contourSurface??={});if(source!==a){delete source.rect;delete source.ramp;Object.assign(source,{...surface,x:a.x,offset:surface.rect?(a.offset??a.x-surface.rect[0]):0});}return surfaceContour(this.s,source);}
  emitScavenger(type,a,extra={}){
   const surface=a.surface||a,span=surface.rect||surface.ramp?surfaceSpan(this.s,{...surface,x:a.x,width:a.width,offset:surface.rect?(a.offset??a.x-surface.rect[0]):0}):null;
-  const data={type,castId:a.id,at:this.e.clock,phase:a.phase??'field',boss:a.bossSnapshot?{...a.bossSnapshot}:null,origin:a.origin?{...a.origin}:null,x:a.rect?a.rect[0]+a.offset:a.x,y:span?span.y(a.rect?a.rect[0]+a.offset:a.x):a.y,span:span?{left:span.left,right:span.right,leftY:span.y(span.left),rightY:span.y(span.right)}:null,remainingMs:Math.max(0,a.until!==undefined?a.until-this.e.clock:a.stage==='falling'?(a.fallMs??0)-this.e.clock+(a.releasedAt??this.e.clock):(a.warningMs??0)+(a.fallMs??0)-this.e.clock+(a.at??this.e.clock)),width:a.width??900,learningStrength:a.learningStrength??0,surface:surface.rect?{kind:'rect',rect:[...surface.rect]}:surface.ramp?{kind:'ramp',x1:surface.ramp.x1,y1:surface.ramp.y1,x2:surface.ramp.x2,y2:surface.ramp.y2}:null,...extra};
+  a.contour=this.contourFor(a);
+  const data={contour:a.contour?{...a.contour,origin:{...a.contour.origin},segments:a.contour.segments.map(s=>({...s}))}:null,type,castId:a.id,at:this.e.clock,phase:a.phase??'field',boss:a.bossSnapshot?{...a.bossSnapshot}:null,origin:a.origin?{...a.origin}:null,x:a.rect?a.rect[0]+a.offset:a.x,y:span?span.y(a.rect?a.rect[0]+a.offset:a.x):a.y,span:span?{left:span.left,right:span.right,leftY:span.y(span.left),rightY:span.y(span.right)}:null,remainingMs:Math.max(0,a.until!==undefined?a.until-this.e.clock:a.stage==='falling'?(a.fallMs??0)-this.e.clock+(a.releasedAt??this.e.clock):(a.warningMs??0)+(a.fallMs??0)-this.e.clock+(a.at??this.e.clock)),width:a.width??900,learningStrength:a.learningStrength??0,surface:surface.rect?{kind:'rect',rect:[...surface.rect]}:surface.ramp?{kind:'ramp',x1:surface.ramp.x1,y1:surface.ramp.y1,x2:surface.ramp.x2,y2:surface.ramp.y2}:null,...extra};
   this.s.events?.emit?.('scavenger-vfx',data);
   this.s.scavengerVfx?.play?.(type,data);
  }
@@ -78,13 +81,13 @@ export default class FullPortSkills {
   if(this.s.inspection||this.e.result)return;
   this.traceMovement();const now=this.e.clock,p=this.s.player.body;
   for(const field of [...this.fields]){
-   const span=surfaceSpan(this.s,field);
-   if(!span){this.emitScavenger('field-end',field,{reason:'removed'});field.sprites.forEach(s=>s.destroy());this.fields.splice(this.fields.indexOf(field),1);this.e.damage.clearCast(field.id);this.e.log('scavenger-surface-ended',{castId:field.id,reason:'removed'});continue;}
+   const span=surfaceSpan(this.s,field);field.contour=surfaceContour(this.s,field);
+   if(!span||!field.contour?.segments.length){this.emitScavenger('field-end',field,{reason:'removed'});field.sprites.forEach(s=>s.destroy());this.fields.splice(this.fields.indexOf(field),1);this.e.damage.clearCast(field.id);this.e.log('scavenger-surface-ended',{castId:field.id,reason:'removed'});continue;}
    this.emitScavenger('field-update',field,{spread:Math.min(1,Math.max(0,(now-(field.startedAt??now))/300))});
-   const onField=p.right>=span.left&&p.left<=span.right&&Math.abs(p.bottom-span.y(p.center.x))<=22&&p.velocity.y>=-20,dashing=onField&&this.s.playerController.directionalDash.isDashing;
+   const onField=contourContact(field.contour,p,450*Math.min(1,Math.max(0,(now-(field.startedAt??now))/300))),dashing=onField&&this.s.playerController.directionalDash.isDashing;
    if(dashing&&!field.dashContact)this.emitScavenger('player-dash',field,{player:{x:p.center.x,y:p.center.y},direction:{x:Math.sign(p.velocity.x||0),y:Math.sign(p.velocity.y||0)}});field.dashContact=dashing;
    field.sprites.forEach((s,i)=>{const x=span.left+(span.right-span.left)*i/Math.max(1,field.sprites.length-1);s.setPosition(x,span.y(x)-20).setAlpha(.6+.3*Math.sin(now*.012+i));});
-   while(now>=field.nextTick&&field.nextTick<=field.until){field.nextTick+=250;const on=p.right>=span.left&&p.left<=span.right&&Math.abs(p.bottom-span.y(p.center.x))<=22&&p.velocity.y>=-20;
+   while(now>=field.nextTick&&field.nextTick<=field.until){field.nextTick+=250;const on=contourContact(field.contour,p,450*Math.min(1,Math.max(0,(field.nextTick-250-(field.startedAt??now))/300)));
     if(on&&!this.s.playerController.directionalDash.isDashing&&!this.s.playerController.blinkAbility.isBlinking){const before=this.e.damage?.hp;this.e.hurt('清道夫电面',{amount:12.5,castId:field.id,cap:450,dot:true});if(this.e.result||!this.fields.includes(field))return;if(this.e.damage?.hp<before)this.emitScavenger('player-hurt',field,{player:{x:p.center.x,y:p.center.y},amount:before-this.e.damage.hp});}}
    if(now>=field.until){this.emitScavenger('field-end',field,{reason:'expired'});field.sprites.forEach(s=>s.destroy());this.fields.splice(this.fields.indexOf(field),1);this.e.damage.clearCast(field.id);this.e.log('scavenger-surface-ended',{castId:field.id,reason:'expired'});}
   }
@@ -107,7 +110,7 @@ export default class FullPortSkills {
     }
    }
    if(a.stage==='warning'||a.stage==='falling'){
-    const surface=surfaceBelow(s,a.x,a.fallTop);a.surface=surface;a.y=surface?.y??a.y;
+    const surface=surfaceBelow(s,a.x,a.fallTop);a.surface=surface;a.y=surface?.y??a.y;a.contour=this.contourFor(a);
     const preview=surface&&{...surface,x:a.x,width:a.width,offset:surface.rect?a.x-surface.rect[0]:0},span=preview&&surfaceSpan(s,preview);
     a.cue?.update(now,span,Math.max(0,a.stage==='warning'?(a.warningMs-now+a.at+t.fall)/1000:(t.fall-now+a.releasedAt)/1000));
     this.label.setText(a.stage==='warning'?'清道夫 · 呼叫电流支援':'清道夫 · 电流落下');
@@ -121,9 +124,9 @@ export default class FullPortSkills {
      a.cue?.destroy();a.cue=null;a.flare?.destroy();a.flare=null;
      if(surface){
       const field={...surface,id:a.id,x:a.x,width:a.width,learningStrength:a.learningStrength,bossSnapshot:{...a.bossSnapshot},origin:{...a.origin},startedAt:now,offset:surface.rect?a.x-surface.rect[0]:0,until:now+t.duration,nextTick:now+250,sprites:[]};
-      const span=surfaceSpan(s,field);if(!a.externalVfx)for(let x=span.left;x<=span.right;x+=100)field.sprites.push(this.spark(x,span.y(x)-20).setScale(25/12).setDepth(451));this.fields.push(field);
+      const span=surfaceSpan(s,field);if(!a.externalVfx&&!s.scavengerPresentation)for(let x=span.left;x<=span.right;x+=100)field.sprites.push(this.spark(x,span.y(x)-20).setScale(25/12).setDepth(451));this.fields.push(field);
       this.emitScavenger('impact',field);this.emitScavenger('field-start',field,{spreadMs:300});
-      if(!a.externalVfx){const burst=s.add.sprite(a.x,surface.y-28,'pathbreaker_energy',16).setScale(25/6).setDepth(452).play('scavenger_burst');this.beams.push({sprites:[burst],until:now+450});}e.sound('destruction_fire_clean');
+      if(!a.externalVfx&&!s.scavengerPresentation){const burst=s.add.sprite(a.x,surface.y-28,'pathbreaker_energy',16).setScale(25/6).setDepth(452).play('scavenger_burst');this.beams.push({sprites:[burst],until:now+450});}e.sound('destruction_fire_clean');
       const p=s.player.body;if(p.right>=a.x-150&&p.left<=a.x+150&&p.bottom>=surface.y-90&&p.top<=surface.y+12&&!s.playerController.blinkAbility.isBlinking)e.hurt('清道夫冲击',{amount:150,castId:a.id,cap:450});
       if(e.result||this.action!==a)return true;
       e.log('scavenger-impact',{castId:a.id,x:a.x,y:surface.y,duration:t.duration});
