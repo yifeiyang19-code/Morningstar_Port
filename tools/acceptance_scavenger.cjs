@@ -87,19 +87,25 @@ window.__acceptance = {
   }
   async function age(ms){await wait(ms=>{const s=window.__acceptance.scene(),a=s.encounter.pressure.skills.action;return a&&s.encounter.clock-a.at>=ms;},ms);}
   async function capture(name){await page.screenshot({path:path.join(out,name+'.png')});}
+  const visual=()=>page.evaluate(()=>{
+   const s=window.__acceptance.scene(),p=s.scavengerPresentation,a=s.encounter.pressure.skills.action,t=p?.scavengerTargeting;
+   return {clock:s.encounter.clock,metrics:p?{...p.metrics}:null,muzzle:p?.scavengerCall.muzzleAt(4),signalOrigin:a?.cue?.signalOrigin,targetPhase:t?.state?.phase,targetVisible:!!t?.reticle?.visible,legacyMarkers:a?.cue?.markers?.map(o=>o.visible),legacyLabel:a?.cue?.label?.visible,lightning:[...(p?.scavengerLightning.casts.values()||[])].map(e=>({phase:e.phase,at:e.at,sprites:e.sprites.map(o=>({id:o.id,visible:o.sprite.visible,frame:o.sprite.frame.name,cropped:o.sprite.isCropped}))}))};
+  });
   const vfx=()=>page.evaluate(()=>window.__scavengerEvents);
   const action=()=>page.evaluate(()=>{const a=window.__acceptance.scene().encounter.pressure.skills.action;return a?{playerX:window.__acceptance.scene().player.body.center.x,x:a.x,y:a.y,at:a.at,phase:a.phase,stage:a.stage,lockedAt:a.lockedAt,lockMs:a.lockMs,releasedAt:a.releasedAt}:null;});
   await step('B2-handoff-order-lock-duration-fall-and-real-dash',async()=>{
    await fixture(7808);const initialHp=(await read()).hp;
    await age(100);await capture('01-call');
-   await age(550);await capture('02-signal');
+   await age(550);report.launchVisual=await visual();assert.deepEqual(report.launchVisual.metrics,{calls:1,launches:1,impacts:0});assert(Math.hypot(report.launchVisual.muzzle.x-report.launchVisual.signalOrigin.x,report.launchVisual.muzzle.y-report.launchVisual.signalOrigin.y)<1,'Signal starts at raised-arm muzzle');await capture('02-signal');
    await wait(()=>window.__acceptance.scene().encounter.pressure.skills.action?.phase==='locked');
    const locked=await action();assert.equal(locked.lockMs,1300,'Unlearned default locks for 1300ms');await capture('03-locked-warning');
+      report.lockVisual=await visual();assert.equal(report.lockVisual.targetPhase,'lock');assert(report.lockVisual.targetVisible);assert(report.lockVisual.legacyMarkers.length>0&&report.lockVisual.legacyMarkers.every(v=>!v),'Legacy markers hidden while new targeting is shown');assert.equal(report.lockVisual.legacyLabel,false);
+   await tap('m');const paused=await visual();await frames(12);assert.deepEqual(await visual(),paused,'M freezes effect phase and frame together with encounter clock');await tap('m');
    assert((await read()).hp>=initialHp,'Warning cannot cause damage');
    await wait(()=>window.__acceptance.scene().encounter.pressure.skills.action?.stage==='falling');
    const falling=await action();assert(falling.releasedAt-locked.lockedAt>=1300,'Full locked warning must finish before falling');
-   assert((await read()).hp>=initialHp,'Falling start cannot cause damage');await capture('04-falling');
-   await wait(()=>window.__acceptance.scene().encounter.pressure.skills.fields.length>0);await capture('05-impact-field');
+   assert((await read()).hp>=initialHp,'Falling start cannot cause damage');report.fallVisual=await visual();assert.equal(report.fallVisual.metrics.impacts,0);assert.equal(report.fallVisual.lightning[0].phase,'fall');assert.equal(report.fallVisual.lightning[0].sprites.length,3);assert(report.fallVisual.lightning[0].sprites.every(s=>s.cropped&&Number(s.frame)<2),'All three lightning layers use cropped lead-in before actual impact');await capture('04-falling');
+   await wait(()=>window.__acceptance.scene().encounter.pressure.skills.fields.length>0);report.impactVisual=await visual();assert.deepEqual(report.impactVisual.metrics,{calls:1,launches:1,impacts:1});assert.equal(report.impactVisual.lightning[0].phase,'impact');assert(report.impactVisual.lightning[0].sprites.every(s=>!s.cropped&&Number(s.frame)>=2),'Lightning peak follows the authoritative impact event');await capture('05-impact-field');
    const impact=await page.evaluate(()=>window.__acceptance.scene().encounter.audit.find(e=>e.kind==='scavenger-impact'));
    assert(impact.at-falling.releasedAt>=450,'Full 450ms fall precedes impact');
    assert(impact.at-falling.releasedAt<550,'Fall timing must not drift to the old 800ms');
@@ -139,6 +145,12 @@ window.__acceptance = {
    assert(end.at-start.at>=6000&&end.at-start.at<6100,'Six-second expiry reflected in event contract');assert.equal(end.reason,'expired');
    assert(report.stationary.vfx.some(e=>e.type==='player-dash'),'Actual Dash emits VFX cue');
    report.contract={required,fieldDuration:end.at-start.at,lockSpan:locked.span};
+  });
+  await step('R-destroys-active-presentation-and-resets-metrics',async()=>{
+   await fixture(7808);await age(550);await page.evaluate(()=>{window.__oldPresentation=window.__acceptance.scene().scavengerPresentation;});
+   await tap('r');await wait(()=>window.__acceptance.read().ready&&window.__acceptance.read().inspection);
+   report.retry=await page.evaluate(()=>{const old=window.__oldPresentation,p=window.__acceptance.scene().scavengerPresentation;return {oldDead:old.dead,oldEffects:old.effects.length,oldActor:!!old.scavengerCall.actor,oldTarget:!!old.scavengerTargeting.state,oldLightning:old.scavengerLightning.casts.size,metrics:{...p.metrics}};});
+   assert.deepEqual(report.retry,{oldDead:true,oldEffects:0,oldActor:false,oldTarget:false,oldLightning:0,metrics:{calls:0,launches:0,impacts:0}});
   });
   if(report.steps.some(s=>s.status!=='PASS'))throw new Error('One or more cue checks failed');
   report.status='PASS';console.log('PASS scavenger cue acceptance');

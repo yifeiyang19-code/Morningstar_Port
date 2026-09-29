@@ -4,6 +4,13 @@
 
 ## 2026-09-29
 
+### 清道夫局部特效接入（已实现待验收）
+- 与特效核心 agent 对齐后，仅从其 `4b9ed08` 提取清道夫资源、Call / Targeting / Lightning 与资源加载器；正式场景使用独立 Presentation，不混入导弹、锚链或地图改动。保留原伤害、锁点、电面六秒和临时信号弹；临时弹体出口对齐举臂第 4 帧炮口。
+- 同步记录此前已确认的局部美术规则：三张举臂关键姿势、雷柱比例轮廓配色、橙红预警与当前冷蓝遮暗；不代表整招或主观音效通过。正式信号弹由特效核心继续制作，后续独立接入。
+- 四项资源/特效检查及 `check_scavenger_cue.mjs` PASS；`node tools/acceptance_scavenger.cjs` 实机 PASS，证据 `artifacts/acceptance/scavenger-cues/2026-09-29T21-00-37-780Z/`。隔离单招 fixture 中真实 D / Space / Dash 操作、伤害和六秒电面断言保留，新增事件 1/1/1、炮口对齐、新旧预警切换、雷柱落地达峰、M 暂停和 R 清理全部通过。[锁定实机](boss-scavenger/integrated-lock.png) / [雷柱实机](boss-scavenger/integrated-impact.png)。
+- 未覆盖：自然战斗平衡、斜坡与移动箱、主观音效；正式信号弹、天空回应、扩散/残留新特效和仅落地施法仍待完成。
+- 合并前同步 main 后，`node tools/acceptance.cjs` PASS：31 个路线节点、电源、格挡、A/B、吊箱与重启；证据 `artifacts/acceptance/2026-09-29T21-03-16-602Z/`。
+
 ### B1/B2累计判定与清道夫可读性（已实现待验收）
 - 用户反馈战斗运行正常但整体仍未达标。本轮只改A/B判定和清道夫，狂暴地图封锁保留。A/B由6轮改3次累计成功（次数试调）；失败不扣，E退出 / 超距暂停保留，Space / Q先退出再真实躲避，回设备E继续；B完成后的新校准从0开始。A/D在操作时仍专用于判定，设备常驻退出提示。
 - 清道夫复用现有像素弹体 / 电流帧，呼叫400ms、连续1200ms升空移向锁定上空、2400ms释放后800ms下降；橙红真实电面范围和倒计时高于B1暗幕。修正Boss朝向与信号弹出口一致；伤害150+50/秒×6秒、锁点、地形拦截与已释放中断规则不变。
@@ -116,3 +123,8 @@
 - 新ScavengerSignal在权威launch读取发射帧muzzle并冻结起点，500ms二次加速出屏，search-start结束弹体；烟迹沿真实路径分布独立停留/消散，最多24粒，隐藏旧临时信号及尾烟，保留后续电面fallback。未改技能判定或已通过预警/阴影。
 - signal专项与原BossVfx、Call、Targeting、Lightning、素材契约及cue检查PASS；8004真实左行、自然施法捕获signal-launch-live、signal-flight-live、signal-residue-live，灰度signal-flight-gray。移动目标等待曾超时，随后观察位置并停止左行；无传送或强制施法。烟迹在深色繁密结构前仍偏含蓄，实机新增帧待用户确认。整招、天空回应与最终录像不在本次完成范围。
 - 复测真实R重启恢复Cargo巡览、生命2000与Boss100%，浏览器无错误。素材线程另获“允许接入”，已执行；此许可不记为实机视觉已通过。
+
+### 2026-09-29 锚链A4破防效果（用户已通过）
+- 用户观看实机后回复“允许通过”。确认当前六帧破盾、破裂声、抛飞尘迹与实际落地扬尘；普通受击不触发。不扩大到完整锚链模型、低位横扫、批量飞箱或卡锚重置。
+- 证据：[正常速度原音](../artifacts/recordings/anchor-guard/2026-09-29T19-21-44-256Z/full.webm)、[局部特写](../artifacts/recordings/anchor-guard/2026-09-29T19-21-44-256Z/detail.webm)、[慢放入口](../artifacts/recordings/anchor-guard/2026-09-29T19-21-44-256Z/review.html)。录像在本地保留；初始位置与单次出招是fixture，使用真实F，未修改伤害/击飞/预警/镜头。
+- 美术规则已同步AGENTS.md 2.5，当前缺口及素材状态已更新；本轮只记录确认，不修改玩法或特效代码。

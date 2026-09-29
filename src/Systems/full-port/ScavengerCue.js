@@ -28,9 +28,9 @@ export default class ScavengerCue {
    this.markers.forEach((sprite,i)=>{const x=span.left+(span.right-span.left)*i/(count-1),left=Math.max(0,48-(x-span.left)/SCALE),right=Math.min(96,48+(span.right-x)/SCALE);sprite.setVisible(i<count).setPosition(x,span.y(x)-14).setCrop(left,0,Math.max(0,right-left),96).setAlpha(phase==='search'?.45:.65+.3*Math.sin(now*.012+i));});
   }else this.markers.forEach(sprite=>sprite.setVisible(false));
   if(a.stage==='warning'){
-   const p=signalPosition(a.origin,this.sky,age);
+   const origin=this.signalOrigin??a.origin,p=signalPosition(origin,this.sky,age);
    this.flare.setVisible(age<900).setPosition(p.x,p.y).setRotation(-Math.PI/2);
-   this.trail.forEach((sprite,i)=>{const q=signalPosition(a.origin,this.sky,age-(i+1)*70);sprite.setVisible(age>SCAVENGER_CALL&&age<2200).setPosition(q.x,q.y).setRotation(-Math.PI/2).setAlpha(Math.max(0,(.5-i*.08)*Math.min(1,(2200-age)/1300)));});
+   this.trail.forEach((sprite,i)=>{const q=signalPosition(origin,this.sky,age-(i+1)*70);sprite.setVisible(age>SCAVENGER_CALL&&age<2200).setPosition(q.x,q.y).setRotation(-Math.PI/2).setAlpha(Math.max(0,(.5-i*.08)*Math.min(1,(2200-age)/1300)));});
    this.label.setText(phase==='locked'?`清道夫 · 落点已锁定\n${remaining.toFixed(1)} 秒后冲击 · 离开橙红电面`:phase==='search'?'清道夫 · 寻找目标（尚未锁定）':`清道夫 · ${p.stage}`);
   }else{
    if(!this.dropping){this.dropping=true;this.flare.setTexture('pathbreaker_energy',8).clearTint().play('scavenger_drop').setRotation(0);}
