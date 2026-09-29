@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "packageId": "common.targeting",
   "kind": "common",
-  "status": "implemented-awaiting-review",
+  "status": "user-approved",
   "sheets": [
     {
       "id": "reticle",
@@ -504,5 +504,11 @@
       "changes": "80ms active excerpt with 8ms fades; no overlapping long beeps"
     }
   ],
-  "approvals": []
+  "approvals": [
+    {
+      "date": "2026-09-29",
+      "scope": "清道夫寻找/锁定首个实机切片：橙红扫描束、空心准星、范围提示、四档倒计时及当前冷蓝阴影/空间遮暗；不含整招、斜坡/移动箱实机覆盖或主观音效听感",
+      "status": "user-approved"
+    }
+  ]
 }
