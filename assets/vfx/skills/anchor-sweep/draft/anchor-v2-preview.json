@@ -10,11 +10,13 @@
     "offlinePreview": true
   },
   "crateLaunch": {
-    "source": "direct mech friction-sparks + impact-dust",
+    "source": "modified from mech reference via imagegen; expanded visible footprint",
     "frames": 8,
     "instancesPerCrate": 4,
     "instancesAt12Crates": 48,
-    "extraEmitterParticles": 0
+    "extraEmitterParticles": 0,
+    "maxDustWidthBefore": 64,
+    "maxDustWidthAfter": 169
   },
   "groundImpact": {
     "source": "reference-edited new art",
