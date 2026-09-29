@@ -81,3 +81,6 @@
 - 提供完整特效事件、独立位置/表面快照、移动表面范围及销毁/结束清理，外部渲染器接管时关闭旧提示。伤害150+24×12.5、6秒电面、Dash免伤保持。动态学习尚未实现，默认宽690；完整美术和三张抬臂关键姿势仍归boss-vfx。
 - check_scavenger_cue.mjs、check_full_port_skills.mjs PASS。专项实机 artifacts/acceptance/scavenger-cues/2026-09-29T18-40-50-447Z 全部PASS：实测锁定1316.5ms、坠落466.2ms；真实D寻找跟随/锁定固定，双击D免伤，B1跑跳逃离保持2000HP，电面6015.9ms结束。初始定位/强制单技能是fixture，不代表自然调度或视觉通过。[锁定实机](boss-scavenger/handoff-locked.png)。
 - merge main 后 node tools/acceptance.cjs 全部PASS，证据 artifacts/acceptance/2026-09-29T18-42-20-378Z；31个路线节点、G电源、格挡、A/B判定、吊爪、重启覆盖。源码与专项记录哈希核对一致。
+
+### 清道夫阶段 1 接入（已实现待验收）
+三姿势保持不变，补 8 帧动作、独立原像素拖影、紫白炮口六帧、接地尘浪；同步 main 5911a98 事件接口，仅通过 VFX 模块订阅，不改技能判定。实机自然施法验证举臂/发射/恢复，修正脚底注册；截图 `artifacts/vfx/scavenger/call-fired-live.png`。核心仍允许悬空施法，临时信号弹 origin 未对齐新炮口；完整天空回应与落雷电面未制作。

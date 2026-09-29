@@ -116,8 +116,8 @@ smear.save(O/'arm-smear.png')
 # Reuse existing pixel VFX, only reorient / recolor offline into the confirmed purple-white palette.
 colors=[tuple(bytes.fromhex(c)) for c in ['211b36','45305f','754a99','ad75cf','ddacf4','fff4ff']]
 muzzle=Image.open(R/'assets/vfx/muzzle.png').convert('RGBA'); muzzleSheet=Image.new('RGBA',(80*6,80))
-for i in range(6):
- cel=muzzle.crop((i*72,0,(i+1)*72,40)).transpose(Image.Transpose.ROTATE_90)
+for i,sourceFrame in enumerate([5,4,3,2,1,0]):
+ cel=muzzle.crop((sourceFrame*72,0,(sourceFrame+1)*72,40)).transpose(Image.Transpose.ROTATE_90)
  cel.putdata([(*colors[min(5,int((.2126*r+.7152*g+.0722*b)/256*6))],a) if a else (0,0,0,0) for r,g,b,a in cel.get_flattened_data()])
  muzzleSheet.alpha_composite(cel,(i*80+20,4))
 muzzleSheet.save(O/'signal-muzzle.png')
