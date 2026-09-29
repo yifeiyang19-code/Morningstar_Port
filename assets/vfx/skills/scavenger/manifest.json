@@ -8,7 +8,7 @@
       "id": "lightning-core",
       "file": "draft/main-lightning-core.png",
       "frameWidth": 384,
-      "frameHeight": 384,
+      "frameHeight": 576,
       "columns": 4,
       "rows": 2,
       "frameCount": 8,
@@ -20,7 +20,7 @@
       },
       "pivot": {
         "x": 192,
-        "y": 368
+        "y": 552
       },
       "mirrorX": false,
       "alphaMode": "binary",
@@ -33,7 +33,7 @@
       "id": "lightning-body",
       "file": "draft/main-lightning-body.png",
       "frameWidth": 384,
-      "frameHeight": 384,
+      "frameHeight": 576,
       "columns": 4,
       "rows": 2,
       "frameCount": 8,
@@ -45,7 +45,7 @@
       },
       "pivot": {
         "x": 192,
-        "y": 368
+        "y": 552
       },
       "mirrorX": false,
       "alphaMode": "binary",
@@ -58,7 +58,7 @@
       "id": "lightning-edge",
       "file": "draft/main-lightning-edge.png",
       "frameWidth": 384,
-      "frameHeight": 384,
+      "frameHeight": 576,
       "columns": 4,
       "rows": 2,
       "frameCount": 8,
@@ -70,7 +70,7 @@
       },
       "pivot": {
         "x": 192,
-        "y": 368
+        "y": 552
       },
       "mirrorX": false,
       "alphaMode": "binary",
@@ -170,8 +170,8 @@
         "bounds": {
           "x": 134,
           "y": 0,
-          "width": 134,
-          "height": 367
+          "width": 131,
+          "height": 558
         },
         "sockets": {},
         "contacts": []
@@ -179,10 +179,10 @@
       {
         "frame": 1,
         "bounds": {
-          "x": 122,
+          "x": 134,
           "y": 0,
-          "width": 156,
-          "height": 366
+          "width": 147,
+          "height": 558
         },
         "sockets": {},
         "contacts": []
@@ -190,10 +190,10 @@
       {
         "frame": 2,
         "bounds": {
-          "x": 43,
+          "x": 89,
           "y": 0,
-          "width": 290,
-          "height": 371
+          "width": 222,
+          "height": 558
         },
         "sockets": {},
         "contacts": []
@@ -201,10 +201,10 @@
       {
         "frame": 3,
         "bounds": {
-          "x": 106,
+          "x": 125,
           "y": 0,
-          "width": 198,
-          "height": 367
+          "width": 187,
+          "height": 558
         },
         "sockets": {},
         "contacts": []
@@ -212,10 +212,10 @@
       {
         "frame": 4,
         "bounds": {
-          "x": 114,
-          "y": 3,
-          "width": 156,
-          "height": 361
+          "x": 112,
+          "y": 2,
+          "width": 164,
+          "height": 558
         },
         "sockets": {},
         "contacts": []
@@ -223,10 +223,10 @@
       {
         "frame": 5,
         "bounds": {
-          "x": 120,
+          "x": 135,
           "y": 3,
-          "width": 152,
-          "height": 361
+          "width": 150,
+          "height": 557
         },
         "sockets": {},
         "contacts": []
@@ -236,8 +236,8 @@
         "bounds": {
           "x": 119,
           "y": 3,
-          "width": 145,
-          "height": 361
+          "width": 153,
+          "height": 557
         },
         "sockets": {},
         "contacts": []
@@ -245,10 +245,10 @@
       {
         "frame": 7,
         "bounds": {
-          "x": 120,
-          "y": 60,
-          "width": 140,
-          "height": 304
+          "x": 143,
+          "y": 7,
+          "width": 139,
+          "height": 553
         },
         "sockets": {},
         "contacts": []
@@ -258,10 +258,10 @@
       {
         "frame": 0,
         "bounds": {
-          "x": 132,
+          "x": 129,
           "y": 0,
-          "width": 140,
-          "height": 367
+          "width": 139,
+          "height": 558
         },
         "sockets": {},
         "contacts": []
@@ -269,10 +269,10 @@
       {
         "frame": 1,
         "bounds": {
-          "x": 113,
+          "x": 128,
           "y": 0,
-          "width": 166,
-          "height": 365
+          "width": 158,
+          "height": 558
         },
         "sockets": {},
         "contacts": []
@@ -280,10 +280,10 @@
       {
         "frame": 2,
         "bounds": {
-          "x": 36,
+          "x": 84,
           "y": 0,
-          "width": 304,
-          "height": 368
+          "width": 231,
+          "height": 558
         },
         "sockets": {},
         "contacts": []
@@ -291,10 +291,10 @@
       {
         "frame": 3,
         "bounds": {
-          "x": 101,
+          "x": 119,
           "y": 0,
-          "width": 206,
-          "height": 368
+          "width": 196,
+          "height": 558
         },
         "sockets": {},
         "contacts": []
@@ -302,10 +302,10 @@
       {
         "frame": 4,
         "bounds": {
-          "x": 106,
-          "y": 3,
-          "width": 166,
-          "height": 363
+          "x": 108,
+          "y": 2,
+          "width": 171,
+          "height": 557
         },
         "sockets": {},
         "contacts": []
@@ -313,10 +313,10 @@
       {
         "frame": 5,
         "bounds": {
-          "x": 117,
-          "y": 3,
-          "width": 161,
-          "height": 360
+          "x": 128,
+          "y": 2,
+          "width": 163,
+          "height": 558
         },
         "sockets": {},
         "contacts": []
@@ -324,10 +324,10 @@
       {
         "frame": 6,
         "bounds": {
-          "x": 113,
-          "y": 3,
-          "width": 155,
-          "height": 361
+          "x": 115,
+          "y": 2,
+          "width": 163,
+          "height": 558
         },
         "sockets": {},
         "contacts": []
@@ -335,10 +335,10 @@
       {
         "frame": 7,
         "bounds": {
-          "x": 113,
-          "y": 53,
-          "width": 154,
-          "height": 310
+          "x": 138,
+          "y": 2,
+          "width": 152,
+          "height": 558
         },
         "sockets": {},
         "contacts": []
@@ -348,10 +348,10 @@
       {
         "frame": 0,
         "bounds": {
-          "x": 126,
+          "x": 124,
           "y": 0,
-          "width": 147,
-          "height": 369
+          "width": 151,
+          "height": 558
         },
         "sockets": {},
         "contacts": []
@@ -359,10 +359,10 @@
       {
         "frame": 1,
         "bounds": {
-          "x": 113,
+          "x": 123,
           "y": 0,
-          "width": 172,
-          "height": 368
+          "width": 168,
+          "height": 558
         },
         "sockets": {},
         "contacts": []
@@ -370,10 +370,10 @@
       {
         "frame": 2,
         "bounds": {
-          "x": 36,
+          "x": 78,
           "y": 0,
-          "width": 298,
-          "height": 374
+          "width": 243,
+          "height": 558
         },
         "sockets": {},
         "contacts": []
@@ -381,10 +381,10 @@
       {
         "frame": 3,
         "bounds": {
-          "x": 94,
+          "x": 116,
           "y": 0,
-          "width": 218,
-          "height": 371
+          "width": 204,
+          "height": 558
         },
         "sockets": {},
         "contacts": []
@@ -392,10 +392,10 @@
       {
         "frame": 4,
         "bounds": {
-          "x": 106,
+          "x": 103,
           "y": 3,
-          "width": 173,
-          "height": 364
+          "width": 181,
+          "height": 557
         },
         "sockets": {},
         "contacts": []
@@ -403,10 +403,10 @@
       {
         "frame": 5,
         "bounds": {
-          "x": 112,
+          "x": 123,
           "y": 3,
-          "width": 167,
-          "height": 364
+          "width": 172,
+          "height": 557
         },
         "sockets": {},
         "contacts": []
@@ -414,10 +414,10 @@
       {
         "frame": 6,
         "bounds": {
-          "x": 111,
+          "x": 109,
           "y": 3,
-          "width": 161,
-          "height": 364
+          "width": 174,
+          "height": 557
         },
         "sockets": {},
         "contacts": []
@@ -425,10 +425,10 @@
       {
         "frame": 7,
         "bounds": {
-          "x": 115,
-          "y": 53,
-          "width": 153,
-          "height": 314
+          "x": 134,
+          "y": 2,
+          "width": 161,
+          "height": 558
         },
         "sockets": {},
         "contacts": []
@@ -442,9 +442,9 @@
         "draft/main-lightning-core.png"
       ],
       "classification": "modified",
-      "origin": "source/main-lightning-source.png",
+      "origin": "source/main-lightning-tall-source.png",
       "license": "AI output derived from existing project references; source rights retained",
-      "changes": "Built-in imagegen reference edit; offline equal-axis downsample, locked palette and binary alpha. Anchor uses single master and 8x Scale2x rotation.",
+      "changes": "Built-in imagegen reference edit adds upper lightning length; uniform offline resize, locked palette, binary alpha, layer separation; no nonuniform scaling.",
       "reference": "assets/images/effects/phase_lightning_3.png; assets/images/rework/pathbreaker_energy_frames_v2.png"
     },
     {
@@ -452,9 +452,9 @@
         "draft/main-lightning-body.png"
       ],
       "classification": "modified",
-      "origin": "source/main-lightning-source.png",
+      "origin": "source/main-lightning-tall-source.png",
       "license": "AI output derived from existing project references; source rights retained",
-      "changes": "Built-in imagegen reference edit; offline equal-axis downsample, locked palette and binary alpha. Anchor uses single master and 8x Scale2x rotation.",
+      "changes": "Built-in imagegen reference edit adds upper lightning length; uniform offline resize, locked palette, binary alpha, layer separation; no nonuniform scaling.",
       "reference": "assets/images/effects/phase_lightning_3.png; assets/images/rework/pathbreaker_energy_frames_v2.png"
     },
     {
@@ -462,9 +462,9 @@
         "draft/main-lightning-edge.png"
       ],
       "classification": "modified",
-      "origin": "source/main-lightning-source.png",
+      "origin": "source/main-lightning-tall-source.png",
       "license": "AI output derived from existing project references; source rights retained",
-      "changes": "Built-in imagegen reference edit; offline equal-axis downsample, locked palette and binary alpha. Anchor uses single master and 8x Scale2x rotation.",
+      "changes": "Built-in imagegen reference edit adds upper lightning length; uniform offline resize, locked palette, binary alpha, layer separation; no nonuniform scaling.",
       "reference": "assets/images/effects/phase_lightning_3.png; assets/images/rework/pathbreaker_energy_frames_v2.png"
     }
   ],

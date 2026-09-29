@@ -19,13 +19,13 @@
   "noGameplayIntegration": true,
   "sheet": "draft/main-lightning-sheet.png",
   "frameWidth": 384,
-  "frameHeight": 384,
+  "frameHeight": 576,
   "columns": 4,
   "rows": 2,
   "frames": 8,
   "anchor": {
     "x": 0.5,
-    "y": 0.94
+    "y": 0.9583333333333334
   },
   "blend": "NORMAL; additive core optional",
   "tiling": "none; never stretch",
