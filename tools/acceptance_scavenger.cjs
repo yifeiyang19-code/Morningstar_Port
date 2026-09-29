@@ -16,7 +16,7 @@ function playwright() {
 }
 const out = path.join(root, 'artifacts/acceptance/scavenger-cues', new Date().toISOString().replace(/[:.]/g, '-'));
 fs.mkdirSync(out, {recursive:true});
-const report = {status:'FAIL', started:new Date().toISOString(), steps:[], errors:[], console:[], scope:'Explicit B1/B2 arena and single skill fixture (other automatic casts disabled). Real D/Space avoidance and real double-tap Dash; search tracking versus locked landing and scene-event handoff; no damage or clock override. Screenshots verify cue stages, not full-map traversal or AI balance.'};
+const report = {status:'FAIL', started:new Date().toISOString(), steps:[], errors:[], console:[], scope:'Explicit B1/B2 arena and single skill fixture (other automatic casts disabled). Real D/Space avoidance and real double-tap Dash; screen-exit immediate fixed lock and scene-event handoff; no damage or clock override. Screenshots verify cue stages, not full-map traversal or AI balance.'};
 const sources=new Map();
 function snapshot(dir) { for(const item of fs.readdirSync(dir,{withFileTypes:true})) {const p=path.join(dir,item.name);if(item.isDirectory())snapshot(p);else if(/\.(js|json)$/.test(p))sources.set(p,fs.readFileSync(p));} }
 snapshot(path.join(root,'src'));sources.set(path.join(root,'index.html'),fs.readFileSync(path.join(root,'index.html')));
@@ -117,17 +117,15 @@ window.__acceptance = {
    const dashHealth=await page.evaluate(()=>window.__dashHealth);assert(dashHealth.length>=2,'Observed actual Dash frames');for(let i=1;i<dashHealth.length;i++)assert(dashHealth[i].hp>=dashHealth[i-1].hp,'Live Dash frames cannot lose HP');
    report.stationary={locked,falling,impact,dashBefore,dashAfter,dashHealth,vfx:await vfx()};
   });
-  await step('B1-darkness-search-follows-lock-stops-and-real-escape',async()=>{
+  await step('B1-darkness-exit-lock-fixed-and-real-escape',async()=>{
    await fixture(7040);const before=await read();
-   await age(800);await page.keyboard.down('d');
-   await wait(()=>window.__acceptance.scene().encounter.pressure.skills.action?.phase==='search');
+   await age(550);await page.keyboard.down('d');
    const search=await action();await wait(()=>window.__acceptance.scene().encounter.pressure.skills.action?.phase==='locked');
    const locked=await action();assert(locked.x>before.x+100,'Real D movement carries the searching landing point away from the initial target');assert(Math.abs(locked.x-locked.playerX)<30,'Search settles onto the current player position, not the original position');
    await capture('06-B1-dark-locked-warning');
    await frames(12);const afterLock=await action();assert.equal(afterLock.x,locked.x,'Locked landing must not chase subsequent movement');
    assert((await read()).x>locked.x+30,'Player really moved after lock');
-   report.followingCloud=await page.evaluate(()=>{const s=window.__acceptance.scene(),q=s.scavengerPresentation.scavengerAftermath.sky,b=s.player.body;return {x:q.sprite.x,y:q.sprite.y,visible:q.sprite.visible,playerX:b.center.x,playerTop:b.top,landing:s.encounter.pressure.skills.action.x};});
-   assert(report.followingCloud.visible);assert(Math.abs(report.followingCloud.x-report.followingCloud.playerX)<1,'Cloud follows actual player movement after ground lock');assert(Math.abs(report.followingCloud.y-(report.followingCloud.playerTop-1000))<1,'Cloud stays overhead');assert.equal(report.followingCloud.landing,locked.x);await capture('08-cloud-follows-fixed-ground');
+   assert.equal(await page.evaluate(()=>!!window.__acceptance.scene().scavengerPresentation.scavengerAftermath.sky),false,'No cloud during locking');await capture('08-no-cloud-fixed-lock');
    await tap('Space');await wait(x=>window.__acceptance.read().x>x+650,locked.x,7000);
    await page.keyboard.up('d');await capture('07-real-key-escape');
    await wait(()=>window.__acceptance.scene().encounter.audit.some(r=>r.kind==='scavenger-impact'));
@@ -142,7 +140,7 @@ window.__acceptance = {
    const required=['call','launch','search-start','lock','fall','impact','field-start','field-end'];let previous=-Infinity;
    for(const type of required){const e=events.find(e=>e.type===type);assert(e,'Missing VFX event '+type);assert(e.at>=previous,'VFX order '+type);previous=e.at;assert(e.castId);assert(Number.isFinite(e.x)&&Number.isFinite(e.y),'Finite landing '+type);}
    const locked=events.find(e=>e.type==='lock'),end=events.find(e=>e.type==='field-end'),start=events.find(e=>e.type==='field-start');
-   assert(events.some(e=>e.type==='search-update')&&events.some(e=>e.type==='field-update'),'Per-frame search and field handoff');assert.equal(locked.width,690,'Default strength .3 gives 690px surface');
+   assert(events.some(e=>e.type==='field-update'),'Field handoff retained');const launch=events.find(e=>e.type==='launch');assert(locked.at-launch.at>=500&&locked.at-launch.at<550,'Screen exit immediately locks after actual 500ms flight');assert.equal(events.find(e=>e.type==='search-start').at,locked.at,'No extra search delay');assert.equal(locked.width,690,'Default strength .3 gives 690px surface');
    assert(locked.surface&&locked.span,'Lock exports surface and complete field extent');assert(locked.span.right>locked.span.left);
    assert(end.at-start.at>=6000&&end.at-start.at<6100,'Six-second expiry reflected in event contract');assert.equal(end.reason,'expired');
    assert(report.stationary.vfx.some(e=>e.type==='player-dash'),'Actual Dash emits VFX cue');

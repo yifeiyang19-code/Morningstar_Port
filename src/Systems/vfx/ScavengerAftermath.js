@@ -1,6 +1,5 @@
 import VfxAssetPackage from './VfxAssetPackage.js';
 import {surfaceSpan} from '../full-port/FullPortSkills.js';
-import {cloudAnchor} from './ScavengerSignal.js';
 const ID='skill.scavenger',SCALE=25/12;
 export const AFTERMATH={spreadMs:300,scorchHoldMs:10000,scorchFadeMs:1000,loopWidth:350,maxSegments:8};
 export function textureCrop(spec,x,left,right){const scale=spec.scale.numerator/spec.scale.denominator,start=Math.max(0,(left-x)/scale+spec.pivot.x),end=Math.min(spec.frameWidth,(right-x)/scale+spec.pivot.x);return {x:start,width:Math.max(0,end-start)};}
@@ -10,12 +9,6 @@ export default class ScavengerAftermath {
  make(id,x,y,depth){return this.assets.create(id,x,y,depth);}
  play(type,p){
   if(type==='call'){this.ended.delete(p.castId);this.clearSky();return;}
-  if(type==='search-start'){
-   this.clearSky();const anchor=cloudAnchor(this.s);
-   this.sky={id:p.castId,at:p.at,...anchor,sprite:this.make('sky-response',anchor.x,anchor.y,430),capture:!!this.vfx.scavengerCall?.recording};return;
-  }
-  if(type==='fall'&&this.sky?.id===p.castId){Object.assign(this.sky,cloudAnchor(this.s),{fallAt:p.at});return;}
-  if(type==='impact'&&this.sky?.id===p.castId)this.clearSky();
   if(type==='cancel'){this.remove(p.castId);this.ended.add(p.castId);if(this.sky?.id===p.castId)this.clearSky();return;}
   if(type==='impact'&&!this.fields.has(p.castId)&&!this.ended.has(p.castId)){
    const live=this.s.encounter.pressure.skills.fields.find(f=>f.id===p.castId);if(!live)return;
@@ -51,7 +44,6 @@ export default class ScavengerAftermath {
  }
  update(){
   const s=this.s,now=s.encounter.clock;if(s.inspection||s.encounter.result||now<(this.lastClock??now)){this.clear();this.lastClock=now;return;}this.lastClock=now;
-  if(this.sky){const q=this.sky;if(q.fallAt===undefined)Object.assign(q,cloudAnchor(s));this.assets.sample(q.sprite,'sky-response-preview',Math.min(500,now-q.at));q.sprite.setPosition(q.x,q.y).setAlpha(q.fallAt===undefined?1:Math.max(0,1-(now-q.fallAt)/450));if(q.capture&&!q.saved&&now-q.at>=180){q.saved=true;this.vfx.scavengerCall.captureFrame('scavenger-sky.png');}if(q.fallAt!==undefined&&now-q.fallAt>=450)this.clearSky();}
   for(const f of [...this.fields.values()])this.renderField(f,now);
   while(this.ended.size>32)this.ended.delete(this.ended.values().next().value);
  }

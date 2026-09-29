@@ -1,7 +1,6 @@
 import VfxAssetPackage from './VfxAssetPackage.js';
 const PACKAGE='skill.scavenger',FLARE='signal-flare-loop',SMOKE='signal-smoke-puff';
 export const SIGNAL={flightMs:500,holdMs:1000,fadeMs:1200,maxPuffs:24,spacing:90,depth:448};
-export function cloudAnchor(s){const b=s.player.body;return {x:b.center.x,y:b.top-1000};}
 export function signalPoint(origin,target,elapsed,duration=SIGNAL.flightMs){const t=Math.max(0,Math.min(1,elapsed/duration)),end=typeof target==='number'?{x:origin.x,y:target}:target;return {x:origin.x+(end.x-origin.x)*t*t,y:origin.y+(end.y-origin.y)*t*t};}
 /** A visual flight only. Core launch/search events remain authoritative for skill timing. */
 export default class ScavengerSignal {
@@ -14,14 +13,13 @@ export default class ScavengerSignal {
   if(type!=='launch'||this.state?.id===p.castId||this.ended.has(p.castId))return;
   this.clear();const call=this.vfx.scavengerCall,origin=call?.muzzleAt?.(4)??p.origin;
   if(!origin||!Number.isFinite(origin.x)||!Number.isFinite(origin.y))return;
-  const anchor=cloudAnchor(this.s),top=anchor.y+250,duration=p.signalMs>0?p.signalMs:SIGNAL.flightMs;
+  const top=this.s.cameras.main.worldView.y-120,duration=p.signalMs>0?p.signalMs:SIGNAL.flightMs;
   const count=Math.min(SIGNAL.maxPuffs,Math.max(4,Math.ceil(Math.abs(top-origin.y)/SIGNAL.spacing)));
-  this.state={id:p.castId,at:p.at,origin:{...origin},top,target:{x:anchor.x,y:top},duration,count,next:1,puffs:[],arrived:false,flare:this.assets.create(FLARE,origin.x,origin.y,SIGNAL.depth+1),capture:!!call?.recording};
+  this.state={id:p.castId,at:p.at,origin:{...origin},top,target:{x:origin.x,y:top},duration,count,next:1,puffs:[],arrived:false,flare:this.assets.create(FLARE,origin.x,origin.y,SIGNAL.depth+1),capture:!!call?.recording};
   this.render(p.at);
  }
  render(now){
   const q=this.state;if(!q)return;const age=Math.max(0,now-q.at),end=Math.min(age,q.duration);
-  if(!q.arrived&&age<=q.duration){const anchor=cloudAnchor(this.s);q.target={x:anchor.x,y:anchor.y+250};q.top=q.target.y;}
   while(q.next<=q.count){const u=q.next/(q.count+1),born=q.duration*Math.sqrt(u);if(born>end)break;
    const phase=u*Math.PI*6,x=q.origin.x+(q.target.x-q.origin.x)*u+Math.sin(phase)*18,y=q.origin.y+(q.target.y-q.origin.y)*u;
    q.puffs.push({born:q.at+born,x,y,phase,sprite:this.assets.create(SMOKE,x,y,SIGNAL.depth)});q.next++;

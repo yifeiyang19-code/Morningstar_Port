@@ -8,8 +8,8 @@ const old=sprite(),trail=[sprite(),sprite()],action={id:'one',stage:'warning',cu
 const s={player:{body:{center:{x:550},top:1000}},cache:{json:{get:()=>m}},add:{sprite},cameras:{main:{worldView:{y:0}}},encounter:{clock:100,pressure:{skills:{action}}}};
 let origin={x:250,y:900};const fx=new ScavengerSignal(s,{scavengerCall:{muzzleAt:()=>origin}});
 fx.play('call',{castId:'one'});assert.equal(fx.state,null);
-fx.play('launch',{castId:'one',at:100,origin:{x:-100,y:-100}});const q=fx.state;assert.deepEqual(q.origin,{x:250,y:900},'actual frame4 socket wins over old core origin');assert.equal(q.top,250);assert.deepEqual(q.flare.setPositionArgs,[250,900]);
-origin.x=1000;s.encounter.clock=350;fx.update();assert.deepEqual(q.flare.setPositionArgs,[325,737.5],'frozen muzzle and accelerating half-time quarter-distance');assert.deepEqual(old.setVisibleArgs,[false]);assert(trail.every(p=>p.setVisibleArgs[0]===false));
+fx.play('launch',{castId:'one',at:100,origin:{x:-100,y:-100}});const q=fx.state;assert.deepEqual(q.origin,{x:250,y:900},'actual frame4 socket wins over old core origin');assert.equal(q.top,-120);assert.deepEqual(q.flare.setPositionArgs,[250,900]);
+origin.x=1000;s.encounter.clock=350;fx.update();assert.deepEqual(q.flare.setPositionArgs,[250,645],'frozen muzzle and accelerating half-time quarter-distance');assert.deepEqual(old.setVisibleArgs,[false]);assert(trail.every(p=>p.setVisibleArgs[0]===false));
 const before=JSON.stringify(q.puffs.map(p=>[p.x,p.y,p.sprite.setAlphaArgs]));fx.update();assert.equal(JSON.stringify(q.puffs.map(p=>[p.x,p.y,p.sprite.setAlphaArgs])),before,'same encounter clock freezes all smoke');
 fx.play('launch',{castId:'one',at:350});assert.equal(fx.state,q,'duplicate launch cannot restart');
 s.encounter.clock=600;fx.update();assert.deepEqual(q.flare.setVisibleArgs,[false]);assert(q.puffs.length<=SIGNAL.maxPuffs);assert(q.puffs.length>4);assert(q.puffs.every(p=>p.sprite.setScaleArgs[0]===25/12));
