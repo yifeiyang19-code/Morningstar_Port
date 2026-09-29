@@ -1,3 +1,4 @@
+import installPoseReview, {preloadPoseReview} from './ScavengerPoseReview.js';
 import MissileWarning from './MissileWarning.js';
 import installVfxCapture from './VfxCapture.js';
 /** Visual-only missile presentation. Collision and damage stay with FullPortArsenal. */
@@ -16,13 +17,14 @@ export function layerOpacity(layer,layers,player){
 const SHEETS={explosion:[288,160,10,24,25/6],core:[288,160,10,24,25/6],charge:[96,54,8,14,VFX_SCALE],smoke:[48,48,6,12,VFX_SCALE],dust:[128,128,8,12,VFX_SCALE],fireball:[96,96,8,24,25/6],debris:[6,6,4,12,VFX_SCALE],muzzle:[72,40,8,24,VFX_SCALE]};
 export default class BossVfx {
  static preload(s){
+  preloadPoseReview(s);
   for(const [name,[frameWidth,frameHeight]] of Object.entries(SHEETS))s.load.spritesheet('vfx-'+name,`assets/vfx/${name}.png`,{frameWidth,frameHeight});
   for(let i=0;i<4;i++)s.load.spritesheet('vfx-missile-'+i,`assets/vfx/missile-${i}.png`,{frameWidth:80,frameHeight:80});
   s.load.image('vfx-white','assets/vfx/white.png');
  }
  constructor(s){
   this.s=s;this.effects=[];this.missiles=new Map();this.budgets=new Map();this.now=0;this.lastImpact=-Infinity;this.metrics={peak:0,impacts:0,flashes:0,hitstops:0};
-  this.tick=this.update.bind(this);s.events.on('postupdate',this.tick);installVfxCapture(s,this);
+  this.tick=this.update.bind(this);s.events.on('postupdate',this.tick);installVfxCapture(s,this);installPoseReview(s);
   s.events.once('shutdown',()=>this.destroy());
  }
  spawn(name,x,y,{castId='standalone',depth=440,life,alpha=1,vx=0,vy=0,gravity=0,delay=0,frame=null,add=false,group=null}={}){
