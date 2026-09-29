@@ -1,0 +1,342 @@
+{
+  "schemaVersion": 1,
+  "packageId": "mech.blue.scavenger-call",
+  "kind": "mech",
+  "status": "implemented-awaiting-review",
+  "sheets": [
+    {
+      "id": "blue-scavenger-call",
+      "file": "call-frames.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "columns": 8,
+      "rows": 1,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 6
+      },
+      "pivot": {
+        "x": 64,
+        "y": 112
+      },
+      "mirrorX": true,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "actor",
+      "stretch": "none",
+      "palette": "palettes/blue.png"
+    },
+    {
+      "id": "blue-scavenger-arm-smear",
+      "file": "arm-smear.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 6
+      },
+      "pivot": {
+        "x": 64,
+        "y": 112
+      },
+      "mirrorX": true,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "actor",
+      "stretch": "none",
+      "palette": "palettes/blue.png"
+    }
+  ],
+  "animations": [
+    {
+      "id": "call",
+      "sheet": "blue-scavenger-call",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        140,
+        70,
+        70,
+        120,
+        83,
+        137,
+        180,
+        100
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": [
+        {
+          "name": "release-pose",
+          "frame": 4
+        }
+      ]
+    },
+    {
+      "id": "arm-smear",
+      "sheet": "blue-scavenger-arm-smear",
+      "frames": [
+        0
+      ],
+      "durationsMs": [
+        70
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": []
+    }
+  ],
+  "frameData": {
+    "blue-scavenger-call": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 21,
+          "y": 49,
+          "width": 65,
+          "height": 63
+        },
+        "sockets": {
+          "muzzle": {
+            "x": 84.0,
+            "y": 71.0
+          }
+        },
+        "contacts": [
+          {
+            "x": 36,
+            "y": 112
+          },
+          {
+            "x": 64,
+            "y": 112
+          }
+        ]
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 21,
+          "y": 49,
+          "width": 61,
+          "height": 63
+        },
+        "sockets": {
+          "muzzle": {
+            "x": 79.415,
+            "y": 54.801
+          }
+        },
+        "contacts": [
+          {
+            "x": 36,
+            "y": 112
+          },
+          {
+            "x": 64,
+            "y": 112
+          }
+        ]
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 21,
+          "y": 36,
+          "width": 51,
+          "height": 76
+        },
+        "sockets": {
+          "muzzle": {
+            "x": 63.859,
+            "y": 38.902
+          }
+        },
+        "contacts": [
+          {
+            "x": 36,
+            "y": 112
+          },
+          {
+            "x": 64,
+            "y": 112
+          }
+        ]
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 21,
+          "y": 33,
+          "width": 51,
+          "height": 79
+        },
+        "sockets": {
+          "muzzle": {
+            "x": 54.0,
+            "y": 35.0
+          }
+        },
+        "contacts": [
+          {
+            "x": 36,
+            "y": 112
+          },
+          {
+            "x": 64,
+            "y": 112
+          }
+        ]
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 19,
+          "y": 35,
+          "width": 52,
+          "height": 77
+        },
+        "sockets": {
+          "muzzle": {
+            "x": 52.0,
+            "y": 37.0
+          }
+        },
+        "contacts": [
+          {
+            "x": 36,
+            "y": 112
+          },
+          {
+            "x": 64,
+            "y": 112
+          }
+        ]
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 20,
+          "y": 34,
+          "width": 51,
+          "height": 78
+        },
+        "sockets": {
+          "muzzle": {
+            "x": 53.0,
+            "y": 36.0
+          }
+        },
+        "contacts": [
+          {
+            "x": 36,
+            "y": 112
+          },
+          {
+            "x": 64,
+            "y": 112
+          }
+        ]
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 21,
+          "y": 44,
+          "width": 58,
+          "height": 68
+        },
+        "sockets": {
+          "muzzle": {
+            "x": 74.592,
+            "y": 46.994
+          }
+        },
+        "contacts": [
+          {
+            "x": 36,
+            "y": 112
+          },
+          {
+            "x": 64,
+            "y": 112
+          }
+        ]
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 21,
+          "y": 45,
+          "width": 65,
+          "height": 67
+        },
+        "sockets": {
+          "muzzle": {
+            "x": 84.0,
+            "y": 67.0
+          }
+        },
+        "contacts": [
+          {
+            "x": 36,
+            "y": 112
+          },
+          {
+            "x": 64,
+            "y": 112
+          }
+        ]
+      }
+    ],
+    "blue-scavenger-arm-smear": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 49,
+          "y": 38,
+          "width": 30,
+          "height": 36
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ]
+  },
+  "audio": [],
+  "sources": [
+    {
+      "files": [
+        "call-frames.png",
+        "arm-smear.png"
+      ],
+      "classification": "modified",
+      "origin": "assets/images/boss/blue_idle.png frame 0; existing-project rig from commit 00518ff",
+      "license": "existing-project-asset",
+      "changes": "Original-pixel articulation, Scale2x x3 RotSprite, original locked palette. No AI redraw."
+    }
+  ],
+  "approvals": [
+    {
+      "date": "2026-09-29",
+      "scope": "lower / raise / fire key poses only; preserved byte-for-byte from 00518ff",
+      "status": "user-approved"
+    }
+  ]
+}

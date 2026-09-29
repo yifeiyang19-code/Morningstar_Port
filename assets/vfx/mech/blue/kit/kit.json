@@ -1,0 +1,403 @@
+{
+  "source": "assets/images/boss/blue_idle.png frame 0",
+  "neutralDifferentPixels": 0,
+  "palette": [
+    [
+      0,
+      0,
+      0,
+      255
+    ],
+    [
+      34,
+      42,
+      92,
+      255
+    ],
+    [
+      51,
+      104,
+      220,
+      255
+    ],
+    [
+      55,
+      68,
+      110,
+      255
+    ],
+    [
+      56,
+      0,
+      44,
+      255
+    ],
+    [
+      61,
+      171,
+      234,
+      255
+    ],
+    [
+      86,
+      106,
+      137,
+      255
+    ],
+    [
+      91,
+      236,
+      241,
+      255
+    ],
+    [
+      139,
+      171,
+      191,
+      255
+    ],
+    [
+      204,
+      226,
+      225,
+      255
+    ]
+  ],
+  "parts": [
+    "weapon",
+    "right_upper_arm",
+    "left_foot",
+    "right_foot",
+    "left_shin",
+    "right_shin",
+    "left_thigh",
+    "right_thigh",
+    "head",
+    "thruster",
+    "left_arm",
+    "torso"
+  ],
+  "pivotAndLimits": {
+    "head": [
+      [
+        39,
+        43
+      ],
+      [
+        -8,
+        8
+      ]
+    ],
+    "torso": [
+      [
+        33,
+        62
+      ],
+      [
+        -8,
+        8
+      ]
+    ],
+    "right_upper_arm": [
+      [
+        28,
+        50
+      ],
+      [
+        -20,
+        95
+      ]
+    ],
+    "weapon": [
+      [
+        40,
+        52
+      ],
+      [
+        0,
+        90
+      ]
+    ],
+    "left_arm": [
+      [
+        20,
+        49
+      ],
+      [
+        -20,
+        35
+      ]
+    ],
+    "thruster": [
+      [
+        18,
+        39
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "left_thigh": [
+      [
+        24,
+        62
+      ],
+      [
+        -45,
+        45
+      ]
+    ],
+    "left_shin": [
+      [
+        22,
+        70
+      ],
+      [
+        -45,
+        45
+      ]
+    ],
+    "left_foot": [
+      [
+        20,
+        81
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "right_thigh": [
+      [
+        41,
+        62
+      ],
+      [
+        -45,
+        45
+      ]
+    ],
+    "right_shin": [
+      [
+        47,
+        70
+      ],
+      [
+        -45,
+        45
+      ]
+    ],
+    "right_foot": [
+      [
+        43,
+        81
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "right-forearm": [
+      [
+        40,
+        52
+      ],
+      [
+        -30,
+        135
+      ]
+    ],
+    "right-emitter": [
+      [
+        58,
+        52
+      ],
+      [
+        -30,
+        135
+      ]
+    ],
+    "left-upper-arm": [
+      [
+        20,
+        49
+      ],
+      [
+        -20,
+        35
+      ]
+    ],
+    "left-forearm": [
+      [
+        21,
+        55
+      ],
+      [
+        -45,
+        45
+      ]
+    ]
+  },
+  "checks": [
+    {
+      "pose": "lower",
+      "joints": [
+        {
+          "side": "left",
+          "hip": [
+            24,
+            66
+          ],
+          "knee": [
+            16.932561057858614,
+            70.2486829487623
+          ],
+          "ankle": [
+            20,
+            81
+          ],
+          "lengths": [
+            8.246211251235321,
+            11.180339887498949
+          ]
+        },
+        {
+          "side": "right",
+          "hip": [
+            41,
+            66
+          ],
+          "knee": [
+            49.50078365898153,
+            71.26656217880246
+          ],
+          "ankle": [
+            43,
+            81
+          ],
+          "lengths": [
+            10.0,
+            11.704699910719626
+          ]
+        }
+      ],
+      "opaqueBounds": [
+        21,
+        49,
+        86,
+        112
+      ]
+    },
+    {
+      "pose": "raise",
+      "joints": [
+        {
+          "side": "left",
+          "hip": [
+            24,
+            64
+          ],
+          "knee": [
+            18.291578121951346,
+            69.9509595581062
+          ],
+          "ankle": [
+            20,
+            81
+          ],
+          "lengths": [
+            8.246211251235321,
+            11.180339887498949
+          ]
+        },
+        {
+          "side": "right",
+          "hip": [
+            41,
+            64
+          ],
+          "knee": [
+            48.467665118579696,
+            70.65086292722592
+          ],
+          "ankle": [
+            43,
+            81
+          ],
+          "lengths": [
+            10.0,
+            11.704699910719626
+          ]
+        }
+      ],
+      "opaqueBounds": [
+        21,
+        33,
+        72,
+        112
+      ]
+    },
+    {
+      "pose": "fire",
+      "joints": [
+        {
+          "side": "left",
+          "hip": [
+            22,
+            66
+          ],
+          "knee": [
+            15.326119883603154,
+            70.84348265114708
+          ],
+          "ankle": [
+            20,
+            81
+          ],
+          "lengths": [
+            8.246211251235321,
+            11.180339887498949
+          ]
+        },
+        {
+          "side": "right",
+          "hip": [
+            39,
+            66
+          ],
+          "knee": [
+            47.97696539667774,
+            70.40614256088594
+          ],
+          "ankle": [
+            43,
+            81
+          ],
+          "lengths": [
+            10.0,
+            11.704699910719626
+          ]
+        }
+      ],
+      "opaqueBounds": [
+        19,
+        35,
+        71,
+        112
+      ]
+    }
+  ],
+  "method": "Original pixels / disjoint neutral reconstruction / Scale2x x3 RotSprite / locked palette / fixed feet / two-link IK",
+  "optionalSubparts": {
+    "weapon": [
+      "right-forearm",
+      "right-emitter"
+    ],
+    "left_arm": [
+      "left-upper-arm",
+      "left-forearm"
+    ]
+  },
+  "subpartRule": "Use original parent OR its subparts, never both. Approved frames unchanged."
+}
