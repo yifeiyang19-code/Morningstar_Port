@@ -4,10 +4,11 @@ import ScavengerLightning,{fallReveal} from '../src/Systems/vfx/ScavengerLightni
 const manifest=JSON.parse(fs.readFileSync(new URL('../assets/vfx/skills/scavenger/manifest.json',import.meta.url)));
 const sprite=()=>{const o={active:true};for(const method of ['setOrigin','setScale','setDepth','setFrame','setAlpha','setVisible','setPosition','setFlipX','setBlendMode','setCrop'])o[method]=(...args)=>{o[method+'Args']=args;return o;};o.destroy=()=>o.active=false;return o;};
 const s={cache:{json:{get:()=>manifest}},add:{sprite},encounter:{clock:1000,pressure:{skills:{action:null}}}},accents=[];
+const oldBurst=sprite();oldBurst.anims={currentAnim:{key:'scavenger_burst'}};s.encounter.pressure.skills.beams=[{sprites:[oldBurst]}];
 const fx=new ScavengerLightning(s,{accent:p=>accents.push(p)});
 assert.equal(fallReveal(1000,1000,450),0);assert.equal(fallReveal(1225,1000,450),.5);
 fx.play('fall',{castId:'a',at:1000,x:100,y:500,remainingMs:450});let a=fx.casts.get('a');assert.equal(a.sprites.length,3);assert.equal(a.sprites[0].sprite.setCropArgs[3],0);assert.equal(accents.length,0);
-s.encounter.clock=1225;fx.update();assert.equal(a.sprites[0].sprite.setCropArgs[3],276);assert.equal(a.sprites[0].sprite.setFrameArgs[0],1);fx.update();assert.equal(a.sprites[0].sprite.setCropArgs[3],276,'paused encounter clock freezes reveal');
+s.encounter.clock=1225;fx.update();assert.equal(a.sprites[0].sprite.setCropArgs[3],276);assert.deepEqual(oldBurst.setVisibleArgs,[false],'replacement hides legacy duplicate impact only');assert.equal(a.sprites[0].sprite.setFrameArgs[0],1);fx.update();assert.equal(a.sprites[0].sprite.setCropArgs[3],276,'paused encounter clock freezes reveal');
 fx.play('impact',{castId:'a',at:1450,x:120,y:520});assert.equal(a.sprites[0].sprite.setFrameArgs[0],2);assert.deepEqual(a.sprites[0].sprite.setCropArgs,[]);assert.deepEqual(a.sprites[0].sprite.setPositionArgs,[120,520]);assert.deepEqual(accents,[{hitstop:100}]);fx.play('impact',{castId:'a',at:1450,x:120,y:520});assert.equal(accents.length,1);
 s.encounter.clock=2400;fx.update();assert.equal(fx.casts.size,0);fx.play('impact',{castId:'a',at:2400,x:120,y:520});assert.equal(accents.length,1,'late duplicate impact remains suppressed');
 fx.play('call',{castId:'a'});fx.play('fall',{castId:'a',at:2500,x:100,y:500,remainingMs:450});fx.play('cancel',{castId:'a'});assert.equal(fx.casts.size,0);
