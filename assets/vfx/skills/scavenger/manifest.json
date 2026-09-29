@@ -453,6 +453,31 @@
       "layerRole": "body",
       "stretch": "none",
       "palette": "palettes/effect.png"
+    },
+    {
+      "id": "lightning-scorch-draft",
+      "file": "draft/lightning-scorch.png",
+      "frameWidth": 144,
+      "frameHeight": 48,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 72,
+        "y": 12
+      },
+      "mirrorX": false,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "decal",
+      "stretch": "none",
+      "palette": "palettes/scorch.png"
     }
   ],
   "animations": [
@@ -926,6 +951,19 @@
       ],
       "loop": true,
       "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "lightning-scorch-draft",
+      "sheet": "lightning-scorch-draft",
+      "frames": [
+        0
+      ],
+      "durationsMs": [
+        100
+      ],
+      "loop": false,
+      "holdLast": true,
       "markers": []
     }
   ],
@@ -2483,6 +2521,19 @@
         "sockets": {},
         "contacts": []
       }
+    ],
+    "lightning-scorch-draft": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 3,
+          "y": 12,
+          "width": 141,
+          "height": 20
+        },
+        "sockets": {},
+        "contacts": []
+      }
     ]
   },
   "audio": [],
@@ -2612,6 +2663,16 @@
       "license": "AI output based on existing project references",
       "changes": "Built-in imagegen reference editing; measured anchors, uniform offline downsample, seven-color quantization, binary alpha, approved source-pixel seam ports; offline lossless flips and quarter-turns.",
       "reference": "source/contour-corner-source.png; draft/surface-flat-loop-sheet.png; draft/surface-wall-loop-sheet.png"
+    },
+    {
+      "files": [
+        "draft/lightning-scorch.png"
+      ],
+      "classification": "modified",
+      "origin": "source/lightning-scorch-source.png",
+      "license": "AI output based on existing project references",
+      "changes": "Built-in imagegen reference edit; uniform offline downsample, six cold charcoal colors, hard alpha and surface registration. Draft only.",
+      "reference": "draft/main-lightning-sheet.png; assets/images/rework/production-study-v1/cargo-short-atlas.png"
     }
   ],
   "approvals": [

@@ -119,5 +119,18 @@
       "no gameplay collision changes"
     ],
     "approvalScope": "Visual effect only; runtime integration remains pending"
+  },
+  "scorchDraft": {
+    "status": "implemented-awaiting-review",
+    "preview": "draft/lightning-scorch.gif",
+    "file": "draft/lightning-scorch.png",
+    "pivot": {
+      "x": 72,
+      "y": 12
+    },
+    "worldScale": "25/12",
+    "previewDurationMs": 4000,
+    "lifetimeConfirmed": false,
+    "runtimeImplementedHere": false
   }
 }
