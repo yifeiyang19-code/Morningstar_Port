@@ -1,0 +1,84 @@
+{
+  "status": "implemented-awaiting-review",
+  "sheets": [
+    {
+      "sheet": "anchor-angles",
+      "frames": 8,
+      "palettePass": true,
+      "boundsPass": true
+    },
+    {
+      "sheet": "anchor-form-metal",
+      "frames": 64,
+      "palettePass": true,
+      "boundsPass": true
+    },
+    {
+      "sheet": "anchor-form-glow",
+      "frames": 64,
+      "palettePass": true,
+      "boundsPass": true
+    },
+    {
+      "sheet": "anchor-dissolve-metal",
+      "frames": 64,
+      "palettePass": true,
+      "boundsPass": true
+    },
+    {
+      "sheet": "anchor-dissolve-glow",
+      "frames": 64,
+      "palettePass": true,
+      "boundsPass": true
+    },
+    {
+      "sheet": "link-angles",
+      "frames": 8,
+      "palettePass": true,
+      "boundsPass": true
+    },
+    {
+      "sheet": "link-form-metal",
+      "frames": 64,
+      "palettePass": true,
+      "boundsPass": true
+    },
+    {
+      "sheet": "link-form-glow",
+      "frames": 64,
+      "palettePass": true,
+      "boundsPass": true
+    },
+    {
+      "sheet": "link-dissolve-metal",
+      "frames": 64,
+      "palettePass": true,
+      "boundsPass": true
+    },
+    {
+      "sheet": "link-dissolve-glow",
+      "frames": 64,
+      "palettePass": true,
+      "boundsPass": true
+    },
+    {
+      "sheet": "back-spark",
+      "frames": 8,
+      "palettePass": true,
+      "boundsPass": true
+    }
+  ],
+  "formationMs": 500,
+  "previewLinkSegments": 8,
+  "solidAnchorOpaque": true,
+  "finalGlowEmpty": true,
+  "approvedMechUnchanged": true,
+  "liveGameplayVerified": false,
+  "frameIndicesPass": true,
+  "durationsPass": true,
+  "localPathsPass": true,
+  "chainEmissionStartMs": 20,
+  "chainEmissionLastMs": 200,
+  "chainFullySolidByMs": 360,
+  "anchorFullySolidByMs": 500
+}

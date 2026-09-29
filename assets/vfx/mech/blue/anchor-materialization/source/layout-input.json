@@ -1,0 +1,17 @@
+{
+  "anchorHeightCanvasPx": 80,
+  "anchorWidthCanvasPx": 68,
+  "directionAngles": [
+    0,
+    45,
+    90,
+    135,
+    180,
+    225,
+    270,
+    315
+  ],
+  "baseDirection": "0 right; clockwise positive; upright hanging anchor is 90",
+  "formationMs": 500,
+  "dissolveMs": 500
+}
