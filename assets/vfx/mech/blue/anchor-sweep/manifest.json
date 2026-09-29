@@ -1501,6 +1501,11 @@
       "date": "2026-09-29",
       "scope": "Revised windup / swing / pull key poses: visible gripping hands and exaggerated body actions; excludes intermediate frames, full chain VFX and live integration.",
       "status": "user-approved"
+    },
+    {
+      "date": "2026-09-29",
+      "scope": "Normal-route motion-preview.gif: effortful slow raise, accelerating heavy sweep, smear alignment and slow recovery. Does not approve full chain VFX or live integration; snag-pull timing not newly approved.",
+      "status": "user-approved"
     }
   ]
 }
