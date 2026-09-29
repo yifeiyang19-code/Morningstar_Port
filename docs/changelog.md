@@ -86,3 +86,8 @@
 - 独立取入boss-vfx的7cb333d素材包（本分支1a49f8b），正式FullPortScene预加载并订阅anchor-guard-break；未合入其他未完成特效。盾碎六帧/破裂声/空中尘迹/实际落地尘，不改200伤害、650/-420或400/600ms锁。
 - `node tools/check_anchor_guard_break_vfx.mjs` PASS；`node tools/acceptance_anchor_guard.cjs --vfx` 最终PASS（artifacts/acceptance/boss-anchor-guard/2026-09-29T19-11-13-586Z）：真实F破防、音画各一次、实际落地一次、普通命中零触发、M冻结寿命、R清理。音效加载与调用已验证，金属断裂听感仍待用户；旧巨大刀光尚在，完整锚链重置不属于本轮。
 - 同步main后基础acceptance全部PASS：artifacts/acceptance/2026-09-29T19-06-55-596Z。补截图时一次错过短暂落地动画帧导致超时，失败证据19-10-04-839Z保留；改用postrender捕获指定动画阶段后复跑通过，未改玩法或删除断言。[盾碎](boss-anchor/guard-break-shield.png)、[落地尘](boss-anchor/guard-break-landing.png)。素材来源见assets/vfx/anchor-guard-break/README.md；视觉效果未标为用户通过。
+
+### 2026-09-29 锚链A4破防效果（用户已通过）
+- 用户观看实机后回复“允许通过”。确认当前六帧破盾、破裂声、抛飞尘迹与实际落地扬尘；普通受击不触发。不扩大到完整锚链模型、低位横扫、批量飞箱或卡锚重置。
+- 证据：[正常速度原音](../artifacts/recordings/anchor-guard/2026-09-29T19-21-44-256Z/full.webm)、[局部特写](../artifacts/recordings/anchor-guard/2026-09-29T19-21-44-256Z/detail.webm)、[慢放入口](../artifacts/recordings/anchor-guard/2026-09-29T19-21-44-256Z/review.html)。录像在本地保留；初始位置与单次出招是fixture，使用真实F，未修改伤害/击飞/预警/镜头。
+- 美术规则已同步AGENTS.md 2.5，当前缺口及素材状态已更新；本轮只记录确认，不修改玩法或特效代码。
