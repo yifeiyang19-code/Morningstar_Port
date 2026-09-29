@@ -75,3 +75,9 @@
 - 提供完整特效事件、独立位置/表面快照、移动表面范围及销毁/结束清理，外部渲染器接管时关闭旧提示。伤害150+24×12.5、6秒电面、Dash免伤保持。动态学习尚未实现，默认宽690；完整美术和三张抬臂关键姿势仍归boss-vfx。
 - check_scavenger_cue.mjs、check_full_port_skills.mjs PASS。专项实机 artifacts/acceptance/scavenger-cues/2026-09-29T18-40-50-447Z 全部PASS：实测锁定1316.5ms、坠落466.2ms；真实D寻找跟随/锁定固定，双击D免伤，B1跑跳逃离保持2000HP，电面6015.9ms结束。初始定位/强制单技能是fixture，不代表自然调度或视觉通过。[锁定实机](boss-scavenger/handoff-locked.png)。
 - merge main 后 node tools/acceptance.cjs 全部PASS，证据 artifacts/acceptance/2026-09-29T18-42-20-378Z；31个路线节点、G电源、格挡、A/B判定、吊爪、重启覆盖。源码与专项记录哈希核对一致。
+
+### 2026-09-29 锚链A4不可格挡与强制破防（已实现待验收）
+- 删除直击parrySuccess分支；格挡窗口内实际受伤时扣200，共用400预算不变，按推荐值650/-420击飞、400ms操作锁、600ms格挡锁。400ms按命中后计时，既有免伤仍有效。普通直击改为520/s、250ms击退。
+- 记录anchor-guard-break与学习记忆parry-failure:anchorSweep各一次；发出专用特效事件。未实施A1–A3与B部分美术，已交接boss-vfx；现有刀光/扇区仍待重置，不冒充完整锚链验收。
+- check_full_port_anchor_sweep.mjs（21项）、check_full_port_learning.mjs、check_full_port_skills.mjs PASS；专项真实F、A/D/Space/Q输入与恢复测试PASS：artifacts/acceptance/boss-anchor-guard/2026-09-29T18-51-19-518Z。实测200伤害、650/-420、400/600ms、失败恰一次。[实机](boss-anchor/guard-break.png)。
+- 同步main后基础acceptance全部PASS（artifacts/acceptance/2026-09-29T18-52-10-836Z）；补齐机关层操作锁后专项复跑PASS（boss-anchor-guard/2026-09-29T18-54-46-040Z），保留截图更新为此轮。基础验收快照之后仅清理设施文件尾部空行，逻辑无变化。

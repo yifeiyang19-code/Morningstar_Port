@@ -209,7 +209,7 @@ export default class FullPortFacilities {
   if(this.e.clock>=this.nextPaint){this.nextPaint=this.e.clock+66;this.drawHeat();const v=this.s.cameras.main.worldView;for(const t of this.turrets)if(t.x>v.x-2000&&t.x<v.right+2000)this.renderer.turret(t.canvas,t,this.e.clock/1000);}
  }
  update(delta){
-  const dt=Math.min(delta,50)/1000;this.s.controlsLocked=!!this.e.result||!!this.playerTurret.active;this.cables.clear();if(!this.e.result){this.updateControls(dt);this.updateLifts(dt);this.updateCranes(dt);this.updateShuttle(dt);this.updateCrates(dt);this.updateTurrets(dt);this.playerTurret.update(dt);this.updateHeat(dt);}this.draw();
+  const dt=Math.min(delta,50)/1000;this.s.controlsLocked=!!this.e.result||!!this.playerTurret.active||this.e.clock<(this.e.guardBreakUntil||0);this.cables.clear();if(!this.e.result){this.updateControls(dt);this.updateLifts(dt);this.updateCranes(dt);this.updateShuttle(dt);this.updateCrates(dt);this.updateTurrets(dt);this.playerTurret.update(dt);this.updateHeat(dt);}this.draw();
   this.status=`G ${this.gDone?Math.ceil(this.gRemaining)+' 秒':'关闭 / E 开启'} · B2 ${this.aDone?'已供电':'离线'} · B1 ${this.bDone?'已供电':'离线'} · 主机 ${Math.round(this.heat.temperature*100)}% · ${this.turrets.map(t=>t.id+':'+t.model.state).join(' / ')}\n电梯 ${this.lifts.map(l=>l.id+':'+({idle:l.stops[l.at],calling:'到站中',open:'已开门',closing:'关门',riding:'运行→'+l.stops[l.target],opening:'开门',unloading:'请出舱'}[l.phase]||l.phase)).join(' / ')}${this.playerLift?' · 乘梯无敌':''}`;
  }
 }

@@ -52,3 +52,6 @@ Boss 主动出招专项：`node tools/acceptance_aggression.cjs`。默认12分�
 特效可订阅 `scene.events.on('scavenger-vfx', data => ...)`，或在施放前安装 `scene.scavengerVfx.play(type, data)`；后者接管显示并关闭旧提示，避免双重特效。事件：call / launch / search-start / search-update / lock / fall / impact / field-start / field-update / field-end / player-hurt / player-dash / cancel。数据包含独立快照 castId、at、phase、boss(x/y/facing)、origin、x/y、span(left/right/leftY/rightY)、surface、remainingMs、width、learningStrength；lock 附 lockMs，field-start 附 spreadMs=300，field-update 附 spread，结束附 reason。移动表面实时更新span；摧毁表面与场景清理发结束事件。只有真实扣血才发player-hurt。
 
 可选 `encounter.learning.scavengerProfile()` 返回有限 strength / lockMs；每次施放只采样一次，限制s=0–1、长度600–900、锁定1000–1300ms。当前无该正式学习接口，默认s=.3、长度690、锁定1300ms；不声称已实现动态学习。完整天空响应、阴影、电柱、电流铺展及新抬臂动作由boss-vfx接入，目前保留可用的旧素材提示。
+
+锚链A4专项：`node tools/acceptance_anchor_guard.cjs`。明确初始位置与单技能fixture，真实F打开格挡窗口后命中，断言200伤害、650/-420速度、400ms内A/D/Space/Q/F无效、600ms后F恢复，以及学习失败恰一次。输出 `artifacts/acceptance/boss-anchor-guard/<UTC时间>/`（截图/result.json/trace.zip）。不代表A1–A3低位横扫/批量飞箱或破盾美术已完成。
+破防特效订阅 `scene.events.on('anchor-guard-break', data => ...)`，数据含castId、x/y、direction、amount、vx/vy、lockMs、parryLockMs。核心负责伤害和操作锁，特效不应重复结算。当前保留既有受击动作与HUD文字；破盾、断裂声、尘迹/落地尘由boss-vfx制作。
