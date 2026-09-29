@@ -7,8 +7,8 @@
     {
       "id": "blue-anchor-keys",
       "file": "keyposes.png",
-      "frameWidth": 128,
-      "frameHeight": 128,
+      "frameWidth": 192,
+      "frameHeight": 192,
       "columns": 3,
       "rows": 1,
       "frameCount": 3,
@@ -19,8 +19,8 @@
         "denominator": 6
       },
       "pivot": {
-        "x": 64,
-        "y": 112
+        "x": 96,
+        "y": 128
       },
       "mirrorX": true,
       "alphaMode": "binary",
@@ -76,87 +76,99 @@
       {
         "frame": 0,
         "bounds": {
-          "x": 21,
-          "y": 38,
-          "width": 51,
-          "height": 74
+          "x": 49,
+          "y": 53,
+          "width": 60,
+          "height": 75
         },
         "sockets": {
+          "support-grip": {
+            "x": 70.2209,
+            "y": 60.2913
+          },
           "grip": {
-            "x": 44.601,
-            "y": 45.944
+            "x": 67.7085,
+            "y": 64.3422
           },
           "back": {
-            "x": 34,
-            "y": 70
+            "x": 61.1718,
+            "y": 90.5162
           }
         },
         "contacts": [
           {
-            "x": 36,
-            "y": 112
+            "x": 62,
+            "y": 128
           },
           {
-            "x": 64,
-            "y": 112
+            "x": 102,
+            "y": 128
           }
         ]
       },
       {
         "frame": 1,
         "bounds": {
-          "x": 23,
-          "y": 49,
-          "width": 63,
-          "height": 63
+          "x": 54,
+          "y": 66,
+          "width": 81,
+          "height": 62
         },
         "sockets": {
+          "support-grip": {
+            "x": 127.9518,
+            "y": 89.4498
+          },
           "grip": {
-            "x": 72.326,
-            "y": 86.16
+            "x": 114.9668,
+            "y": 98.5094
           },
           "back": {
-            "x": 36,
-            "y": 70
+            "x": 75.6181,
+            "y": 80.4551
           }
         },
         "contacts": [
           {
-            "x": 36,
-            "y": 112
+            "x": 62,
+            "y": 128
           },
           {
-            "x": 64,
-            "y": 112
+            "x": 102,
+            "y": 128
           }
         ]
       },
       {
         "frame": 2,
         "bounds": {
-          "x": 16,
-          "y": 49,
-          "width": 64,
-          "height": 63
+          "x": 45,
+          "y": 67,
+          "width": 73,
+          "height": 61
         },
         "sockets": {
+          "support-grip": {
+            "x": 110.8957,
+            "y": 80.8232
+          },
           "grip": {
-            "x": 69.305,
-            "y": 71.237
+            "x": 100.6359,
+            "y": 86.3091
           },
           "back": {
-            "x": 29,
-            "y": 70
+            "x": 56.3053,
+            "y": 94.149
           }
         },
         "contacts": [
           {
-            "x": 36,
-            "y": 112
+            "x": 62,
+            "y": 128
           },
           {
-            "x": 64,
-            "y": 112
+            "x": 102,
+            "y": 128
           }
         ]
       }
@@ -171,7 +183,7 @@
       "classification": "modified",
       "origin": "assets/images/boss/blue_idle.png frame 0; existing-project rig from commit 00518ff",
       "license": "existing-project-asset",
-      "changes": "Original-pixel articulation, Scale2x x3 RotSprite, original locked palette. No AI redraw."
+      "changes": "Original-pixel articulation; independent free-hand pixels plus armor strips form knuckles and thumb; Scale2x x3 rotation. No generative redraw. 192px frame at unchanged 25/6 scale. Review-only chain excluded."
     }
   ],
   "approvals": []
