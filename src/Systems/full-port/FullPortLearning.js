@@ -92,6 +92,14 @@ export default class FullPortLearning {
     if (recorded) this.log('learning-received-hit', { source, ...context });
     return recorded;
   }
+  failedParry(skill, context = {}) {
+    // Explicit guard-break evidence is an exception to counting only parryable attacks.
+    if (this.e.scene.inspection || this.e.scene.playerLiftInvulnerable) return false;
+    this.advance();
+    this.memory.observe(`parry-failure:${skill}`, this.e.clock, { skill, ...context });
+    this.log('learning-parry-failure', { skill, ...context });
+    return true;
+  }
   recordWeaponHit(source, context = {}) {
     if (this.excluded()) return;
     this.advance();

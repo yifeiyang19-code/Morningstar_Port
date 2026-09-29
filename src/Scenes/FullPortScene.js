@@ -14,10 +14,12 @@ import BossScene from './BossScene.js';
 import {COMBAT_ZOOM,centeredCombatView,bossInsideCombatView} from '../Systems/CombatView.js';
 import {REGIONS,WORLD} from '../Systems/full-port/FullPortLayout.js';
 import {portScreenLayout} from '../Systems/ScreenLayout.js';
+import AnchorGuardBreakVfx from '../Systems/vfx/AnchorGuardBreakVfx.js';
 
 export default class FullPortScene extends Phaser.Scene {
  constructor(){super('FullPortScene');}
  preload(){
+   AnchorGuardBreakVfx.preload(this);
    FullPortPlayerTurret.preload(this);
    FullPortArt.preload(this);BossVfx.preload(this);
    this.load.spritesheet('fullport_steam','assets/images/rework/full-port/steam-smoke.png',{frameWidth:48,frameHeight:48});
@@ -34,6 +36,7 @@ export default class FullPortScene extends Phaser.Scene {
    this.place(this.player,2150,6272);this.place(this.boss,3900,6020);
    this.physics.add.collider(this.player,this.solidBodies);this.physics.add.collider(this.player,this.platformBodies,null,this.arena.processOneWayPlatform,this.arena);
    this.bossTraversal=new FullPortPursuit(this);this.encounter=new FullPortEncounter(this);
+   this.anchorGuardBreakVfx=new AnchorGuardBreakVfx(this);
    this.art=new FullPortArt(this,this.layout);this.player.setDepth(20);this.crateSprites=[];this.createCrates();this.facilities=new FullPortFacilities(this);
    this.ramps=new RampTraversal(this);
    this.hud=this.add.text(18,18,'',{fontFamily:'Microsoft YaHei,sans-serif',fontSize:'17px',color:'#d6e7ec',backgroundColor:'#0b2230e8',padding:{x:12,y:10}}).setScrollFactor(0).setDepth(8000);

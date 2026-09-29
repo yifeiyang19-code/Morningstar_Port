@@ -2,7 +2,7 @@ import { REGIONS } from './FullPortLayout.js';
 import { segmentRectFraction } from './FullPortArsenal.js';
 import { supported, magneticTravel } from './FullPortMagnetic.js';
 
-export const ANCHOR_TUNING=Object.freeze({warning:1600,active:350,recover:850,cooldown:29000,radius:760,halfAngle:1.15,speed:300,lift:270,gravity:900,travel:180});
+export const ANCHOR_TUNING=Object.freeze({warning:1600,active:350,recover:850,cooldown:29000,radius:760,halfAngle:1.15,speed:300,lift:270,gravity:900,travel:180,parryable:false,knockback:520,knockbackMs:250,guardBreakVx:650,guardBreakVy:420,guardBreakLock:400,guardBreakParryLock:600});
 const box=b=>[b.left,b.top,b.right-b.left,b.bottom-b.top];
 const overlaps=(a,b)=>a[0]<b[0]+b[2]-.01&&a[0]+a[2]>b[0]+.01&&a[1]<b[1]+b[3]-.01&&a[1]+a[3]>b[1]+.01;
 export function anchorArcHits(a,r){const x=Math.max(r[0],Math.min(a.x,r[0]+r[2])),y=Math.max(r[1],Math.min(a.y,r[1]+r[3]));const dx=(x-a.x)*a.direction,dy=y-a.y;return Math.hypot(dx,dy)<=ANCHOR_TUNING.radius&&Math.abs(Math.atan2(dy,dx))<=ANCHOR_TUNING.halfAngle;}
@@ -28,10 +28,25 @@ export default class FullPortAnchorSweep {
   if(a.stage==='warning'&&elapsed>=t.warning){a.stage='active';a.firedAt=this.e.clock;a.slash=this.s.add.sprite(a.x+a.direction*t.radius*.45,a.y,'rework_arsenal','slash').setDepth(451).setFlipX(a.direction<0);a.slash.setScale(t.radius/(a.slash.width||256));this.e.log('anchor-fired',{castId:a.id});this.e.sound('destruction_fire_clean');
    // Evaluate cover before removing flying boxes from the arena.
    const direct=anchorArcHits(a,box(this.s.player.body))&&this.visible(a,box(this.s.player.body));
-   const crates=this.s.crateSprites.filter(b=>this.launchable(b,a)).slice(0,1);if(direct&&!this.s.playerController.blinkAbility.isBlinking){a.directHit=true;if(this.e.clock>=this.e.parryStart+50&&this.e.clock<=this.e.parryUntil)this.e.parrySuccess({phantom:true});else this.e.hurt('锚链横扫',{amount:200,cap:400,castId:a.id});if(this.action!==a)return true;}for(const b of crates)this.launch(b,a);
+   const crates=this.s.crateSprites.filter(b=>this.launchable(b,a)).slice(0,1);if(direct&&!this.s.playerController.blinkAbility.isBlinking){a.directHit=true;this.hitPlayer(a);if(this.action!==a)return true;}for(const b of crates)this.launch(b,a);
   }
   if(a.stage==='active'){a.slash?.setRotation(a.direction*((this.e.clock-a.firedAt)/t.active-.5));if(this.e.clock-a.firedAt>=t.active){a.stage='recover';a.slash?.destroy();a.slash=null;a.recoverAt=this.e.clock;}}
   if(a.stage==='recover'&&this.e.clock-a.recoverAt>=t.recover)this.cancel('complete');this.draw();return true;
+ }
+ hitPlayer(a){
+  const e=this.e,s=this.s,t=ANCHOR_TUNING,p=s.player.body;
+  const guarding=e.clock>=e.parryStart+50&&e.clock<=e.parryUntil;
+  const dealt=e.hurt('锚链横扫',{amount:200,cap:400,castId:a.id});
+  if(!dealt)return; // Existing damage/lift immunity and cast budget remain authoritative.
+  if(guarding){
+   e.parryStart=-Infinity;e.parryUntil=0;e.parryPending=false;e.successAt=-Infinity;
+   e.parryReady=Math.max(e.parryReady||0,e.clock+t.guardBreakParryLock);
+   e.guardBreakUntil=e.clock+t.guardBreakLock;e.hurtUntil=e.guardBreakUntil;
+   e.learning?.failedParry?.('anchorSweep',{castId:a.id,reason:'guard-break'});
+   const data={castId:a.id,x:p.center.x,y:p.center.y,direction:a.direction,amount:dealt,vx:a.direction*t.guardBreakVx,vy:-t.guardBreakVy,lockMs:t.guardBreakLock,parryLockMs:t.guardBreakParryLock};
+   e.log('anchor-guard-break',data);s.events.emit?.('anchor-guard-break',data);
+   if(!e.result){s.playerController.directionalDash?.interrupt();s.facilities?.pauseDial?.();s.facilities?.playerTurret?.stop('guard-break');p.setVelocityX(data.vx);p.setVelocityY(data.vy);this.recoil={direction:a.direction,speed:t.guardBreakVx,until:e.guardBreakUntil};e.say('强制破防 · 锚链不可格挡');}
+  }else if(!e.result){this.recoil={direction:a.direction,speed:t.knockback,until:e.clock+t.knockbackMs};p.setVelocityX(a.direction*t.knockback);}
  }
  move(f,x,y){const b=f.b;b.x=x;b.y=y;b.values[0]=x;b.values[1]=y;b.sprite.x=x;b.sprite.y=y;b.obj.setPosition(x+b.w/2,y+b.h/2);b.obj.body.updateFromGameObject();}
  settle(f){const b=f.b;if(b.hp>0&&overlaps(b.values,box(this.s.player.body)))return false;b.anchorFlying=false;b.vy=0;b.fallHit=false;if(b.hp>0){b.obj.body.enable=true;if(!this.s.arena.solidRects.includes(b.values))this.s.arena.solidRects.push(b.values);this.s.arena.sync();}else{this.s.arena.solidRects=this.s.arena.solidRects.filter(r=>r!==b.values);this.s.arena.sync();}this.flights=this.flights.filter(o=>o!==f);this.e.log('anchor-crate-landed',{castId:f.id,crate:b.id,x:b.x,y:b.y});this.clearBudget(f.id);return true;}
@@ -45,7 +60,7 @@ export default class FullPortAnchorSweep {
  }
  hasDangerousFlights(){return this.flights.some(f=>!f.harmless);}
  clearBudget(id){if(this.action?.id!==id&&!this.flights.some(f=>f.id===id))this.e.damage?.clearCast(id);}
- tick(delta=16.667){if(this.recoil&&this.e.clock<this.recoil.until&&!this.s.inspection&&!this.s.playerLiftInvulnerable&&!this.e.result)this.s.player.body.setVelocityX(this.recoil.direction*380);else this.recoil=null;for(const f of [...this.flights]){const b=f.b;if(b.hp<=0){this.settle(f);continue;}let remaining=Math.min(100,Math.max(0,delta))/1000;
+ tick(delta=16.667){if(this.recoil&&this.e.clock<this.recoil.until&&!this.s.inspection&&!this.s.playerLiftInvulnerable&&!this.e.result)this.s.player.body.setVelocityX(this.recoil.direction*(this.recoil.speed??380));else this.recoil=null;for(const f of [...this.flights]){const b=f.b;if(b.hp<=0){this.settle(f);continue;}let remaining=Math.min(100,Math.max(0,delta))/1000;
    while(remaining>0&&this.flights.includes(f)){const dt=Math.min(remaining,1/120);remaining-=dt;f.vy+=ANCHOR_TUNING.gravity*dt;let dx=f.vx*dt,dy=f.vy*dt,first=1,obstacle=null;
     for(const r of this.s.arena.allRects){if(r===b.values)continue;const hit=anchorSweepFraction(b.values,dx,dy,r);if(hit!==null&&hit<first){first=hit;obstacle=r;}}
     const ph=anchorSweepFraction(b.values,dx,dy,box(this.s.player.body));if(!f.hit&&!f.harmless&&ph!==null&&ph<first&&!this.s.playerController.blinkAbility.isBlinking){f.hit=true;const dealt=this.e.hurt('锚链飞行货物',{amount:200,cap:400,castId:f.id});if(dealt>0){this.recoil={direction:f.direction,until:this.e.clock+180};this.s.player.body.setVelocityX(f.direction*380);this.s.player.body.setVelocityY(-220);}if(!this.flights.includes(f))break;}
