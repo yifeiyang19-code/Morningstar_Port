@@ -178,6 +178,31 @@
       "layerRole": "body",
       "stretch": "none",
       "palette": "palettes/effect.png"
+    },
+    {
+      "id": "surface-flat-loop",
+      "file": "draft/surface-flat-loop-sheet.png",
+      "frameWidth": 168,
+      "frameHeight": 72,
+      "columns": 2,
+      "rows": 4,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 0,
+        "y": 60
+      },
+      "mirrorX": false,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/effect.png"
     }
   ],
   "animations": [
@@ -353,6 +378,33 @@
         20
       ],
       "loop": false,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "surface-flat-loop",
+      "sheet": "surface-flat-loop",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "loop": true,
       "holdLast": false,
       "markers": []
     }
@@ -921,6 +973,96 @@
         "sockets": {},
         "contacts": []
       }
+    ],
+    "surface-flat-loop": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 0,
+          "y": 45,
+          "width": 168,
+          "height": 18
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 0,
+          "y": 44,
+          "width": 168,
+          "height": 19
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 0,
+          "y": 43,
+          "width": 168,
+          "height": 21
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 0,
+          "y": 44,
+          "width": 168,
+          "height": 20
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 0,
+          "y": 47,
+          "width": 168,
+          "height": 17
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 0,
+          "y": 43,
+          "width": 168,
+          "height": 21
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 0,
+          "y": 45,
+          "width": 168,
+          "height": 19
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 0,
+          "y": 51,
+          "width": 168,
+          "height": 12
+        },
+        "sockets": {},
+        "contacts": []
+      }
     ]
   },
   "audio": [],
@@ -994,6 +1136,16 @@
       "license": "AI output based on existing project effect references",
       "changes": "Built-in imagegen reference editing, uniform offline downsample, existing cyan palette quantization, binary alpha. Six visual stages spreading from center; no runtime or gameplay logic.",
       "reference": "assets/images/rework/pathbreaker_energy_frames_v2.png; draft/afterbolt-sheet.png"
+    },
+    {
+      "files": [
+        "draft/surface-flat-loop-sheet.png"
+      ],
+      "classification": "modified",
+      "origin": "source/surface-flat-loop-source.png",
+      "license": "AI output based on existing project effect references",
+      "changes": "Built-in imagegen reference edit; uniform offline downsample; seven-color palette; fixed baseline alignment; crop repeat segment and reuse original flat seam strip across frames; no procedural line artwork.",
+      "reference": "assets/images/rework/pathbreaker_energy_frames_v2.png; draft/current-spread-sheet.png"
     }
   ],
   "approvals": [
