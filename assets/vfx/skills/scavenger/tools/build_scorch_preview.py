@@ -56,14 +56,16 @@ for n in range(100):
 frames[30].save(D/'lightning-scorch-preview.png')
 frames[0].save(D/'lightning-scorch.gif',save_all=True,append_images=frames[1:],duration=40,loop=0,optimize=False,disposal=2)
 m=json.loads((R/'manifest.json').read_text(encoding='utf-8-sig'))
-k='lightning-scorch-draft'
+formal=(R/'lightning-scorch.png').exists()
+k='lightning-scorch' if formal else 'lightning-scorch-draft'
+asset='lightning-scorch.png' if formal else 'draft/lightning-scorch.png'
 m['sheets']=[s for s in m['sheets'] if s['id']!=k]
-m['sheets'].append(dict(id=k,file='draft/lightning-scorch.png',frameWidth=144,frameHeight=48,columns=1,rows=1,frameCount=1,margin=0,spacing=0,scale=dict(numerator=25,denominator=12),pivot=dict(x=72,y=12),mirrorX=False,alphaMode='binary',blendMode='normal',layerRole='decal',stretch='none',palette='palettes/scorch.png'))
+m['sheets'].append(dict(id=k,file=asset,frameWidth=144,frameHeight=48,columns=1,rows=1,frameCount=1,margin=0,spacing=0,scale=dict(numerator=25,denominator=12),pivot=dict(x=72,y=12),mirrorX=False,alphaMode='binary',blendMode='normal',layerRole='decal',stretch='none',palette='palettes/scorch.png'))
 m['animations']=[s for s in m['animations'] if s['id']!=k]
 m['animations'].append(dict(id=k,sheet=k,frames=[0],durationsMs=[100],loop=False,holdLast=True,markers=[]))
 x,y,x1,y1=mark.getbbox();m['frameData'][k]=[dict(frame=0,bounds=dict(x=x,y=y,width=x1-x,height=y1-y),sockets={},contacts=[])]
 m['sources']=[s for s in m['sources'] if s.get('origin')!='source/lightning-scorch-source.png']
-m['sources'].append(dict(files=['draft/lightning-scorch.png'],classification='modified',origin='source/lightning-scorch-source.png',license='AI output based on existing project references',changes='Built-in imagegen reference edit; uniform offline downsample, six cold charcoal colors, hard alpha and surface registration. Draft only.',reference='draft/main-lightning-sheet.png; assets/images/rework/production-study-v1/cargo-short-atlas.png'))
+m['sources'].append(dict(files=[asset],classification='modified',origin='source/lightning-scorch-source.png',license='AI output based on existing project references',changes='Built-in imagegen reference edit; uniform offline downsample, six cold charcoal colors, hard alpha and surface registration; formal asset preserves approved draft pixels.',reference='draft/main-lightning-sheet.png; assets/images/rework/production-study-v1/cargo-short-atlas.png'))
 (R/'manifest.json').write_text(json.dumps(m,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 a=np.array(mark);assert set(np.unique(a[:,:,3]))<={0,255};assert mark.getbbox()
 assert set(map(tuple,a[a[:,:,3]>0,:3]))<=set(map(tuple,pal))

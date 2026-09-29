@@ -138,5 +138,32 @@
     "lifetimeConfirmed": false,
     "runtimeImplementedHere": false,
     "approvalScope": "Visual direction only; final lifetime and runtime integration remain pending"
+  },
+  "scorchDelivery": {
+    "status": "implemented-awaiting-review",
+    "file": "lightning-scorch.png",
+    "sheet": "lightning-scorch",
+    "animation": "lightning-scorch",
+    "approvedPixelSource": "draft/lightning-scorch.png",
+    "pivot": {
+      "x": 72,
+      "y": 12
+    },
+    "scale": {
+      "numerator": 25,
+      "denominator": 12
+    },
+    "surfaceOrientation": "horizontal top surface only",
+    "attachment": "impact point in receiving surface local coordinates",
+    "placement": "clip decal to receiving material; do not span gaps or repeat along 900-length field",
+    "opacity": "1 at impact, fade via core-owned opacity; no baked transparency ramp",
+    "lifetimeRecommendation": {
+      "confirmed": false,
+      "hold": "until associated field ends normally",
+      "fadeOutMs": 1000,
+      "surfaceRemoved": "remove immediately",
+      "cancel": "core follows skill cancellation event; no lifetime restart"
+    },
+    "runtimeImplementedHere": false
   }
 }

@@ -455,8 +455,8 @@
       "palette": "palettes/effect.png"
     },
     {
-      "id": "lightning-scorch-draft",
-      "file": "draft/lightning-scorch.png",
+      "id": "lightning-scorch",
+      "file": "lightning-scorch.png",
       "frameWidth": 144,
       "frameHeight": 48,
       "columns": 1,
@@ -954,8 +954,8 @@
       "markers": []
     },
     {
-      "id": "lightning-scorch-draft",
-      "sheet": "lightning-scorch-draft",
+      "id": "lightning-scorch",
+      "sheet": "lightning-scorch",
       "frames": [
         0
       ],
@@ -2522,7 +2522,7 @@
         "contacts": []
       }
     ],
-    "lightning-scorch-draft": [
+    "lightning-scorch": [
       {
         "frame": 0,
         "bounds": {
@@ -2666,12 +2666,12 @@
     },
     {
       "files": [
-        "draft/lightning-scorch.png"
+        "lightning-scorch.png"
       ],
       "classification": "modified",
       "origin": "source/lightning-scorch-source.png",
       "license": "AI output based on existing project references",
-      "changes": "Built-in imagegen reference edit; uniform offline downsample, six cold charcoal colors, hard alpha and surface registration. Draft only.",
+      "changes": "Built-in imagegen reference edit; uniform offline downsample, six cold charcoal colors, hard alpha and surface registration. Exact approved draft pixels promoted without visual changes.",
       "reference": "draft/main-lightning-sheet.png; assets/images/rework/production-study-v1/cargo-short-atlas.png"
     }
   ],
