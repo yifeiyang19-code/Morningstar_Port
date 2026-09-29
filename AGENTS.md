@@ -197,6 +197,7 @@ A/D 移动｜仅空格 跳跃（可二段跳，W 不跳跃）｜W 向上输入�
 ## 5. 当前任务
 > 每项一行；详细过程和证据见链接或 `docs/changelog.md`。用户已通过的项目移到 changelog。
 
+- [ ] **Boss 能源与玩家炮台**（已实现待验收）：完整生存流程通过，待视觉/平衡验收。`docs/acceptance.md`
 - [ ] **Cargo—左塔同镜头材质概念**（已实现待验收）：等用户判定概念；通过后做模块清单。`docs/map-rework/Cargo-west-slice-review.md`
 - [ ] **全图精细美术与多状态通行**（未完成）：全图 8 类状态的去回程未完成。`docs/map-rework/Full-map-art-and-traversal-review.md`
 - [ ] **首组 Boss 技能接入**（已实现待验收）：6 斩 / 700ms / 逐斩格挡等。`docs/Boss-skills-integration.md`

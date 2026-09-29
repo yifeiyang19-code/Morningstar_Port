@@ -2,11 +2,16 @@ import CargoEncounter from '../CargoEncounter.js';
 import FullPortPressure from './FullPortPressure.js';
 import FullPortDamage from './FullPortDamage.js';
 import FullPortLearning from './FullPortLearning.js';
+import FullPortEnergy from './FullPortEnergy.js';
+import FullPortEnergyView from './FullPortEnergyView.js';
 export default class FullPortEncounter {
  constructor(scene){
    this.scene=scene;this.clock=0;this.damage=new FullPortDamage();this.maxHp=this.damage.maxHp;
    Object.defineProperty(this,'hp',{get:()=>this.damage.hp,set:value=>{this.damage.hp=Math.max(0,Math.min(this.maxHp,value));}});
-   this.bossHp=120;this.maxBossHp=120;this.result=null;this.logs=[];this.audit=[];
+   const debugSeconds=Number(new URLSearchParams(location.search).get('debugEnergySeconds'));
+   this.debugEnergy=new URLSearchParams(location.search).get('debug')==='1'&&debugSeconds===60;this.energy=new FullPortEnergy({primaryMs:this.debugEnergy?60000:720000});
+   // Read-only compatibility for existing observation tools; Boss no longer has HP.
+   Object.defineProperty(this,'bossHp',{get:()=>this.energy.remaining*100});this.maxBossHp=100;this.result=null;this.logs=[];this.audit=[];
    this.traceCombat=new URLSearchParams(location.search).get('combatLog')==='1';
    this.action=null;this.demolition=null;this.stunUntil=0;this.nextAttack=5000;this.hits=0;this.parries=0;
    this.parryStart=-Infinity;this.parryUntil=0;this.parryReady=0;this.parryPending=false;this.parryGraceUntil=0;this.invulnerableUntil=0;this.hurtUntil=0;this.successAt=-Infinity;this.effects=[];
@@ -15,18 +20,19 @@ export default class FullPortEncounter {
    this.keyE=scene.input.keyboard.addKey('E');this.keyF=scene.input.keyboard.addKey('F');this.message='按 M 查看完整地图；靠近设备时按 E。';this.messageUntil=6000;
    this.learning=new FullPortLearning(this);
    CargoEncounter.prototype.createActions.call(this);this.pressure=new FullPortPressure(this);
+   this.energyView=new FullPortEnergyView(this);
  }
  log(kind,data={}){const row={at:Math.round(this.clock),kind,...data};if(this.traceCombat)row.view={inside:!!(this.scene.player?.body&&this.scene.boss?.body&&this.scene.cameras?.main&&this.scene.canBossAttack()),zoom:this.scene.cameras?.main?.zoom??null,canvas:[this.scene.scale?.width??0,this.scene.scale?.height??0]};this.logs.push(row);if(this.logs.length>3000)this.logs.shift();this.audit.push(row);if(this.audit.length>3000)this.audit.shift();if(this.combatOutput)this.combatOutput.textContent=this.audit.slice(-80).map(r=>JSON.stringify(r)).join('\n');}
  say(message){this.message=message;this.messageUntil=this.clock+5500;}
  sound(key){if(this.scene.cache.audio.exists(key))this.scene.sound.play(key,{volume:.25});}
- canBossAttack(){const b=this.scene.boss.body;return !this.scene.inspection&&!this.scene.bossTraversal.phasing&&!this.scene.bossTraversal.blocked(b.center.x,b.center.y)&&this.scene.canBossAttack();}
+ canBossAttack(){const b=this.scene.boss.body;return this.energy.canAttack&&!this.scene.inspection&&!this.scene.bossTraversal.phasing&&!this.scene.bossTraversal.blocked(b.center.x,b.center.y)&&this.scene.canBossAttack();}
  nearby(o,r=160){const p=this.scene.player.body;return Math.hypot(p.center.x-(o.x+(o.width??o.w??64)/2),p.bottom-(o.y+(o.height??o.h??0)))<r;}
  interaction(){return this.scene.facilities?.interaction();}
  dropCargo(){this.scene.facilities?.interactNearest();}
  covered(){return false;}
  refreshGeometry(){this.scene.arena.sync();}
  hurt(source,options={}){
-   if(this.result||this.scene.inspection||this.scene.playerLiftInvulnerable||(!options.dot&&this.clock<this.parryGraceUntil))return 0;
+   if(this.result||!this.energy.canAttack||this.scene.inspection||this.scene.playerLiftInvulnerable||(!options.dot&&this.clock<this.parryGraceUntil))return 0;
    const legacy={Rush:250,Missile:60,Slaughter:90,Pulse:150,Breach:150,'吊箱坠落':300,'下落货箱':300,'货箱爆炸':250,'主机舱高温':50,'炮台穿墙激光':250,'炮台炮弹':150};
    const amount=this.damage.take({amount:legacy[source]??150,...options},this.clock);this.invulnerableUntil=this.damage.invulnerableUntil;
    if(!amount)return 0;
@@ -35,20 +41,67 @@ export default class FullPortEncounter {
    if(!options.dot)this.learning.receivedHit(source,{amount});
    if(this.hp<=0)this.finish('defeat');return amount;
  }
- damageBoss(amount,source,context={}){if(!this.result)this.learning.recordWeaponHit(source,{amount,...context});this.scene.facilities?.cancelLink('environment hit');this.pressure.cancel('environment hit');CargoEncounter.prototype.damageBoss.call(this,amount,source);this.log('environment-damage',{amount,source,...context});}
+ environmentHit(source,context={}){
+   if(this.result||this.scene.inspection||!this.energy.canAttack)return false;
+   const accelerated=this.energy.environmentHit();this.hits++;
+   this.log('environment-energy-hit',{source,accelerated,multiplier:this.energy.drainMultiplier,...context});return true;
+ }
+ damageBoss(amount,source,context={}){
+   if(source==='turret-hit')return this.turretHit(context);
+   if(!this.environmentHit(source,context))return;
+   this.learning.recordWeaponHit(source,{amount,...context});this.scene.facilities?.cancelLink('environment hit');this.pressure.cancel('environment hit');
+   this.action=null;this.demolition=null;this.stunUntil=this.clock+(source==='易爆货箱'?2500:2300);this.nextAttack=this.stunUntil+400;
+   this.scene.boss.setVelocity(0,0).play('boss_hurt_anim',false);this.sound('boss_landing_impact_clean');
+   this.log('environment-damage',{amount,source,...context});
+ }
+ turretHit(context={}){
+   if(this.result||this.scene.inspection)return 0;
+   const removed=this.energy.turretHit();this.log('turret-energy-hit',{removed,remaining:this.energy.remaining,...context});
+   this.handleEnergyEvents(this.energy.drainEvents());return removed;
+ }
+ handleEnergyEvents(events){
+   for(const event of events){
+     const phase=event.to;this.log('energy-phase',{phase,...event});
+     if(phase==='transition'||phase==='scan'){
+       this.pressure.cancel('encounter ended');this.action=null;this.demolition=null;this.scene.facilities?.cancelLink('energy transition');
+       for(const t of this.scene.facilities?.turrets||[])if(t.model.owner==='boss'){t.model.finish();t.locked=null;}
+       if(this.scene.facilities){this.scene.facilities.shots=[];this.scene.facilities.beams=[];}
+       this.scene.boss.setVelocity(0,0).setAlpha(1);this.scene.bossTraversal.phasing=false;
+     }
+     if(phase==='transition'){this.scene.boss.play('boss_hurt_anim',false);this.say('主能源耗尽 · 应急储能启动中');this.sound('boss_core_shutdown_clean');}
+     if(phase==='berserk'){this.pressure.onBerserk();this.stunUntil=this.clock;this.nextAttack=this.clock;this.scene.boss.clearTint().play('blue_activate',false);this.say('应急储能 60 秒 · 狂暴追击 · 武器仍可操作');}
+     if(phase==='scan'){this.scene.boss.clearTint().play('blue_idle_anim',true);this.say('应急储能耗尽 · 正在扫描 Morningstar');}
+     if(phase==='retreat'){this.scene.boss.setCollideWorldBounds(false).play('blue_fly_up_anim',true);this.say('扫描完成：需要修复 · Boss 撤离');}
+     if(phase==='victory')this.finish('victory');
+   }
+ }
  impactEffect(...args){return CargoEncounter.prototype.impactEffect.apply(this,args);}
  parrySuccess({phantom=false}={}){
    if(!phantom)CargoEncounter.prototype.parrySuccess.call(this);
    else{const p=this.scene.player.body,from=this.scene.boss.body.center;this.parries++;this.successAt=this.clock;this.parryImpact={x:p.center.x+(from.x>=p.center.x?28:-28),y:p.center.y-8};this.log('parry-success',{phantom:true});this.sound('tree_barrier_raise_clean');}
    this.parryReady=this.clock;this.parryPending=false;this.parryUntil=0;this.parryGraceUntil=this.clock+100;
  }
- finish(result){this.pressure.cancel('encounter ended');CargoEncounter.prototype.finish.call(this,result);this.banner.setVisible(true).setText(result==='victory'?'Boss 能源耗尽 · R 重新开始':'信号丢失 · R 重新开始');}
+ finish(result){
+   if(this.result||result==='victory'&&this.energy.phase!=='victory')return;
+   this.pressure.cancel('encounter ended');this.scene.facilities?.playerTurret?.stop('encounter ended');
+   this.scene.facilities?.playerTurret?.clearProjectiles();
+   if(result==='defeat')CargoEncounter.prototype.finish.call(this,result);
+   else{this.result=result;this.log(result,{hits:this.hits,parries:this.parries});this.scene.gameOver=true;this.scene.controlsLocked=true;this.scene.playerController.directionalDash.interrupt();this.scene.playerController.blinkAbility.interrupt();this.scene.player.setVelocity(0,0);this.scene.boss.setVelocity(0,0).setVisible(false);this.scene.bossTraversal.cue.setVisible(false);}
+   this.banner.setVisible(true).setText(result==='victory'?'Boss 已撤离 · 生还胜利 · R 重新开始':'信号丢失 · R 重新开始');
+ }
  update(delta){
    if(this.result)return;const dt=Math.min(delta,50);this.clock+=dt;
-   if(!this.scene.inspection)this.damage.update(dt);
+   if(!this.scene.inspection){this.damage.update(dt);this.handleEnergyEvents(this.energy.update(dt));}
+   this.energyView.update(dt);
+   if(this.result)return;
    if(this.parryPending&&this.clock>this.parryUntil){this.parryPending=false;this.parryReady=this.clock+300;}
    if(Phaser.Input.Keyboard.JustDown(this.keyE))this.dropCargo();
    if(Phaser.Input.Keyboard.JustDown(this.keyF)&&this.clock>=this.parryReady&&!this.parryPending){this.parryStart=this.clock-50;this.parryUntil=this.clock+170;this.parryReady=this.parryUntil;this.parryPending=true;}
+   if(!this.energy.canAttack){
+     this.scene.boss.setVelocity(0,!this.scene.inspection&&this.energy.phase==='retreat'?-650:0);
+     this.scene.bossTraversal.cue.setPosition(this.scene.boss.body.center.x,this.scene.boss.body.top-25).setText({transition:'应急储能启动',scan:'扫描 Morningstar · 需要修复',retreat:'撤离'}[this.energy.phase]||'');
+     CargoEncounter.prototype.presentPlayerAction.call(this);CargoEncounter.prototype.drawParryFeedback.call(this);return;
+   }
    this.learning.tick();
    this.pressure.skills.tick();
    this.pressure.support.tick(delta);

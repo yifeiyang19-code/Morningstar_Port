@@ -149,6 +149,7 @@ export default class PortMechanisms {
     const activeRegion=inBox(this.s.player.body.center,this.defenseRegion||layout.region)&&this.e.canBossAttack();
     for(const t of this.turrets){
       const m=t.model;
+      if(this.playerTurret?.owns(t))continue;
       if(m.nativePower&&this.e.clock>=t.powerUntil){m.nativePower=false;if(m.owner==='player'&&!t.external)m.finish();if(!m.owner&&m.state!=='linking')m.state='off';}
       // External energy survives counter-hijack even if local supply was absent.
       let aligned=false;
@@ -162,7 +163,7 @@ export default class PortMechanisms {
       for(const event of m.events.splice(0)){
         if(event.type==='lock')t.locked=this.lock(t,event.laser,m.owner);
         if(event.type==='shot')this.fire(t,event);
-        if(event.type==='countered'){t.locked=null;this.e.log('turret-countered',{id:t.id,remaining:m.remaining});this.e.say(`炮台 ${t.id} 已反劫持：剩余 ${m.remaining} 发转向 Boss。`);}
+        if(event.type==='countered'){t.locked=null;this.e.log('turret-countered',{id:t.id,remaining:m.remaining});if(this.playerTurret)this.playerTurret.adopt(t);else this.e.say(`炮台 ${t.id} 已反劫持：剩余 ${m.remaining} 发转向 Boss。`);}
       }
       if(m.phase!=='warning')t.locked=null;
       t.label.setText(`${t.id}  ${states[m.state]}${m.owner?` · ${m.remaining} 发`:''}\n${m.countering?`反劫持 ${Math.round(m.counter/2*100)}%`:m.owner==='boss'?'按住 E 反劫持':m.nativePower?'E 启动':'可被外部注能'}`);

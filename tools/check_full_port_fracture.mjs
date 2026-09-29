@@ -1,3 +1,4 @@
+import { pressureFixture } from './pressure-fixture.mjs';
 import assert from 'node:assert/strict';
 import FullPortFracture,{FRACTURE_TUNING as T,fractureHits} from '../src/Systems/full-port/FullPortFracture.js';
 import FullPortDamage from '../src/Systems/full-port/FullPortDamage.js';
@@ -28,7 +29,7 @@ check('active region exit stops future cutting and preserves existing destructio
 check('recovery and shutdown clear effects and cast damage without rebuilding bridge',()=>{for(const shutdown of [false,true]){const q=setup();q.skill.start();fire(q);const sprite=q.skill.action.sprite;advance(q,T.cutting);assert.equal(q.skill.action.stage,'recover');assert(sprite.destroyed);if(shutdown)q.shutdown.shutdown();else advance(q,T.recover);assert.equal(q.skill.action,null);assert.equal(q.e.damage.casts.size,0);assert.equal(q.s.arena.data.platforms.reduce((sum,r)=>sum+r.w,0),3480);}});
 check('small remaining bridge fragment clamps warning and destruction exactly',()=>{const q=setup(),r=q.s.arena.data.platforms[0];r.x=13900;r.w=180;q.s.player.body=body(13980);q.s.arena.platformRects=[[r.x,r.y,r.w,r.h]];q.s.arena.sync();assert(q.skill.start());assert.equal(q.skill.action.left,13900);assert.equal(q.skill.action.right,14080);fire(q);advance(q,T.cutting);assert.equal(q.skill.action.removed,180);assert.equal(q.s.arena.data.platforms.length,0);});
 check('normal pressure selection starts eligible fracture',()=>{
- let starts=0;const p={support:{bombs:[],bullets:[]},prediction:{},barrier:{},skills:{fields:[]},arsenal:{},e:{clock:100,nextAttack:0,stunUntil:0},fracture:{choose:()=>true,start(){starts++;return true;},update:()=>true}};
+ let starts=0;const p=pressureFixture({support:{bombs:[],bullets:[]},prediction:{},barrier:{},skills:{fields:[]},arsenal:{},e:{clock:100,nextAttack:0,stunUntil:0},fracture:{choose:()=>true,start(){starts++;return true;},update:()=>true}});
  assert.equal(FullPortPressure.prototype.update.call(p,16),true);assert.equal(starts,1);
 });
 console.log(`PASS full-port fracture: ${passed} scenarios`);
