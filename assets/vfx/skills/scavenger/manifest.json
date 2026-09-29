@@ -2961,6 +2961,11 @@
       "date": "2026-09-29",
       "scope": "Lightning scorch direction in 750b153: local cold charcoal branching residue attached to the struck surface, with fade-out as shown on blue and red metal. Visual direction approved; four-second preview is not a confirmed runtime lifetime, and gameplay integration remains pending.",
       "status": "user-approved"
+    },
+    {
+      "date": "2026-09-29",
+      "scope": "User authorized core integration of split signal-flare-loop and signal-smoke-puff from 5d2a8b2. Authorization to integrate does not constitute gameplay visual acceptance.",
+      "status": "approved-to-implement"
     }
   ]
 }

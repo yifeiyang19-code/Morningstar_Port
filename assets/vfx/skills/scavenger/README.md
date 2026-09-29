@@ -200,3 +200,5 @@
 检查：弹体4帧/烟段6帧均非空且帧间不同，尺寸与内边距、原色板、弹体硬透明、烟段总体alpha逐阶段减少、manifest索引/时长/bounds，以及3.2秒GIF完整解码通过。`draft/signal-separated.gif`左侧以间隔路径采样展示0.5秒上升，右侧为独立弹体循环和3倍烟段细节；只是离线素材检查，不是8004实机验收。暂缺实机发射口对齐、全镜头信号识别度及取消/烟粒释放检查，由核心完成。
 
 核心最小取用：signal-flare-loop.png、signal-smoke-puff.png、已有palettes/signal-purple.png，以及manifest中同名两组sheets/animations/frameData和sources。不要把旧signal-flare-trail-preview接成真实飞行路线。独立提交同时带本节、vfx-description中的signalDelivery、制作源和预览供追溯；无引擎/技能修改。
+
+（2026-09-29 确认：信号弹拆分素材接入许可）用户允许特效核心接入5d2a8b2中的signal-flare-loop与signal-smoke-puff，沿用本节固定尺寸、锚点和独立烟粒路径采样。此为接入授权，不代表8004实机效果或取消/释放行为已验收；素材任务不改运行时。
