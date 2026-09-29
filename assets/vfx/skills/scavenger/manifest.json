@@ -278,6 +278,56 @@
       "layerRole": "decal",
       "stretch": "none",
       "palette": "palettes/scorch.png"
+    },
+    {
+      "id": "surface-wall-loop",
+      "file": "draft/surface-wall-loop-sheet.png",
+      "frameWidth": 96,
+      "frameHeight": 168,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 24,
+        "y": 0
+      },
+      "mirrorX": true,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/effect.png"
+    },
+    {
+      "id": "surface-bottom-loop",
+      "file": "surface-bottom-loop.png",
+      "frameWidth": 168,
+      "frameHeight": 72,
+      "columns": 2,
+      "rows": 4,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 0,
+        "y": 12
+      },
+      "mirrorX": false,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/effect.png"
     }
   ],
   "animations": [
@@ -536,6 +586,60 @@
       ],
       "loop": false,
       "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "surface-wall-loop",
+      "sheet": "surface-wall-loop",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        100,
+        80,
+        60,
+        60,
+        100,
+        80,
+        60,
+        100
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "surface-bottom-loop",
+      "sheet": "surface-bottom-loop",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        100,
+        80,
+        60,
+        60,
+        100,
+        80,
+        60,
+        100
+      ],
+      "loop": true,
+      "holdLast": false,
       "markers": []
     }
   ],
@@ -1340,6 +1444,186 @@
         "sockets": {},
         "contacts": []
       }
+    ],
+    "surface-wall-loop": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 20,
+          "y": 0,
+          "width": 23,
+          "height": 168
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 20,
+          "y": 0,
+          "width": 35,
+          "height": 168
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 20,
+          "y": 0,
+          "width": 40,
+          "height": 168
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 19,
+          "y": 0,
+          "width": 38,
+          "height": 168
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 20,
+          "y": 0,
+          "width": 55,
+          "height": 168
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 42,
+          "height": 168
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 20,
+          "y": 0,
+          "width": 23,
+          "height": 168
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 19,
+          "y": 0,
+          "width": 14,
+          "height": 168
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "surface-bottom-loop": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 0,
+          "y": 8,
+          "width": 168,
+          "height": 16
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 0,
+          "y": 8,
+          "width": 168,
+          "height": 23
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 0,
+          "y": 9,
+          "width": 168,
+          "height": 29
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 0,
+          "y": 8,
+          "width": 168,
+          "height": 42
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 0,
+          "y": 9,
+          "width": 168,
+          "height": 38
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 0,
+          "y": 8,
+          "width": 168,
+          "height": 25
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 0,
+          "y": 9,
+          "width": 168,
+          "height": 23
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 0,
+          "y": 9,
+          "width": 168,
+          "height": 8
+        },
+        "sockets": {},
+        "contacts": []
+      }
     ]
   },
   "audio": [],
@@ -1453,6 +1737,26 @@
       "license": "AI output based on existing project references",
       "changes": "Built-in imagegen reference edit; uniform offline downsample, six cold charcoal colors, hard alpha and surface registration. Exact approved draft pixels promoted without visual changes.",
       "reference": "draft/main-lightning-sheet.png; assets/images/rework/production-study-v1/cargo-short-atlas.png"
+    },
+    {
+      "files": [
+        "draft/surface-wall-loop-sheet.png"
+      ],
+      "classification": "modified",
+      "origin": "source/surface-wall-loop-source.png",
+      "license": "AI output based on approved project VFX reference",
+      "changes": "Built-in imagegen reference edit into vertical wall loop; uniform pixel resize, same seven-color palette, fixed wall spine alignment, source-pixel seam cleanup. Wider transparent frame retains outward fragments.",
+      "reference": "source/surface-flat-loop-active-source.png"
+    },
+    {
+      "files": [
+        "surface-bottom-loop.png"
+      ],
+      "classification": "modified",
+      "origin": "draft/surface-flat-loop-sheet.png",
+      "license": "same as approved source surface-flat-loop",
+      "changes": "Lossless per-frame vertical flip only; preserve frame order, timing, RGB and alpha; pivot y=72-60=12. No redraw or interpolation.",
+      "reference": "Approved surface-flat-loop direction in 30307d3"
     }
   ],
   "approvals": [
