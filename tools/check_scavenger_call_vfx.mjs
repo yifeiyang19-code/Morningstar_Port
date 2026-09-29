@@ -1,10 +1,12 @@
+import fs from 'node:fs';
+const manifest=JSON.parse(fs.readFileSync(new URL('../assets/vfx/mech/blue/scavenger-call/manifest.json',import.meta.url)));
 import assert from 'node:assert/strict';
 import ScavengerCall,{callFrame,muzzlePosition,contactGround,poseCenterY} from '../src/Systems/vfx/ScavengerCall.js';
 assert.equal(callFrame(399,false),3);assert.equal(callFrame(1200,false),3,'never fire before core launch');assert.equal(callFrame(400),4);assert.equal(callFrame(620),6);assert.equal(callFrame(800),7);
 assert.equal(muzzlePosition({x:100,y:200,flipX:false}).x+muzzlePosition({x:100,y:200,flipX:true}).x,200);
-const sprite=()=>{const o={active:true};for(const method of ['setScale','setDepth','setAlpha','setVisible','setPosition','setFlipX','setFrame','setBlendMode','setCrop'])o[method]=(...args)=>{o[method]=o[method];o[method+'Args']=args;return o;};o.destroy=()=>o.active=false;return o;};
+const sprite=()=>{const o={active:true};for(const method of ['setOrigin','setScale','setDepth','setAlpha','setVisible','setPosition','setFlipX','setFrame','setBlendMode','setCrop'])o[method]=(...args)=>{o[method]=o[method];o[method+'Args']=args;return o;};o.destroy=()=>o.active=false;return o;};
 const listeners=new Map(),boss={x:100,y:200,depth:30,flipX:false,visible:true,setVisible(v){this.visible=v;}};
-const scene={boss,events:{on:(k,f)=>listeners.set(k,f),off:k=>listeners.delete(k)},add:{sprite,image:sprite},encounter:{clock:0,pressure:{skills:{action:null}}},inspection:false};
+const scene={boss,cache:{json:{get:()=>manifest}},events:{on:(k,f)=>listeners.set(k,f),off:k=>listeners.delete(k)},add:{sprite,image:sprite},encounter:{clock:0,pressure:{skills:{action:null}}},inspection:false};
 globalThis.Phaser={BlendModes:{ADD:1}};
 const vfx={play(){},sound(){},spawn(){return {sprite:sprite()};}};
 const fx=new ScavengerCall(scene,vfx);fx.play('call',{castId:'a',at:0});scene.encounter.clock=350;fx.update();assert.equal(boss.visible,false);assert.deepEqual(fx.actor.setFrameArgs,[3]);

@@ -1,6 +1,6 @@
 /** Review-only original-pixel poses inside FullPortScene; never replaces combat animation. */
 export const poseReviewEnabled=()=>new URLSearchParams(location.search).has('scavengerPoses');
-export function preloadPoseReview(s){if(!poseReviewEnabled())return;for(const name of ['neutral','lower','raise','fire'])s.load.image('scavenger-pose-'+name,`assets/vfx/scavenger/${name}.png`);}
+export function preloadPoseReview(s){if(!poseReviewEnabled())return;for(const name of ['neutral','lower','raise','fire'])s.load.image('scavenger-pose-'+name,`assets/vfx/mech/blue/scavenger-call/${name}.png`);}
 export default function installPoseReview(s){
  if(!poseReviewEnabled())return;
  const names=['neutral','lower','raise','fire'],labels=['原始待机','01 压低 · 双脚支撑','02 举臂 · 发射口朝天','03 发射 · 后坐 / 开口'];
