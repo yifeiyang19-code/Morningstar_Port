@@ -395,14 +395,14 @@
         7
       ],
       "durationsMs": [
+        100,
         80,
+        60,
+        60,
+        100,
         80,
-        80,
-        80,
-        80,
-        80,
-        80,
-        80
+        60,
+        100
       ],
       "loop": true,
       "holdLast": false,
@@ -979,9 +979,9 @@
         "frame": 0,
         "bounds": {
           "x": 0,
-          "y": 45,
+          "y": 48,
           "width": 168,
-          "height": 18
+          "height": 16
         },
         "sockets": {},
         "contacts": []
@@ -990,9 +990,9 @@
         "frame": 1,
         "bounds": {
           "x": 0,
-          "y": 44,
+          "y": 41,
           "width": 168,
-          "height": 19
+          "height": 23
         },
         "sockets": {},
         "contacts": []
@@ -1001,9 +1001,9 @@
         "frame": 2,
         "bounds": {
           "x": 0,
-          "y": 43,
+          "y": 34,
           "width": 168,
-          "height": 21
+          "height": 29
         },
         "sockets": {},
         "contacts": []
@@ -1012,9 +1012,9 @@
         "frame": 3,
         "bounds": {
           "x": 0,
-          "y": 44,
+          "y": 22,
           "width": 168,
-          "height": 20
+          "height": 42
         },
         "sockets": {},
         "contacts": []
@@ -1023,9 +1023,9 @@
         "frame": 4,
         "bounds": {
           "x": 0,
-          "y": 47,
+          "y": 25,
           "width": 168,
-          "height": 17
+          "height": 38
         },
         "sockets": {},
         "contacts": []
@@ -1034,9 +1034,9 @@
         "frame": 5,
         "bounds": {
           "x": 0,
-          "y": 43,
+          "y": 39,
           "width": 168,
-          "height": 21
+          "height": 25
         },
         "sockets": {},
         "contacts": []
@@ -1045,9 +1045,9 @@
         "frame": 6,
         "bounds": {
           "x": 0,
-          "y": 45,
+          "y": 40,
           "width": 168,
-          "height": 19
+          "height": 23
         },
         "sockets": {},
         "contacts": []
@@ -1056,9 +1056,9 @@
         "frame": 7,
         "bounds": {
           "x": 0,
-          "y": 51,
+          "y": 55,
           "width": 168,
-          "height": 12
+          "height": 8
         },
         "sockets": {},
         "contacts": []
@@ -1142,9 +1142,9 @@
         "draft/surface-flat-loop-sheet.png"
       ],
       "classification": "modified",
-      "origin": "source/surface-flat-loop-source.png",
+      "origin": "source/surface-flat-loop-active-source.png",
       "license": "AI output based on existing project effect references",
-      "changes": "Built-in imagegen reference edit; uniform offline downsample; seven-color palette; fixed baseline alignment; crop repeat segment and reuse original flat seam strip across frames; no procedural line artwork.",
+      "changes": "Reference-based imagegen revision: traveling pulse, raised arc, fork snap, falling fragments and quiet return; uniform pixel resize, palette snap, baseline alignment and reused source seam pixels.",
       "reference": "assets/images/rework/pathbreaker_energy_frames_v2.png; draft/current-spread-sheet.png"
     }
   ],
