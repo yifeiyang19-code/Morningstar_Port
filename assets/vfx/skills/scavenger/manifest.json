@@ -628,10 +628,10 @@
       {
         "frame": 0,
         "bounds": {
-          "x": 21,
-          "y": 40,
-          "width": 538,
-          "height": 127
+          "x": 16,
+          "y": 66,
+          "width": 544,
+          "height": 123
         },
         "sockets": {},
         "contacts": []
@@ -639,10 +639,10 @@
       {
         "frame": 1,
         "bounds": {
-          "x": 21,
-          "y": 40,
-          "width": 538,
-          "height": 127
+          "x": 17,
+          "y": 66,
+          "width": 547,
+          "height": 121
         },
         "sockets": {},
         "contacts": []
@@ -650,10 +650,10 @@
       {
         "frame": 2,
         "bounds": {
-          "x": 21,
-          "y": 38,
-          "width": 537,
-          "height": 129
+          "x": 16,
+          "y": 53,
+          "width": 547,
+          "height": 121
         },
         "sockets": {},
         "contacts": []
@@ -661,10 +661,10 @@
       {
         "frame": 3,
         "bounds": {
-          "x": 21,
-          "y": 38,
-          "width": 536,
-          "height": 129
+          "x": 16,
+          "y": 53,
+          "width": 547,
+          "height": 122
         },
         "sockets": {},
         "contacts": []
@@ -672,10 +672,10 @@
       {
         "frame": 4,
         "bounds": {
-          "x": 21,
-          "y": 39,
-          "width": 536,
-          "height": 128
+          "x": 16,
+          "y": 40,
+          "width": 543,
+          "height": 122
         },
         "sockets": {},
         "contacts": []
@@ -683,10 +683,10 @@
       {
         "frame": 5,
         "bounds": {
-          "x": 21,
-          "y": 41,
-          "width": 533,
-          "height": 125
+          "x": 18,
+          "y": 36,
+          "width": 536,
+          "height": 120
         },
         "sockets": {},
         "contacts": []
@@ -740,10 +740,10 @@
         "draft/sky-response-sheet.png"
       ],
       "classification": "new",
-      "origin": "source/sky-response-source.png",
+      "origin": "source/sky-response-flat-source.png",
       "license": "AI output using existing project VFX references",
-      "changes": "Built-in imagegen reference editing; uniform offline pixel resize; fifteen-color purple/cyan palette; stepped alpha fade; no stretching.",
-      "reference": "Approved signal-flare-trail-sheet.png and main-lightning-sheet.png for palette and pixel style"
+      "changes": "Built-in imagegen restyle: flat large pixel clusters, dark outline, two cloud fills, ten-color quantization, uniform offline resize, stepped fade. Preserved timing and purple-to-cyan response.",
+      "reference": "source/sky-response-source.png for timing/composition; assets/images/boss/blue_idle.png for pixel-art contour and flat shading"
     }
   ],
   "approvals": [
