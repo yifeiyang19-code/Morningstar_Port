@@ -1,97 +1,24 @@
 {
-  "status": "implemented-awaiting-review",
-  "sheets": [
-    {
-      "sheet": "anchor-angles",
-      "frames": 8,
-      "palettePass": true,
-      "boundsPass": true
-    },
-    {
-      "sheet": "anchor-form-metal",
-      "frames": 64,
-      "palettePass": true,
-      "boundsPass": true
-    },
-    {
-      "sheet": "anchor-form-glow",
-      "frames": 64,
-      "palettePass": true,
-      "boundsPass": true
-    },
-    {
-      "sheet": "anchor-dissolve-metal",
-      "frames": 64,
-      "palettePass": true,
-      "boundsPass": true
-    },
-    {
-      "sheet": "anchor-dissolve-glow",
-      "frames": 64,
-      "palettePass": true,
-      "boundsPass": true
-    },
-    {
-      "sheet": "link-angles",
-      "frames": 8,
-      "palettePass": true,
-      "boundsPass": true
-    },
-    {
-      "sheet": "link-form-metal",
-      "frames": 64,
-      "palettePass": true,
-      "boundsPass": true
-    },
-    {
-      "sheet": "link-form-glow",
-      "frames": 64,
-      "palettePass": true,
-      "boundsPass": true
-    },
-    {
-      "sheet": "link-dissolve-metal",
-      "frames": 64,
-      "palettePass": true,
-      "boundsPass": true
-    },
-    {
-      "sheet": "link-dissolve-glow",
-      "frames": 64,
-      "palettePass": true,
-      "boundsPass": true
-    },
-    {
-      "sheet": "back-spark",
-      "frames": 8,
-      "palettePass": true,
-      "boundsPass": true
-    }
+  "status": "review-only",
+  "frames": 163,
+  "normalDurationMs": 6800,
+  "slowDurationMs": 27200,
+  "slowFramesIdentical": true,
+  "fixedRigidLinkLengths": 4,
+  "linkCount": 12,
+  "maxDisplayedNodeDistanceError": 0.10224113331722062,
+  "displayedTotalLengthRange": [
+    48.000079434584705,
+    48.33613004551519
   ],
-  "formationMs": 500,
-  "previewLinkSegments": 8,
-  "solidAnchorOpaque": true,
-  "finalGlowEmpty": true,
-  "approvedMechUnchanged": true,
-  "liveGameplayVerified": false,
-  "frameIndicesPass": true,
-  "durationsPass": true,
-  "localPathsPass": true,
-  "chainEmissionStartMs": 20,
-  "chainEmissionLastMs": 200,
-  "chainFullySolidByMs": 360,
-  "anchorFullySolidByMs": 500,
-  "emissionSocket": "grip",
-  "returnSocket": "grip",
-  "raiseStartsAfterFormation": true,
-  "previewFormationMs": 500,
-  "previewRaiseMs": 1600,
-  "previewNotGameplayTiming": true,
-  "initialAnchorGrounded": true,
-  "initialAnchorFlat": true,
-  "groundPenetration": false,
-  "settledAnchorBottom": 276.4725112467381,
-  "groundY": 300,
-  "anchorUsesFixedOrbit": false,
-  "previewChainTakeup": true
+  "anchorDirectionFromFinalLink": true,
+  "mechOriginalPalette": true,
+  "mechFeetFixed": true,
+  "gameCodeChanged": false,
+  "neutralDifferentPixels": 0,
+  "approvedSweepHashesUnchanged": true,
+  "keyFootContactPixelsIdentical": true,
+  "anchorMaxPixelsBelowPreviewGround": 0,
+  "highHoldAnchorMechOverlapPixels": 0,
+  "finalAnchorBottom": 281
 }
