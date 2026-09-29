@@ -9,10 +9,6 @@ export default class ScavengerAftermath {
  make(id,x,y,depth){return this.assets.create(id,x,y,depth);}
  play(type,p){
   if(type==='call'){this.ended.delete(p.castId);this.clearSky();return;}
-  if(type==='search-start'){
-   this.clearSky();const origin=this.vfx.scavengerSignal?.state?.origin??p.origin??{x:p.x};
-   this.sky={id:p.castId,at:p.at,x:origin.x,sprite:this.make('sky-response',origin.x,this.s.cameras.main.worldView.y,430),capture:!!this.vfx.scavengerCall?.recording};return;
-  }
   if(type==='cancel'){this.remove(p.castId);this.ended.add(p.castId);if(this.sky?.id===p.castId)this.clearSky();return;}
   if(type==='impact'&&!this.fields.has(p.castId)&&!this.ended.has(p.castId)){
    const live=this.s.encounter.pressure.skills.fields.find(f=>f.id===p.castId);if(!live)return;
@@ -48,7 +44,6 @@ export default class ScavengerAftermath {
  }
  update(){
   const s=this.s,now=s.encounter.clock;if(s.inspection||s.encounter.result||now<(this.lastClock??now)){this.clear();this.lastClock=now;return;}this.lastClock=now;
-  if(this.sky){const q=this.sky,view=s.cameras.main.worldView;const result=this.assets.sample(q.sprite,'sky-response-preview',now-q.at);q.sprite.setPosition(Math.max(view.x+600,Math.min(view.right-600,q.x)),view.y-36*SCALE);if(q.capture&&!q.saved&&now-q.at>=180){q.saved=true;this.vfx.scavengerCall.captureFrame('scavenger-sky.png');}if(!result.visible)this.clearSky();}
   for(const f of [...this.fields.values()])this.renderField(f,now);
   while(this.ended.size>32)this.ended.delete(this.ended.values().next().value);
  }

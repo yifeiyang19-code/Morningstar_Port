@@ -5,7 +5,7 @@ const m=JSON.parse(fs.readFileSync(new URL('../assets/vfx/skills/scavenger/manif
 globalThis.Phaser={BlendModes:{ADD:1,MULTIPLY:2}};
 const sprite=()=>{const o={active:true};for(const method of ['setOrigin','setScale','setDepth','setFrame','setAlpha','setVisible','setPosition','setFlipX','setBlendMode'])o[method]=(...args)=>{o[method+'Args']=args;return o;};o.destroy=()=>o.active=false;return o;};
 const old=sprite(),trail=[sprite(),sprite()],action={id:'one',stage:'warning',cue:{flare:old,trail}};
-const s={cache:{json:{get:()=>m}},add:{sprite},cameras:{main:{worldView:{y:0}}},encounter:{clock:100,pressure:{skills:{action}}}};
+const s={player:{body:{center:{x:550},top:1000}},cache:{json:{get:()=>m}},add:{sprite},cameras:{main:{worldView:{y:0}}},encounter:{clock:100,pressure:{skills:{action}}}};
 let origin={x:250,y:900};const fx=new ScavengerSignal(s,{scavengerCall:{muzzleAt:()=>origin}});
 fx.play('call',{castId:'one'});assert.equal(fx.state,null);
 fx.play('launch',{castId:'one',at:100,origin:{x:-100,y:-100}});const q=fx.state;assert.deepEqual(q.origin,{x:250,y:900},'actual frame4 socket wins over old core origin');assert.equal(q.top,-120);assert.deepEqual(q.flare.setPositionArgs,[250,900]);

@@ -1,6 +1,6 @@
 import ScavengerCue from './ScavengerCue.js';
 // Formal-scene skills. Timings other than confirmed damage/duration are tuning defaults.
-export const SKILL_TUNING = Object.freeze({scavenger:{call:400,signal:500,search:300,lock:1300,warning:2500,fall:450,recover:1000,cooldown:22000,duration:6000},piercing:{warning:900,gap:300,recover:1000,cooldown:35000,range:4400,width:48}});
+export const SKILL_TUNING = Object.freeze({scavenger:{call:400,signal:500,search:0,lock:1300,warning:2200,fall:450,recover:1000,cooldown:22000,duration:6000},piercing:{warning:900,gap:300,recover:1000,cooldown:35000,range:4400,width:48}});
 // Learning is not implemented by the VFX bridge. A future learning profile is sampled once.
 export function scavengerPlan(profile){const valid=profile&&Number.isFinite(profile.strength)&&Number.isFinite(profile.lockMs),learningStrength=valid?Math.max(0,Math.min(1,profile.strength)):.3;return {learningStrength,width:600+300*learningStrength,lockMs:valid?Math.max(1000,Math.min(1300,profile.lockMs)):1300,learningSource:valid?'profile':'default'};}
 export function beamHitsBody(ray,body,width=48) {
@@ -60,14 +60,14 @@ export default class FullPortSkills {
   b.setVelocity(0,0);this.s.bossTraversal.fx.clear();this.s.boss.play('boss_attack_anim',true);
   if(kind==='piercing'){this.label.setDepth(55);this.lockRay(a);}
   else {
-   Object.assign(a,scavengerPlan(e.learning?.scavengerProfile?.()));a.phase='call';a.warningMs=1200+a.lockMs;a.fallMs=SKILL_TUNING.scavenger.fall;this.targetScavenger(a,p.center.x,p.bottom);
+   Object.assign(a,scavengerPlan(e.learning?.scavengerProfile?.()));a.phase='call';a.warningMs=900+a.lockMs;a.fallMs=SKILL_TUNING.scavenger.fall;this.targetScavenger(a,p.center.x,p.bottom);
    const dir=p.center.x>=b.center.x?1:-1;this.s.boss.setFlipX(dir<0);a.bossSnapshot={x:b.center.x,y:b.center.y,facing:dir};a.origin={x:b.center.x+dir*b.width*.38,y:b.top+b.height*.32};
    a.externalVfx=typeof this.s.scavengerVfx?.play==='function';if(!a.externalVfx)a.cue=new ScavengerCue(this.s,a);this.label.setDepth(453);
    this.emitScavenger('call',a);e.log('scavenger-plan',{castId:a.id,learningStrength:a.learningStrength,width:a.width,lockMs:a.lockMs,source:a.learningSource});
    e.log('scavenger-call',{castId:a.id,origin:{...a.origin},fallTop:a.fallTop,warningMs:SKILL_TUNING.scavenger.warning});
   }
   e.log('skill-warning',{attack:kind,castId:a.id,x:a.x,y:a.y});e.sound('destruction_charge_clean');
-  e.say(kind==='scavenger'?'清道夫：正在发出支援信号，随后搜索目标。':'穿刺强光：射线已锁定；离开预警线，不能格挡。');return true;
+  e.say(kind==='scavenger'?'清道夫：正在发出支援信号，出屏后锁定落点。':'穿刺强光：射线已锁定；离开预警线，不能格挡。');return true;
  }
  lockRay(a){
   const b=this.s.boss.body.center,p=this.s.player.body.center,angle=Math.atan2(p.y-b.y,p.x-b.x);
@@ -100,10 +100,11 @@ export default class FullPortSkills {
   if(a.kind==='scavenger'){
    if(a.stage==='warning'){
     const age=now-a.at,p=s.player.body;
-    if(age>=400&&!a.launched){a.launched=true;a.phase='signal';this.emitScavenger('launch',a);}
-    if(age>=900&&!a.searched){a.searched=true;a.phase='search';this.targetScavenger(a,p.center.x,p.bottom);this.emitScavenger('search-start',a);}
-    if(age>=900&&a.lockedAt===undefined){const progress=Math.min(1,(age-900)/300);this.targetScavenger(a,p.center.x+Math.sin(progress*Math.PI*4)*100*(1-progress),p.bottom);this.emitScavenger('search-update',a);}
-    if(age>=1200&&a.lockedAt===undefined){a.lockedAt=now;a.phase='locked';a.warningMs=now-a.at+a.lockMs;this.emitScavenger('lock',a,{lockMs:a.lockMs});e.say('清道夫：落点已锁定，离开橙红范围。');e.log('scavenger-locked',{castId:a.id,x:a.x,y:a.y,lockMs:a.lockMs,width:a.width});}
+    if(age>=400&&!a.launched){a.launched=true;a.launchedAt=now;a.phase='signal';this.emitScavenger('launch',a);}
+    if(a.launched&&now-a.launchedAt>=t.signal&&a.lockedAt===undefined){
+     this.targetScavenger(a,p.center.x,p.bottom);a.phase='search';this.emitScavenger('search-start',a);this.emitScavenger('search-update',a);
+     a.lockedAt=now;a.phase='locked';a.warningMs=now-a.at+a.lockMs;this.emitScavenger('lock',a,{lockMs:a.lockMs});e.say('清道夫：落点已锁定，离开橙红范围。');e.log('scavenger-locked',{castId:a.id,x:a.x,y:a.y,lockMs:a.lockMs,width:a.width});
+    }
    }
    if(a.stage==='warning'||a.stage==='falling'){
     const surface=surfaceBelow(s,a.x,a.fallTop);a.surface=surface;a.y=surface?.y??a.y;

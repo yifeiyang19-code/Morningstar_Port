@@ -1,7 +1,7 @@
 import VfxAssetPackage from './VfxAssetPackage.js';
 const PACKAGE='skill.scavenger',FLARE='signal-flare-loop',SMOKE='signal-smoke-puff';
 export const SIGNAL={flightMs:500,holdMs:1000,fadeMs:1200,maxPuffs:24,spacing:90,depth:448};
-export function signalPoint(origin,top,elapsed,duration=SIGNAL.flightMs){const t=Math.max(0,Math.min(1,elapsed/duration));return {x:origin.x,y:origin.y+(top-origin.y)*t*t};}
+export function signalPoint(origin,target,elapsed,duration=SIGNAL.flightMs){const t=Math.max(0,Math.min(1,elapsed/duration)),end=typeof target==='number'?{x:origin.x,y:target}:target;return {x:origin.x+(end.x-origin.x)*t*t,y:origin.y+(end.y-origin.y)*t*t};}
 /** A visual flight only. Core launch/search events remain authoritative for skill timing. */
 export default class ScavengerSignal {
  static preload(s){VfxAssetPackage.preload(s,PACKAGE,'assets/vfx/skills/scavenger');}
@@ -13,18 +13,18 @@ export default class ScavengerSignal {
   if(type!=='launch'||this.state?.id===p.castId||this.ended.has(p.castId))return;
   this.clear();const call=this.vfx.scavengerCall,origin=call?.muzzleAt?.(4)??p.origin;
   if(!origin||!Number.isFinite(origin.x)||!Number.isFinite(origin.y))return;
-  const view=this.s.cameras.main.worldView,top=Number.isFinite(p.signalTop)?p.signalTop:Math.min(origin.y-300,view.y-120),duration=p.signalMs>0?p.signalMs:SIGNAL.flightMs;
+  const top=this.s.cameras.main.worldView.y-120,duration=p.signalMs>0?p.signalMs:SIGNAL.flightMs;
   const count=Math.min(SIGNAL.maxPuffs,Math.max(4,Math.ceil(Math.abs(top-origin.y)/SIGNAL.spacing)));
-  this.state={id:p.castId,at:p.at,origin:{...origin},top,duration,count,next:1,puffs:[],arrived:false,flare:this.assets.create(FLARE,origin.x,origin.y,SIGNAL.depth+1),capture:!!call?.recording};
+  this.state={id:p.castId,at:p.at,origin:{...origin},top,target:{x:origin.x,y:top},duration,count,next:1,puffs:[],arrived:false,flare:this.assets.create(FLARE,origin.x,origin.y,SIGNAL.depth+1),capture:!!call?.recording};
   this.render(p.at);
  }
  render(now){
-  const q=this.state;if(!q)return;const age=Math.max(0,now-q.at),end=Math.min(age,q.duration),travel=Math.abs(q.top-q.origin.y);
+  const q=this.state;if(!q)return;const age=Math.max(0,now-q.at),end=Math.min(age,q.duration);
   while(q.next<=q.count){const u=q.next/(q.count+1),born=q.duration*Math.sqrt(u);if(born>end)break;
-   const phase=u*Math.PI*6,x=q.origin.x+Math.sin(phase)*18,y=q.origin.y-travel*u;
+   const phase=u*Math.PI*6,x=q.origin.x+(q.target.x-q.origin.x)*u+Math.sin(phase)*18,y=q.origin.y+(q.target.y-q.origin.y)*u;
    q.puffs.push({born:q.at+born,x,y,phase,sprite:this.assets.create(SMOKE,x,y,SIGNAL.depth)});q.next++;
   }
-  const point=signalPoint(q.origin,q.top,age,q.duration);this.assets.sample(q.flare,FLARE,age);q.flare.setPosition(point.x,point.y).setVisible(!q.arrived&&age<q.duration);
+  const point=signalPoint(q.origin,q.target,age,q.duration);this.assets.sample(q.flare,FLARE,age);q.flare.setPosition(point.x,point.y).setVisible(!q.arrived&&age<q.duration);
   for(const puff of q.puffs){const elapsed=Math.max(0,now-puff.born),fade=Math.max(0,Math.min(1,(elapsed-SIGNAL.holdMs)/SIGNAL.fadeMs));
    this.assets.sample(puff.sprite,SMOKE,fade*(SIGNAL.fadeMs-1));puff.sprite.setPosition(puff.x+Math.sin(puff.phase)*elapsed*.009,puff.y-elapsed*.006).setAlpha(.9*(1-fade)).setVisible(fade<1);
   }
