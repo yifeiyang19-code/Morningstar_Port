@@ -1,0 +1,163 @@
+{
+  "date": "2026-09-29",
+  "status": "implemented-awaiting-review",
+  "authorizedForCoreIntegration": false,
+  "confirmedRadiusWorld": 1428,
+  "radiusConfirmation": "Latest user confirmation relayed by VFX core; supersedes1314.1430 is optional only.",
+  "optionalRadiusWorld": 1430,
+  "camera": {
+    "canvas": [
+      1920,
+      1080
+    ],
+    "zoom": 0.48,
+    "offlinePreview": true
+  },
+  "warning": {
+    "source": "new/reference-edited with imagegen; offline silhouette registration correction and palette quantization",
+    "layers": [
+      "fill",
+      "edge",
+      "white-flash"
+    ],
+    "sizes": {
+      "1428": {
+        "radiusWorld": 1428,
+        "rasterRadiusPx": 685,
+        "size": [
+          694,
+          1379
+        ],
+        "pivot": [
+          4,
+          689
+        ],
+        "edgeWidthPx": 2,
+        "scale": {
+          "numerator": 25,
+          "denominator": 12
+        },
+        "roundingErrorCanvasPx": -0.44
+      },
+      "1430": {
+        "radiusWorld": 1430,
+        "rasterRadiusPx": 686,
+        "size": [
+          695,
+          1381
+        ],
+        "pivot": [
+          4,
+          690
+        ],
+        "edgeWidthPx": 2,
+        "scale": {
+          "numerator": 25,
+          "denominator": 12
+        },
+        "roundingErrorCanvasPx": -0.4
+      }
+    },
+    "windupPreviewMs": 1600,
+    "fillCompleteMs": 1400,
+    "preReleaseWhiteFlashMs": 200,
+    "runtimeStrategy": "choose baked exact radius edge; fill scales nearest independently; never scale edge bitmap; offline exporter can regenerate intermediate radii with same2px width",
+    "collisionAuthority": "core, not texture",
+    "layerProtection": "core must mask dust alpha within3px guard band around edge, preserving specified layer order"
+  },
+  "crateOutline": {
+    "source": "modified cargo alpha silhouette plus imagegen warning treatment",
+    "frames": 4,
+    "frameSize": [
+      274,
+      135
+    ],
+    "pivot": [
+      137,
+      129
+    ],
+    "boxSize": [
+      262,
+      123
+    ],
+    "durationsMs": [
+      120,
+      120,
+      120,
+      120
+    ],
+    "instancesAt12Crates": 12,
+    "extraEmitterParticles": 0,
+    "otherBoxSizes": "derive additional silhouette size variants; never stretch outline"
+  },
+  "windPressure": {
+    "source": "modified existing generated six-frame art",
+    "frames": 6,
+    "radiusWorld": 1428,
+    "masterSize": [
+      1392,
+      1392
+    ],
+    "masterPivot": [
+      696,
+      696
+    ],
+    "anglesClockwise": [
+      -60,
+      0,
+      60
+    ],
+    "tileSize": [
+      696,
+      464
+    ],
+    "tileGrid": [
+      2,
+      3
+    ],
+    "sheetSize": [
+      1392,
+      1392
+    ],
+    "synchronizedPartsPerDirection": 6,
+    "partPivots": [
+      [
+        696,
+        696
+      ],
+      [
+        0,
+        696
+      ],
+      [
+        696,
+        232
+      ],
+      [
+        0,
+        232
+      ],
+      [
+        696,
+        -232
+      ],
+      [
+        0,
+        -232
+      ]
+    ],
+    "durationsMs": [
+      30,
+      30,
+      30,
+      30,
+      30,
+      30
+    ]
+  },
+  "pending": [
+    "user visual approval",
+    "formal manifest packaging and integration authorization",
+    "core runtime visibility and final radius acceptance"
+  ]
+}

@@ -51,7 +51,7 @@
     "status": "implemented-awaiting-review",
     "previewSpec": "draft/anchor-v2-preview.json",
     "authorizedForCoreIntegration": false,
-    "secondBatch": "waiting for core measured radius",
+    "secondBatch": "preview ready at1428;1314 superseded",
     "confirmedRules": "front 180-degree semicircle; not terrain-clipped; all movable crates radial launch; no ground sweep; outside radius or behind boss is safe",
     "scope": [
       "crate launch sparks and dust",
@@ -67,5 +67,13 @@
       "instancesAt12Crates": 48,
       "pivotAndScaleUnchanged": true
     }
+  },
+  "v2Batch2": {
+    "date": "2026-09-29",
+    "status": "implemented-awaiting-review",
+    "confirmedRadiusWorld": 1428,
+    "optionalRadiusWorld": 1430,
+    "previewSpec": "draft/anchor-v2-batch2-preview.json",
+    "authorizedForCoreIntegration": false
   }
 }

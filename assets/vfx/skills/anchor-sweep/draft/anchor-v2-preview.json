@@ -78,7 +78,8 @@
       0,
       60
     ],
-    "radiusIsGameplayAuthority": false
+    "radiusIsGameplayAuthority": false,
+    "supersededBy": "draft/anchor-v2-batch2-preview.json"
   },
   "layerOrder": [
     "crack",
@@ -92,7 +93,6 @@
   "pending": [
     "user visual approval",
     "formal manifest packaging",
-    "core measured radius for batch2",
     "runtime performance and visibility checks"
   ]
 }
