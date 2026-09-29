@@ -69,6 +69,11 @@
       "date": "2026-09-29",
       "scope": "Scavenger coverage fixed to total 900 world units measured along actual object contour, ending early at true boundary; rule approved, runtime not implemented here",
       "status": "user-approved"
+    },
+    {
+      "date": "2026-09-29",
+      "scope": "Contour-wrap draft in 3730460: fixed total 900 along contour, 450 per direction without budget transfer, continuing around corners, closed-loop union once, stopping at true endpoints and local attachment during movement. Visual direction approved; final connectors/endcaps and runtime integration remain pending.",
+      "status": "user-approved"
     }
   ],
   "contourCoverageHandoff": {
