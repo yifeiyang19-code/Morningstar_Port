@@ -28,7 +28,7 @@ assert len(grips)==37
 for f,d in zip(grips,aim['releaseFrames']):
     assert [f['sockets']['grip']['x'],f['sockets']['grip']['y']]==d['grip']
 im=Image.open(io.BytesIO(blob('anchor-materialization/anchor-physical-directions.png'))).convert('RGBA')
-SCALE=25/12
+SCALE=25/6
 LENGTH=288*25/6
 records=[]
 for i in range(72):
@@ -49,8 +49,8 @@ d={'sourceCommit':COMMIT,'chainSourceLength':288,'chainScale':25/6,'chainWorldLe
    'anchorScale':SCALE,'anchorEyePivot':[72,72],'mechPivot':[96,128],
    'anchorEyeRadiusMax':radius,'maximumReach':max(r['reach'] for r in records),'minReach':min(r['reach'] for r in records),
    'continuousAngleConservativeRadius':math.ceil(LENGTH+radius),
-   'originalPreviewChainWorld':600,'originalPreviewRecommendedRadius':math.ceil(600+radius),
-   'unitDiscrepancy':'Approved preview uses 288 canvas pixels = 600 world; current task explicitly asks 288 source pixels *25/6 =1200 world. Measurement follows current task; this doubles the approved preview chain length.',
+   'previousAnchorScale':25/12,'previousAnchorEyeRadius':radius/2,'previousConfirmedRadius':1314,
+   'unitDiscrepancy':'User confirmed chain 1200 world; old 714 is obsolete. This audit renders anchor itself at25/6 instead of former25/12, doubling its eye-to-edge radius. Gameplay is unchanged.',
    'frames':records,'grips':grips}
 (TMP/'measurement.json').write_text(json.dumps(d,indent=2)+'\n',encoding='utf-8')
 print(json.dumps({k:v for k,v in d.items() if k not in ['frames','grips']},indent=2))
