@@ -3,9 +3,9 @@ import installVfxCapture from './VfxCapture.js';
 /** Visual-only missile presentation. Collision and damage stay with FullPortArsenal. */
 export const VFX_SCALE=25/12;
 export const VFX_LIMITS={perCast:300,screen:800,hitstop:80,flashAlpha:.25,zoom:1.02,rebound:150};
-export const READABILITY={impactAlpha:.78,smokeAlpha:.32,playerImpactAlpha:.32,playerSmokeAlpha:.15,coreLife:1000/12,trailSamples:8};
+export const READABILITY={impactAlpha:1.8,smokeAlpha:.32,playerImpactAlpha:1.25,playerSmokeAlpha:.15,coreLife:1000/12,trailSamples:8};
 export function overlaps(a,b){return Math.abs(a.x-b.x)<(a.w+b.w)/2&&Math.abs(a.y-b.y)<(a.h+b.h)/2;}
-// Every layer covering a common pixel shares a summed opacity budget.
+// Summed layer alpha may exceed 1; each sprite remains <= 1. This keeps fire solid while bounding salvo overlap.
 export function layerOpacity(layer,layers,player){
  const near=layers.filter(other=>other.group===layer.group&&overlaps(layer,other));
  const weight=near.reduce((sum,other)=>sum+other.weight,0);
@@ -54,8 +54,8 @@ export default class BossVfx {
    }
   }else if(name==='missile.impact'){
    this.metrics.impacts++;
-   this.spawn('explosion',x,y,{castId,depth:440,alpha:.68,group:'impact'});
-   this.spawn('fireball',x,y,{castId,depth:441,alpha:.55,group:'impact'});
+   this.spawn('explosion',x,y,{castId,depth:440,alpha:.95,group:'impact'});
+   this.spawn('fireball',x,y,{castId,depth:441,alpha:.9,group:'impact'});
    this.spawn('core',x,y,{castId,depth:442,add:true,alpha:.3,life:READABILITY.coreLife,group:'impact'});
    this.spawn('dust',x,y,{castId,depth:439,life:1200,delay:100,vy:-40,alpha:.32,group:'smoke'});
    for(let i=0;i<4;i++)this.spawn('debris',x,y,{castId,depth:443,life:700+i*80,frame:i,vx:(i-1.5)*115,vy:-150-(i%2)*100,gravity:600});

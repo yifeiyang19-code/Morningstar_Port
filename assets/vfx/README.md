@@ -28,7 +28,7 @@ Owned source PNGs used for reproducibility are under `source/`. Purchase links a
 ## Current gaps / integration requests
 - Original mech animation retained; launcher/hatch rig and 3–4 key poses still required before in-between frames (AGENTS 2.5).
 - Core agent must expose impact reason (terrain / player / parry / range) and surface identity/normal for ground scorch attachment and local material shake. Current flight hook only receives done/position/range; no invented terrain scorch or impact damage.
-- Readability pass recorded below. The lower player-area opacity makes the orange body subtle; impact strength still needs user visual judgment.
+- Readability pass recorded below. Explosion opacity was strengthened on 2026-09-29 (see below); impact strength still needs user visual judgment.
 - No final sound mixing / low-frequency analysis yet. No claim of vfx-plan 1.1–1.8 completion.
 - The first recording predates a punctuation encoding fix in the skill banner. Gameplay and effects are otherwise the same.
 - User visual acceptance, synchronization with main, acceptance.cjs, fast-forward merge and push are pending.
@@ -52,4 +52,10 @@ The user rejected the straight-looking salvo and explicitly authorized this agen
 - Evidence: [normal](../../artifacts/vfx/missile-fan-live.webm), [0.25x](../../artifacts/vfx/missile-fan-slow-025.mp4), [warning](../../artifacts/vfx/missile-fan-warning.png), [fan flight](../../artifacts/vfx/missile-fan-flight.png), [warning grayscale](../../artifacts/vfx/missile-fan-warning-gray.png), [flight grayscale](../../artifacts/vfx/missile-fan-flight-gray.png), [trajectory samples and held controls](../../artifacts/vfx/missile-fan-data.json). Both videos fully decoded without errors.
 - Checks cover the entire warning before emission, eight initial angles / both facings, targets above and below, outward boost before steering, close-target guidance before locking, terrain blocking, damage caps, parry, offscreen retirement, warning lifecycle and existing VFX budgets. FullPortSkills regression also passed.
 - Documentation handoff: design-spec 4.1 should specify the user-requested forward fan followed by homing and clear prelaunch warning. This agent did not rewrite design-spec / AGENTS / implementation-gaps; their only changes came from merging main. Numeric trajectory settings remain prototype values, not user-approved standards.
-- Remaining full-skill gaps still apply: original gun/attack animation has no new launcher/hatch rig; orange impact body is subtle under the earlier readability limits; scorch/local surface reaction needs impact reason and surface data. This revision is not user-approved, merged to main, or pushed.
+- Remaining full-skill gaps still apply: original gun/attack animation has no new launcher/hatch rig; scorch/local surface reaction needs impact reason and surface data. This revision is not user-approved, merged to main, or pushed.
+
+## Explosion opacity revision (2026-09-29, 已实现待验收)
+- Increased base explosion alpha from 0.68 to 0.95 and fireball alpha from 0.55 to 0.90. Summed overlapping impact-layer budgets increased from 0.78 to 1.80, and from 0.32 to 1.25 near the player. These are summed budgets, not individual sprite opacity; each sprite remains at or below 1. Smoke, short white core, flash timing and trajectories are unchanged.
+- Practical check: normal left/right movement in FullPortScene, port 8004, camera 0.48; naturally triggered 16 missiles / 16 impacts, peak 90 objects. Screenshot extracted at 3.4 seconds of the actual recording. No new art sources.
+- Evidence: [impact](../../artifacts/vfx/missile-opacity-impact.png), [grayscale](../../artifacts/vfx/missile-opacity-impact-gray.png), [actual recording](../../artifacts/vfx/missile-opacity-live.webm), [capture data](../../artifacts/vfx/missile-opacity-data.json).
+- check_boss_vfx.mjs passed, including retained overlap limits and a minimum player-area body-opacity assertion. Awaiting visual acceptance; not merged or pushed.

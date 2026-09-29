@@ -24,6 +24,7 @@ const layer=(x=0,group='impact')=>({x,y:0,w:1200,h:667,weight:.68,group});
 const stacked=Array.from({length:16},()=>layer());
 const total=(layers,player)=>layers.reduce((sum,l)=>sum+layerOpacity(l,layers,player),0);
 assert(total(stacked)<=READABILITY.impactAlpha+1e-9,'16 simultaneous impacts share one opacity budget');
+assert(total(stacked,{x:0,y:0,w:66,h:102})>1,'player-area blast keeps substantial body instead of the rejected ghostlike opacity');
 assert(total(stacked,{x:0,y:0,w:66,h:102})<=READABILITY.playerImpactAlpha+1e-9,'player remains readable through stacked effects');
 const apart=[layer(0),layer(2000)];assert.equal(layerOpacity(apart[0],apart),.68,'distant impact keeps its own peak');
 const smoke=Array.from({length:16},()=>layer(0,'smoke'));assert(total(smoke)<=READABILITY.smokeAlpha+1e-9);
