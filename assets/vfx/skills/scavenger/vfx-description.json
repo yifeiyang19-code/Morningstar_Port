@@ -49,6 +49,11 @@
       "date": "2026-09-29",
       "scope": "Signal flare direction: emphasized purple-white head and reduced broken spiral smoke in 88035ca; not final in-between frames or gameplay integration",
       "status": "user-approved"
+    },
+    {
+      "date": "2026-09-29",
+      "scope": "Sky response flat pixel-art direction in 0f927d5: large flat cloud shapes, dark outlines, purple spread then cyan fade; not final full-view sizing or gameplay integration",
+      "status": "user-approved"
     }
   ]
 }

@@ -128,6 +128,31 @@
       "layerRole": "body",
       "stretch": "none",
       "palette": "palettes/sky-response.png"
+    },
+    {
+      "id": "afterbolt",
+      "file": "draft/afterbolt-sheet.png",
+      "frameWidth": 192,
+      "frameHeight": 288,
+      "columns": 3,
+      "rows": 2,
+      "frameCount": 6,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 96,
+        "y": 276
+      },
+      "mirrorX": false,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/effect.png"
     }
   ],
   "animations": [
@@ -257,6 +282,29 @@
         220,
         400,
         400
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "afterbolt-preview",
+      "sheet": "afterbolt",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
       ],
       "loop": false,
       "holdLast": false,
@@ -691,6 +739,74 @@
         "sockets": {},
         "contacts": []
       }
+    ],
+    "afterbolt": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 83,
+          "y": 7,
+          "width": 36,
+          "height": 152
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 73,
+          "y": 7,
+          "width": 51,
+          "height": 275
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 70,
+          "y": 7,
+          "width": 63,
+          "height": 275
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 80,
+          "y": 7,
+          "width": 40,
+          "height": 272
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 79,
+          "y": 15,
+          "width": 37,
+          "height": 265
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 80,
+          "y": 112,
+          "width": 34,
+          "height": 167
+        },
+        "sockets": {},
+        "contacts": []
+      }
     ]
   },
   "audio": [],
@@ -744,6 +860,16 @@
       "license": "AI output using existing project VFX references",
       "changes": "Built-in imagegen restyle: flat large pixel clusters, dark outline, two cloud fills, ten-color quantization, uniform offline resize, stepped fade. Preserved timing and purple-to-cyan response.",
       "reference": "source/sky-response-source.png for timing/composition; assets/images/boss/blue_idle.png for pixel-art contour and flat shading"
+    },
+    {
+      "files": [
+        "draft/afterbolt-sheet.png"
+      ],
+      "classification": "modified",
+      "origin": "source/afterbolt-source.png",
+      "license": "AI output derived from approved existing project lightning artwork",
+      "changes": "Built-in imagegen reference edit into thin six-stage afterbolt, equal-axis offline pixel resize and same seven-color cyan palette; hard alpha.",
+      "reference": "draft/main-lightning-sheet.png approved tall lightning direction"
     }
   ],
   "approvals": [
@@ -755,6 +881,11 @@
     {
       "date": "2026-09-29",
       "scope": "Signal flare direction: emphasized purple-white head and reduced broken spiral smoke in 88035ca; not final in-between frames or gameplay integration",
+      "status": "user-approved"
+    },
+    {
+      "date": "2026-09-29",
+      "scope": "Sky response flat pixel-art direction in 0f927d5: large flat cloud shapes, dark outlines, purple spread then cyan fade; not final full-view sizing or gameplay integration",
       "status": "user-approved"
     }
   ]
