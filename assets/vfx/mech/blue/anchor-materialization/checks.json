@@ -86,5 +86,12 @@
   "raiseStartsAfterFormation": true,
   "previewFormationMs": 500,
   "previewRaiseMs": 1600,
-  "previewNotGameplayTiming": true
+  "previewNotGameplayTiming": true,
+  "initialAnchorGrounded": true,
+  "initialAnchorFlat": true,
+  "groundPenetration": false,
+  "settledAnchorBottom": 276.4725112467381,
+  "groundY": 300,
+  "anchorUsesFixedOrbit": false,
+  "previewChainTakeup": true
 }

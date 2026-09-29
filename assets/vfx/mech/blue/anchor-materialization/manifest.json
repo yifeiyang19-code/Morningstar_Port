@@ -278,6 +278,31 @@
       "layerRole": "core",
       "stretch": "none",
       "palette": "palettes/quantum.png"
+    },
+    {
+      "id": "anchor-lift-angles",
+      "file": "anchor-lift-angles.png",
+      "frameWidth": 192,
+      "frameHeight": 192,
+      "columns": 8,
+      "rows": 4,
+      "frameCount": 32,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 96.0,
+        "y": 96.0
+      },
+      "mirrorX": true,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/metal.png"
     }
   ],
   "animations": [
@@ -12707,6 +12732,520 @@
         "sockets": {},
         "contacts": []
       }
+    ],
+    "anchor-lift-angles": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 88,
+          "y": 62,
+          "width": 80,
+          "height": 68
+        },
+        "sockets": {
+          "attachment": {
+            "x": 96,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 88,
+          "y": 71,
+          "width": 79,
+          "height": 67
+        },
+        "sockets": {
+          "attachment": {
+            "x": 96,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 88,
+          "y": 81,
+          "width": 75,
+          "height": 64
+        },
+        "sockets": {
+          "attachment": {
+            "x": 96,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 88,
+          "y": 88,
+          "width": 72,
+          "height": 62
+        },
+        "sockets": {
+          "attachment": {
+            "x": 96,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 88,
+          "y": 88,
+          "width": 68,
+          "height": 68
+        },
+        "sockets": {
+          "attachment": {
+            "x": 96,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 88,
+          "y": 88,
+          "width": 62,
+          "height": 72
+        },
+        "sockets": {
+          "attachment": {
+            "x": 96,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 81,
+          "y": 88,
+          "width": 64,
+          "height": 75
+        },
+        "sockets": {
+          "attachment": {
+            "x": 96,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 71,
+          "y": 88,
+          "width": 67,
+          "height": 79
+        },
+        "sockets": {
+          "attachment": {
+            "x": 96,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 8,
+        "bounds": {
+          "x": 62,
+          "y": 88,
+          "width": 68,
+          "height": 80
+        },
+        "sockets": {
+          "attachment": {
+            "x": 96,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 9,
+        "bounds": {
+          "x": 54,
+          "y": 88,
+          "width": 67,
+          "height": 79
+        },
+        "sockets": {
+          "attachment": {
+            "x": 96,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 10,
+        "bounds": {
+          "x": 47,
+          "y": 88,
+          "width": 64,
+          "height": 75
+        },
+        "sockets": {
+          "attachment": {
+            "x": 96,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 11,
+        "bounds": {
+          "x": 42,
+          "y": 88,
+          "width": 62,
+          "height": 73
+        },
+        "sockets": {
+          "attachment": {
+            "x": 96,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 12,
+        "bounds": {
+          "x": 36,
+          "y": 88,
+          "width": 68,
+          "height": 68
+        },
+        "sockets": {
+          "attachment": {
+            "x": 96,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 13,
+        "bounds": {
+          "x": 31,
+          "y": 88,
+          "width": 73,
+          "height": 62
+        },
+        "sockets": {
+          "attachment": {
+            "x": 96,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 14,
+        "bounds": {
+          "x": 29,
+          "y": 81,
+          "width": 75,
+          "height": 64
+        },
+        "sockets": {
+          "attachment": {
+            "x": 96,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 15,
+        "bounds": {
+          "x": 25,
+          "y": 71,
+          "width": 79,
+          "height": 67
+        },
+        "sockets": {
+          "attachment": {
+            "x": 96,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 16,
+        "bounds": {
+          "x": 24,
+          "y": 62,
+          "width": 80,
+          "height": 68
+        },
+        "sockets": {
+          "attachment": {
+            "x": 96,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 17,
+        "bounds": {
+          "x": 25,
+          "y": 54,
+          "width": 79,
+          "height": 67
+        },
+        "sockets": {
+          "attachment": {
+            "x": 96,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 18,
+        "bounds": {
+          "x": 29,
+          "y": 47,
+          "width": 75,
+          "height": 63
+        },
+        "sockets": {
+          "attachment": {
+            "x": 96,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 19,
+        "bounds": {
+          "x": 31,
+          "y": 42,
+          "width": 73,
+          "height": 62
+        },
+        "sockets": {
+          "attachment": {
+            "x": 96,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 20,
+        "bounds": {
+          "x": 36,
+          "y": 36,
+          "width": 68,
+          "height": 68
+        },
+        "sockets": {
+          "attachment": {
+            "x": 96,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 21,
+        "bounds": {
+          "x": 42,
+          "y": 31,
+          "width": 62,
+          "height": 73
+        },
+        "sockets": {
+          "attachment": {
+            "x": 96,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 22,
+        "bounds": {
+          "x": 47,
+          "y": 29,
+          "width": 63,
+          "height": 75
+        },
+        "sockets": {
+          "attachment": {
+            "x": 96,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 23,
+        "bounds": {
+          "x": 54,
+          "y": 25,
+          "width": 67,
+          "height": 79
+        },
+        "sockets": {
+          "attachment": {
+            "x": 96,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 24,
+        "bounds": {
+          "x": 62,
+          "y": 24,
+          "width": 68,
+          "height": 80
+        },
+        "sockets": {
+          "attachment": {
+            "x": 96,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 25,
+        "bounds": {
+          "x": 71,
+          "y": 25,
+          "width": 67,
+          "height": 79
+        },
+        "sockets": {
+          "attachment": {
+            "x": 96,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 26,
+        "bounds": {
+          "x": 81,
+          "y": 29,
+          "width": 64,
+          "height": 75
+        },
+        "sockets": {
+          "attachment": {
+            "x": 96,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 27,
+        "bounds": {
+          "x": 88,
+          "y": 31,
+          "width": 62,
+          "height": 73
+        },
+        "sockets": {
+          "attachment": {
+            "x": 96,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 28,
+        "bounds": {
+          "x": 88,
+          "y": 36,
+          "width": 68,
+          "height": 68
+        },
+        "sockets": {
+          "attachment": {
+            "x": 96,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 29,
+        "bounds": {
+          "x": 88,
+          "y": 42,
+          "width": 73,
+          "height": 62
+        },
+        "sockets": {
+          "attachment": {
+            "x": 96,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 30,
+        "bounds": {
+          "x": 88,
+          "y": 47,
+          "width": 75,
+          "height": 64
+        },
+        "sockets": {
+          "attachment": {
+            "x": 96,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 31,
+        "bounds": {
+          "x": 88,
+          "y": 54,
+          "width": 79,
+          "height": 67
+        },
+        "sockets": {
+          "attachment": {
+            "x": 96,
+            "y": 96
+          }
+        },
+        "contacts": []
+      }
     ]
   },
   "audio": [],
@@ -12718,7 +13257,8 @@
         "anchor-form-glow.png",
         "anchor-dissolve-metal.png",
         "anchor-dissolve-glow.png",
-        "hand-spark.png"
+        "hand-spark.png",
+        "anchor-lift-angles.png"
       ],
       "classification": "new",
       "origin": "Generated anchor edited from existing CraftPix chain reference, then offline 80px scaling and palette cleanup; quantum shards derived from its pixels",
