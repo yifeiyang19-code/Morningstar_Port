@@ -110,3 +110,9 @@
 - 同取景对照：artifacts/vfx/scavenger/targeting-concept.png（生成概念参考，不是实机）、targeting-lock.png（真实1920×1080画布）、targeting-lock-gray.png；寻找截图targeting-search.png。实机比概念更克制，阴影在深色背景上偏含蓄；斜坡/移动箱的视觉覆盖仅逻辑检查，尚需完整实机补测。整招仍缺天空回应、电面扩散与最终录像，未合main。
 
 - 本次确认已同步 `docs/vfx-plan.md` 与 common/targeting 的 README、manifest 和重建脚本；不改变图片、音频或运行时表现。下一步仅补斜坡/移动箱实机覆盖，不自行调整已通过的阴影。完整清道夫仍未完成，本轮不将分支内其余未验收内容合入main。
+
+### 2026-09-29 清道夫独立信号弹与烟迹（已实现待验收）
+- 核对素材侧记录，88035ca紫白亮核/短尾焰/薄断续灰紫烟方向已通过；此前核心“方向未通过”的说明过期。本次定点取5d2a8b2两张正式表、来源与重建脚本，不带其余技能素材。
+- 新ScavengerSignal在权威launch读取发射帧muzzle并冻结起点，500ms二次加速出屏，search-start结束弹体；烟迹沿真实路径分布独立停留/消散，最多24粒，隐藏旧临时信号及尾烟，保留后续电面fallback。未改技能判定或已通过预警/阴影。
+- signal专项与原BossVfx、Call、Targeting、Lightning、素材契约及cue检查PASS；8004真实左行、自然施法捕获signal-launch-live、signal-flight-live、signal-residue-live，灰度signal-flight-gray。移动目标等待曾超时，随后观察位置并停止左行；无传送或强制施法。烟迹在深色繁密结构前仍偏含蓄，实机新增帧待用户确认。整招、天空回应与最终录像不在本次完成范围。
+- 复测真实R重启恢复Cargo巡览、生命2000与Boss100%，浏览器无错误。素材线程另获“允许接入”，已执行；此许可不记为实机视觉已通过。

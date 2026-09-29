@@ -1,3 +1,4 @@
+import ScavengerSignal from './ScavengerSignal.js';
 import ScavengerTargeting from './ScavengerTargeting.js';
 import ScavengerLightning from './ScavengerLightning.js';
 import ScavengerCall from './ScavengerCall.js';
@@ -26,7 +27,7 @@ export default class BossVfx {
   s.load.image('vfx-white','assets/vfx/white.png');
  }
  constructor(s){
-  this.s=s;this.scavengerTargeting=new ScavengerTargeting(s,this);this.scavengerLightning=new ScavengerLightning(s,this);this.scavengerCall=new ScavengerCall(s,this);this.effects=[];this.missiles=new Map();this.budgets=new Map();this.now=0;this.lastImpact=-Infinity;this.metrics={peak:0,impacts:0,flashes:0,hitstops:0};
+  this.s=s;this.scavengerTargeting=new ScavengerTargeting(s,this);this.scavengerLightning=new ScavengerLightning(s,this);this.scavengerCall=new ScavengerCall(s,this);this.scavengerSignal=new ScavengerSignal(s,this);this.effects=[];this.missiles=new Map();this.budgets=new Map();this.now=0;this.lastImpact=-Infinity;this.metrics={peak:0,impacts:0,flashes:0,hitstops:0};
   this.tick=this.update.bind(this);s.events.on('postupdate',this.tick);installVfxCapture(s,this);installPoseReview(s);
   s.events.once('shutdown',()=>this.destroy());
  }
@@ -38,7 +39,7 @@ export default class BossVfx {
   const fx={sprite,name,at:this.now+delay,life:life??spec[2]/spec[3]*1000,alpha,vx,vy,gravity,frame,castId,group};this.effects.push(fx);if(delay)sprite.setVisible(false);return fx;
  }
  play(name,p={}){
-  if(name.startsWith('scavenger.')){this.scavengerCall.play(name.slice(10),p);this.scavengerLightning.play(name.slice(10),p);this.scavengerTargeting.play(name.slice(10),p);return;}
+  if(name.startsWith('scavenger.')){this.scavengerCall.play(name.slice(10),p);this.scavengerSignal.play(name.slice(10),p);this.scavengerLightning.play(name.slice(10),p);this.scavengerTargeting.play(name.slice(10),p);return;}
   const {castId='standalone',x=0,y=0,angle=0}=p;
   if(name==='missile.charge'){
    this.charge={castId,action:p.action,arsenal:p.arsenal,at:this.now};
@@ -87,7 +88,7 @@ export default class BossVfx {
   this.resumeTimer=setTimeout(()=>{this.resumeTimer=null;if(!this.dead&&s.sys.isPaused())s.sys.resume();},hitstop);
  }
  update(time,delta){
-  const s=this.s;if(s.overviewOpen||s.exporting)return;const dt=Math.min(delta,50);this.now+=dt;this.scavengerCall.update();this.scavengerLightning.update();this.scavengerTargeting.update();
+  const s=this.s;if(s.overviewOpen||s.exporting)return;const dt=Math.min(delta,50);this.now+=dt;this.scavengerCall.update();this.scavengerLightning.update();this.scavengerTargeting.update();this.scavengerSignal.update();
   if(this.zoomBase!==undefined){const t=Math.min(1,(this.now-this.zoomAt)/VFX_LIMITS.rebound);s.cameras.main.setZoom(this.zoomBase*(1+.02*(1-t)*(1-t)));if(t===1)this.zoomBase=undefined;}
   if(this.arsenal?.action?.kind==='missiles')this.arsenal.cannon.setVisible(false);
   const q=this.charge;
@@ -112,5 +113,5 @@ export default class BossVfx {
   for(const layer of layers)layer.f.sprite.setAlpha(layerOpacity(layer,layers,player));this.metrics.peak=Math.max(this.metrics.peak,this.effects.length+this.missiles.size);
   for(const key of this.budgets.keys())if(!this.effects.some(f=>f.castId===key)&&![...this.missiles.values()].some(m=>m.castId===key)&&this.charge?.castId!==key)this.budgets.delete(key);
  }
- destroy(){this.scavengerTargeting.destroy();this.scavengerLightning.destroy();this.scavengerCall.destroy();this.dead=true;this.warning?.destroy();clearTimeout(this.resumeTimer);this.flashCleanup?.();this.s.events.off('postupdate',this.tick);if(this.zoomBase!==undefined)this.s.cameras.main.setZoom(this.zoomBase);for(const f of this.effects)f.sprite.destroy();for(const v of this.missiles.values())v.sprite.destroy();this.effects=[];this.missiles.clear();this.budgets.clear();}
+ destroy(){this.scavengerSignal.destroy();this.scavengerTargeting.destroy();this.scavengerLightning.destroy();this.scavengerCall.destroy();this.dead=true;this.warning?.destroy();clearTimeout(this.resumeTimer);this.flashCleanup?.();this.s.events.off('postupdate',this.tick);if(this.zoomBase!==undefined)this.s.cameras.main.setZoom(this.zoomBase);for(const f of this.effects)f.sprite.destroy();for(const v of this.missiles.values())v.sprite.destroy();this.effects=[];this.missiles.clear();this.budgets.clear();}
 }
