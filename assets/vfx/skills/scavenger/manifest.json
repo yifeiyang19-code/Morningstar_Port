@@ -103,6 +103,31 @@
       "layerRole": "body",
       "stretch": "none",
       "palette": "palettes/signal-purple.png"
+    },
+    {
+      "id": "sky-response",
+      "file": "draft/sky-response-sheet.png",
+      "frameWidth": 576,
+      "frameHeight": 192,
+      "columns": 2,
+      "rows": 3,
+      "frameCount": 6,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 288,
+        "y": 0
+      },
+      "mirrorX": false,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/sky-response.png"
     }
   ],
   "animations": [
@@ -209,6 +234,29 @@
         450,
         400,
         350
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "sky-response-preview",
+      "sheet": "sky-response",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        140,
+        140,
+        100,
+        220,
+        400,
+        400
       ],
       "loop": false,
       "holdLast": false,
@@ -575,6 +623,74 @@
         "sockets": {},
         "contacts": []
       }
+    ],
+    "sky-response": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 21,
+          "y": 40,
+          "width": 538,
+          "height": 127
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 21,
+          "y": 40,
+          "width": 538,
+          "height": 127
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 21,
+          "y": 38,
+          "width": 537,
+          "height": 129
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 21,
+          "y": 38,
+          "width": 536,
+          "height": 129
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 21,
+          "y": 39,
+          "width": 536,
+          "height": 128
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 21,
+          "y": 41,
+          "width": 533,
+          "height": 125
+        },
+        "sockets": {},
+        "contacts": []
+      }
     ]
   },
   "audio": [],
@@ -618,12 +734,27 @@
       "license": "AI output using existing project/owned CraftPix reference assets",
       "changes": "Reference-based imagegen edit: stronger white/violet signal head, reduced broken smoke; uniform offline pixel resize, locked ten-color palette, four-level alpha.",
       "reference": "assets/source-packs/craftpix/basement/original/4 Animated objects/Smoke.png; approved scavenger lightning pixel style"
+    },
+    {
+      "files": [
+        "draft/sky-response-sheet.png"
+      ],
+      "classification": "new",
+      "origin": "source/sky-response-source.png",
+      "license": "AI output using existing project VFX references",
+      "changes": "Built-in imagegen reference editing; uniform offline pixel resize; fifteen-color purple/cyan palette; stepped alpha fade; no stretching.",
+      "reference": "Approved signal-flare-trail-sheet.png and main-lightning-sheet.png for palette and pixel style"
     }
   ],
   "approvals": [
     {
       "date": "2026-09-29",
       "scope": "Main lightning 384x576 tall draft: vertical length, silhouette and cyan-white color direction only; no gameplay integration or final timing approval",
+      "status": "user-approved"
+    },
+    {
+      "date": "2026-09-29",
+      "scope": "Signal flare direction: emphasized purple-white head and reduced broken spiral smoke in 88035ca; not final in-between frames or gameplay integration",
       "status": "user-approved"
     }
   ]
