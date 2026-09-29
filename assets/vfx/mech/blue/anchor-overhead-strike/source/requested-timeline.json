@@ -25,7 +25,8 @@
       "allowedMs": [
         300,
         500
-      ]
+      ],
+      "anchorPlacement": "身后远处近地；本版最低点距离地面4画布像素"
     },
     {
       "id": "K5",
@@ -49,5 +50,8 @@
       "phase": "收势",
       "durationMs": 850
     }
-  ]
+  ],
+  "chainLengthCanvasPixels": 288,
+  "physicalSegments": 12,
+  "segmentRestLengthCanvasPixels": 24
 }

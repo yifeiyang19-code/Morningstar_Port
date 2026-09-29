@@ -2,52 +2,41 @@
   "keys": [
     {
       "pose": "K2",
-      "lockedPalette": true,
-      "rigidArmLengths": [
-        12,
-        16
-      ],
-      "rigidLegLengths": true,
-      "feetMatchTranslatedSource": true,
-      "groundClear": true,
-      "chainLinks": 12,
-      "linkLength": 4,
-      "maxChainLengthError": 0.0007246248672867495,
-      "frontStepCanvasPixels": 0
+      "palette": true,
+      "rigidJointLengths": true,
+      "sourceFootContacts": true,
+      "anchorGroundClearanceCanvas": 0,
+      "physicalSegments": 12,
+      "segmentLengthCanvas": 24,
+      "chainLengthCanvas": 288,
+      "maxSegmentLengthError": 0.0005773450303330208
     },
     {
       "pose": "K4",
-      "lockedPalette": true,
-      "rigidArmLengths": [
-        12,
-        16
-      ],
-      "rigidLegLengths": true,
-      "feetMatchTranslatedSource": true,
-      "groundClear": true,
-      "chainLinks": 12,
-      "linkLength": 4,
-      "maxChainLengthError": 3.952393967665557e-14,
-      "frontStepCanvasPixels": 0
+      "palette": true,
+      "rigidJointLengths": true,
+      "sourceFootContacts": true,
+      "anchorGroundClearanceCanvas": 4,
+      "physicalSegments": 12,
+      "segmentLengthCanvas": 24,
+      "chainLengthCanvas": 288,
+      "maxSegmentLengthError": 6.039613253960852e-14
     },
     {
       "pose": "K5",
-      "lockedPalette": true,
-      "rigidArmLengths": [
-        12,
-        16
-      ],
-      "rigidLegLengths": true,
-      "feetMatchTranslatedSource": true,
-      "groundClear": true,
-      "chainLinks": 12,
-      "linkLength": 4,
-      "maxChainLengthError": 6.483702463810914e-14,
-      "frontStepCanvasPixels": 24
+      "palette": true,
+      "rigidJointLengths": true,
+      "sourceFootContacts": true,
+      "anchorGroundClearanceCanvas": 192,
+      "physicalSegments": 12,
+      "segmentLengthCanvas": 24,
+      "chainLengthCanvas": 288,
+      "maxSegmentLengthError": 1.5276668818842154e-13
     }
   ],
-  "approvedFormationHangHashesUnchanged": true,
+  "approvedFormationHangImagesUnchanged": true,
   "originalPixelsOnly": true,
+  "textureStretch": false,
   "inbetweensProduced": false,
   "runtimeCodeChanged": false
 }
