@@ -5388,6 +5388,16 @@
       "date": "2026-09-29",
       "status": "user-approved",
       "scope": "完整挥斩力量感；不含旧终点弹地或新增方向示例"
+    },
+    {
+      "date": "2026-09-29",
+      "status": "user-approved",
+      "scope": "方向示例：-60度上斩、0度平斩、+60度下斩；机体不整体旋转、前方180度连续瞄准与手臂方向帧适配；终点锁定碎散的方向预演",
+      "excludes": [
+        "正式场景与地形碰撞接入",
+        "全37方向逐一实机验收",
+        "地面连段新版完整GIF的单独验收"
+      ]
     }
   ],
   "review": {
@@ -5408,7 +5418,7 @@
     "visibleTextureLinksPerPhysicalSegment": 6,
     "lengthMultiplierVsPrevious": 6,
     "k4AnchorPlacement": "behind mech, near ground",
-    "status": "force-user-approved-endpoint-and-directions-awaiting-review",
+    "status": "direction-examples-user-approved-runtime-pending",
     "normalGif": "source/full-motion.gif",
     "quarterSpeedGif": "source/full-motion-quarter-speed.gif",
     "motionData": "source/motion-data.json",
@@ -5427,10 +5437,11 @@
       "source/direction-up.gif",
       "source/direction-forward.gif",
       "source/direction-down.gif"
-    ]
+    ],
+    "groundSequenceEndpointReview": "not-separately-confirmed"
   },
   "directionalAim": {
-    "status": "awaiting-directional-review",
+    "status": "direction-examples-user-approved",
     "sheet": "directional-release",
     "localAngleRangeDegrees": [
       -90,
@@ -5441,13 +5452,17 @@
     "mirrorFacing": true,
     "terrainPolicy": "Core supplies collision query and first-contact clipping for directed attack; preview validates open-space aiming only",
     "endpoint": "freeze position and orientation, fade before releasing chain physics",
-    "data": "source/directional-aim.json"
+    "data": "source/directional-aim.json",
+    "runtimeIntegration": false,
+    "approvalLock": "approved-directions.json"
   },
   "changeRequests": [
     {
       "date": "2026-09-29",
       "scope": "终点逐渐消失、删除弹地；适配面前180度斩击",
-      "status": "implemented-awaiting-review"
+      "status": "implemented-awaiting-review",
+      "directionExamplesStatus": "user-approved",
+      "runtimeStatus": "not-integrated"
     }
   ]
 }
