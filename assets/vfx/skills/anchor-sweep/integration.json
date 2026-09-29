@@ -43,7 +43,25 @@
     "preReleaseWhiteMs": 200,
     "timingAuthority": "actual skill windup/release events; do not use placeholder100ms static texture duration as lifecycle",
     "scalePolicy": "edge fixed25/12; fill expands uniformly from grip; final radius changes require native edge variant",
-    "dustProtection": "preserve warning boundary with local dust alpha mask"
+    "dustProtection": "preserve warning boundary with local dust alpha mask",
+    "orientation": {
+      "confirmationDate": "2026-09-29",
+      "confirmationSource": "latest user confirmation relayed by VFX core",
+      "radiusWorld": 1428,
+      "center": "locked grip",
+      "semicircleDegrees": 180,
+      "warningAndHitRegionRotateTogether": true,
+      "axis": "(facing*cos(aim), sin(aim))",
+      "textureRotationRadians": "facing*aim after facing mirror",
+      "layers": [
+        "warning-fill-1428",
+        "warning-edge-1428",
+        "warning-flash-1428"
+      ],
+      "rotationPivot": "each warning layer own pivot aligned at locked grip",
+      "safety": "outside radius or outside rotated half-plane; behind Boss is not always safe",
+      "runtimeVisualAcceptance": "pending; reuse approved PNG and colors, no new art"
+    }
   },
   "crateOutline": {
     "animation": "crate-warning-outline",

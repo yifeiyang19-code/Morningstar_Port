@@ -3,6 +3,143 @@
     {
       "degrees": -60,
       "facing": 1,
+      "probes": [
+        {
+          "rel": -180,
+          "ratio": 0.6,
+          "actual": false
+        },
+        {
+          "rel": -180,
+          "ratio": 0.99,
+          "actual": false
+        },
+        {
+          "rel": -180,
+          "ratio": 1.01,
+          "actual": false
+        },
+        {
+          "rel": -120,
+          "ratio": 0.6,
+          "actual": false
+        },
+        {
+          "rel": -120,
+          "ratio": 0.99,
+          "actual": false
+        },
+        {
+          "rel": -120,
+          "ratio": 1.01,
+          "actual": false
+        },
+        {
+          "rel": -89,
+          "ratio": 0.6,
+          "actual": true
+        },
+        {
+          "rel": -89,
+          "ratio": 0.99,
+          "actual": true
+        },
+        {
+          "rel": -89,
+          "ratio": 1.01,
+          "actual": false
+        },
+        {
+          "rel": -45,
+          "ratio": 0.6,
+          "actual": true
+        },
+        {
+          "rel": -45,
+          "ratio": 0.99,
+          "actual": true
+        },
+        {
+          "rel": -45,
+          "ratio": 1.01,
+          "actual": false
+        },
+        {
+          "rel": 0,
+          "ratio": 0.6,
+          "actual": true
+        },
+        {
+          "rel": 0,
+          "ratio": 0.99,
+          "actual": true
+        },
+        {
+          "rel": 0,
+          "ratio": 1.01,
+          "actual": false
+        },
+        {
+          "rel": 45,
+          "ratio": 0.6,
+          "actual": true
+        },
+        {
+          "rel": 45,
+          "ratio": 0.99,
+          "actual": true
+        },
+        {
+          "rel": 45,
+          "ratio": 1.01,
+          "actual": false
+        },
+        {
+          "rel": 89,
+          "ratio": 0.6,
+          "actual": true
+        },
+        {
+          "rel": 89,
+          "ratio": 0.99,
+          "actual": true
+        },
+        {
+          "rel": 89,
+          "ratio": 1.01,
+          "actual": false
+        },
+        {
+          "rel": 120,
+          "ratio": 0.6,
+          "actual": false
+        },
+        {
+          "rel": 120,
+          "ratio": 0.99,
+          "actual": false
+        },
+        {
+          "rel": 120,
+          "ratio": 1.01,
+          "actual": false
+        },
+        {
+          "rel": 180,
+          "ratio": 0.6,
+          "actual": false
+        },
+        {
+          "rel": 180,
+          "ratio": 0.99,
+          "actual": false
+        },
+        {
+          "rel": 180,
+          "ratio": 1.01,
+          "actual": false
+        }
+      ],
       "pivot": {
         "x": 15341.6669921875,
         "y": 5187.16650390625
@@ -31,6 +168,143 @@
     {
       "degrees": 0,
       "facing": 1,
+      "probes": [
+        {
+          "rel": -180,
+          "ratio": 0.6,
+          "actual": false
+        },
+        {
+          "rel": -180,
+          "ratio": 0.99,
+          "actual": false
+        },
+        {
+          "rel": -180,
+          "ratio": 1.01,
+          "actual": false
+        },
+        {
+          "rel": -120,
+          "ratio": 0.6,
+          "actual": false
+        },
+        {
+          "rel": -120,
+          "ratio": 0.99,
+          "actual": false
+        },
+        {
+          "rel": -120,
+          "ratio": 1.01,
+          "actual": false
+        },
+        {
+          "rel": -89,
+          "ratio": 0.6,
+          "actual": true
+        },
+        {
+          "rel": -89,
+          "ratio": 0.99,
+          "actual": true
+        },
+        {
+          "rel": -89,
+          "ratio": 1.01,
+          "actual": false
+        },
+        {
+          "rel": -45,
+          "ratio": 0.6,
+          "actual": true
+        },
+        {
+          "rel": -45,
+          "ratio": 0.99,
+          "actual": true
+        },
+        {
+          "rel": -45,
+          "ratio": 1.01,
+          "actual": false
+        },
+        {
+          "rel": 0,
+          "ratio": 0.6,
+          "actual": true
+        },
+        {
+          "rel": 0,
+          "ratio": 0.99,
+          "actual": true
+        },
+        {
+          "rel": 0,
+          "ratio": 1.01,
+          "actual": false
+        },
+        {
+          "rel": 45,
+          "ratio": 0.6,
+          "actual": true
+        },
+        {
+          "rel": 45,
+          "ratio": 0.99,
+          "actual": true
+        },
+        {
+          "rel": 45,
+          "ratio": 1.01,
+          "actual": false
+        },
+        {
+          "rel": 89,
+          "ratio": 0.6,
+          "actual": true
+        },
+        {
+          "rel": 89,
+          "ratio": 0.99,
+          "actual": true
+        },
+        {
+          "rel": 89,
+          "ratio": 1.01,
+          "actual": false
+        },
+        {
+          "rel": 120,
+          "ratio": 0.6,
+          "actual": false
+        },
+        {
+          "rel": 120,
+          "ratio": 0.99,
+          "actual": false
+        },
+        {
+          "rel": 120,
+          "ratio": 1.01,
+          "actual": false
+        },
+        {
+          "rel": 180,
+          "ratio": 0.6,
+          "actual": false
+        },
+        {
+          "rel": 180,
+          "ratio": 0.99,
+          "actual": false
+        },
+        {
+          "rel": 180,
+          "ratio": 1.01,
+          "actual": false
+        }
+      ],
       "pivot": {
         "x": 15341.6669921875,
         "y": 5187.16650390625
@@ -59,6 +333,143 @@
     {
       "degrees": 60,
       "facing": 1,
+      "probes": [
+        {
+          "rel": -180,
+          "ratio": 0.6,
+          "actual": false
+        },
+        {
+          "rel": -180,
+          "ratio": 0.99,
+          "actual": false
+        },
+        {
+          "rel": -180,
+          "ratio": 1.01,
+          "actual": false
+        },
+        {
+          "rel": -120,
+          "ratio": 0.6,
+          "actual": false
+        },
+        {
+          "rel": -120,
+          "ratio": 0.99,
+          "actual": false
+        },
+        {
+          "rel": -120,
+          "ratio": 1.01,
+          "actual": false
+        },
+        {
+          "rel": -89,
+          "ratio": 0.6,
+          "actual": true
+        },
+        {
+          "rel": -89,
+          "ratio": 0.99,
+          "actual": true
+        },
+        {
+          "rel": -89,
+          "ratio": 1.01,
+          "actual": false
+        },
+        {
+          "rel": -45,
+          "ratio": 0.6,
+          "actual": true
+        },
+        {
+          "rel": -45,
+          "ratio": 0.99,
+          "actual": true
+        },
+        {
+          "rel": -45,
+          "ratio": 1.01,
+          "actual": false
+        },
+        {
+          "rel": 0,
+          "ratio": 0.6,
+          "actual": true
+        },
+        {
+          "rel": 0,
+          "ratio": 0.99,
+          "actual": true
+        },
+        {
+          "rel": 0,
+          "ratio": 1.01,
+          "actual": false
+        },
+        {
+          "rel": 45,
+          "ratio": 0.6,
+          "actual": true
+        },
+        {
+          "rel": 45,
+          "ratio": 0.99,
+          "actual": true
+        },
+        {
+          "rel": 45,
+          "ratio": 1.01,
+          "actual": false
+        },
+        {
+          "rel": 89,
+          "ratio": 0.6,
+          "actual": true
+        },
+        {
+          "rel": 89,
+          "ratio": 0.99,
+          "actual": true
+        },
+        {
+          "rel": 89,
+          "ratio": 1.01,
+          "actual": false
+        },
+        {
+          "rel": 120,
+          "ratio": 0.6,
+          "actual": false
+        },
+        {
+          "rel": 120,
+          "ratio": 0.99,
+          "actual": false
+        },
+        {
+          "rel": 120,
+          "ratio": 1.01,
+          "actual": false
+        },
+        {
+          "rel": 180,
+          "ratio": 0.6,
+          "actual": false
+        },
+        {
+          "rel": 180,
+          "ratio": 0.99,
+          "actual": false
+        },
+        {
+          "rel": 180,
+          "ratio": 1.01,
+          "actual": false
+        }
+      ],
       "pivot": {
         "x": 15330.5556640625,
         "y": 5228.83349609375
@@ -87,6 +498,143 @@
     {
       "degrees": -60,
       "facing": -1,
+      "probes": [
+        {
+          "rel": -180,
+          "ratio": 0.6,
+          "actual": false
+        },
+        {
+          "rel": -180,
+          "ratio": 0.99,
+          "actual": false
+        },
+        {
+          "rel": -180,
+          "ratio": 1.01,
+          "actual": false
+        },
+        {
+          "rel": -120,
+          "ratio": 0.6,
+          "actual": false
+        },
+        {
+          "rel": -120,
+          "ratio": 0.99,
+          "actual": false
+        },
+        {
+          "rel": -120,
+          "ratio": 1.01,
+          "actual": false
+        },
+        {
+          "rel": -89,
+          "ratio": 0.6,
+          "actual": true
+        },
+        {
+          "rel": -89,
+          "ratio": 0.99,
+          "actual": true
+        },
+        {
+          "rel": -89,
+          "ratio": 1.01,
+          "actual": false
+        },
+        {
+          "rel": -45,
+          "ratio": 0.6,
+          "actual": true
+        },
+        {
+          "rel": -45,
+          "ratio": 0.99,
+          "actual": true
+        },
+        {
+          "rel": -45,
+          "ratio": 1.01,
+          "actual": false
+        },
+        {
+          "rel": 0,
+          "ratio": 0.6,
+          "actual": true
+        },
+        {
+          "rel": 0,
+          "ratio": 0.99,
+          "actual": true
+        },
+        {
+          "rel": 0,
+          "ratio": 1.01,
+          "actual": false
+        },
+        {
+          "rel": 45,
+          "ratio": 0.6,
+          "actual": true
+        },
+        {
+          "rel": 45,
+          "ratio": 0.99,
+          "actual": true
+        },
+        {
+          "rel": 45,
+          "ratio": 1.01,
+          "actual": false
+        },
+        {
+          "rel": 89,
+          "ratio": 0.6,
+          "actual": true
+        },
+        {
+          "rel": 89,
+          "ratio": 0.99,
+          "actual": true
+        },
+        {
+          "rel": 89,
+          "ratio": 1.01,
+          "actual": false
+        },
+        {
+          "rel": 120,
+          "ratio": 0.6,
+          "actual": false
+        },
+        {
+          "rel": 120,
+          "ratio": 0.99,
+          "actual": false
+        },
+        {
+          "rel": 120,
+          "ratio": 1.01,
+          "actual": false
+        },
+        {
+          "rel": 180,
+          "ratio": 0.6,
+          "actual": false
+        },
+        {
+          "rel": 180,
+          "ratio": 0.99,
+          "actual": false
+        },
+        {
+          "rel": 180,
+          "ratio": 1.01,
+          "actual": false
+        }
+      ],
       "pivot": {
         "x": 15258.3330078125,
         "y": 5187.16650390625
@@ -115,6 +663,143 @@
     {
       "degrees": 0,
       "facing": -1,
+      "probes": [
+        {
+          "rel": -180,
+          "ratio": 0.6,
+          "actual": false
+        },
+        {
+          "rel": -180,
+          "ratio": 0.99,
+          "actual": false
+        },
+        {
+          "rel": -180,
+          "ratio": 1.01,
+          "actual": false
+        },
+        {
+          "rel": -120,
+          "ratio": 0.6,
+          "actual": false
+        },
+        {
+          "rel": -120,
+          "ratio": 0.99,
+          "actual": false
+        },
+        {
+          "rel": -120,
+          "ratio": 1.01,
+          "actual": false
+        },
+        {
+          "rel": -89,
+          "ratio": 0.6,
+          "actual": true
+        },
+        {
+          "rel": -89,
+          "ratio": 0.99,
+          "actual": true
+        },
+        {
+          "rel": -89,
+          "ratio": 1.01,
+          "actual": false
+        },
+        {
+          "rel": -45,
+          "ratio": 0.6,
+          "actual": true
+        },
+        {
+          "rel": -45,
+          "ratio": 0.99,
+          "actual": true
+        },
+        {
+          "rel": -45,
+          "ratio": 1.01,
+          "actual": false
+        },
+        {
+          "rel": 0,
+          "ratio": 0.6,
+          "actual": true
+        },
+        {
+          "rel": 0,
+          "ratio": 0.99,
+          "actual": true
+        },
+        {
+          "rel": 0,
+          "ratio": 1.01,
+          "actual": false
+        },
+        {
+          "rel": 45,
+          "ratio": 0.6,
+          "actual": true
+        },
+        {
+          "rel": 45,
+          "ratio": 0.99,
+          "actual": true
+        },
+        {
+          "rel": 45,
+          "ratio": 1.01,
+          "actual": false
+        },
+        {
+          "rel": 89,
+          "ratio": 0.6,
+          "actual": true
+        },
+        {
+          "rel": 89,
+          "ratio": 0.99,
+          "actual": true
+        },
+        {
+          "rel": 89,
+          "ratio": 1.01,
+          "actual": false
+        },
+        {
+          "rel": 120,
+          "ratio": 0.6,
+          "actual": false
+        },
+        {
+          "rel": 120,
+          "ratio": 0.99,
+          "actual": false
+        },
+        {
+          "rel": 120,
+          "ratio": 1.01,
+          "actual": false
+        },
+        {
+          "rel": 180,
+          "ratio": 0.6,
+          "actual": false
+        },
+        {
+          "rel": 180,
+          "ratio": 0.99,
+          "actual": false
+        },
+        {
+          "rel": 180,
+          "ratio": 1.01,
+          "actual": false
+        }
+      ],
       "pivot": {
         "x": 15258.3330078125,
         "y": 5187.16650390625
@@ -143,6 +828,143 @@
     {
       "degrees": 60,
       "facing": -1,
+      "probes": [
+        {
+          "rel": -180,
+          "ratio": 0.6,
+          "actual": false
+        },
+        {
+          "rel": -180,
+          "ratio": 0.99,
+          "actual": false
+        },
+        {
+          "rel": -180,
+          "ratio": 1.01,
+          "actual": false
+        },
+        {
+          "rel": -120,
+          "ratio": 0.6,
+          "actual": false
+        },
+        {
+          "rel": -120,
+          "ratio": 0.99,
+          "actual": false
+        },
+        {
+          "rel": -120,
+          "ratio": 1.01,
+          "actual": false
+        },
+        {
+          "rel": -89,
+          "ratio": 0.6,
+          "actual": true
+        },
+        {
+          "rel": -89,
+          "ratio": 0.99,
+          "actual": true
+        },
+        {
+          "rel": -89,
+          "ratio": 1.01,
+          "actual": false
+        },
+        {
+          "rel": -45,
+          "ratio": 0.6,
+          "actual": true
+        },
+        {
+          "rel": -45,
+          "ratio": 0.99,
+          "actual": true
+        },
+        {
+          "rel": -45,
+          "ratio": 1.01,
+          "actual": false
+        },
+        {
+          "rel": 0,
+          "ratio": 0.6,
+          "actual": true
+        },
+        {
+          "rel": 0,
+          "ratio": 0.99,
+          "actual": true
+        },
+        {
+          "rel": 0,
+          "ratio": 1.01,
+          "actual": false
+        },
+        {
+          "rel": 45,
+          "ratio": 0.6,
+          "actual": true
+        },
+        {
+          "rel": 45,
+          "ratio": 0.99,
+          "actual": true
+        },
+        {
+          "rel": 45,
+          "ratio": 1.01,
+          "actual": false
+        },
+        {
+          "rel": 89,
+          "ratio": 0.6,
+          "actual": true
+        },
+        {
+          "rel": 89,
+          "ratio": 0.99,
+          "actual": true
+        },
+        {
+          "rel": 89,
+          "ratio": 1.01,
+          "actual": false
+        },
+        {
+          "rel": 120,
+          "ratio": 0.6,
+          "actual": false
+        },
+        {
+          "rel": 120,
+          "ratio": 0.99,
+          "actual": false
+        },
+        {
+          "rel": 120,
+          "ratio": 1.01,
+          "actual": false
+        },
+        {
+          "rel": 180,
+          "ratio": 0.6,
+          "actual": false
+        },
+        {
+          "rel": 180,
+          "ratio": 0.99,
+          "actual": false
+        },
+        {
+          "rel": 180,
+          "ratio": 1.01,
+          "actual": false
+        }
+      ],
       "pivot": {
         "x": 15269.4443359375,
         "y": 5228.83349609375

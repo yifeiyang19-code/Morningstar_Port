@@ -14,8 +14,10 @@ const out=path.resolve('artifacts/vfx/anchor-warning-aim');fs.mkdirSync(out,{rec
    const edge=s.anchorPresentation.effects.warning[1],fw=edge.frame.realWidth,fh=edge.frame.realHeight,m=edge.getWorldTransformMatrix();
    const toWorld=(u,v)=>m.transformPoint((edge.flipX?fw-u:u)-edge.displayOriginX,v-edge.displayOriginY);
    const pivot=toWorld(4,689),tip=toWorld(4+REACH*.48,689),expected={x:p.x+facing*Math.cos(aim)*REACH,y:p.y+Math.sin(aim)*REACH};
+   const {anchorArcHits}=await import('/src/Systems/full-port/FullPortAnchorSweep.js');
+   const probes=[];for(const rel of [-180,-120,-89,-45,0,45,89,120,180])for(const ratio of [.6,.99,1.01]){const a=aim+rel*Math.PI/180,x=p.x+facing*Math.cos(a)*REACH*ratio,y=p.y+Math.sin(a)*REACH*ratio;const actual=anchorArcHits({...p,direction:facing,aimAngle:aim},[x-.001,y-.001,.002,.002]),expected=ratio<1&&Math.cos(rel*Math.PI/180)>0;if(actual!==expected)throw Error('Warning/collision mismatch '+JSON.stringify({degrees,facing,rel,ratio,actual,expected}));probes.push({rel,ratio,actual});}
    window.__warningCheck={p,aim,facing,expected};
-   return{degrees,facing,pivot,origin:p,tip,expected,pivotErrorCanvas:Math.hypot(pivot.x-p.x,pivot.y-p.y)*.48,tipErrorCanvas:Math.hypot(tip.x-expected.x,tip.y-expected.y)*.48,rotations:s.anchorPresentation.effects.warning.map(o=>o.rotation),edgeScale:edge.scaleX};
+   return{degrees,facing,probes,pivot,origin:p,tip,expected,pivotErrorCanvas:Math.hypot(pivot.x-p.x,pivot.y-p.y)*.48,tipErrorCanvas:Math.hypot(tip.x-expected.x,tip.y-expected.y)*.48,rotations:s.anchorPresentation.effects.warning.map(o=>o.rotation),edgeScale:edge.scaleX};
   },{facing,degrees});assert(check.pivotErrorCanvas<.01);assert(check.tipErrorCanvas<.01);assert(check.rotations.every(r=>Math.abs(r-facing*degrees*Math.PI/180)<1e-9));
   await page.waitForTimeout(300);await page.locator('canvas').first().screenshot({path:path.join(out,name+'-warning.png')});checks.push(check);
   await page.evaluate(()=>{const s=window.__g.scene.getScene('FullPortScene'),q=window.__warningCheck;s.encounter.clock=1600;s.events.emit('anchor-release',{castId:'warning-check',aimAngle:q.aim,endX:q.expected.x,endY:q.expected.y});s.encounter.clock=1780;s.anchorPresentation.update();});await page.waitForTimeout(50);await page.locator('canvas').first().screenshot({path:path.join(out,name+'-endpoint.png')});
