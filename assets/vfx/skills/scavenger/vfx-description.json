@@ -125,5 +125,15 @@
       1000
     ],
     "signalSmokeMultiplier": 0.9
+  },
+  "contourCoverageHandoff": {
+    "status": "approved-to-implement",
+    "totalArcLengthWorld": 900,
+    "distanceMetric": "actual-contour-arc-length",
+    "earlyStop": "true-contour-end-or-gap",
+    "cornerBehavior": "continue",
+    "allocationAssumption": "450 each direction from impact; no transfer between directions",
+    "closedContourAssumption": "union without overlap; stop when covered once",
+    "runtimeImplementedHere": false
   }
 }
