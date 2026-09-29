@@ -1,0 +1,49 @@
+{
+  "status": "已实现待验收",
+  "draftOnly": true,
+  "date": "2026-09-29",
+  "runtimeScale": {
+    "numerator": 25,
+    "denominator": 12
+  },
+  "palette": [
+    "0e1429",
+    "182440",
+    "293c59",
+    "425875",
+    "67889d",
+    "93bdc9",
+    "d4eef0",
+    "362943"
+  ],
+  "previewOnly": true,
+  "noGameplayIntegration": true,
+  "sheet": "draft/anchor-angles-sheet.png",
+  "frameWidth": 168,
+  "frameHeight": 168,
+  "columns": 4,
+  "rows": 2,
+  "frames": 8,
+  "anglesClockwise": [
+    0,
+    45,
+    90,
+    135,
+    180,
+    225,
+    270,
+    315
+  ],
+  "anchor": {
+    "x": 0.5,
+    "y": 0.5
+  },
+  "visibleHeightPixels": 116,
+  "blend": "NORMAL",
+  "tiling": "none; never stretch",
+  "rotation": "Scale2x x3 (8x), nearest rotation, nearest reduction; palette snap",
+  "gaps": [
+    "Outline manual cleanup and attachment-eye offsets pending",
+    "Chain links and all action effects not delivered"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "status": "已实现待验收",
+  "draftOnly": true,
+  "date": "2026-09-29",
+  "runtimeScale": {
+    "numerator": 25,
+    "denominator": 12
+  },
+  "palette": [
+    "101d3a",
+    "17385b",
+    "185c80",
+    "219bc0",
+    "54d3ec",
+    "a1edfa",
+    "edfaff"
+  ],
+  "previewOnly": true,
+  "noGameplayIntegration": true,
+  "sheet": "draft/main-lightning-sheet.png",
+  "frameWidth": 384,
+  "frameHeight": 384,
+  "columns": 4,
+  "rows": 2,
+  "frames": 8,
+  "anchor": {
+    "x": 0.5,
+    "y": 0.94
+  },
+  "blend": "NORMAL; additive core optional",
+  "tiling": "none; never stretch",
+  "layers": [
+    "core",
+    "body",
+    "edge"
+  ],
+  "gaps": [
+    "Need top-down leader progression; first two source frames already touch ground",
+    "Need strike-anchor alignment cleanup",
+    "Need 288+ canvas-pixel peak against Boss silhouette after integration"
+  ]
+}
