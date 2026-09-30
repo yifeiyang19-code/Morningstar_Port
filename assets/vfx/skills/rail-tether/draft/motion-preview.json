@@ -1,0 +1,158 @@
+{
+  "date": "2026-09-30",
+  "status": "implemented-awaiting-review",
+  "authorization": false,
+  "authorizedForCoreIntegration": false,
+  "items": [
+    2,
+    6
+  ],
+  "camera": {
+    "canvas": [
+      1920,
+      1080
+    ],
+    "zoom": 0.48,
+    "offlinePreview": true
+  },
+  "assets": [
+    {
+      "id": "magnetic-trail",
+      "file": "draft/magnetic-trail.png",
+      "frames": 6,
+      "frameSize": [
+        96,
+        24
+      ],
+      "columns": 3,
+      "pivot": [
+        96,
+        12
+      ],
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "loop": true,
+      "durationsMs": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ]
+    },
+    {
+      "id": "terrain-magnetic-ghost",
+      "file": "draft/terrain-magnetic-ghost.png",
+      "frames": 6,
+      "frameSize": [
+        264,
+        132
+      ],
+      "columns": 3,
+      "pivot": [
+        132,
+        66
+      ],
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "loop": false,
+      "durationsMs": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ]
+    },
+    {
+      "id": "departure-dust",
+      "file": "draft/departure-dust.png",
+      "frames": 8,
+      "frameSize": [
+        192,
+        96
+      ],
+      "pivot": [
+        96,
+        80
+      ],
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "durationsMs": [
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60
+      ],
+      "classification": "modified"
+    },
+    {
+      "id": "departure-sparks",
+      "file": "draft/departure-sparks.png",
+      "frames": 8,
+      "frameSize": [
+        24,
+        24
+      ],
+      "pivot": [
+        12,
+        24
+      ],
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "durationsMs": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "classification": "modified"
+    }
+  ],
+  "source": {
+    "magnetic-trail": "Existing phase_lightning_1..6, uniform offline scale/rotation, Boss-purple palette",
+    "terrain-magnetic-ghost": "Existing cargo source pixels, Boss-purple colour/alpha, no cargo geometry redraw",
+    "departure-effects": "Existing expanded sparks/dust art from anchor-sweep historical draft09c36bd; anchor cancellation remains active, only reference art reused for this separate rail requirement"
+  },
+  "budget": {
+    "maxCrates": 10,
+    "purpleTrailSegments": 30,
+    "departureDust": 10,
+    "departureSparks": 30,
+    "terrainGhosts": 20,
+    "newTextureSlots": 90,
+    "combinedWithPriorityConservative": 241,
+    "extraEmitterParticles": 0,
+    "fullSkillProvisionalCeiling": 260,
+    "burstPoolReuse": "Departure/hit/reflect should share at most4 transient burst slots per crate; core verifies pooling/overlap without restricting real crates",
+    "trackingTrailReuse": "Reuse this purple trail and magnetic halo slots, not an extra emitter pool"
+  },
+  "runtimeRequirements": [
+    "positions/velocities/terrain crossing data from actual core crate bodies, not this preview path",
+    "encounter-clock pause and cancel cleanup",
+    "ray-lock danger strip must remain above dust"
+  ],
+  "pending": [
+    "user visual approval for items2 and6",
+    "manifest/bounds packaging only after confirmation",
+    "core crossing detection, layering and performance"
+  ]
+}
