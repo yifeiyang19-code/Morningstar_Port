@@ -149,17 +149,62 @@
       "terrain crossing"
     ],
     "release": "each actual launched crate terminal event; preview then fades160ms",
-    "earlyCleanup": [
-      "cast cancel",
-      "stun",
-      "retry",
-      "scene exit"
-    ],
     "clock": "encounter clock; pause freezes animation",
     "notAt": [
-      "gather end",
+      "gather completed",
       "launch start",
-      "wall exit"
+      "terrain exit",
+      "Boss magnetic-end without per-crate terminal",
+      "Boss stunned while shots or reflects remain alive"
+    ],
+    "perCrateRule": {
+      "recordScope": "per actual crateId, independent of Boss cast lifetime",
+      "purpleValidStates": [
+        "gather",
+        "orbit",
+        "lock",
+        "shot"
+      ],
+      "retainRecordAfterBossEnd": [
+        "shot",
+        "reflect"
+      ],
+      "bossEventRule": "magnetic-end/cast cancel/Boss stun never clears all crate effects or records; only actual return/drop/settled exits unfired crates",
+      "unfiredExit": [
+        "return",
+        "drop",
+        "settled"
+      ],
+      "unfiredStates": [
+        "gather",
+        "orbit",
+        "lock"
+      ],
+      "launchedTerminal": [
+        "hit",
+        "range-end",
+        "reflect-hit",
+        "drop",
+        "settled"
+      ],
+      "colourTransition": "reflect changes ownership/colour role, not a global cast terminal; remove purple, cyan asset not yet delivered",
+      "globalReset": [
+        "retry",
+        "scene exit"
+      ],
+      "entityRemoved": "clear only that removed actual crateId",
+      "clock": "encounter clock; pause freezes all retained visual animation",
+      "forbiddenCleanup": [
+        "gather completed",
+        "launch start",
+        "terrain exit",
+        "Boss magnetic-end without per-crate terminal",
+        "Boss stunned while shots or reflects remain alive"
+      ]
+    },
+    "globalReset": [
+      "retry",
+      "scene exit"
     ]
   },
   "budget": {
@@ -193,5 +238,41 @@
     "source": "direct user reply 特效通过 and instruction to notify skill agent",
     "preview": "draft/gather-trail.gif?wrap=full-orbit"
   },
-  "approvedManifest": "manifest.json"
+  "approvedManifest": "manifest.json",
+  "support": {
+    "status": "user-approved",
+    "cargoColour": "blue",
+    "cargoReferenceCanvasPx": [
+      262,
+      123
+    ],
+    "scale": {
+      "numerator": 25,
+      "denominator": 12
+    },
+    "selection": "match the preview blue cargo artwork/native footprint, not merely world height",
+    "sheets": [
+      "magnetic-cargo-wrap",
+      "terrain-magnetic-body"
+    ],
+    "unadapted": [
+      "red cargo at same height",
+      "yellow cargo at same height",
+      "all non-262x123 native footprints including176/224-world-height tiers"
+    ],
+    "fallback": "omit these unmatched dedicated layers and report unadapted; never stretch or substitute blue cargo structure onto another box",
+    "worldGeometry": "unchanged, support scope affects visuals only"
+  },
+  "reflectionDelivery": {
+    "status": "incomplete",
+    "userConfirmedColourRole": "cyan-white for reflected crates attacking Boss",
+    "cyanSheetDelivered": false,
+    "runtimeColourMappingApproved": false,
+    "palette": "palettes/reflected-cyan.png",
+    "paletteAuthorization": "colour role/palette reference only; no runtime remap or recoloured sheet approval implied",
+    "onReflect": "remove purple magnetic-cargo-wrap and terrain-magnetic-body from that crate immediately; retain actual crate and per-crate record",
+    "replacement": "cyan-white effect item8 must be previewed and approved before a sheet/mapping is authorized",
+    "pending": "cyan-white reflection preview and explicit approval",
+    "scope": "purple items2/6 approval does not authorize reflection item8"
+  }
 }

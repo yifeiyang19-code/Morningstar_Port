@@ -38,3 +38,6 @@ p=R/'tools/build_motion_previews.py';s=p.read_text(encoding='utf-8');guard="if (
 if guard not in s:s=s.replace(anchor,anchor+guard,1); p.write_text(s,encoding='utf-8')
 for name,value in locked.items():assert hashlib.sha256(Path(name).read_bytes()).hexdigest()==value,'Approved preview image changed: '+name
 print('PASS approved motion package:5 sheets, original field unchanged, approved art/GIF byte-identical.')
+
+import runpy
+runpy.run_path(str(R/'tools/sync_handoff_contract.py'),run_name='__main__')

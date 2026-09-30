@@ -54,16 +54,23 @@
     "neverReleaseAt": [
       "gather completed",
       "launch start",
-      "terrain exit"
+      "terrain exit",
+      "Boss magnetic-end without per-crate terminal",
+      "Boss stunned while shots or reflects remain alive"
     ],
     "clock": "encounter clock, frozen on pause",
-    "cancelCleanup": [
-      "cast cancel",
-      "stun",
-      "retry",
-      "scene exit"
-    ],
-    "reflection": "A reflected crate must switch to confirmed cyan-white role immediately; purple may not mark a crate attacking Boss",
+    "reflection": {
+      "status": "incomplete",
+      "userConfirmedColourRole": "cyan-white for reflected crates attacking Boss",
+      "cyanSheetDelivered": false,
+      "runtimeColourMappingApproved": false,
+      "palette": "palettes/reflected-cyan.png",
+      "paletteAuthorization": "colour role/palette reference only; no runtime remap or recoloured sheet approval implied",
+      "onReflect": "remove purple magnetic-cargo-wrap and terrain-magnetic-body from that crate immediately; retain actual crate and per-crate record",
+      "replacement": "cyan-white effect item8 must be previewed and approved before a sheet/mapping is authorized",
+      "pending": "cyan-white reflection preview and explicit approval",
+      "scope": "purple items2/6 approval does not authorize reflection item8"
+    },
     "scale": {
       "numerator": 25,
       "denominator": 12
@@ -74,7 +81,80 @@
       123
     ],
     "instancesPerCrate": 1,
-    "otherSizeVariants": "current approved artwork matches cargo reference; choose separate native-size tier, never stretch arbitrarily"
+    "otherSizeVariants": "Not adapted: red/yellow even at equal height and all other native-size tiers. No resizing/stretch fallback.",
+    "resetCleanup": [
+      "retry",
+      "scene exit"
+    ],
+    "perCrateLifetime": {
+      "recordScope": "per actual crateId, independent of Boss cast lifetime",
+      "purpleValidStates": [
+        "gather",
+        "orbit",
+        "lock",
+        "shot"
+      ],
+      "retainRecordAfterBossEnd": [
+        "shot",
+        "reflect"
+      ],
+      "bossEventRule": "magnetic-end/cast cancel/Boss stun never clears all crate effects or records; only actual return/drop/settled exits unfired crates",
+      "unfiredExit": [
+        "return",
+        "drop",
+        "settled"
+      ],
+      "unfiredStates": [
+        "gather",
+        "orbit",
+        "lock"
+      ],
+      "launchedTerminal": [
+        "hit",
+        "range-end",
+        "reflect-hit",
+        "drop",
+        "settled"
+      ],
+      "colourTransition": "reflect changes ownership/colour role, not a global cast terminal; remove purple, cyan asset not yet delivered",
+      "globalReset": [
+        "retry",
+        "scene exit"
+      ],
+      "entityRemoved": "clear only that removed actual crateId",
+      "clock": "encounter clock; pause freezes all retained visual animation",
+      "forbiddenCleanup": [
+        "gather completed",
+        "launch start",
+        "terrain exit",
+        "Boss magnetic-end without per-crate terminal",
+        "Boss stunned while shots or reflects remain alive"
+      ]
+    },
+    "supportedCargo": {
+      "status": "user-approved",
+      "cargoColour": "blue",
+      "cargoReferenceCanvasPx": [
+        262,
+        123
+      ],
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "selection": "match the preview blue cargo artwork/native footprint, not merely world height",
+      "sheets": [
+        "magnetic-cargo-wrap",
+        "terrain-magnetic-body"
+      ],
+      "unadapted": [
+        "red cargo at same height",
+        "yellow cargo at same height",
+        "all non-262x123 native footprints including176/224-world-height tiers"
+      ],
+      "fallback": "omit these unmatched dedicated layers and report unadapted; never stretch or substitute blue cargo structure onto another box",
+      "worldGeometry": "unchanged, support scope affects visuals only"
+    }
   },
   "terrainCrossing": {
     "animation": "terrain-magnetic-body",
@@ -82,7 +162,31 @@
     "instancesPerCrate": 1,
     "envelope": "reuse current envelope; do not create a second envelope or displaced afterimages",
     "body": "one tinted original cargo texture, not re-rendered cargo geometry",
-    "layer": "terrain-obstruction visibility handled by core, danger warnings remain protected"
+    "layer": "terrain-obstruction visibility handled by core, danger warnings remain protected",
+    "supportedCargo": {
+      "status": "user-approved",
+      "cargoColour": "blue",
+      "cargoReferenceCanvasPx": [
+        262,
+        123
+      ],
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "selection": "match the preview blue cargo artwork/native footprint, not merely world height",
+      "sheets": [
+        "magnetic-cargo-wrap",
+        "terrain-magnetic-body"
+      ],
+      "unadapted": [
+        "red cargo at same height",
+        "yellow cargo at same height",
+        "all non-262x123 native footprints including176/224-world-height tiers"
+      ],
+      "fallback": "omit these unmatched dedicated layers and report unadapted; never stretch or substitute blue cargo structure onto another box",
+      "worldGeometry": "unchanged, support scope affects visuals only"
+    }
   },
   "departure": {
     "dust": {
@@ -137,5 +241,86 @@
     "currentConservativeCombined": 211,
     "extraEmitterParticles": 0,
     "performanceMeasured": false
+  },
+  "crateLifetime": {
+    "recordScope": "per actual crateId, independent of Boss cast lifetime",
+    "purpleValidStates": [
+      "gather",
+      "orbit",
+      "lock",
+      "shot"
+    ],
+    "retainRecordAfterBossEnd": [
+      "shot",
+      "reflect"
+    ],
+    "bossEventRule": "magnetic-end/cast cancel/Boss stun never clears all crate effects or records; only actual return/drop/settled exits unfired crates",
+    "unfiredExit": [
+      "return",
+      "drop",
+      "settled"
+    ],
+    "unfiredStates": [
+      "gather",
+      "orbit",
+      "lock"
+    ],
+    "launchedTerminal": [
+      "hit",
+      "range-end",
+      "reflect-hit",
+      "drop",
+      "settled"
+    ],
+    "colourTransition": "reflect changes ownership/colour role, not a global cast terminal; remove purple, cyan asset not yet delivered",
+    "globalReset": [
+      "retry",
+      "scene exit"
+    ],
+    "entityRemoved": "clear only that removed actual crateId",
+    "clock": "encounter clock; pause freezes all retained visual animation",
+    "forbiddenCleanup": [
+      "gather completed",
+      "launch start",
+      "terrain exit",
+      "Boss magnetic-end without per-crate terminal",
+      "Boss stunned while shots or reflects remain alive"
+    ]
+  },
+  "reflectionDelivery": {
+    "status": "incomplete",
+    "userConfirmedColourRole": "cyan-white for reflected crates attacking Boss",
+    "cyanSheetDelivered": false,
+    "runtimeColourMappingApproved": false,
+    "palette": "palettes/reflected-cyan.png",
+    "paletteAuthorization": "colour role/palette reference only; no runtime remap or recoloured sheet approval implied",
+    "onReflect": "remove purple magnetic-cargo-wrap and terrain-magnetic-body from that crate immediately; retain actual crate and per-crate record",
+    "replacement": "cyan-white effect item8 must be previewed and approved before a sheet/mapping is authorized",
+    "pending": "cyan-white reflection preview and explicit approval",
+    "scope": "purple items2/6 approval does not authorize reflection item8"
+  },
+  "visualSupport": {
+    "status": "user-approved",
+    "cargoColour": "blue",
+    "cargoReferenceCanvasPx": [
+      262,
+      123
+    ],
+    "scale": {
+      "numerator": 25,
+      "denominator": 12
+    },
+    "selection": "match the preview blue cargo artwork/native footprint, not merely world height",
+    "sheets": [
+      "magnetic-cargo-wrap",
+      "terrain-magnetic-body"
+    ],
+    "unadapted": [
+      "red cargo at same height",
+      "yellow cargo at same height",
+      "all non-262x123 native footprints including176/224-world-height tiers"
+    ],
+    "fallback": "omit these unmatched dedicated layers and report unadapted; never stretch or substitute blue cargo structure onto another box",
+    "worldGeometry": "unchanged, support scope affects visuals only"
   }
 }
