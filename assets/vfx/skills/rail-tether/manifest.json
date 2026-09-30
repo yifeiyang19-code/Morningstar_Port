@@ -30,6 +30,106 @@
       "layerRole": "body",
       "stretch": "none",
       "palette": "palettes/magnetic-purple.png"
+    },
+    {
+      "id": "magnetic-cargo-wrap",
+      "file": "magnetic-cargo-wrap.png",
+      "frameWidth": 336,
+      "frameHeight": 216,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 168,
+        "y": 108
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/magnetic-purple.png"
+    },
+    {
+      "id": "terrain-magnetic-body",
+      "file": "terrain-magnetic-body.png",
+      "frameWidth": 262,
+      "frameHeight": 123,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 131,
+        "y": 61.5
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/magnetic-purple.png"
+    },
+    {
+      "id": "departure-dust",
+      "file": "departure-dust.png",
+      "frameWidth": 192,
+      "frameHeight": 96,
+      "columns": 8,
+      "rows": 1,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 96,
+        "y": 80
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "smoke",
+      "stretch": "none",
+      "palette": "palettes/dust.png"
+    },
+    {
+      "id": "departure-sparks",
+      "file": "departure-sparks.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 8,
+      "rows": 1,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 12,
+        "y": 24
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "core",
+      "stretch": "none",
+      "palette": "palettes/departure-sparks.png"
     }
   ],
   "animations": [
@@ -55,6 +155,100 @@
         100,
         100,
         100
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "magnetic-cargo-wrap",
+      "sheet": "magnetic-cargo-wrap",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "terrain-magnetic-body",
+      "sheet": "terrain-magnetic-body",
+      "frames": [
+        0
+      ],
+      "durationsMs": [
+        1000
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "departure-dust",
+      "sheet": "departure-dust",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "departure-sparks",
+      "sheet": "departure-sparks",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
       ],
       "loop": false,
       "holdLast": false,
@@ -151,6 +345,289 @@
         "sockets": {},
         "contacts": []
       }
+    ],
+    "magnetic-cargo-wrap": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 32,
+          "y": 32,
+          "width": 273,
+          "height": 151
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 31,
+          "y": 28,
+          "width": 276,
+          "height": 157
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 30,
+          "y": 35,
+          "width": 277,
+          "height": 151
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 31,
+          "y": 35,
+          "width": 274,
+          "height": 146
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 32,
+          "y": 21,
+          "width": 273,
+          "height": 158
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 32,
+          "y": 29,
+          "width": 276,
+          "height": 151
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 31,
+          "y": 24,
+          "width": 274,
+          "height": 153
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 28,
+          "y": 28,
+          "width": 277,
+          "height": 150
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "terrain-magnetic-body": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 1,
+          "y": 1,
+          "width": 260,
+          "height": 121
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "departure-dust": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 59,
+          "y": 41,
+          "width": 74,
+          "height": 38
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 14,
+          "y": 11,
+          "width": 162,
+          "height": 68
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 11,
+          "y": 5,
+          "width": 169,
+          "height": 74
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 17,
+          "y": 11,
+          "width": 156,
+          "height": 68
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 14,
+          "y": 8,
+          "width": 165,
+          "height": 71
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 20,
+          "y": 12,
+          "width": 149,
+          "height": 67
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 18,
+          "y": 22,
+          "width": 151,
+          "height": 57
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 35,
+          "y": 40,
+          "width": 125,
+          "height": 39
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "departure-sparks": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 7,
+          "y": 14,
+          "width": 9,
+          "height": 7
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 4,
+          "y": 9,
+          "width": 16,
+          "height": 13
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 3,
+          "y": 4,
+          "width": 18,
+          "height": 18
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 2,
+          "y": 8,
+          "width": 18,
+          "height": 13
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 4,
+          "y": 13,
+          "width": 14,
+          "height": 8
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 8,
+          "y": 9,
+          "width": 8,
+          "height": 12
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 8,
+          "y": 17,
+          "width": 7,
+          "height": 3
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 11,
+          "y": 18,
+          "width": 2,
+          "height": 2
+        },
+        "sockets": {},
+        "contacts": []
+      }
     ]
   },
   "audio": [],
@@ -163,6 +640,34 @@
       "origin": "imagegen reference edit from assets/images/effects/blast.png and assets/images/brothers/purple_idle.png; raw output source/magnetic-field-source.png",
       "license": "existing-project-reference and project-generated-art",
       "changes": "Offline target pixel grid, fixed row registration, hard alpha, five-colour project Boss-purple palette. Approved PNG copied byte-for-byte from draft."
+    },
+    {
+      "files": [
+        "magnetic-cargo-wrap.png"
+      ],
+      "classification": "new",
+      "origin": "Built-in imagegen reference edit: source/cargo-wrap-reference.png and source/magnetic-lock-source.png; raw source/magnetic-cargo-wrap-source.png",
+      "license": "existing-project-reference and project-generated-art",
+      "changes": "Uniform offline native-size conversion, fixed per-cell registration, Boss-purple four-colour palette, blended alpha cleanup. Approved PNG copied byte-for-byte."
+    },
+    {
+      "files": [
+        "terrain-magnetic-body.png"
+      ],
+      "classification": "modified",
+      "origin": "Original source/cargo-atlas.png crop used by approved cargo preview",
+      "license": "existing-project-asset",
+      "changes": "Cargo structure unchanged; Boss-purple recolour, alpha160. Same actual crate position, no offset ghost."
+    },
+    {
+      "files": [
+        "departure-dust.png",
+        "departure-sparks.png"
+      ],
+      "classification": "modified",
+      "origin": "Historical expanded anchor art reused via source/departure-dust-reference.png and departure-sparks-reference.png for independent rail requirement",
+      "license": "existing-project-asset",
+      "changes": "Approved existing 8-frame pixel art copied byte-for-byte; original dust/spark colours and alpha. Anchor cancellation unchanged."
     }
   ],
   "approvals": [
@@ -173,6 +678,14 @@
       "authorization": "已授权交给核心接入",
       "source": "direct user reply 通过 in skill VFX materials thread",
       "preview": "draft/magnetic-field.gif"
+    },
+    {
+      "date": "2026-09-30",
+      "scope": "items2/6: full-box Boss-purple envelope shape/colour/native scale and terrain-crossing visual; envelope retained through gather/orbit/launch until actual crate terminal. Flight speed and sequential launch feel explicitly NOT approved; skill core must revise.",
+      "status": "user-approved",
+      "authorization": "已授权交给核心接入",
+      "source": "direct user reply 特效通过 and instruction to notify skill agent",
+      "preview": "draft/gather-trail.gif?wrap=full-orbit"
     }
   ]
 }
