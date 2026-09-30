@@ -98,9 +98,15 @@
 
 半径1428与锁定握点不变；180度半圆中轴为(facing*cos(aim),sin(aim))。填充、边缘、白闪三层使用同一朝向镜像与rotation=facing*aim，绕各自pivot对齐的握点共同旋转。旧固定水平半圆、瞄准只影响动画、身后总安全的说法均废止。判定由boss-core同步，素材包不实现判定。
 
-本轮仅更新交接说明，PNG、颜色及已通过的素材效果不变。旧固定水平预警GIF仅是历史素材预览，不能用于验收当前旋转规则；旋转预警实机视觉已于2026-09-29获用户确认；完整机体/锚链演出仍待验收。
+本轮仅更新交接说明，PNG、颜色及已通过的素材效果不变。旧固定水平预警GIF仅是历史素材预览，不能用于验收当前旋转规则；旋转预警实机视觉已于2026-09-29获用户确认；完整机体/锚链演出已于2026-09-30经核心转达用户通过；新增命中素材待确认。
 
 
 ### 旋转预警实机视觉用户已通过（2026-09-29）
 
-用户确认“锚链旋转预警通过”，由特效核心同步。锁定1428半径、锁定握点、随起手瞄准角旋转与左右镜像，以及现有橙红渐进填充、固定2px边缘、最后200ms白闪。integration.json.warning.orientation.runtimeVisualAcceptance已记为user-approved，批准日期2026-09-29。确认仅覆盖正式接入的预警；完整机体/锚链演出、风压和货箱描边的组合实机效果仍待验收。贴图沿用当前批准版本。
+用户确认“锚链旋转预警通过”，由特效核心同步。锁定1428半径、锁定握点、随起手瞄准角旋转与左右镜像，以及现有橙红渐进填充、固定2px边缘、最后200ms白闪。integration.json.warning.orientation.runtimeVisualAcceptance已记为user-approved，批准日期2026-09-29。确认仅覆盖正式接入的预警；完整机体/锚链演出已于2026-09-30经核心转达用户通过；新增命中素材及货箱描边适配仍待确认。贴图沿用当前批准版本。
+
+## 货箱击飞与锚接地素材准备（2026-09-30，已实现待验收）
+
+用户通过机体+锚链整段后，新增此四项接入准备；机械演出确认已记录在integration.json.mechanicalPresentationAcceptance，不延伸为四项新素材确认。四项复用既有稿，已按箱中心事件重导正常/0.25倍速GIF，各原特效PNG不改。接地预览改用现有厚钢梁，完整展示裂纹，避免薄平台裁掉大半贴花。
+
+独立候选包impact/包含manifest、逐帧bounds、固定pivot、源图和寿命数据；status=implemented-awaiting-review、authorizedForCoreIntegration=false。具体来源/原提交/接口/48+2美术预算及complete保留8+1秒裂纹的清理差异，见impact/README.md和impact/integration.json。此包等待用户确认；已通过的预警/机体/锚链不改、不重画。四项预览参数见draft/impact-effects-preview.json。

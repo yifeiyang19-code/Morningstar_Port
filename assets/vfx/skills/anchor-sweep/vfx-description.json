@@ -98,5 +98,18 @@
       "runtimeVisualApprovalDate": "2026-09-29",
       "runtimeVisualApprovalScope": "R1428; locked grip; aim rotation and facing mirror; orange-red progressive fill; fixed2px edge; last200ms white flash; warning only"
     }
+  },
+  "impactEffects": {
+    "date": "2026-09-30",
+    "status": "implemented-awaiting-review",
+    "previewSpec": "draft/impact-effects-preview.json",
+    "authorizedForCoreIntegration": false
+  },
+  "mechanicalPresentationAcceptance": {
+    "date": "2026-09-30",
+    "status": "user-approved",
+    "scope": "complete mech+anchor+chain presentation",
+    "confirmationSource": "user confirmation relayed by VFX core",
+    "excludes": "the four new impact effect previews"
   }
 }

@@ -1,0 +1,101 @@
+{
+  "date": "2026-09-30",
+  "status": "implemented-awaiting-review",
+  "authorizedForCoreIntegration": false,
+  "approvalDate": null,
+  "events": {
+    "anchor-cargo-launch": {
+      "required": [
+        "castId",
+        "x",
+        "y",
+        "vx",
+        "vy"
+      ],
+      "position": "x/y are cargo center at launch; fixed burst point, not following box",
+      "sparksPerCrate": 3,
+      "sparkOffsetsCanvasPx": [
+        [
+          -28,
+          -5
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          28,
+          -8
+        ]
+      ],
+      "dustPerCrate": 1,
+      "instancesAt12Crates": 48,
+      "extraEmitterParticles": 0,
+      "mirrorX": "based on vx sign; mirror local offsets and pivots consistently"
+    },
+    "anchor-endpoint": {
+      "required": [
+        "castId",
+        "x",
+        "y",
+        "grounded"
+      ],
+      "onlyWhen": "grounded===true",
+      "registration": "true support-surface top contact, not arbitrary point inside its rectangle",
+      "supportClipping": "clip decal to actual visible support; remove when support is gone",
+      "cargoLandingEventNeeded": false,
+      "groundContact": {
+        "shape": [
+          "x",
+          "y",
+          "surfaceRef"
+        ],
+        "authority": "core; stable arena.allRects rectangle reference",
+        "usage": "register shock/decal at contact x/y; clip to support; remove when surfaceRef leaves arena"
+      }
+    }
+  },
+  "lifetimesMs": {
+    "crate-impact-sparks": 240,
+    "crate-impact-dust": 480,
+    "ground-impact": 480,
+    "ground-crack": {
+      "hold": 8000,
+      "fade": 1000,
+      "total": 9000
+    }
+  },
+  "clock": "encounter.clock; freeze on battle pause, no independent wall clock",
+  "cleanup": {
+    "complete": "clear mech action/transients; leave crack until its9000ms lifetime expires",
+    "cancel": "remove all these effects including decal",
+    "retryOrBattleExit": "remove all these effects",
+    "supportDestroyed": "remove attached decal immediately"
+  },
+  "budget": {
+    "cargoTransientInstances": 48,
+    "perCrate": {
+      "sparks": 3,
+      "dust": 1
+    },
+    "anchorGroundInstances": 2,
+    "combinedPeakInstances": 50,
+    "extraEmitterParticles": 0,
+    "rule": "art-only budget; never prevents real cargo launch; overload presentation selection belongs to core"
+  },
+  "layerOrder": [
+    "crack",
+    "warning/outline",
+    "anchor/chain",
+    "sparks/dust",
+    "white-flash"
+  ],
+  "contactData": "core supplies groundContact:{x,y,surfaceRef}; anchor-endpoint grounded===true plus real support contact; stable surfaceRef used for clipping/removal",
+  "cargoActualLandingEventNeeded": false,
+  "pending": [
+    "user visual approval and explicit activation authorization",
+    "core groundContact registration and support cleanup",
+    "runtime visibility, performance and combined action acceptance"
+  ],
+  "authorization": false
+}
