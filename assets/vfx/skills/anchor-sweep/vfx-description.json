@@ -147,6 +147,16 @@
       "runtimeVisualAcceptance": "user-approved",
       "runtimeVisualApprovalDate": "2026-09-29",
       "runtimeVisualApprovalScope": "R1428; locked grip; aim rotation and facing mirror; orange-red progressive fill; fixed2px edge; last200ms white flash; warning only"
+    },
+    "crateOutlineAdaptation": {
+      "date": "2026-09-30",
+      "status": "incomplete",
+      "label": "未适配，待码头重做后调整",
+      "scope": "码头224高红黄货箱描边",
+      "confirmationSource": "user message in VFX core thread, verified 2026-09-30",
+      "currentProduction": false,
+      "stretchAllowed": false,
+      "resumeAfter": "码头重做后调整"
     }
   },
   "impactEffects": {
