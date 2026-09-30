@@ -149,6 +149,11 @@
 ### 2026-09-30 锚链机体与锚链整段演出（用户已通过）
 - 已核对特效核心线程用户原文“机体+锚链整段验收 可以视为通过”。锁定boss-vfx当前AnchorPresentation的背后成形、抬锚、瞄准出手、终点锁定、链节末端碎散及850ms收势；规则同步AGENTS.md、design-spec.md与implementation-gaps.md。正式main独立接入仍待特效核心提交，未合入整条boss-vfx分支的其他草稿。
 - 既有实机证据在boss-vfx的artifacts/vfx/anchor-presentation/；货箱击飞火花/尘爆与落地冲击波/裂纹为新制作任务，不纳入此次通过。技能现有cargo-launch与endpoint接口已交接，endpoint为锚终点，实际货箱落地暂只有日志，待所需字段确认后接最小事件。
+- 特效核心进一步明确：冲击波/裂纹用于锚终点，本轮不需要货箱落地事件。anchor-endpoint新增可选groundContact:{x,y,surfaceRef}：只取下斩末段外缘圆弧从上方进入的真实暴露水平顶面，x为顶面交点、y为顶边，surfaceRef为arena.allRects中的同一矩形数组；承载面移除后该引用不再存在。空气、侧壁、上斩及已飞箱不提供此数据；原外缘x/y、grounded算法、伤害、时序均保留，未新增效果素材。
+- 接触接口验证：39项锚链检查PASS；真实A/D/Space/F专项PASS，截图与日志 artifacts/acceptance/boss-anchor/2026-09-30T17-25-20-847Z/；同步main后完整acceptance PASS，证据 artifacts/acceptance/2026-09-30T17-26-42-409Z/。
+- 本轮先收到“收招结束立即清空裂纹”的确认，随后已核实素材agent线程用户更新原文“取消这几项设定，只要货箱能被击飞就可以。同步至其它agent。”2026-09-30最新指令取消货箱火花/尘爆、锚落地冲击波/碎石与裂纹，覆盖制作、8秒或收招清理规则；当前规则和缺口同步改为取消，历史素材保留。
+- 撤回仅为取消效果添加的AnchorGroundContact.js与groundContact事件字段；保留原七事件、外缘坐标/grounded算法、货箱真实径向击飞及已通过表现。移除随已取消接口失效的五项专属检查，保留原34项玩法检查，并新增终点原始载荷与无groundContact断言；不是删掉玩法断言以使测试通过。
+- 取消后验收：35项锚链检查PASS；真实A/D/Space/F及批量飞箱专项PASS，证据 artifacts/acceptance/boss-anchor/2026-09-30T17-46-53-321Z/；同步main后最终完整acceptance PASS，证据 artifacts/acceptance/2026-09-30T17-48-09-470Z/。
 
 ### 2026-09-30 锚链演出正式接入
 用户明确通过机体与锚链整段；从boss-vfx拆出AnchorPresentation、已授权风压/描边和对应机体包独立接入main，不引入旧导弹草稿。正式预警继续使用已通过的单一订阅。直击冲击在main复用已有正式accent入口，避免依赖草稿BossVfx。随后核实素材线程最新用户指示：取消货箱火花尘爆及锚落地冲击/裂纹，仅保留实际货箱击飞；核心撤掉未提交的专属模块和加载，候选PNG保留归档，不再请求视觉验收。

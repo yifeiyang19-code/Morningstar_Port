@@ -34,6 +34,7 @@ async function tap(key) { await page.keyboard.down(key); await frames(3); await 
 async function step(name, action) {
   current=name; console.log('RUN '+name); const start=Date.now();
   await action();
+  await page.evaluate(()=>{if((window.__events||[]).some(p=>p.name==='anchor-endpoint'&&Object.hasOwn(p,'groundContact')))throw Error('Cancelled anchor surface-effects data was restored');});
   assert.deepEqual(report.errors, [], 'Browser errors / failed resources');
   const state=await read();
   await page.screenshot({path:path.join(out, `${String(report.steps.length+1).padStart(2,'0')}-${name}.png`)});
