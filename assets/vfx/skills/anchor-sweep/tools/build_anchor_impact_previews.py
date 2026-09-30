@@ -3,6 +3,10 @@ import json,hashlib
 import numpy as np
 from PIL import Image,ImageDraw,ImageFont,ImageOps
 R=Path(__file__).resolve().parents[1];D=R/'draft';S=R/'source';ref=S/'v2-reference'
+existing_spec=D/'impact-effects-preview.json'
+if existing_spec.exists() and json.loads(existing_spec.read_text(encoding='utf-8-sig')).get('cancelledByUser'):
+ print('User cancelled these four impact effects on 2026-09-30; historical previews unchanged.')
+ raise SystemExit(0)
 old=(R/'tools/build_anchor_v2_previews.py').read_text(encoding='utf-8-sig');exec(old[old.index('font=ImageFont'):old.index('ims=[]')])
 protected={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in R.rglob('*.png') if not p.stem.endswith('-preview')}
 def frames(path,w,h,n):

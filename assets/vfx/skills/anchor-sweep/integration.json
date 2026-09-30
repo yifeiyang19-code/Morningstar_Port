@@ -158,8 +158,30 @@
   },
   "impactEffectsPreview": {
     "spec": "draft/impact-effects-preview.json",
-    "status": "implemented-awaiting-review",
+    "status": "incomplete",
     "authorizedForCoreIntegration": false,
-    "candidatePackage": "impact/manifest.json"
+    "candidatePackage": "impact/manifest.json",
+    "activeRequirement": false,
+    "cancelledByUser": true,
+    "cancellation": {
+      "date": "2026-09-30",
+      "source": "direct user instruction in skill VFX material thread",
+      "scope": [
+        "crate-impact-sparks",
+        "crate-impact-dust",
+        "ground-impact",
+        "ground-crack"
+      ],
+      "rule": "Cancel crate-launch sparks, crate-launch dust burst, anchor ground shockwave/debris and ground crack decal. Preserve actual crate radial launch gameplay.",
+      "preserve": [
+        "warning",
+        "crate-outline",
+        "wind-pressure",
+        "approved mech/anchor/chain presentation",
+        "separate A4 guard-break effects"
+      ],
+      "historicalAssetsRetained": true
+    },
+    "authorization": false
   }
 }

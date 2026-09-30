@@ -1,6 +1,6 @@
 {
   "date": "2026-09-30",
-  "status": "implemented-awaiting-review",
+  "status": "incomplete",
   "authorizedForCoreIntegration": false,
   "camera": {
     "canvas": [
@@ -39,7 +39,9 @@
         30,
         30
       ],
-      "preview": "draft/cargo-launch-sparks.gif"
+      "preview": "draft/cargo-launch-sparks.gif",
+      "activeRequirement": false,
+      "cancelledByUser": true
     },
     {
       "id": "crate-impact-dust",
@@ -65,7 +67,9 @@
         60,
         60
       ],
-      "preview": "draft/cargo-launch-dust.gif"
+      "preview": "draft/cargo-launch-dust.gif",
+      "activeRequirement": false,
+      "cancelledByUser": true
     },
     {
       "id": "ground-impact",
@@ -91,7 +95,9 @@
         60,
         60
       ],
-      "preview": "draft/anchor-ground-shockwave.gif"
+      "preview": "draft/anchor-ground-shockwave.gif",
+      "activeRequirement": false,
+      "cancelledByUser": true
     },
     {
       "id": "ground-crack",
@@ -107,65 +113,90 @@
         96,
         12
       ],
-      "holdMs": 8000,
-      "fadeMsAssumption": 1000,
-      "preview": "draft/anchor-ground-crack.gif"
+      "preview": "draft/anchor-ground-crack.gif",
+      "activeRequirement": false,
+      "cancelledByUser": true,
+      "historicalTiming": {
+        "holdMs": 8000,
+        "fadeMsAssumption": 1000
+      }
     }
   ],
-  "events": {
-    "anchor-cargo-launch": {
-      "required": [
-        "castId",
-        "x",
-        "y",
-        "vx",
-        "vy"
-      ],
-      "position": "x/y are cargo center at launch; fixed burst point, not following box",
-      "sparksPerCrate": 3,
-      "sparkOffsetsCanvasPx": [
-        [
-          -28,
-          -5
-        ],
-        [
-          0,
-          0
-        ],
-        [
-          28,
-          -8
-        ]
-      ],
-      "dustPerCrate": 1,
-      "instancesAt12Crates": 48,
-      "extraEmitterParticles": 0,
-      "mirrorX": "based on vx sign; mirror local offsets and pivots consistently"
-    },
-    "anchor-endpoint": {
-      "required": [
-        "castId",
-        "x",
-        "y",
-        "grounded"
-      ],
-      "onlyWhen": "grounded===true",
-      "registration": "true support-surface top contact, not arbitrary point inside its rectangle",
-      "supportClipping": "clip decal to actual visible support; remove when support is gone",
-      "cargoLandingEventNeeded": false
-    }
+  "pending": [],
+  "candidatePackage": "impact/manifest.json",
+  "activeRequirement": false,
+  "cancelledByUser": true,
+  "cancellation": {
+    "date": "2026-09-30",
+    "source": "direct user instruction in skill VFX material thread",
+    "scope": [
+      "crate-impact-sparks",
+      "crate-impact-dust",
+      "ground-impact",
+      "ground-crack"
+    ],
+    "rule": "Cancel crate-launch sparks, crate-launch dust burst, anchor ground shockwave/debris and ground crack decal. Preserve actual crate radial launch gameplay.",
+    "preserve": [
+      "warning",
+      "crate-outline",
+      "wind-pressure",
+      "approved mech/anchor/chain presentation",
+      "separate A4 guard-break effects"
+    ],
+    "historicalAssetsRetained": true
   },
-  "layerOrder": [
-    "crack",
-    "warning/outline",
-    "anchor/chain",
-    "sparks/dust",
-    "white-flash"
-  ],
-  "pending": [
-    "user visual approval and explicit activation authorization",
-    "core groundContact registration and support cleanup",
-    "core runtime visibility and performance"
-  ],
-  "candidatePackage": "impact/manifest.json"
+  "authorization": false,
+  "historicalSpec": {
+    "events": {
+      "anchor-cargo-launch": {
+        "required": [
+          "castId",
+          "x",
+          "y",
+          "vx",
+          "vy"
+        ],
+        "position": "x/y are cargo center at launch; fixed burst point, not following box",
+        "sparksPerCrate": 3,
+        "sparkOffsetsCanvasPx": [
+          [
+            -28,
+            -5
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            28,
+            -8
+          ]
+        ],
+        "dustPerCrate": 1,
+        "instancesAt12Crates": 48,
+        "extraEmitterParticles": 0,
+        "mirrorX": "based on vx sign; mirror local offsets and pivots consistently"
+      },
+      "anchor-endpoint": {
+        "required": [
+          "castId",
+          "x",
+          "y",
+          "grounded"
+        ],
+        "onlyWhen": "grounded===true",
+        "registration": "true support-surface top contact, not arbitrary point inside its rectangle",
+        "supportClipping": "clip decal to actual visible support; remove when support is gone",
+        "cargoLandingEventNeeded": false
+      }
+    },
+    "layerOrder": [
+      "crack",
+      "warning/outline",
+      "anchor/chain",
+      "sparks/dust",
+      "white-flash"
+    ]
+  },
+  "events": {}
 }

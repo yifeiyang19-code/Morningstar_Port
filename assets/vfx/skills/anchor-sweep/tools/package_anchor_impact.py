@@ -1,8 +1,12 @@
 from pathlib import Path
 import json,shutil,hashlib
 from PIL import Image
-R=Path('assets/vfx/skills/anchor-sweep');P=R/'impact';P.mkdir(exist_ok=True);(P/'palettes').mkdir(exist_ok=True);(P/'source').mkdir(exist_ok=True)
+R=Path('assets/vfx/skills/anchor-sweep');P=R/'impact'
 spec=json.loads((R/'draft/impact-effects-preview.json').read_text(encoding='utf-8'))
+if spec.get('cancelledByUser') or spec.get('activeRequirement') is False:
+ print('User cancelled these four impact effects on 2026-09-30; historical package unchanged.')
+ raise SystemExit(0)
+P.mkdir(exist_ok=True);(P/'palettes').mkdir(exist_ok=True);(P/'source').mkdir(exist_ok=True)
 for name in ['dust','sparks','metal']:shutil.copyfile(R/f'palettes/{name}.png',P/f'palettes/{name}.png')
 raws=['crate-sparks-expanded-source.png','crate-dust-expanded-source.png','ground-impact-source.png','ground-crack-source.png']
 for name in raws:shutil.copyfile(R/'source'/name,P/'source'/name)
