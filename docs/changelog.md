@@ -138,3 +138,9 @@
 
 ### 2026-09-29 锚链旋转预警用户通过
 用户确认上斩/下斩预警随瞄准角旋转，预警与判定一起旋转；正式视觉范围为1428半圆的渐进填充、固定边缘、末段白闪及左右镜像。独立接入 AnchorWarningPresentation，仅订阅 windup/release/end，不修改技能判定。机体和锚链完整演出仍待验收。正式镜头、M暂停和R重开证据见 `artifacts/vfx/anchor-warning-approved/`；AGENTS规则已由boss-core在5397a43同轮记录；本轮74组合几何、6个正式镜头/162个判定取样与真实D/M/R操作通过。
+
+### 2026-09-29 集束火箭动态瞄准（已实现待视觉验收）
+- 用户已通过监视窗口平面布局，确认同步AGENTS与设计；动态新增扫描线往返、偏移准星搜索后收敛，最后250ms锁定闪烁。固定400世界单位方框和invader targeted文案保持；1100ms发射与飞弹规则保留。动态以encounter年龄驱动，M暂停冻结，发射/取消/R清理全部层。
+- `node tools/check_full_port_arsenal.mjs`及`node tools/acceptance_missile_target.cjs` PASS；正式场景实际D移动、M暂停/恢复、正常锁定发射及R重试验证。截图 `boss-missile/target-search.png`、`target-locked.png`与灰度；完整日志 `artifacts/acceptance/missile-target/2026-09-30T01-48-17-115Z/`。
+- 特效核心线程用户原文“锚链旋转预警通过”已核实，范围按该线程交接同步AGENTS；完整演出仍另验，本轮没有合并锚链演出。
+- 合并前同步main后，node tools/acceptance.cjs PASS（含31段路线及机关回归）；证据 artifacts/acceptance/2026-09-30T01-51-06-034Z/。

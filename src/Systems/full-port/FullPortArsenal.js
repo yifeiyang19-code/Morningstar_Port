@@ -1,3 +1,4 @@
+import MissileTargetWindow from '../vfx/MissileTargetWindow.js';
 import ReworkBossArsenal from '../ReworkBossArsenal.js';
 
 export const PHANTOM_COUNT=6, PHANTOM_INTERVAL=700;
@@ -49,15 +50,11 @@ export default class FullPortArsenal extends ReworkBossArsenal {
     if(!a.viewStopped){this.cannon.setVisible(true).setPosition(x,y).setRotation(a.angle).setDisplaySize(40+80*transform,28+18*transform);this.s.boss.setFlipX(Math.cos(a.angle)<0);}
     if(age<1100&&!a.viewStopped){
       const p=this.s.player.body.center;
-      if(!a.targetWindow){
-        const frame=this.s.add.image(p.x,p.y,'missile_target_window').setScale(25/12).setDepth(450);
-        const label=this.s.add.text(p.x,p.y-184,'invader targeted',{fontFamily:'monospace',fontSize:'30px',color:'#ffb087'}).setOrigin(.5,0).setDepth(451);
-        a.targetWindow={frame,label};this.objects.push(frame,label);
-      }
-      a.targetWindow.frame.setPosition(p.x,p.y);a.targetWindow.label.setPosition(p.x,p.y-184);
+      if(!a.targetWindow){a.targetWindow=new MissileTargetWindow(this.s);this.objects.push(...a.targetWindow.objects);}
+      a.targetWindow.update(p,age);
       return;
     }
-    if(a.targetWindow){a.targetWindow.frame.setVisible(false);a.targetWindow.label.setVisible(false);}
+    a.targetWindow?.hide();
     a.stage='fire';
     while(!a.viewStopped&&a.fired<MISSILE_TUNING.count&&age>=1100+a.fired*MISSILE_TUNING.interval){
       const angle=a.angle+(a.fired%3-1)*.035,px=x+Math.cos(a.angle)*66,py=y+Math.sin(a.angle)*66;
