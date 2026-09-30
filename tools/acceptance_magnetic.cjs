@@ -165,4 +165,3 @@ window.__acceptance = {
   report.finished=new Date().toISOString();write();console.log(report.status+' Boss magnetic v2 acceptance'+(report.failedStep?': '+report.failedStep:''));console.log('Evidence: '+out);
  }
 })();
-
