@@ -194,3 +194,5 @@
 - 同步main eb61a33后，18订阅/19播放专项通过；新增check_magnetic_vfx_real.cjs在8004正式1920×1080/0.48镜头调用真实choose/start，不替换presentationState、不手发技能事件。定位与隔离其他AI为明确fixture，不算自然选招或全图通行。
 - 六项实机检查通过：真实五箱吸附与每次仅1波纹、真实D移动/视觉中心附着、M冻结战斗时钟/箱体快照/波纹帧、八帧播放至800ms后消失且五箱继续发射、complete后飞箱/磁化完全跟随真实core、A跨出Cargo取消清波纹、R销毁活跃波纹且新十监听各唯一。实机截图及灰度图：artifacts/vfx/magnetic-real/real-gather-field.png、real-gather-field-gray.png；详细状态checks.json。
 - 本轮仅将已批准第1项波纹及订阅基础按路径独立集成，历史未批准飞弹稿不带入main；整招视觉、新机体、其余候选与新3200速度/公转调整不随此验收通过。新整箱紫光包c0beb22已收到，留下一切片按真实逐箱生命周期接入。
+
+- 干净main候选900c4e1/9c1ac2c的37项专项和六项真实联调再次通过；合并前node tools/acceptance.cjs退出0、结果PASS（2026-09-30T23:02:18.272Z）：31个真实路线节点与G/Parry、两仪表fixture、吊箱fixture和R检查通过。证据完整保存在boss-vfx的artifacts/acceptance/2026-09-30T22-59-38-280Z/，逐源码哈希与候选生产文件一致；本轮不代表全图8状态/自由战斗/整招视觉通过。
