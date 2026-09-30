@@ -1,0 +1,36 @@
+{
+  "date": "2026-09-30",
+  "status": "user-approved",
+  "authorization": "已授权交给核心接入",
+  "scope": [
+    "magnetic-field"
+  ],
+  "approvalScope": "item1 outward magnetic ripple only",
+  "notApprovedByThisConfirmation": [
+    "magnetic-lock",
+    "lock-line",
+    "rail-launch",
+    "player-magnetized",
+    "remaining six items"
+  ],
+  "field": {
+    "animation": "magnetic-field",
+    "event": "magnetic-gather",
+    "attachTo": "Boss visual center provided by core; preview coordinates are not gameplay registration",
+    "durationMs": 800,
+    "clock": "encounter clock; pause freezes animation",
+    "cleanupOn": [
+      "complete",
+      "cancel",
+      "stunned",
+      "retry",
+      "scene exit"
+    ],
+    "range": "visual ripple only; not the 1200-world-unit crate selection boundary",
+    "instancesPerCast": 1,
+    "extraEmitterParticles": 0,
+    "noExtraGlowOrTint": "use current PNG and normal blend; do not alter the approved colour or silhouette"
+  },
+  "runtimeAcceptance": "pending core integration; material approval is not integrated action approval",
+  "mergeMain": false
+}
