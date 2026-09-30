@@ -83,7 +83,17 @@
         123
       ]
     ],
-    "otherSizes": "unsupported; never stretch; additional silhouette variants pending"
+    "otherSizes": "Unsupported; dock red/yellow crates: 未适配，待码头重做后调整 (2026-09-30 user confirmation). No current production or stretching.",
+    "deferredAdaptation": {
+      "date": "2026-09-30",
+      "status": "incomplete",
+      "label": "未适配，待码头重做后调整",
+      "scope": "码头224高红黄货箱描边",
+      "confirmationSource": "user message in VFX core thread, verified 2026-09-30",
+      "currentProduction": false,
+      "stretchAllowed": false,
+      "resumeAfter": "码头重做后调整"
+    }
   },
   "wind": {
     "directionsClockwise": {
