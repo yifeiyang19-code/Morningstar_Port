@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "packageId": "mech.blue.rail-tether",
   "kind": "mech",
-  "status": "implemented-awaiting-review",
+  "status": "user-approved",
   "sheets": [
     {
       "id": "blue-rail-tether-keys",
@@ -26587,10 +26587,16 @@
       "status": "user-approved",
       "scope": "磁轨牵引蓝色机体：吸附双臂展开、单臂锁定、推掌后坐三张悬停关键姿势；原比例、色板及掌心开合",
       "approvalLock": "approved-keys.json"
+    },
+    {
+      "date": "2026-09-30",
+      "status": "user-approved",
+      "scope": "磁轨牵引v2蓝色机体完整素材动作：全程悬停、双臂吸附、逐发单臂锁定与推掌后坐、前方180度手臂/手腕方向适配及镜像掌心发射点、800ms稳定收招；以当前full-motion.gif为用户确认依据。",
+      "approvalLock": "approved-motion.json"
     }
   ],
   "review": {
-    "status": "key-poses-approved-full-motion-awaiting-review",
+    "status": "user-approved",
     "keyPoseIds": [
       "gather",
       "lock",
@@ -26610,12 +26616,14 @@
       "source/direction-up.gif",
       "source/direction-forward.gif",
       "source/direction-down.gif"
-    ]
+    ],
+    "approvalDate": "2026-09-30",
+    "approvalLock": "approved-motion.json"
   },
   "handoff": {
     "authorization": "已授权交给核心接入",
     "authorizedBy": "用户2026-09-30任务指令",
-    "productionGate": "三张关键姿势2026-09-30已通过；中间帧／方向帧及完整动作已制作，完整动态等待用户验收",
+    "productionGate": "2026-09-30三张关键姿势与完整素材动态均用户已通过；已授权交给核心接入",
     "readyForFinalIntegration": true,
     "events": [
       "magnetic-gather",
@@ -26623,10 +26631,11 @@
       "magnetic-fire",
       "magnetic-end"
     ],
-    "notes": "Visual poses and sockets only. Scene decides event clock, facing, target, actual crates, interruption, field fade and damage. Never rotate the whole actor to aim. Preserve hover until skill end."
+    "notes": "Visual poses and sockets only. Scene decides event clock, facing, target, actual crates, interruption, field fade and damage. Never rotate the whole actor to aim. Preserve hover until skill end.",
+    "runtimeIntegration": "pending-core-integration"
   },
   "directionInterface": {
-    "status": "implemented-awaiting-review",
+    "status": "user-approved",
     "localRangeDegrees": [
       -90,
       90

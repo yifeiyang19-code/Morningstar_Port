@@ -1,5 +1,5 @@
 {
-  "status": "checks-passed-user-motion-review-pending",
+  "status": "checks-passed-user-motion-approved",
   "approvedKeyHashesUnchanged": true,
   "neutralDifferencePixels": 0,
   "runtimeFrameCount": 825,
@@ -50,5 +50,7 @@
     }
   ],
   "gameCodeChanged": false,
-  "mainMerged": false
+  "mainMerged": false,
+  "approvalDate": "2026-09-30",
+  "approvalLock": "approved-motion.json"
 }

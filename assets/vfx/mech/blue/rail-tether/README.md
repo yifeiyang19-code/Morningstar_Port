@@ -1,6 +1,6 @@
 # 磁轨牵引：蓝色机体悬停动作
 
-状态：三张关键姿势用户已通过（2026-09-30：吸附双臂展开、单臂锁定、推掌后坐），锁定见approved-keys.json。中间帧、37档方向帧及完整动作已实现待验收。已授权交给核心接入；本轮仅修改assets/vfx/mech/blue/rail-tether/，不改游戏代码、不合main。AGENTS.md中的全局确认规则由核心接入时同步。
+状态：用户已通过（2026-09-30确认：三张悬停关键姿势及当前完整素材动态）。锁定全程悬停、双臂吸附、逐发单臂锁定与推掌后坐、前方180度手臂/手腕方向适配及镜像掌心发射点、800ms稳定收招；原像素比例、10色色板、scale 25/6与pivot(96,128)保持。未经用户新确认不得改动；哈希锁定见approved-keys.json与approved-motion.json。已授权交给核心接入；本轮仅修改assets/vfx/mech/blue/rail-tether/，不改游戏代码、不合main。AGENTS.md中的全局确认规则由核心接入时同步。
 
 ## 素材与注册点
 全部机体来自原blue_idle第0帧拆件及已使用的蓝色／锚链关节零件，无AI重画、无非等比缩放。胸口装甲和掌心护片以原像素平移开合；10色原色板保持。旋转采用离线RotSprite：Scale2x三次放大8倍，最近邻旋转并缩回、保留原色板；大角度均烘焙成方向帧。原套件待机重组逐像素差异0。
@@ -24,6 +24,6 @@ manifest.frameData逐帧列出palm-near、palm-far、chest与muzzle；muzzle为�
 ## 预览与检查
 source/full-motion.gif正常4.57秒，full-motion-quarter-speed.gif慢放18.28秒：800ms吸附、进入首个锁定，五发分别采用-60/-25/0/+35/+60度，最后800ms收招。source/direction-up/forward/down.gif各2.57秒，各有-quarter-speed.gif（10.28秒）；source/directions-review.png展示三方向及面左镜像。预览均1920×1080、机体显示2×2画布像素，为素材动作预览，尚未正式场景接入。货箱和磁场效果由技能素材与核心制作，未烘焙在这些GIF中。
 
-825个运行时帧已检查：原色板、binary alpha、关节刚性、空地面接触、固定pivot、无裁边、每帧socket与左右镜像、尾格透明、动画索引与时长。37方向的同阶段躯干／腿／稳姿手一致；每帧离注册地面至少12原像素。四组正常／慢放GIF逐帧RGB一致，时长恰为4倍。已确认关键姿势与源元数据哈希不变。结果见source/motion-checks.json；这不替代用户对完整动态或核心实机的验收。
+825个运行时帧已检查：原色板、binary alpha、关节刚性、空地面接触、固定pivot、无裁边、每帧socket与左右镜像、尾格透明、动画索引与时长。37方向的同阶段躯干／腿／稳姿手一致；每帧离注册地面至少12原像素。四组正常／慢放GIF逐帧RGB一致，时长恰为4倍。已确认关键姿势与源元数据哈希不变。结果见source/motion-checks.json；完整素材动态用户已通过，正式场景接入与实机验收由核心完成。
 
-制作工具在tools/：build-keyposes.py已有确认保护，禁止重写已通过姿势；rig.py只读本包零件；build-motion.py制作当前方向／中间帧；verify-assets.py进行上述检查。从项目根目录运行。当前用户确认只覆盖三张关键姿势，完整动态与方向示例等待用户判定。
+制作工具在tools/：build-keyposes.py已有确认保护，禁止重写已通过姿势；rig.py只读本包零件；build-motion.py制作当前方向／中间帧；verify-assets.py进行上述检查。从项目根目录运行。完整素材动态已于2026-09-30通过；当前确认以full-motion.gif为依据，不代表用户已逐一实机检查37档方向。build-motion.py仅保留作制作溯源，已通过版本禁止重新导出覆盖。
