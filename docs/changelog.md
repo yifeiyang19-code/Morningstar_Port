@@ -135,3 +135,9 @@
 - 用400×400世界单位（正式镜头192×192画布像素）橙红正方形UI替换旧长瞄准线，显示原文invader targeted；蓄力跟随玩家、1100ms开始发射即隐藏、取消/重试清理。原有数量、半追踪、伤害与预算不变。假设窗口标记被瞄准目标而非伤害范围。
 - `node tools/check_full_port_arsenal.mjs` PASS；`node tools/acceptance_missile_target.cjs` 实际D移动、正常发射隐藏、R重试PASS。截图 `boss-missile/target-window.png`；完整证据 `artifacts/acceptance/missile-target/2026-09-29T23-50-41-195Z/`。
 - 合并前同步main后，node tools/acceptance.cjs PASS；证据 artifacts/acceptance/2026-09-29T23-51-39-843Z/。
+
+### 2026-09-29 集束火箭动态瞄准（已实现待视觉验收）
+- 用户已通过监视窗口平面布局，确认同步AGENTS与设计；动态新增扫描线往返、偏移准星搜索后收敛，最后250ms锁定闪烁。固定400世界单位方框和invader targeted文案保持；1100ms发射与飞弹规则保留。动态以encounter年龄驱动，M暂停冻结，发射/取消/R清理全部层。
+- `node tools/check_full_port_arsenal.mjs`及`node tools/acceptance_missile_target.cjs` PASS；正式场景实际D移动、M暂停/恢复、正常锁定发射及R重试验证。截图 `boss-missile/target-search.png`、`target-locked.png`与灰度；完整日志 `artifacts/acceptance/missile-target/2026-09-30T01-48-17-115Z/`。
+- 特效核心线程用户原文“锚链旋转预警通过”已核实，范围按该线程交接同步AGENTS；完整演出仍另验，本轮没有合并锚链演出。
+- 合并前同步main后，node tools/acceptance.cjs PASS（含31段路线及机关回归）；证据 artifacts/acceptance/2026-09-30T01-51-06-034Z/。

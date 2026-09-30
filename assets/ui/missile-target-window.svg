@@ -2,7 +2,6 @@
 <rect x="2" y="2" width="188" height="188" fill="#091b25" fill-opacity=".18" stroke="#ff6b35" stroke-width="2"/>
 <path d="M48 4V188M96 4V188M144 4V188M4 48H188M4 96H188M4 144H188" stroke="#ff6b35" stroke-opacity=".13"/>
 <path d="M2 26V2H26M166 2H190V26M190 166V190H166M26 190H2V166" fill="none" stroke="#ffb087" stroke-width="4"/>
-<path d="M86 96H106M96 86V106" stroke="#ff6b35" stroke-width="2"/>
 <rect x="4" y="4" width="184" height="22" fill="#17242b" fill-opacity=".9"/>
 <path d="M10 178H30M10 182H22M162 178H182M170 182H182" stroke="#ff6b35" stroke-width="2"/>
 </svg>

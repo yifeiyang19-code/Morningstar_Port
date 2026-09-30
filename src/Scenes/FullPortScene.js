@@ -1,3 +1,4 @@
+import MissileTargetWindow from '../Systems/vfx/MissileTargetWindow.js';
 import FullPortArena from '../Systems/full-port/FullPortArena.js';
 import FullPortArt from '../Systems/full-port/FullPortArt.js';
 import FullPortEncounter from '../Systems/full-port/FullPortEncounter.js';
@@ -19,7 +20,7 @@ import ScavengerPresentation from '../Systems/vfx/ScavengerPresentation.js';
 export default class FullPortScene extends Phaser.Scene {
  constructor(){super('FullPortScene');}
  preload(){
-   this.load.svg('missile_target_window','assets/ui/missile-target-window.svg');
+   MissileTargetWindow.preload(this);
    AnchorGuardBreakVfx.preload(this);
    ScavengerPresentation.preload(this);
    FullPortPlayerTurret.preload(this);
