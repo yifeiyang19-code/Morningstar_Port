@@ -309,5 +309,18 @@
     "user visual confirmation for each priority preview",
     "formal manifest and frameData packaging after confirmation",
     "core runtime timing, arbitrary angle sampling and full-load performance"
+  ],
+  "approvals": [
+    {
+      "date": "2026-09-30",
+      "scope": "item1 magnetic-field: current eight-frame outward ripple, purple palette, silhouette, scale and draft timing",
+      "status": "user-approved",
+      "authorization": "已授权交给核心接入",
+      "source": "direct user reply 通过 in skill VFX materials thread",
+      "preview": "draft/magnetic-field.gif"
+    }
+  ],
+  "approvedIntegrationScope": [
+    "magnetic-field"
   ]
 }

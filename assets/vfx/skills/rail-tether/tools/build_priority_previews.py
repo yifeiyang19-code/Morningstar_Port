@@ -32,7 +32,12 @@ def grid_source(name,w,h,centers,shape=None):
 def sheet(name,ff,cols):
  w,h=ff[0].size;out=Image.new('RGBA',(w*cols,h*math.ceil(len(ff)/cols)))
  for i,f in enumerate(ff):out.paste(f,((i%cols)*w,(i//cols)*h))
- assert max(out.size)<=2048;out.save(D/(name+'.png'))
+ assert max(out.size)<=2048
+ if name=='magnetic-field' and (R/'manifest.json').exists():
+  approved=json.loads((R/'manifest.json').read_text(encoding='utf-8'))
+  if any(v.get('id')=='magnetic-field' for v in approved.get('sheets',[])):
+   assert out.tobytes()==Image.open(R/'magnetic-field.png').convert('RGBA').tobytes(),'Approved magnetic field is locked; do not overwrite it'
+ out.save(D/(name+'.png'))
  assert len({f.tobytes() for f in ff})==len(ff)
  for f in ff:
   assert f.getbbox();a=np.array(f);colors={tuple(v) for v in np.unique(a[a[:,:,3]>0,:3],axis=0)}
@@ -73,6 +78,8 @@ def base(title,floor=860):
  d.text((56,1010),'本轮不含新机体动作或真实判定；方向确认后再打包，接入由特效核心负责。',font=SMALL,fill='#7e8d9e');return im
 def centered(im,f,pos):im.alpha_composite(f,(round(pos[0]-f.width/2),round(pos[1]-f.height/2)))
 def savepair(name,ims,ds,index):
+ if name=='magnetic-field' and (R/'manifest.json').exists():
+  print('Approved magnetic-field GIFs retained without regeneration');return
  rgb=[f.convert('RGB') for f in ims];sample=Image.new('RGB',(1920,1080*3))
  for j,k in enumerate([0,index,len(rgb)-1]):sample.paste(rgb[k],(0,j*1080))
  pal=sample.quantize(colors=255);ff=[f.quantize(palette=pal,dither=Image.Dither.NONE) for f in rgb]
@@ -139,5 +146,10 @@ for n in range(124):
  ImageDraw.Draw(im).text((56,920),caption+'。只演示贴图时序，不实现状态或输入。',font=SMALL,fill='#c6c0b9');ims.append(im)
 savepair('player-magnetized',ims,[50]*124,20);del ims
 meta={'date':'2026-09-30','status':'implemented-awaiting-review','authorizedForCoreIntegration':False,'authorization':False,'camera':{'canvas':[1920,1080],'zoom':.48,'offlinePreview':True},'priorityItems':[1,3,4,5,10],'assets':assets,'lockLine':{'body':'lock-line-body','flash':'lock-line-flash','tileLengthPx':64,'maxLengthExampleWorld':2400,'maxTilesPerArrayCrate':18,'arbitraryAngle':'texture repetition and cropped end; renderer rotation required, three off-axis examples previewed; runtime pixel sampling to be verified by core','flashMsAssumption':50},'budget':{'maxCrates':10,'arrayCrates':6,'trackingCrates':4,'lockTilesConservative':108,'magneticHalos':10,'acceleratorRings':10,'pressureAfterimages':20,'bossField':1,'playerOverlays':2,'priorityBatchPeakTextureInstances':151,'extraEmitterParticles':0,'fullSkillProvisionalReserve':260,'remainingEffectsReserve':109,'notMeasuredRuntimePerformance':True},'colourRoles':{'magnetic':'palettes/magnetic-purple.png','lockLine':'palettes/danger.png','reflectedCrates':'palettes/reflected-cyan.png','dust':'palettes/dust.png'},'remainingItems':[2,6,7,8,9,11],'pending':['user visual confirmation for each priority preview','formal manifest and frameData packaging after confirmation','core runtime timing, arbitrary angle sampling and full-load performance']}
+old_spec_path=D/'rail-tether-preview.json'
+if old_spec_path.exists():
+ old_spec=json.loads(old_spec_path.read_text(encoding='utf-8'))
+ for key in ['approvals','approvedIntegrationScope']:
+  if key in old_spec:meta[key]=old_spec[key]
 (D/'rail-tether-preview.json').write_text(json.dumps(meta,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 print('Five priority GIF pairs built; no runtime manifest or activation authorization.')
