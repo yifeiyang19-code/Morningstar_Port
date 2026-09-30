@@ -295,7 +295,3 @@ check('clear and destruction are idempotent without leaving object or subscripti
 
 console.log('PASS magnetic VFX foundation: ' + passed +
   ' lifecycle checks. Real browser input, assets and visual acceptance are separate.');
-
-
-
-

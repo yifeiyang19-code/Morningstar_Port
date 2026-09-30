@@ -1,13 +1,23 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
-const {createRequire}=require('node:module');
+const {createRequire}=require('node:module'),crypto=require('node:crypto');
+const root=path.resolve(__dirname,'..');
 const {chromium}=createRequire(path.join(process.env.USERPROFILE,'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/package.json'))('playwright');
 const base=process.env.VFX_PREVIEW_URL||'http://127.0.0.1:8004';
 const out=path.resolve('artifacts/vfx/magnetic-real');fs.mkdirSync(out,{recursive:true});
-const report={scope:'Real FullPortMagnetic casts and events; fixture positioning and isolated AI, real D/A/M/R. Only approved field artwork; not new mech or complete-skill visual approval.',status:'FAIL',checks:[],errors:[]};
+const report={scope:'Real FullPortMagnetic casts and events; fixture positioning and isolated AI, real D/A/M/R. Only approved field artwork; not new mech or complete-skill visual approval.',status:'FAIL',checks:[],errors:[],sourceHashes:Object.fromEntries(['src/Scenes/FullPortScene.js','src/Systems/full-port/FullPortMagnetic.js','src/Systems/vfx/MagneticPresentation.js','src/Systems/vfx/MagneticEffects.js','assets/vfx/skills/rail-tether/manifest.json'].map(f=>[f,crypto.createHash('sha256').update(fs.readFileSync(path.join(root,f))).digest('hex')]))};
 (async()=>{const browser=await chromium.launch({headless:true,channel:'msedge'});let page;try{
  page=await browser.newPage({viewport:{width:1920,height:1080},deviceScaleFactor:1});
  page.on('pageerror',e=>report.errors.push(String(e)));page.on('response',r=>{if(r.status()>=400)report.errors.push(`${r.status()} ${r.url()}`);});
- await page.route('**/src/main.js*',async r=>{const response=await r.fetch(),body=await response.text(),marker='new Phaser.Game(config);';assert.equal(body.split(marker).length,2);await r.fulfill({response,body:body.replace(marker,'window.__g=new Phaser.Game(config);')});});
+ // Serve this exact checkout through the existing 8004 origin, like acceptance's source snapshot.
+ // No preview process is stopped and no file in another checkout is changed.
+ await page.route('**/*',async r=>{
+  const url=new URL(r.request().url());if(url.origin!==new URL(base).origin)return r.continue();
+  let file=path.resolve(root,'.'+decodeURIComponent(url.pathname));if(file===root)file=path.join(root,'index.html');
+  if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile())return r.fulfill({status:404,body:'Missing test snapshot file'});
+  let body=fs.readFileSync(file);if(file===path.join(root,'src/main.js')){const text=body.toString('utf8'),marker='new Phaser.Game(config);';assert.equal(text.split(marker).length,2);body=text.replace(marker,'window.__g=new Phaser.Game(config);');}
+  const types={'.js':'text/javascript','.json':'application/json','.html':'text/html','.png':'image/png','.svg':'image/svg+xml','.wav':'audio/wav','.mp3':'audio/mpeg'};
+  await r.fulfill({status:200,contentType:types[path.extname(file)]||'application/octet-stream',body,headers:{'Cache-Control':'no-store'}});
+ });
  const wait=(fn,arg,timeout=15000)=>page.waitForFunction(fn,arg,{timeout,polling:'raf'});
  async function fresh({playerX=9350,feet=4224,bossX=8250,bossFeet=5162.5}={}) {
   await page.goto(base+'/?scene=rework&area=cargo');await wait(()=>window.__g?.scene.getScene('FullPortScene')?.ready,null,60000);
