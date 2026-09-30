@@ -15,60 +15,63 @@
     "zoom": 0.48,
     "offlinePreview": true
   },
+  "representation": "Full-crate purple magnetic envelope throughout gather, orbit and launch; no narrow trail or separated fading cargo ghosts",
+  "userRequirements": [
+    "2026-09-30: previous items2/6 rejected; purple magnetic light wraps the entire box moving toward Boss",
+    "2026-09-30: after gathering, crates orbit with Boss as the center",
+    "2026-09-30: envelope stays until each launched crate reaches its terminal point"
+  ],
   "assets": [
     {
-      "id": "magnetic-trail",
-      "file": "draft/magnetic-trail.png",
-      "frames": 6,
+      "id": "magnetic-cargo-wrap",
+      "file": "draft/magnetic-cargo-wrap.png",
+      "frames": 8,
       "frameSize": [
-        96,
-        24
+        336,
+        216
       ],
-      "columns": 3,
+      "columns": 4,
       "pivot": [
-        96,
-        12
+        168,
+        108
       ],
       "scale": {
         "numerator": 25,
         "denominator": 12
       },
-      "loop": true,
       "durationsMs": [
         80,
         80,
         80,
         80,
         80,
+        80,
+        80,
         80
-      ]
+      ],
+      "loop": true,
+      "alphaMode": "blended",
+      "classification": "new"
     },
     {
-      "id": "terrain-magnetic-ghost",
-      "file": "draft/terrain-magnetic-ghost.png",
-      "frames": 6,
+      "id": "terrain-magnetic-body",
+      "file": "draft/terrain-magnetic-body.png",
+      "frames": 1,
       "frameSize": [
-        264,
-        132
+        262,
+        123
       ],
-      "columns": 3,
+      "columns": 1,
       "pivot": [
-        132,
-        66
+        131,
+        61.5
       ],
       "scale": {
         "numerator": 25,
         "denominator": 12
       },
-      "loop": false,
-      "durationsMs": [
-        80,
-        80,
-        80,
-        80,
-        80,
-        80
-      ]
+      "alphaMode": "blended",
+      "classification": "modified"
     },
     {
       "id": "departure-dust",
@@ -127,32 +130,59 @@
       "classification": "modified"
     }
   ],
+  "inactiveRejectedAssets": [
+    "draft/magnetic-trail.png",
+    "draft/terrain-magnetic-ghost.png"
+  ],
   "source": {
-    "magnetic-trail": "Existing phase_lightning_1..6, uniform offline scale/rotation, Boss-purple palette",
-    "terrain-magnetic-ghost": "Existing cargo source pixels, Boss-purple colour/alpha, no cargo geometry redraw",
-    "departure-effects": "Existing expanded sparks/dust art from anchor-sweep historical draft09c36bd; anchor cancellation remains active, only reference art reused for this separate rail requirement"
+    "magnetic-cargo-wrap": "New bitmap edit using cargo-wrap-reference and existing magnetic-lock-source via built-in imagegen; uniform offline downscale and Boss-purple quantization; no drawn lines/shapes",
+    "terrain-magnetic-body": "Original crate pixels, recoloured purple with alpha160; aligned to current crate position, not offset afterimage",
+    "departure-effects": "Existing historical expanded sparks/dust art; previous anchor cancellation unchanged"
+  },
+  "lifetime": {
+    "begin": "actual crate gather start",
+    "retain": [
+      "gather",
+      "orbit around Boss",
+      "lock",
+      "launch flight",
+      "terrain crossing"
+    ],
+    "release": "each actual launched crate terminal event; preview then fades160ms",
+    "earlyCleanup": [
+      "cast cancel",
+      "stun",
+      "retry",
+      "scene exit"
+    ],
+    "clock": "encounter clock; pause freezes animation",
+    "notAt": [
+      "gather end",
+      "launch start",
+      "wall exit"
+    ]
   },
   "budget": {
     "maxCrates": 10,
-    "purpleTrailSegments": 30,
+    "fullBoxEnvelopes": 10,
     "departureDust": 10,
     "departureSparks": 30,
-    "terrainGhosts": 20,
-    "newTextureSlots": 90,
-    "combinedWithPriorityConservative": 241,
+    "terrainPhaseBodies": 10,
+    "newTextureSlots": 60,
+    "combinedWithPriorityConservative": 211,
     "extraEmitterParticles": 0,
     "fullSkillProvisionalCeiling": 260,
-    "burstPoolReuse": "Departure/hit/reflect should share at most4 transient burst slots per crate; core verifies pooling/overlap without restricting real crates",
-    "trackingTrailReuse": "Reuse this purple trail and magnetic halo slots, not an extra emitter pool"
+    "burstPoolReuse": "Departure/hit/reflect reuse at most4 transient burst slots per crate; tracking reuses envelope"
   },
   "runtimeRequirements": [
-    "positions/velocities/terrain crossing data from actual core crate bodies, not this preview path",
-    "encounter-clock pause and cancel cleanup",
-    "ray-lock danger strip must remain above dust"
+    "Orbit/motion/terminal positions come from actual skill core; offline radius288px, angular70deg/s and timing are illustrative only",
+    "Keep original crate aspect ratio; choose per-size artwork, never stretch envelope nonuniformly",
+    "One envelope per crate reused for gather/orbit/flight; crossing body stays at same crate position",
+    "Layer dust below danger lock line and full crate wrap; keep warning clear"
   ],
   "pending": [
-    "user visual approval for items2 and6",
-    "manifest/bounds packaging only after confirmation",
-    "core crossing detection, layering and performance"
+    "user visual approval of revised items2/6",
+    "full manifest packaging after approval",
+    "core terminal event, pause/cancel/layering and performance"
   ]
 }

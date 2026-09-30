@@ -79,8 +79,9 @@
     "priorityBatchPeakTextureInstances": 151,
     "extraEmitterParticles": 0,
     "fullSkillProvisionalReserve": 260,
-    "remainingEffectsReserve": 109,
-    "notMeasuredRuntimePerformance": true
+    "remainingEffectsReserve": 49,
+    "notMeasuredRuntimePerformance": true,
+    "currentWithMotionConservative": 211
   },
   "approvals": [
     {
@@ -104,6 +105,12 @@
     "scope": [
       2,
       6
+    ],
+    "representation": "Full-crate purple magnetic envelope throughout gather, orbit and launch; no narrow trail or separated fading cargo ghosts",
+    "userRequirements": [
+      "2026-09-30: previous items2/6 rejected; purple magnetic light wraps the entire box moving toward Boss",
+      "2026-09-30: after gathering, crates orbit with Boss as the center",
+      "2026-09-30: envelope stays until each launched crate reaches its terminal point"
     ]
   }
 }
