@@ -219,3 +219,8 @@
 
 ### 2026-09-30 码头货箱描边延期适配（用户确认）
 用户原文“标注为未适配。后面码头重做后再更改。”：当前224高红黄箱描边标为未适配，待码头重做后调整。已同步素材与技能agent；本轮仅记录状态，不改运行时代码、素材或实际击飞。
+
+### 2026-09-30 磁轨牵引 v2 事件订阅基础（已实现待验收）
+- 新建MagneticPresentation及正式场景订阅，按castId+crateId分开管理；本轮不改FullPortMagnetic、规则文档、真实货箱或已通过表现，也不加载新素材。技能核心补齐crateId、权威targetX/Y、home.windupMs和只读presentationState；magnetic-end仅表示Boss施放结束。
+- 18项生命周期检查通过，涵盖并发、immutable快照、三类end后保留飞箱/磁化、解除不误删齐射、暂停、回拨、shutdown及幂等。正式场景手动事件夹具配合真实D/M/R验证通过，证据artifacts/vfx/magnetic-adapter/checks.json；该夹具不代表尚未合入v2技能或新美术已通过。
+- 素材与新机体动作尚未交付，effects驱动为空，旧核心缺presentationState时不会自行推演阶段；待规则合main和素材授权后实机联调。

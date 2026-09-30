@@ -1,3 +1,4 @@
+import MagneticPresentation from '../Systems/vfx/MagneticPresentation.js';
 import BossVfx from '../Systems/vfx/BossVfx.js';
 import AnchorPresentation from '../Systems/vfx/AnchorPresentation.js';
 import AnchorSkillEffects from '../Systems/vfx/AnchorSkillEffects.js';
@@ -48,6 +49,7 @@ export default class FullPortScene extends Phaser.Scene {
    this.bossTraversal=new FullPortPursuit(this);this.encounter=new FullPortEncounter(this);
    this.anchorGuardBreakVfx=new AnchorGuardBreakVfx(this);
    this.anchorWarningPresentation=new AnchorWarningPresentation(this);
+   this.magneticPresentation=new MagneticPresentation(this);
    this.anchorPresentation=new AnchorPresentation(this,new AnchorSkillEffects(this));
    this.art=new FullPortArt(this,this.layout);this.player.setDepth(20);this.crateSprites=[];this.createCrates();this.facilities=new FullPortFacilities(this);
    this.ramps=new RampTraversal(this);
