@@ -90,6 +90,7 @@ window.__acceptance = {
     for(const type of ['gather','lock','fire','hit','magnetize','home','demagnetize','reflect','reflect-hit','end'])s.events.on('magnetic-'+type,data=>window.__railEvents.push({type,at:e.clock,...JSON.parse(JSON.stringify(data))}));
     s.events.on('postupdate',()=>{const m=e.pressure.magnetic,p=s.player.body;for(const f of m.flights.filter(f=>f.phase==='shot'))for(const r of s.arena.allRects)if(r!==f.b.values&&f.b.x<r[0]+r[2]&&f.b.x+f.b.w>r[0]&&f.b.y<r[1]+r[3]&&f.b.y+f.b.h>r[1])if(!window.__railCrossings.some(o=>o.crateId===f.b.id&&o.rect.toString()===r.toString()))window.__railCrossings.push({at:e.clock,crateId:f.b.id,rect:[...r]});window.__railSamples.push({at:e.clock,hp:e.hp,x:p.center.x,y:p.center.y,boss:{...s.boss.body.center},blink:s.playerController.blinkAbility.isBlinking,dash:s.playerController.directionalDash.isDashing,stage:m.action?.stage,magnetized:!!m.magnetized,flights:m.presentationState().crates});});
    },{playerX,feet,bossX,bossFeet,rage});
+   await page.evaluate(async()=>{window.__railSweep=(await import('./src/Systems/full-port/FullPortAnchorSweep.js')).anchorSweepFraction;});
    await page.locator('[data-combat]').click();await page.evaluate(()=>{window.__acceptance.scene().panel.style.display='none';});await frames(6);
   }
   const state=()=>page.evaluate(()=>{const s=window.__acceptance.scene(),e=s.encounter,m=e.pressure.magnetic;return {clock:e.clock,hp:e.hp,boss:{...s.boss.body.center},player:{...s.player.body.center},readyAt:m.readyAt,view:e.canBossAttack(),presentation:m.presentationState(),events:window.__railEvents,crossings:window.__railCrossings,logs:e.audit.filter(o=>['player-hurt','environment-energy-hit','magnetic-player-hit','magnetic-boss-hit'].includes(o.kind)),samples:window.__railSamples};});
@@ -107,7 +108,7 @@ window.__acceptance = {
    await page.screenshot({path:path.join(out,'magnetized-home.png')});await ended();report.fullClip.end=(Date.now()-videoStart)/1000;report.full=await state();stationary(report.full,report.cast.boss);
    assert.equal(report.full.events.filter(e=>e.type==='magnetize').length,1);assert(report.full.events.some(e=>e.type==='home'));assert(report.full.logs.some(e=>e.kind==='magnetic-player-hit'&&e.amount===120));
    const locks=report.full.events.filter(e=>e.type==='lock'),fires=report.full.events.filter(e=>e.type==='fire');assert.equal(fires.length,report.cast.count);
-   for(const fire of fires){assert(fire.at-locks.find(l=>l.crateId===fire.crateId).at>=600);assert.equal(fire.speed,1600);}
+   for(const fire of fires){assert(fire.at-locks.find(l=>l.crateId===fire.crateId).at>=600);assert.equal(fire.speed,3200);}
    const damage=report.full.logs.filter(e=>e.kind==='magnetic-player-hit').reduce((n,e)=>n+e.amount,0);assert(damage<=480);assert(report.full.hp>1500);
    assert(report.full.events.some(e=>e.type==='end'&&e.reason==='complete'));
   });
@@ -117,7 +118,7 @@ window.__acceptance = {
   });
   await step('actual-F-reflects-crate-and-hits-Boss',async()=>{
    await fresh();await cast();await shot();
-   await wait(()=>{const s=window.__acceptance.scene(),m=s.encounter.pressure.magnetic,p=s.player.body;return m.flights.some(f=>f.phase==='shot'&&Math.hypot((f.b.x+f.b.w/2)-p.center.x,(f.b.y+f.b.h/2)-p.center.y)<Math.max(f.b.w,f.b.h)/2+220);});
+   await wait(()=>{const s=window.__acceptance.scene(),m=s.encounter.pressure.magnetic,p=s.player.body;return m.flights.some(f=>f.phase==='shot'&&window.__railSweep(f.b.values,f.vx*.18,f.vy*.18,[p.left,p.top,p.width,p.height])!==null);});
    await tap('f');await wait(()=>window.__railEvents.some(e=>e.type==='reflect'));await wait(()=>window.__railEvents.some(e=>e.type==='reflect-hit'));report.reflect=await state();assert(!report.reflect.events.slice(0,report.reflect.events.findIndex(e=>e.type==='reflect')+1).some(e=>e.type==='magnetize'));
    assert(report.reflect.logs.some(e=>e.kind==='magnetic-boss-hit'));await page.screenshot({path:path.join(out,'parry-reflect-boss.png')});await ended();
   });
@@ -125,7 +126,7 @@ window.__acceptance = {
    await fresh({playerX:3280,feet:6272,bossX:3800,bossFeet:5980});const start=await cast();await hold('a',()=>window.__acceptance.read().x<3210);await frames(6);report.exit=await state();assert.equal(report.exit.presentation.castId,null);assert.equal(report.exit.readyAt,start.readyAt);assert.equal(report.exit.events.filter(e=>e.type==='fire').length,0);assert(report.exit.events.some(e=>e.type==='end'&&e.reason==='cancel'));await frames(70);assert.equal((await state()).events.filter(e=>e.type==='fire').length,0);
   });
   await step('real-double-Dash-and-Space-dodge-entire-volley',async()=>{
-   await fresh({playerX:8000,feet:6272});const start=await cast();await shot();await tap('Space');await tap('d');await page.keyboard.down('d');try{await wait(()=>window.__railEvents.filter(e=>e.type==='fire').length>=2);await tap('Space');await wait(count=>window.__railEvents.filter(e=>e.type==='fire').length===count,start.count);await blink();await ended();}finally{await page.keyboard.up('d');}report.dodge=await state();assert(report.dodge.samples.some(s=>s.dash),'Actual double-tap Dash');assert.equal(report.dodge.events.filter(e=>e.type==='fire').length,start.count);assert.equal(report.dodge.events.filter(e=>e.type==='hit'&&e.target==='player').length,0);assert.equal(report.dodge.events.filter(e=>e.type==='magnetize').length,0);
+   await fresh({playerX:9350,feet:4224,bossX:8250,bossFeet:4500});const start=await cast([122,123]);await shot();await page.keyboard.down('Space');await page.keyboard.down('d');await frames(1);await page.keyboard.up('d');await frames(1);await page.keyboard.down('d');await page.keyboard.up('Space');try{await wait(()=>window.__railSamples.some(s=>s.dash)&&!window.__acceptance.scene().playerController.directionalDash.isDashing);await tap('Space');await wait(()=>window.__railEvents.filter(e=>e.type==='fire').length>=2);await blink();await ended();}finally{await page.keyboard.up('d');}report.dodge=await state();assert(report.dodge.samples.some(s=>s.dash),'Actual double-tap Dash');assert.equal(report.dodge.events.filter(e=>e.type==='fire').length,start.count);assert.equal(report.dodge.events.filter(e=>e.type==='hit'&&e.target==='player').length,0);assert.equal(report.dodge.events.filter(e=>e.type==='magnetize').length,0);
 
   });
   await step('terrain-cover-cannot-stop-real-hit',async()=>{

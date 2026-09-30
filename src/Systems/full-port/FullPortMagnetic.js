@@ -1,7 +1,7 @@
 import { REGIONS } from './FullPortLayout.js';
 import FullPortAnchorSweep, { anchorSweepFraction } from './FullPortAnchorSweep.js';
 
-export const MAGNETIC_TUNING=Object.freeze({gather:800,count:Object.freeze([4,6]),radius:1200,lockMs:Object.freeze([400,600]),interval:500,speed:1600,damage:120,cap:480,reflectSpeed:1800,maxRange:2400,ignoreTerrain:true,recover:800,cooldown:26000,magnetize:Object.freeze({duration:3000,radius:900,maxCrates:4,windup:400,speed:700,damage:100,hitImmunity:400}),rage:Object.freeze({count:6,interval:350})});
+export const MAGNETIC_TUNING=Object.freeze({gather:800,count:Object.freeze([4,6]),radius:1200,orbitSpeed:.6,lockMs:Object.freeze([400,600]),interval:500,speed:3200,damage:120,cap:480,reflectSpeed:1800,maxRange:2400,ignoreTerrain:true,recover:800,cooldown:26000,magnetize:Object.freeze({duration:3000,radius:900,maxCrates:4,windup:400,speed:700,damage:100,hitImmunity:400}),rage:Object.freeze({count:6,interval:350})});
 const rect=b=>[b.left??b.x,b.top??b.y,b.width,b.height];
 const overlaps=(a,b)=>a[0]<b[0]+b[2]-.01&&a[0]+a[2]>b[0]+.01&&a[1]<b[1]+b[3]-.01&&a[1]+a[3]>b[1]+.01;
 const center=b=>({x:b.x+b.w/2,y:b.y+b.h/2});
@@ -48,13 +48,15 @@ export default class FullPortMagnetic {
    if(progress<1)return true;a.stage='volley';a.volleyAt=now;this.e.log('magnetic-volley',{castId:a.id});
   }
   for(const f of a.entries){if(f.b.hp<=0){this.settle(f);continue;}
+   // Keep locked crates on the same Boss-centred orbit up to their own fire frame.
+   if(['gather','array','lock'].includes(f.phase)){const angle=f.angle+(now-a.volleyAt)*t.orbitSpeed/1000;this.moveCenter(f,a.boss.x+Math.cos(angle)*f.radius,a.boss.y+Math.sin(angle)*f.radius);}
    if(f.phase==='gather'||f.phase==='array'){
-    f.phase='array';const angle=f.angle+(now-a.volleyAt)*.00008;this.moveCenter(f,a.boss.x+Math.cos(angle)*f.radius,a.boss.y+Math.sin(angle)*f.radius);
+    f.phase='array';
     if(now>=a.volleyAt+f.index*a.interval){f.phase='lock';f.lockAt=now;this.aim(f,a);this.emit('magnetic-lock',{castId:a.id,crateId:f.b.id,...center(f.b),dx:f.aim.dx,dy:f.aim.dy,targetX:f.aim.x,targetY:f.aim.y,lockMs:a.lockMs});this.e.log('magnetic-lock',{castId:a.id,crate:f.b.id,index:f.index,lockMs:a.lockMs});}
    }
    if(f.phase==='lock'){
     this.aim(f,a);
-    if(now-f.lockAt>=a.lockMs){f.phase='shot';f.vx=f.aim.dx*t.speed;f.vy=f.aim.dy*t.speed;f.direction={dx:f.aim.dx,dy:f.aim.dy};f.firedAt=now;this.emit('magnetic-fire',{castId:a.id,crateId:f.b.id,...center(f.b),...f.direction,speed:t.speed});this.e.log('magnetic-fired',{castId:a.id,crate:f.b.id,index:f.index,direction:f.direction});this.e.sound('destruction_fire_clean');}
+    if(now-f.lockAt>=a.lockMs){f.phase='shot';f.vx=f.aim.dx*t.speed;f.vy=f.aim.dy*t.speed;f.direction={dx:f.aim.dx,dy:f.aim.dy};f.firedAt=now;this.emit('magnetic-fire',{castId:a.id,crateId:f.b.id,...center(f.b),...f.direction,speed:t.speed});this.e.log('magnetic-fired',{castId:a.id,crate:f.b.id,index:f.index,direction:f.direction,speed:t.speed});this.e.sound('destruction_fire_clean');}
    }
   }
   if(a.stage==='volley'&&a.entries.every(f=>!['gather','array','lock'].includes(f.phase))){a.stage='recover';a.recoverAt=now;}
