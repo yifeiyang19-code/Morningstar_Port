@@ -114,15 +114,15 @@ check('approved manifest and PNG retain the delivered 576px registration and eig
   assert.ok(f.effects.assets instanceof VfxAssetPackage, 'Tests use the real delivery-contract loader');
 });
 
-check('preload requests exactly the approved PNG and no draft, palette, source or audio files', f => {
-  assert.deepEqual(f.records.loads, [{
-    kind: 'spritesheet', key: sheetKey(ID, FIELD), path: ROOT + '/magnetic-field.png',
-    config: { frameWidth: 576, frameHeight: 576, startFrame: 0, endFrame: 7 }
-  }]);
-  assert.equal(f.json.get(packageKey(ID)).sheets.length, 1);
+check('preload requests exactly the five approved PNGs and no draft, palette, source or audio files', f => {
+  assert.deepEqual(f.records.loads, manifest.sheets.map(s => ({
+    kind: 'spritesheet', key: sheetKey(ID, s.id), path: ROOT + '/' + s.file,
+    config: { frameWidth: s.frameWidth, frameHeight: s.frameHeight, startFrame: 0, endFrame: s.frameCount - 1 }
+  })));
+  assert.equal(f.json.get(packageKey(ID)).sheets.length, 5);
   assert.deepEqual(f.json.get(packageKey(ID)).audio, []);
   MagneticEffects.preload(f.s);
-  assert.equal(f.records.loads.length, 1, 'An already loaded texture is reused');
+  assert.equal(f.records.loads.length, 5, 'Already loaded textures are reused');
 });
 
 check('authorization gate rejects unapproved manifest and delivery independently', () => {
@@ -142,7 +142,7 @@ check('authorization gate rejects unapproved manifest and delivery independently
 });
 
 check('approval for the field never loads another same-package sheet or audio and does not mutate delivery data', f => {
-  const m = clone(manifest), d = clone(delivery);
+  const m = clone(manifest), d = { ...clone(delivery), scope: [FIELD] };
   m.sheets.push({ ...clone(m.sheets[0]), id: 'rail-launch', file: 'draft/rail-launch.png' });
   m.animations.push({ ...clone(m.animations[0]), id: 'rail-launch', sheet: 'rail-launch' });
   m.frameData['rail-launch'] = clone(m.frameData[FIELD]);
