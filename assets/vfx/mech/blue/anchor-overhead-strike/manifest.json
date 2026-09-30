@@ -5398,6 +5398,18 @@
         "全37方向逐一实机验收",
         "地面连段新版完整GIF的单独验收"
       ]
+    },
+    {
+      "date": "2026-09-30",
+      "status": "user-approved",
+      "scope": "当前 AnchorPresentation 机体＋锚链整段：背后成形、抬锚、瞄准出手、终点锁定、链末端碎散及850ms收势",
+      "excludes": [
+        "四项货箱／落地特效（fx制作中，待用户确认）",
+        "历史地面连段GIF的单独验收",
+        "main正式接入与后续实机回归结果"
+      ],
+      "approvalLock": "approved-runtime-sequence.json",
+      "source": "core-relayed user confirmation"
     }
   ],
   "review": {
@@ -5418,7 +5430,7 @@
     "visibleTextureLinksPerPhysicalSegment": 6,
     "lengthMultiplierVsPrevious": 6,
     "k4AnchorPlacement": "behind mech, near ground",
-    "status": "direction-examples-user-approved-runtime-pending",
+    "status": "runtime-sequence-user-approved",
     "normalGif": "source/full-motion.gif",
     "quarterSpeedGif": "source/full-motion-quarter-speed.gif",
     "motionData": "source/motion-data.json",
@@ -5430,7 +5442,7 @@
       542,
       500
     ],
-    "coreRuntimeIntegration": false,
+    "coreRuntimeIntegration": true,
     "endpointBounce": false,
     "endpointFadeMs": 412,
     "directionExamples": [
@@ -5438,7 +5450,11 @@
       "source/direction-forward.gif",
       "source/direction-down.gif"
     ],
-    "groundSequenceEndpointReview": "not-separately-confirmed"
+    "groundSequenceEndpointReview": "not-separately-confirmed",
+    "runtimeSequenceStatus": "user-approved",
+    "runtimeSequenceApprovalDate": "2026-09-30",
+    "runtimeSequenceApprovalLock": "approved-runtime-sequence.json",
+    "mainIntegration": "core-pending"
   },
   "directionalAim": {
     "status": "direction-examples-user-approved",
@@ -5453,8 +5469,9 @@
     "terrainPolicy": "Core supplies collision query and first-contact clipping for directed attack; preview validates open-space aiming only",
     "endpoint": "freeze position and orientation, fade before releasing chain physics",
     "data": "source/directional-aim.json",
-    "runtimeIntegration": false,
-    "approvalLock": "approved-directions.json"
+    "runtimeIntegration": true,
+    "approvalLock": "approved-directions.json",
+    "runtimeImplementation": "AnchorPresentation in boss-vfx; main integration pending"
   },
   "changeRequests": [
     {
@@ -5462,7 +5479,16 @@
       "scope": "终点逐渐消失、删除弹地；适配面前180度斩击",
       "status": "implemented-awaiting-review",
       "directionExamplesStatus": "user-approved",
-      "runtimeStatus": "not-integrated"
+      "runtimeStatus": "core-implemented-user-approved-main-pending"
     }
-  ]
+  ],
+  "runtimeAcceptance": {
+    "status": "user-approved",
+    "date": "2026-09-30",
+    "implementation": "AnchorPresentation",
+    "scope": "当前 AnchorPresentation 机体＋锚链整段：背后成形、抬锚、瞄准出手、终点锁定、链末端碎散及850ms收势",
+    "approvalLock": "approved-runtime-sequence.json",
+    "mainIntegration": "core-pending",
+    "legacyGroundComboGifApproval": "not-separately-confirmed"
+  }
 }

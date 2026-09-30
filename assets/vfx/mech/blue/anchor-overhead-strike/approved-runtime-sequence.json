@@ -1,0 +1,66 @@
+{
+  "date": "2026-09-30",
+  "status": "user-approved",
+  "scope": "当前 AnchorPresentation 机体＋锚链整段：背后成形、抬锚、瞄准出手、终点锁定、链末端碎散及850ms收势",
+  "excludes": [
+    "四项货箱／落地特效（fx制作中，待用户确认）",
+    "历史地面连段GIF的单独验收",
+    "main正式接入与后续实机回归结果"
+  ],
+  "provenance": {
+    "kind": "approval-relayed-by-core",
+    "sourceThreadId": "01a0ea21-505c-7e00-9881-4ff25d5f92a1",
+    "userQuote": "机体+锚链整段验收 可以视为通过",
+    "recordingAgent": "boss-vfx-mech"
+  },
+  "runtimeSnapshot": {
+    "file": "src/Systems/vfx/AnchorPresentation.js",
+    "branch": "boss-vfx",
+    "sha256": "66270244eea28afdfe057a73cc526982fa27004f0e7cb04e65ced796beb9edcd",
+    "mainIntegration": "core-to-integrate-independently"
+  },
+  "runtimeGeometry": {
+    "chainLengthWorld": 1200,
+    "physicalSegments": 12,
+    "segmentLengthWorld": 100,
+    "chainLengthCanvas": 576,
+    "anchorScale": {
+      "numerator": 25,
+      "denominator": 6
+    },
+    "gripProvider": "AnchorGeometry.grip"
+  },
+  "runtimeTimingMs": {
+    "formation": 500,
+    "release": 180,
+    "dissolve": 420,
+    "recover": 850,
+    "lift": "current warningMs-dependent timing preserved"
+  },
+  "legacyPreview": {
+    "chainLengthCanvas": 288,
+    "chainLengthWorld": 600,
+    "unchanged": true,
+    "approvalDoesNotPromoteLegacyGroundComboGif": true
+  },
+  "sha256": {
+    "assets/vfx/mech/blue/anchor-overhead-strike/motion-frames.png": "1a68c01394a9aee5d66eae92097975e973ecb0adc4a9b4c7d6037daf3527b246",
+    "assets/vfx/mech/blue/anchor-overhead-strike/directional-release.png": "0d5777907620e01d3ca9bf2d4dcffcd4a7277e694251e7864b459bf5ff8fa7cd",
+    "assets/vfx/mech/blue/anchor-overhead-strike/chain-segment-directions.png": "bc06b5a110898fb45add8bd34742c26d4cbe76a522a5a387fbbc21d759513290",
+    "assets/vfx/mech/blue/anchor-overhead-strike/source/directional-aim.json": "5c676202f807c817c1b4ce1f97e5905b418f3d88f46d12b615576db4f31ab8fb",
+    "assets/vfx/mech/blue/anchor-materialization/anchor-physical-directions.png": "d2ce43a999685516f5c0e102a1907130c7f10abd08f569f3b477dea437a37ead",
+    "assets/vfx/mech/blue/anchor-materialization/anchor-outline-directions.png": "03b794f7a7b85a39b30d3a16c35dfe8316e0b99f42068cb3d73c745e344c5c7d",
+    "assets/vfx/mech/blue/anchor-materialization/purple-point-fragments.png": "771d22861fd42113bd8b5a9068d34f1279e8a31cdf9714e5ea41fab91a0877db"
+  },
+  "frameDataSha256": "774dbcac3d1d4d5b7012d635b766b4d5d383e0d19803bb2f39197248ed28cef0",
+  "preservedSourceSha256": {
+    "source/directional-aim.json": "5c676202f807c817c1b4ce1f97e5905b418f3d88f46d12b615576db4f31ab8fb",
+    "source/motion-data.json": "49bb7327e7f8a4d97c1c921848a9aeaad4aa3aae45e17f8666bb6eb9c2cbc83d",
+    "source/poses.json": "1e659dbded8020967c6c54003d7fa65606fcdaa05fdda742b1637d2c4a58db0c"
+  },
+  "runtimeDirectionalAim": {
+    "sha256": "546bdcbffd1ff80ea819ccac37d14a863d16ddecdcd74cab74275ee87222b5e5",
+    "jsonContentMatchesApprovedSource": true,
+    "byteDifference": "line ending formatting only"
+  }
+}
