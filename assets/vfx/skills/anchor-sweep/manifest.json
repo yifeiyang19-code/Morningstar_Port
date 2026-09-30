@@ -2698,6 +2698,11 @@
       "date": "2026-09-29",
       "scope": "1428 semicircle warning, four-frame crate outline, six-frame directional wind; exact ids in integration.json",
       "status": "user-approved"
+    },
+    {
+      "date": "2026-09-29",
+      "scope": "R1428; locked grip; aim rotation and facing mirror; orange-red progressive fill; fixed2px edge; last200ms white flash; warning only",
+      "status": "user-approved"
     }
   ]
 }
