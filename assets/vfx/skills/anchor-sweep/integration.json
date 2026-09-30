@@ -60,7 +60,9 @@
       ],
       "rotationPivot": "each warning layer own pivot aligned at locked grip",
       "safety": "outside radius or outside rotated half-plane; behind Boss is not always safe",
-      "runtimeVisualAcceptance": "pending; reuse approved PNG and colors, no new art"
+      "runtimeVisualAcceptance": "user-approved",
+      "runtimeVisualApprovalDate": "2026-09-29",
+      "runtimeVisualApprovalScope": "R1428; locked grip; aim rotation and facing mirror; orange-red progressive fill; fixed2px edge; last200ms white flash; warning only"
     }
   },
   "crateOutline": {

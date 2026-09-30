@@ -4,8 +4,8 @@ import delivery from '../../../assets/vfx/skills/anchor-sweep/integration.json' 
 import { REACH } from './AnchorGeometry.js';
 const ID='skill.anchor-sweep',S=25/12;
 // Flip the local X first, then rotate around the locked grip. Left-facing aim reverses rotation.
-export const warningRotation=(facing,aimAngle)=>facing*aimAngle;
-const approved=new Set(delivery.scope);
+export { warningRotation } from './AnchorWarningPresentation.js';
+const approved=new Set(delivery.scope.filter(id=>!id.startsWith('warning-')));
 const selected={...manifest,sheets:manifest.sheets.filter(s=>approved.has(s.id)),animations:manifest.animations.filter(a=>approved.has(a.sheet))};
 /** Only the explicitly approved second batch is loaded. Other effect slots stay empty. */
 export default class AnchorSkillEffects {
@@ -13,14 +13,15 @@ export default class AnchorSkillEffects {
   s.cache.json.add(packageKey(ID),selected);
   VfxAssetPackage.preload(s,ID,'assets/vfx/skills/anchor-sweep');
  }
+ get warning(){return this.s.anchorWarningPresentation?.warning||[];}
  constructor(s){this.s=s;this.assets=new VfxAssetPackage(s,ID);this.objects=[];this.outlines=[];this.missingCrateTypes=new Set();}
  create(id,x,y,facing,depth){const o=this.assets.create(id,x,y,depth);this.assets.place(o,id,x,y,facing<0);this.objects.push(o);return o;}
  play(type,p,c){
   if(type==='windup') {
-   this.clear();this.warning=['warning-fill-1428','warning-edge-1428','warning-flash-1428'].map((id,i)=>this.create(id,p.x,p.y,p.facing,i===2?7998:438+i*.1).setRotation(warningRotation(p.facing,p.aimAngle)));
+   this.clear(); // Warning is owned by the approved independent subscriber.
    this.updateCrates(c);
   } else if(type==='release') {
-   for(const o of [...(this.warning||[]),...this.outlines.map(v=>v.sprite)])o.destroy();this.warning=[];this.outlines=[];
+   for(const {sprite} of this.outlines)sprite.destroy();this.outlines=[];
    const direction=c.aim<-Math.PI/6?'up':c.aim>Math.PI/6?'down':'flat';
    this.wind=delivery.wind.partOffsetsCanvasPx.map(([x,y],i)=>this.create(`wind-radius-1428-${direction}-part-${i+1}`,c.origin.x+c.facing*x*S,c.origin.y+y*S,c.facing,440));
   }
@@ -42,13 +43,11 @@ export default class AnchorSkillEffects {
  }
  update(c){
   const now=this.s.encounter.clock,age=now-c.at;
-  if(c.releaseAt===null&&this.warning?.length){
+  if(c.releaseAt===null){
    this.updateCrates(c);
-   const progress=Math.max(.001,Math.min(1,age/c.warningMs));this.warning[0].setScale(S*progress);
-   this.warning[2].setVisible(age>=c.warningMs-200).setAlpha(Math.floor((c.warningMs-age)/50)%2?.35:1);
    for(const {b,sprite}of this.outlines){sprite.setPosition(b.x+b.w/2,b.y+b.h).setFrame(Math.floor(age/75)%4);if(b.hp<=0||b.anchorFlying)sprite.setVisible(false);}
   }
   if(c.releaseAt!==null&&this.wind){const elapsed=now-c.releaseAt;for(const o of this.wind)o.setFrame(Math.min(5,Math.floor(elapsed/30))).setVisible(elapsed<180);}
  }
- clear(){for(const o of this.objects)if(o.active)o.destroy();this.objects=[];this.outlines=[];this.warning=[];this.wind=null;}
+ clear(){for(const o of this.objects)if(o.active)o.destroy();this.objects=[];this.outlines=[];this.wind=null;}
 }

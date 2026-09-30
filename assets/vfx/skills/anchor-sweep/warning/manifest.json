@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "kind": "skill",
+  "packageId": "skill.anchor-sweep.warning",
+  "status": "user-approved",
+  "sheets": [
+    {
+      "id": "warning-fill-1428",
+      "file": "warning-fill-1428.png",
+      "frameWidth": 694,
+      "frameHeight": 1379,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 4,
+        "y": 689
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "warning",
+      "stretch": "none",
+      "palette": "palettes/warning.png"
+    },
+    {
+      "id": "warning-edge-1428",
+      "file": "warning-edge-1428.png",
+      "frameWidth": 694,
+      "frameHeight": 1379,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 4,
+        "y": 689
+      },
+      "mirrorX": true,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "warning",
+      "stretch": "none",
+      "palette": "palettes/warning.png"
+    },
+    {
+      "id": "warning-flash-1428",
+      "file": "warning-flash-1428.png",
+      "frameWidth": 694,
+      "frameHeight": 1379,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 4,
+        "y": 689
+      },
+      "mirrorX": true,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "core",
+      "stretch": "none",
+      "palette": "palettes/warning.png"
+    }
+  ],
+  "animations": [
+    {
+      "id": "warning-fill-1428",
+      "sheet": "warning-fill-1428",
+      "frames": [
+        0
+      ],
+      "durationsMs": [
+        100
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "warning-edge-1428",
+      "sheet": "warning-edge-1428",
+      "frames": [
+        0
+      ],
+      "durationsMs": [
+        100
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "warning-flash-1428",
+      "sheet": "warning-flash-1428",
+      "frames": [
+        0
+      ],
+      "durationsMs": [
+        100
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    }
+  ],
+  "frameData": {
+    "warning-fill-1428": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 4,
+          "y": 4,
+          "width": 686,
+          "height": 1371
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "warning-edge-1428": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 4,
+          "y": 4,
+          "width": 686,
+          "height": 1371
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "warning-flash-1428": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 4,
+          "y": 4,
+          "width": 686,
+          "height": 1371
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ]
+  },
+  "approval": {
+    "date": "2026-09-29",
+    "scope": "Rotated warning only: progressive orange-red fill, fixed 2px border, final 200ms white flash, locked grip, aim rotation, both facings",
+    "authorization": "已授权交给核心接入",
+    "radiusWorld": 1428,
+    "axis": "(facing*cos(aimAngle), sin(aimAngle))",
+    "sourceBranch": "boss-vfx-fx",
+    "sourceCommit": "f98761b",
+    "sourceFiles": [
+      {
+        "file": "warning-fill-1428.png",
+        "sha256": "ed7c8db53f840c21df5987c09a169f7a16793feb45469bfddb582d55eadbf217"
+      },
+      {
+        "file": "warning-edge-1428.png",
+        "sha256": "22050d17dab91ce29f8dce7a7404b0bbf4d5d593caddf1883b53adb2639c31f5"
+      },
+      {
+        "file": "warning-flash-1428.png",
+        "sha256": "88ffe032ccadd4bd0cf52a5b410b2a0c79430a07362f53a23a8d3d08087cfffe"
+      }
+    ]
+  }
+}

@@ -1,3 +1,4 @@
+import MissileTargetWindow from '../vfx/MissileTargetWindow.js';
 import ReworkBossArsenal from '../ReworkBossArsenal.js';
 
 export const PHANTOM_COUNT=6, PHANTOM_INTERVAL=700;
@@ -55,7 +56,13 @@ export default class FullPortArsenal extends ReworkBossArsenal {
     const b=this.s.boss.body,x=b.center.x+Math.cos(a.angle)*38,y=b.center.y-18;
     const transform=Math.min(1,age/650);
     if(!a.viewStopped){this.cannon.setVisible(true).setPosition(x,y).setRotation(a.angle).setDisplaySize(40+80*transform,28+18*transform);this.s.boss.setFlipX(Math.cos(a.angle)<0);}
-    if(age<MISSILE_TUNING.warningMs&&!a.viewStopped){this.fx.lineStyle(3,0xffbf76,.75).lineBetween(x,y,x+Math.cos(a.angle)*1500,y+Math.sin(a.angle)*1500);return;}
+    if(age<MISSILE_TUNING.warningMs&&!a.viewStopped){
+      const p=this.s.player.body.center;
+      if(!a.targetWindow){a.targetWindow=new MissileTargetWindow(this.s);this.objects.push(...a.targetWindow.objects);}
+      a.targetWindow.update(p,age);
+      return;
+    }
+    a.targetWindow?.hide();
     a.stage='fire';
     while(!a.viewStopped&&a.fired<MISSILE_TUNING.count&&age>=MISSILE_TUNING.warningMs+a.fired*MISSILE_TUNING.interval){
       const {angle,x:px,y:py}=missileLaunchPose(b,a,a.fired);

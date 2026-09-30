@@ -184,3 +184,17 @@
 - 用户明确改为预警与判定一起旋转，半径1428及锁定握点不变。a696098使填充、固定线宽边缘和白闪共同绕握点旋转，左向使用相反旋转角；cargo预览筛选同向，实战描边仍读取核心launchable。同步fx f98761b说明，PNG未改。
 - 同步main6791ec2旋转判定（本分支merge e7904c2），74角度/镜像三层变换检查PASS；正式Phaser6朝向/角度的圆心和轴端误差<0.01画布像素，162个范围内外探针与真实anchorArcHits全一致；实际核心施放、命中、end清理PASS，34项技能规则通过。
 - artifacts/vfx/anchor-warning-aim/保存同镜头预警/终点对照、左右上下斩原速及0.25慢放。修正录像夹具应覆盖sys.sceneUpdate缓存，并保留地图区块加载；录像为手动事件演出，M/R为真实按键检查，不冒充自然AI验收。特效试接入仍未合main，未扩展本轮到其他未完成效果。
+
+### 2026-09-29 集束火箭监视窗口（已实现待视觉验收）
+- 用400×400世界单位（正式镜头192×192画布像素）橙红正方形UI替换旧长瞄准线，显示原文invader targeted；蓄力跟随玩家、1100ms开始发射即隐藏、取消/重试清理。原有数量、半追踪、伤害与预算不变。假设窗口标记被瞄准目标而非伤害范围。
+- `node tools/check_full_port_arsenal.mjs` PASS；`node tools/acceptance_missile_target.cjs` 实际D移动、正常发射隐藏、R重试PASS。截图 `boss-missile/target-window.png`；完整证据 `artifacts/acceptance/missile-target/2026-09-29T23-50-41-195Z/`。
+- 合并前同步main后，node tools/acceptance.cjs PASS；证据 artifacts/acceptance/2026-09-29T23-51-39-843Z/。
+
+### 2026-09-29 锚链旋转预警用户通过
+用户确认上斩/下斩预警随瞄准角旋转，预警与判定一起旋转；正式视觉范围为1428半圆的渐进填充、固定边缘、末段白闪及左右镜像。独立接入 AnchorWarningPresentation，仅订阅 windup/release/end，不修改技能判定。机体和锚链完整演出仍待验收。正式镜头、M暂停和R重开证据见 `artifacts/vfx/anchor-warning-approved/`；AGENTS规则已由boss-core在5397a43同轮记录；本轮74组合几何、6个正式镜头/162个判定取样与真实D/M/R操作通过。
+
+### 2026-09-29 集束火箭动态瞄准（已实现待视觉验收）
+- 用户已通过监视窗口平面布局，确认同步AGENTS与设计；动态新增扫描线往返、偏移准星搜索后收敛，最后250ms锁定闪烁。固定400世界单位方框和invader targeted文案保持；1100ms发射与飞弹规则保留。动态以encounter年龄驱动，M暂停冻结，发射/取消/R清理全部层。
+- `node tools/check_full_port_arsenal.mjs`及`node tools/acceptance_missile_target.cjs` PASS；正式场景实际D移动、M暂停/恢复、正常锁定发射及R重试验证。截图 `boss-missile/target-search.png`、`target-locked.png`与灰度；完整日志 `artifacts/acceptance/missile-target/2026-09-30T01-48-17-115Z/`。
+- 特效核心线程用户原文“锚链旋转预警通过”已核实，范围按该线程交接同步AGENTS；完整演出仍另验，本轮没有合并锚链演出。
+- 合并前同步main后，node tools/acceptance.cjs PASS（含31段路线及机关回归）；证据 artifacts/acceptance/2026-09-30T01-51-06-034Z/。
