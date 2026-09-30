@@ -1,0 +1,539 @@
+{
+  "date": "2026-09-30",
+  "status": "implemented-awaiting-review",
+  "authorizedForCoreIntegration": false,
+  "authorization": false,
+  "camera": {
+    "canvas": [
+      1920,
+      1080
+    ],
+    "zoom": 0.48,
+    "offlinePreview": true
+  },
+  "scope": "Colour adaptation blue/red/yellow, native size checks256/224/176; new cases await visual confirmation",
+  "source": "existing cargo-short-atlas pixels, source rectangle structure retained; approved wrap directly reused or uniformly resized offline; no new drawn lines/shapes",
+  "cases": [
+    {
+      "colour": "blue",
+      "worldHeight": 256,
+      "nativeFootprint": [
+        262,
+        123
+      ],
+      "wrap": "magnetic-cargo-wrap",
+      "terrainBody": "terrain-magnetic-body",
+      "bodyVisibleBounds": [
+        0,
+        0,
+        262,
+        123
+      ],
+      "status": "user-approved"
+    },
+    {
+      "colour": "red",
+      "worldHeight": 256,
+      "nativeFootprint": [
+        262,
+        123
+      ],
+      "wrap": "magnetic-cargo-wrap",
+      "terrainBody": "terrain-magnetic-body-red-256",
+      "bodyVisibleBounds": [
+        0,
+        0,
+        261,
+        123
+      ],
+      "status": "implemented-awaiting-review"
+    },
+    {
+      "colour": "yellow",
+      "worldHeight": 256,
+      "nativeFootprint": [
+        262,
+        123
+      ],
+      "wrap": "magnetic-cargo-wrap",
+      "terrainBody": "terrain-magnetic-body-yellow-256",
+      "bodyVisibleBounds": [
+        0,
+        0,
+        261,
+        121
+      ],
+      "status": "implemented-awaiting-review"
+    },
+    {
+      "colour": "blue",
+      "worldHeight": 224,
+      "nativeFootprint": [
+        229,
+        108
+      ],
+      "wrap": "magnetic-cargo-wrap-224",
+      "terrainBody": "terrain-magnetic-body-blue-224",
+      "bodyVisibleBounds": [
+        0,
+        0,
+        229,
+        108
+      ],
+      "status": "implemented-awaiting-review"
+    },
+    {
+      "colour": "red",
+      "worldHeight": 224,
+      "nativeFootprint": [
+        229,
+        108
+      ],
+      "wrap": "magnetic-cargo-wrap-224",
+      "terrainBody": "terrain-magnetic-body-red-224",
+      "bodyVisibleBounds": [
+        0,
+        0,
+        228,
+        108
+      ],
+      "status": "implemented-awaiting-review"
+    },
+    {
+      "colour": "yellow",
+      "worldHeight": 224,
+      "nativeFootprint": [
+        229,
+        108
+      ],
+      "wrap": "magnetic-cargo-wrap-224",
+      "terrainBody": "terrain-magnetic-body-yellow-224",
+      "bodyVisibleBounds": [
+        0,
+        0,
+        228,
+        106
+      ],
+      "status": "implemented-awaiting-review"
+    },
+    {
+      "colour": "blue",
+      "worldHeight": 176,
+      "nativeFootprint": [
+        180,
+        84
+      ],
+      "wrap": "magnetic-cargo-wrap-176",
+      "terrainBody": "terrain-magnetic-body-blue-176",
+      "bodyVisibleBounds": [
+        0,
+        0,
+        180,
+        84
+      ],
+      "status": "implemented-awaiting-review"
+    },
+    {
+      "colour": "red",
+      "worldHeight": 176,
+      "nativeFootprint": [
+        180,
+        84
+      ],
+      "wrap": "magnetic-cargo-wrap-176",
+      "terrainBody": "terrain-magnetic-body-red-176",
+      "bodyVisibleBounds": [
+        0,
+        0,
+        179,
+        84
+      ],
+      "status": "implemented-awaiting-review"
+    },
+    {
+      "colour": "yellow",
+      "worldHeight": 176,
+      "nativeFootprint": [
+        180,
+        84
+      ],
+      "wrap": "magnetic-cargo-wrap-176",
+      "terrainBody": "terrain-magnetic-body-yellow-176",
+      "bodyVisibleBounds": [
+        0,
+        0,
+        179,
+        83
+      ],
+      "status": "implemented-awaiting-review"
+    }
+  ],
+  "assets": [
+    {
+      "id": "magnetic-cargo-wrap",
+      "file": "magnetic-cargo-wrap.png",
+      "frames": 8,
+      "frameSize": [
+        336,
+        216
+      ],
+      "columns": 4,
+      "pivot": [
+        168,
+        108
+      ],
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "durationsMs": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "loop": true,
+      "alphaMode": "blended",
+      "classification": "direct",
+      "origin": "approved magnetic-cargo-wrap.png",
+      "offlineUniformFactor": 1.0
+    },
+    {
+      "id": "terrain-magnetic-body",
+      "file": "terrain-magnetic-body.png",
+      "frames": 1,
+      "frameSize": [
+        262,
+        123
+      ],
+      "columns": 1,
+      "pivot": [
+        131.0,
+        61.5
+      ],
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "alphaMode": "blended",
+      "classification": "direct",
+      "origin": "source/cargo-blue-reference.png",
+      "sourceRect": [
+        23,
+        243,
+        585,
+        275
+      ],
+      "offlineUniformFactor": 0.44683636363636364
+    },
+    {
+      "id": "terrain-magnetic-body-red-256",
+      "file": "draft/terrain-magnetic-body-red-256.png",
+      "frames": 1,
+      "frameSize": [
+        262,
+        123
+      ],
+      "columns": 1,
+      "pivot": [
+        131.0,
+        61.5
+      ],
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "alphaMode": "blended",
+      "classification": "modified",
+      "origin": "source/cargo-red-reference.png",
+      "sourceRect": [
+        647,
+        243,
+        584,
+        275
+      ],
+      "offlineUniformFactor": 0.44683636363636364
+    },
+    {
+      "id": "terrain-magnetic-body-yellow-256",
+      "file": "draft/terrain-magnetic-body-yellow-256.png",
+      "frames": 1,
+      "frameSize": [
+        262,
+        123
+      ],
+      "columns": 1,
+      "pivot": [
+        131.0,
+        61.5
+      ],
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "alphaMode": "blended",
+      "classification": "modified",
+      "origin": "source/cargo-yellow-reference.png",
+      "sourceRect": [
+        24,
+        734,
+        584,
+        271
+      ],
+      "offlineUniformFactor": 0.44683636363636364
+    },
+    {
+      "id": "magnetic-cargo-wrap-224",
+      "file": "draft/magnetic-cargo-wrap-224.png",
+      "frames": 8,
+      "frameSize": [
+        300,
+        192
+      ],
+      "columns": 4,
+      "pivot": [
+        150.0,
+        95.5
+      ],
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "durationsMs": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "loop": true,
+      "alphaMode": "blended",
+      "classification": "modified",
+      "origin": "approved magnetic-cargo-wrap.png",
+      "offlineUniformFactor": 0.875
+    },
+    {
+      "id": "terrain-magnetic-body-blue-224",
+      "file": "draft/terrain-magnetic-body-blue-224.png",
+      "frames": 1,
+      "frameSize": [
+        229,
+        108
+      ],
+      "columns": 1,
+      "pivot": [
+        114.5,
+        54.0
+      ],
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "alphaMode": "blended",
+      "classification": "modified",
+      "origin": "source/cargo-blue-reference.png",
+      "sourceRect": [
+        23,
+        243,
+        585,
+        275
+      ],
+      "offlineUniformFactor": 0.39098181818181815
+    },
+    {
+      "id": "terrain-magnetic-body-red-224",
+      "file": "draft/terrain-magnetic-body-red-224.png",
+      "frames": 1,
+      "frameSize": [
+        229,
+        108
+      ],
+      "columns": 1,
+      "pivot": [
+        114.5,
+        54.0
+      ],
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "alphaMode": "blended",
+      "classification": "modified",
+      "origin": "source/cargo-red-reference.png",
+      "sourceRect": [
+        647,
+        243,
+        584,
+        275
+      ],
+      "offlineUniformFactor": 0.39098181818181815
+    },
+    {
+      "id": "terrain-magnetic-body-yellow-224",
+      "file": "draft/terrain-magnetic-body-yellow-224.png",
+      "frames": 1,
+      "frameSize": [
+        229,
+        108
+      ],
+      "columns": 1,
+      "pivot": [
+        114.5,
+        54.0
+      ],
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "alphaMode": "blended",
+      "classification": "modified",
+      "origin": "source/cargo-yellow-reference.png",
+      "sourceRect": [
+        24,
+        734,
+        584,
+        271
+      ],
+      "offlineUniformFactor": 0.39098181818181815
+    },
+    {
+      "id": "magnetic-cargo-wrap-176",
+      "file": "draft/magnetic-cargo-wrap-176.png",
+      "frames": 8,
+      "frameSize": [
+        240,
+        156
+      ],
+      "columns": 4,
+      "pivot": [
+        119.5,
+        77.5
+      ],
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "durationsMs": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "loop": true,
+      "alphaMode": "blended",
+      "classification": "modified",
+      "origin": "approved magnetic-cargo-wrap.png",
+      "offlineUniformFactor": 0.6875
+    },
+    {
+      "id": "terrain-magnetic-body-blue-176",
+      "file": "draft/terrain-magnetic-body-blue-176.png",
+      "frames": 1,
+      "frameSize": [
+        180,
+        84
+      ],
+      "columns": 1,
+      "pivot": [
+        90.0,
+        42.0
+      ],
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "alphaMode": "blended",
+      "classification": "modified",
+      "origin": "source/cargo-blue-reference.png",
+      "sourceRect": [
+        23,
+        243,
+        585,
+        275
+      ],
+      "offlineUniformFactor": 0.3072
+    },
+    {
+      "id": "terrain-magnetic-body-red-176",
+      "file": "draft/terrain-magnetic-body-red-176.png",
+      "frames": 1,
+      "frameSize": [
+        180,
+        84
+      ],
+      "columns": 1,
+      "pivot": [
+        90.0,
+        42.0
+      ],
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "alphaMode": "blended",
+      "classification": "modified",
+      "origin": "source/cargo-red-reference.png",
+      "sourceRect": [
+        647,
+        243,
+        584,
+        275
+      ],
+      "offlineUniformFactor": 0.3072
+    },
+    {
+      "id": "terrain-magnetic-body-yellow-176",
+      "file": "draft/terrain-magnetic-body-yellow-176.png",
+      "frames": 1,
+      "frameSize": [
+        180,
+        84
+      ],
+      "columns": 1,
+      "pivot": [
+        90.0,
+        42.0
+      ],
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "alphaMode": "blended",
+      "classification": "modified",
+      "origin": "source/cargo-yellow-reference.png",
+      "sourceRect": [
+        24,
+        734,
+        584,
+        271
+      ],
+      "offlineUniformFactor": 0.3072
+    }
+  ],
+  "budget": {
+    "previewCrates": 9,
+    "maxRuntimeCrates": 10,
+    "envelopesAt10": 10,
+    "terrainBodiesAt10": 10,
+    "extraEmitterParticles": 0,
+    "sameMotionTexturePool": 60,
+    "withPriorityConservative": 211,
+    "note": "size/colour switches select one native sheet, not additional sprites"
+  },
+  "pending": [
+    "user review of new red/yellow and smaller size candidates",
+    "manifest/core support expansion only after approval",
+    "actual integrated layering and performance"
+  ]
+}

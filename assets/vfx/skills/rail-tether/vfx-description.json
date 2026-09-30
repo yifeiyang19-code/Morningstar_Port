@@ -216,5 +216,13 @@
     "replacement": "cyan-white effect item8 must be previewed and approved before a sheet/mapping is authorized",
     "pending": "cyan-white reflection preview and explicit approval",
     "scope": "purple items2/6 approval does not authorize reflection item8"
+  },
+  "colourAdaptation": {
+    "date": "2026-09-30",
+    "status": "implemented-awaiting-review",
+    "previewSpec": "draft/cargo-colour-preview.json",
+    "authorizedForCoreIntegration": false,
+    "requestedByUser": "visual approved; adapt other cargo colours",
+    "approvalOfNewCases": false
   }
 }
