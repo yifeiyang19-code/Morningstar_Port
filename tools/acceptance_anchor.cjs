@@ -34,6 +34,7 @@ async function tap(key) { await page.keyboard.down(key); await frames(3); await 
 async function step(name, action) {
   current=name; console.log('RUN '+name); const start=Date.now();
   await action();
+  await page.evaluate(()=>{const s=window.__acceptance.scene();for(const p of window.__events||[]){const c=p.groundContact;if(!c)continue;if(p.name!=='anchor-endpoint'||!p.grounded||!Array.isArray(c.surfaceRef)||c.y!==c.surfaceRef[1]||c.x<=c.surfaceRef[0]||c.x>=c.surfaceRef[0]+c.surfaceRef[2])throw Error('Invalid anchor visual ground contact');}});
   assert.deepEqual(report.errors, [], 'Browser errors / failed resources');
   const state=await read();
   await page.screenshot({path:path.join(out, `${String(report.steps.length+1).padStart(2,'0')}-${name}.png`)});

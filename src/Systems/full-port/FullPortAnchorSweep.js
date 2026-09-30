@@ -1,4 +1,5 @@
 import { grip } from '../vfx/AnchorGeometry.js';
+import { anchorGroundContact } from './AnchorGroundContact.js';
 import { REGIONS } from './FullPortLayout.js';
 import { segmentRectFraction } from './FullPortArsenal.js';
 
@@ -71,7 +72,8 @@ export default class FullPortAnchorSweep {
    if(a.cargoPending){for(const b of a.cargoPending)this.launch(b,a);a.cargoPending=null;}
    if(this.e.clock-a.firedAt>=t.active){a.stage='endpoint';a.endpointAt=this.e.clock;
     const grounded=this.s.arena.allRects.some(r=>a.endX>=r[0]&&a.endX<=r[0]+r[2]&&a.endY>=r[1]-8&&a.endY<=r[1]+r[3]);
-    this.emit('anchor-endpoint',{castId:a.id,x:a.endX,y:a.endY,grounded});
+    const groundContact=anchorGroundContact(a,this.s);
+    this.emit('anchor-endpoint',{castId:a.id,x:a.endX,y:a.endY,grounded,...(groundContact?{groundContact}:{})});
    }
   }
   if(a.stage==='endpoint'&&this.e.clock-a.endpointAt>=t.endpoint){a.stage='recover';a.recoverAt=this.e.clock;}
