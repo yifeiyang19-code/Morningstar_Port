@@ -1,0 +1,54 @@
+{
+  "status": "checks-passed-user-motion-review-pending",
+  "approvedKeyHashesUnchanged": true,
+  "neutralDifferencePixels": 0,
+  "runtimeFrameCount": 825,
+  "directionCount": 37,
+  "angleRangeDegrees": [
+    -90,
+    90
+  ],
+  "maxJointLengthResidual": 1.7763568394002505e-14,
+  "allSourcePalette": true,
+  "alphaBinary": true,
+  "allSheetsMax2048": true,
+  "allContactsEmpty": true,
+  "minimumHoverClearanceSourcePixels": 12,
+  "maximumPalmSocketDistanceToCyanPixelSourcePixels": 0.9219215684025351,
+  "mirroredSocketChecked": true,
+  "bodyInvariantAcrossAim": true,
+  "emptyTailCells": 16,
+  "recoveryMs": 800,
+  "gifPairs": [
+    {
+      "file": "full-motion.gif",
+      "frames": 76,
+      "normalMs": 4570,
+      "quarterSpeedMs": 18280,
+      "pixelIdentical": true
+    },
+    {
+      "file": "direction-up.gif",
+      "frames": 24,
+      "normalMs": 2570,
+      "quarterSpeedMs": 10280,
+      "pixelIdentical": true
+    },
+    {
+      "file": "direction-forward.gif",
+      "frames": 24,
+      "normalMs": 2570,
+      "quarterSpeedMs": 10280,
+      "pixelIdentical": true
+    },
+    {
+      "file": "direction-down.gif",
+      "frames": 24,
+      "normalMs": 2570,
+      "quarterSpeedMs": 10280,
+      "pixelIdentical": true
+    }
+  ],
+  "gameCodeChanged": false,
+  "mainMerged": false
+}

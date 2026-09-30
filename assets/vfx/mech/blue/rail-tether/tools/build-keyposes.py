@@ -4,6 +4,7 @@ import json,math,shutil
 import numpy as np
 from PIL import Image,ImageDraw,ImageFont
 R=Path.cwd();O=R/'assets/vfx/mech/blue/rail-tether';K=R/'assets/vfx/mech/blue/kit';A=R/'assets/vfx/mech/blue/anchor-sweep/rig'
+if (O/'approved-keys.json').exists():raise SystemExit('Key poses are user-approved and locked; use build-motion.py.')
 for f in ['source','rig','palettes']: (O/f).mkdir(parents=True,exist_ok=True)
 kit=json.loads((K/'kit.json').read_text(encoding='utf-8'));palette=set(map(tuple,kit['palette']))
 parts={n:Image.open(K/(n+'.png')).convert('RGBA') for n in kit['parts']}
