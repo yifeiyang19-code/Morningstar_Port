@@ -2,7 +2,7 @@ import FullPortPressure from '../src/Systems/full-port/FullPortPressure.js';
 
 // A complete inactive scheduler around the particular module under test.
 export function pressureFixture(overrides){
- const module=()=>({action:null,ready:Infinity,readyAt:Infinity,choose:()=>false,occupied:()=>false});
+ const module=()=>({action:null,ready:Infinity,readyAt:Infinity,choose:()=>false,occupied:()=>false,hasDangerousFlights:()=>false});
  const p=Object.create(FullPortPressure.prototype);
  Object.assign(p,{action:null,rotation:0,meleeSafeUntil:0,nextScare:Infinity,nextGravity:Infinity,
   e:{clock:0,nextAttack:0,stunUntil:0,canBossAttack:()=>true,log:()=>{}},

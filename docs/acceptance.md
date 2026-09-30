@@ -1,5 +1,7 @@
 # 浏览器自动验收
 
+磁轨牵引v2：`node tools/check_full_port_magnetic.mjs`、`node tools/acceptance_magnetic.cjs`。后者固定8003端口、自启Edge，运行前关闭占用该端口的预览。明确定位玩家/Boss、隔离其他招式、指定施放及狂暴阶段；地图箱体、生命与时钟不改写。用真实方向/空格/Dash/Q/F验证完整五箱、磁化追踪、Blink解除、反弹、跨区停止、整轮躲避、穿现有地形命中、引导追踪箱撞Boss、六箱狂暴、M/R；不代表连续全图通行或自然AI平衡。截图、PASS/FAIL及失败状态/日志、追踪与整套录像位于`artifacts/acceptance/boss-magnetic/<UTC时间>/`，另自动导出`full-cast.webm`与`full-cast-quarter-speed.webm`；安装录像编码器需`npx playwright install ffmpeg`，或提供`FFMPEG_PATH`。巡览DOM面板只在测试中隐藏，保留正式1920×1080/0.48镜头、HUD和小地图。
+
 清道夫真实推箱组合：`node tools/acceptance_scavenger_push.cjs`。脚本使用 boss-core 的 8003 端口，运行前关闭占用该端口的预览；从 Cargo / 东地下的正式区域入口开始，以 A/D、空格和双击方向键走到箱旁、上箱、推箱和脱离。仅定位并固定 Boss、隔离其他自动技能和指定单招，不改玩家/箱体坐标、生命、时钟或地图。检查地面电面随邻箱改变轮廓、箱顶电面随实际推箱平移、Dash 期间免伤、离开后无残留伤害、六秒到期和 R 清理，输出 PASS/FAIL、截图、状态与追踪到 `artifacts/acceptance/scavenger-push/<UTC时间>/`。未覆盖真实摧毁承载箱、全部斜坡/箱堆组合或自然全技能战斗；Cargo 上层货架先挡住落雷的箱顶不作为箱顶承载用例。
 
 管网超压专项：`node tools/check_full_port_steam_flow.mjs`、`node tools/check_full_port_overpressure.mjs` 检查真实空隙传播、伤害与互斥；`node tools/acceptance_overpressure.cjs` 用 A 撤离、D＋空格二段跳越过现有货箱，实测箱后先安全、可见漏流到达后才受伤，并检查暂停、消散及 R 清理。证据在 `artifacts/acceptance/boss-overpressure/<UTC时间>/`。采用 24 世界单位保守网格，格内碰到实体即封闭，过窄缝隙不模拟；不是流体仿真或全技能平衡验收。烟汽六帧和喷口分别复用已购 CraftPix Basement 的 `4 Animated objects/Smoke.png`、`3 Objects/1 Pipe/2.png`，未重画或缩放源文件。

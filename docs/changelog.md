@@ -226,6 +226,13 @@
 - 实际接触会扣血；Dash帧不扣血，离开真实轮廓后连续550ms无残留伤害。推动不刷新持续时间，电面6015.87ms正常结束，未生成旧电流备用层；R恢复原箱与2000生命并清理效果。相关轮廓、VFX与14项技能规则检查PASS。
 - [Cargo推箱实机](boss-scavenger/push-cargo-live.png) / [箱顶电面随箱移动实机](boss-scavenger/push-box-live.png)。Cargo3490地面箱上方的5504货架先挡落雷，该箱顶尝试保留在失败记录，不作为箱体承载成功证据；换用东地下无遮挡箱完成承载用例，没有为测试改落雷规则。真实摧毁承载箱、移动箱与斜坡/箱堆全部组合仍未覆盖；本轮未改生产玩法、素材或已通过视觉。
 
+### 2026-09-30 磁轨牵引v2规则接入（已实现待验收）
+- 用阵列齐射+一次磁化替换水平平移/夹挤；Cargo最上层箱、穿地形扫掠、逐箱Parry、Boss环境命中、480共享预算、Blink同帧解除、400ms追踪免伤、安全落箱、跨区取消、真实学习和狂暴节奏均接入。机体暂用已有boss_attack_anim，十事件与只读当前瞄准状态已交特效核心，未接未批准素材。
+- 26规则场景PASS；正式1920×1080/0.48下9实机步骤PASS、浏览器错误0。最终证据artifacts/acceptance/boss-magnetic/2026-09-30T20-38-20-129Z/，包含每步截图/状态、trace、整套录像、完整五箱full-cast.webm和逐帧同源0.25倍速full-cast-quarter-speed.webm。实际按键Space/Dash/Q整轮躲避，F反弹打Boss，A引导追踪箱打Boss；完整施放上限480，六箱狂暴350ms锁定间隔、400ms锁定，M/R通过。fixture定位/隔离自动AI/设置阶段不计为全图或自然AI验收。
+- 实测修正跨区选箱（不再吸井道箱）与无伤落箱包住悬停Boss导致自取消；没有改地图箱体数据或地形。默认5箱，不足目标数按任务书≥2继续；追踪加速1800/s²/转向1.8rad/s、击退380/-160/160ms和取消返回400ms为试配。其他专属机体/特效、全技能平衡和最大VFX满载性能仍未覆盖。[阵列](boss-magnetic/v2-array-live.png)、[磁化](boss-magnetic/v2-magnetized-live.png)、[反弹](boss-magnetic/v2-parry-live.png)。
+- 核实技能特效素材线程本日用户在第1项磁场波纹GIF后回复“通过”：AGENTS仅锁定其八帧向外扩散、紫色色板、轮廓、正式尺度/节奏；不扩大为其余候选、机体或整招实机通过，素材接入由特效核心完成。
+- 合并前完整acceptance PASS（2026-09-30T20:47:11.607Z），证据`docs/`；31路线节点、G/Parry、两仪表、吊箱、R通过，生产源码哈希与当前一致。调度测试夹具补齐飞箱接口，新增释放后占用攻击槽与26秒不被通用狂暴缩短断言；5项调度、井道16/空域25/超压21/断桥16/支援18回归PASS，锚链35与学习13/首组技能14回归PASS。
+
 ### 2026-09-30 磁轨牵引 v2 事件订阅基础（已实现待验收）
 - 新建MagneticPresentation及正式场景订阅，按castId+crateId分开管理；本轮不改FullPortMagnetic、规则文档、真实货箱或已通过表现，也不加载新素材。技能核心补齐crateId、权威targetX/Y、home.windupMs和只读presentationState；magnetic-end仅表示Boss施放结束。
 - 18项生命周期检查通过，涵盖并发、immutable快照、三类end后保留飞箱/磁化、解除不误删齐射、暂停、回拨、shutdown及幂等。正式场景手动事件夹具配合真实D/M/R验证通过，证据artifacts/vfx/magnetic-adapter/checks.json；该夹具不代表尚未合入v2技能或新美术已通过。

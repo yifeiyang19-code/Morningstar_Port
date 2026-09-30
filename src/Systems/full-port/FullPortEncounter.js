@@ -104,6 +104,7 @@ export default class FullPortEncounter {
    }
    this.learning.tick();
    this.pressure.skills.tick();
+   this.pressure.magnetic.tick(delta);
    this.pressure.support.tick(delta);
    this.pressure.prediction.tick(delta);
    this.pressure.barrier.tick(delta);
