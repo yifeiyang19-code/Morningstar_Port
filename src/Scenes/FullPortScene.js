@@ -1,7 +1,6 @@
+import BossVfx from '../Systems/vfx/BossVfx.js';
 import AnchorPresentation from '../Systems/vfx/AnchorPresentation.js';
 import AnchorSkillEffects from '../Systems/vfx/AnchorSkillEffects.js';
-import BossVfx from '../Systems/vfx/BossVfx.js';
-
 import MissileTargetWindow from '../Systems/vfx/MissileTargetWindow.js';
 import FullPortArena from '../Systems/full-port/FullPortArena.js';
 import FullPortArt from '../Systems/full-port/FullPortArt.js';
@@ -25,12 +24,11 @@ import ScavengerPresentation from '../Systems/vfx/ScavengerPresentation.js';
 export default class FullPortScene extends Phaser.Scene {
  constructor(){super('FullPortScene');}
  preload(){
-   AnchorPresentation.preload(this);
-   AnchorSkillEffects.preload(this);
-
    MissileTargetWindow.preload(this);
    AnchorGuardBreakVfx.preload(this);
    AnchorWarningPresentation.preload(this);
+   AnchorPresentation.preload(this);
+   AnchorSkillEffects.preload(this);
    ScavengerPresentation.preload(this);
    FullPortPlayerTurret.preload(this);
    FullPortArt.preload(this);BossVfx.preload(this);
@@ -50,6 +48,7 @@ export default class FullPortScene extends Phaser.Scene {
    this.bossTraversal=new FullPortPursuit(this);this.encounter=new FullPortEncounter(this);
    this.anchorGuardBreakVfx=new AnchorGuardBreakVfx(this);
    this.anchorWarningPresentation=new AnchorWarningPresentation(this);
+   this.anchorPresentation=new AnchorPresentation(this,new AnchorSkillEffects(this));
    this.art=new FullPortArt(this,this.layout);this.player.setDepth(20);this.crateSprites=[];this.createCrates();this.facilities=new FullPortFacilities(this);
    this.ramps=new RampTraversal(this);
    this.hud=this.add.text(18,18,'',{fontFamily:'Microsoft YaHei,sans-serif',fontSize:'17px',color:'#d6e7ec',backgroundColor:'#0b2230e8',padding:{x:12,y:10}}).setScrollFactor(0).setDepth(8000);
@@ -57,7 +56,6 @@ export default class FullPortScene extends Phaser.Scene {
    this.art.makeOverview(true);this.createOverview();this.createPanel();
    this.walkReview=new FullPortWalkReview(this);
    this.scavengerPresentation=new ScavengerPresentation(this);
-   this.anchorPresentation=new AnchorPresentation(this,new AnchorSkillEffects(this));
    this.input.keyboard.on('keydown-M',()=>this.toggleOverview());this.input.keyboard.on('keydown-R',()=>{if(!this.exporting)this.scene.restart();});
    this.input.keyboard.on('keydown-ESC',()=>{if(!this.exporting)this.overviewOpen?this.toggleOverview():this.scene.start('MenuScene');});
    const uiRoots=[this.hud,this.overview,this.miniMap,this.miniMarker,this.encounter.banner,this.encounter.energyView.root];this.uiCamera=this.cameras.add(0,0,this.scale.width,this.scale.height);this.cameras.main.ignore(uiRoots);const seen=new WeakSet();

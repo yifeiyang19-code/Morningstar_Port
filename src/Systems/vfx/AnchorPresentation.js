@@ -64,7 +64,7 @@ export default class AnchorPresentation {
    if(Number.isFinite(p.endX)&&Math.hypot(p.endX-(c.origin.x+c.facing*Math.cos(c.aim)*REACH),p.endY-(c.origin.y+Math.sin(c.aim)*REACH))>2/.48)this.metrics.endpointMismatch++;
   }
   if(type==='endpoint'&&c.endpointAt===null)c.endpointAt=this.s.encounter.clock;
-  if(type==='hit')this.s.vfx?.accent?.({hitstop:100});
+  if(type==='hit')(this.s.vfx||this.s.scavengerPresentation)?.accent?.({hitstop:100});
   // Guard break retains AnchorGuardBreakVfx. Unapproved cargo/ground FX slots remain empty.
   this.effects?.play(type,p,c);
  }
