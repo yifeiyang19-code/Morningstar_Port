@@ -145,3 +145,7 @@
 - 特效核心线程用户原文“锚链旋转预警通过”已核实，范围按该线程交接同步AGENTS；完整演出仍另验，本轮没有合并锚链演出。
 - 合并前同步main后，node tools/acceptance.cjs PASS（含31段路线及机关回归）；证据 artifacts/acceptance/2026-09-30T01-51-06-034Z/。
 - 用户回复“通过。可以锁定此效果。”：锁定5397a43中的监视窗口平面及扫描、准星收敛、末段闪烁动态，规则同步AGENTS.md与design-spec.md；此确认范围为当前预警效果，不代表整招伤害/平衡通过。本轮只改确认文档。
+
+### 2026-09-30 锚链机体与锚链整段演出（用户已通过）
+- 已核对特效核心线程用户原文“机体+锚链整段验收 可以视为通过”。锁定boss-vfx当前AnchorPresentation的背后成形、抬锚、瞄准出手、终点锁定、链节末端碎散及850ms收势；规则同步AGENTS.md、design-spec.md与implementation-gaps.md。正式main独立接入仍待特效核心提交，未合入整条boss-vfx分支的其他草稿。
+- 既有实机证据在boss-vfx的artifacts/vfx/anchor-presentation/；货箱击飞火花/尘爆与落地冲击波/裂纹为新制作任务，不纳入此次通过。技能现有cargo-launch与endpoint接口已交接，endpoint为锚终点，实际货箱落地暂只有日志，待所需字段确认后接最小事件。
