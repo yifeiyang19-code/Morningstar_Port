@@ -178,3 +178,19 @@
 - 实测修正跨区选箱（不再吸井道箱）与无伤落箱包住悬停Boss导致自取消；没有改地图箱体数据或地形。默认5箱，不足目标数按任务书≥2继续；追踪加速1800/s²/转向1.8rad/s、击退380/-160/160ms和取消返回400ms为试配。其他专属机体/特效、全技能平衡和最大VFX满载性能仍未覆盖。[阵列](boss-magnetic/v2-array-live.png)、[磁化](boss-magnetic/v2-magnetized-live.png)、[反弹](boss-magnetic/v2-parry-live.png)。
 - 核实技能特效素材线程本日用户在第1项磁场波纹GIF后回复“通过”：AGENTS仅锁定其八帧向外扩散、紫色色板、轮廓、正式尺度/节奏；不扩大为其余候选、机体或整招实机通过，素材接入由特效核心完成。
 - 合并前完整acceptance PASS（2026-09-30T20:47:11.607Z），证据`docs/`；31路线节点、G/Parry、两仪表、吊箱、R通过，生产源码哈希与当前一致。调度测试夹具补齐飞箱接口，新增释放后占用攻击槽与26秒不被通用狂暴缩短断言；5项调度、井道16/空域25/超压21/断桥16/支援18回归PASS，锚链35与学习13/首组技能14回归PASS。
+
+### 2026-09-30 磁轨牵引 v2 事件订阅基础（已实现待验收）
+- 新建MagneticPresentation及正式场景订阅，按castId+crateId分开管理；本轮不改FullPortMagnetic、规则文档、真实货箱或已通过表现，也不加载新素材。技能核心补齐crateId、权威targetX/Y、home.windupMs和只读presentationState；magnetic-end仅表示Boss施放结束。
+- 18项生命周期检查通过，涵盖并发、immutable快照、三类end后保留飞箱/磁化、解除不误删齐射、暂停、回拨、shutdown及幂等。正式场景手动事件夹具配合真实D/M/R验证通过，证据artifacts/vfx/magnetic-adapter/checks.json；该夹具不代表尚未合入v2技能或新美术已通过。
+- 素材与新机体动作尚未交付，effects驱动为空，旧核心缺presentationState时不会自行推演阶段；待规则合main和素材授权后实机联调。
+
+### 2026-09-30 磁轨牵引第1项波纹播放驱动（已实现待验收）
+- 已核实技能素材线程用户当日“通过”指向magnetic-field.gif；取9c9863f的唯一授权运行时PNG、manifest、integration、色板及原始来源图，未取其它候选。PNG Git blob为97538edac6071e6838b6cec5481f6c7be839baeb，与已通过交付逐字节一致，来源分类new（基于现有爆炸/紫机体参考图的生成图离线清理）。
+- 19项波纹播放专项与18项订阅生命周期检查通过。新建MagneticEffects，限定授权sheet门禁，gather单次播放，直接跟随机体显示中心，八帧总800ms；收招删除波纹而不删除仍在飞行的货箱或磁化状态，其余素材位置留空。
+- 正式1920×1080、0.48镜头手动事件夹具与真实D/M/R检查通过：暂停同时冻结场景时钟和波纹帧，移动由真实D按键确认，end波纹无残留但已发箱/磁化保留，R活跃波纹销毁且十项订阅均仅1个。实机截图与检查数据在artifacts/vfx/magnetic-adapter/；夹具不是尚未合入磁轨v2规则的真实整招验收。
+- 已通知boss-core同步AGENTS的素材确认范围；本轮不改规则文件、FullPortMagnetic、货箱判定或已通过锚链演出。待规则合main后真实联调，当前仅提交boss-vfx，不合正式main。
+
+### 2026-09-30 磁场波纹与真实磁轨v2联调（已实现待验收）
+- 同步main eb61a33后，18订阅/19播放专项通过；新增check_magnetic_vfx_real.cjs在8004正式1920×1080/0.48镜头调用真实choose/start，不替换presentationState、不手发技能事件。定位与隔离其他AI为明确fixture，不算自然选招或全图通行。
+- 六项实机检查通过：真实五箱吸附与每次仅1波纹、真实D移动/视觉中心附着、M冻结战斗时钟/箱体快照/波纹帧、八帧播放至800ms后消失且五箱继续发射、complete后飞箱/磁化完全跟随真实core、A跨出Cargo取消清波纹、R销毁活跃波纹且新十监听各唯一。实机截图及灰度图：artifacts/vfx/magnetic-real/real-gather-field.png、real-gather-field-gray.png；详细状态checks.json。
+- 本轮仅将已批准第1项波纹及订阅基础按路径独立集成，历史未批准飞弹稿不带入main；整招视觉、新机体、其余候选与新3200速度/公转调整不随此验收通过。新整箱紫光包c0beb22已收到，留下一切片按真实逐箱生命周期接入。
