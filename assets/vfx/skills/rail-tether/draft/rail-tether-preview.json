@@ -1,0 +1,313 @@
+{
+  "date": "2026-09-30",
+  "status": "implemented-awaiting-review",
+  "authorizedForCoreIntegration": false,
+  "authorization": false,
+  "camera": {
+    "canvas": [
+      1920,
+      1080
+    ],
+    "zoom": 0.48,
+    "offlinePreview": true
+  },
+  "priorityItems": [
+    1,
+    3,
+    4,
+    5,
+    10
+  ],
+  "assets": [
+    {
+      "id": "magnetic-field",
+      "file": "draft/magnetic-field.png",
+      "frames": 8,
+      "frameSize": [
+        576,
+        576
+      ],
+      "columns": 3,
+      "pivot": [
+        288.0,
+        288.0
+      ],
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "durationsMs": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "loop": false
+    },
+    {
+      "id": "magnetic-lock",
+      "file": "draft/magnetic-lock.png",
+      "frames": 8,
+      "frameSize": [
+        336,
+        204
+      ],
+      "columns": 4,
+      "pivot": [
+        168.0,
+        102.0
+      ],
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "durationsMs": [
+        160,
+        160,
+        160,
+        160,
+        160,
+        160,
+        160,
+        160
+      ],
+      "loop": true
+    },
+    {
+      "id": "lock-line-body",
+      "file": "draft/lock-line-body.png",
+      "frames": 4,
+      "frameSize": [
+        64,
+        12
+      ],
+      "columns": 4,
+      "pivot": [
+        32.0,
+        6.0
+      ],
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "durationsMs": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "loop": true
+    },
+    {
+      "id": "lock-line-flash",
+      "file": "draft/lock-line-flash.png",
+      "frames": 1,
+      "frameSize": [
+        64,
+        12
+      ],
+      "columns": 1,
+      "pivot": [
+        32.0,
+        6.0
+      ],
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "durationsMs": [
+        100
+      ],
+      "loop": false
+    },
+    {
+      "id": "accelerator-ring",
+      "file": "draft/accelerator-ring.png",
+      "frames": 8,
+      "frameSize": [
+        360,
+        360
+      ],
+      "columns": 4,
+      "pivot": [
+        180.0,
+        180.0
+      ],
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "durationsMs": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "loop": false
+    },
+    {
+      "id": "flight-pressure",
+      "file": "draft/flight-pressure.png",
+      "frames": 6,
+      "frameSize": [
+        180,
+        180
+      ],
+      "columns": 3,
+      "pivot": [
+        90.0,
+        90.0
+      ],
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "durationsMs": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "loop": true
+    },
+    {
+      "id": "player-magnetic-arcs",
+      "file": "draft/player-magnetic-arcs.png",
+      "frames": 8,
+      "frameSize": [
+        48,
+        60
+      ],
+      "columns": 4,
+      "pivot": [
+        24,
+        50
+      ],
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "durationsMs": [
+        160,
+        160,
+        160,
+        160,
+        160,
+        160,
+        160,
+        160
+      ],
+      "loop": true
+    },
+    {
+      "id": "player-magnetic-halo",
+      "file": "draft/player-magnetic-halo.png",
+      "frames": 8,
+      "frameSize": [
+        56,
+        34
+      ],
+      "columns": 4,
+      "pivot": [
+        28,
+        17
+      ],
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "durationsMs": [
+        160,
+        160,
+        160,
+        160,
+        160,
+        160,
+        160,
+        160
+      ],
+      "loop": true
+    },
+    {
+      "id": "player-demagnetize",
+      "file": "draft/player-demagnetize.png",
+      "frames": 6,
+      "frameSize": [
+        84,
+        84
+      ],
+      "columns": 3,
+      "pivot": [
+        42.0,
+        42.0
+      ],
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "loop": false,
+      "durationsMs": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ]
+    }
+  ],
+  "lockLine": {
+    "body": "lock-line-body",
+    "flash": "lock-line-flash",
+    "tileLengthPx": 64,
+    "maxLengthExampleWorld": 2400,
+    "maxTilesPerArrayCrate": 18,
+    "arbitraryAngle": "texture repetition and cropped end; renderer rotation required, three off-axis examples previewed; runtime pixel sampling to be verified by core",
+    "flashMsAssumption": 50
+  },
+  "budget": {
+    "maxCrates": 10,
+    "arrayCrates": 6,
+    "trackingCrates": 4,
+    "lockTilesConservative": 108,
+    "magneticHalos": 10,
+    "acceleratorRings": 10,
+    "pressureAfterimages": 20,
+    "bossField": 1,
+    "playerOverlays": 2,
+    "priorityBatchPeakTextureInstances": 151,
+    "extraEmitterParticles": 0,
+    "fullSkillProvisionalReserve": 260,
+    "remainingEffectsReserve": 109,
+    "notMeasuredRuntimePerformance": true
+  },
+  "colourRoles": {
+    "magnetic": "palettes/magnetic-purple.png",
+    "lockLine": "palettes/danger.png",
+    "reflectedCrates": "palettes/reflected-cyan.png",
+    "dust": "palettes/dust.png"
+  },
+  "remainingItems": [
+    2,
+    6,
+    7,
+    8,
+    9,
+    11
+  ],
+  "pending": [
+    "user visual confirmation for each priority preview",
+    "formal manifest and frameData packaging after confirmation",
+    "core runtime timing, arbitrary angle sampling and full-load performance"
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "date": "2026-09-30",
+  "status": "incomplete",
+  "authorizedForCoreIntegration": false,
+  "authorization": false,
+  "scope": "rail-tether dedicated textures and offline draft previews only",
+  "previewSpec": "draft/rail-tether-preview.json",
+  "colourRoles": {
+    "magnetic": "palettes/magnetic-purple.png",
+    "lockLine": "palettes/danger.png",
+    "reflectedCrates": "palettes/reflected-cyan.png",
+    "dust": "palettes/dust.png"
+  },
+  "priorityPreviews": [
+    {
+      "item": 1,
+      "name": "磁场波纹",
+      "classification": "new",
+      "frames": 8,
+      "normal": "draft/magnetic-field.gif",
+      "slow": "draft/magnetic-field-quarter-speed.gif"
+    },
+    {
+      "item": 3,
+      "name": "磁锁光环",
+      "classification": "new",
+      "frames": 8,
+      "normal": "draft/magnetic-lock.gif",
+      "slow": "draft/magnetic-lock-quarter-speed.gif"
+    },
+    {
+      "item": 4,
+      "name": "锁定线",
+      "classification": "modified",
+      "frames": 4,
+      "flashFrames": 1,
+      "normal": "draft/lock-line.gif",
+      "slow": "draft/lock-line-quarter-speed.gif"
+    },
+    {
+      "item": 5,
+      "name": "射出",
+      "classification": "new + modified",
+      "acceleratorFrames": 8,
+      "pressureFrames": 6,
+      "normal": "draft/rail-launch.gif",
+      "slow": "draft/rail-launch-quarter-speed.gif"
+    },
+    {
+      "item": 10,
+      "name": "玩家磁化",
+      "classification": "modified",
+      "arcFrames": 8,
+      "haloFrames": 8,
+      "scatterFrames": 6,
+      "normal": "draft/player-magnetized.gif",
+      "slow": "draft/player-magnetized-quarter-speed.gif"
+    }
+  ],
+  "remainingItems": [
+    2,
+    6,
+    7,
+    8,
+    9,
+    11
+  ],
+  "budget": {
+    "maxCrates": 10,
+    "arrayCrates": 6,
+    "trackingCrates": 4,
+    "lockTilesConservative": 108,
+    "magneticHalos": 10,
+    "acceleratorRings": 10,
+    "pressureAfterimages": 20,
+    "bossField": 1,
+    "playerOverlays": 2,
+    "priorityBatchPeakTextureInstances": 151,
+    "extraEmitterParticles": 0,
+    "fullSkillProvisionalReserve": 260,
+    "remainingEffectsReserve": 109,
+    "notMeasuredRuntimePerformance": true
+  },
+  "approvals": []
+}
