@@ -135,3 +135,6 @@
 - 用400×400世界单位（正式镜头192×192画布像素）橙红正方形UI替换旧长瞄准线，显示原文invader targeted；蓄力跟随玩家、1100ms开始发射即隐藏、取消/重试清理。原有数量、半追踪、伤害与预算不变。假设窗口标记被瞄准目标而非伤害范围。
 - `node tools/check_full_port_arsenal.mjs` PASS；`node tools/acceptance_missile_target.cjs` 实际D移动、正常发射隐藏、R重试PASS。截图 `boss-missile/target-window.png`；完整证据 `artifacts/acceptance/missile-target/2026-09-29T23-50-41-195Z/`。
 - 合并前同步main后，node tools/acceptance.cjs PASS；证据 artifacts/acceptance/2026-09-29T23-51-39-843Z/。
+
+### 2026-09-29 锚链旋转预警用户通过
+用户确认上斩/下斩预警随瞄准角旋转，预警与判定一起旋转；正式视觉范围为1428半圆的渐进填充、固定边缘、末段白闪及左右镜像。独立接入 AnchorWarningPresentation，仅订阅 windup/release/end，不修改技能判定。机体和锚链完整演出仍待验收。正式镜头、M暂停和R重开证据见 `artifacts/vfx/anchor-warning-approved/`；AGENTS规则已由boss-core在5397a43同轮记录；本轮74组合几何、6个正式镜头/162个判定取样与真实D/M/R操作通过。
