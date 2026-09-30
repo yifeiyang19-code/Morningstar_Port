@@ -1,5 +1,7 @@
 # 浏览器自动验收
 
+清道夫真实推箱组合：`node tools/acceptance_scavenger_push.cjs`。脚本使用 boss-core 的 8003 端口，运行前关闭占用该端口的预览；从 Cargo / 东地下的正式区域入口开始，以 A/D、空格和双击方向键走到箱旁、上箱、推箱和脱离。仅定位并固定 Boss、隔离其他自动技能和指定单招，不改玩家/箱体坐标、生命、时钟或地图。检查地面电面随邻箱改变轮廓、箱顶电面随实际推箱平移、Dash 期间免伤、离开后无残留伤害、六秒到期和 R 清理，输出 PASS/FAIL、截图、状态与追踪到 `artifacts/acceptance/scavenger-push/<UTC时间>/`。未覆盖真实摧毁承载箱、全部斜坡/箱堆组合或自然全技能战斗；Cargo 上层货架先挡住落雷的箱顶不作为箱顶承载用例。
+
 管网超压专项：`node tools/check_full_port_steam_flow.mjs`、`node tools/check_full_port_overpressure.mjs` 检查真实空隙传播、伤害与互斥；`node tools/acceptance_overpressure.cjs` 用 A 撤离、D＋空格二段跳越过现有货箱，实测箱后先安全、可见漏流到达后才受伤，并检查暂停、消散及 R 清理。证据在 `artifacts/acceptance/boss-overpressure/<UTC时间>/`。采用 24 世界单位保守网格，格内碰到实体即封闭，过窄缝隙不模拟；不是流体仿真或全技能平衡验收。烟汽六帧和喷口分别复用已购 CraftPix Basement 的 `4 Animated objects/Smoke.png`、`3 Objects/1 Pipe/2.png`，未重画或缩放源文件。
 
 断层裁决专项：`node tools/check_full_port_bridge_cut.mjs`、`node tools/check_full_port_fracture.mjs` 检查桥段拆分和技能规则；`node tools/acceptance_fracture.cjs` 在显式桥段定位后用 A 撤离、D 走入真实断口并自然落地，核对 300 伤害上限、环境中断与 R 恢复。证据在 `artifacts/acceptance/boss-fracture/<UTC时间>/`。不增加保底平台；未覆盖全图所有破坏组合或自由战斗平衡。
