@@ -149,3 +149,8 @@
 ### 2026-09-30 锚链机体与锚链整段演出（用户已通过）
 - 已核对特效核心线程用户原文“机体+锚链整段验收 可以视为通过”。锁定boss-vfx当前AnchorPresentation的背后成形、抬锚、瞄准出手、终点锁定、链节末端碎散及850ms收势；规则同步AGENTS.md、design-spec.md与implementation-gaps.md。正式main独立接入仍待特效核心提交，未合入整条boss-vfx分支的其他草稿。
 - 既有实机证据在boss-vfx的artifacts/vfx/anchor-presentation/；货箱击飞火花/尘爆与落地冲击波/裂纹为新制作任务，不纳入此次通过。技能现有cargo-launch与endpoint接口已交接，endpoint为锚终点，实际货箱落地暂只有日志，待所需字段确认后接最小事件。
+
+### 2026-09-30 锚链演出正式接入
+用户明确通过机体与锚链整段；从boss-vfx拆出AnchorPresentation、已授权风压/描边和对应机体包独立接入main，不引入旧导弹草稿。正式预警继续使用已通过的单一订阅。直击冲击在main复用已有正式accent入口，避免依赖草稿BossVfx。随后核实素材线程最新用户指示：取消货箱火花尘爆及锚落地冲击/裂纹，仅保留实际货箱击飞；核心撤掉未提交的专属模块和加载，候选PNG保留归档，不再请求视觉验收。
+
+- 本次实机检查：1920×1080/0.48下左右上/平/下六组预警与出手终点；真实D移动、M冻结计时/机体帧/链节、R销毁旧对象；正式码头真实cargo-launch产生vx=850、vy=-420且货箱位移，complete后机体与风压无残留。证据：artifacts/vfx/anchor-mech-approved/checks.json和实际截图。描边仅支持262×123标准蓝箱，当前码头224高红黄箱没有对应原生描边，不拉伸替代。

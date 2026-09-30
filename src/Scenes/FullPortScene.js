@@ -1,3 +1,5 @@
+import AnchorPresentation from '../Systems/vfx/AnchorPresentation.js';
+import AnchorSkillEffects from '../Systems/vfx/AnchorSkillEffects.js';
 import MissileTargetWindow from '../Systems/vfx/MissileTargetWindow.js';
 import FullPortArena from '../Systems/full-port/FullPortArena.js';
 import FullPortArt from '../Systems/full-port/FullPortArt.js';
@@ -24,6 +26,8 @@ export default class FullPortScene extends Phaser.Scene {
    MissileTargetWindow.preload(this);
    AnchorGuardBreakVfx.preload(this);
    AnchorWarningPresentation.preload(this);
+   AnchorPresentation.preload(this);
+   AnchorSkillEffects.preload(this);
    ScavengerPresentation.preload(this);
    FullPortPlayerTurret.preload(this);
    FullPortArt.preload(this);
@@ -43,6 +47,7 @@ export default class FullPortScene extends Phaser.Scene {
    this.bossTraversal=new FullPortPursuit(this);this.encounter=new FullPortEncounter(this);
    this.anchorGuardBreakVfx=new AnchorGuardBreakVfx(this);
    this.anchorWarningPresentation=new AnchorWarningPresentation(this);
+   this.anchorPresentation=new AnchorPresentation(this,new AnchorSkillEffects(this));
    this.art=new FullPortArt(this,this.layout);this.player.setDepth(20);this.crateSprites=[];this.createCrates();this.facilities=new FullPortFacilities(this);
    this.ramps=new RampTraversal(this);
    this.hud=this.add.text(18,18,'',{fontFamily:'Microsoft YaHei,sans-serif',fontSize:'17px',color:'#d6e7ec',backgroundColor:'#0b2230e8',padding:{x:12,y:10}}).setScrollFactor(0).setDepth(8000);
