@@ -53,13 +53,16 @@ const report={scope:'Real FullPortMagnetic casts and events; fixture positioning
  await page.keyboard.down('a');try{await wait(()=>window.__g.scene.getScene('FullPortScene').player.body.center.x<3210);}finally{await page.keyboard.up('a');}
  await wait(()=>window.__realEvents.some(e=>e.type==='end'&&e.p.reason==='cancel'));const cancelled=await state();assert(!cancelled.field.active);assert.equal(cancelled.objects,0);assert.equal(cancelled.events.filter(e=>e.type==='fire').length,0);report.cancelled=cancelled;report.checks.push({name:'real A exits Cargo during gather and clears the field on core cancel'});
  await fresh({playerX:9000,feet:5760,bossX:7800,bossFeet:5980});await cast();
- await wait(()=>{const s=window.__g.scene.getScene('FullPortScene');return s.encounter.clock-s.encounter.pressure.magnetic.action.at>=250;});
- await page.locator('canvas').first().screenshot({path:path.join(out,'real-gather-field.png')});
  await page.evaluate(()=>{window.__oldMagnetic=window.__g.scene.getScene('FullPortScene').magneticPresentation;window.__retrySprite=window.__realField;});
  assert((await state()).field.active);await page.keyboard.down('r');try{await wait(()=>window.__oldMagnetic.dead,null,5000);}finally{await page.keyboard.up('r');}
  await wait(()=>{const s=window.__g.scene.getScene('FullPortScene');return s.ready&&s.inspection;},null,60000);
  const clean=await page.evaluate(()=>{const s=window.__g.scene.getScene('FullPortScene'),v=s.magneticPresentation;return{oldDead:window.__oldMagnetic.dead,oldObjects:window.__oldMagnetic.casts.size,oldSpriteActive:!!window.__retrySprite.active,newCasts:v.casts.size,newFields:v.effects.fields.size,listeners:[...v.handlers.keys()].map(k=>s.events.listenerCount(k)),core:s.encounter.pressure.magnetic.presentationState()};});
  report.clean=clean;assert(clean.oldDead&&!clean.oldSpriteActive);assert.equal(clean.oldObjects,0);assert.equal(clean.newCasts,0);assert.equal(clean.newFields,0);assert(clean.listeners.every(n=>n===1));assert.deepEqual(clean.core.crates,[]);assert.equal(clean.core.magnetized,null);report.checks.push({name:'actual R destroys an active real field and recreates ten unique subscriptions'});
+ // Capture separately so the image export cannot consume the active-field R window.
+ await fresh({playerX:9000,feet:5760,bossX:7800,bossFeet:5980});await cast();
+ await wait(()=>{const s=window.__g.scene.getScene('FullPortScene');return s.encounter.clock-s.encounter.pressure.magnetic.action.at>=250;});
+ const image=await page.evaluate(()=>new Promise(resolve=>window.__g.renderer.snapshot(img=>resolve(img.src))));
+ fs.writeFileSync(path.join(out,'real-gather-field.png'),Buffer.from(image.split(',')[1],'base64'));
  assert.deepEqual(report.errors,[]);report.status='PASS';console.log('PASS real magnetic VFX integration: '+report.checks.length+' checks, real gather/full volley/A/M/R, only approved field');
  }catch(e){report.failure=e.stack||String(e);if(page)try{await page.screenshot({path:path.join(out,'FAIL.png')});}catch{}throw e;
  }finally{fs.writeFileSync(path.join(out,'checks.json'),JSON.stringify(report,null,2));await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
