@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "packageId": "mech.blue.rail-tether",
+  "kind": "mech",
+  "status": "implemented-awaiting-review",
+  "sheets": [
+    {
+      "id": "blue-rail-tether-keys",
+      "file": "keyposes.png",
+      "frameWidth": 192,
+      "frameHeight": 192,
+      "columns": 3,
+      "rows": 1,
+      "frameCount": 3,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 6
+      },
+      "pivot": {
+        "x": 96,
+        "y": 128
+      },
+      "mirrorX": true,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "actor",
+      "stretch": "none",
+      "palette": "palettes/blue.png"
+    }
+  ],
+  "animations": [],
+  "frameData": {
+    "blue-rail-tether-keys": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 33,
+          "y": 47,
+          "width": 95,
+          "height": 69
+        },
+        "sockets": {
+          "palm-far": {
+            "x": 43.12046349873252,
+            "y": 65.35147069603468
+          },
+          "palm-near": {
+            "x": 117.74047868325,
+            "y": 59.08667932108119
+          },
+          "chest": {
+            "x": 79.61081457866456,
+            "y": 74.12153797590233
+          },
+          "muzzle": {
+            "x": 117.74047868325,
+            "y": 59.08667932108119
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 52,
+          "y": 48,
+          "width": 70,
+          "height": 67
+        },
+        "sockets": {
+          "palm-far": {
+            "x": 60.98761549090439,
+            "y": 76.339258034225
+          },
+          "palm-near": {
+            "x": 112.04453177919262,
+            "y": 68.39316800950797
+          },
+          "chest": {
+            "x": 80.58131235005645,
+            "y": 74.0109637219634
+          },
+          "muzzle": {
+            "x": 112.04453177919262,
+            "y": 68.39316800950797
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 46,
+          "y": 46,
+          "width": 76,
+          "height": 70
+        },
+        "sockets": {
+          "palm-far": {
+            "x": 54.706040675382496,
+            "y": 76.97060106896853
+          },
+          "palm-near": {
+            "x": 112.85833573412722,
+            "y": 59.758701666168506
+          },
+          "chest": {
+            "x": 74.92944763917984,
+            "y": 73.27259338968744
+          },
+          "muzzle": {
+            "x": 112.85833573412722,
+            "y": 59.758701666168506
+          }
+        },
+        "contacts": []
+      }
+    ]
+  },
+  "audio": [],
+  "sources": [
+    {
+      "files": [
+        "keyposes.png",
+        "gather.png",
+        "lock.png",
+        "fire.png"
+      ],
+      "classification": "modified",
+      "origin": "assets/images/boss/blue_idle.png frame 0; existing blue kit and anchor-sweep rig",
+      "license": "existing-project-asset",
+      "changes": "Original-pixel rigid articulation; Scale2x x3 RotSprite; chest shutters and palm armor translated; locked palette; no AI redraw"
+    }
+  ],
+  "approvals": [],
+  "review": {
+    "status": "key-poses-awaiting-user-confirmation",
+    "keyPoseIds": [
+      "gather",
+      "lock",
+      "fire"
+    ],
+    "cameraResolution": [
+      1920,
+      1080
+    ],
+    "combatZoom": 0.48,
+    "image": "source/keyposes-review.png",
+    "inbetweensProduced": false,
+    "fullMotionProduced": false
+  },
+  "handoff": {
+    "authorization": "已授权交给核心接入",
+    "authorizedBy": "用户2026-09-30任务指令",
+    "productionGate": "先确认三张关键姿势，通过后才制作中间帧、完整GIF和方向示例；当前仅关键姿势待确认",
+    "readyForFinalIntegration": false
+  },
+  "directionInterface": {
+    "status": "planned-after-key-pose-approval",
+    "localRangeDegrees": [
+      -90,
+      90
+    ],
+    "poseStepDegrees": 5,
+    "zero": "forward/right",
+    "positive": "down/clockwise",
+    "mirrorX": true,
+    "socket": "muzzle",
+    "socketAlias": "palm-near",
+    "coordinates": "source pixels from frame top-left; world = registration + mirrored (socket - pivot) * 25/6",
+    "bodyAimRotation": false,
+    "recoveryMs": 800,
+    "hoverThroughout": true
+  }
+}
