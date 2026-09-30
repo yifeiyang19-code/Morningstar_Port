@@ -254,6 +254,8 @@ for (const reason of ['complete', 'cancel', 'stunned']) {
     assert.equal(f.effects.fields.get(f.c.id)?.sprite?.active || false, false);
     assert.equal(f.record(a), ea); assert.equal(f.record(b), eb);
     assert(ea.wrap.active && eb.wrap.active);
+    assert.equal(f.sprites(DUST, true).length, 2); assert.equal(f.sprites(SPARK, true).length, 6);
+    f.at(1480); assert.equal(f.effects.departures.get(f.c.id)?.length || 0, 0); assert(ea.wrap.active && eb.wrap.active);
   });
 }
 
@@ -360,6 +362,22 @@ check('ended live shot record outlives Boss casting until its authoritative crat
   assert.equal(view.casts.get('live'), c); assert.equal(f.record(b, c), e); assert(e.wrap.active); assert.equal(c.ended, true);
   f.snapshot({}); f.s.events.emit('postupdate');
   assert.equal(view.casts.size, 0); assert.equal(f.effects.cargo.size, 0); assert.equal(f.effects.departures.size, 0); view.destroy();
+});
+
+check('a cancelled removed crate keeps only its independent ground burst until the delivered lifetime ends', f => {
+  const b = f.box(), view = new MagneticPresentation(f.s, f.effects), row = f.row(b, 'gather', 'live');
+  f.snapshot({ castId: 'live', stage: 'gather', crates: [row] });
+  f.s.events.emit('magnetic-gather', { castId: 'live', crates: [{ id: b.id, x: row.x, y: row.y }] });
+  f.s.events.emit('magnetic-end', { castId: 'live', reason: 'cancel' }); f.snapshot({});
+  f.s.encounter.clock = 1050; f.s.events.emit('postupdate');
+  assert.equal(view.casts.size, 1, 'A ground burst still owns its short-lived presentation context');
+  assert.equal(f.sprites(WRAP, true).length, 0); assert.equal(f.sprites(BODY, true).length, 0);
+  assert.equal(f.sprites(DUST, true).length, 1); assert.equal(f.sprites(SPARK, true).length, 3);
+  f.s.encounter.clock = 1240; f.s.events.emit('postupdate');
+  assert.equal(view.casts.size, 1); assert.equal(f.sprites(SPARK, true).length, 0); assert.equal(f.sprites(DUST, true).length, 1);
+  f.s.encounter.clock = 1480; f.s.events.emit('postupdate');
+  assert.equal(view.casts.size, 0); assert.equal(f.activeCargo().length, 0);
+  assert.equal(f.effects.cargo.size, 0); assert.equal(f.effects.departures.size, 0); view.destroy();
 });
 
 console.log('Magnetic cargo checks: ' + passed + ' passed, ' + failed.length + ' failed. Browser operation and visual approval remain separate.');
