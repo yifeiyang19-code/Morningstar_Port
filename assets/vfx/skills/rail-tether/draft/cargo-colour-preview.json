@@ -1,8 +1,8 @@
 {
   "date": "2026-09-30",
-  "status": "implemented-awaiting-review",
-  "authorizedForCoreIntegration": false,
-  "authorization": false,
+  "status": "user-approved",
+  "authorizedForCoreIntegration": true,
+  "authorization": "已授权交给核心接入",
   "camera": {
     "canvas": [
       1920,
@@ -11,7 +11,7 @@
     "zoom": 0.48,
     "offlinePreview": true
   },
-  "scope": "Colour adaptation blue/red/yellow, native size checks256/224/176; new cases await visual confirmation",
+  "scope": "Approved cargo colour/native-size adaptation: blue/red/yellow x256/224/176; nine reviewed cases",
   "source": "existing cargo-short-atlas pixels, source rectangle structure retained; approved wrap directly reused or uniformly resized offline; no new drawn lines/shapes",
   "cases": [
     {
@@ -29,7 +29,9 @@
         262,
         123
       ],
-      "status": "user-approved"
+      "status": "user-approved",
+      "approvalDate": "2026-09-30",
+      "authorizedForCoreIntegration": true
     },
     {
       "colour": "red",
@@ -46,7 +48,9 @@
         261,
         123
       ],
-      "status": "implemented-awaiting-review"
+      "status": "user-approved",
+      "approvalDate": "2026-09-30",
+      "authorizedForCoreIntegration": true
     },
     {
       "colour": "yellow",
@@ -63,7 +67,9 @@
         261,
         121
       ],
-      "status": "implemented-awaiting-review"
+      "status": "user-approved",
+      "approvalDate": "2026-09-30",
+      "authorizedForCoreIntegration": true
     },
     {
       "colour": "blue",
@@ -80,7 +86,9 @@
         229,
         108
       ],
-      "status": "implemented-awaiting-review"
+      "status": "user-approved",
+      "approvalDate": "2026-09-30",
+      "authorizedForCoreIntegration": true
     },
     {
       "colour": "red",
@@ -97,7 +105,9 @@
         228,
         108
       ],
-      "status": "implemented-awaiting-review"
+      "status": "user-approved",
+      "approvalDate": "2026-09-30",
+      "authorizedForCoreIntegration": true
     },
     {
       "colour": "yellow",
@@ -114,7 +124,9 @@
         228,
         106
       ],
-      "status": "implemented-awaiting-review"
+      "status": "user-approved",
+      "approvalDate": "2026-09-30",
+      "authorizedForCoreIntegration": true
     },
     {
       "colour": "blue",
@@ -131,7 +143,9 @@
         180,
         84
       ],
-      "status": "implemented-awaiting-review"
+      "status": "user-approved",
+      "approvalDate": "2026-09-30",
+      "authorizedForCoreIntegration": true
     },
     {
       "colour": "red",
@@ -148,7 +162,9 @@
         179,
         84
       ],
-      "status": "implemented-awaiting-review"
+      "status": "user-approved",
+      "approvalDate": "2026-09-30",
+      "authorizedForCoreIntegration": true
     },
     {
       "colour": "yellow",
@@ -165,7 +181,9 @@
         179,
         83
       ],
-      "status": "implemented-awaiting-review"
+      "status": "user-approved",
+      "approvalDate": "2026-09-30",
+      "authorizedForCoreIntegration": true
     }
   ],
   "assets": [
@@ -200,7 +218,10 @@
       "alphaMode": "blended",
       "classification": "direct",
       "origin": "approved magnetic-cargo-wrap.png",
-      "offlineUniformFactor": 1.0
+      "offlineUniformFactor": 1.0,
+      "approvedDraftFile": "magnetic-cargo-wrap.png",
+      "status": "user-approved",
+      "authorizedForCoreIntegration": true
     },
     {
       "id": "terrain-magnetic-body",
@@ -228,11 +249,14 @@
         585,
         275
       ],
-      "offlineUniformFactor": 0.44683636363636364
+      "offlineUniformFactor": 0.44683636363636364,
+      "approvedDraftFile": "terrain-magnetic-body.png",
+      "status": "user-approved",
+      "authorizedForCoreIntegration": true
     },
     {
       "id": "terrain-magnetic-body-red-256",
-      "file": "draft/terrain-magnetic-body-red-256.png",
+      "file": "terrain-magnetic-body-red-256.png",
       "frames": 1,
       "frameSize": [
         262,
@@ -256,11 +280,14 @@
         584,
         275
       ],
-      "offlineUniformFactor": 0.44683636363636364
+      "offlineUniformFactor": 0.44683636363636364,
+      "approvedDraftFile": "draft/terrain-magnetic-body-red-256.png",
+      "status": "user-approved",
+      "authorizedForCoreIntegration": true
     },
     {
       "id": "terrain-magnetic-body-yellow-256",
-      "file": "draft/terrain-magnetic-body-yellow-256.png",
+      "file": "terrain-magnetic-body-yellow-256.png",
       "frames": 1,
       "frameSize": [
         262,
@@ -284,11 +311,14 @@
         584,
         271
       ],
-      "offlineUniformFactor": 0.44683636363636364
+      "offlineUniformFactor": 0.44683636363636364,
+      "approvedDraftFile": "draft/terrain-magnetic-body-yellow-256.png",
+      "status": "user-approved",
+      "authorizedForCoreIntegration": true
     },
     {
       "id": "magnetic-cargo-wrap-224",
-      "file": "draft/magnetic-cargo-wrap-224.png",
+      "file": "magnetic-cargo-wrap-224.png",
       "frames": 8,
       "frameSize": [
         300,
@@ -317,11 +347,14 @@
       "alphaMode": "blended",
       "classification": "modified",
       "origin": "approved magnetic-cargo-wrap.png",
-      "offlineUniformFactor": 0.875
+      "offlineUniformFactor": 0.875,
+      "approvedDraftFile": "draft/magnetic-cargo-wrap-224.png",
+      "status": "user-approved",
+      "authorizedForCoreIntegration": true
     },
     {
       "id": "terrain-magnetic-body-blue-224",
-      "file": "draft/terrain-magnetic-body-blue-224.png",
+      "file": "terrain-magnetic-body-blue-224.png",
       "frames": 1,
       "frameSize": [
         229,
@@ -345,11 +378,14 @@
         585,
         275
       ],
-      "offlineUniformFactor": 0.39098181818181815
+      "offlineUniformFactor": 0.39098181818181815,
+      "approvedDraftFile": "draft/terrain-magnetic-body-blue-224.png",
+      "status": "user-approved",
+      "authorizedForCoreIntegration": true
     },
     {
       "id": "terrain-magnetic-body-red-224",
-      "file": "draft/terrain-magnetic-body-red-224.png",
+      "file": "terrain-magnetic-body-red-224.png",
       "frames": 1,
       "frameSize": [
         229,
@@ -373,11 +409,14 @@
         584,
         275
       ],
-      "offlineUniformFactor": 0.39098181818181815
+      "offlineUniformFactor": 0.39098181818181815,
+      "approvedDraftFile": "draft/terrain-magnetic-body-red-224.png",
+      "status": "user-approved",
+      "authorizedForCoreIntegration": true
     },
     {
       "id": "terrain-magnetic-body-yellow-224",
-      "file": "draft/terrain-magnetic-body-yellow-224.png",
+      "file": "terrain-magnetic-body-yellow-224.png",
       "frames": 1,
       "frameSize": [
         229,
@@ -401,11 +440,14 @@
         584,
         271
       ],
-      "offlineUniformFactor": 0.39098181818181815
+      "offlineUniformFactor": 0.39098181818181815,
+      "approvedDraftFile": "draft/terrain-magnetic-body-yellow-224.png",
+      "status": "user-approved",
+      "authorizedForCoreIntegration": true
     },
     {
       "id": "magnetic-cargo-wrap-176",
-      "file": "draft/magnetic-cargo-wrap-176.png",
+      "file": "magnetic-cargo-wrap-176.png",
       "frames": 8,
       "frameSize": [
         240,
@@ -434,11 +476,14 @@
       "alphaMode": "blended",
       "classification": "modified",
       "origin": "approved magnetic-cargo-wrap.png",
-      "offlineUniformFactor": 0.6875
+      "offlineUniformFactor": 0.6875,
+      "approvedDraftFile": "draft/magnetic-cargo-wrap-176.png",
+      "status": "user-approved",
+      "authorizedForCoreIntegration": true
     },
     {
       "id": "terrain-magnetic-body-blue-176",
-      "file": "draft/terrain-magnetic-body-blue-176.png",
+      "file": "terrain-magnetic-body-blue-176.png",
       "frames": 1,
       "frameSize": [
         180,
@@ -462,11 +507,14 @@
         585,
         275
       ],
-      "offlineUniformFactor": 0.3072
+      "offlineUniformFactor": 0.3072,
+      "approvedDraftFile": "draft/terrain-magnetic-body-blue-176.png",
+      "status": "user-approved",
+      "authorizedForCoreIntegration": true
     },
     {
       "id": "terrain-magnetic-body-red-176",
-      "file": "draft/terrain-magnetic-body-red-176.png",
+      "file": "terrain-magnetic-body-red-176.png",
       "frames": 1,
       "frameSize": [
         180,
@@ -490,11 +538,14 @@
         584,
         275
       ],
-      "offlineUniformFactor": 0.3072
+      "offlineUniformFactor": 0.3072,
+      "approvedDraftFile": "draft/terrain-magnetic-body-red-176.png",
+      "status": "user-approved",
+      "authorizedForCoreIntegration": true
     },
     {
       "id": "terrain-magnetic-body-yellow-176",
-      "file": "draft/terrain-magnetic-body-yellow-176.png",
+      "file": "terrain-magnetic-body-yellow-176.png",
       "frames": 1,
       "frameSize": [
         180,
@@ -518,7 +569,10 @@
         584,
         271
       ],
-      "offlineUniformFactor": 0.3072
+      "offlineUniformFactor": 0.3072,
+      "approvedDraftFile": "draft/terrain-magnetic-body-yellow-176.png",
+      "status": "user-approved",
+      "authorizedForCoreIntegration": true
     }
   ],
   "budget": {
@@ -532,8 +586,17 @@
     "note": "size/colour switches select one native sheet, not additional sprites"
   },
   "pending": [
-    "user review of new red/yellow and smaller size candidates",
-    "manifest/core support expansion only after approval",
-    "actual integrated layering and performance"
-  ]
+    "core integrated registration/layering and actual performance",
+    "unlisted cargo artworks or native sizes"
+  ],
+  "approval": {
+    "date": "2026-09-30",
+    "scope": "items2/6 cargo colour and native-size adaptation: blue/red/yellow artwork at world heights256/224/176, full-crate Boss-purple envelope and same-position terrain magnetic body; nine reviewed cases only",
+    "status": "user-approved",
+    "authorization": "已授权交给核心接入",
+    "source": "direct user reply: 视觉确认通过。允许打包交核心接入。",
+    "preview": "draft/cargo-colours.gif",
+    "additionalPreview": "draft/cargo-colours-terrain.gif"
+  },
+  "approvedManifest": "manifest.json"
 }

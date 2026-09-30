@@ -3,6 +3,9 @@ import json,hashlib,math
 from PIL import Image,ImageDraw
 import numpy as np
 R=Path(__file__).resolve().parents[1];D=R/'draft';S=R/'source';P=R/'palettes'
+if (D/'cargo-colour-preview.json').exists() and json.loads((D/'cargo-colour-preview.json').read_text(encoding='utf-8')).get('authorizedForCoreIntegration') is True:
+ print('Approved cargo colour/native-size visuals are locked; preserve PNGs and GIFs.')
+ raise SystemExit(0)
 locked={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in R.rglob('*') if p.suffix.lower() in ['.png','.gif'] or p.name in ['manifest.json','integration.json']}
 old=(R/'tools/build_priority_previews.py').read_text(encoding='utf-8');exec(old[:old.index('field=grid_source')]);exec(old[old.index('atlas=Image.open'):old.index('# 1:')])
 atlas=Image.open(S/'cargo-atlas.png').convert('RGBA');rects={'blue':(23,243,585,275),'red':(647,243,584,275),'yellow':(24,734,584,271)}
