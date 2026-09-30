@@ -3,6 +3,9 @@ import json,math,hashlib
 import numpy as np
 from PIL import Image,ImageDraw
 R=Path(__file__).resolve().parents[1];D=R/'draft';S=R/'source';P=R/'palettes'
+if (R/'magnetic-cargo-wrap.png').exists():
+ print('Approved full-box motion visuals are locked; preserve native PNGs and GIFs.')
+ raise SystemExit(0)
 locked=[R/'magnetic-field.png',R/'manifest.json',R/'integration.json',D/'magnetic-field.png',D/'magnetic-field.gif',D/'magnetic-field-quarter-speed.gif']
 protected={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in locked}
 old=(R/'tools/build_priority_previews.py').read_text(encoding='utf-8');exec(old[:old.index('field=grid_source')]);exec(old[old.index('atlas=Image.open'):old.index('# 1:')])

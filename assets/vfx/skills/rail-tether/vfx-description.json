@@ -91,17 +91,29 @@
       "authorization": "已授权交给核心接入",
       "source": "direct user reply 通过 in skill VFX materials thread",
       "preview": "draft/magnetic-field.gif"
+    },
+    {
+      "date": "2026-09-30",
+      "scope": "items2/6: full-box Boss-purple envelope shape/colour/native scale and terrain-crossing visual; envelope retained through gather/orbit/launch until actual crate terminal. Flight speed and sequential launch feel explicitly NOT approved; skill core must revise.",
+      "status": "user-approved",
+      "authorization": "已授权交给核心接入",
+      "source": "direct user reply 特效通过 and instruction to notify skill agent",
+      "preview": "draft/gather-trail.gif?wrap=full-orbit"
     }
   ],
   "approvedIntegrationScope": [
-    "magnetic-field"
+    "magnetic-field",
+    "magnetic-cargo-wrap",
+    "terrain-magnetic-body",
+    "departure-dust",
+    "departure-sparks"
   ],
   "approvedManifest": "manifest.json",
   "motionPreviews": {
     "date": "2026-09-30",
-    "status": "implemented-awaiting-review",
+    "status": "user-approved",
     "previewSpec": "draft/motion-preview.json",
-    "authorizedForCoreIntegration": false,
+    "authorizedForCoreIntegration": true,
     "scope": [
       2,
       6
@@ -111,6 +123,17 @@
       "2026-09-30: previous items2/6 rejected; purple magnetic light wraps the entire box moving toward Boss",
       "2026-09-30: after gathering, crates orbit with Boss as the center",
       "2026-09-30: envelope stays until each launched crate reaches its terminal point"
-    ]
+    ],
+    "approvalDate": "2026-09-30",
+    "motionSpeedApproved": false
+  },
+  "motionRequirements": {
+    "date": "2026-09-30",
+    "status": "approved-to-implement",
+    "owner": "skill agent",
+    "sequentialLaunch": "individual crates are fired one by one with clear launch moments",
+    "speed": "immediate high launch velocity and faster overall flight; avoid a slow startup ramp",
+    "numbers": "no user-approved velocity or interval values inferred from offline preview",
+    "approvalException": "art is approved; currently slow launch feel is not approved"
   }
 }

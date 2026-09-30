@@ -1,8 +1,8 @@
 {
   "date": "2026-09-30",
-  "status": "implemented-awaiting-review",
-  "authorization": false,
-  "authorizedForCoreIntegration": false,
+  "status": "user-approved",
+  "authorization": "已授权交给核心接入",
+  "authorizedForCoreIntegration": true,
   "items": [
     2,
     6
@@ -181,8 +181,17 @@
     "Layer dust below danger lock line and full crate wrap; keep warning clear"
   ],
   "pending": [
-    "user visual approval of revised items2/6",
-    "full manifest packaging after approval",
-    "core terminal event, pause/cancel/layering and performance"
-  ]
+    "skill core sequential high-initial-speed/high-speed launch revision",
+    "core terminal event/pause/cancel/layering/performance",
+    "other crate size tiers"
+  ],
+  "approval": {
+    "date": "2026-09-30",
+    "scope": "items2/6: full-box Boss-purple envelope shape/colour/native scale and terrain-crossing visual; envelope retained through gather/orbit/launch until actual crate terminal. Flight speed and sequential launch feel explicitly NOT approved; skill core must revise.",
+    "status": "user-approved",
+    "authorization": "已授权交给核心接入",
+    "source": "direct user reply 特效通过 and instruction to notify skill agent",
+    "preview": "draft/gather-trail.gif?wrap=full-orbit"
+  },
+  "approvedManifest": "manifest.json"
 }
