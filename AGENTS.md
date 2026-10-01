@@ -23,6 +23,8 @@
 - **默认不产出**设计稿 v1/v2/v3、HTML 预览页、录像、imagegen 提示词记录、审阅报告、验收报告文档。只有用户要求时才做。验收要求的截图照常交付，放在汇报里即可。
 - （2026-10-01 确认：区域并行施工）map-art 负责 west / underWest / cargo 及全部跨区接口（8002）；map-dock 负责 dock（8007）；map-east 负责 defense / east / underEast（8008）；map-bridge 负责 bridge（端口由用户指定）。只改各自区域模块，公共常量与汇总入口只读，须用户确认后由 map-art 修改。新环境素材放 `assets/images/regions/<id>/`，旧目录兼容保留；边界约定见 `docs/map-rework/region-boundaries.md`。
 
+- （2026-10-01 确认：Git LFS）新的音频、视频、GIF和源文件自动走LFS，提交前检查 `git lfs ls-files`；单个文件超过50 MB先告诉用户。只转换当前及后续匹配文件，不改写历史、不强制推送；运行时小PNG保留普通Git。
+
 ### 0.2 每轮汇报格式（保持简短）
 ```
 改了什么：（3–6 条）
