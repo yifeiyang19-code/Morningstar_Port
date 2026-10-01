@@ -1,3 +1,7 @@
+import AudioReviewPanel from '../Systems/audio/AudioReviewPanel.js';
+import AudioCueManager from '../Managers/AudioCueManager.js';
+import SkillAudioAdapter from '../Systems/audio/SkillAudioAdapter.js';
+import PortAudioDirector from '../Systems/audio/PortAudioDirector.js';
 import MagneticEffects from '../Systems/vfx/MagneticEffects.js';
 import MagneticPresentation from '../Systems/vfx/MagneticPresentation.js';
 import AnchorPresentation from '../Systems/vfx/AnchorPresentation.js';
@@ -43,6 +47,7 @@ export default class FullPortScene extends Phaser.Scene {
  }
  create(){
    this.ready=false;this.gameOver=false;this.controlsLocked=false;this.overviewOpen=false;this.inspection=true;this.facilities=null;this.stableMovementBody=true;this.playerLiftInvulnerable=false;this.tweens.resumeAll();this.physics.world.gravity.y=900;
+   this.audioCues=new AudioCueManager(this).start();this.sfx=this.audioCues;this.skillAudio=new SkillAudioAdapter(this).start();this.audioDirector=new PortAudioDirector(this);
    this.arena=new FullPortArena(this).build();this.layout=this.arena.data;
    this.playerController=new PlayerController(this);this.player=this.playerController.create();this.playerController.blessingTreeAbility.destroy();this.playerController.blessingTreeAbility=null;
    BossScene.prototype.createBoss.call(this);this.boss.setScale(25/6).clearTint();this.bossMetadata=this.boss.getData('spriteMetadata');this.bossMetadata.options.applyHitbox=false;this.bossMetadata.options.applyRegistration=false;
@@ -58,14 +63,14 @@ export default class FullPortScene extends Phaser.Scene {
    if(this.art.reviewGrey)for(const o of this.children.list)if(o.type==='Text'||o.texture?.key?.startsWith('port-part-')||o.texture?.key?.startsWith('lift-'))o.setVisible(false);
    this.hud=this.add.text(18,18,'',{fontFamily:'Microsoft YaHei,sans-serif',fontSize:'17px',color:'#d6e7ec',backgroundColor:'#0b2230e8',padding:{x:12,y:10}}).setScrollFactor(0).setDepth(8000);
    this.cameras.main.removeBounds().setZoom(COMBAT_ZOOM).startFollow(this.player.body.center,false,1,1);this.cameras.main.shake=()=>this.cameras.main;
-   this.art.makeOverview(true);this.createOverview();this.createPanel();
+   this.art.makeOverview(true);this.createOverview();this.createPanel();if(new URLSearchParams(location.search).get('audioReview')==='1')this.audioReview=new AudioReviewPanel(this);
    this.walkReview=new FullPortWalkReview(this);
    this.scavengerPresentation=new ScavengerPresentation(this);
    this.input.keyboard.on('keydown-M',()=>this.toggleOverview());this.input.keyboard.on('keydown-R',()=>{if(!this.exporting)this.scene.restart();});
    this.input.keyboard.on('keydown-ESC',()=>{if(!this.exporting)this.overviewOpen?this.toggleOverview():this.scene.start('MenuScene');});
    const uiRoots=[this.hud,this.overview,this.miniMap,this.miniMarker,this.encounter.banner,this.encounter.energyView.root];this.uiCamera=this.cameras.add(0,0,this.scale.width,this.scale.height);this.cameras.main.ignore(uiRoots);const seen=new WeakSet();
    this.routeCameras=()=>{for(const o of this.children.list){if(seen.has(o))continue;seen.add(o);if(!uiRoots.includes(o))this.uiCamera.ignore(o);}};this.routeCameras();this.events.on('postupdate',this.routeCameras);
-   this.events.once('shutdown',()=>{this.panel?.remove();this.events.off('postupdate',this.routeCameras);});
+   this.events.once('shutdown',()=>{this.skillAudio?.destroy();this.audioCues?.stop();this.panel?.remove();this.events.off('postupdate',this.routeCameras);});
    this.ready=true;this.art.update(0);this.gotoRegion(new URLSearchParams(location.search).get('area')||'west');
  }
  place(actor,x,feet){
@@ -94,7 +99,7 @@ export default class FullPortScene extends Phaser.Scene {
    this.miniMap=this.add.image(mini.x,mini.y,this.art.overviewTexture).setOrigin(0).setDisplaySize(mini.width,mini.height).setScrollFactor(0).setDepth(8100).setAlpha(.85);
    this.miniMarker=this.add.graphics().setScrollFactor(0).setDepth(8101);
  }
- toggleOverview(){if(this.exporting)return;this.overviewOpen=!this.overviewOpen;this.overview.visible=this.overviewOpen;this.miniMap.visible=this.miniMarker.visible=!this.overviewOpen;if(this.overviewOpen){this.physics.world.pause();this.tweens.pauseAll();this.boss.anims.pause();const p=this.player.body.center,m=this.screenLayout.overview;this.overviewMarker.setPosition(m.x+p.x/WORLD.width*m.width,m.y+p.y/WORLD.height*m.height);}else{this.physics.world.resume();this.tweens.resumeAll();this.boss.anims.resume();}}
+ toggleOverview(){if(this.exporting)return;this.overviewOpen=!this.overviewOpen;this.overview.visible=this.overviewOpen;this.audioSystem?.setPaused(this.overviewOpen);this.miniMap.visible=this.miniMarker.visible=!this.overviewOpen;if(this.overviewOpen){this.physics.world.pause();this.tweens.pauseAll();this.boss.anims.pause();const p=this.player.body.center,m=this.screenLayout.overview;this.overviewMarker.setPosition(m.x+p.x/WORLD.width*m.width,m.y+p.y/WORLD.height*m.height);}else{this.physics.world.resume();this.tweens.resumeAll();this.boss.anims.resume();}}
  gotoRegion(id){const r=REGIONS.find(r=>r.id===id)||REGIONS[0];if(!this.inspection)return;if(this.overviewOpen)this.toggleOverview();this.clearHeldKeys();this.playerController.directionalDash.interrupt();this.playerController.blinkAbility.interrupt();this.playerController.movement.stopClimbing?.(true);this.player.body.allowGravity=true;this.onStair=false;this.place(this.player,...r.entry);this.art.nextChunks=0;this.currentArea=r.name;}
  clearHeldKeys(){for(const key of ['A','D','W','S','E']){const k=this.input.keyboard.addKey(key);k.isDown=false;k.isUp=true;}this.panel?.querySelectorAll('[aria-pressed]').forEach(b=>{b.setAttribute('aria-pressed','false');b.textContent=b.textContent.replace(/^停止/,'');});if(this.facilities)this.facilities.qte=null;this.controlsLocked=false;}
  createPanel(){

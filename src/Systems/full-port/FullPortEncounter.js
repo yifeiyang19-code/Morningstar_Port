@@ -24,7 +24,7 @@ export default class FullPortEncounter {
  }
  log(kind,data={}){const row={at:Math.round(this.clock),kind,...data};if(this.traceCombat)row.view={inside:!!(this.scene.player?.body&&this.scene.boss?.body&&this.scene.cameras?.main&&this.scene.canBossAttack()),zoom:this.scene.cameras?.main?.zoom??null,canvas:[this.scene.scale?.width??0,this.scene.scale?.height??0]};this.logs.push(row);if(this.logs.length>3000)this.logs.shift();this.audit.push(row);if(this.audit.length>3000)this.audit.shift();if(this.combatOutput)this.combatOutput.textContent=this.audit.slice(-80).map(r=>JSON.stringify(r)).join('\n');}
  say(message){this.message=message;this.messageUntil=this.clock+5500;}
- sound(key){if(this.scene.cache.audio.exists(key))this.scene.sound.play(key,{volume:.25});}
+ sound(key){if(this.scene.skillAudio?.suppressDirect(key,{encounter:this}))return null;return this.scene.audioSystem?.playKey(key,{volume:.65,position:/^player_|^tree_/.test(key)?this.scene.player.body.center:this.scene.boss.body.center});}
  canBossAttack(){const b=this.scene.boss.body;return this.energy.canAttack&&!this.scene.inspection&&!this.scene.bossTraversal.phasing&&!this.scene.bossTraversal.blocked(b.center.x,b.center.y)&&this.scene.canBossAttack();}
  nearby(o,r=160){const p=this.scene.player.body;return Math.hypot(p.center.x-(o.x+(o.width??o.w??64)/2),p.bottom-(o.y+(o.height??o.h??0)))<r;}
  interaction(){return this.scene.facilities?.interaction();}
@@ -113,7 +113,11 @@ export default class FullPortEncounter {
    this.pressure.overpressure.tick(delta);
    if(this.result)return;
    if(this.scene.inspection){this.scene.boss.setVelocity(0,0);this.scene.bossTraversal.cue.setText('巡览 · Boss 待机');}
-   else if(this.clock<this.stunUntil)this.scene.boss.setVelocity(0,0);
+   else if(this.clock<this.stunUntil){
+     // Released phantoms are independent of their stunned caster; no new slash can start.
+     if(this.pressure.arsenal.action?.kind==='slaughter'&&this.pressure.arsenal.action.viewStopped)this.pressure.arsenal.update(delta);
+     this.scene.boss.setVelocity(0,0);
+   }
    else if(this.pressure.skills.action||this.pressure.support.action||this.pressure.support.bombs.length||this.pressure.support.bullets.length||this.pressure.prediction.action||this.pressure.prediction.projectile||this.pressure.barrier.action||this.pressure.magnetic.action||this.pressure.shaftJet.action||this.pressure.anchorSweep.action||this.pressure.anchorSweep.hasDangerousFlights()||this.pressure.airspace.action||this.pressure.fracture.action||this.pressure.overpressure.action)this.pressure.update(delta);
    else if(!this.scene.facilities?.updateBoss(delta)&&!this.pressure.update(delta))this.scene.bossTraversal.update(delta);
    CargoEncounter.prototype.presentPlayerAction.call(this);CargoEncounter.prototype.drawParryFeedback.call(this);

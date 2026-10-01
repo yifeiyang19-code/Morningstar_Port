@@ -7,5 +7,7 @@ export function buildBridge(ctx){
    const r=deck('Broken bridge main',x,y,end-x,80);r.breakable=true;
    d.art.push({id:nextId(),kind:'trussRun',x,y:y+86,w:end-x,h:210,layer:8});
  }
- for(const [x,y,w] of [[4640,880,1580],[13500,1392,1260],[14590,1136,1280],[16400,1040,1900],[20700,512,1900],[24900,512,1900]])deck('Bridge recovery catwalk',x,y,w,40);
+ // 2026-10-01: Cargo gap recovery platform removed by user; retain later object IDs.
+ nextId();
+ for(const [x,y,w] of [[13500,1392,1260],[14590,1136,1280],[16400,1040,1900],[20700,512,1900],[24900,512,1900]])deck('Bridge recovery catwalk',x,y,w,40);
 }
