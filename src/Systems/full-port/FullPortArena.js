@@ -2,9 +2,10 @@ import ArenaBuilder from '../ArenaBuilder.js';
 import {buildFullPort,WORLD} from './FullPortLayout.js';
 
 export default class FullPortArena extends ArenaBuilder {
- constructor(s){super(s);this.data=buildFullPort();this.bindings=new Map();}
+ constructor(s){super(s);this.data=buildFullPort();this.bindings=new Map();this.rectBindings=new Map();}
  createTiledMapOrAdapter(){
-   this.solidRects=this.data.solids.map(r=>[r.x,r.y,r.w,r.h]);this.platformRects=this.data.platforms.filter(r=>!r.requiresB).map(r=>[r.x,r.y,r.w,r.h]);this.allRects=[...this.solidRects,...this.platformRects];
+   const row=r=>{const a=[r.x,r.y,r.w,r.h];this.rectBindings.set(r.id,a);return a;};
+   this.solidRects=this.data.solids.map(row);this.platformRects=this.data.platforms.filter(r=>!r.requiresB).map(row);this.allRects=[...this.solidRects,...this.platformRects];
    return {widthInPixels:WORLD.width,heightInPixels:WORLD.height,tileWidth:32,tileHeight:32,width:1024,height:256,getObjectLayer:()=>({objects:[]})};
  }
  createParallaxBackground(){}
@@ -17,16 +18,24 @@ export default class FullPortArena extends ArenaBuilder {
      const obj=this.createStaticRect(r.name,r.x,r.y,r.w,r.h,group,{kind:oneWay?'platform':'solid',oneWay});this.bindings.set(r.id,obj);
    }
  }
- open(r){const obj=this.bindings.get(r.id);if(obj)obj.destroy();this.bindings.delete(r.id);this.solidRects=this.solidRects.filter(a=>!(a[0]===r.x&&a[1]===r.y&&a[2]===r.w&&a[3]===r.h));this.data.art=this.data.art.filter(o=>o.id!==r.id);this.scene.art?.invalidate();this.sync();}
+ open(r){
+   const obj=this.bindings.get(r.id);if(obj)obj.destroy();this.bindings.delete(r.id);
+   const row=this.rectBindings.get(r.id);this.rectBindings.delete(r.id);
+   // Remove the same surface from physics, art and navigation. Identity preserves
+   // a lift or temporary skill surface even if its bounds happen to coincide.
+   this.solidRects=this.solidRects.filter(a=>a!==row);this.platformRects=this.platformRects.filter(a=>a!==row);
+   this.data.art=this.data.art.filter(o=>o.id!==r.id&&!(r.breakable&&o.kind==='trussRun'&&o.x===r.x&&o.y===r.y+86));
+   this.scene.art?.invalidate();this.sync();
+ }
  unlockReturn(){
    if(this.scene.encounter?.energy?.routeInteractionsLocked)return;
    if(this.scene.facilities)this.scene.facilities.returnUnlocked=true;
    this.open(this.data.gate);
-   for(const r of this.data.platforms.filter(r=>r.requiresB))if(!this.bindings.has(r.id)){this.platformRects.push([r.x,r.y,r.w,r.h]);this.bindings.set(r.id,this.createStaticRect(r.name,r.x,r.y,r.w,r.h,this.scene.platformBodies,{kind:'platform',oneWay:true}));}
+   for(const r of this.data.platforms.filter(r=>r.requiresB))if(!this.bindings.has(r.id)){const row=[r.x,r.y,r.w,r.h];this.platformRects.push(row);this.rectBindings.set(r.id,row);this.bindings.set(r.id,this.createStaticRect(r.name,r.x,r.y,r.w,r.h,this.scene.platformBodies,{kind:'platform',oneWay:true}));}
    this.sync();
  }
  sync(){this.allRects=[...this.solidRects,...this.platformRects];}
- setGateOpen(r,open){const obj=this.bindings.get(r.id);if(!obj||obj.body.enable===!open)return;obj.body.enable=!open;this.solidRects=this.solidRects.filter(a=>!(a[0]===r.x&&a[1]===r.y&&a[2]===r.w&&a[3]===r.h));if(!open)this.solidRects.push([r.x,r.y,r.w,r.h]);this.sync();}
+ setGateOpen(r,open){const obj=this.bindings.get(r.id);if(!obj||obj.body.enable===!open)return;obj.body.enable=!open;const row=this.rectBindings.get(r.id);this.solidRects=this.solidRects.filter(a=>a!==row);if(!open&&row)this.solidRects.push(row);this.sync();}
  processOneWayPlatform(actor,platform){
    if(actor===this.scene.boss)return false;
    return super.processOneWayPlatform(actor,platform);

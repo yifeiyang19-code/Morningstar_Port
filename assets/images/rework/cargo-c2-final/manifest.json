@@ -1,0 +1,76 @@
+{
+  "status": "已实现待验收",
+  "approval": "2026-09-29 C2 concept and lower-left rework",
+  "pixelScale": "25/12",
+  "scope": [
+    9100,
+    2280,
+    4000,
+    2250
+  ],
+  "newModules": [
+    {
+      "name": "gantry-beam",
+      "pixels": [
+        703,
+        54
+      ],
+      "source": "../cargo-c1-final/gantry-beam.png",
+      "method": "uniform downsize then shorten dedicated centre web, preserving end plates",
+      "states": [
+        "intact"
+      ]
+    },
+    {
+      "name": "hoist",
+      "pixels": [
+        150,
+        69
+      ],
+      "source": "../cargo-c1-final/hoist.png",
+      "method": "uniform pixel downsize",
+      "states": [
+        "intact"
+      ]
+    }
+  ],
+  "reuse": {
+    "cargo-c1-final": [
+      "post",
+      "spreader",
+      "jaw-left",
+      "jaw-right",
+      "rope",
+      "load",
+      "wall"
+    ],
+    "cargo-lower-final": [
+      "crate-blue",
+      "crate-red",
+      "crate-yellow",
+      "crate-damaged",
+      "lamp",
+      "halo"
+    ]
+  },
+  "movingParts": [
+    "spreader",
+    "jaw-left",
+    "jaw-right",
+    "rope",
+    "load"
+  ],
+  "states": {
+    "clamp": [
+      "closed",
+      "opening",
+      "open with separate hinges"
+    ],
+    "load": [
+      "suspended",
+      "falling",
+      "landed"
+    ],
+    "damage": "Existing crate damage sprite; no new crane destruction mechanic"
+  }
+}

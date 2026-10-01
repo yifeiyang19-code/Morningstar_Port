@@ -1,0 +1,29 @@
+{
+  "300": {
+    "width": 144,
+    "height": 90,
+    "left": 15,
+    "right": 128,
+    "top": 13,
+    "floor": 82,
+    "leafWidth": 58
+  },
+  "440": {
+    "width": 211,
+    "height": 132,
+    "left": 22,
+    "right": 188,
+    "top": 20,
+    "floor": 120,
+    "leafWidth": 84
+  },
+  "480": {
+    "width": 230,
+    "height": 144,
+    "left": 24,
+    "right": 205,
+    "top": 21,
+    "floor": 131,
+    "leafWidth": 92
+  }
+}

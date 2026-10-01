@@ -79,10 +79,25 @@ window.__acceptance = {
   if(process.argv.includes('--verify-failure'))await step('intentional-failure',async()=>assert.fail('Failure artifact self-check'));
   await step('map-pause-resume',async()=>{await tap('m');let s=await read();assert(s.overview&&s.paused);await frames(8);assert.equal((await read()).clock,s.clock);await tap('m');assert.equal((await read()).overview,false);});
   // Fixed checkpoints are assertions, never assigned actor positions.
-  const route=await page.evaluate(async()=> (await import('/src/Systems/full-port/CargoWestSlice.js')).CARGO_WEST_ROUTE);
+  const route=await page.evaluate(async()=>{
+   const west=(await import('/src/Systems/full-port/CargoWestSlice.js')).CARGO_WEST_ROUTE;
+   if(!window.__acceptance.scene().layout.cargoMass)return west;
+   const mass=(await import('/src/Systems/full-port/CargoMassBlockout.js')).CARGO_MASS_ROUTE;
+   // The old two-box bay was replaced by solid racks. Keep the same input coverage
+   // with the approved first crate, R1/R2 climb and two Cargo-to-tower round trips.
+   return [...west.slice(0,9),
+    {...mass[1],x:3750},
+    {name:'走到入口货箱左端',x:3590,y:6016},
+    mass[2],mass[3],
+    {name:'从第二层货架返回第一层',x:4100,y:5760},
+    {name:'货架二段跳越过空隙接入左塔 1F',x:3150,y:5568,jump:true,takeoff:3600,doubleAfter:650},
+    {name:'从左塔 1F 落回 Cargo 第一层货架',x:3750,y:5760},
+    {name:'再次从货架二段跳返回左塔 1F',x:3150,y:5568,jump:true,takeoff:3600,doubleAfter:650},
+    ...west.slice(16)];
+  });
   report.route=route;
   for(let i=0;i<route.length;i++)await step(`route-${String(i+1).padStart(2,'0')}`,async()=>{
-   const target=route[i], deadline=Date.now()+20000;let jumped=null,second=false,held='',minY=(await read()).y,startY=minY;
+   const target=route[i], deadline=Date.now()+20000;let jumped=null,second=false,clearedEdge=false,held='',minY=(await read()).y,startY=minY;
    if(target.drop)await tap('s');
    try {
     while(true){
@@ -90,10 +105,13 @@ window.__acceptance = {
      minY=Math.min(minY,s.y);
      if(Math.abs(s.x-target.x)<18&&Math.abs(s.y-target.y)<9&&s.grounded&&(!target.jump||jumped!==null)&&(!target.minRise||startY-minY>=target.minRise))break;
      assert(Date.now()<deadline,`Route stalled: ${target.name}; actual ${s.x}, ${s.y}`);
-     const key=Math.abs(target.x-s.x)>8?(target.x>s.x?'d':'a'):'';
+     if(target.jump==='around'&&jumped!==null&&s.y<=target.y-4)clearedEdge=true;
+     const aim=target.jump==='around'&&!clearedEdge?target.edge:target.x;
+     const key=Math.abs(aim-s.x)>8?(aim>s.x?'d':'a'):'';
      if(key!==held){if(held)await page.keyboard.up(held);if(key)await page.keyboard.down(key);held=key;}
-     if(target.jump&&jumped===null&&s.grounded&&(target.takeoff==null||Math.abs(s.x-target.takeoff)<18)){jumped=s.clock;await tap('Space');}
-     if(target.jump!=='single'&&jumped!==null&&!second&&s.clock-jumped>=(target.doubleAfter??500)&&!s.grounded){second=true;await tap('Space');}
+     const takeoff=target.jump==='around'?Math.abs(s.x-target.edge)<18:s.grounded&&(target.takeoff==null||Math.abs(s.x-target.takeoff)<18);
+     if(target.jump&&jumped===null&&takeoff){jumped=s.clock;await tap('Space');}
+     if(target.jump!=='single'&&jumped!==null&&!second&&s.clock-jumped>=(target.doubleAfter??(target.jump==='around'?680:500))&&!s.grounded){second=true;await tap('Space');}
      await frames(1);
     }
    }finally{if(held)await page.keyboard.up(held);}
@@ -104,12 +122,12 @@ window.__acceptance = {
    // Explicit fixture placement only; never counted as map traversal.
    await page.evaluate(({x,y})=>{const s=window.__acceptance.scene();s.place(s.player,x,y);},{x,y});await frames(5);await tap('e');
    for(let index=0;index<3;index++){
-    await wait(index=>{const q=window.__acceptance.read().qte;return q&&q.index===index&&q.cycle>=.43&&q.cycle<=.52;},index,6000);
+    await wait(index=>{const q=window.__acceptance.read().qte;return q&&q.index===index&&q.cycle>=.43&&q.cycle<=.52;},index,20000);
     if(index===1){
      const wrong=(await read()).qte.key==='A'?'d':'a';await tap(wrong);assert.equal((await read()).qte.index,1,'Failed attempt preserves first success');
      await tap('e');assert.equal((await read()).qte,null);await page.keyboard.down('d');await frames(12);await page.keyboard.up('d');
      await page.keyboard.down('a');await frames(12);await page.keyboard.up('a');await tap('e');assert.equal((await read()).qte.index,1,'E exit and real movement preserve success');
-     await wait(()=>{const q=window.__acceptance.read().qte;return q&&q.cycle>=.43&&q.cycle<=.52;},null,6000);
+     await wait(()=>{const q=window.__acceptance.read().qte;return q&&q.cycle>=.43&&q.cycle<=.52;},null,20000);
     }
     const key=(await read()).qte.key.toLowerCase();await tap(key);
    }

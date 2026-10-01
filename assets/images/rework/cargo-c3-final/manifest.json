@@ -1,0 +1,154 @@
+{
+  "status": "用户已通过",
+  "approval": "2026-09-30 用户通过 C3 主桅节点本屏实机；仅当前主梁、主桅上段、远景与四处结构删除，不含整座C3或新互动",
+  "pixelScale": "25/12",
+  "scope": [
+    9000,
+    240,
+    4000,
+    2250
+  ],
+  "palette": "assets/palettes/cargo-concept.png",
+  "sourceSha256": "d00836a119d2a18afdce196ed4c6294317f78872c9cb2858217e352815bbc6ad",
+  "modules": [
+    {
+      "name": "shore-beam",
+      "path": "shore-beam.png",
+      "pixels": [
+        2053,
+        115
+      ],
+      "anchor": [
+        7750,
+        640
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "depth": -52,
+      "worldSize": [
+        4277.083333333334,
+        239.58333333333334
+      ],
+      "sourceCrop": [
+        0,
+        192,
+        1453,
+        115
+      ],
+      "source": "docs/map-rework/cargo-whole/c3-concept/Cargo-C3-clean-concept.png",
+      "method": "Unscaled approved crop; 600px unseen left extension from its own 466px web; edge-connected sky removed; palette quantized",
+      "states": [
+        "intact"
+      ],
+      "alpha": {
+        "opaquePixels": 235394,
+        "transparentPixels": 701
+      },
+      "paletteValid": true
+    },
+    {
+      "name": "mast-upper",
+      "path": "mast-upper.png",
+      "pixels": [
+        61,
+        773
+      ],
+      "anchor": [
+        11900,
+        879.5833333333334
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "depth": -53,
+      "worldSize": [
+        127.08333333333334,
+        1610.4166666666667
+      ],
+      "sourceCrop": [
+        1392,
+        307,
+        61,
+        773
+      ],
+      "source": "docs/map-rework/cargo-whole/c3-concept/Cargo-C3-clean-concept.png",
+      "method": "Unscaled approved mast upper section only; edge-connected sky removed; palette quantized",
+      "states": [
+        "intact"
+      ],
+      "alpha": {
+        "opaquePixels": 47143,
+        "transparentPixels": 10
+      },
+      "paletteValid": true
+    },
+    {
+      "name": "warehouse",
+      "path": "warehouse.png",
+      "pixels": [
+        412,
+        371
+      ],
+      "anchor": [
+        10406.25,
+        1500.4166666666667
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "depth": -90,
+      "worldSize": [
+        858.3333333333334,
+        772.9166666666667
+      ],
+      "sourceCrop": [
+        675,
+        605,
+        412,
+        371
+      ],
+      "source": "docs/map-rework/cargo-whole/c3-concept/Cargo-C3-clean-concept.png",
+      "method": "Bounded distant warehouse crop; top 70px sky-distance tolerance 4 removes source noise matte; lower pixels tolerance 3 retains roof/mast/lamps; no C1/C2 structure; palette quantized",
+      "states": [
+        "intact"
+      ],
+      "alpha": {
+        "opaquePixels": 108871,
+        "transparentPixels": 43981
+      },
+      "paletteValid": true
+    }
+  ],
+  "geometry": {
+    "boom": [
+      7750,
+      640,
+      4278,
+      240
+    ],
+    "mast": [
+      11900,
+      640,
+      128,
+      5632
+    ]
+  },
+  "checks": {
+    "visibleBeamMatchesQuantizedConcept": true,
+    "allRgbFromCargoPalette": true,
+    "binaryAlphaPreserved": true,
+    "runtimeScale": "25/12",
+    "newCollision": false,
+    "newInteractiveParts": false,
+    "newMovingParts": false
+  },
+  "incomplete": [
+    "横臂未见的左端只以已通过梁中段延长，专属左端结构未制作。",
+    "桅杆 y2490 以下不在本屏范围，暂保留后续任务。",
+    "只有 intact 状态；不新增吊箱、破坏状态或互动。"
+  ]
+}
