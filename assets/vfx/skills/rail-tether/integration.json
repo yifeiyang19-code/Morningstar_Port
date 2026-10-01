@@ -3,15 +3,31 @@
   "status": "user-approved",
   "authorization": "已授权交给核心接入",
   "scope": [
-    "magnetic-field"
+    "magnetic-field",
+    "magnetic-cargo-wrap",
+    "terrain-magnetic-body",
+    "departure-dust",
+    "departure-sparks",
+    "terrain-magnetic-body-red-256",
+    "terrain-magnetic-body-yellow-256",
+    "magnetic-cargo-wrap-224",
+    "terrain-magnetic-body-blue-224",
+    "terrain-magnetic-body-red-224",
+    "terrain-magnetic-body-yellow-224",
+    "magnetic-cargo-wrap-176",
+    "terrain-magnetic-body-blue-176",
+    "terrain-magnetic-body-red-176",
+    "terrain-magnetic-body-yellow-176"
   ],
-  "approvalScope": "item1 outward magnetic ripple only",
+  "approvalScope": "item1 ripple plus items2/6 full-crate purple visuals for the nine approved blue/red/yellow native-size variants. Speed/launch feel and full integrated skill remain pending.",
   "notApprovedByThisConfirmation": [
     "magnetic-lock",
     "lock-line",
     "rail-launch",
     "player-magnetized",
-    "remaining six items"
+    "items7/8/9/11",
+    "launch speed or full integrated skill",
+    "unlisted cargo artwork/native size tiers"
   ],
   "field": {
     "animation": "magnetic-field",
@@ -31,6 +47,790 @@
     "extraEmitterParticles": 0,
     "noExtraGlowOrTint": "use current PNG and normal blend; do not alter the approved colour or silhouette"
   },
-  "runtimeAcceptance": "pending core integration; material approval is not integrated action approval",
-  "mergeMain": false
+  "runtimeAcceptance": "pending core/skill integration and actual sequential launch speed acceptance",
+  "mergeMain": false,
+  "crateEnvelope": {
+    "animation": "magnetic-cargo-wrap",
+    "attachTo": "actual crate center/id from core; never use preview coordinates",
+    "begin": "crate gather begins",
+    "retainThrough": [
+      "gather",
+      "orbit around Boss center",
+      "lock",
+      "launch flight",
+      "terrain crossing"
+    ],
+    "release": "that actual crate terminal event, after arrival or impact; preview fade160ms after terminal is illustrative",
+    "neverReleaseAt": [
+      "gather completed",
+      "launch start",
+      "terrain exit",
+      "Boss magnetic-end without per-crate terminal",
+      "Boss stunned while shots or reflects remain alive"
+    ],
+    "clock": "encounter clock, frozen on pause",
+    "reflection": {
+      "status": "incomplete",
+      "userConfirmedColourRole": "cyan-white for reflected crates attacking Boss",
+      "cyanSheetDelivered": false,
+      "runtimeColourMappingApproved": false,
+      "palette": "palettes/reflected-cyan.png",
+      "paletteAuthorization": "colour role/palette reference only; no runtime remap or recoloured sheet approval implied",
+      "onReflect": "remove purple magnetic-cargo-wrap and terrain-magnetic-body from that crate immediately; retain actual crate and per-crate record",
+      "replacement": "cyan-white effect item8 must be previewed and approved before a sheet/mapping is authorized",
+      "pending": "cyan-white reflection preview and explicit approval",
+      "scope": "purple items2/6 approval does not authorize reflection item8"
+    },
+    "scale": {
+      "numerator": 25,
+      "denominator": 12
+    },
+    "stretch": "none",
+    "cargoReferenceCanvasPx": [
+      262,
+      123
+    ],
+    "instancesPerCrate": 1,
+    "otherSizeVariants": "Reviewed blue/red/yellow at world heights256/224/176 delivered as separate native sheets; unlisted tiers remain unadapted.",
+    "resetCleanup": [
+      "retry",
+      "scene exit"
+    ],
+    "perCrateLifetime": {
+      "recordScope": "per actual crateId, independent of Boss cast lifetime",
+      "purpleValidStates": [
+        "gather",
+        "orbit",
+        "lock",
+        "shot"
+      ],
+      "retainRecordAfterBossEnd": [
+        "shot",
+        "reflect"
+      ],
+      "bossEventRule": "magnetic-end/cast cancel/Boss stun never clears all crate effects or records; only actual return/drop/settled exits unfired crates",
+      "unfiredExit": [
+        "return",
+        "drop",
+        "settled"
+      ],
+      "unfiredStates": [
+        "gather",
+        "orbit",
+        "lock"
+      ],
+      "launchedTerminal": [
+        "hit",
+        "range-end",
+        "reflect-hit",
+        "drop",
+        "settled"
+      ],
+      "colourTransition": "reflect changes ownership/colour role, not a global cast terminal; remove purple, cyan asset not yet delivered",
+      "globalReset": [
+        "retry",
+        "scene exit"
+      ],
+      "entityRemoved": "clear only that removed actual crateId",
+      "clock": "encounter clock; pause freezes all retained visual animation",
+      "forbiddenCleanup": [
+        "gather completed",
+        "launch start",
+        "terrain exit",
+        "Boss magnetic-end without per-crate terminal",
+        "Boss stunned while shots or reflects remain alive"
+      ]
+    },
+    "supportedCargo": {
+      "date": "2026-09-30",
+      "status": "user-approved",
+      "authorization": "已授权交给核心接入",
+      "cargoColours": [
+        "blue",
+        "red",
+        "yellow"
+      ],
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "selection": "Select one variant by actual original cargo artwork/colour and native size tier. worldHeight identifies the existing tier; it never alters geometry. Verify the native frame and visible bounds, not height alone.",
+      "variants": [
+        {
+          "colour": "blue",
+          "worldHeight": 256,
+          "nativeFootprint": [
+            262,
+            123
+          ],
+          "bodyVisibleBounds": [
+            0,
+            0,
+            262,
+            123
+          ],
+          "wrap": "magnetic-cargo-wrap",
+          "terrainBody": "terrain-magnetic-body"
+        },
+        {
+          "colour": "red",
+          "worldHeight": 256,
+          "nativeFootprint": [
+            262,
+            123
+          ],
+          "bodyVisibleBounds": [
+            0,
+            0,
+            261,
+            123
+          ],
+          "wrap": "magnetic-cargo-wrap",
+          "terrainBody": "terrain-magnetic-body-red-256"
+        },
+        {
+          "colour": "yellow",
+          "worldHeight": 256,
+          "nativeFootprint": [
+            262,
+            123
+          ],
+          "bodyVisibleBounds": [
+            0,
+            0,
+            261,
+            121
+          ],
+          "wrap": "magnetic-cargo-wrap",
+          "terrainBody": "terrain-magnetic-body-yellow-256"
+        },
+        {
+          "colour": "blue",
+          "worldHeight": 224,
+          "nativeFootprint": [
+            229,
+            108
+          ],
+          "bodyVisibleBounds": [
+            0,
+            0,
+            229,
+            108
+          ],
+          "wrap": "magnetic-cargo-wrap-224",
+          "terrainBody": "terrain-magnetic-body-blue-224"
+        },
+        {
+          "colour": "red",
+          "worldHeight": 224,
+          "nativeFootprint": [
+            229,
+            108
+          ],
+          "bodyVisibleBounds": [
+            0,
+            0,
+            228,
+            108
+          ],
+          "wrap": "magnetic-cargo-wrap-224",
+          "terrainBody": "terrain-magnetic-body-red-224"
+        },
+        {
+          "colour": "yellow",
+          "worldHeight": 224,
+          "nativeFootprint": [
+            229,
+            108
+          ],
+          "bodyVisibleBounds": [
+            0,
+            0,
+            228,
+            106
+          ],
+          "wrap": "magnetic-cargo-wrap-224",
+          "terrainBody": "terrain-magnetic-body-yellow-224"
+        },
+        {
+          "colour": "blue",
+          "worldHeight": 176,
+          "nativeFootprint": [
+            180,
+            84
+          ],
+          "bodyVisibleBounds": [
+            0,
+            0,
+            180,
+            84
+          ],
+          "wrap": "magnetic-cargo-wrap-176",
+          "terrainBody": "terrain-magnetic-body-blue-176"
+        },
+        {
+          "colour": "red",
+          "worldHeight": 176,
+          "nativeFootprint": [
+            180,
+            84
+          ],
+          "bodyVisibleBounds": [
+            0,
+            0,
+            179,
+            84
+          ],
+          "wrap": "magnetic-cargo-wrap-176",
+          "terrainBody": "terrain-magnetic-body-red-176"
+        },
+        {
+          "colour": "yellow",
+          "worldHeight": 176,
+          "nativeFootprint": [
+            180,
+            84
+          ],
+          "bodyVisibleBounds": [
+            0,
+            0,
+            179,
+            83
+          ],
+          "wrap": "magnetic-cargo-wrap-176",
+          "terrainBody": "terrain-magnetic-body-yellow-176"
+        }
+      ],
+      "sheets": [
+        "magnetic-cargo-wrap",
+        "terrain-magnetic-body",
+        "terrain-magnetic-body-red-256",
+        "terrain-magnetic-body-yellow-256",
+        "magnetic-cargo-wrap-224",
+        "terrain-magnetic-body-blue-224",
+        "terrain-magnetic-body-red-224",
+        "terrain-magnetic-body-yellow-224",
+        "magnetic-cargo-wrap-176",
+        "terrain-magnetic-body-blue-176",
+        "terrain-magnetic-body-red-176",
+        "terrain-magnetic-body-yellow-176"
+      ],
+      "unadapted": [
+        "any cargo artwork outside the reviewed blue/red/yellow atlas sources",
+        "any native size tier other than the reviewed256/224/176-world-height tiers"
+      ],
+      "fallback": "omit unmatched dedicated layers and report unadapted; do not stretch, rescale at runtime or substitute another crate structure",
+      "registration": "wrap and terrain body both attach to actual crate center/id. Keep padded native frames and manifest pivot exactly; never recenter individual visible bounds.",
+      "visibleFramePadding": "Source art registered in nominal native frame from its top-left. Red/yellow retain their actual visible bounds; yellow source height271 versus registration height275 is preserved as transparent bottom padding.",
+      "worldGeometry": "unchanged; support scope affects visuals only",
+      "instancesPerCrate": {
+        "envelope": 1,
+        "terrainBodyWhileObstructed": 1
+      }
+    },
+    "animationSelection": "visualSupport.variants[].wrap; one approved native sheet per crate, fixed25/12"
+  },
+  "terrainCrossing": {
+    "animation": "terrain-magnetic-body",
+    "attachTo": "same actual crate center, only while obstructed by terrain",
+    "instancesPerCrate": 1,
+    "envelope": "reuse current envelope; do not create a second envelope or displaced afterimages",
+    "body": "one tinted original cargo texture, not re-rendered cargo geometry",
+    "layer": "terrain-obstruction visibility handled by core, danger warnings remain protected",
+    "supportedCargo": {
+      "date": "2026-09-30",
+      "status": "user-approved",
+      "authorization": "已授权交给核心接入",
+      "cargoColours": [
+        "blue",
+        "red",
+        "yellow"
+      ],
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "selection": "Select one variant by actual original cargo artwork/colour and native size tier. worldHeight identifies the existing tier; it never alters geometry. Verify the native frame and visible bounds, not height alone.",
+      "variants": [
+        {
+          "colour": "blue",
+          "worldHeight": 256,
+          "nativeFootprint": [
+            262,
+            123
+          ],
+          "bodyVisibleBounds": [
+            0,
+            0,
+            262,
+            123
+          ],
+          "wrap": "magnetic-cargo-wrap",
+          "terrainBody": "terrain-magnetic-body"
+        },
+        {
+          "colour": "red",
+          "worldHeight": 256,
+          "nativeFootprint": [
+            262,
+            123
+          ],
+          "bodyVisibleBounds": [
+            0,
+            0,
+            261,
+            123
+          ],
+          "wrap": "magnetic-cargo-wrap",
+          "terrainBody": "terrain-magnetic-body-red-256"
+        },
+        {
+          "colour": "yellow",
+          "worldHeight": 256,
+          "nativeFootprint": [
+            262,
+            123
+          ],
+          "bodyVisibleBounds": [
+            0,
+            0,
+            261,
+            121
+          ],
+          "wrap": "magnetic-cargo-wrap",
+          "terrainBody": "terrain-magnetic-body-yellow-256"
+        },
+        {
+          "colour": "blue",
+          "worldHeight": 224,
+          "nativeFootprint": [
+            229,
+            108
+          ],
+          "bodyVisibleBounds": [
+            0,
+            0,
+            229,
+            108
+          ],
+          "wrap": "magnetic-cargo-wrap-224",
+          "terrainBody": "terrain-magnetic-body-blue-224"
+        },
+        {
+          "colour": "red",
+          "worldHeight": 224,
+          "nativeFootprint": [
+            229,
+            108
+          ],
+          "bodyVisibleBounds": [
+            0,
+            0,
+            228,
+            108
+          ],
+          "wrap": "magnetic-cargo-wrap-224",
+          "terrainBody": "terrain-magnetic-body-red-224"
+        },
+        {
+          "colour": "yellow",
+          "worldHeight": 224,
+          "nativeFootprint": [
+            229,
+            108
+          ],
+          "bodyVisibleBounds": [
+            0,
+            0,
+            228,
+            106
+          ],
+          "wrap": "magnetic-cargo-wrap-224",
+          "terrainBody": "terrain-magnetic-body-yellow-224"
+        },
+        {
+          "colour": "blue",
+          "worldHeight": 176,
+          "nativeFootprint": [
+            180,
+            84
+          ],
+          "bodyVisibleBounds": [
+            0,
+            0,
+            180,
+            84
+          ],
+          "wrap": "magnetic-cargo-wrap-176",
+          "terrainBody": "terrain-magnetic-body-blue-176"
+        },
+        {
+          "colour": "red",
+          "worldHeight": 176,
+          "nativeFootprint": [
+            180,
+            84
+          ],
+          "bodyVisibleBounds": [
+            0,
+            0,
+            179,
+            84
+          ],
+          "wrap": "magnetic-cargo-wrap-176",
+          "terrainBody": "terrain-magnetic-body-red-176"
+        },
+        {
+          "colour": "yellow",
+          "worldHeight": 176,
+          "nativeFootprint": [
+            180,
+            84
+          ],
+          "bodyVisibleBounds": [
+            0,
+            0,
+            179,
+            83
+          ],
+          "wrap": "magnetic-cargo-wrap-176",
+          "terrainBody": "terrain-magnetic-body-yellow-176"
+        }
+      ],
+      "sheets": [
+        "magnetic-cargo-wrap",
+        "terrain-magnetic-body",
+        "terrain-magnetic-body-red-256",
+        "terrain-magnetic-body-yellow-256",
+        "magnetic-cargo-wrap-224",
+        "terrain-magnetic-body-blue-224",
+        "terrain-magnetic-body-red-224",
+        "terrain-magnetic-body-yellow-224",
+        "magnetic-cargo-wrap-176",
+        "terrain-magnetic-body-blue-176",
+        "terrain-magnetic-body-red-176",
+        "terrain-magnetic-body-yellow-176"
+      ],
+      "unadapted": [
+        "any cargo artwork outside the reviewed blue/red/yellow atlas sources",
+        "any native size tier other than the reviewed256/224/176-world-height tiers"
+      ],
+      "fallback": "omit unmatched dedicated layers and report unadapted; do not stretch, rescale at runtime or substitute another crate structure",
+      "registration": "wrap and terrain body both attach to actual crate center/id. Keep padded native frames and manifest pivot exactly; never recenter individual visible bounds.",
+      "visibleFramePadding": "Source art registered in nominal native frame from its top-left. Red/yellow retain their actual visible bounds; yellow source height271 versus registration height275 is preserved as transparent bottom padding.",
+      "worldGeometry": "unchanged; support scope affects visuals only",
+      "instancesPerCrate": {
+        "envelope": 1,
+        "terrainBodyWhileObstructed": 1
+      }
+    },
+    "animationSelection": "visualSupport.variants[].terrainBody; original crate structure of the selected colour, same position only while obstructed"
+  },
+  "departure": {
+    "dust": {
+      "animation": "departure-dust",
+      "pivot": [
+        96,
+        80
+      ],
+      "countPerCrate": 1
+    },
+    "sparks": {
+      "animation": "departure-sparks",
+      "pivot": [
+        12,
+        24
+      ],
+      "countPerCrate": 3,
+      "previewStampOffsetsCanvasPx": [
+        [
+          -28,
+          -5
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          28,
+          -8
+        ]
+      ]
+    },
+    "attachTo": "actual crate initial departure contact point; dust/sparks do not follow the flying crate",
+    "layers": "dust below danger lock lines; sparks above cargo; white flash highest"
+  },
+  "motionRequirements": {
+    "date": "2026-09-30",
+    "status": "approved-to-implement",
+    "owner": "skill agent",
+    "sequentialLaunch": "individual crates are fired one by one with clear launch moments",
+    "speed": "immediate high launch velocity and faster overall flight; avoid a slow startup ramp",
+    "numbers": "no user-approved velocity or interval values inferred from offline preview",
+    "approvalException": "art is approved; currently slow launch feel is not approved"
+  },
+  "budget": {
+    "maxCrates": 10,
+    "envelopes": 10,
+    "terrainBodies": 10,
+    "dust": 10,
+    "sparks": 30,
+    "newTextureObjects": 60,
+    "currentConservativeCombined": 211,
+    "extraEmitterParticles": 0,
+    "performanceMeasured": false
+  },
+  "crateLifetime": {
+    "recordScope": "per actual crateId, independent of Boss cast lifetime",
+    "purpleValidStates": [
+      "gather",
+      "orbit",
+      "lock",
+      "shot"
+    ],
+    "retainRecordAfterBossEnd": [
+      "shot",
+      "reflect"
+    ],
+    "bossEventRule": "magnetic-end/cast cancel/Boss stun never clears all crate effects or records; only actual return/drop/settled exits unfired crates",
+    "unfiredExit": [
+      "return",
+      "drop",
+      "settled"
+    ],
+    "unfiredStates": [
+      "gather",
+      "orbit",
+      "lock"
+    ],
+    "launchedTerminal": [
+      "hit",
+      "range-end",
+      "reflect-hit",
+      "drop",
+      "settled"
+    ],
+    "colourTransition": "reflect changes ownership/colour role, not a global cast terminal; remove purple, cyan asset not yet delivered",
+    "globalReset": [
+      "retry",
+      "scene exit"
+    ],
+    "entityRemoved": "clear only that removed actual crateId",
+    "clock": "encounter clock; pause freezes all retained visual animation",
+    "forbiddenCleanup": [
+      "gather completed",
+      "launch start",
+      "terrain exit",
+      "Boss magnetic-end without per-crate terminal",
+      "Boss stunned while shots or reflects remain alive"
+    ]
+  },
+  "reflectionDelivery": {
+    "status": "incomplete",
+    "userConfirmedColourRole": "cyan-white for reflected crates attacking Boss",
+    "cyanSheetDelivered": false,
+    "runtimeColourMappingApproved": false,
+    "palette": "palettes/reflected-cyan.png",
+    "paletteAuthorization": "colour role/palette reference only; no runtime remap or recoloured sheet approval implied",
+    "onReflect": "remove purple magnetic-cargo-wrap and terrain-magnetic-body from that crate immediately; retain actual crate and per-crate record",
+    "replacement": "cyan-white effect item8 must be previewed and approved before a sheet/mapping is authorized",
+    "pending": "cyan-white reflection preview and explicit approval",
+    "scope": "purple items2/6 approval does not authorize reflection item8"
+  },
+  "visualSupport": {
+    "date": "2026-09-30",
+    "status": "user-approved",
+    "authorization": "已授权交给核心接入",
+    "cargoColours": [
+      "blue",
+      "red",
+      "yellow"
+    ],
+    "scale": {
+      "numerator": 25,
+      "denominator": 12
+    },
+    "selection": "Select one variant by actual original cargo artwork/colour and native size tier. worldHeight identifies the existing tier; it never alters geometry. Verify the native frame and visible bounds, not height alone.",
+    "variants": [
+      {
+        "colour": "blue",
+        "worldHeight": 256,
+        "nativeFootprint": [
+          262,
+          123
+        ],
+        "bodyVisibleBounds": [
+          0,
+          0,
+          262,
+          123
+        ],
+        "wrap": "magnetic-cargo-wrap",
+        "terrainBody": "terrain-magnetic-body"
+      },
+      {
+        "colour": "red",
+        "worldHeight": 256,
+        "nativeFootprint": [
+          262,
+          123
+        ],
+        "bodyVisibleBounds": [
+          0,
+          0,
+          261,
+          123
+        ],
+        "wrap": "magnetic-cargo-wrap",
+        "terrainBody": "terrain-magnetic-body-red-256"
+      },
+      {
+        "colour": "yellow",
+        "worldHeight": 256,
+        "nativeFootprint": [
+          262,
+          123
+        ],
+        "bodyVisibleBounds": [
+          0,
+          0,
+          261,
+          121
+        ],
+        "wrap": "magnetic-cargo-wrap",
+        "terrainBody": "terrain-magnetic-body-yellow-256"
+      },
+      {
+        "colour": "blue",
+        "worldHeight": 224,
+        "nativeFootprint": [
+          229,
+          108
+        ],
+        "bodyVisibleBounds": [
+          0,
+          0,
+          229,
+          108
+        ],
+        "wrap": "magnetic-cargo-wrap-224",
+        "terrainBody": "terrain-magnetic-body-blue-224"
+      },
+      {
+        "colour": "red",
+        "worldHeight": 224,
+        "nativeFootprint": [
+          229,
+          108
+        ],
+        "bodyVisibleBounds": [
+          0,
+          0,
+          228,
+          108
+        ],
+        "wrap": "magnetic-cargo-wrap-224",
+        "terrainBody": "terrain-magnetic-body-red-224"
+      },
+      {
+        "colour": "yellow",
+        "worldHeight": 224,
+        "nativeFootprint": [
+          229,
+          108
+        ],
+        "bodyVisibleBounds": [
+          0,
+          0,
+          228,
+          106
+        ],
+        "wrap": "magnetic-cargo-wrap-224",
+        "terrainBody": "terrain-magnetic-body-yellow-224"
+      },
+      {
+        "colour": "blue",
+        "worldHeight": 176,
+        "nativeFootprint": [
+          180,
+          84
+        ],
+        "bodyVisibleBounds": [
+          0,
+          0,
+          180,
+          84
+        ],
+        "wrap": "magnetic-cargo-wrap-176",
+        "terrainBody": "terrain-magnetic-body-blue-176"
+      },
+      {
+        "colour": "red",
+        "worldHeight": 176,
+        "nativeFootprint": [
+          180,
+          84
+        ],
+        "bodyVisibleBounds": [
+          0,
+          0,
+          179,
+          84
+        ],
+        "wrap": "magnetic-cargo-wrap-176",
+        "terrainBody": "terrain-magnetic-body-red-176"
+      },
+      {
+        "colour": "yellow",
+        "worldHeight": 176,
+        "nativeFootprint": [
+          180,
+          84
+        ],
+        "bodyVisibleBounds": [
+          0,
+          0,
+          179,
+          83
+        ],
+        "wrap": "magnetic-cargo-wrap-176",
+        "terrainBody": "terrain-magnetic-body-yellow-176"
+      }
+    ],
+    "sheets": [
+      "magnetic-cargo-wrap",
+      "terrain-magnetic-body",
+      "terrain-magnetic-body-red-256",
+      "terrain-magnetic-body-yellow-256",
+      "magnetic-cargo-wrap-224",
+      "terrain-magnetic-body-blue-224",
+      "terrain-magnetic-body-red-224",
+      "terrain-magnetic-body-yellow-224",
+      "magnetic-cargo-wrap-176",
+      "terrain-magnetic-body-blue-176",
+      "terrain-magnetic-body-red-176",
+      "terrain-magnetic-body-yellow-176"
+    ],
+    "unadapted": [
+      "any cargo artwork outside the reviewed blue/red/yellow atlas sources",
+      "any native size tier other than the reviewed256/224/176-world-height tiers"
+    ],
+    "fallback": "omit unmatched dedicated layers and report unadapted; do not stretch, rescale at runtime or substitute another crate structure",
+    "registration": "wrap and terrain body both attach to actual crate center/id. Keep padded native frames and manifest pivot exactly; never recenter individual visible bounds.",
+    "visibleFramePadding": "Source art registered in nominal native frame from its top-left. Red/yellow retain their actual visible bounds; yellow source height271 versus registration height275 is preserved as transparent bottom padding.",
+    "worldGeometry": "unchanged; support scope affects visuals only",
+    "instancesPerCrate": {
+      "envelope": 1,
+      "terrainBodyWhileObstructed": 1
+    }
+  },
+  "colourAdaptationApproval": {
+    "date": "2026-09-30",
+    "scope": "items2/6 cargo colour and native-size adaptation: blue/red/yellow artwork at world heights256/224/176, full-crate Boss-purple envelope and same-position terrain magnetic body; nine reviewed cases only",
+    "status": "user-approved",
+    "authorization": "已授权交给核心接入",
+    "source": "direct user reply: 视觉确认通过。允许打包交核心接入。",
+    "preview": "draft/cargo-colours.gif",
+    "additionalPreview": "draft/cargo-colours-terrain.gif"
+  }
 }

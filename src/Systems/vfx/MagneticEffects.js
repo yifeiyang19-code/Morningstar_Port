@@ -1,52 +1,117 @@
 import VfxAssetPackage, { packageKey, validatePackage } from './VfxAssetPackage.js';
+import { COMBAT_ZOOM } from '../CombatView.js';
 import manifest from '../../../assets/vfx/skills/rail-tether/manifest.json' with { type: 'json' };
 import delivery from '../../../assets/vfx/skills/rail-tether/integration.json' with { type: 'json' };
-const ID='skill.rail-tether', FIELD='magnetic-field';
+const ID='skill.rail-tether', FIELD='magnetic-field', WRAP='magnetic-cargo-wrap', BODY='terrain-magnetic-body';
+const APPROVED=[FIELD,WRAP,BODY,'departure-dust','departure-sparks','magnetic-cargo-wrap-224','magnetic-cargo-wrap-176',...['blue','red','yellow'].flatMap(colour=>[256,224,176].filter(height=>colour!=='blue'||height!==256).map(height=>`terrain-magnetic-body-${colour}-${height}`))];
+const PURPLE=new Set(['gather','array','lock','shot']);
 
-/** Select only the explicitly approved ripple. Other material drafts stay unloaded. */
+/** Explicit authorization intersection: same-package drafts and audio stay unloaded. */
 export function selectApprovedMagneticAssets(m,d) {
  if(m?.packageId!==ID||m.status!=='user-approved'||m.authorizedForCoreIntegration!==true||
     m.authorization!=='已授权交给核心接入'||d?.status!=='user-approved'||
     d.authorization!=='已授权交给核心接入'||!Array.isArray(d.scope)||!d.scope.includes(FIELD))
-  throw new Error('Magnetic ripple is not authorized for core integration');
- const sheet=m.sheets?.find(s=>s.id===FIELD),animation=m.animations?.find(a=>a.id===FIELD&&a.sheet===FIELD);
- if(!sheet||!animation)throw new Error('Approved magnetic ripple is missing');
- return validatePackage({...m,sheets:[sheet],animations:[animation],frameData:{[FIELD]:m.frameData[FIELD]},audio:[]});
+  throw new Error('Magnetic effects are not authorized for core integration');
+ const ids=d.scope.filter(id=>APPROVED.includes(id));
+ const sheets=ids.map(id=>m.sheets?.find(s=>s.id===id));
+ const animations=ids.map(id=>m.animations?.find(a=>a.id===id&&a.sheet===id));
+ if(sheets.some(s=>!s)||animations.some(a=>!a))throw new Error('Approved magnetic material is missing');
+ return validatePackage({...m,sheets,animations,frameData:Object.fromEntries(ids.map(id=>[id,m.frameData[id]])),audio:[]});
 }
 const selected=selectApprovedMagneticAssets(manifest,delivery);
 
-/** First approved material only; gameplay and per-crate motion remain in the skill core. */
+/** Artwork follows authoritative crate centres; no motion, selection or damage is simulated here. */
 export default class MagneticEffects {
  static preload(s) {
   s.cache.json.add(packageKey(ID),selected);
   VfxAssetPackage.preload(s,ID,'assets/vfx/skills/rail-tether');
  }
- constructor(s){this.s=s;this.assets=new VfxAssetPackage(s,ID);this.fields=new Map();this.dead=false;}
+ constructor(s){this.s=s;this.assets=new VfxAssetPackage(s,ID);this.fields=new Map();this.cargo=new Map();this.departures=new Map();this.missingCrateTypes=new Set();this.variants=delivery.visualSupport?.status==='user-approved'&&delivery.visualSupport.authorization==='已授权交给核心接入'?delivery.visualSupport.variants||[]:[];this.dead=false;}
+ actual(id){return this.s.crateSprites?.find(b=>b.id===id&&b.hp>0&&b.sprite?.active!==false);}
+ variant(b) {
+  const texture=b?.sprite?.texture?.key;
+  return this.variants.find(v=>texture===`port-part-box${v.colour[0].toUpperCase()+v.colour.slice(1)}`&&
+   Math.abs(b.h-v.worldHeight)<=1&&Math.abs(b.w*COMBAT_ZOOM-v.nativeFootprint[0])<=1&&Math.abs(b.h*COMBAT_ZOOM-v.nativeFootprint[1])<=1&&
+   (!Number.isFinite(b.sprite.displayWidth)||Math.abs(b.sprite.displayWidth*COMBAT_ZOOM-v.bodyVisibleBounds[2])<=1)&&
+   (!Number.isFinite(b.sprite.displayHeight)||Math.abs(b.sprite.displayHeight*COMBAT_ZOOM-v.bodyVisibleBounds[3])<=1)&&
+   this.assets.sheets.has(v.wrap)&&this.assets.sheets.has(v.terrainBody));
+ }
+ supported(b){return !!this.variant(b);}
+ own(c,id,x,y,depth){const sprite=this.assets.create(id,x,y,depth);c.objects.push(sprite);this.assets.sample(sprite,id,0);return sprite;}
+ entry(crate,c) {
+  if(!this.cargo.has(c.id))this.cargo.set(c.id,new Map());
+  const records=this.cargo.get(c.id);
+  if(!records.has(crate.crateId))records.set(crate.crateId,{context:c,crateId:crate.crateId,at:this.s.encounter.clock,wrap:null,body:null,reflected:false,departed:false});
+  return records.get(crate.crateId);
+ }
+ onCrateMode(crate,previous,c) {
+  if(this.dead)return;
+  const entry=this.entry(crate,c);
+  if(crate.mode==='reflect')entry.reflected=true;
+  if(!PURPLE.has(crate.mode)||entry.reflected){this.removePurple(entry);return;}
+  const b=this.actual(crate.crateId);if(!b)return;
+  const variant=this.variant(b);if(!variant){this.missingCrateTypes.add(`${b.sprite?.texture?.key}:${b.w}x${b.h}`);return;}
+  const depth=b.sprite.depth??452;entry.wrapAnimation=variant.wrap;entry.bodyAnimation=variant.terrainBody;
+  if(!entry.wrap&&this.assets.sheets.has(variant.wrap))entry.wrap=this.own(c,variant.wrap,crate.x,crate.y,depth+2);
+  if(!entry.body&&this.assets.sheets.has(variant.terrainBody))entry.body=this.own(c,variant.terrainBody,crate.x,crate.y,depth+1).setVisible(false);
+ }
  play(type,p,c) {
   if(this.dead)return;
+  // Boss lifetime never owns released cargo. Per-crate modes/removal clear those objects.
   if(type==='end'){this.remove(this.fields.get(c.id));return;}
-  if(type!=='gather'||this.fields.has(c.id))return;
+  if(type!=='gather')return;
+  for(const crate of c.crates.values()) {
+   this.onCrateMode(crate,null,c);
+   const entry=this.entry(crate,c),b=this.actual(crate.crateId);
+   if(entry.departed||!b)continue;
+   entry.departed=true;
+   const x=crate.x,y=crate.y+b.h/2;
+   const stamps=[['departure-dust',0,0,444],...(delivery.departure?.sparks?.previewStampOffsetsCanvasPx?.map(([dx,dy])=>['departure-sparks',dx,dy,(b.sprite.depth??452)+3])||[])];
+   for(const [animation,dx,dy,depth]of stamps) {
+    const sheet=this.assets.sheets.get(animation);if(!sheet)continue;
+    const scale=sheet.scale.numerator/sheet.scale.denominator;
+    const sprite=this.own(c,animation,x+dx*scale,y+dy*scale,depth);
+    if(!this.departures.has(c.id))this.departures.set(c.id,[]);
+    this.departures.get(c.id).push({sprite,at:this.s.encounter.clock,context:c,animation});
+   }
+  }
+  if(this.fields.has(c.id))return;
   // Event boss is the physics centre. Attach artwork to the actual sprite centre.
   const centre=this.s.boss?.getCenter?.();
   if(!Number.isFinite(centre?.x)||!Number.isFinite(centre?.y))return;
-  const sprite=this.assets.create(FIELD,centre.x,centre.y,(this.s.boss.depth??30)-1);
-  const entry={sprite,at:this.s.encounter.clock,context:c};
-  c.objects.push(sprite);this.fields.set(c.id,entry);this.assets.sample(sprite,FIELD,0);
+  const sprite=this.own(c,FIELD,centre.x,centre.y,(this.s.boss.depth??30)-1);
+  this.fields.set(c.id,{sprite,at:this.s.encounter.clock,context:c});
+ }
+ obstructed(b,crate) {
+  // Read-only geometry overlap toggles the delivered visibility layer, never collision or motion.
+  return (this.s.arena?.allRects||this.s.arena?.solidRects||[]).some(r=>r!==b.values&&crate.x-b.w/2<r[0]+r[2]&&crate.x+b.w/2>r[0]&&crate.y-b.h/2<r[1]+r[3]&&crate.y+b.h/2>r[1]);
  }
  update(c,now) {
-  const entry=this.fields.get(c.id);if(!entry?.sprite?.active)return;
-  const centre=this.s.boss?.getCenter?.();
-  if(Number.isFinite(centre?.x)&&Number.isFinite(centre?.y))entry.sprite.setPosition(centre.x,centre.y);
-  const sample=this.assets.sample(entry.sprite,FIELD,now-entry.at);
-  if(sample.ended)this.remove(entry);
+  const field=this.fields.get(c.id);
+  if(field?.sprite?.active) {
+   const centre=this.s.boss?.getCenter?.();
+   if(Number.isFinite(centre?.x)&&Number.isFinite(centre?.y))field.sprite.setPosition(centre.x,centre.y);
+   if(this.assets.sample(field.sprite,FIELD,now-field.at).ended)this.remove(field);
+  }
+  for(const entry of this.cargo.get(c.id)?.values()||[]) {
+   const crate=c.crates.get(entry.crateId),b=this.actual(entry.crateId);
+   if(!crate||!b||!PURPLE.has(crate.mode)||entry.reflected){this.removePurple(entry);continue;}
+   if(entry.wrap?.active){entry.wrap.setPosition(crate.x,crate.y);this.assets.sample(entry.wrap,entry.wrapAnimation,now-entry.at);}
+   if(entry.body?.active){entry.body.setPosition(crate.x,crate.y);this.assets.sample(entry.body,entry.bodyAnimation,now-entry.at);entry.body.setVisible(this.obstructed(b,crate));}
+  }
+  const departures=this.departures.get(c.id)||[];
+  for(const entry of departures)if(entry.sprite?.active&&this.assets.sample(entry.sprite,entry.animation,now-entry.at).ended)this.remove(entry);
+  this.departures.set(c.id,departures.filter(entry=>entry.sprite));
  }
- hasActive(c){return !!this.fields.get(c.id)?.sprite?.active;}
+ onCrateRemoved(crate,c){const records=this.cargo.get(c.id);this.removePurple(records?.get(crate.crateId));records?.delete(crate.crateId);}
+ hasActive(c){return !!this.fields.get(c.id)?.sprite?.active||[...this.cargo.get(c.id)?.values()||[]].some(e=>e.wrap?.active||e.body?.active)||(this.departures.get(c.id)||[]).some(e=>e.sprite?.active);}
  remove(entry) {
   if(!entry?.sprite)return;
   const sprite=entry.sprite;if(sprite.active!==false)sprite.destroy();
   const i=entry.context.objects.indexOf(sprite);if(i>=0)entry.context.objects.splice(i,1);
   entry.sprite=null;
  }
- clear(c){this.remove(this.fields.get(c.id));this.fields.delete(c.id);}
- destroy(){if(this.dead)return;for(const entry of this.fields.values())this.remove(entry);this.fields.clear();this.dead=true;}
+ removePurple(entry){if(!entry)return;for(const key of ['wrap','body']){this.remove({sprite:entry[key],context:entry.context});entry[key]=null;}}
+ clear(c){this.remove(this.fields.get(c.id));this.fields.delete(c.id);for(const e of this.cargo.get(c.id)?.values()||[])this.removePurple(e);this.cargo.delete(c.id);for(const e of this.departures.get(c.id)||[])this.remove(e);this.departures.delete(c.id);}
+ destroy(){if(this.dead)return;const contexts=new Set([...this.fields.values(),...[...this.cargo.values()].flatMap(m=>[...m.values()]),...[...this.departures.values()].flat()].map(e=>e.context));for(const c of contexts)this.clear(c);this.fields.clear();this.cargo.clear();this.departures.clear();this.dead=true;}
 }
