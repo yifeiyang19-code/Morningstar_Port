@@ -17,7 +17,14 @@ assert.match(before.gitHead,/^[0-9a-f]{7,40}$/,'Baseline must identify an existi
 assert.deepEqual(Object.keys(layoutAPI),before.exports,'Public layout exports changed');
 for(const [name,value] of Object.entries(before.constants))assert.deepEqual(layoutAPI[name],value,'Shared constant changed: '+name);
 const data=layoutAPI.buildFullPort();
-assert.deepEqual(data,before.layout,'Complete layout changed (values, ids, array order, art, facilities or cabin)');
+// 2026-10-01: only the explicitly approved Cargo-gap recovery platform is removed.
+const expectedLayout=structuredClone(before.layout);
+const removed=expectedLayout.platforms.filter(r=>r.id===615&&r.name==='Bridge recovery catwalk'&&r.x===4640&&r.y===880&&r.w===1580&&r.h===40);
+assert.equal(removed.length,1,'Approved removal must identify exactly one baseline platform');
+assert.equal(expectedLayout.art.filter(o=>o.id===615&&o.kind==='deck').length,1,'Removed deck must have one matching art entry');
+expectedLayout.platforms=expectedLayout.platforms.filter(r=>r.id!==615);
+expectedLayout.art=expectedLayout.art.filter(o=>o.id!==615);
+assert.deepEqual(data,expectedLayout,'Complete layout changed beyond the approved Cargo-gap platform removal (values, ids, order, art, facilities or cabin)');
 assert.deepEqual(Object.keys(EXTRA_PARTS),Object.keys(before.art.EXTRA_PARTS),'Atlas binding insertion order changed');
 assert.deepEqual(EXTRA_PARTS,before.art.EXTRA_PARTS,'Atlas rectangles, pivots or bindings changed');
 
@@ -73,5 +80,5 @@ function occupants(d,x,y){
  d.stairs.forEach((r,index)=>{if(x<Math.min(r.x1,r.x2)||x>Math.max(r.x1,r.x2))return;const yAt=r.y1+(x-r.x1)*(r.y2-r.y1)/(r.x2-r.x1);if(y>=yAt&&y<yAt+40)out.push({kind:'stairs',index,id:r.id,name:r.name,requiresB:r.requiresB===true});});
  return out;
 }
-for(const [x,y] of probes)assert.deepEqual(occupants(data,x,y),occupants(before.layout,x,y),'World collision occupants changed at '+x+','+y);
+for(const [x,y] of probes)assert.deepEqual(occupants(data,x,y),occupants(expectedLayout,x,y),'World collision occupants changed at '+x+','+y);
 console.log('PASS region split: complete layout/constants/API; '+loads.length+' ordered loads; '+Object.keys(EXTRA_PARTS).length+' atlas bindings; '+Object.keys(before.art.methods).length+' unchanged drawing algorithms; '+specialist.length+' specialist sources; '+probes.length+' fixed collision probes.');
