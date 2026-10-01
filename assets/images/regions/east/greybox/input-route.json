@@ -1,0 +1,68 @@
+{
+  "source": "real keyboard input in FullPortScene",
+  "teleportsDuringRoute": 0,
+  "steps": [
+    {
+      "name": "G to P1: D + Space",
+      "frame": 312,
+      "x": 31204.33333333318,
+      "feet": 6080,
+      "vy": 0,
+      "grounded": true,
+      "jumps": 0,
+      "ready": true
+    },
+    {
+      "name": "P1 to P2: D + two Space",
+      "frame": 512,
+      "x": 31913.666666666377,
+      "feet": 5824,
+      "vy": 0,
+      "grounded": true,
+      "jumps": 0,
+      "ready": true
+    },
+    {
+      "name": "P2 to P3: A + two Space",
+      "frame": 657,
+      "x": 31267.6666666665,
+      "feet": 5504,
+      "vy": 0,
+      "grounded": true,
+      "jumps": 0,
+      "ready": true
+    },
+    {
+      "name": "P3 to P4: D + two Space",
+      "frame": 809,
+      "x": 31666.666666666424,
+      "feet": 5232,
+      "vy": 0,
+      "grounded": true,
+      "jumps": 0,
+      "ready": true
+    },
+    {
+      "name": "P4 to P5: A + two Space",
+      "frame": 953,
+      "x": 31197.999999999847,
+      "feet": 4920,
+      "vy": 0,
+      "grounded": true,
+      "jumps": 0,
+      "ready": true
+    },
+    {
+      "name": "P5 return to G: walk off, recover with D",
+      "frame": 1204,
+      "x": 30400,
+      "feet": 6272,
+      "vy": 0,
+      "grounded": true,
+      "jumps": 0,
+      "ready": true
+    }
+  ],
+  "errors": [],
+  "status": "PASS"
+}
