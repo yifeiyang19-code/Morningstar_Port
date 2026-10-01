@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Morningstar Port · 音频试听</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#0c1420;color:#dbe7ef}body{max-width:1280px;margin:0 auto;padding:28px}h1{font-size:27px;margin:0 0 12px}p{line-height:1.6;color:#a6bdcc}.panel{background:#152131;border:1px solid #2b4053;border-radius:10px;padding:18px;margin:18px 0}.controls,.layers{display:flex;gap:16px;flex-wrap:wrap}.bus{min-width:140px;display:flex;flex-direction:column;gap:8px}button{background:#273f56;color:#ebf6fd;border:1px solid #4c6d85;border-radius:6px;padding:8px 14px;cursor:pointer}button:hover{background:#355572}button[aria-pressed=true]{background:#773c51}button:disabled{opacity:.5;cursor:wait}a{color:#8ed5f6}input{accent-color:#8ed5f6}input[type=search]{background:#101b28;color:#edf8ff;border:1px solid #425c70;padding:10px;min-width:260px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;border-bottom:1px solid #2c3d4c;padding:10px}th{color:#b8d0e1}td:nth-child(n+4){font-variant-numeric:tabular-nums;white-space:nowrap}.file{max-width:320px;overflow-wrap:anywhere}.notice{color:#ffc786}.status{min-height:1.4em;color:#b9def7}.layers label{background:#1e3145;padding:10px;border-radius:7px}.metrics{color:#9fbbc9;font-size:12px;display:block;margin:5px 0 0 22px}.tablewrap{overflow:auto}h2{font-size:18px;margin:0 0 16px}@media(max-width:700px){body{padding:14px}.bus{min-width:120px}td,th{padding:7px}}
+</style>
+</head>
+<body>
+<h1>Morningstar Port · 音频试听</h1>
+<p>现有素材试听与分轨混音测试。三首音乐都是完整混音；机体底噪可单独叠加。真实音乐声部分轨尚未提供。全部素材来源许可<strong class="notice">待用户确认</strong>。</p>
+<p><a href="../?scene=rework">返回实机</a> · <a href="../assets/audio/LICENSES.md">来源与许可</a> · <a href="../docs/audio/现有BGM与响度报告.md">BGM 与响度报告</a> · <a href="../assets/audio/audio-analysis.json">测量数据</a></p>
+<div class="panel">
+<div class="controls" id="buses"></div>
+<p><button id="unlock">启用声音</button> <button id="pause" disabled>暂停全部</button> <button id="clear">停止并清理</button> <button id="warn" disabled>试听预警与 −6dB 压低</button></p>
+<div class="status" id="status" role="status">点击「启用声音」开始。</div>
+<p class="notice">独立 WebAudio 试听器，不等同于实机验收。页内保留输出余量并加峰值保护；不要将文件 LUFS 或试听结果当成实机最终混音响度。</p>
+</div>
+<section class="panel"><h2>完整音乐与机体底噪开关</h2>
+<label><input type="checkbox" id="mixSongs">允许三首完整音乐叠加（仅测试混音，默认一次一首）</label>
+<p>音乐以原文件速度播放；页内没有节拍对齐或拆分声部。底噪进入环境分轨。环境音、界面音尚无专属新素材，不用无关声音填充。</p>
+<div id="layers" class="layers"></div>
+</section>
+<section class="panel"><h2>全部音频 <span id="count"></span></h2>
+<input type="search" id="filter" placeholder="搜索文件或类别" aria-label="搜索文件或类别">
+<label><input id="loopSfx" type="checkbox">播放循环素材时循环</label>
+<div class="tablewrap"><table><thead><tr><th>播放</th><th>文件</th><th>类别 / 分轨</th><th>时长 s</th><th>LUFS-I</th><th>RMS dBFS</th><th>peak dBFS</th><th>估计 dBTP</th></tr></thead><tbody id="files"></tbody></table></div>
+</section>
+<p>测量：48kHz 解码、BS.1770 K 加权/双门控，4× 24-tap sinc true peak 估计。短于 400ms 的文件以静音补足测量窗。短瞬态声音不适合只按 LUFS-I 比较听感。总纲尚无绝对响度区间。</p>
+<script type="module">
+const BUS_NAMES={master:'总音量',music:'音乐',sfx:'音效',ambience:'环境',ui:'界面',warning:'提示 / 预警'};
+const values={master:.30,music:.32,sfx:.70,ambience:.35,ui:.70,warning:.85};
+const state={ctx:null,buses:{},buffers:new Map(),voices:new Map(),paused:false,duckUntil:0,duckTimer:0,files:[],epoch:0};
+const status=document.querySelector('#status'),fmt=v=>v==null?'静音 / 不适用':Number(v).toFixed(2),escape=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+for(const [key,name] of Object.entries(BUS_NAMES)){
+ const label=document.createElement('label');label.className='bus';label.innerHTML=`<span>${name} <output>${Math.round(values[key]*100)}%</output></span><input type="range" min="0" max="1" step="0.01" value="${values[key]}" aria-label="${name}">`;
+ label.querySelector('input').addEventListener('input',e=>{values[key]=Number(e.target.value);label.querySelector('output').textContent=Math.round(values[key]*100)+'%';applyGains();});document.querySelector('#buses').append(label);
+}
+function smooth(node,value,seconds=.025){node.gain.cancelScheduledValues(state.ctx.currentTime);node.gain.setTargetAtTime(value,state.ctx.currentTime,seconds);}
+function applyGains(){if(!state.ctx)return;const duck=state.ctx.currentTime<state.duckUntil?10**(-6/20):1;for(const key of Object.keys(BUS_NAMES))smooth(state.buses[key],values[key]*(['music','ambience'].includes(key)?duck:1));}
+async function unlock(){if(!state.ctx){state.ctx=new AudioContext();for(const key of Object.keys(BUS_NAMES)){const gain=state.ctx.createGain();gain.gain.value=values[key];state.buses[key]=gain;}const protection=state.ctx.createDynamicsCompressor();protection.threshold.value=-3;protection.knee.value=0;protection.ratio.value=20;protection.attack.value=.002;protection.release.value=.12;state.buses.master.connect(protection);protection.connect(state.ctx.destination);for(const key of Object.keys(BUS_NAMES))if(key!=='master')state.buses[key].connect(state.buses.master);}await state.ctx.resume();state.paused=false;document.querySelector('#pause').disabled=false;document.querySelector('#warn').disabled=false;document.querySelector('#pause').textContent='暂停全部';status.textContent='声音已启用。';}
+async function buffer(file){if(!state.buffers.has(file)){const response=await fetch('../'+file);if(!response.ok)throw Error('加载失败: '+file);state.buffers.set(file,await state.ctx.decodeAudioData(await response.arrayBuffer()));}return state.buffers.get(file);}
+function stop(id){const voice=state.voices.get(id);if(!voice)return;state.voices.delete(id);smooth(voice.gain,0,.008);voice.source.stop(state.ctx.currentTime+.04);voice.button?.setAttribute('aria-pressed','false');if(voice.button)voice.button.textContent='播放';if(voice.check)voice.check.checked=false;}
+function reset(){state.epoch++;for(const id of [...state.voices.keys()])stop(id);clearInterval(state.duckTimer);state.duckTimer=0;state.duckUntil=0;applyGains();status.textContent='已停止所有声源并清理播放状态。';}
+function duck(seconds){state.duckUntil=Math.max(state.duckUntil,state.ctx.currentTime+seconds);applyGains();if(!state.duckTimer)state.duckTimer=setInterval(()=>{if(!state.ctx||state.ctx.currentTime<state.duckUntil)return;clearInterval(state.duckTimer);state.duckTimer=0;applyGains();status.textContent='预警结束；音乐与环境恢复。';},40);status.textContent='预警：音乐与环境已压低 6dB。';}
+async function play(file,id,{loop=false,button=null,check=null,bus='sfx',gain=.8}={}){
+ const epoch=state.epoch; await unlock();if(state.voices.has(id)){stop(id);return;}
+ const decoded=await buffer(file);if(epoch!==state.epoch||(check&&!check.checked))return null;
+ const group=[...state.voices].filter(([,v])=>v.file===file);if(group.length>=3)stop(group[0][0]);
+ const source=state.ctx.createBufferSource(),volume=state.ctx.createGain();source.buffer=decoded;source.loop=loop;volume.gain.value=0;source.connect(volume);volume.connect(state.buses[bus]);smooth(volume,gain,.012);
+ const voice={source,gain:volume,file,bus,button,check};state.voices.set(id,voice);source.onended=()=>{source.disconnect();volume.disconnect();if(state.voices.get(id)===voice){state.voices.delete(id);button?.setAttribute('aria-pressed','false');if(button)button.textContent='播放';if(check)check.checked=false;}};
+ if(button){button.setAttribute('aria-pressed','true');button.textContent='停止';}source.start();if(bus==='warning')duck(decoded.duration+.25);return voice;
+}
+const classify=file=>file.includes('.mp3')?'music':file.includes('machine_bed')?'ambience':/(locking_beep|servo_warning)/.test(file)?'warning':'sfx';
+const songLabel=file=>file.split('/').pop().replace('.mp3','');
+function fail(error){status.textContent='错误：'+error.message;console.error(error);}
+document.querySelector('#unlock').onclick=()=>unlock().catch(fail);
+document.querySelector('#clear').onclick=reset;
+document.querySelector('#pause').onclick=async()=>{if(!state.ctx)return;state.paused=!state.paused;await state.ctx[state.paused?'suspend':'resume']();document.querySelector('#pause').textContent=state.paused?'恢复全部':'暂停全部';status.textContent=state.paused?'所有声音暂停；压低时钟同步冻结。':'所有声音恢复。';};
+document.querySelector('#warn').onclick=()=>play('assets/audio/drone_locking_beep_clean.wav','warning-test',{bus:'warning'}).catch(fail);
+document.querySelector('#filter').oninput=e=>{const q=e.target.value.toLowerCase();for(const row of document.querySelectorAll('#files tr'))row.hidden=!row.textContent.toLowerCase().includes(q);};
+try{
+ const [analysis,manifest]=await Promise.all([fetch('../assets/audio/audio-analysis.json').then(r=>r.json()),fetch('../assets/audio/sfx_manifest_v4.json').then(r=>r.json())]);state.files=analysis.files;document.querySelector('#count').textContent='('+state.files.length+')';
+ for(const record of state.files){
+  const bus=classify(record.file),entry=manifest.find(x=>x.file===record.file),category=record.file.endsWith('.mp3')?'完整音乐':entry?.category||'VFX 破防音';
+  const row=document.createElement('tr');row.innerHTML=`<td><button aria-pressed="false">播放</button></td><td class="file">${escape(record.file)}</td><td>${escape(category)} / ${BUS_NAMES[bus]}</td><td>${record.decodedDurationSeconds.toFixed(3)}</td><td>${fmt(record.integratedLufs)}</td><td>${fmt(record.rmsDbfs)}</td><td>${fmt(record.samplePeakDbfs)}</td><td>${fmt(record.estimatedTruePeakDbtp)}</td>`;
+  const button=row.querySelector('button');button.onclick=async()=>{if(state.voices.has('file:'+record.file)){stop('file:'+record.file);return;}button.disabled=true;try{await play(record.file,'file:'+record.file,{bus,button,loop:!!entry?.loop&&document.querySelector('#loopSfx').checked});}catch(e){fail(e);}finally{button.disabled=false;}};document.querySelector('#files').append(row);
+  if(record.file.endsWith('.mp3')||record.file.includes('machine_bed')){
+   const label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';label.append(check,document.createTextNode(' '+songLabel(record.file)));const metrics=document.createElement('span');metrics.className='metrics';metrics.textContent=`${fmt(record.integratedLufs)} LUFS-I · ${record.decodedDurationSeconds.toFixed(2)}s`;label.append(metrics);document.querySelector('#layers').append(label);
+   check.onchange=async()=>{const id='layer:'+record.file;if(!check.checked){stop(id);return;}if(bus==='music'&&!document.querySelector('#mixSongs').checked){for(const [key,voice] of [...state.voices])if(voice.bus==='music')stop(key);}try{const voice=await play(record.file,id,{bus,check,loop:true,gain:.75});check.checked=!!voice;}catch(e){check.checked=false;fail(e);}};
+  }
+ }
+}catch(e){fail(e);}
+window.addEventListener('pagehide',()=>{reset();state.ctx?.close();});
+window.__audioAudition={state,values,play,stop,reset,duck,applyGains};
+</script>
+</body></html>
+

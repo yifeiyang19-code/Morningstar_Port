@@ -2114,7 +2114,7 @@ export default class BossScene extends Phaser.Scene {
     this.registry.set("gameConfig", config);
 
     if (this.bgm?.music) {
-      this.bgm.music.setVolume(config.audio.bgm.volume);
+      this.bgm.setVolume(config.audio.bgm.volume);
     }
 
     this.refreshPauseMenuText();
