@@ -380,6 +380,106 @@
       "layerRole": "body",
       "stretch": "none",
       "palette": "palettes/magnetic-purple.png"
+    },
+    {
+      "id": "lock-line-body",
+      "file": "lock-line-body.png",
+      "frameWidth": 120,
+      "frameHeight": 36,
+      "columns": 4,
+      "rows": 1,
+      "frameCount": 4,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 60,
+        "y": 18
+      },
+      "mirrorX": false,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "warning",
+      "stretch": "none",
+      "palette": "palettes/danger.png"
+    },
+    {
+      "id": "lock-line-field",
+      "file": "lock-line-field.png",
+      "frameWidth": 120,
+      "frameHeight": 36,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 60,
+        "y": 18
+      },
+      "mirrorX": false,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "warning",
+      "stretch": "none",
+      "palette": "palettes/danger.png"
+    },
+    {
+      "id": "lock-line-pulse",
+      "file": "lock-line-pulse.png",
+      "frameWidth": 36,
+      "frameHeight": 36,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 18,
+        "y": 18
+      },
+      "mirrorX": false,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "warning",
+      "stretch": "none",
+      "palette": "palettes/danger.png"
+    },
+    {
+      "id": "lock-line-flash",
+      "file": "lock-line-flash.png",
+      "frameWidth": 120,
+      "frameHeight": 36,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 60,
+        "y": 18
+      },
+      "mirrorX": false,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "core",
+      "stretch": "none",
+      "palette": "palettes/danger.png"
     }
   ],
   "animations": [
@@ -659,6 +759,78 @@
         1000
       ],
       "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "lock-line-body",
+      "sheet": "lock-line-body",
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "durationsMs": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "lock-line-field",
+      "sheet": "lock-line-field",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "lock-line-pulse",
+      "sheet": "lock-line-pulse",
+      "frames": [
+        0
+      ],
+      "durationsMs": [
+        50
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "lock-line-flash",
+      "sheet": "lock-line-flash",
+      "frames": [
+        0
+      ],
+      "durationsMs": [
+        50
+      ],
+      "loop": false,
       "holdLast": false,
       "markers": []
     }
@@ -1320,6 +1492,168 @@
         "sockets": {},
         "contacts": []
       }
+    ],
+    "lock-line-body": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 0,
+          "y": 15,
+          "width": 120,
+          "height": 6
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 0,
+          "y": 15,
+          "width": 120,
+          "height": 6
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 0,
+          "y": 15,
+          "width": 120,
+          "height": 6
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 0,
+          "y": 15,
+          "width": 120,
+          "height": 6
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "lock-line-field": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 0,
+          "y": 7,
+          "width": 120,
+          "height": 21
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 0,
+          "y": 7,
+          "width": 120,
+          "height": 21
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 0,
+          "y": 7,
+          "width": 120,
+          "height": 21
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 0,
+          "y": 9,
+          "width": 120,
+          "height": 19
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 0,
+          "y": 7,
+          "width": 120,
+          "height": 23
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 0,
+          "y": 7,
+          "width": 120,
+          "height": 22
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 0,
+          "y": 7,
+          "width": 120,
+          "height": 22
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 0,
+          "y": 6,
+          "width": 120,
+          "height": 24
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "lock-line-pulse": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 0,
+          "y": 9,
+          "width": 36,
+          "height": 19
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "lock-line-flash": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 0,
+          "y": 15,
+          "width": 120,
+          "height": 6
+        },
+        "sockets": {},
+        "contacts": []
+      }
     ]
   },
   "audio": [],
@@ -1450,6 +1784,42 @@
       "origin": "source/cargo-yellow-reference.png",
       "license": "existing-project-asset",
       "changes": "Approved native-pixel candidate copied byte-for-byte. Preserved own cargo source structure and native visible bounds; Boss-purple palette and alpha160. Source rect [24, 734, 584, 271]."
+    },
+    {
+      "files": [
+        "lock-line-body.png"
+      ],
+      "classification": "modified",
+      "origin": "Existing project source/lock-beam.png; full horizontal segment, danger palette and non-white warning core",
+      "license": "existing-project-asset",
+      "changes": "Approved native PNG copied byte-for-byte from candidate. Fixed25/12, locked danger palette and alpha cleanup; no code-drawn geometry."
+    },
+    {
+      "files": [
+        "lock-line-field.png"
+      ],
+      "classification": "new",
+      "origin": "Built-in image_gen reference edit using source/lock-beam.png and approved source/magnetic-cargo-wrap-source.png; selected raw source/lock-line-magnetic-source.png",
+      "license": "existing-project-reference and project-generated-art",
+      "changes": "Approved native PNG copied byte-for-byte from candidate. Fixed25/12, locked danger palette and alpha cleanup; no code-drawn geometry."
+    },
+    {
+      "files": [
+        "lock-line-pulse.png"
+      ],
+      "classification": "modified",
+      "origin": "36x36 crop at [36,0,72,36] of native lock-line-field frame0, same generated reference energy texture",
+      "license": "existing-project-reference and project-generated-art",
+      "changes": "Approved native PNG copied byte-for-byte from candidate. Fixed25/12, locked danger palette and alpha cleanup; no code-drawn geometry."
+    },
+    {
+      "files": [
+        "lock-line-flash.png"
+      ],
+      "classification": "modified",
+      "origin": "White-mask conversion of native lock-line-body frame0; separate flash layer",
+      "license": "existing-project-asset",
+      "changes": "Approved native PNG copied byte-for-byte from candidate. Fixed25/12, locked danger palette and alpha cleanup; no code-drawn geometry."
     }
   ],
   "approvals": [
@@ -1477,6 +1847,22 @@
       "source": "direct user reply: 视觉确认通过。允许打包交核心接入。",
       "preview": "draft/cargo-colours.gif",
       "additionalPreview": "draft/cargo-colours-terrain.gif"
+    },
+    {
+      "date": "2026-10-01",
+      "scope": "item4 lock warning: orange-red axis4, circulating magnetic-field arcs8, directionally accelerating pulse1 and terminal white flash1; native shape/colour/registration and reviewed visual rhythm",
+      "status": "user-approved",
+      "authorization": "已授权交给核心接入",
+      "source": "direct user: 已检查目前的预警线。视觉确认通过。允许接入",
+      "preview": "draft/lock-line.gif?style=magnetic-flow&reload=1",
+      "additionalPreview": "draft/lock-line-quarter-speed.gif?style=magnetic-flow&reload=1",
+      "assets": [
+        "lock-line-body",
+        "lock-line-field",
+        "lock-line-pulse",
+        "lock-line-flash"
+      ],
+      "gameplayBoundary": "Uses existing actual lock/fire events; no change to targeting rules, lock window, projectile speed or launch sequence. Full integrated skill and other candidate effects still await acceptance."
     }
   ]
 }

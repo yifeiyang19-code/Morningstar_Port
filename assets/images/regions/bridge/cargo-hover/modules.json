@@ -1,0 +1,765 @@
+{
+  "schemaVersion": 2,
+  "region": "bridge",
+  "date": "2026-10-01",
+  "stage": "模块清单",
+  "status": "已实现待验收",
+  "purpose": "按用户指定的逐步化为齑粉表现，重新设计Cargo侧一屏桥梁模块；清单不加载进游戏，未制作或接入粉碎动画。",
+  "scope": {
+    "concept": "bridge-cargo-hover-concept.png",
+    "comparison": "bridge-cargo-comparison.png",
+    "reviewBounds": [
+      3700,
+      -840,
+      4000,
+      2250
+    ],
+    "reviewCenter": [
+      5700,
+      285
+    ],
+    "canvas": [
+      1920,
+      1080
+    ],
+    "sceneArtworkBounds": [
+      3700,
+      0,
+      4000,
+      1500
+    ],
+    "outsideScope": "保持现状；未经新的镜头概念确认，不推广至其他桥段或塔顶/C3接口。",
+    "geometryChanges": false,
+    "sharedOrSkillCoreChanges": false
+  },
+  "specification": {
+    "units": "素材尺寸均为1920×1080画布像素；灰盒/切割尺寸均为世界单位。",
+    "assetScale": {
+      "numerator": 25,
+      "denominator": 12
+    },
+    "camera": "COMBAT_ZOOM，仅从配置读取；本屏参考缩放0.48。",
+    "palette": "bridge-cargo-palette.png",
+    "lightDirection": "左上",
+    "runtimeStretch": false,
+    "largeStructures": "两段装甲与可站立顶沿合并为大型原生素材；后挡板、导轨与悬浮单元独立，使用同一真实切割区间。",
+    "repetition": "后侧挡板可重复；相位从原始桥段起点计算，尾段裁切。粒化掩膜只改变原结构透明度，不拼出桥体。",
+    "brightness": {
+      "background": [
+        20,
+        35
+      ],
+      "structure": [
+        35,
+        55
+      ],
+      "walkingLip": [
+        70,
+        90
+      ],
+      "measurement": "Rec.709主体中间调中位数，排除透明、描边与少量高光。"
+    },
+    "playerOcclusion": "后侧挡板始终在玩家之后；近侧装甲或断口若遮住玩家，则局部剖开或淡出，保持通行几何不变。",
+    "powder": "粒子主体1–4画布像素、少量最大6像素；蓝灰金属粉和少量冷青芯光碎点。粒子、粉尘使用素材，不能用代码画点/线充当美术。"
+  },
+  "spanSources": [
+    {
+      "rootId": 594,
+      "rect": [
+        3232,
+        128,
+        1952,
+        80
+      ],
+      "rasterWidth": 937,
+      "rasterWorldWidth": 1952.0833333333333,
+      "widthError": 0.08333333333325754,
+      "reviewedOriginalBreak": {
+        "side": "right",
+        "x": 5184
+      },
+      "otherEnd": "左端接既有A1桥面接口，保持原样。",
+      "spanKey": "cargo-hover-west",
+      "rootIdUse": "本次布局实际ID，仅作核对；正式接入按spanKey对应的锁定灰盒矩形定位原平台并读取实时id，不硬编码该数字。"
+    },
+    {
+      "rootId": 596,
+      "rect": [
+        5510,
+        320,
+        2960,
+        80
+      ],
+      "rasterWidth": 1421,
+      "rasterWorldWidth": 2960.4166666666665,
+      "widthError": 0.4166666666665151,
+      "reviewedOriginalBreak": {
+        "side": "left",
+        "x": 5510
+      },
+      "otherEnd": "右端超出本屏，未作为此次造型评审范围。",
+      "spanKey": "cargo-hover-east",
+      "rootIdUse": "本次布局实际ID，仅作核对；正式接入按spanKey对应的锁定灰盒矩形定位原平台并读取实时id，不硬编码该数字。"
+    }
+  ],
+  "modules": [
+    {
+      "id": "B01",
+      "name": "整段承重桥体（装甲与顶沿合并）",
+      "sourceClass": "现有素材改造",
+      "sourceRefs": [
+        "bridge-cargo-hover-concept.png",
+        "assets/images/rework/production-study-v1/steel-atlas.png"
+      ],
+      "plannedAssets": [
+        {
+          "file": "modules/armor-west.png",
+          "size": [
+            937,
+            120
+          ]
+        },
+        {
+          "file": "modules/armor-east.png",
+          "size": [
+            1421,
+            120
+          ]
+        }
+      ],
+      "states": {
+        "intact": "完整蓝钢主壳，上方12px为连续明亮顶沿；主壳与顶沿同一大图，顶边贴合原支撑线。",
+        "eroding": "只在已实际删除的区间内取原材质快照，叠加B07粒化；静态桥体与可站立顶沿在碰撞移除当帧裁掉。",
+        "cut": "剩余区间保持原根纹理相位；新增断缘由B04叠加在存活区间内。",
+        "destroyed": "粉尘散尽后完全空缺，不留整块装甲。"
+      },
+      "layer": "脚下前景；若与玩家重叠，局部剖开或淡出。",
+      "movingParts": "无；顶沿不能在非实体尾迹中保持连续轮廓。",
+      "assetStatus": "未完成",
+      "mergedFrom": [
+        "原B01装甲主壳",
+        "原B02可站立顶沿"
+      ]
+    },
+    {
+      "id": "B02",
+      "name": "后侧挡板",
+      "sourceClass": "现有素材改造",
+      "sourceRefs": [
+        "bridge-cargo-hover-concept.png"
+      ],
+      "plannedAssets": [
+        {
+          "file": "modules/rear-parapet.png",
+          "size": [
+            120,
+            48
+          ]
+        }
+      ],
+      "states": {
+        "intact": "蓝钢挡板和稀疏琥珀连接点，无人物标识。",
+        "eroding": "与桥体共用真实删除区间；原挡板局部裂成细簇，随后进入B08/B09。",
+        "cut": "剩余挡板在真实边界以B04后层断缘收口。",
+        "destroyed": "缺口内没有挡板或悬空立柱。"
+      },
+      "layer": "玩家后方，不能画进前层遮挡人物。",
+      "movingParts": "无；不新增碰撞墙。",
+      "assetStatus": "未完成"
+    },
+    {
+      "id": "B03",
+      "name": "原有爆炸断口",
+      "sourceClass": "现有素材改造",
+      "sourceRefs": [
+        "bridge-cargo-hover-concept.png"
+      ],
+      "plannedAssets": [
+        {
+          "file": "modules/original-end-left.png",
+          "size": [
+            60,
+            192
+          ],
+          "slices": {
+            "rear": [
+              0,
+              0,
+              60,
+              48
+            ],
+            "front": [
+              0,
+              48,
+              60,
+              144
+            ]
+          }
+        },
+        {
+          "file": "modules/original-end-right.png",
+          "size": [
+            60,
+            192
+          ],
+          "slices": {
+            "rear": [
+              0,
+              0,
+              60,
+              48
+            ],
+            "front": [
+              0,
+              48,
+              60,
+              144
+            ]
+          }
+        }
+      ],
+      "states": {
+        "intact": "初始爆炸扭曲剪影保持已通过概念；本状态指未遭Boss的新切割。",
+        "eroding": "前沿扫过原端点时，端口素材与主桥一起局部粒化，不整件提前隐去。",
+        "cut": "原端点还存活则保留；被吃掉后改用B04侵蚀断缘。",
+        "destroyed": "所属区间消失时不绘制。"
+      },
+      "layer": "图集后48px/前144px分别取用；裂齿没有碰撞，不作为可站立边缘。",
+      "movingParts": "原有倾斜悬浮单元按B05拆件，预绘角度。",
+      "assetStatus": "未完成"
+    },
+    {
+      "id": "B04",
+      "name": "永久侵蚀断缘",
+      "sourceClass": "需要新画",
+      "sourceRefs": [
+        "bridge-cargo-hover-concept.png"
+      ],
+      "plannedAssets": [
+        {
+          "file": "modules/eroded-edge-left-front.png",
+          "size": [
+            12,
+            120
+          ]
+        },
+        {
+          "file": "modules/eroded-edge-right-front.png",
+          "size": [
+            12,
+            120
+          ]
+        },
+        {
+          "file": "modules/eroded-edge-left-rear.png",
+          "size": [
+            12,
+            48
+          ]
+        },
+        {
+          "file": "modules/eroded-edge-right-rear.png",
+          "size": [
+            12,
+            48
+          ]
+        }
+      ],
+      "states": {
+        "intact": "不存在Boss新增断缘；初始爆炸端点仍用B03。",
+        "eroding": "断缘跟随实际存活边界，不能留在激光请求范围或旧位置。",
+        "cut": "剩余桥端是暗色细碎、凹凸的侵蚀边缘，露出少量断芯；不保留原方案的宽大干净金属截面。",
+        "destroyed": "剩余区间被全部吃掉后，同步移除断缘。"
+      },
+      "layer": "前/后分层，全部裁在存活桥段内，极短段两端也不得跨缺口。",
+      "movingParts": "永久断缘静态；B07/B08/B09短时粉碎结束后，只留下该断缘。",
+      "assetStatus": "未完成",
+      "replaces": "原B05激光新增切断面"
+    },
+    {
+      "id": "B05",
+      "name": "悬浮单元",
+      "sourceClass": "现有素材改造",
+      "sourceRefs": [
+        "bridge-cargo-hover-concept.png"
+      ],
+      "plannedAssets": [
+        {
+          "file": "modules/hover-shell.png",
+          "size": [
+            120,
+            48
+          ]
+        },
+        {
+          "file": "modules/hover-core.png",
+          "size": [
+            72,
+            24
+          ]
+        },
+        {
+          "file": "modules/hover-glow.png",
+          "size": [
+            120,
+            24
+          ]
+        }
+      ],
+      "states": {
+        "intact": "壳体、芯光和光晕独立，位置与方向按原根坐标锁定。",
+        "eroding": "三件各自与同一实际存活区间相交裁切；光刃只吃掉扫过部分，材质快照与桥体共用B07/B08/B09。",
+        "cut": "剩余半件仍可见；切开处使用细碎侵蚀边缘，不采用触碰即整件消失。",
+        "destroyed": "最后一部分被切掉才完全消失，光晕也不独立留在缺口。"
+      },
+      "layer": "脚下；光晕在壳体后，裁切不能照亮被删空区间。",
+      "movingParts": "仅制作粉碎相关状态；桥面不浮动，不额外加入待确认的待机脉冲。",
+      "assetStatus": "未完成"
+    },
+    {
+      "id": "B06",
+      "name": "内嵌冷青导轨芯光",
+      "sourceClass": "现有素材改造",
+      "sourceRefs": [
+        "bridge-cargo-hover-concept.png"
+      ],
+      "plannedAssets": [
+        {
+          "file": "modules/conduit-core.png",
+          "size": [
+            336,
+            36
+          ]
+        },
+        {
+          "file": "modules/conduit-core-off.png",
+          "size": [
+            336,
+            36
+          ]
+        }
+      ],
+      "states": {
+        "intact": "固定长度芯光放入主壳已有槽内，冷青只占少量面积。",
+        "eroding": "扫过位置在实际删除当帧断光，再出现少量短时冷青细粒；未切部分不整体熄灭。",
+        "cut": "同一存活区间裁切，端头在B04处终止。",
+        "destroyed": "缺口内没有连通光带或孤立灯芯。"
+      },
+      "layer": "装甲槽内，原相位保持。",
+      "movingParts": "EMP格挡充能、预警与激光效果仍由技能/特效核心负责，不改变其规则。",
+      "assetStatus": "未完成"
+    },
+    {
+      "id": "B07",
+      "name": "共用粒化前沿掩膜",
+      "sourceClass": "需要新画",
+      "sourceRefs": [
+        "bridge-cargo-hover-concept.png"
+      ],
+      "plannedAssets": [
+        {
+          "file": "modules/erosion-mask-narrow.png",
+          "size": [
+            96,
+            216
+          ],
+          "frameSize": [
+            12,
+            216
+          ],
+          "frames": 8
+        },
+        {
+          "file": "modules/erosion-mask-medium.png",
+          "size": [
+            192,
+            216
+          ],
+          "frameSize": [
+            24,
+            216
+          ],
+          "frames": 8
+        },
+        {
+          "file": "modules/erosion-mask-wide.png",
+          "size": [
+            384,
+            216
+          ],
+          "frameSize": [
+            48,
+            216
+          ],
+          "frames": 8
+        }
+      ],
+      "states": {
+        "intact": "不显示粒化。",
+        "eroding": "仅对实际新删区间内的原材质快照做透明粒化；桥体、顶沿、挡板、芯光和悬浮单元使用同一根坐标/时钟。",
+        "cut": "前沿离开后移交B08/B09；不能把整块实心桥板作为过渡帧。",
+        "destroyed": "素材末帧全透明，随后销毁瞬态显示对象。"
+      },
+      "layer": "后层快照/前层快照分开应用；216px是艺术覆盖高度，不是伤害或碰撞高度。",
+      "movingParts": "8帧、先试配120ms；在每个删除提交的第一帧，顶沿已移除，快照只有不具站立轮廓的小簇。",
+      "assetStatus": "未完成",
+      "nativeCoverage": {
+        "rear": 48,
+        "body": 120,
+        "hover": 48
+      },
+      "widthPolicy": "12/24/48px是原生素材档位，不是物理切割单位；按真实区间裁切或重复，不拉伸。",
+      "materialIdentity": "掩膜只改透明度，蓝钢/导轨颜色来自删除前原图；不能把局部粉碎换成整段统一发白。",
+      "timingApproval": "待镜头尺度关键状态和动态验收"
+    },
+    {
+      "id": "B08",
+      "name": "细金属粒图集",
+      "sourceClass": "需要新画",
+      "sourceRefs": [
+        "bridge-cargo-hover-concept.png"
+      ],
+      "plannedAssets": [
+        {
+          "file": "modules/material-grains.png",
+          "size": [
+            96,
+            36
+          ],
+          "frameSize": [
+            12,
+            12
+          ],
+          "columns": 8,
+          "rows": 3,
+          "frames": 24,
+          "materialRows": [
+            "蓝灰装甲与挡板",
+            "少量冷青导轨/芯光",
+            "更细的暗灰粉末"
+          ]
+        }
+      ],
+      "states": {
+        "intact": "无粒子。",
+        "eroding": "只从真实新删区间内原材质不透明位置少量发出；蓝钢最多，冷青更少。",
+        "cut": "细粒略向切割方向散开并下沉，继续变细、变淡。",
+        "destroyed": "末帧透明；无碰撞、伤害、落地堆积或可站立残骸。"
+      },
+      "layer": "局部、短时，不能挡住人物或形成第二条亮沿。",
+      "movingParts": "每种材质8帧、先试配200ms；画布粒子主体1–4px，少量≤6px，不掉落大块桥板。",
+      "assetStatus": "未完成"
+    },
+    {
+      "id": "B09",
+      "name": "稀薄粉尘尾迹",
+      "sourceClass": "需要新画",
+      "sourceRefs": [
+        "bridge-cargo-hover-concept.png"
+      ],
+      "plannedAssets": [
+        {
+          "file": "modules/powder-trail.png",
+          "size": [
+            768,
+            96
+          ],
+          "frameSize": [
+            96,
+            96
+          ],
+          "frames": 8
+        }
+      ],
+      "states": {
+        "intact": "无粉尘。",
+        "eroding": "蓝灰稀薄粉尘只在新删材料附近出现，保留大量透明空隙。",
+        "cut": "在前沿后方短暂扩散，逐渐变细并消失；新切部位可继续产生新的局部尾迹。",
+        "destroyed": "末帧透明，缺口内没有持续烟幕、残壳或堆积平台。"
+      },
+      "layer": "弱于结构主体，不把Cargo背景整体遮暗。",
+      "movingParts": "8帧、先试配400ms；采用原生帧，不靠拉伸做巨型烟幕。",
+      "assetStatus": "未完成"
+    }
+  ],
+  "sourceDecision": {
+    "purchasedReference": "Bridge Constructor及现有steel-atlas用于钢板、接头和金属明暗参考；现有已购素材没有可直接接入的整套悬浮桥。",
+    "newPurchaseRequired": false,
+    "editingMethod": "后续以已通过概念及现有素材为参考编辑；缩至上述网格，量化到本屏色板，清理透明轮廓后再接入。",
+    "background": "沿用Cargo现状，不制作或替换背景。"
+  },
+  "cutContract": {
+    "owner": "FullPortFracture.js / FullPortBridgeCut.js，桥区只消费既有切割结果。",
+    "geometryUnit": "任意世界坐标半开区间[x,x+w)，不是250世界单位的素材格。",
+    "tuningReference": {
+      "length": 700,
+      "chunk": 80,
+      "status": "当前核心试配，不由地图锁定或修改。"
+    },
+    "retainedRecords": "breakable主桥平台、同id的kind=deck美术，以及kind=trussRun且y=deck.y+86的后层记录。",
+    "rootIdentity": "平台子段id=fracture-deck-N，fractureRoot为原根id；美术另保留区域专属不可变bridgeRootId/bridgeStartX/bridgeEndX/bridgeStyle/原端口状态。",
+    "proposedArtMetadata": {
+      "bridgeRootId": "原平台id",
+      "bridgeStartX": "原起点",
+      "bridgeEndX": "原终点",
+      "bridgeStyle": "cargo-hover",
+      "bridgeOriginalStartState": "原左端状态",
+      "bridgeOriginalEndState": "原右端状态",
+      "bridgeSpanKey": "Cargo侧锁定桥段的稳定素材键：cargo-hover-west / cargo-hover-east"
+    },
+    "mutation": "核心开掉旧支撑行，精确创建剩余区间，同步更新静态碰撞、导航矩形、平台数据和两层美术；已有invalidate刷新区域绘制。",
+    "artStates": "同一真实存活区间裁切全部桥体部件；新增端点使用B04侵蚀断缘；原爆炸端点仍存活时保持B03；删除区间只允许短时非实体细粒和粉尘。",
+    "phase": "所有主壳、重复顶沿、挡板、芯光和悬浮单元都锚定原根坐标；子段起点不得成为新的重复起点。",
+    "rendering": "bridge.art.js只接管本屏专属元数据的deck/trussRun；其他绘制委托原方法。悬浮单元由原根位置与存活区间相交派生，不能另加不受切割控制的独立art行。",
+    "preciseRemoval": "静态顶沿、壳体、挡板、芯光与悬浮单元在碰撞删除当帧裁切；原材质快照只取实际新删区间的交集，重叠空洞不重复粉碎，小数切割坐标不改。粒子没有完整可站立轮廓。",
+    "limits": "累计破坏无上限；完全毁掉的区间不绘制、不碰撞、不导航；无掉落伤害、无下方恢复平台。",
+    "interfaces": "A1两段主桥端点与高差不变；A2/A3、C3、坡道、维修井及塔顶均不修改。",
+    "coordination": {
+      "thread": "技能agent",
+      "previousReview": "技能核心已确认旧版静态残段/断面裁图兼容；此结论不覆盖本轮新增的连续粉碎接口。",
+      "currentReview": "已发送本轮连续提交与实际删除事件的只读评审请求；尚未把请求当作确认。"
+    },
+    "coreCadenceIssue": {
+      "current": "cursor逐帧推进，cutTo在约80世界单位的批次后提交；cancel的已走过尾段直接调用cutBridge，但不写fracture-cut日志。",
+      "canvasStepAtReferenceZoom": 38.4,
+      "approxStepMsAtCurrentTuning": 137,
+      "consequence": "区域差分可以诚实同步每批删除，无法只靠贴图做到光刃每帧走过即毁掉一点。",
+      "requiredReview": "技能核心评估按真实cursor逐逻辑帧/更细步长提交，以及频繁碰撞重建和全图美术invalidate的开销；地图不自行改chunk、伤害或节奏。",
+      "interfaceChangeStatus": "已提出，只读评审；未实施、未获连续表现实机验收。"
+    },
+    "proposedCommitEvent": {
+      "status": "待技能核心评审/实施，现有fracture-cut仅是日志，不是可订阅事件",
+      "name": "fracture-material-removed",
+      "fields": {
+        "castId": "本次施放ID",
+        "rootId": "原桥根ID",
+        "at": "战斗逻辑时钟",
+        "sequence": "同施放单调序号",
+        "cursor": "激光实际走过坐标",
+        "committedTo": "已经提交碰撞删除的边界",
+        "removedRanges": "[{left,right,y,h}]；本次真实新删区间，排除已有空洞"
+      },
+      "emission": "碰撞、导航及前后层艺术数据同步完成后发送；正常切割与打断补删尾段走同一通知，不提前发送。",
+      "materialSource": "地图按rootId、原根素材坐标与removedRanges重建原材质取样，不要求核心发送纹理或桥壳图像。",
+      "deduplication": "castId+sequence；实际区间与前后存活差分交叉核对，无新删材料不发粉尘。",
+      "endEvent": "fracture-ended {castId,at,reason}；停止新发射，已生成短尾迹自然消散。"
+    },
+    "regionalFallback": {
+      "path": "bridge.art.js initialize保存本屏根桥存活区间，包装该art实例invalidate；比较old−new，只给真实删除部分生成瞬态素材，随后更新快照。",
+      "limits": "可不改核心，但只能同步现有批次；缺少技能castId，以rootId和本地序号管理。本方案可验证材料同步，不作为连续齑粉表现已完成的替代。"
+    },
+    "rootBinding": "布局同步可能改变全图数字ID；initialize按spanKey对应的锁定灰盒矩形识别原平台，bridgeRootId取该平台真实id，子段使用fractureRoot。素材不硬编码审核时数字ID。"
+  },
+  "nextStage": {
+    "requires": "本清单为重设计提案；先在真实镜头尺度确认粉碎关键状态，再锁定模块细节并制作中间帧/拼装。完好桥概念保持已通过，不推广其他区域。",
+    "firstDeliverable": "在已通过的一屏概念和真实镜头尺度上，制作局部粒化、细粒/粉尘、消散后缺口三种关键状态供确认；随后做完整原生素材/中间帧。",
+    "artAcceptance": "同机位概念/实机/Rec.709灰度；检查剪影、细粒尺度、粉尘透明度、人物可见、Cargo背景保持。概念图不能代替实机截图。",
+    "behaviorAcceptance": "正式接入后A/D+空格二段跳往返；核对扫过桥面逐步消失、实际碰撞与所有材料一致、悬浮单元局部粉碎；覆盖重复切、跨已有空洞、切穿单元、全毁、打断尾段、暂停/恢复、重试及失足退路。",
+    "coreDependency": "若技能核心尚未改为连续提交，只能验收批次同步与素材，不宣布连续粉碎完成。"
+  },
+  "validation": {
+    "date": "2026-10-01",
+    "testedCodeHead": "3e5ff3903ced6f4a1773d13e5d3716c1993a9ac8",
+    "moduleManifest": "PASS：9类/19张计划纹理；原生尺寸、帧图集、源图与灰盒误差、所有状态、范围、真实根对象绑定及未实施核心接口核对。",
+    "acceptance": "PASS：同步main后运行node tools/acceptance.cjs，41项/32段按键路线，浏览器错误0，报告与trace完成，源文件哈希一致；不是粉碎动画实机验收。",
+    "userApproval": "用户已指定逐步齑粉方向；重设计模块细节、关键状态、动态与实机均待验收。",
+    "bridgeChecks": "PASS：check_full_port_bridge_cut 6项、check_full_port_fracture 16项；本轮未改运行时代码。",
+    "regionSplit": "FAIL：旧全图基线未包含main中east/underEast的已合入灰盒调整，且数字ID随前序对象数量改变；本轮未修改共享断言或这些区域。",
+    "evidence": "artifacts/acceptance/2026-10-01T22-28-51-393Z/"
+  },
+  "designDirection": {
+    "date": "2026-10-01",
+    "status": "已批准待实现",
+    "userInstruction": "平台会被boss的切割一点一点化为齑粉",
+    "sequence": [
+      "完好结构",
+      "沿实际切割前沿局部粒化",
+      "细粒与短时粉尘",
+      "永久空缺"
+    ],
+    "approvedIntactAppearance": "高科技悬浮桥、蓝钢装甲、内嵌冷青导轨、独立悬浮单元及Cargo背景保持已通过概念。",
+    "physicalResult": "切过部分实际删除，残留区间保持原几何；细粒与粉尘没有碰撞、伤害、落地堆积或可站立残骸。",
+    "detailApproval": "模块细节、帧数、粒形与粉尘节奏待用户验收；用户指定方向不等于动态素材通过。"
+  },
+  "powderSequence": {
+    "scope": "仅Cargo侧已通过概念的一屏，材料状态全部由同一实际切割边界驱动。",
+    "states": [
+      {
+        "state": "完好",
+        "trigger": "前沿未到达",
+        "collision": "原支撑保留",
+        "art": "蓝钢装甲、连续顶沿、挡板、悬浮单元与芯光保持原样"
+      },
+      {
+        "state": "局部粒化",
+        "trigger": "核心已提交该区间实际删除",
+        "collision": "该区间已不存在",
+        "art": "静态结构立即裁去；瞬态快照从第一帧起不保留完整顶沿，呈现细簇与小孔"
+      },
+      {
+        "state": "细粒与粉尘",
+        "trigger": "删除后短时尾迹",
+        "collision": "没有新增实体",
+        "art": "小簇变成1–4px细粒，少量冷青碎点断续消散，粉尘透明稀薄"
+      },
+      {
+        "state": "永久空缺",
+        "trigger": "瞬态尾迹结束",
+        "collision": "持续缺失，不恢复",
+        "art": "只留真实剩余桥段及其薄侵蚀断缘"
+      }
+    ],
+    "proposedTiming": {
+      "erosionMs": 120,
+      "grainMs": 200,
+      "powderMs": 400,
+      "status": "试配，尚未动态验收；同时起于删除提交，各自收尾，不增加技能切割时长"
+    },
+    "pause": "所有瞬态年龄按战斗逻辑时钟计算；暂停冻结，恢复后继续。退出场景/重试统一清理。",
+    "interruption": "停止产生未来粉碎；实际已删的尾迹自然收尾；不能因Boss收招补毁未走过部分。"
+  },
+  "keyStateConcepts": {
+    "date": "2026-10-01",
+    "status": "已实现待验收",
+    "source": "imagegen编辑已通过概念，离线对齐局部材料、量化桥区色板；完好画面保持原像素，不是实机截图",
+    "files": [
+      {
+        "state": "granulation",
+        "file": "bridge-cargo-granulation-concept.png",
+        "canvas": [
+          1920,
+          1080
+        ],
+        "cutCanvas": [
+          1128,
+          1320
+        ],
+        "cutWorld": [
+          6050,
+          6450
+        ],
+        "editBounds": [
+          1104,
+          500,
+          432,
+          280
+        ],
+        "outsideChanged": 0,
+        "insideChanged": 42812,
+        "grainPixels": 2135,
+        "generated": true,
+        "kind": "concept assembled from imagegen material edits; not a gameplay capture",
+        "gameplayCapture": false
+      },
+      {
+        "state": "powder",
+        "file": "bridge-cargo-powder-concept.png",
+        "canvas": [
+          1920,
+          1080
+        ],
+        "cutCanvas": [
+          1128,
+          1464
+        ],
+        "cutWorld": [
+          6050,
+          6750
+        ],
+        "editBounds": [
+          1104,
+          500,
+          432,
+          280
+        ],
+        "outsideChanged": 0,
+        "insideChanged": 75675,
+        "grainPixels": 2810,
+        "generated": true,
+        "kind": "concept assembled from imagegen material edits; not a gameplay capture",
+        "gameplayCapture": false
+      },
+      {
+        "state": "gap",
+        "file": "bridge-cargo-gap-concept.png",
+        "canvas": [
+          1920,
+          1080
+        ],
+        "cutCanvas": [
+          1128,
+          1464
+        ],
+        "cutWorld": [
+          6050,
+          6750
+        ],
+        "editBounds": [
+          1104,
+          500,
+          432,
+          280
+        ],
+        "outsideChanged": 0,
+        "insideChanged": 75729,
+        "grainPixels": 0,
+        "generated": true,
+        "kind": "concept assembled from imagegen material edits; not a gameplay capture",
+        "gameplayCapture": false
+      }
+    ],
+    "detail": "bridge-cargo-powder-states-detail.png",
+    "paletteColors": 265,
+    "approval": "三种关键状态待用户确认；帧动画与正式素材尚未制作。",
+    "sourceNormalization": "工具输出1672×941，离线最近邻归一到画布网格后只提取破坏区素材；原桥/人物/Cargo背景不缩放、不整图重绘；这些是概念插片，不能直接当作最终运行时贴图。",
+    "visualGaps": [
+      "粒化前沿仍偏直、偏亮，结构到多孔小簇再化细粒的过渡较短。",
+      "装甲、导轨和悬浮壳体的粉化材质差别尚不明显。",
+      "静态粉尘主要是一带悬浮碎点；向右推进和消散顺序仍需中间帧验证。"
+    ],
+    "liveReference": {
+      "image": "bridge-cargo-live.png",
+      "gray": "bridge-cargo-live-gray.png",
+      "source": "沿用2026-10-01上轮同机位实机截帧，桥几何和本屏运行时美术本轮未改；不是新粉碎实机截图。",
+      "bounds": [
+        3700,
+        -840,
+        4000,
+        2250
+      ],
+      "canvas": [
+        1920,
+        1080
+      ],
+      "zoom": "COMBAT_ZOOM"
+    },
+    "productionApproval": {
+      "date": "2026-10-01",
+      "instruction": "允许开始制作",
+      "scope": "上一轮下一步：三种镜头尺度关键状态概念；不把此授权写成动态、最终素材或实机通过。"
+    },
+    "comparison": {
+      "file": "bridge-cargo-pulverization-comparison.png",
+      "order": [
+        "新粉碎关键状态概念",
+        "上轮同机位现状实机参考",
+        "实机Rec.709灰度参考"
+      ],
+      "panelSize": [
+        1920,
+        1080
+      ],
+      "liveReferenceIsCurrentRuntime": false,
+      "notice": "实机参考沿用上轮；本轮未接入粉碎。"
+    },
+    "validation": {
+      "date": "2026-10-01",
+      "testedCodeHead": "6e1dc9575ad0eaf121d9000ec51aea8763703d98",
+      "imageChecks": "PASS：三张1920×1080、265色桥区色板、编辑范围外RGBA差异0；人物区域差异0。",
+      "scope": "PASS：相对main仅桥区概念素材、清单与窄范围状态记录；运行时代码差分为空。",
+      "acceptance": "PASS：同步main最新Boss追击修复后，41项/32段真实按键路线；浏览器错误0，166个源文件哈希一致，报告与trace完整。此回归不等于粉碎动态或新美术实机通过。",
+      "evidence": "artifacts/acceptance/2026-10-01T23-05-00-419Z/",
+      "userApproval": "三态关键概念仍待用户确认；中间帧与正式运行时素材未制作。"
+    }
+  }
+}

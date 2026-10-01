@@ -1,9 +1,11 @@
 import VfxAssetPackage, { packageKey, validatePackage } from './VfxAssetPackage.js';
 import { COMBAT_ZOOM } from '../CombatView.js';
+import MagneticLockEffects from './MagneticLockEffects.js';
 import manifest from '../../../assets/vfx/skills/rail-tether/manifest.json' with { type: 'json' };
 import delivery from '../../../assets/vfx/skills/rail-tether/integration.json' with { type: 'json' };
 const ID='skill.rail-tether', FIELD='magnetic-field', WRAP='magnetic-cargo-wrap', BODY='terrain-magnetic-body';
-const APPROVED=[FIELD,WRAP,BODY,'departure-dust','departure-sparks','magnetic-cargo-wrap-224','magnetic-cargo-wrap-176',...['blue','red','yellow'].flatMap(colour=>[256,224,176].filter(height=>colour!=='blue'||height!==256).map(height=>`terrain-magnetic-body-${colour}-${height}`))];
+const LOCK_IDS=['lock-line-body','lock-line-field','lock-line-pulse','lock-line-flash'];
+const APPROVED=[FIELD,WRAP,BODY,'departure-dust','departure-sparks','magnetic-cargo-wrap-224','magnetic-cargo-wrap-176',...['blue','red','yellow'].flatMap(colour=>[256,224,176].filter(height=>colour!=='blue'||height!==256).map(height=>`terrain-magnetic-body-${colour}-${height}`)),...LOCK_IDS];
 const PURPLE=new Set(['gather','array','lock','shot']);
 
 /** Explicit authorization intersection: same-package drafts and audio stay unloaded. */
@@ -12,7 +14,9 @@ export function selectApprovedMagneticAssets(m,d) {
     m.authorization!=='已授权交给核心接入'||d?.status!=='user-approved'||
     d.authorization!=='已授权交给核心接入'||!Array.isArray(d.scope)||!d.scope.includes(FIELD))
   throw new Error('Magnetic effects are not authorized for core integration');
- const ids=d.scope.filter(id=>APPROVED.includes(id));
+ const lockApproved=d.lockLine?.status==='user-approved'&&d.lockLine.authorization==='已授权交给核心接入'&&LOCK_IDS.every(id=>d.lockLine.assets?.includes(id));
+ if(lockApproved&&d.scope.some(id=>LOCK_IDS.includes(id))&&!LOCK_IDS.every(id=>d.scope.includes(id)))throw new Error('Approved magnetic lock material is incomplete');
+ const ids=d.scope.filter(id=>APPROVED.includes(id)&&(!LOCK_IDS.includes(id)||lockApproved));
  const sheets=ids.map(id=>m.sheets?.find(s=>s.id===id));
  const animations=ids.map(id=>m.animations?.find(a=>a.id===id&&a.sheet===id));
  if(sheets.some(s=>!s)||animations.some(a=>!a))throw new Error('Approved magnetic material is missing');
@@ -26,7 +30,7 @@ export default class MagneticEffects {
   s.cache.json.add(packageKey(ID),selected);
   VfxAssetPackage.preload(s,ID,'assets/vfx/skills/rail-tether');
  }
- constructor(s){this.s=s;this.assets=new VfxAssetPackage(s,ID);this.fields=new Map();this.cargo=new Map();this.departures=new Map();this.missingCrateTypes=new Set();this.variants=delivery.visualSupport?.status==='user-approved'&&delivery.visualSupport.authorization==='已授权交给核心接入'?delivery.visualSupport.variants||[]:[];this.dead=false;}
+ constructor(s){this.s=s;this.assets=new VfxAssetPackage(s,ID);this.fields=new Map();this.cargo=new Map();this.departures=new Map();this.missingCrateTypes=new Set();this.variants=delivery.visualSupport?.status==='user-approved'&&delivery.visualSupport.authorization==='已授权交给核心接入'?delivery.visualSupport.variants||[]:[];this.dead=false;this.lockWarnings=new MagneticLockEffects(s,this.assets,delivery.lockLine);}
  actual(id){return this.s.crateSprites?.find(b=>b.id===id&&b.hp>0&&b.sprite?.active!==false);}
  variant(b) {
   const texture=b?.sprite?.texture?.key;
@@ -45,7 +49,7 @@ export default class MagneticEffects {
   return records.get(crate.crateId);
  }
  onCrateMode(crate,previous,c) {
-  if(this.dead)return;
+  if(this.dead)return;this.lockWarnings.onCrateMode(crate,c);
   const entry=this.entry(crate,c);
   if(crate.mode==='reflect')entry.reflected=true;
   if(!PURPLE.has(crate.mode)||entry.reflected){this.removePurple(entry);return;}
@@ -56,7 +60,7 @@ export default class MagneticEffects {
   if(!entry.body&&this.assets.sheets.has(variant.terrainBody))entry.body=this.own(c,variant.terrainBody,crate.x,crate.y,depth+1).setVisible(false);
  }
  play(type,p,c) {
-  if(this.dead)return;
+  if(this.dead)return;this.lockWarnings.play(type,p,c);
   // Boss lifetime never owns released cargo. Per-crate modes/removal clear those objects.
   if(type==='end'){this.remove(this.fields.get(c.id));return;}
   if(type!=='gather')return;
@@ -99,12 +103,13 @@ export default class MagneticEffects {
    if(entry.wrap?.active){entry.wrap.setPosition(crate.x,crate.y);this.assets.sample(entry.wrap,entry.wrapAnimation,now-entry.at);}
    if(entry.body?.active){entry.body.setPosition(crate.x,crate.y);this.assets.sample(entry.body,entry.bodyAnimation,now-entry.at);entry.body.setVisible(this.obstructed(b,crate));}
   }
+  this.lockWarnings.update(c,now);
   const departures=this.departures.get(c.id)||[];
   for(const entry of departures)if(entry.sprite?.active&&this.assets.sample(entry.sprite,entry.animation,now-entry.at).ended)this.remove(entry);
   this.departures.set(c.id,departures.filter(entry=>entry.sprite));
  }
- onCrateRemoved(crate,c){const records=this.cargo.get(c.id);this.removePurple(records?.get(crate.crateId));records?.delete(crate.crateId);}
- hasActive(c){return !!this.fields.get(c.id)?.sprite?.active||[...this.cargo.get(c.id)?.values()||[]].some(e=>e.wrap?.active||e.body?.active)||(this.departures.get(c.id)||[]).some(e=>e.sprite?.active);}
+ onCrateRemoved(crate,c){this.lockWarnings.onCrateRemoved(crate,c);const records=this.cargo.get(c.id);this.removePurple(records?.get(crate.crateId));records?.delete(crate.crateId);}
+ hasActive(c){return this.lockWarnings.hasActive(c)||!!this.fields.get(c.id)?.sprite?.active||[...this.cargo.get(c.id)?.values()||[]].some(e=>e.wrap?.active||e.body?.active)||(this.departures.get(c.id)||[]).some(e=>e.sprite?.active);}
  remove(entry) {
   if(!entry?.sprite)return;
   const sprite=entry.sprite;if(sprite.active!==false)sprite.destroy();
@@ -112,6 +117,6 @@ export default class MagneticEffects {
   entry.sprite=null;
  }
  removePurple(entry){if(!entry)return;for(const key of ['wrap','body']){this.remove({sprite:entry[key],context:entry.context});entry[key]=null;}}
- clear(c){this.remove(this.fields.get(c.id));this.fields.delete(c.id);for(const e of this.cargo.get(c.id)?.values()||[])this.removePurple(e);this.cargo.delete(c.id);for(const e of this.departures.get(c.id)||[])this.remove(e);this.departures.delete(c.id);}
- destroy(){if(this.dead)return;const contexts=new Set([...this.fields.values(),...[...this.cargo.values()].flatMap(m=>[...m.values()]),...[...this.departures.values()].flat()].map(e=>e.context));for(const c of contexts)this.clear(c);this.fields.clear();this.cargo.clear();this.departures.clear();this.dead=true;}
+ clear(c){this.lockWarnings.clear(c);this.remove(this.fields.get(c.id));this.fields.delete(c.id);for(const e of this.cargo.get(c.id)?.values()||[])this.removePurple(e);this.cargo.delete(c.id);for(const e of this.departures.get(c.id)||[])this.remove(e);this.departures.delete(c.id);}
+ destroy(){if(this.dead)return;const contexts=new Set([...this.fields.values(),...[...this.cargo.values()].flatMap(m=>[...m.values()]),...[...this.departures.values()].flat()].map(e=>e.context));for(const c of contexts)this.clear(c);this.fields.clear();this.cargo.clear();this.departures.clear();this.lockWarnings.destroy();this.dead=true;}
 }

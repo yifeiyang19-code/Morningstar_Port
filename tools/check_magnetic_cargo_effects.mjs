@@ -11,7 +11,8 @@ const WRAP = 'magnetic-cargo-wrap', BODY = 'terrain-magnetic-body', DUST = 'depa
 const IDS = [FIELD, WRAP, BODY, DUST, SPARK,
   'terrain-magnetic-body-red-256', 'terrain-magnetic-body-yellow-256',
   'magnetic-cargo-wrap-224', 'terrain-magnetic-body-blue-224', 'terrain-magnetic-body-red-224', 'terrain-magnetic-body-yellow-224',
-  'magnetic-cargo-wrap-176', 'terrain-magnetic-body-blue-176', 'terrain-magnetic-body-red-176', 'terrain-magnetic-body-yellow-176'];
+  'magnetic-cargo-wrap-176', 'terrain-magnetic-body-blue-176', 'terrain-magnetic-body-red-176', 'terrain-magnetic-body-yellow-176',
+  'lock-line-body','lock-line-field','lock-line-pulse','lock-line-flash'];
 const ROOT = 'assets/vfx/skills/rail-tether/';
 const SOURCE = { blue: [585, 275], red: [584, 275], yellow: [584, 271] };
 const TIERS = {
@@ -130,11 +131,11 @@ function assertPurpleGone(entry) {
   assert(!entry?.body?.active, 'Purple terrain body must be removed');
 }
 
-check('fifteen authorized sheets use the real delivery loader and preserve the approved scope', f => {
+check('nineteen authorized sheets use the real delivery loader and preserve the approved scope', f => {
   validatePackage(manifest); assert(f.effects.assets instanceof VfxAssetPackage);
   assert.deepEqual(delivery.scope, IDS);
   assert.deepEqual(f.log.loads.map(o => o.key), IDS.map(id => sheetKey(ID, id)));
-  assert.equal(f.log.loads.length, 15);
+  assert.equal(f.log.loads.length, 19);
   for (const { key, path, config } of f.log.loads) {
     assert(!path.includes('/draft/') && !path.includes('/source/'));
     const sheet = manifest.sheets.find(s => sheetKey(ID, s.id) === key);
