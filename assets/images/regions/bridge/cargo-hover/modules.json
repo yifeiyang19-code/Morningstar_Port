@@ -617,5 +617,149 @@
     },
     "pause": "所有瞬态年龄按战斗逻辑时钟计算；暂停冻结，恢复后继续。退出场景/重试统一清理。",
     "interruption": "停止产生未来粉碎；实际已删的尾迹自然收尾；不能因Boss收招补毁未走过部分。"
+  },
+  "keyStateConcepts": {
+    "date": "2026-10-01",
+    "status": "已实现待验收",
+    "source": "imagegen编辑已通过概念，离线对齐局部材料、量化桥区色板；完好画面保持原像素，不是实机截图",
+    "files": [
+      {
+        "state": "granulation",
+        "file": "bridge-cargo-granulation-concept.png",
+        "canvas": [
+          1920,
+          1080
+        ],
+        "cutCanvas": [
+          1128,
+          1320
+        ],
+        "cutWorld": [
+          6050,
+          6450
+        ],
+        "editBounds": [
+          1104,
+          500,
+          432,
+          280
+        ],
+        "outsideChanged": 0,
+        "insideChanged": 42812,
+        "grainPixels": 2135,
+        "generated": true,
+        "kind": "concept assembled from imagegen material edits; not a gameplay capture",
+        "gameplayCapture": false
+      },
+      {
+        "state": "powder",
+        "file": "bridge-cargo-powder-concept.png",
+        "canvas": [
+          1920,
+          1080
+        ],
+        "cutCanvas": [
+          1128,
+          1464
+        ],
+        "cutWorld": [
+          6050,
+          6750
+        ],
+        "editBounds": [
+          1104,
+          500,
+          432,
+          280
+        ],
+        "outsideChanged": 0,
+        "insideChanged": 75675,
+        "grainPixels": 2810,
+        "generated": true,
+        "kind": "concept assembled from imagegen material edits; not a gameplay capture",
+        "gameplayCapture": false
+      },
+      {
+        "state": "gap",
+        "file": "bridge-cargo-gap-concept.png",
+        "canvas": [
+          1920,
+          1080
+        ],
+        "cutCanvas": [
+          1128,
+          1464
+        ],
+        "cutWorld": [
+          6050,
+          6750
+        ],
+        "editBounds": [
+          1104,
+          500,
+          432,
+          280
+        ],
+        "outsideChanged": 0,
+        "insideChanged": 75729,
+        "grainPixels": 0,
+        "generated": true,
+        "kind": "concept assembled from imagegen material edits; not a gameplay capture",
+        "gameplayCapture": false
+      }
+    ],
+    "detail": "bridge-cargo-powder-states-detail.png",
+    "paletteColors": 265,
+    "approval": "三种关键状态待用户确认；帧动画与正式素材尚未制作。",
+    "sourceNormalization": "工具输出1672×941，离线最近邻归一到画布网格后只提取破坏区素材；原桥/人物/Cargo背景不缩放、不整图重绘；这些是概念插片，不能直接当作最终运行时贴图。",
+    "visualGaps": [
+      "粒化前沿仍偏直、偏亮，结构到多孔小簇再化细粒的过渡较短。",
+      "装甲、导轨和悬浮壳体的粉化材质差别尚不明显。",
+      "静态粉尘主要是一带悬浮碎点；向右推进和消散顺序仍需中间帧验证。"
+    ],
+    "liveReference": {
+      "image": "bridge-cargo-live.png",
+      "gray": "bridge-cargo-live-gray.png",
+      "source": "沿用2026-10-01上轮同机位实机截帧，桥几何和本屏运行时美术本轮未改；不是新粉碎实机截图。",
+      "bounds": [
+        3700,
+        -840,
+        4000,
+        2250
+      ],
+      "canvas": [
+        1920,
+        1080
+      ],
+      "zoom": "COMBAT_ZOOM"
+    },
+    "productionApproval": {
+      "date": "2026-10-01",
+      "instruction": "允许开始制作",
+      "scope": "上一轮下一步：三种镜头尺度关键状态概念；不把此授权写成动态、最终素材或实机通过。"
+    },
+    "comparison": {
+      "file": "bridge-cargo-pulverization-comparison.png",
+      "order": [
+        "新粉碎关键状态概念",
+        "上轮同机位现状实机参考",
+        "实机Rec.709灰度参考"
+      ],
+      "panelSize": [
+        1920,
+        1080
+      ],
+      "liveReferenceIsCurrentRuntime": false,
+      "notice": "实机参考沿用上轮；本轮未接入粉碎。"
+    },
+    "validation": {
+      "date": "2026-10-01",
+      "testedCodeHead": "6e1dc9575ad0eaf121d9000ec51aea8763703d98",
+      "imageChecks": "PASS：三张1920×1080、265色桥区色板、编辑范围外RGBA差异0；人物区域差异0。",
+      "scope": "PASS：相对main仅桥区概念素材、清单与窄范围状态记录；运行时代码差分为空。",
+      "acceptance": "PASS：同步main最新Boss追击修复后，41项/32段真实按键路线；浏览器错误0，166个源文件哈希一致，报告与trace完整。此回归不等于粉碎动态或新美术实机通过。",
+      "evidence": "artifacts/acceptance/2026-10-01T23-05-00-419Z/",
+      "userApproval": "三态关键概念仍待用户确认；中间帧与正式运行时素材未制作。"
+    }
   }
 }
