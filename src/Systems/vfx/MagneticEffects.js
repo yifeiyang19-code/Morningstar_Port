@@ -3,7 +3,7 @@ import { COMBAT_ZOOM } from '../CombatView.js';
 import manifest from '../../../assets/vfx/skills/rail-tether/manifest.json' with { type: 'json' };
 import delivery from '../../../assets/vfx/skills/rail-tether/integration.json' with { type: 'json' };
 const ID='skill.rail-tether', FIELD='magnetic-field', WRAP='magnetic-cargo-wrap', BODY='terrain-magnetic-body';
-const APPROVED=[FIELD,WRAP,BODY,'departure-dust','departure-sparks'];
+const APPROVED=[FIELD,WRAP,BODY,'departure-dust','departure-sparks','magnetic-cargo-wrap-224','magnetic-cargo-wrap-176',...['blue','red','yellow'].flatMap(colour=>[256,224,176].filter(height=>colour!=='blue'||height!==256).map(height=>`terrain-magnetic-body-${colour}-${height}`))];
 const PURPLE=new Set(['gather','array','lock','shot']);
 
 /** Explicit authorization intersection: same-package drafts and audio stay unloaded. */
@@ -12,7 +12,7 @@ export function selectApprovedMagneticAssets(m,d) {
     m.authorization!=='已授权交给核心接入'||d?.status!=='user-approved'||
     d.authorization!=='已授权交给核心接入'||!Array.isArray(d.scope)||!d.scope.includes(FIELD))
   throw new Error('Magnetic effects are not authorized for core integration');
- const ids=APPROVED.filter(id=>d.scope.includes(id));
+ const ids=d.scope.filter(id=>APPROVED.includes(id));
  const sheets=ids.map(id=>m.sheets?.find(s=>s.id===id));
  const animations=ids.map(id=>m.animations?.find(a=>a.id===id&&a.sheet===id));
  if(sheets.some(s=>!s)||animations.some(a=>!a))throw new Error('Approved magnetic material is missing');
@@ -26,9 +26,17 @@ export default class MagneticEffects {
   s.cache.json.add(packageKey(ID),selected);
   VfxAssetPackage.preload(s,ID,'assets/vfx/skills/rail-tether');
  }
- constructor(s){this.s=s;this.assets=new VfxAssetPackage(s,ID);this.fields=new Map();this.cargo=new Map();this.departures=new Map();this.missingCrateTypes=new Set();this.dead=false;}
+ constructor(s){this.s=s;this.assets=new VfxAssetPackage(s,ID);this.fields=new Map();this.cargo=new Map();this.departures=new Map();this.missingCrateTypes=new Set();this.variants=delivery.visualSupport?.status==='user-approved'&&delivery.visualSupport.authorization==='已授权交给核心接入'?delivery.visualSupport.variants||[]:[];this.dead=false;}
  actual(id){return this.s.crateSprites?.find(b=>b.id===id&&b.hp>0&&b.sprite?.active!==false);}
- supported(b){return b?.sprite?.texture?.key==='port-part-boxBlue'&&Math.abs(b.w*COMBAT_ZOOM-262)<=1&&Math.abs(b.h*COMBAT_ZOOM-123)<=1;}
+ variant(b) {
+  const texture=b?.sprite?.texture?.key;
+  return this.variants.find(v=>texture===`port-part-box${v.colour[0].toUpperCase()+v.colour.slice(1)}`&&
+   Math.abs(b.h-v.worldHeight)<=1&&Math.abs(b.w*COMBAT_ZOOM-v.nativeFootprint[0])<=1&&Math.abs(b.h*COMBAT_ZOOM-v.nativeFootprint[1])<=1&&
+   (!Number.isFinite(b.sprite.displayWidth)||Math.abs(b.sprite.displayWidth*COMBAT_ZOOM-v.bodyVisibleBounds[2])<=1)&&
+   (!Number.isFinite(b.sprite.displayHeight)||Math.abs(b.sprite.displayHeight*COMBAT_ZOOM-v.bodyVisibleBounds[3])<=1)&&
+   this.assets.sheets.has(v.wrap)&&this.assets.sheets.has(v.terrainBody));
+ }
+ supported(b){return !!this.variant(b);}
  own(c,id,x,y,depth){const sprite=this.assets.create(id,x,y,depth);c.objects.push(sprite);this.assets.sample(sprite,id,0);return sprite;}
  entry(crate,c) {
   if(!this.cargo.has(c.id))this.cargo.set(c.id,new Map());
@@ -42,10 +50,10 @@ export default class MagneticEffects {
   if(crate.mode==='reflect')entry.reflected=true;
   if(!PURPLE.has(crate.mode)||entry.reflected){this.removePurple(entry);return;}
   const b=this.actual(crate.crateId);if(!b)return;
-  if(!this.supported(b)){this.missingCrateTypes.add(`${b.sprite?.texture?.key}:${b.w}x${b.h}`);return;}
-  const depth=b.sprite.depth??452;
-  if(!entry.wrap&&this.assets.sheets.has(WRAP))entry.wrap=this.own(c,WRAP,crate.x,crate.y,depth+2);
-  if(!entry.body&&this.assets.sheets.has(BODY))entry.body=this.own(c,BODY,crate.x,crate.y,depth+1).setVisible(false);
+  const variant=this.variant(b);if(!variant){this.missingCrateTypes.add(`${b.sprite?.texture?.key}:${b.w}x${b.h}`);return;}
+  const depth=b.sprite.depth??452;entry.wrapAnimation=variant.wrap;entry.bodyAnimation=variant.terrainBody;
+  if(!entry.wrap&&this.assets.sheets.has(variant.wrap))entry.wrap=this.own(c,variant.wrap,crate.x,crate.y,depth+2);
+  if(!entry.body&&this.assets.sheets.has(variant.terrainBody))entry.body=this.own(c,variant.terrainBody,crate.x,crate.y,depth+1).setVisible(false);
  }
  play(type,p,c) {
   if(this.dead)return;
@@ -88,8 +96,8 @@ export default class MagneticEffects {
   for(const entry of this.cargo.get(c.id)?.values()||[]) {
    const crate=c.crates.get(entry.crateId),b=this.actual(entry.crateId);
    if(!crate||!b||!PURPLE.has(crate.mode)||entry.reflected){this.removePurple(entry);continue;}
-   if(entry.wrap?.active){entry.wrap.setPosition(crate.x,crate.y);this.assets.sample(entry.wrap,WRAP,now-entry.at);}
-   if(entry.body?.active){entry.body.setPosition(crate.x,crate.y);this.assets.sample(entry.body,BODY,now-entry.at);entry.body.setVisible(this.obstructed(b,crate));}
+   if(entry.wrap?.active){entry.wrap.setPosition(crate.x,crate.y);this.assets.sample(entry.wrap,entry.wrapAnimation,now-entry.at);}
+   if(entry.body?.active){entry.body.setPosition(crate.x,crate.y);this.assets.sample(entry.body,entry.bodyAnimation,now-entry.at);entry.body.setVisible(this.obstructed(b,crate));}
   }
   const departures=this.departures.get(c.id)||[];
   for(const entry of departures)if(entry.sprite?.active&&this.assets.sample(entry.sprite,entry.animation,now-entry.at).ended)this.remove(entry);
