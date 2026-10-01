@@ -11,7 +11,8 @@
 - 给map-art的共享REGIONS提案为bounds=[29376,6376,3072,1816]、entry=[30480,7808]，尚未修改shared.js/region-boundaries.md。现井口31650..32090；梯外移32008..32448后须同步顶板、填充和东墙，G/B2呼叫位需改为舱左31918。
 - 结构采样通过：712玩家落脚、621处400×400 Boss整帧净空、24931旧空间封填采样；14条电梯脚本通过。实际A/D、E、S/W完成G→B2→控制台→西墙→东侧呼叫位→G并再次下行，全程玩家未传送。Boss仅初始位置是明确fixture(29200,7808)，后续由真实追踪穿墙实体化；实际Rush命中控制台前玩家250伤害，hp2000→1750，未把初始定位当通行证明。
 - 1920×1080/.48 Phaser renderer截图、机位JSON和control-room-input-route.json均留本地artifacts/map-east/control-room/，不提交。截帧隐藏UI、冻结物理动画，无生成图片；设备仅灰盒占位，控制台逻辑/屏幕记录美术尚未接入。旧已提交证据作为历史保留。
-- 合并回归node tools/acceptance.cjs原样复跑通过：41项/32段键盘路线，错误0，166份生产源码哈希与最终文件一致，证据artifacts/acceptance/2026-10-01T23-00-09-856Z/。首次在未改的Cargo→左塔route15失败，保留2026-10-01T22-57-37-087Z失败记录，未删除或弱化断言。
+- 合并回归node tools/acceptance.cjs原样复跑通过：41项/32段键盘路线，错误0，166份生产源码哈希与当时受测文件一致，证据artifacts/acceptance/2026-10-01T23-00-09-856Z/。首次在未改的Cargo→左塔route15失败，保留2026-10-01T22-57-37-087Z失败记录，未删除或弱化断言。
+- 最终同步main fad8f9c（Boss蓝光接近/出招落点）后，总控室真实键盘与Boss检查10项再次PASS/错误0，Boss显现后Rush实际命中250，图片在本地artifacts/map-east/control-room/final/。最终acceptance 41项/32段路线全部PASS/退出0/错误0，166份源码哈希与最终文件一致，证据artifacts/acceptance/2026-10-01T23-06-59-862Z/。
 - 六口锚点已取消，管网超压新的设备位置由boss-core决定。五台×每台一格达不到v2推荐六格；另狂暴60秒内E/W/S均禁新启梯行程、scan后解锁，总控室临时无返G通路。这两项已记design-spec第7节，本轮未改核心规则或额外开通道。灰盒实机尚待用户确认，不进入概念阶段。
 
 
