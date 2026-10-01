@@ -1,4 +1,4 @@
-// Shared map dimensions and region limits. Changes are coordinated by map-art.
+// 只读，修改须用户确认；由 map-art 统一维护。
 export const FLOORS={T:128,'5F':2560,'4F':3328,'3F':4096,'2F':4864,'1F':5568,G:6272,B1:7040,B2:7808};
 export const WORLD={width:32768,height:8192};
 export const REGIONS=[
