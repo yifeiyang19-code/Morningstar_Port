@@ -1,0 +1,116 @@
+<div id="dock-greybox-review">
+  <style>
+    #dock-greybox-review { color:var(--foreground); }
+    #dock-greybox-review .dock-map { width:100%; display:block; }
+    #dock-greybox-review .dock-map text { fill:var(--foreground); font-size:12px; font-weight:400; }
+    #dock-greybox-review .dock-mark { color:var(--viz-series-1); }
+    #dock-greybox-review .dock-key { display:flex; flex-wrap:wrap; gap:8px 20px; margin:8px 0; }
+    #dock-greybox-review .dock-state { margin:8px 0; }
+    #dock-greybox-review table { width:100%; }
+    #dock-greybox-review td,#dock-greybox-review th { vertical-align:top; }
+    #dock-greybox-review .dock-code { white-space:nowrap; }
+  </style>
+  <div class="viz-row"><strong>码头灰盒位置 · 待确认</strong><span class="text-small text-muted">世界坐标总览；不是实机截图或美术概念</span></div>
+  <div class="viz-controls" aria-label="修复阶段">
+    <button class="btn" type="button" data-stage="0" aria-pressed="true">损坏状态</button>
+    <button class="btn" type="button" data-stage="1" aria-pressed="false">阶段一完成</button>
+    <button class="btn" type="button" data-stage="2" aria-pressed="false">阶段二完成</button>
+  </div>
+  <svg class="dock-map" role="img" aria-label="左冷舱两阶段修复、右封闭机舱、三个船舱开口与两个机舱人员口"></svg>
+  <div class="dock-key text-small"><span>实线：初始通路与隔墙</span><span>虚线 A / B：待修复结构</span><span class="dock-mark">彩色实线：已经修复的通路</span><span>H：固定机舱热区</span></div>
+  <div class="dock-state" aria-live="polite"></div>
+  <table class="table table-sm" aria-label="出入口与互动位置">
+    <thead><tr><th>标记 / 用途</th><th>灰盒位置（世界单位）</th><th>初始状态与去向</th></tr></thead>
+    <tbody>
+      <tr><td>C1 · 左侧冷舱楼梯口</td><td>甲板开口 x13920–14640，y5408</td><td>固定开放；甲板 ↔ 中层 ↔ 下层。接回固定楼梯，始终有冷区退路。</td></tr>
+      <tr><td>C2 · 甲板中央破口</td><td>x16420–17040，y5408</td><td>保留现有破口，可下落进入冷舱；返程走 C1 或修复后的 B，不作为双向楼梯。</td></tr>
+      <tr><td>C3 / B · 修复楼梯上口</td><td>甲板净空口 x15900–16120，y5408</td><td>初始预留净空孔，可下落；阶段二完成后形成双向楼梯口，返程不依赖此口，始终保留 C1。</td></tr>
+      <tr><td>H1 · 机舱左侧人员口</td><td>隔墙 x17000–17080；开口 y6192–6432，净高240</td><td>固定开放；左冷舱 ↔ 机舱下层，不受修复进度影响。</td></tr>
+      <tr><td>H2 · 机舱左侧上人员口</td><td>同一左隔墙 x17000–17080；开口 y5648–5888，净高240</td><td>固定开放；机舱操作平台 ↔ 冷舱中层。机舱内设固定楼梯接 H1 下层，不贯穿顶板。</td></tr>
+      <tr><td>R · 自动修复控制点</td><td>x14600，下层支撑面 y6432</td><td>一次 E 激活，自动依次完成 A、B；两个阶段共用这一个控制点。</td></tr>
+      <tr><td>I · 发动机互动</td><td>启动 x17200、保险 x17450；支撑面 y6432</td><td>均在机舱内靠近 H1；先 E 启动，再 E 保险。冷却结束可重启。</td></tr>
+      <tr><td>A · 阶段一：接合中层</td><td>x15620–16200；顶面 y5888，厚42</td><td>分段补齐断口，连通中层左右两段；基础下层通路保留。</td></tr>
+      <tr><td>B · 阶段二：恢复上行</td><td>斜坡 (15420,5888) → (16120,5408)；甲板净空口 x15900–16120</td><td>A 完成后接回楼梯，新增中层 ↔ 上甲板的双向回路。坡头净空从灰盒起切开。</td></tr>
+      <tr><td>H · 机舱与热区</td><td>机舱 x17040–19600、y5408–6432；热区内缘 x17080–19560、y5448–6432</td><td>顶、底及右侧封闭，左侧仅 H1 / H2 人员口；左冷舱不发热。现有整舱 CABIN 及其逻辑尚未改动。</td></tr>
+    </tbody>
+  </table>
+  <table class="table table-sm" aria-label="区域互动对单位的效果">
+    <thead><tr><th>互动</th><th>玩家效果</th><th>Boss 效果</th></tr></thead>
+    <tbody>
+      <tr><td>发动机 · H 内</td><td>随热量减速0–90%；热量超过65%时50 HP/秒，每0.25秒结算12.5。离开 H 解除减速与热伤。</td><td>随热量减速0–90%；热量超过65%后连续暴露每满3秒，主能源耗速永久增加基础速率的2.5%。不会按50 HP/秒扣血；离开后已累计耗速增量保留。</td></tr>
+      <tr><td>自动修复 · A / B</td><td>获得真实可走的新楼板和楼梯；不回血。施工位置被占据时等待净空，不推挤或埋住玩家。</td><td>面对相同的新地形；不修理 Boss，不直接扣能源。占据施工位置同样暂停该段。可按既有穿墙追击进入机舱，需预留完整显形空间。</td></tr>
+      <tr><td>码头 · 锚链横扫</td><td>舱壁不挡横扫，封闭机舱不是安全屋。</td><td>沿用1428半径、旋转半圆判定；可动货箱只布置在船外装卸区，范围内仍会被击飞。</td></tr>
+    </tbody>
+  </table>
+  <div class="text-small">施工消息：启动 → 正在修复 A / B → 等待净空（有占位时） → 该段已可通行 → 全部完成。</div>
+  <div class="text-small">保留约束：本局已完成结构不回退，R 重试重置（假设）；狂暴不能新激活修复，未完成段暂停（建议）；码头与东地下之间保持封闭。</div>
+  <script>
+    (() => {
+      const root=document.getElementById('dock-greybox-review');
+      const svg=root.querySelector('.dock-map');
+      const buttons=[...root.querySelectorAll('[data-stage]')];
+      const detail=root.querySelector('.dock-state');
+      const NS='http://www.w3.org/2000/svg';
+      let stage=0;
+      const saved=window.openai?.widgetState;
+      if(saved && Number.isInteger(saved.stage) && saved.stage>=0 && saved.stage<=2) stage=saved.stage;
+      function node(tag,attrs={},text='') {
+        const el=document.createElementNS(NS,tag);
+        for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);
+        if(text)el.textContent=text;
+        svg.appendChild(el);return el;
+      }
+      function draw(){
+        const W=Math.max(280,root.getBoundingClientRect().width), narrow=W<520;
+        const s=(W-44)/7650, top=narrow?118:96;
+        const height=Math.max(narrow?346:310,Math.ceil(top+1056*s+145));
+        const x=v=>22+(v-13200)*s, y=v=>top+(v-5408)*s;
+        svg.setAttribute('viewBox',`0 0 ${W} ${height}`);svg.style.height=height+'px';svg.replaceChildren();
+        node('title',{},'码头灰盒位置：三个船舱开口，左隔墙上下两个机舱人员口，左冷舱两阶段修复');
+        node('desc',{},'坐标总览使用相同横纵世界缩放。所有新增入口、隔墙、修复位置均为待确认方案，尚未改动实机。');
+        const fg='var(--foreground)', edge='var(--border)', accent='var(--viz-series-1)', heat='var(--viz-series-2)';
+        function line(a,b,stroke=edge,width=1,dash='') {return node('line',{x1:x(a[0]),y1:y(a[1]),x2:x(b[0]),y2:y(b[1]),stroke,'stroke-width':width,'stroke-dasharray':dash});}
+        function label(text,xx,yy,anchor='middle'){node('text',{x:xx,y:yy,'text-anchor':anchor},text);}
+        function platform(a,b,fixed=true){line(a,b,fixed?fg:accent,2);}
+        function leader(text,point,xx,yy){node('path',{d:`M${x(point[0])},${y(point[1])} L${xx},${yy+4}`,fill:'none',stroke:edge,'stroke-width':1});label(text,xx,yy);}
+        const hull=[[13460,5408],[16420,5408],[16420,5512],[17040,5512],[17040,5408],[20670,5408],[20670,5840],[20575,6170],[20320,6380],[19920,6464],[14200,6464],[13860,6350],[13640,6140],[13530,5840]];
+        node('polygon',{points:hull.map(a=>x(a[0])+','+y(a[1])).join(' '),fill:'none',stroke:edge,'stroke-width':1});
+        node('rect',{x:x(17080),y:y(5448),width:2480*s,height:984*s,fill:heat,'fill-opacity':.12});
+        for(const [a,b] of [[[13320,5408],[13920,5408]],[[14640,5408],[15900,5408]],[[16120,5408],[16420,5408]],[[17040,5408],[20670,5408]],[[13680,5888],[15620,5888]],[[16200,5888],[18100,5888]],[[13960,6432],[20100,6432]]])platform(a,b);
+        // Both 240-high personnel openings are in the left partition; roof and right wall stay closed.
+        line([17040,5408],[17040,5648],fg,2);line([17040,5648],[17040,5888],heat,2,'3 3');line([17040,5888],[17040,6192],fg,2);line([17040,6192],[17040,6432],heat,2,'3 3');line([19600,5408],[19600,6432],fg,2);
+        line([17040,5408],[19600,5408],fg,2);line([17040,6432],[19600,6432],fg,2);
+        // Fixed cold-cabin exit and internal machine-room stair never depend on repair.
+        for(const [a,b] of [[[13920,5408],[14640,5888]],[[14350,6432],[15100,5888]],[[17340,6432],[18040,5888]]])line(a,b,fg,1.5);
+        line([15620,5888],[16200,5888],stage>=1?accent:fg,stage>=1?3:1,stage>=1?'':'4 4');
+        line([15420,5888],[16120,5408],stage>=2?accent:fg,stage>=2?3:1,stage>=2?'':'4 4');
+        // Machine footprint is illustrative; detailed collision is not approved here.
+        node('rect',{x:x(17750),y:y(5550),width:1200*s,height:650*s,rx:2,fill:'var(--muted)',stroke:edge,'stroke-width':1});
+        if(!narrow){label('主机 / H 热区',x(18350),y(5790));label('左侧冷舱',x(14760),y(6135));}else{label('机舱 H',x(18350),y(5900));}
+        function control(xx,id){node('rect',{x:x(xx)-3,y:y(6370)-3,width:6,height:6,fill:accent});label(id,x(xx),y(6370)-9);}
+        control(14600,'R');control(17200,'I');
+        node('rect',{x:x(17450)-3,y:y(6370)-3,width:6,height:6,fill:accent});
+        const above=narrow?42:38;
+        leader('C1 冷舱口',[14280,5408],Math.max(63,x(14280)),above);
+        leader('C2 破口',[16730,5408],x(16730),narrow?78:60);
+        leader('顶 / 右舱壁封闭',[19600,5620],Math.min(W-65,x(19900)),above);
+        leader('C3 / B 楼梯口',[15770,5648],x(15400),narrow?100:80);
+        const bottom=y(6464)+30;
+        leader('A 中层断口',[15910,5888],x(15710),bottom);
+        leader('H1 下人员口',[17040,6312],narrow?W*.52:x(17040),bottom+35);
+        leader('H2 上人员口',[17040,5768],narrow?W*.80:x(18580),bottom+35);
+        label('上 y5408 · 中 y5888 · 下 y6432',W/2,height-30);
+        label('I 发动机互动 · R 自动修复',W/2,height-10);
+        buttons.forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.stage)===stage?'true':'false'));
+        detail.textContent=[
+          '损坏：A 中层断口与 B 楼梯尚未修复；C1、H1、H2 固定开放，C2 / C3 可下落。',
+          '阶段一：A 中层断口已接合；B 仍未恢复，固定出入口和热区边界保持。',
+          '阶段二：A、B 均已完成，形成中层与上甲板回路；固定出入口和热区边界保持。'
+        ][stage];
+      }
+      buttons.forEach(b=>b.addEventListener('click',()=>{stage=Number(b.dataset.stage);draw();window.openai?.setWidgetState({modelContent:{stage,design:'dock-greybox-pending'},privateContent:{stage}})?.catch(()=>{});}));
+      window.addEventListener('openai:set_globals',ev=>{const st=ev.detail?.globals?.widgetState;if(st&&Number.isInteger(st.stage)&&st.stage>=0&&st.stage<=2){stage=st.stage;draw();}});
+      new ResizeObserver(draw).observe(root);draw();
+    })();
+  </script>
+</div>
