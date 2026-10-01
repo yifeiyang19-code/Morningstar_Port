@@ -15,6 +15,7 @@ export default {
   // Flat greybox voids stay behind actors and cover obsolete wall fixtures.
   // Reorder only these regional backgrounds; retain every shared object/asset.
   const voids=data.art.filter(o=>o.graybox&&o.layer<=8&&o.name.startsWith('UnderEast greybox'));
-  data.art=data.art.filter(o=>!voids.includes(o)).concat(voids);
+  const anchors=data.art.filter(o=>o.graybox&&o.anchorId&&o.layer<=8);
+  data.art=data.art.filter(o=>!voids.includes(o)&&!anchors.includes(o)).concat(voids,anchors);
  },
 };

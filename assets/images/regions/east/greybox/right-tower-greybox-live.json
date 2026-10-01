@@ -23,8 +23,8 @@
     31267.6666666665,
     5469
   ],
-  "frozenTime": 7848.6,
-  "encounterTime": 116.66666666666663,
+  "frozenTime": 18108.8,
+  "encounterTime": 116.606666666667,
   "facilities": {
     "gPower": {
       "on": false,
@@ -606,7 +606,7 @@
           "playerHp": 2000,
           "bossHp": 100,
           "hurtUntil": 0,
-          "encounterTime": 116.66666666666663,
+          "encounterTime": 116.606666666667,
           "hitPlayer": false,
           "hitBoss": false,
           "stats": {
@@ -648,7 +648,7 @@
           "playerHp": 2000,
           "bossHp": 100,
           "hurtUntil": 0,
-          "encounterTime": 116.66666666666663,
+          "encounterTime": 116.606666666667,
           "hitPlayer": false,
           "hitBoss": false,
           "stats": {
