@@ -1,5 +1,5 @@
 {
-  "date": "2026-09-30",
+  "date": "2026-10-01",
   "status": "incomplete",
   "authorizedForCoreIntegration": false,
   "authorization": false,
@@ -34,11 +34,20 @@
     {
       "item": 4,
       "name": "锁定线",
-      "classification": "modified",
+      "classification": "new + modified",
       "frames": 4,
       "flashFrames": 1,
       "normal": "draft/lock-line.gif",
-      "slow": "draft/lock-line-quarter-speed.gif"
+      "slow": "draft/lock-line-quarter-speed.gif",
+      "date": "2026-10-01",
+      "status": "user-approved",
+      "authorizedForCoreIntegration": true,
+      "previewSpec": "draft/lock-line-preview.json",
+      "fieldFrames": 8,
+      "pulseFrames": 1,
+      "approvalDate": "2026-10-01",
+      "authorization": "已授权交给核心接入",
+      "approvedManifest": "manifest.json"
     },
     {
       "item": 5,
@@ -70,18 +79,20 @@
     "maxCrates": 10,
     "arrayCrates": 6,
     "trackingCrates": 4,
-    "lockTilesConservative": 108,
+    "lockTilesConservative": 132,
     "magneticHalos": 10,
     "acceleratorRings": 10,
     "pressureAfterimages": 20,
     "bossField": 1,
     "playerOverlays": 2,
-    "priorityBatchPeakTextureInstances": 151,
+    "priorityBatchPeakTextureInstances": 175,
     "extraEmitterParticles": 0,
     "fullSkillProvisionalReserve": 260,
-    "remainingEffectsReserve": 49,
+    "remainingEffectsReserve": 25,
     "notMeasuredRuntimePerformance": true,
-    "currentWithMotionConservative": 211
+    "currentWithMotionConservative": 235,
+    "approvedPacketConservativeIncludingRipple": 193,
+    "budgetNote": "2400-world/six-lock example; source/body60, field60, pulses12. Provisional totals include still-unapproved candidate layers; not a runtime measurement."
   },
   "approvals": [
     {
@@ -108,6 +119,22 @@
       "source": "direct user reply: 视觉确认通过。允许打包交核心接入。",
       "preview": "draft/cargo-colours.gif",
       "additionalPreview": "draft/cargo-colours-terrain.gif"
+    },
+    {
+      "date": "2026-10-01",
+      "scope": "item4 lock warning: orange-red axis4, circulating magnetic-field arcs8, directionally accelerating pulse1 and terminal white flash1; native shape/colour/registration and reviewed visual rhythm",
+      "status": "user-approved",
+      "authorization": "已授权交给核心接入",
+      "source": "direct user: 已检查目前的预警线。视觉确认通过。允许接入",
+      "preview": "draft/lock-line.gif?style=magnetic-flow&reload=1",
+      "additionalPreview": "draft/lock-line-quarter-speed.gif?style=magnetic-flow&reload=1",
+      "assets": [
+        "lock-line-body",
+        "lock-line-field",
+        "lock-line-pulse",
+        "lock-line-flash"
+      ],
+      "gameplayBoundary": "Uses existing actual lock/fire events; no change to targeting rules, lock window, projectile speed or launch sequence. Full integrated skill and other candidate effects still await acceptance."
     }
   ],
   "approvedIntegrationScope": [
@@ -125,7 +152,11 @@
     "magnetic-cargo-wrap-176",
     "terrain-magnetic-body-blue-176",
     "terrain-magnetic-body-red-176",
-    "terrain-magnetic-body-yellow-176"
+    "terrain-magnetic-body-yellow-176",
+    "lock-line-body",
+    "lock-line-field",
+    "lock-line-pulse",
+    "lock-line-flash"
   ],
   "approvedManifest": "manifest.json",
   "motionPreviews": {
@@ -578,5 +609,21 @@
       "cyan-white reflection artwork",
       "full eleven-item skill visual acceptance"
     ]
+  },
+  "lockLineApproval": {
+    "date": "2026-10-01",
+    "scope": "item4 lock warning: orange-red axis4, circulating magnetic-field arcs8, directionally accelerating pulse1 and terminal white flash1; native shape/colour/registration and reviewed visual rhythm",
+    "status": "user-approved",
+    "authorization": "已授权交给核心接入",
+    "source": "direct user: 已检查目前的预警线。视觉确认通过。允许接入",
+    "preview": "draft/lock-line.gif?style=magnetic-flow&reload=1",
+    "additionalPreview": "draft/lock-line-quarter-speed.gif?style=magnetic-flow&reload=1",
+    "assets": [
+      "lock-line-body",
+      "lock-line-field",
+      "lock-line-pulse",
+      "lock-line-flash"
+    ],
+    "gameplayBoundary": "Uses existing actual lock/fire events; no change to targeting rules, lock window, projectile speed or launch sequence. Full integrated skill and other candidate effects still await acceptance."
   }
 }
