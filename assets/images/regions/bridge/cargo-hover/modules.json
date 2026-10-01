@@ -751,6 +751,15 @@
       ],
       "liveReferenceIsCurrentRuntime": false,
       "notice": "实机参考沿用上轮；本轮未接入粉碎。"
+    },
+    "validation": {
+      "date": "2026-10-01",
+      "testedCodeHead": "6e1dc9575ad0eaf121d9000ec51aea8763703d98",
+      "imageChecks": "PASS：三张1920×1080、265色桥区色板、编辑范围外RGBA差异0；人物区域差异0。",
+      "scope": "PASS：相对main仅桥区概念素材、清单与窄范围状态记录；运行时代码差分为空。",
+      "acceptance": "PASS：同步main最新Boss追击修复后，41项/32段真实按键路线；浏览器错误0，166个源文件哈希一致，报告与trace完整。此回归不等于粉碎动态或新美术实机通过。",
+      "evidence": "artifacts/acceptance/2026-10-01T23-05-00-419Z/",
+      "userApproval": "三态关键概念仍待用户确认；中间帧与正式运行时素材未制作。"
     }
   }
 }
