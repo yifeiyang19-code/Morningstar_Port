@@ -649,3 +649,12 @@
 - 本屏概念锁定斜切蓝钢装甲、内嵌冷青导轨和独立悬浮单元，沿用Cargo背景；无人物标识、断口下方无恢复平台。概念为`../assets/images/regions/bridge/cargo-hover/bridge-cargo-hover-concept.png`；同机位概念/实机/灰度对照为`../assets/images/regions/bridge/cargo-hover/bridge-cargo-comparison.png`。
 - 此通过仅限本屏镜头概念与删除平台的几何决定，不包含最终实机美术、桥区全段或多状态通行；断层裁决核心和无掉落伤害规则保持。实测通过：以5050,128为局部起点，A/D与游戏现有“跳跃（空格）”输入面板执行二段跳，左→右落点5721,320、右→左落点5063,128；不跳跃从断口落到5373,2304后，持续A经Cargo原有结构回到左塔3F入口2935,4096，生命保持2000/2000。初始化及截图定位不计入通行证据。
 - 桥面切割、碰撞/导航/美术同步移除及区域拆分检查通过；`node tools/acceptance.cjs`通过41项，证据`artifacts/acceptance/2026-10-01T18-47-47-973Z/`。同机位实机由FullPortCapture导出1920×1080、COMBAT_ZOOM，机位记录`artifacts/acceptance/bridge-platform-removal-capture.json`，灰度按Rec.709计算。全图热伤检查夹具另有旧接口问题，本轮不修改热伤系统或纳入桥区交付。
+
+### 2026-10-01 — Cargo侧断桥模块按逐步齑粉方向重设计
+
+- 用户指定：为突出Boss强大，平台随向右切割一点点化为齑粉。该方向同步至AGENTS.md与design-spec 4.5；不是新模块细节、动态或实机通过。
+- 重写 assets/images/regions/bridge/cargo-hover/modules.json：合并装甲与顶沿，保留已通过完好桥外观与初始爆炸断口；重做细碎侵蚀断缘，增加粒化掩膜、细金属粒与稀薄粉尘，共9类/19张计划纹理。
+- 悬浮单元改为壳体/芯光/光晕按同一实际删除区间局部粉碎，取消触碰即整件移除；顶沿在失去碰撞当帧裁去，尾迹没有实体或完整可站立轮廓。
+- 当前核心chunk=80约为38.4画布像素/137ms，仍是批次删除；区域差分只能诚实同步该批次。已向技能agent提出连续提交及实际删除区间事件的只读评审请求，未修改核心或把请求当作确认。
+- 本轮只改模块计划及确认规则，bridge.js、bridge.art.js、跨区接口、Cargo背景与已通过概念图保持；未制作最终素材，不宣称粉碎实机完成。合并前回归结果另补。
+- 本轮计划核对PASS（9类/19张纹理），断桥切割6项及断层裁决16项PASS。check_region_split旧全图基线未覆盖main新合入的east/underEast灰盒而FAIL；未修改其断言。桥段几何保持，当前数字根ID为594/596，清单改为按锁定矩形读取实际ID，不硬编码旧601/603。
