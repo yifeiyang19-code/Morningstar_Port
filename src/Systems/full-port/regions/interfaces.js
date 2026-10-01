@@ -6,7 +6,7 @@ export function buildWorldInterfaces(ctx){
  // G and the two underground systems. No hidden open seam below the ship.
  deck('west ground',160,6272,1600,104,true);d.gate=deck('B1 return hatch',1760,6272,450,104,true);
  deck('west ground east',2210,6272,8734,104,true);
- deck('east ground west',22016,6272,9634,104,true);deck('east ground end',32090,6272,358,104,true);
+ deck('east ground west',22016,6272,9992,104,true);
  solid('west boundary',96,128,64,8000);solid('east boundary',32448,128,64,8000);
 }
 
