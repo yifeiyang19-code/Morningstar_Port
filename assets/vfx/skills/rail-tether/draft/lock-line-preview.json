@@ -21,13 +21,13 @@
       "file": "draft/lock-line-body.png",
       "frames": 4,
       "frameSize": [
-        64,
-        12
+        120,
+        36
       ],
       "columns": 4,
       "pivot": [
-        32,
-        6
+        60,
+        18
       ],
       "scale": {
         "numerator": 25,
@@ -44,20 +44,165 @@
         100,
         100
       ],
-      "stretch": "none"
+      "stretch": "none",
+      "visibleBounds": [
+        [
+          0,
+          15,
+          120,
+          21
+        ],
+        [
+          0,
+          15,
+          120,
+          21
+        ],
+        [
+          0,
+          15,
+          120,
+          21
+        ],
+        [
+          0,
+          15,
+          120,
+          21
+        ]
+      ]
+    },
+    {
+      "id": "lock-line-field",
+      "file": "draft/lock-line-field.png",
+      "frames": 8,
+      "frameSize": [
+        120,
+        36
+      ],
+      "columns": 4,
+      "pivot": [
+        60,
+        18
+      ],
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "classification": "new",
+      "source": "source/lock-line-magnetic-source.png",
+      "visibleThicknessPx": 24,
+      "alphaMode": "blended",
+      "loop": true,
+      "durationsMs": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "stretch": "none",
+      "visibleBounds": [
+        [
+          0,
+          7,
+          120,
+          28
+        ],
+        [
+          0,
+          7,
+          120,
+          28
+        ],
+        [
+          0,
+          7,
+          120,
+          28
+        ],
+        [
+          0,
+          9,
+          120,
+          28
+        ],
+        [
+          0,
+          7,
+          120,
+          30
+        ],
+        [
+          0,
+          7,
+          120,
+          29
+        ],
+        [
+          0,
+          7,
+          120,
+          29
+        ],
+        [
+          0,
+          6,
+          120,
+          30
+        ]
+      ]
+    },
+    {
+      "id": "lock-line-pulse",
+      "file": "draft/lock-line-pulse.png",
+      "frames": 1,
+      "frameSize": [
+        36,
+        36
+      ],
+      "columns": 1,
+      "pivot": [
+        18,
+        18
+      ],
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "classification": "modified",
+      "source": "source/lock-line-magnetic-source.png",
+      "visibleThicknessPx": 19,
+      "alphaMode": "blended",
+      "loop": false,
+      "durationsMs": [
+        50
+      ],
+      "stretch": "none",
+      "visibleBounds": [
+        [
+          0,
+          9,
+          36,
+          28
+        ]
+      ]
     },
     {
       "id": "lock-line-flash",
       "file": "draft/lock-line-flash.png",
       "frames": 1,
       "frameSize": [
-        64,
-        12
+        120,
+        36
       ],
       "columns": 1,
       "pivot": [
-        32,
-        6
+        60,
+        18
       ],
       "scale": {
         "numerator": 25,
@@ -71,21 +216,29 @@
       "durationsMs": [
         50
       ],
-      "stretch": "none"
+      "stretch": "none",
+      "visibleBounds": [
+        [
+          0,
+          15,
+          120,
+          21
+        ]
+      ]
     }
   ],
   "textureContract": {
-    "tileLengthPx": 64,
+    "tileLengthPx": 120,
     "tileWorldLength": {
-      "numerator": 400,
-      "denominator": 3
+      "numerator": 250,
+      "denominator": 1
     },
     "scale": {
       "numerator": 25,
       "denominator": 12
     },
     "visibleThicknessPx": 6,
-    "lengthRule": "repeat full texture tiles; crop the final tile; no nonuniform scaling",
+    "lengthRule": "repeat body and field textures independently; crop final tiles; fixed line thickness; never nonuniform scaling",
     "origin": "line centre from crate centre; crates/wrap occlude the body at source; white flash last",
     "angles": "horizontal, diagonal, near vertical and six simultaneous rays",
     "runtimeOrientationValidationPending": true
@@ -98,7 +251,11 @@
       400,
       600
     ],
-    "launchTimingOwner": "skill/core; preview does not authorize game timing or speed"
+    "launchTimingOwner": "skill/core; preview does not authorize game timing or speed",
+    "fieldFrameMs": 80,
+    "movingPulseCountPerLine": 2,
+    "pulseProgressExample": "pow(elapsedLockFraction,1.4); second packet phase offset0.5; no projectile speed change",
+    "fieldFinalFadeMs": 200
   },
   "budget": {
     "maxCrates": 10,
@@ -106,12 +263,15 @@
     "maxTrackingCrates": 4,
     "trackingOrangeLines": 0,
     "maxRangeExampleWorld": 2400,
-    "maxTilesPerArrayCrate": 18,
+    "maxTilesPerLayerPerArrayCrateAt2400World": 10,
+    "bodyInstancesAt2400World": 60,
+    "fieldInstancesAt2400World": 60,
+    "movingPulseInstances": 12,
+    "lineTextureInstancesAt2400World": 132,
+    "generalCountRule": "sum 2*ceil(lineCanvasLength/120)+2 over active array locks",
     "flashReusesLinePool": true,
     "extraEmitterParticles": 0,
-    "actualRuntimePerformanceMeasured": false,
-    "lineTextureInstancesAt2400World": 108,
-    "generalCountRule": "sum ceil(lineCanvasLength/64) over active array locks"
+    "actualRuntimePerformanceMeasured": false
   },
   "layerOrder": [
     "dust",
@@ -121,7 +281,7 @@
     "white flash"
   ],
   "sources": {
-    "warningLine": "modified existing source/lock-beam.png; quantized to danger palette; ordinary white core converted to saturated orange",
+    "warningLine": "modified source/lock-beam.png for straight warning body and final flash; AI-reference edited magnetic field from existing warning beam and approved magnetic wrap, downsampled to 120x36, danger-palette quantized; pulse is a 36x36 crop of that field texture",
     "context": "direct approved magnetic-cargo-wrap.png, existing blue/red/yellow cargo atlas and player-idle; no new mech action"
   },
   "validation": {
@@ -133,10 +293,10 @@
     "nativeTileSeamsContinuous": true,
     "normalContainsWhiteCore": false,
     "normalDurationMs": 6000,
-    "decodedFrames": 91,
+    "decodedFrames": 97,
     "quarterSpeedSamePixels": true,
     "quarterSpeedDurationRatio": 4,
-    "previewPeakTiles": 46
+    "previewPeakTiles": 66
   },
   "pending": [
     "user visual approval",

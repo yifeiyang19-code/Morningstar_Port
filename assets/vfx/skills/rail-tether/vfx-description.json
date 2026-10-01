@@ -34,7 +34,7 @@
     {
       "item": 4,
       "name": "锁定线",
-      "classification": "modified",
+      "classification": "new + modified",
       "frames": 4,
       "flashFrames": 1,
       "normal": "draft/lock-line.gif",
@@ -42,7 +42,9 @@
       "date": "2026-10-01",
       "status": "implemented-awaiting-review",
       "authorizedForCoreIntegration": false,
-      "previewSpec": "draft/lock-line-preview.json"
+      "previewSpec": "draft/lock-line-preview.json",
+      "fieldFrames": 8,
+      "pulseFrames": 1
     },
     {
       "item": 5,
