@@ -25,19 +25,14 @@ const piers=d.art.filter(o=>o.name==='West exterior pier');
 assert.equal(piers.length,1,'The tower has one exterior pier, not duplicate posts');
 assert.equal(piers[0].x+180,3232,'Exterior outline agrees with the west region edge');
 assert(!d.art.some(o=>o.kind==='samplePortal'&&o.x<4960),'A decorative portal must not spill into Cargo');
-for(const p of d.art.filter(o=>o.name==='Cargo shelf upright')){
- const deck=d.platforms.find(r=>r.id===p.supports);
- assert.equal(p.y,deck.y+deck.h,'Upright begins at the actual load deck underside');
- const bearings=d.platforms.filter(r=>r.name==='Cargo load deck'&&r.y>deck.y&&p.x>=r.x&&p.x+p.w<=r.x+r.w).sort((a,b)=>a.y-b.y);
- assert.equal(p.y+p.h,bearings[0]?.y??6272,'Upright ends at the nearest lower bearing deck');
-}
+// Whole Cargo now carries an explicit support graph; checked by check_cargo_mass.mjs.
 assert(!d.art.some(o=>o.kind==='part'&&o.part==='serviceDoor'&&o.x<3232&&o.y>4500&&o.y<6272),'Sample doors have no function');
 assert(!d.art.some(o=>o.kind==='pipe'&&o.x<3232&&o.y>4500&&o.y<7000),'Crossing decorative pipes must be absent from the slice');
 assert(!d.art.some(o=>o.part==='sampleEquipment'),'Unconnected Cargo wall equipment must be absent');
 assert(!d.platforms.some(p=>p.name==='Cargo transfer ledge'&&p.y===5824),'The redundant hanging ledge was removed');
 assert(![...d.platforms,...d.solids,...d.art].some(p=>p.name==='Cargo transfer ledge'&&p.y===5568),'The circled 1F link has neither artwork nor invisible collision');
 assert(![...d.platforms,...d.solids,...d.art].some(p=>p.y===4864&&p.x>=4420&&p.x<4880&&(p.name==='Cargo shuttle stop'||p.name==='Cargo transfer ledge')),'The circled upper stop, duplicate ledge and attached rail artwork are all removed');
-assert(d.platforms.some(p=>p.name==='Cargo load deck'&&p.x===4110&&p.y===4736),'Keep the real cargo-bearing shelf above the removed stop');
+assert(d.platforms.some(p=>p.name==='Cargo load deck'&&p.tag==='R5'&&p.y===4096),'Keep the real cargo-bearing rack connected to A2');
 assert(d.shuttle&&d.controls.some(c=>c.id==='shuttle-west')&&d.controls.some(c=>c.id==='shuttle-cargo'),'Removing the redundant station must not disable the moving platform mechanism');
 const basement=d.walls.find(w=>w.name==='West basement wall backing');
 assert(basement&&basement.y<=FLOORS.G&&basement.y+basement.h>=FLOORS.B2,'Basement wall overlaps behind the G slab and reaches B2');
@@ -45,4 +40,6 @@ assert(basement.x<=960&&basement.x+basement.w>=4960,'Wall coverage spans the com
 const landing=d.platforms.find(p=>p.name==='B1 return landing');
 assert(landing.requiresB&&d.art.find(o=>o.id===landing.id).requiresB,'B1 landing collision and art share the unlock state');
 assert(d.platforms.filter(p=>p.name.startsWith('West ')).every(p=>p.rail===false),'No indoor railings on west floors');
-console.log('PASS: five corridors, full single-jump clearance at slab ends, real landing joins, one tower boundary, supported Cargo uprights throughout, scoped clutter removal, gated B1 landing.');
+// The superseded one-screen layout is replaced by the user-requested whole mountain.
+await import('./check_cargo_mass.mjs');
+console.log('PASS: approved west tower corridors and clearance remain unchanged; whole Cargo has a checked support graph.');

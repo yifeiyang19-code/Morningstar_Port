@@ -1,3 +1,7 @@
+import CargoCraneMotion,{CRANE_RELEASE_SECONDS} from './CargoCraneMotion.js';
+import CargoCraneC1Art from './CargoCraneC1Art.js';
+import CargoCraneC2Art from './CargoCraneC2Art.js';
+import {updatePlayerCratePush,updateCrateFall} from './CratePush.js';
 import PortMechanisms from '../PortMechanisms.js';
 import {EngineHeatStudy} from '../port-mechanisms/EngineHeat.js';
 import {FireControlStudy} from '../port-mechanisms/FireControl.js';
@@ -23,7 +27,7 @@ export default class FullPortFacilities {
  createControls(){
   this.gRemaining=0;this.playerLift=null;
   for(const c of this.d.controls){const n=this.node(c.kind,c.id,c.x,c.y);n.spec=c;if(c.id==='G')n.down=this.renderer.sprite('engineStartDown',c.x-45,c.y-90,.15,15).setVisible(false);}
-  this.chuteDoor=this.renderer.sprite('sampleBeam',this.d.chuteGate.x,this.d.chuteGate.y,this.d.chuteGate.w/754,24);
+  this.chuteDoor=this.d.cargoMass?this.s.add.image(this.d.chuteGate.x,this.d.chuteGate.y,'cargo-greybox').setOrigin(0).setDisplaySize(this.d.chuteGate.w,this.d.chuteGate.h).setTint(0xa6bac4).setDepth(24):this.renderer.sprite('sampleBeam',this.d.chuteGate.x,this.d.chuteGate.y,this.d.chuteGate.w/754,24);
  }
  createLifts(){
   this.lifts=this.d.lifts.map(spec=>{
@@ -36,9 +40,10 @@ export default class FullPortFacilities {
  }
  createCranes(){
   this.cranes=this.d.cranes.map(c=>{
-   const a={...c,phase:'suspended',progress:0,releaseSeconds:18,angle:0,vy:0,x:c.loadX,y:c.loadY};
-   a.claw=this.renderer.sprite('clawClosed',a.x-40,c.clawY,625/1267,12);a.box=this.renderer.sprite('boxYellow',a.x,a.y,c.loadH/275,-8);a.label=this.label(a.x,c.clawY-105,'站上吊爪 · 按住 E 放箱',25);
-   a.body=this.s.arena.createStaticRect(c.id+' claw',a.x,c.clawY+20,545,22,this.s.platformBodies,{kind:'platform',oneWay:true});a.values=[a.x,c.clawY+20,545,22];this.s.arena.platformRects.push(a.values);return a;
+   const a={...c,phase:'suspended',progress:0,releaseSeconds:CRANE_RELEASE_SECONDS,angle:0,vy:0,x:c.loadX,y:c.loadY};
+   a.claw=c.graybox?this.s.add.image(a.x-40,c.clawY,'cargo-greybox').setOrigin(0).setDisplaySize(c.loadW+80,70).setTint(0xaaa587).setDepth(12):this.renderer.sprite('clawClosed',a.x-40,c.clawY,625/1267,12);a.box=c.graybox?this.s.add.image(a.x,a.y,'cargo-greybox').setOrigin(0).setDisplaySize(c.loadW,c.loadH).setTint(0xb29b58).setDepth(-8):this.renderer.sprite('boxYellow',a.x,a.y,c.loadH/275,-8);a.label=this.label(a.x,c.clawY-105,'站上吊爪 · 按住 E 放箱',25);
+   if(c.graybox)a.label.setVisible(false);
+     a.body=this.s.arena.createStaticRect(c.id+' claw',a.x,c.clawY+20,c.loadW,22,this.s.platformBodies,{kind:'platform',oneWay:true});a.values=[a.x,c.clawY+20,c.loadW,22];this.s.arena.platformRects.push(a.values);if(!this.s.art.reviewGrey)a.presentation=c.id==='C1'?new CargoCraneC1Art(this,a,c):new CargoCraneC2Art(this,a,c);a.motion=new CargoCraneMotion(this,a);return a;
   });this.s.arena.sync();
  }
  createEngine(){
@@ -62,7 +67,7 @@ export default class FullPortFacilities {
    t.canvas=this.renderer.canvas('full-turret-'+t.id,2600,900,t.x-1300*t.scale,t.roof-650*t.scale,t.scale,-6);t.console=this.node('turret','炮台 '+t.id,t.x,t.roof);t.console.turret=t;t.label=t.console.label;this.turrets.push(t);this.renderer.turret(t.canvas,t,0);
   }
  }
- createShuttle(){const a=this.d.shuttle;this.shuttle={...a,active:false,direction:1,values:[a.x,a.y,a.w,24]};this.shuttle.sprite=this.renderer.sprite('sampleBeam',a.x,a.y,a.w/754,12);this.shuttle.body=this.s.arena.createStaticRect('shuttle',a.x,a.y,a.w,24,this.s.platformBodies,{kind:'platform',oneWay:true});this.s.arena.platformRects.push(this.shuttle.values);this.s.arena.sync();}
+ createShuttle(){const a=this.d.shuttle;this.shuttle={...a,active:false,direction:1,values:[a.x,a.y,a.w,24]};this.shuttle.sprite=a.graybox?this.s.add.image(a.x,a.y,'cargo-greybox').setOrigin(0).setDisplaySize(a.w,24).setTint(0xbfbaa1).setDepth(12):this.renderer.sprite('sampleBeam',a.x,a.y,a.w/754,12);this.shuttle.body=this.s.arena.createStaticRect('shuttle',a.x,a.y,a.w,24,this.s.platformBodies,{kind:'platform',oneWay:true});this.s.arena.platformRects.push(this.shuttle.values);this.s.arena.sync();}
  interaction(){return this.interactables.filter(n=>this.e.nearby(n,190)).sort((a,b)=>Math.abs(a.x-this.s.player.x)-Math.abs(b.x-this.s.player.x))[0];}
  interactNearest(){
   if(this.playerLift)return;
@@ -103,6 +108,11 @@ export default class FullPortFacilities {
   if(inside&&!this.playerLift){l.passenger=true;this.playerLift=l;this.s.clearHeldKeys?.();this.s.playerController?.directionalDash.interrupt();this.s.playerController?.blinkAbility.interrupt();this.s.ramps?.reset();this.s.playerLiftInvulnerable=true;}
   this.e.log?.('lift-jet-push',{lift:l.id,to:l.stops[l.target],passenger:l.passenger});return true;
  }
+ handleCraneInput(){
+  const active=this.cranes.some(c=>c.motion?.operating());
+  if(active){this.s.controlsLocked=true;this.s.craneControlsLocked=true;this.s.player.body.setVelocityX(0);}
+  else if(this.s.craneControlsLocked){this.s.craneControlsLocked=false;this.s.controlsLocked=!!this.playerLift||!!this.qte;}
+ }
  handleLiftInput(controller){
   const l=this.lifts.find(l=>canSelectLift(l,this.s.player.body));
   this.s.liftInputActive=!!l;
@@ -139,47 +149,20 @@ export default class FullPortFacilities {
    l.view.update();
   }
  }
- standingOnCrane(c){const p=this.s.player.body;return p.center.x>=c.x-10&&p.center.x<=c.x+545+10&&Math.abs(p.bottom-(c.cy+20))<25&&p.velocity.y>=-20;}
- updateCranes(dt){
-  const p=this.s.player.body,t=this.e.clock/1000;
-  for(const c of this.cranes){
-   const prevX=c.x,prevY=c.cy??c.clawY,standing=c.phase==='suspended'&&this.standingOnCrane(c);c.x=c.loadX+Math.sin(t*1.4)*130+Math.sin(t*2.7)*32;c.cy=c.clawY+Math.sin(t*2.8)*20;c.angle=Math.sin(t*1.4)*.13;
-   c.claw.setPosition(c.x-40,c.cy).setRotation(c.angle);c.label.setPosition(c.x,c.cy-110);
-   if(c.phase==='suspended'){
-    c.y=c.cy+74;c.box.setPosition(c.x,c.y).setRotation(c.angle*.65);this.moveBody(c.body,c.x,c.cy+20,545,22);c.values[0]=c.x;c.values[1]=c.cy+20;
-    if(standing){this.s.player.x+=c.x-prevX+Math.sin(c.angle)*190*dt;this.s.player.y+=c.cy-prevY;p.updateFromGameObject();}
-    if(this.standingOnCrane(c)&&this.e.keyE.isDown){this.s.controlsLocked=true;p.setVelocityX(0);c.progress=Math.min(c.releaseSeconds,c.progress+dt);if(c.progress>=c.releaseSeconds){c.phase='falling';c.body.body.enable=false;this.s.arena.platformRects=this.s.arena.platformRects.filter(r=>r!==c.values);this.s.arena.sync();c.vy=0;c.claw.setTexture(this.renderer.sprite('clawOpen',0,0,1).setVisible(false).texture.key);}}
-    c.label.setText(`吊箱 ${Math.floor(c.progress/c.releaseSeconds*100)}% · 按住 E`);
-   }else if(c.phase==='falling'){
-    const old=c.y;c.vy+=1150*dt;c.y+=c.vy*dt;const swept={x:c.x,y:old,width:545,height:c.y-old+256};
-    if(!c.hitBoss&&overlap(swept,this.s.boss.body)){c.hitBoss=true;this.e.damageBoss(12,'吊箱坠落');}if(overlap(swept,p))this.e.hurt('吊箱坠落');
-    const floor=this.s.arena.allRects.filter(r=>r[0]<c.x+545&&r[0]+r[2]>c.x&&r[1]>=old+250).reduce((y,r)=>Math.min(y,r[1]),6272);
-    if(c.y+256>=floor){c.y=floor-256;c.phase='landed';c.label.setText('吊箱已落地');this.s.addCargo(c.x,c.y,256,2);c.box.destroy();}
-    else c.box.setPosition(c.x,c.y).setRotation(c.angle*.7);
-   }
-   this.cables.lineStyle(4,0x8a9a9e).lineBetween(c.loadX+272,c.top+90,c.x+260,c.cy+22);
-  }
+ standingOnCrane(c){if(c.motion)return c.motion.standing();const p=this.s.player.body;return p.center.x>=c.x-10&&p.center.x<=c.x+c.loadW+10&&Math.abs(p.bottom-(c.cy+20))<25&&p.velocity.y>=-20;}
+ updateCranes(){
+  for(const c of this.cranes){c.motion.present();if(c.motion.operating()){this.s.controlsLocked=true;this.s.craneControlsLocked=true;}}
  }
+
  updateShuttle(dt){const a=this.shuttle;if(!a.active)return;const old=a.x;a.x+=a.direction*240*dt;if(a.x>a.max||a.x<a.min){a.x=Math.max(a.min,Math.min(a.max,a.x));a.direction*=-1;}const p=this.s.player.body;if(p.center.x>=old&&p.center.x<=old+a.w&&Math.abs(p.bottom-a.y)<24){this.s.player.x+=a.x-old;p.updateFromGameObject();}a.sprite.x=a.x;a.values[0]=a.x;this.moveBody(a.body,a.x,a.y,a.w,24);a.body.body.enable=true;}
  damageTerrain(x,y,r=160){
-  for(const b of this.s.crateSprites)if(b.hp>0&&x+r>b.x&&x-r<b.x+b.w&&y+r>b.y&&y-r<b.y+b.h){b.hp=0;b.sprite.setTexture('port-part-boxDamaged').setAlpha(.5);b.obj.destroy();this.s.arena.solidRects=this.s.arena.solidRects.filter(v=>v!==b.values);if(b.explosive){this.e.impactEffect(b.x+b.w/2,b.y+b.h/2);if(Math.hypot(this.s.boss.x-b.x,this.s.boss.y-b.y)<600)this.e.damageBoss(8,'易爆货箱');if(Math.hypot(this.s.player.x-b.x,this.s.player.y-b.y)<300)this.e.hurt('货箱爆炸');}}
+  for(const b of this.s.crateSprites)if(b.hp>0&&x+r>b.x&&x-r<b.x+b.w&&y+r>b.y&&y-r<b.y+b.h){b.hp=0;b.sprite.setTexture(b.artDamageKey||'port-part-boxDamaged').setAlpha(.5);b.obj.destroy();this.s.arena.solidRects=this.s.arena.solidRects.filter(v=>v!==b.values);if(b.explosive){this.e.impactEffect(b.x+b.w/2,b.y+b.h/2);if(Math.hypot(this.s.boss.x-b.x,this.s.boss.y-b.y)<600)this.e.damageBoss(8,'易爆货箱');if(Math.hypot(this.s.player.x-b.x,this.s.player.y-b.y)<300)this.e.hurt('货箱爆炸');}}
   const a=this.shuttle;if(a.body.body.enable&&Math.hypot(x-a.x-a.w/2,y-a.y)<r+150){a.active=false;a.body.body.enable=false;a.sprite.setAlpha(.3);this.s.arena.platformRects=this.s.arena.platformRects.filter(v=>v!==a.values);}
   this.s.arena.sync();
  }
  updateCrates(dt){
-  const p=this.s.player.body;
-  for(const b of this.s.crateSprites.filter(b=>b.hp>0).sort((a,b)=>b.y-a.y)){
-   if(b.magneticLocked||b.anchorFlying)continue;
-   const bottom=b.y+b.h,floor=this.s.arena.allRects.filter(r=>r!==b.values&&r[0]<b.x+b.w-4&&r[0]+r[2]>b.x+4&&r[1]>=bottom-3).reduce((y,r)=>Math.min(y,r[1]),8120);
-   if(floor-bottom<3){b.vy=0;b.fallHit=false;continue;}b.vy=Math.min(1000,(b.vy||0)+1000*dt);const old=b.y;b.y=Math.min(floor-b.h,b.y+b.vy*dt);
-   if(b.vy>220){const sweep={x:b.x,y:old,w:b.w,h:b.y-old+b.h};if(overlap(sweep,p))this.e.hurt('下落货箱');if(!b.fallHit&&overlap(sweep,this.s.boss.body)){b.fallHit=true;this.e.damageBoss(4,'箱堆坠落');}}
-   b.values[1]=b.y;b.sprite.y=b.y;this.moveBody(b.obj,b.x,b.y,b.w,b.h);
-  }
-  const dir=(this.s.keyD?.isDown?1:0)-(this.s.keyA?.isDown?1:0);if(!dir||this.s.controlsLocked)return;
-  for(const b of this.s.crateSprites){if(b.magneticLocked||b.anchorFlying||!b.loose||b.hp<=0||Math.abs(p.bottom-b.y-b.h)>55)continue;const touching=dir>0?Math.abs(p.right-b.x)<12:Math.abs(p.left-b.x-b.w)<12;if(!touching)continue;
-   const dx=dir*48*dt,next={x:b.x+dx,y:b.y,width:b.w,height:b.h};if(this.s.arena.solidRects.some(r=>r!==b.values&&overlap({x:r[0],y:r[1],w:r[2],h:r[3]}, {x:next.x+.5,y:next.y+.5,width:next.width-1,height:next.height-1})))continue;
-   b.x+=dx;b.sprite.x=b.x;b.values[0]=b.x;this.moveBody(b.obj,b.x,b.y,b.w,b.h);
-  }
+  updateCrateFall(this.s,dt);
+  updatePlayerCratePush(this.s,dt);
  }
  updateHeat(dt){
   this.heat.update(dt);this.ring.rotation=this.heat.ringAngle;
@@ -201,7 +184,7 @@ export default class FullPortFacilities {
    if(m.countering)this.progress.fillStyle(0x78fcd7).fillRect(t.x-80,t.roof-120,160*m.counter/2,9);
   }
   for(const b of this.beams)this.drawRay(g,b,b.distance,b.laser?0xe49cff:0xffd5a0,b.laser?12:5,1);for(const b of this.shots)this.drawRay(g,b,35,0xffd3a4,7,1);
-  for(const c of this.cranes)if(c.phase==='suspended'){this.progress.fillStyle(0x16252e).fillRect(c.x,c.cy-25,545,15);this.progress.fillStyle(0xdbab60).fillRect(c.x,c.cy-25,545*c.progress/c.releaseSeconds,15);}
+  for(const c of this.cranes)if(c.phase==='suspended'){this.progress.fillStyle(0x16252e).fillRect(c.x,c.cy-25,c.loadW,15);this.progress.fillStyle(0xdbab60).fillRect(c.x,c.cy-25,c.loadW*c.progress/c.releaseSeconds,15);}
   const n=this.interaction();if(n?.kind==='power'&&this.gDone){n.label.setText(`G · ${Math.ceil(this.gRemaining)}s`);}else{const g=this.interactables.find(o=>o.id==='G');g?.label.setText(this.gDone?`G · ${Math.ceil(this.gRemaining)}s`:'G · E 开启');}
   if(this.qte){const q=this.qte,x=q.node.x+40,y=q.node.y-190,r=110;g.lineStyle(12,0x283b44).strokeCircle(x,y,r);g.lineStyle(13,0x8ddab7).beginPath().arc(x,y,r,-Math.PI+Math.PI*.76,-Math.PI+Math.PI*1.28).strokePath();const a=-Math.PI+q.cycle*Math.PI*2;g.lineStyle(6,0xffd691).lineBetween(x,y,x+Math.cos(a)*92,y+Math.sin(a)*92);q.node.label.setText(`${q.index}/6 · ${q.sequence[q.index]}`);}
   this.dark.clear();const p=this.s.player.body;if(!this.aDone&&p.center.x<10944&&p.center.y>6376&&p.center.y<7090){const v=this.s.cameras.main.worldView,rr=140;this.dark.fillStyle(0x020609,.98);for(let y=v.y;y<v.bottom;y+=10){const dy=y-p.center.y,cut=Math.abs(dy)<rr?Math.sqrt(rr*rr-dy*dy):0;this.dark.fillRect(v.x,y,Math.max(0,p.center.x-cut-v.x),10);this.dark.fillRect(p.center.x+cut,y,Math.max(0,v.right-p.center.x-cut),10);}}

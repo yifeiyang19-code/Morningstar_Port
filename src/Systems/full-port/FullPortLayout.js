@@ -1,3 +1,4 @@
+import {buildCargoMass} from './CargoMassBlockout.js';
 export const FLOORS={T:128,'5F':2560,'4F':3328,'3F':4096,'2F':4864,'1F':5568,G:6272,B1:7040,B2:7808};
 export const WORLD={width:32768,height:8192};
 // One boundary defines the cutaway interior, its heat and its visual mask.
@@ -5,7 +6,7 @@ export const WORLD={width:32768,height:8192};
 export const CABIN=[[13460,5408],[16420,5408],[16420,5512],[17040,5512],[17040,5408],[20670,5408],[20670,5840],[20575,6170],[20320,6380],[19920,6464],[14200,6464],[13860,6350],[13640,6140],[13530,5840]];
 export const REGIONS=[
  {id:'west',name:'左塔',bounds:[160,224,3072,6048],entry:[2210,6272]},
- {id:'cargo',name:'货物区',bounds:[3232,2700,8032,3572],entry:[3330,6272]},
+ {id:'cargo',name:'货物区',bounds:[3232,1792,8032,4480],entry:[3330,6272]},
  {id:'dock',name:'中央码头',bounds:[11264,3000,10752,3920],entry:[14500,6432]},
  {id:'defense',name:'防御区',bounds:[22016,2400,7360,3872],entry:[22680,6272]},
  {id:'east',name:'右塔',bounds:[29376,224,3072,6048],entry:[30400,6272]},
@@ -78,33 +79,8 @@ export function buildFullPort(){
  d.lifts.push({id:'crown',x:2770,w:300,stops:['5F','T'],ys:[2560,128],initial:'5F',rule:'crown',requiresG:true});
  d.controls.push({id:'G',kind:'power',x:2280,y:6272,seconds:90});
  deck('west lift landing',400,2560,480,30,false,{rail:false});deck('roof lift lower landing',2730,2560,410,30,false,{rail:false});
- // Cargo already has a load deck here. Do not add a second dangling station
- // beneath it; the shuttle and its existing activation controls remain.
- d.shuttle={x:3260,y:4864,w:270,min:3260,max:4560};
- d.controls.push({id:'shuttle-west',kind:'shuttle',x:3190,y:4864},{id:'shuttle-cargo',kind:'shuttle',x:4570,y:4864});
- // CARGO: load-bearing shelves with vertical wells, alternating box heights and roof paths.
- // Crates retain their source aspect; each load rests on a real crate or structural shelf.
- const cargoShelf=(x,y,w)=>{const r=deck('Cargo load deck',x,y,w,96);const a=d.art.find(o=>o.id===r.id);a.kind='sampleDeck';
-   for(const xx of [x+28,x+w-136]){
-     // Approved bearing rule across Cargo: each shelf post ends on the first
-     // actual load deck beneath it, instead of duplicating legs through a stack.
-     const support=d.platforms.filter(p=>p.name==='Cargo load deck'&&p.y>y&&xx>=p.x&&xx+136<=p.x+p.w).sort((a,b)=>a.y-b.y)[0];
-     d.art.push({kind:'sampleColumn',name:'Cargo shelf upright',supports:r.id,bearing:support?.id??'ground',x:xx,y:y+96,w:136,h:(support?.y??6272)-y-96,layer:8,id:++id});
-   }};
- const stack=(x,feet,n,color=0)=>{for(let j=0;j<n;j++)crate(x,feet-j*256,256,(j+color)%3,{loose:j===0,cluster:'cargo'});};
- for(const [x,y,w] of [[3490,5504,1780],[5700,5504,1920],[8090,5504,2450],[4110,4736,1780],[6280,4736,1780],[8500,4736,1930],[4780,3968,1320],[7010,3968,1650],[9220,3968,1550]])cargoShelf(x,y,w);
- for(const [x,n,c] of [[3490,1,0],[4070,2,1],[4700,1,0],[5770,2,0],[6350,1,2],[7020,2,1],[8170,1,0],[8750,2,1],[9400,1,0],[9980,2,2]])stack(x,6272,n,c);
- for(const [x,n,c] of [[3530,2,1],[4130,1,0],[5750,1,0],[6340,2,1],[7010,1,0],[8150,1,2],[8740,2,0],[9380,1,1],[9980,2,0]])stack(x,5504,n,c);
- for(const [x,n,c] of [[4500,1,0],[5090,2,1],[6330,1,2],[6920,2,0],[7510,1,1],[8560,1,0],[9220,2,1],[9820,1,2]])stack(x,4736,n,c);
- for(const [x,n,c] of [[4830,1,1],[7060,1,0],[7650,2,1],[8260,1,0],[9270,1,2],[9860,2,0]])stack(x,3968,n,c);
- // Low-contrast warehouse bays sit behind cargo; foreground shelf edges remain dominant.
- for(const [x,y,w,h] of [[3510,5632,1720,590],[5710,5632,1860,590],[4130,4864,1710,590],[6300,4864,1710,590]])d.art.push({kind:'roomBay',x,y,w,h,tone:.13,layer:6,id:++id});
- for(const [x,y] of [[3570,5480],[5190,5480],[5780,5480],[7490,5480],[4180,4710],[5800,4710],[6370,4710],[7950,4710]])light(x,y+125);
- for(const [x,top,w,loadX,loadBottom] of [[4880,3456,1920,6150,4480],[7560,3104,2270,8250,4190],[9710,3760,1320,9950,5130]]){
-   column(x,top,6272-top,104);column(x+w-104,top,6272-top,104);deck('Cargo gantry',x,top,w,94);
-   d.cranes.push({id:'C'+(d.cranes.length+1),x,top,w,loadX,loadY:loadBottom-304,loadW:545,loadH:256,clawY:loadBottom-370});light(x+80,top+100);light(x+w-130,top+100);
- }
- for(const [x,y,w] of [[5950,4480,320],[7850,3500,320],[10500,4320,300]])deck('Cargo transfer ledge',x,y,w,64,false,{rail:x>=5000});
+ // Whole Cargo replaces the rejected small bay; all massing is untextured.
+ buildCargoMass(d,{deck,stair,rect});
  // CENTRAL DOCK: deep drydock, three cutaway decks, actual ship hull and wheelhouse.
  deck('dock west rim',11264,6272,1350,100,true);deck('dock east rim',21020,6272,996,100,true);
  deck('drydock floor',12500,6848,8450,128,true);
@@ -149,12 +125,13 @@ export function buildFullPort(){
  eastFloors.forEach((y,i)=>{deck('East floor '+i,29496,y,i%2?1900:2850,64);for(const x of [29800,30900])light(x,y-220);if(i<eastFloors.length-1)stair('East stair '+i,i%2?31196:29596,y,i%2?30196:30596,eastFloors[i+1]);});
  d.lifts.push({id:'east',x:31650,w:440,stops:['G','B2'],ys:[6272,7808],initial:'B2',rule:'east'});
  solid('East elevator ground sill',31650,6272,440,104);
- // BROKEN BRIDGE: entire upper world, with lower maintenance alternatives.
- for(const [x,end,y] of [[160,3232,128],[3232,5184,128],[5510,8470,320],[8830,12590,192],[12960,17140,480],[17500,21140,288],[21500,25596,128],[25956,29376,128],[29376,32448,128]]){
+ // BROKEN BRIDGE: C3 screen stays open pending its separate bridge rebuild.
+ // Removed span and recovery ledges are absent from physics, navigation and art.
+ for(const [x,end,y] of [[160,3232,128],[3232,5184,128],[5510,8470,320],[12960,17140,480],[17500,21140,288],[21500,25596,128],[25956,29376,128],[29376,32448,128]]){
    const r=deck('Broken bridge main',x,y,end-x,80);r.breakable=true;
    d.art.push({id:++id,kind:'trussRun',x,y:y+86,w:end-x,h:210,layer:8});
  }
- for(const [x,y,w] of [[4640,880,1580],[7820,1056,1700],[12040,1080,1560],[13500,1392,1260],[14590,1136,1280],[16400,1040,1900],[20700,512,1900],[24900,512,1900]])deck('Bridge recovery catwalk',x,y,w,40);
+ for(const [x,y,w] of [[4640,880,1580],[13500,1392,1260],[14590,1136,1280],[16400,1040,1900],[20700,512,1900],[24900,512,1900]])deck('Bridge recovery catwalk',x,y,w,40);
  // WEST UNDERGROUND. The single Cargo entry ends to the left at B2.
  bay(160,6376,10784,1432);
  // Run the existing wall artwork behind the G slab. Its top trim/transparent

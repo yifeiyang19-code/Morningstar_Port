@@ -191,6 +191,7 @@ export default class PlayerController {
 
     this.sampleInput();
     scene.facilities?.handleLiftInput?.(this);
+    scene.facilities?.handleCraneInput?.();
 
     this.animationStateMachine?.update();
     this.ghostTrail?.update(time);

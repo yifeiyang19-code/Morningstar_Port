@@ -1,0 +1,313 @@
+{
+  "status": "已实现待验收",
+  "approval": "2026-09-30 Cargo upper east gap concept",
+  "scope": [
+    7232,
+    3350,
+    1868,
+    746
+  ],
+  "pixelScale": "25/12",
+  "palette": "assets/palettes/cargo-concept.png",
+  "modules": [
+    {
+      "name": "crate-F10",
+      "file": "crate-F10.png",
+      "pixels": [
+        261,
+        123
+      ],
+      "worldGeometry": [
+        7250,
+        3840,
+        544,
+        256
+      ],
+      "color": "blue",
+      "source": "assets/images/rework/cargo-lower-final/crate-blue.png",
+      "classification": "existing approved raster adaptation",
+      "method": "offline fixed-corner frame crop/repeat, no resize; top/bottom two rows alpha holes copy adjacent original opaque frame pixels",
+      "filledEdgePixels": 971,
+      "states": [
+        "intact"
+      ],
+      "movingParts": [
+        "whole loose crate"
+      ],
+      "sourceSha256": "839f010aa7e4186228f9e0f99ac41993a84e984b0143bfb9a32beaf4fd23970b"
+    },
+    {
+      "name": "crate-F10-damaged",
+      "file": "crate-F10-damaged.png",
+      "pixels": [
+        261,
+        123
+      ],
+      "worldGeometry": [
+        7250,
+        3840,
+        544,
+        256
+      ],
+      "color": "blue",
+      "source": "assets/images/rework/cargo-lower-final/crate-damaged.png",
+      "classification": "existing approved raster adaptation",
+      "method": "offline fixed-corner frame crop/repeat, no resize; top/bottom two rows alpha holes copy adjacent original opaque frame pixels",
+      "filledEdgePixels": 1025,
+      "states": [
+        "damaged"
+      ],
+      "movingParts": [
+        "whole loose crate"
+      ],
+      "sourceSha256": "6a05eedc1aa8eb9abe54f10a3f422c13c1775078a2b779c1ace21009be8fbfc6"
+    },
+    {
+      "name": "crate-F51",
+      "file": "crate-F51.png",
+      "pixels": [
+        123,
+        123
+      ],
+      "worldGeometry": [
+        7370,
+        3584,
+        256,
+        256
+      ],
+      "color": "yellow",
+      "source": "assets/images/rework/cargo-lower-final/crate-yellow.png",
+      "classification": "existing approved raster adaptation",
+      "method": "offline fixed-corner frame crop/repeat, no resize; top/bottom two rows alpha holes copy adjacent original opaque frame pixels",
+      "filledEdgePixels": 431,
+      "states": [
+        "intact"
+      ],
+      "movingParts": [
+        "whole loose crate"
+      ],
+      "sourceSha256": "20a14a51bc908d1174bbd94f0b728487a6bfeb5c51b02dfca593f4e779416341"
+    },
+    {
+      "name": "crate-F51-damaged",
+      "file": "crate-F51-damaged.png",
+      "pixels": [
+        123,
+        123
+      ],
+      "worldGeometry": [
+        7370,
+        3584,
+        256,
+        256
+      ],
+      "color": "yellow",
+      "source": "assets/images/rework/cargo-lower-final/crate-damaged.png",
+      "classification": "existing approved raster adaptation",
+      "method": "offline fixed-corner frame crop/repeat, no resize; top/bottom two rows alpha holes copy adjacent original opaque frame pixels",
+      "filledEdgePixels": 477,
+      "states": [
+        "damaged"
+      ],
+      "movingParts": [
+        "whole loose crate"
+      ],
+      "sourceSha256": "6a05eedc1aa8eb9abe54f10a3f422c13c1775078a2b779c1ace21009be8fbfc6"
+    },
+    {
+      "name": "crate-F52",
+      "file": "crate-F52.png",
+      "pixels": [
+        246,
+        123
+      ],
+      "worldGeometry": [
+        7900,
+        3840,
+        512,
+        256
+      ],
+      "color": "yellow",
+      "source": "assets/images/rework/cargo-lower-final/crate-yellow.png",
+      "classification": "existing approved raster adaptation",
+      "method": "offline fixed-corner frame crop/repeat, no resize; top/bottom two rows alpha holes copy adjacent original opaque frame pixels",
+      "filledEdgePixels": 923,
+      "states": [
+        "intact"
+      ],
+      "movingParts": [
+        "whole loose crate"
+      ],
+      "sourceSha256": "20a14a51bc908d1174bbd94f0b728487a6bfeb5c51b02dfca593f4e779416341"
+    },
+    {
+      "name": "crate-F52-damaged",
+      "file": "crate-F52-damaged.png",
+      "pixels": [
+        246,
+        123
+      ],
+      "worldGeometry": [
+        7900,
+        3840,
+        512,
+        256
+      ],
+      "color": "yellow",
+      "source": "assets/images/rework/cargo-lower-final/crate-damaged.png",
+      "classification": "existing approved raster adaptation",
+      "method": "offline fixed-corner frame crop/repeat, no resize; top/bottom two rows alpha holes copy adjacent original opaque frame pixels",
+      "filledEdgePixels": 969,
+      "states": [
+        "damaged"
+      ],
+      "movingParts": [
+        "whole loose crate"
+      ],
+      "sourceSha256": "6a05eedc1aa8eb9abe54f10a3f422c13c1775078a2b779c1ace21009be8fbfc6"
+    },
+    {
+      "name": "crate-F53",
+      "file": "crate-F53.png",
+      "pixels": [
+        123,
+        84
+      ],
+      "worldGeometry": [
+        8040,
+        3664,
+        256,
+        176
+      ],
+      "color": "red",
+      "source": "assets/images/rework/cargo-lower-final/crate-red.png",
+      "classification": "existing approved raster adaptation",
+      "method": "offline fixed-corner frame crop/repeat, no resize; top/bottom two rows alpha holes copy adjacent original opaque frame pixels",
+      "filledEdgePixels": 431,
+      "states": [
+        "intact"
+      ],
+      "movingParts": [
+        "whole loose crate"
+      ],
+      "sourceSha256": "5c83ef4a73b06cf30390afce212f97834f265b548619c113438b90d59283c4a3"
+    },
+    {
+      "name": "crate-F53-damaged",
+      "file": "crate-F53-damaged.png",
+      "pixels": [
+        123,
+        84
+      ],
+      "worldGeometry": [
+        8040,
+        3664,
+        256,
+        176
+      ],
+      "color": "red",
+      "source": "assets/images/rework/cargo-lower-final/crate-damaged.png",
+      "classification": "existing approved raster adaptation",
+      "method": "offline fixed-corner frame crop/repeat, no resize; top/bottom two rows alpha holes copy adjacent original opaque frame pixels",
+      "filledEdgePixels": 477,
+      "states": [
+        "damaged"
+      ],
+      "movingParts": [
+        "whole loose crate"
+      ],
+      "sourceSha256": "6a05eedc1aa8eb9abe54f10a3f422c13c1775078a2b779c1ace21009be8fbfc6"
+    },
+    {
+      "name": "wall",
+      "file": "wall.png",
+      "pixels": [
+        897,
+        358
+      ],
+      "anchor": [
+        7232,
+        3349.5833333333335
+      ],
+      "source": "docs/map-rework/cargo-whole/east-gap-concept/Cargo-east-gap-material-concept.png",
+      "crop": [
+        0,
+        379,
+        897,
+        737
+      ],
+      "classification": "approved AI concept raster adaptation",
+      "method": "retain all visible wall pixels; only four foreground crate/shadow masks clone same-Y clear wall columns x570..896, matched by the original visible upper frame/rib phase; only hidden boundary colors blend to adjacent original wall and snap to the locked palette; no painting/resize/new generation",
+      "removedCrateFootprints": [
+        [
+          5,
+          613,
+          272,
+          737
+        ],
+        [
+          65,
+          491,
+          189,
+          615
+        ],
+        [
+          319,
+          613,
+          569,
+          737
+        ],
+        [
+          388,
+          529,
+          512,
+          614
+        ]
+      ],
+      "states": [
+        "intact"
+      ],
+      "movingParts": [],
+      "visiblePixelsUnchanged": true,
+      "runtimeActive": false
+    }
+  ],
+  "states": {
+    "crate": [
+      "intact",
+      "damaged",
+      "destroyed via existing runtime removal"
+    ],
+    "wall": [
+      "intact"
+    ]
+  },
+  "movingParts": [
+    "F10",
+    "F51",
+    "F52",
+    "F53"
+  ],
+  "geometryChanged": false,
+  "checks": {
+    "paletteValid": true,
+    "topBottomRowsSealed": true,
+    "allAssetsIndependent": true,
+    "noStretching": true,
+    "noBakedCratesInWall": true,
+    "visibleWallPixelsUnchanged": true
+  },
+  "runtimeWallReuse": {
+    "date": "2026-09-30",
+    "reason": "User rejected split background",
+    "asset": "assets/images/rework/cargo-c1-final/wall.png",
+    "texture": "cargo-c1-wall",
+    "anchor": [
+      6400,
+      1100
+    ],
+    "scale": "25/12",
+    "scopeUnchanged": true,
+    "legacyWallAssetRetained": true
+  }
+}

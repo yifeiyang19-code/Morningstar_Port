@@ -1,3 +1,10 @@
+import CargoCraneC1Art from './CargoCraneC1Art.js';
+import CargoCraneC2Art from './CargoCraneC2Art.js';
+import CargoCraneC3Art from './CargoCraneC3Art.js';
+import CargoEastArt from './CargoEastArt.js';
+import CargoEastGapArt from './CargoEastGapArt.js';
+import CargoWallSampleArt from './CargoWallSampleArt.js';
+import CargoSliceArt,{CARGO_UPPER_ART_SCOPE} from './CargoSliceArt.js';
 import PartsRenderer from '../port-mechanisms/PartsRenderer.js';
 import LiftPresentation from './LiftPresentation.js';
 import {CABIN,WORLD} from './FullPortLayout.js';
@@ -14,7 +21,7 @@ export const EXTRA_PARTS={
 const hit=(a,b)=>a.x+a.w>b.x&&a.x<b.x+b.w&&a.y+a.h>b.y&&a.y<b.y+b.h;
 export default class FullPortArt {
  static preload(s){
-   LiftPresentation.preload(s);
+   LiftPresentation.preload(s);CargoSliceArt.preload(s);CargoCraneC1Art.preload(s);CargoCraneC2Art.preload(s);CargoCraneC3Art.preload(s);CargoEastArt.preload(s);CargoEastGapArt.preload(s);CargoWallSampleArt.preload(s);
    s.load.json('port-production-parts','assets/images/rework/production-study-v1/parts.json');
    for(const [key,file] of Object.entries({steel:'steel-atlas',cargo:'cargo-short-atlas','cargo-long':'cargo-long-atlas',elevator:'elevator-atlas',turret:'turret-atlas','turret-mount':'turret-outrigger-v2',engine:'engine-atlas-v1','engine-buttons':'engine-buttons-v1'}))s.load.image(`production-${key}`,`assets/images/rework/production-study-v1/${file}.png`);
    for(const [key,file] of Object.entries({hull:'hull-kit-v1',interior:'interior-kit-v1',fan:'fan-parts-v1'}))s.load.image(`production-${key}`,`assets/images/rework/full-port/${file}.png`);
@@ -24,12 +31,18 @@ export default class FullPortArt {
    s.load.image('full-port-night','assets/images/rework/cargo-sample/night.png');
  }
  constructor(s,data){
-   this.s=s;this.d=data;this.parts=new PartsRenderer(s);Object.assign(this.parts.parts,EXTRA_PARTS);
+   this.s=s;this.d=data;this.reviewGrey=new URLSearchParams(location.search).has('cargoGreybox');this.parts=new PartsRenderer(s);Object.assign(this.parts.parts,EXTRA_PARTS);
    this.chunks=new Map();this.chunkSize=2048;this.nextChunks=0;
    this.sky=s.add.graphics().setDepth(-300);this.sky.fillGradientStyle(0x05334d,0x05334d,0x061926,0x061926).fillRect(-5000,-5000,WORLD.width+10000,WORLD.height+10000);
    const night=s.textures.get('full-port-night').getSourceImage();
-   for(let x=0;x<WORLD.width;x+=night.width*4)s.add.image(x,1650,'full-port-night').setOrigin(0).setScale(4).setTint(0x547e96).setAlpha(.24).setDepth(-280);
+   for(let x=0;!this.reviewGrey&&x<WORLD.width;x+=night.width*4)s.add.image(x,1650,'full-port-night').setOrigin(0).setScale(4).setTint(0x547e96).setAlpha(.24).setDepth(-280);
    this.fans=data.fans.map(f=>this.makeFan(f));
+   this.cargoSlice=!this.reviewGrey&&data.cargoMass?new CargoSliceArt(s,data):null;
+   this.cargoUpper=!this.reviewGrey&&data.cargoMass?new CargoSliceArt(s,data,CARGO_UPPER_ART_SCOPE):null;
+   this.cargoC3=!this.reviewGrey&&data.cargoMass?new CargoCraneC3Art(s):null;
+   this.cargoEast=!this.reviewGrey&&data.cargoMass?new CargoEastArt(s,data,this.cargoSlice):null;
+   this.cargoEastGap=!this.reviewGrey&&data.cargoMass?new CargoEastGapArt(s):null;
+   this.cargoWallSample=!this.reviewGrey&&data.cargoMass?new CargoWallSampleArt(s):null;
    this.overviewTexture=this.makeOverview();
    s.events.once('shutdown',()=>{for(const c of this.chunks.values()){c.sprite.destroy();s.textures.remove(c.key);}this.chunks.clear();});
  }
@@ -41,7 +54,7 @@ export default class FullPortArt {
    return {...f,housing,rotor,grille};
  }
  wall(c,o,view){
-   if(!hit(o,view))return;c.save();c.beginPath();if(o.poly){o.poly.forEach(([x,y],i)=>c[i?'lineTo':'moveTo'](x,y));c.closePath();}else c.rect(o.x,o.y,o.w,o.h);c.clip();
+   if(!hit(o,view))return;if(this.reviewGrey){c.fillStyle='#273844';c.fillRect(o.x,o.y,o.w,o.h);return;}c.save();c.beginPath();if(o.poly){o.poly.forEach(([x,y],i)=>c[i?'lineTo':'moveTo'](x,y));c.closePath();}else c.rect(o.x,o.y,o.w,o.h);c.clip();
    c.fillStyle='#0a2231';c.fillRect(o.x,o.y,o.w,o.h);c.globalAlpha=o.tone;
    const tw=530*.85,th=474*.85;
    const startX=Math.max(0,Math.floor((view.x-o.x)/tw)),startY=Math.max(0,Math.floor((view.y-o.y)/th));
@@ -60,7 +73,17 @@ export default class FullPortArt {
    return {x:o.x-100,y:o.y-100,w:o.w+200,h:o.h+200};
  }
  object(c,o,view){
+   if(!this.reviewGrey&&this.d.cargoMass&&['C1','C2','C3'].includes(o.tag))return;
+   if(this.s.exporting&&o.kind==='label')return;
    if(!hit(this.bounds(o),view))return;
+   if(o.graybox||this.reviewGrey){
+     if(o.kind==='label'||o.kind==='part'||o.kind==='pipe')return;
+     c.fillStyle=o.fill||(o.kind==='stairs'?'#a6bac4':o.kind==='roomBay'?'#304552':o.kind==='column'||o.kind==='sampleColumn'?'#607783':o.layer>8?'#a6bac4':'#384f5d');
+     if(o.kind==='stairs'){c.beginPath();c.moveTo(o.x1,o.y1);c.lineTo(o.x2,o.y2);c.lineTo(o.x2,o.y2+40);c.lineTo(o.x1,o.y1+40);c.closePath();c.fill();}
+     else if(o.w&&o.h)c.fillRect(o.x,o.y,o.w,o.h);
+     return;
+   }
+
    if(o.kind==='part'){
      if(o.part==='lamp'){const g=c.createRadialGradient(o.x+25,o.y+50,3,o.x+25,o.y+75,160);g.addColorStop(0,'#ffc37427');g.addColorStop(1,'#ffbc5800');c.fillStyle=g;c.fillRect(o.x-140,o.y-50,330,300);}
      this.part(c,o.part,o.x,o.y,o.scale);
@@ -97,18 +120,23 @@ export default class FullPortArt {
    }else if(o.kind==='label'){c.fillStyle='#94b8c1';c.font=`${o.size}px 'Microsoft YaHei',sans-serif`;c.fillText(o.text,o.x,o.y);}
  }
  render(c,view,layer){
+   c.save();if(!this.overviewRendering){this.cargoSlice?.exclude(c,view);this.cargoUpper?.exclude(c,view);this.cargoEast?.exclude(c,view);this.cargoEastGap?.exclude(c,view);}
    if(layer==='back')for(const w of this.d.walls)this.wall(c,w,view);
-   for(const o of this.d.art)if((!o.requiresB||this.s.facilities?.bDone)&&(layer==='back'?o.layer<=8:o.layer>8))this.object(c,o,view);
+   for(const o of this.d.art)if((!o.requiresB||this.s.facilities?.bDone)&&(layer==='back'?o.layer<=8:o.layer>8)){
+     c.save();if(this.cargoC3?.replaces(o))this.cargoC3.exclude(c,view);this.object(c,o,view);c.restore();
+   }
+   c.restore();
+   if(layer==='front'&&!this.overviewRendering)this.cargoEast?.drawRamps(c,view);
  }
  makeOverview(includeLive=false){
    const key='full-port-overview';if(this.s.textures.exists(key))this.s.textures.remove(key);
    const t=this.s.textures.createCanvas(key,2560,640),c=t.context,k=2560/WORLD.width;c.fillStyle='#092a40';c.fillRect(0,0,2560,640);c.save();c.scale(k,k);
-   const v={x:0,y:0,w:WORLD.width,h:WORLD.height};this.render(c,v,'back');
-   for(const b of this.d.crates)this.part(c,['boxBlue','boxRed','boxYellow'][b.color%3],b.x,b.y,b.h/275);
-   if(includeLive)for(const o of this.s.children.list){const key=o.texture?.key;if(!o.active||!o.visible||!key||!(key.startsWith('port-part-')||key.startsWith('full-turret-')))continue;c.save();c.translate(o.x,o.y);c.rotate(o.rotation);c.scale(o.scaleX,o.scaleY);c.globalAlpha=o.alpha;c.drawImage(o.texture.getSourceImage(),-o.displayOriginX,-o.displayOriginY);c.restore();}
-   this.render(c,v,'front');c.restore();t.refresh();return key;
+   this.overviewRendering=true;const v={x:0,y:0,w:WORLD.width,h:WORLD.height};this.render(c,v,'back');
+   for(const b of this.d.crates){if(b.graybox){c.fillStyle='#a28d67';c.fillRect(b.x,b.y,b.w,b.h);}else this.part(c,['boxBlue','boxRed','boxYellow'][b.color%3],b.x,b.y,b.h/275);}
+   if(includeLive)for(const o of this.s.children.list){const key=o.texture?.key;if(!o.active||!o.visible||!key||!(key.startsWith('port-part-')||key.startsWith('full-turret-')||key.startsWith('cargo-c3-')))continue;c.save();c.translate(o.x,o.y);c.rotate(o.rotation);c.scale(o.scaleX,o.scaleY);c.globalAlpha=o.alpha;c.drawImage(o.texture.getSourceImage(),-o.displayOriginX,-o.displayOriginY);c.restore();}
+   this.render(c,v,'front');this.overviewRendering=false;c.restore();t.refresh();return key;
  }
- invalidate(){for(const o of this.chunks.values()){o.sprite.destroy();this.s.textures.remove(o.key);}this.chunks.clear();this.nextChunks=0;}
+ invalidate(){this.cargoSlice?.rebuild();this.cargoUpper?.rebuild();this.cargoEast?.rebuild();this.cargoEastGap?.rebuild();for(const o of this.chunks.values()){o.sprite.destroy();this.s.textures.remove(o.key);}this.chunks.clear();this.nextChunks=0;}
  update(time){
    for(const f of this.fans){f.rotor.rotation=time*.0008;const visible=this.s.cameras.main.worldView.contains(f.x,f.y);f.housing.visible=f.rotor.visible=f.grille.visible=visible;}
    if(time<this.nextChunks)return;this.nextChunks=time+180;

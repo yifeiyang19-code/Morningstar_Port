@@ -1,0 +1,73 @@
+{
+  "tileSize": [
+    860,
+    850
+  ],
+  "screenSize": [
+    1920,
+    1080
+  ],
+  "paletteUnique": 259,
+  "tileUsedColors": 121,
+  "allTileRGBInPalette": true,
+  "allScreenRGBInPalette": true,
+  "bodyMask": "source resized luminance 15..22%, excludes outlines and bright metal detail",
+  "tileBodyMedianPercent": 24.673098039215684,
+  "tileAllPercentiles": [
+    21.901254901960783,
+    21.901254901960783,
+    24.673098039215684,
+    26.46870588235294,
+    30.70219607843137
+  ],
+  "leftRightBoundaryDifferentPixels": 0,
+  "topBottomBoundaryDifferentPixels": 0,
+  "alphaOuterEdgesMax": 0,
+  "alphaCenterMin": 255,
+  "scale": {
+    "numerator": 25,
+    "denominator": 12
+  },
+  "worldAnchor": [
+    6400,
+    1100
+  ],
+  "sampleWorldRect": [
+    7232,
+    2560,
+    4000,
+    2250
+  ],
+  "fractionalCanvasPhase": [
+    399.35999999999996,
+    700.8
+  ],
+  "sampleMethod": "floor nearest raster",
+  "edgeBlendPixels": 96,
+  "edgeInterface": "cargo-c1-final/wall.png at identical global anchor; original pixels blended only within outer 96px",
+  "seamBlendPixels": 16,
+  "uniformResize": [
+    860,
+    860
+  ],
+  "centerCrop": [
+    0,
+    5,
+    860,
+    855
+  ],
+  "source": "C:\\Users\\yifei\\.codex\\generated_images\\01a0db44-7c4c-7113-b5f0-7fcfba408cdf\\exec-d25134a1-2179-40fa-9443-f061e2a5c13a.png",
+  "sourceSha256": "fd94f4474be45570f7c24d8b5a8a82c0a18de0b2a5d89acb028d4079e88ecf61",
+  "note": "Bitmap wall sample only; wall-screen and repeat are not actual game screenshots. Old C1 source, geometry and palette unchanged. Outer interface returns to old ~14% wall; final blend needs actual inspection.",
+  "quantizer": "Nearest original259 RGB with extra Rec709 luminance weight4; body gain1.30, deep outlines <=10% and highlights>=35% retained.",
+  "leftRightInternalAdjacentYJumpPercent": [
+    0.0,
+    4.312156862745098,
+    12.805882352941182
+  ],
+  "topBottomInternalAdjacentYJumpPercent": [
+    0.0,
+    3.137254901960784,
+    6.391372549019611
+  ]
+}
