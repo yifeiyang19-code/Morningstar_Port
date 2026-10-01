@@ -69,7 +69,7 @@ export function buildUnderEast(ctx){
   {id:'underEast-record-server',name:'监控记录服务器',group:'communication',bounds:{x:29728,y:7448,w:216,h:360},function:'port-camera-record-storage',fill:'#526e81'},
   {id:'underEast-spare-battery',name:'备用电池柜',group:'energy',bounds:{x:30080,y:7552,w:200,h:256},function:'control-room-spare-power',fill:'#928763'},
   {id:'underEast-monitor-rack',name:'监控信号机架',group:'communication',bounds:{x:30880,y:7504,w:80,h:304},function:'monitor-signal-distribution',fill:'#526e81'},
-  {id:'underEast-service-panel',name:'电气检修面板',group:'maintenance',bounds:{x:31080,y:7410,w:200,h:360},function:'control-room-electrical-service',fill:'#6d826b'},
+  {id:'underEast-service-panel',name:'电气检修面板',group:'maintenance',bounds:{x:31080,y:7448,w:200,h:322},function:'control-room-electrical-service',fill:'#6d826b'},
  ].map(e=>({...e,collision:false,interaction:false}));
  for(const e of equipment){
   const b=e.bounds;
