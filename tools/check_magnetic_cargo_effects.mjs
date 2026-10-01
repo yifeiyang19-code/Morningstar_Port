@@ -8,7 +8,18 @@ import { COMBAT_ZOOM } from '../src/Systems/CombatView.js';
 
 const ID = 'skill.rail-tether', SCALE = 25 / 12, FIELD = 'magnetic-field';
 const WRAP = 'magnetic-cargo-wrap', BODY = 'terrain-magnetic-body', DUST = 'departure-dust', SPARK = 'departure-sparks';
-const IDS = [FIELD, WRAP, BODY, DUST, SPARK], ROOT = 'assets/vfx/skills/rail-tether/';
+const IDS = [FIELD, WRAP, BODY, DUST, SPARK,
+  'terrain-magnetic-body-red-256', 'terrain-magnetic-body-yellow-256',
+  'magnetic-cargo-wrap-224', 'terrain-magnetic-body-blue-224', 'terrain-magnetic-body-red-224', 'terrain-magnetic-body-yellow-224',
+  'magnetic-cargo-wrap-176', 'terrain-magnetic-body-blue-176', 'terrain-magnetic-body-red-176', 'terrain-magnetic-body-yellow-176'];
+const ROOT = 'assets/vfx/skills/rail-tether/';
+const SOURCE = { blue: [585, 275], red: [584, 275], yellow: [584, 271] };
+const TIERS = {
+  256: { native: [262, 123], wrap: WRAP, wrapFrame: [336, 216], wrapPivot: [168, 108], bodyPivot: [131, 61.5], visible: { blue: [262, 123], red: [261, 123], yellow: [261, 121] } },
+  224: { native: [229, 108], wrap: 'magnetic-cargo-wrap-224', wrapFrame: [300, 192], wrapPivot: [150, 95.5], bodyPivot: [114.5, 54], visible: { blue: [229, 108], red: [228, 108], yellow: [228, 106] } },
+  176: { native: [180, 84], wrap: 'magnetic-cargo-wrap-176', wrapFrame: [240, 156], wrapPivot: [119.5, 77.5], bodyPivot: [90, 42], visible: { blue: [180, 84], red: [179, 84], yellow: [179, 83] } }
+};
+const bodyId = (colour, height) => colour === 'blue' && height === 256 ? BODY : 'terrain-magnetic-body-' + colour + '-' + height;
 const manifest = JSON.parse(readFileSync(new URL('../' + ROOT + 'manifest.json', import.meta.url)));
 const delivery = JSON.parse(readFileSync(new URL('../' + ROOT + 'integration.json', import.meta.url)));
 let passed = 0;
@@ -68,8 +79,13 @@ function fixture() {
     box(id = 'box-1', patch = {}) {
       const h = patch.h ?? 256, b = { id, x: 4200, y: 5100, h, w: 585 / 275 * h, hp: 3, ...patch };
       b.values = [b.x, b.y, b.w, b.h];
+      const texture = patch.texture ?? 'port-part-boxBlue';
+      const colour = Object.keys(SOURCE).find(c => texture === 'port-part-box' + c[0].toUpperCase() + c.slice(1));
+      const source = SOURCE[colour] ?? SOURCE.blue;
       b.sprite = { active: true, depth: 452, alpha: 0.7, tint: 0x89939c,
-        texture: { key: patch.texture ?? 'port-part-boxBlue' }, setScale: forbid('crate.setScale'),
+        displayWidth: patch.displayWidth ?? source[0] * h / 275,
+        displayHeight: patch.displayHeight ?? source[1] * h / 275,
+        texture: { key: texture }, setScale: forbid('crate.setScale'),
         setTexture: forbid('crate.setTexture'), setTint: forbid('crate.setTint'),
         setPosition: forbid('crate.setPosition'), destroy: forbid('crate.destroy') };
       s.crateSprites.push(b); return b;
@@ -114,11 +130,11 @@ function assertPurpleGone(entry) {
   assert(!entry?.body?.active, 'Purple terrain body must be removed');
 }
 
-check('five authorized sheets use the real delivery loader and preserve the approved scope', f => {
+check('fifteen authorized sheets use the real delivery loader and preserve the approved scope', f => {
   validatePackage(manifest); assert(f.effects.assets instanceof VfxAssetPackage);
   assert.deepEqual(delivery.scope, IDS);
   assert.deepEqual(f.log.loads.map(o => o.key), IDS.map(id => sheetKey(ID, id)));
-  assert.equal(f.log.loads.length, 5);
+  assert.equal(f.log.loads.length, 15);
   for (const { key, path, config } of f.log.loads) {
     assert(!path.includes('/draft/') && !path.includes('/source/'));
     const sheet = manifest.sheets.find(s => sheetKey(ID, s.id) === key);
@@ -128,15 +144,95 @@ check('five authorized sheets use the real delivery loader and preserve the appr
   assert.deepEqual(fieldOnly.sheets.map(s => s.id), [FIELD]);
 });
 
-check('handoff limits support to native blue cargo and explicitly leaves reflected cyan unavailable', () => {
-  assert.equal(delivery.visualSupport.cargoColour, 'blue');
-  assert.deepEqual(delivery.visualSupport.cargoReferenceCanvasPx, [262, 123]);
+check('handoff approves exactly nine native colour and size cases while reflected cyan stays unavailable', () => {
+  assert.deepEqual(delivery.visualSupport.cargoColours, ['blue', 'red', 'yellow']);
+  assert.equal(delivery.visualSupport.status, 'user-approved');
+  assert.equal(delivery.visualSupport.authorization, '已授权交给核心接入');
+  assert.deepEqual(delivery.visualSupport.scale, { numerator: 25, denominator: 12 });
+  assert.equal(delivery.visualSupport.variants.length, 9);
+  for (const colour of Object.keys(SOURCE)) for (const height of [256, 224, 176]) {
+    const matches = delivery.visualSupport.variants.filter(v => v.colour === colour && v.worldHeight === height);
+    assert.equal(matches.length, 1);
+    const v = matches[0], tier = TIERS[height];
+    assert.deepEqual(v.nativeFootprint, tier.native);
+    assert.deepEqual(v.bodyVisibleBounds, [0, 0, ...tier.visible[colour]]);
+    assert.equal(v.wrap, tier.wrap); assert.equal(v.terrainBody, bodyId(colour, height));
+  }
   assert.equal(delivery.reflectionDelivery.cyanSheetDelivered, false);
   assert.equal(delivery.reflectionDelivery.runtimeColourMappingApproved, false);
   assert(delivery.crateLifetime.retainRecordAfterBossEnd.includes('shot'));
   assert(delivery.crateLifetime.retainRecordAfterBossEnd.includes('reflect'));
   assert(!manifest.sheets.some(s => /cyan|reflect/.test(s.id)));
 });
+
+check('authorization gate rejects unapproved package, delivery or missing approved material', () => {
+  for (const patch of [{ status: 'draft' }, { authorization: 'pending' }, { authorizedForCoreIntegration: false }, { packageId: 'skill.other' }]) {
+    assert.throws(() => selectApprovedMagneticAssets({ ...manifest, ...patch }, delivery), /not authorized/);
+  }
+  for (const patch of [{ status: 'draft' }, { authorization: 'pending' }, { scope: [WRAP] }, { scope: null }]) {
+    assert.throws(() => selectApprovedMagneticAssets(manifest, { ...delivery, ...patch }), /not authorized/);
+  }
+  assert.throws(() => selectApprovedMagneticAssets({ ...manifest, sheets: manifest.sheets.filter(s => s.id !== 'magnetic-cargo-wrap-224') }, delivery), /missing/);
+  assert.throws(() => selectApprovedMagneticAssets({ ...manifest, animations: manifest.animations.filter(a => a.id !== 'terrain-magnetic-body-yellow-176') }, delivery), /missing/);
+});
+
+check('scope intersection omits candidate sheets and audio even if same-package metadata lists them', () => {
+  const extra = copy(manifest), sheet = { ...copy(manifest.sheets.find(s => s.id === WRAP)), id: 'magnetic-lock', file: 'draft/magnetic-lock.png' };
+  extra.sheets.push(sheet);
+  extra.animations.push({ ...copy(manifest.animations.find(a => a.id === WRAP)), id: sheet.id, sheet: sheet.id });
+  extra.frameData[sheet.id] = copy(manifest.frameData[WRAP]);
+  extra.audio = [{ id: 'draft-sound', file: 'draft/sound.wav', gain: 1 }];
+  const selected = selectApprovedMagneticAssets(extra, { ...delivery, scope: [...delivery.scope, sheet.id] });
+  assert.deepEqual(selected.sheets.map(s => s.id), IDS);
+  assert.deepEqual(selected.animations.map(a => a.id), IDS);
+  assert.deepEqual(Object.keys(selected.frameData), IDS);
+  assert.deepEqual(selected.audio, []);
+});
+
+check('a scope missing either selected wrap or body leaves that dedicated cargo variant empty', f => {
+  const b = f.box('red-small', { h: 176, texture: 'port-part-boxRed' });
+  for (const omitted of ['magnetic-cargo-wrap-176', 'terrain-magnetic-body-red-176']) {
+    const limited = selectApprovedMagneticAssets(manifest, { ...delivery, scope: delivery.scope.filter(id => id !== omitted) });
+    f.cache.set(packageKey(ID), limited);
+    const effects = new MagneticEffects(f.s), c = context('scope-' + omitted), row = f.row(b, 'gather', c.id);
+    try {
+      c.crates.set(b.id, row); effects.onCrateMode(row, null, c);
+      assert.equal(effects.variant(b), undefined); assert.equal(effects.supported(b), false);
+      assertPurpleGone(effects.cargo.get(c.id)?.get(b.id)); assert.equal(c.objects.length, 0);
+    } finally { effects.destroy(); }
+  }
+});
+
+for (const colour of Object.keys(SOURCE)) for (const height of [256, 224, 176]) {
+  check(colour + '-' + height + ' selects approved original structure, precise padded registration and fixed scale', f => {
+    const tier = TIERS[height], b = f.box(colour + '-' + height, { h: height, texture: 'port-part-box' + colour[0].toUpperCase() + colour.slice(1) });
+    const before = JSON.stringify({ x: b.x, y: b.y, w: b.w, h: b.h, values: b.values, sprite: b.sprite });
+    const v = f.effects.variant(b);
+    assert.equal(v.colour, colour); assert.equal(v.worldHeight, height);
+    assert.deepEqual(v.nativeFootprint, tier.native); assert.deepEqual(v.bodyVisibleBounds, [0, 0, ...tier.visible[colour]]);
+    f.gather([b]); f.at(1080);
+    const e = f.record(b), row = f.c.crates.get(b.id);
+    assert(e.wrap.active && e.body.active); assert.equal(e.wrap.key, sheetKey(ID, tier.wrap));
+    assert.equal(e.body.key, sheetKey(ID, bodyId(colour, height)));
+    near(e.wrap.originX, tier.wrapPivot[0] / tier.wrapFrame[0]); near(e.wrap.originY, tier.wrapPivot[1] / tier.wrapFrame[1]);
+    near(e.body.originX, tier.bodyPivot[0] / tier.native[0]); near(e.body.originY, tier.bodyPivot[1] / tier.native[1]);
+    for (const sprite of [e.wrap, e.body]) {
+      near(sprite.scaleX, SCALE); near(sprite.scaleY, SCALE); near(sprite.x, row.x); near(sprite.y, row.y);
+      assert(f.c.objects.includes(sprite)); assert(f.log.ignored.includes(sprite));
+    }
+    assert.equal(e.wrap.frame, 1); assert.equal(e.body.visible, false);
+    f.s.arena.solidRects = freeze([[b.x + 20, b.y + 20, 40, 40]]); f.at(1160);
+    assert.equal(e.body.visible, true); near(e.body.x, e.wrap.x); near(e.body.y, e.wrap.y);
+    const bodySheet = manifest.sheets.find(s => s.id === v.terrainBody), wrapSheet = manifest.sheets.find(s => s.id === v.wrap);
+    assert.deepEqual(bodySheet.pivot, { x: tier.bodyPivot[0], y: tier.bodyPivot[1] });
+    assert.deepEqual(wrapSheet.pivot, { x: tier.wrapPivot[0], y: tier.wrapPivot[1] });
+    // Source-aligned transparent padding is retained; the smaller yellow visible region is never re-centred.
+    assert.equal(e.body.originY, 0.5); assert.equal(e.body.originX, 0.5);
+    assert(Math.abs(b.sprite.displayWidth * COMBAT_ZOOM - tier.visible[colour][0]) <= 1);
+    assert(Math.abs(b.sprite.displayHeight * COMBAT_ZOOM - tier.visible[colour][1]) <= 1);
+    assert.equal(JSON.stringify({ x: b.x, y: b.y, w: b.w, h: b.h, values: b.values, sprite: b.sprite }), before);
+  });
+}
 
 check('native blue cargo receives one centred wrap and body without changing real cargo or stretching', f => {
   const b = f.box(), before = JSON.stringify({ x: b.x, y: b.y, w: b.w, h: b.h, values: b.values, sprite: b.sprite });
@@ -154,24 +250,45 @@ check('native blue cargo receives one centred wrap and body without changing rea
   assert.equal(JSON.stringify({ x: b.x, y: b.y, w: b.w, h: b.h, values: b.values, sprite: b.sprite }), before);
 });
 
-check('blue size matching accepts one-pixel registration tolerance and rejects another native tier', f => {
-  const within = f.box('near', { w: (262 + 0.9) / COMBAT_ZOOM, h: (123 - 0.9) / COMBAT_ZOOM });
-  const wrong = f.box('wrong', { w: (262 + 1.1) / COMBAT_ZOOM, h: 256 });
+check('native matching keeps one-pixel registration tolerance and one-world-unit tier tolerance distinct', f => {
+  const within = f.box('near', { w: (262 + 0.9) / COMBAT_ZOOM, h: 256.5 });
+  const wrongWidth = f.box('wrong-width', { w: (262 + 1.1) / COMBAT_ZOOM, h: 256 });
+  const wrongTier = f.box('wrong-tier', { h: 258 });
   const small = f.box('small', { h: 176 }), middle = f.box('middle', { h: 224 });
-  f.gather([within, wrong, small, middle]);
+  f.gather([within, wrongWidth, wrongTier, small, middle]);
   assert(f.record(within).wrap?.active);
-  for (const b of [wrong, small, middle]) assertPurpleGone(f.record(b));
+  for (const b of [wrongWidth, wrongTier]) assertPurpleGone(f.record(b));
+  assert.equal(f.record(small).wrap.key, sheetKey(ID, TIERS[176].wrap));
+  assert.equal(f.record(middle).wrap.key, sheetKey(ID, TIERS[224].wrap));
   assert.equal(f.sprites(WRAP).length, 1); assert.equal(f.sprites(BODY).length, 1);
-  assert.equal(f.sprites(DUST).length, 4); assert.equal(f.sprites(SPARK).length, 12);
+  assert.equal(f.sprites(DUST).length, 5); assert.equal(f.sprites(SPARK).length, 15);
 });
 
-check('red and yellow keep their original structure while omitting unmatched dedicated purple layers', f => {
+check('red and yellow retain their original artwork while receiving the approved matching dedicated body', f => {
   const red = f.box('red', { texture: 'port-part-boxRed' }), yellow = f.box('yellow', { texture: 'port-part-boxYellow' });
   f.gather([red, yellow]);
-  assertPurpleGone(f.record(red)); assertPurpleGone(f.record(yellow));
-  assert.equal(f.sprites(WRAP).length, 0); assert.equal(f.sprites(BODY).length, 0);
+  assert(f.record(red).wrap.active && f.record(yellow).wrap.active);
+  assert.equal(f.record(red).body.key, sheetKey(ID, 'terrain-magnetic-body-red-256'));
+  assert.equal(f.record(yellow).body.key, sheetKey(ID, 'terrain-magnetic-body-yellow-256'));
+  assert.equal(f.sprites(WRAP).length, 2); assert.equal(f.sprites(BODY).length, 0);
   assert.equal(f.sprites(DUST).length, 2); assert.equal(f.sprites(SPARK).length, 6);
   assert.equal(red.sprite.texture.key, 'port-part-boxRed'); assert.equal(yellow.sprite.texture.key, 'port-part-boxYellow');
+  assert(yellow.sprite.displayHeight < yellow.h, 'Yellow retains its original 271/275 source height');
+});
+
+check('unknown artwork, unknown size, bad world footprint and wrong visible contours remain unadapted', f => {
+  const boxes = [
+    f.box('unknown-art', { texture: 'port-part-boxGreen' }),
+    f.box('unknown-tier', { h: 192 }),
+    f.box('bad-width', { w: (262 + 1.01) / COMBAT_ZOOM }),
+    f.box('wrong-contour-width', { displayWidth: (262 + 1.01) / COMBAT_ZOOM }),
+    f.box('wrong-contour-height', { displayHeight: (123 + 1.01) / COMBAT_ZOOM }),
+    f.box('yellow-wrong-contour', { texture: 'port-part-boxYellow', displayHeight: (121 + 1.01) / COMBAT_ZOOM })
+  ];
+  f.gather(boxes);
+  for (const b of boxes) { assert.equal(f.effects.variant(b), undefined); assertPurpleGone(f.record(b)); }
+  assert.equal(f.activeCargo().length, 4 * boxes.length, 'Only independently approved departure bursts remain');
+  assert.deepEqual(f.effects.missingCrateTypes, new Set(boxes.map(b => b.sprite.texture.key + ':' + b.w + 'x' + b.h)), 'Unadapted types are recorded once per actual artwork/geometry');
 });
 
 check('missing, destroyed and inactive real entities cannot create cargo overlays or departure bursts', f => {
@@ -296,6 +413,23 @@ check('ten native blue crates stay within sixty dedicated cargo objects, all reg
   f.at(1240); assert.equal(f.activeCargo().length, 30);
   f.at(1480); assert.equal(f.activeCargo().length, 20);
   f.at(1800); assert.equal(f.c.objects.length, 20);
+});
+
+check('ten mixed approved variants still use sixty cargo sprites and each terminal clears only its own structure', f => {
+  const specs = Object.keys(SOURCE).flatMap(colour => [256, 224, 176].map(height => ({ colour, height })));
+  specs.push({ colour: 'blue', height: 256 });
+  const boxes = specs.map(({ colour, height }, i) => f.box('mixed-' + i, { x: 4500 + i * 100, h: height, texture: 'port-part-box' + colour[0].toUpperCase() + colour.slice(1) }));
+  f.gather(boxes); assert.equal(f.activeCargo().length, 60); assert.equal(f.c.objects.length, 61);
+  for (const b of boxes) { assert(f.record(b).wrap.active && f.record(b).body.active); f.mode(b, 'shot'); }
+  f.effects.play('end', { castId: f.c.id, reason: 'complete' }, f.c); f.at(1480);
+  assert.equal(f.activeCargo().length, 20);
+  for (const [index, b] of boxes.entries()) {
+    const mode = index % 2 ? 'reflect' : 'drop'; f.mode(b, mode);
+    assertPurpleGone(f.record(b));
+    assert.equal(f.activeCargo().length, 2 * (boxes.length - index - 1));
+    for (const remaining of boxes.slice(index + 1)) assert(f.record(remaining).wrap.active && f.record(remaining).body.active);
+  }
+  assert.equal(f.c.objects.length, 0); assert.equal(f.effects.hasActive(f.c), false);
 });
 
 check('concurrent cast cleanup cannot touch another cast wrappers or departure burst timing', f => {
