@@ -1,0 +1,412 @@
+{
+  "schemaVersion": 1,
+  "region": "bridge",
+  "date": "2026-10-01",
+  "stage": "模块清单",
+  "status": "已实现待验收",
+  "purpose": "将已通过的Cargo侧高科技悬浮桥一屏概念拆成制作与切割可用的素材模块；本文件不加载进游戏。",
+  "scope": {
+    "concept": "bridge-cargo-hover-concept.png",
+    "comparison": "bridge-cargo-comparison.png",
+    "reviewBounds": [
+      3700,
+      -840,
+      4000,
+      2250
+    ],
+    "reviewCenter": [
+      5700,
+      285
+    ],
+    "canvas": [
+      1920,
+      1080
+    ],
+    "sceneArtworkBounds": [
+      3700,
+      0,
+      4000,
+      1500
+    ],
+    "outsideScope": "保持现状；未经新的镜头概念确认，不推广至其他桥段或塔顶/C3接口。",
+    "geometryChanges": false,
+    "sharedOrSkillCoreChanges": false
+  },
+  "specification": {
+    "units": "素材尺寸均为1920×1080画布像素；灰盒/切割尺寸均为世界单位。",
+    "assetScale": {
+      "numerator": 25,
+      "denominator": 12
+    },
+    "camera": "COMBAT_ZOOM，仅从配置读取；本屏参考缩放0.48。",
+    "palette": "bridge-cargo-palette.png",
+    "lightDirection": "左上",
+    "runtimeStretch": false,
+    "largeStructures": "两段装甲主壳各按整段大型素材绘制，不能用通用小图块拼出整桥。",
+    "repetition": "顶沿和后侧挡板可重复；相位从原始桥段起点计算，尾段裁切。",
+    "brightness": {
+      "background": [
+        20,
+        35
+      ],
+      "structure": [
+        35,
+        55
+      ],
+      "walkingLip": [
+        70,
+        90
+      ],
+      "measurement": "Rec.709主体中间调中位数，排除透明、描边与少量高光。"
+    },
+    "playerOcclusion": "后侧挡板始终在玩家之后；近侧装甲或断口若遮住玩家，则局部剖开或淡出，保持通行几何不变。"
+  },
+  "spanSources": [
+    {
+      "rootId": 601,
+      "rect": [
+        3232,
+        128,
+        1952,
+        80
+      ],
+      "rasterWidth": 937,
+      "rasterWorldWidth": 1952.0833333333333,
+      "widthError": 0.08333333333325754,
+      "reviewedOriginalBreak": {
+        "side": "right",
+        "x": 5184
+      },
+      "otherEnd": "左端接既有A1桥面接口，保持原样。"
+    },
+    {
+      "rootId": 603,
+      "rect": [
+        5510,
+        320,
+        2960,
+        80
+      ],
+      "rasterWidth": 1421,
+      "rasterWorldWidth": 2960.4166666666665,
+      "widthError": 0.4166666666665151,
+      "reviewedOriginalBreak": {
+        "side": "left",
+        "x": 5510
+      },
+      "otherEnd": "右端超出本屏，未作为此次造型评审范围。"
+    }
+  ],
+  "modules": [
+    {
+      "id": "B01",
+      "name": "左/右整段装甲主壳",
+      "sourceClass": "现有素材改造",
+      "sourceRefs": [
+        "bridge-cargo-hover-concept.png",
+        "assets/images/rework/production-study-v1/steel-atlas.png"
+      ],
+      "plannedAssets": [
+        {
+          "file": "modules/armor-west.png",
+          "size": [
+            937,
+            120
+          ]
+        },
+        {
+          "file": "modules/armor-east.png",
+          "size": [
+            1421,
+            120
+          ]
+        }
+      ],
+      "states": {
+        "intact": "完整蓝钢主壳，固定支架与连接结构绘在主壳内。",
+        "cut": "仍取同一原图的对应区间，不重排纹理；断端由B05叠加。",
+        "destroyed": "被切区间不绘制，不留悬空装甲。"
+      },
+      "layer": "正常位于脚下前景；与玩家重叠时按2.2局部剖开或淡出，不能遮住人物。",
+      "movingParts": "无；导轨芯光和悬浮单元分开。",
+      "assetStatus": "未完成"
+    },
+    {
+      "id": "B02",
+      "name": "可站立顶沿",
+      "sourceClass": "现有素材改造",
+      "sourceRefs": [
+        "bridge-cargo-hover-concept.png"
+      ],
+      "plannedAssets": [
+        {
+          "file": "modules/walking-lip.png",
+          "size": [
+            120,
+            12
+          ]
+        }
+      ],
+      "states": {
+        "intact": "连续明亮顶沿，重复长度250世界单位。",
+        "cut": "与真实支撑区间同步裁切；素材重复长度不是切割单位。",
+        "destroyed": "缺口内没有顶沿。"
+      },
+      "layer": "前景，顶边严格对齐y=128或320的灰盒支撑线。",
+      "movingParts": "无",
+      "assetStatus": "未完成"
+    },
+    {
+      "id": "B03",
+      "name": "后侧挡板",
+      "sourceClass": "现有素材改造",
+      "sourceRefs": [
+        "bridge-cargo-hover-concept.png"
+      ],
+      "plannedAssets": [
+        {
+          "file": "modules/rear-parapet.png",
+          "size": [
+            120,
+            48
+          ]
+        }
+      ],
+      "states": {
+        "intact": "蓝钢挡板、稀疏琥珀连接点，无人物标识。",
+        "cut": "配合B04/B05后侧收口；与桥段同步消失。",
+        "destroyed": "缺口内不保留挡板。"
+      },
+      "layer": "玩家后方；现有后层-80，玩家20，不能画进前层24。",
+      "movingParts": "无；不新增碰撞墙。",
+      "assetStatus": "未完成"
+    },
+    {
+      "id": "B04",
+      "name": "原有爆炸断口",
+      "sourceClass": "现有素材改造",
+      "sourceRefs": [
+        "bridge-cargo-hover-concept.png"
+      ],
+      "plannedAssets": [
+        {
+          "file": "modules/original-end-left.png",
+          "size": [
+            60,
+            192
+          ],
+          "slices": {
+            "rear": [
+              0,
+              0,
+              60,
+              48
+            ],
+            "front": [
+              0,
+              48,
+              60,
+              144
+            ]
+          }
+        },
+        {
+          "file": "modules/original-end-right.png",
+          "size": [
+            60,
+            192
+          ],
+          "slices": {
+            "rear": [
+              0,
+              0,
+              60,
+              48
+            ],
+            "front": [
+              0,
+              48,
+              60,
+              144
+            ]
+          }
+        }
+      ],
+      "states": {
+        "intact": "本屏初始就保留原有扭曲断口；这里的完好表示未遭新一轮切割。",
+        "cut": "新切割吃掉原端点时，同步移除原断口，替换为B05。",
+        "destroyed": "所属端点不再存活时不绘制。"
+      },
+      "layer": "每张PNG是两段素材图集：上48px为后侧挡板收口，下144px为脚下断口；必须分层取用，不能把图集整张画进场景。原有裂齿保留概念剪影，无碰撞，不作为可站立顶沿。",
+      "movingParts": "倾斜悬浮单元按B06拆件，预绘角度，不普通插值旋转。",
+      "assetStatus": "未完成"
+    },
+    {
+      "id": "B05",
+      "name": "激光新增切断面",
+      "sourceClass": "需要新画",
+      "sourceRefs": [
+        "bridge-cargo-hover-concept.png"
+      ],
+      "plannedAssets": [
+        {
+          "file": "modules/cut-end-left-front.png",
+          "size": [
+            24,
+            120
+          ]
+        },
+        {
+          "file": "modules/cut-end-right-front.png",
+          "size": [
+            24,
+            120
+          ]
+        },
+        {
+          "file": "modules/cut-end-left-rear.png",
+          "size": [
+            24,
+            48
+          ]
+        },
+        {
+          "file": "modules/cut-end-right-rear.png",
+          "size": [
+            24,
+            48
+          ]
+        }
+      ],
+      "states": {
+        "intact": "不存在新增端面。",
+        "cut": "左右端各有独立图；露出蓝钢截面、内部暗腔和被截断的导轨端头，长期保留。",
+        "destroyed": "剩余区间消失时同步移除。"
+      },
+      "layer": "前/后分层；短碎段端面按剩余宽度裁切，不拉伸，不跨过被毁区间。",
+      "movingParts": "无；不新增烟尘、爆炸或长期危险光效。",
+      "assetStatus": "未完成"
+    },
+    {
+      "id": "B06",
+      "name": "悬浮单元",
+      "sourceClass": "现有素材改造",
+      "sourceRefs": [
+        "bridge-cargo-hover-concept.png"
+      ],
+      "plannedAssets": [
+        {
+          "file": "modules/hover-shell.png",
+          "size": [
+            120,
+            48
+          ]
+        },
+        {
+          "file": "modules/hover-core.png",
+          "size": [
+            72,
+            24
+          ]
+        },
+        {
+          "file": "modules/hover-glow.png",
+          "size": [
+            120,
+            24
+          ]
+        }
+      ],
+      "states": {
+        "intact": "壳体、芯光、光晕独立，位置由原桥段局部坐标决定。",
+        "cut": "仅当完整安装足迹仍属于某个存活区间时保留；切到单元时整单元与其光晕移除，断面由B05承接。",
+        "destroyed": "不留下独立悬浮单元或孤立光晕。"
+      },
+      "layer": "脚下；光晕在壳体之后，不抬高整桥主体亮度。",
+      "movingParts": "本屏先静态。低幅芯光脉冲可另备4帧候选，动态另验收；桥面本身不浮动，不改碰撞。",
+      "assetStatus": "未完成"
+    },
+    {
+      "id": "B07",
+      "name": "内嵌冷青导轨芯光",
+      "sourceClass": "现有素材改造",
+      "sourceRefs": [
+        "bridge-cargo-hover-concept.png"
+      ],
+      "plannedAssets": [
+        {
+          "file": "modules/conduit-core.png",
+          "size": [
+            336,
+            36
+          ]
+        },
+        {
+          "file": "modules/conduit-core-off.png",
+          "size": [
+            336,
+            36
+          ]
+        }
+      ],
+      "states": {
+        "intact": "固定长度的冷青芯光放入主壳已绘出的支架。",
+        "cut": "按相同存活区间裁切；端头在断口处终止。",
+        "destroyed": "不存在跨断口连通的光带。"
+      },
+      "layer": "装甲槽内，冷青只占少量面积。",
+      "movingParts": "芯光独立；EMP格挡充能规则及反射/充能效果由技能与特效核心负责，本清单不指定格数、冷却或触发。",
+      "assetStatus": "未完成"
+    }
+  ],
+  "sourceDecision": {
+    "purchasedReference": "Bridge Constructor及现有steel-atlas用于钢板、接头和金属明暗参考；现有已购素材没有可直接接入的整套悬浮桥。",
+    "newPurchaseRequired": false,
+    "editingMethod": "后续以已通过概念及现有素材为参考编辑；缩至上述网格，量化到本屏色板，清理透明轮廓后再接入。",
+    "background": "沿用Cargo现状，不制作或替换背景。"
+  },
+  "cutContract": {
+    "owner": "FullPortFracture.js / FullPortBridgeCut.js，桥区只消费既有切割结果。",
+    "geometryUnit": "任意世界坐标半开区间[x,x+w)，不是250世界单位的素材格。",
+    "tuningReference": {
+      "length": 700,
+      "chunk": 80,
+      "status": "当前核心试配，不由地图锁定或修改。"
+    },
+    "retainedRecords": "breakable主桥平台、同id的kind=deck美术，以及kind=trussRun且y=deck.y+86的后层记录。",
+    "rootIdentity": "平台子段id=fracture-deck-N，fractureRoot为原根id；美术另保留区域专属不可变bridgeRootId/bridgeStartX/bridgeEndX/bridgeStyle/原端口状态。",
+    "proposedArtMetadata": {
+      "bridgeRootId": "原平台id",
+      "bridgeStartX": "原起点",
+      "bridgeEndX": "原终点",
+      "bridgeStyle": "cargo-hover",
+      "bridgeOriginalStartState": "原左端状态",
+      "bridgeOriginalEndState": "原右端状态"
+    },
+    "mutation": "核心开掉旧支撑行，精确创建剩余区间，同步更新静态碰撞、导航矩形、平台数据和两层美术；已有invalidate刷新区域绘制。",
+    "artStates": "子段左端偏离原起点→新增左断口；右端偏离原终点→新增右断口；原端点仍存活→保持原端口状态。反复切割只继续裁去，不恢复。",
+    "phase": "所有主壳、重复顶沿、挡板、芯光和悬浮单元都锚定原根坐标；子段起点不得成为新的重复起点。",
+    "rendering": "bridge.art.js的initialize可包装本实例object绘制，只接管带bridge专属元数据的本屏deck/trussRun；其余调用原方法。后层记录保留数据约定，可绘制后挡板而非旧桁架。悬浮单元不另加独立art行，按存活区间派生，确保核心切割自动移除。",
+    "preciseRemoval": "新增断面、芯光、顶沿都裁在真实存活区间内；极短子段双端面也不得跨缺口。任意小数切割坐标保持原值，像素取整只影响纹理取样。",
+    "limits": "累计破坏无上限；完全毁掉的区间不绘制、不碰撞、不导航；无掉落伤害、无下方恢复平台。",
+    "interfaces": "A1两段主桥端点与高差不变；A2/A3、C3、坡道、维修井及塔顶均不修改。",
+    "coordination": {
+      "thread": "技能agent",
+      "review": "已按用户指令发送只读接口核对；未把核对请求当作核心确认。"
+    }
+  },
+  "nextStage": {
+    "requires": "模块清单通过后，才进入素材制作与一屏拼装。",
+    "firstDeliverable": "先完成大型装甲主壳和两类断口的静态素材；其余按清单制作，不从概念整图直接截图当成最终贴图。",
+    "artAcceptance": "同机位概念/实机/Rec.709灰度对照；检查人物未被挡板遮住、明亮顶沿贴合支撑线及Cargo背景保持。",
+    "behaviorAcceptance": "A/D+空格二段跳往返；断层裁决切割后真实缺口、持续断面与剩余桥段一致；连续与重叠切割、全毁、两断面短碎段、切穿单元、失足退路。"
+  },
+  "validation": {
+    "date": "2026-10-01",
+    "testedCodeHead": "b2747ea",
+    "moduleManifest": "PASS：7类/15张计划贴图；来源、根几何、状态、尺寸误差及前后层切片核对。",
+    "acceptance": "PASS：最终合并main（含连斩与音频更新）后运行node tools/acceptance.cjs，41项；报告和trace均已完成。",
+    "evidence": "artifacts/acceptance/2026-10-01T19-35-39-698Z/",
+    "userApproval": "模块清单待确认；不等于最终素材或实机美术通过。"
+  }
+}
