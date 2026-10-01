@@ -114,15 +114,15 @@ check('approved manifest and PNG retain the delivered 576px registration and eig
   assert.ok(f.effects.assets instanceof VfxAssetPackage, 'Tests use the real delivery-contract loader');
 });
 
-check('preload requests exactly the five approved PNGs and no draft, palette, source or audio files', f => {
+check('preload requests exactly the fifteen approved PNGs and no draft, palette, source or audio files', f => {
   assert.deepEqual(f.records.loads, manifest.sheets.map(s => ({
     kind: 'spritesheet', key: sheetKey(ID, s.id), path: ROOT + '/' + s.file,
     config: { frameWidth: s.frameWidth, frameHeight: s.frameHeight, startFrame: 0, endFrame: s.frameCount - 1 }
   })));
-  assert.equal(f.json.get(packageKey(ID)).sheets.length, 5);
+  assert.equal(f.json.get(packageKey(ID)).sheets.length, 15);
   assert.deepEqual(f.json.get(packageKey(ID)).audio, []);
   MagneticEffects.preload(f.s);
-  assert.equal(f.records.loads.length, 5, 'Already loaded textures are reused');
+  assert.equal(f.records.loads.length, 15, 'Already loaded textures are reused');
 });
 
 check('authorization gate rejects unapproved manifest and delivery independently', () => {
