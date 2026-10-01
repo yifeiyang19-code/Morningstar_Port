@@ -564,5 +564,19 @@
         "terrainBody": "terrain-magnetic-body-yellow-176"
       }
     ]
+  },
+  "integrationAuthorization": {
+    "date": "2026-10-01",
+    "status": "user-approved",
+    "authorization": "已授权交给核心接入与验收",
+    "source": "direct user reply: 通过。允许介入和验收。",
+    "scope": "Previously approved items2/6 blue/red/yellow x256/224/176 nine native cargo variants; continue core integration and daily runtime verification.",
+    "artworkChanged": false,
+    "doesNotApprove": [
+      "launch speed feel",
+      "new mech actions",
+      "cyan-white reflection artwork",
+      "full eleven-item skill visual acceptance"
+    ]
   }
 }
