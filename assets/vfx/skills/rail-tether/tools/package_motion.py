@@ -2,6 +2,10 @@ from pathlib import Path
 from PIL import Image
 import json,math,shutil,hashlib
 R=Path(__file__).resolve().parents[1];D=R/'draft'
+if (R/'manifest.json').exists() and any(s.get('id')=='lock-line-body' for s in json.loads((R/'manifest.json').read_text(encoding='utf-8')).get('sheets',[])):
+ print('Approved lock warning retained; legacy whole-batch packaging skipped.')
+ raise SystemExit(0)
+
 def read(p):return json.loads(p.read_text(encoding='utf-8'))
 def write(p,v):p.write_text(json.dumps(v,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 m=read(R/'manifest.json');oldField=[s for s in m['sheets'] if s['id']=='magnetic-field'][0];oldFieldData=m['frameData']['magnetic-field'];locked={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in [R/'magnetic-field.png',D/'magnetic-field.gif',D/'magnetic-field-quarter-speed.gif',D/'gather-trail.gif',D/'gather-trail-quarter-speed.gif',D/'terrain-phase.gif',D/'terrain-phase-quarter-speed.gif']}

@@ -2,6 +2,10 @@ from pathlib import Path
 import copy, hashlib, json, math, shutil
 from PIL import Image
 R=Path(__file__).resolve().parents[1]
+if (R/'manifest.json').exists() and any(s.get('id')=='lock-line-body' for s in json.loads((R/'manifest.json').read_text(encoding='utf-8')).get('sheets',[])):
+ print('Approved lock warning retained; legacy whole-batch packaging skipped.')
+ raise SystemExit(0)
+
 def read(name): return json.loads((R/name).read_text(encoding='utf-8'))
 def write(name,data): (R/name).write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 protected={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in R.rglob('*') if p.suffix.lower() in ['.png','.gif']}
