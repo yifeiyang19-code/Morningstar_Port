@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import FullPortArsenal,{PHANTOM_COUNT,PHANTOM_INTERVAL,PHANTOM_TUNING,phantomLane,MISSILE_TUNING,MISSILE_FAN_DEGREES,missileLaunchPose,steerMissile,segmentRectFraction} from '../src/Systems/full-port/FullPortArsenal.js';
+import {PHANTOM_WARNING_TEXTURE} from '../src/Systems/vfx/PhantomWarningLine.js';
 
 assert.equal(PHANTOM_COUNT,6);assert.equal(PHANTOM_INTERVAL,700);
 assert.ok(Math.abs(steerMissile(0,Math.PI,.1)-Math.PI/10)<1e-9,'turn cap is 180 degrees/sec');
@@ -7,7 +8,7 @@ assert.ok(steerMissile(Math.PI-.01,-Math.PI+.01,.1)>Math.PI,'takes short turn ac
 assert.equal(segmentRectFraction(0,0,100,0,[50,-1,.1,2]),.5,'cannot tunnel through a subpixel wall');
 assert.equal(segmentRectFraction(0,0,100,0,[50,1,1,1]),null);
 assert.equal(segmentRectFraction(0,0,0,0,[-1,-1,2,2]),0);
-const display=(key)=>new Proxy({active:true,texture:{key},destroy(){this.active=false;}},{get:(o,k,receiver)=>k in o?o[k]:(...args)=>{if(k==='setPosition'){o.x=args[0];o.y=args[1];}return receiver;}});
+const display=(key)=>new Proxy({active:true,texture:{key},destroy(){this.active=false;}},{get:(o,k,receiver)=>k in o?o[k]:(...args)=>{if(k==='setPosition'){o.x=args[0];o.y=args[1];}else if(k==='setScale'){o.scaleX=o.scaleY=args[0];}else if(k==='setCrop'){o.crop=args;}else if(k==='setFrame'){o.frame=args[0];}else if(k==='setAlpha'){o.alpha=args[0];}else if(k==='setDepth'){o.depth=args[0];}return receiver;}});
 const events=[],damage=[],parries=[];
 const player={center:{x:10000,y:0},x:9983,y:-35,width:34,height:70,left:9983,right:10017,top:-35,bottom:35};
 const s={cameras:{main:{width:1920,height:1080,zoom:.48}},player:{body:player,flipX:false},playerController:{blinkAbility:{isBlinking:false}},boss:{body:{width:216.6667,height:325,center:{x:0,y:18},setVelocity(){}},play(){},setFlipX(){}},arena:{solidRects:[],allRects:[]},bossTraversal:{fx:display(),planner:{clearAt:()=>true}},add:{sprite:(x,y,key)=>display(key).setPosition(x,y),image:(x,y,key)=>display(key).setPosition(x,y),text:(x,y,text)=>display('text').setPosition(x,y)},facilities:{damageTerrain(){events.push('terrain');}}};
@@ -23,6 +24,12 @@ assert.equal(right.hitY,player.bottom-45,'enlarged phantom strike still crosses 
 assert(right.sx<player.center.x-1500&&right.ex>player.center.x+1500,'screen edges replace the 102-unit rear spawn');
 assert.equal(left.sx,right.ex);assert.equal(left.ex,right.sx);assert.equal(right.mech.texture.key,'purple_melee_original');assert.equal(left.mech.texture.key,'green_melee_original');
 assert.equal(PHANTOM_TUNING.warning,1600);assert.equal(PHANTOM_TUNING.speed,2100);
+for(const strike of [right,left]){
+ const tiles=strike.warningLine.objects;assert(tiles.length>60);assert(tiles.every(o=>o.texture.key===PHANTOM_WARNING_TEXTURE&&o.scaleX===25/12&&o.depth===710));
+ assert.equal(tiles[0].x,Math.min(strike.sx,strike.ex));assert(tiles.every(o=>o.y===strike.hitY));
+ const end=tiles.at(-1);assert(Math.abs(end.x+end.crop[2]*25/12-Math.max(strike.sx,strike.ex))<1e-8,'warning covers exact locked lane, including last cropped tile');
+ strike.warningLine.update(1050,1600);assert(tiles.every(o=>o.frame===2&&o.alpha>.8));
+}
 for(const zoom of [.4,.48,.62]){s.cameras.main.zoom=zoom;const lane=phantomLane(s,1);assert(lane.sx>=lane.view.x);assert(lane.ex<=lane.view.x+lane.view.width);assert.equal(lane.sx+lane.ex,player.center.x*2);}
 s.cameras.main.zoom=.48;for(const x of [100,32700])for(const dir of [-1,1]){player.center.x=x;const lane=phantomLane(s,dir);assert(dir*(x-lane.sx)>0&&dir*(lane.ex-x)>0,'screen edges remain behind/ahead even at the world boundary');}player.center.x=10000;
 e.clock=10060;arsenal.contact('Slaughter');assert.equal(parries.length,0);
@@ -43,17 +50,20 @@ arsenal.action={kind:'slaughter',strikeCount:6,slashDir:1,strikes:[]};s.boss.bod
 player.center={x:10000,y:0};Object.assign(player,{x:9983,left:9983,right:10017,y:-35,bottom:35});
 let simulatedAge=0;const strikeTimes=[];e.log=(kind)=>{if(kind==='slash-strike')strikeTimes.push(simulatedAge);};
 const warningDamage=damage.length;arsenal.updateSlaughter(arsenal.action,0);const locked={sx:arsenal.action.strikes[0].sx,ex:arsenal.action.strikes[0].ex,feet:arsenal.action.strikes[0].feet};
+const firstLine=arsenal.action.strikes[0].warningLine.objects;assert(firstLine.every(o=>o.active));
 s.player.flipX=true;arsenal.updateSlaughter(arsenal.action,1590);assert.equal(damage.length,warningDamage,'warning cannot deal damage');assert.equal(arsenal.action.strikes[0].released,undefined);
 assert.deepEqual({sx:arsenal.action.strikes[0].sx,ex:arsenal.action.strikes[0].ex,feet:arsenal.action.strikes[0].feet},locked,'warning route remains fixed after turn');
 for(simulatedAge=1600;simulatedAge<=8500;simulatedAge+=10)arsenal.updateSlaughter(arsenal.action,simulatedAge);
 assert.equal(strikeTimes.length,6);assert.deepEqual(strikeTimes.slice(1).map((t,i)=>t-strikeTimes[i]),[700,700,700,700,700]);
 assert.equal(strikeTimes[0],1600);assert(arsenal.action.strikes.every(s=>s.hit&&s.done),'all six swept flights hit and finish at the opposite edge');
+assert(firstLine.every(o=>!o.active),'release removes its own warning line');
 assert(damage.slice(warningDamage).every(d=>d.amount===90&&d.cap===540));
 arsenal.action={kind:'slaughter',strikeCount:1,slashDir:-1,strikes:[]};arsenal.updateSlaughter(arsenal.action,0);arsenal.updateSlaughter(arsenal.action,1600);const flight=arsenal.action.strikes[0],start=flight.previous;arsenal.updateSlaughter(arsenal.action,1610);assert(Math.abs(start-flight.previous-21)<1e-8,'speed is 2100/s in both directions');
 const beforeObstacle=flight.previous;s.bossTraversal.planner.clearAt=()=>false;arsenal.updateSlaughter(arsenal.action,1640);assert(Math.abs(beforeObstacle-flight.previous-63)<1e-8&&flight.endedAt===undefined,'phantoms ignore even fully blocked terrain');
 const throughTerrain=arsenal.prepareStrike({slashDir:1},5);assert.equal(throughTerrain.ex,right.ex,'occupied origins and intervening walls do not shorten the lane');
 arsenal.updateSlaughter(arsenal.action,4000);assert.equal(flight.previous,flight.ex,'flight must reach its far endpoint');s.bossTraversal.planner.clearAt=()=>true;
 arsenal.action={kind:'slaughter',strikeCount:6,slashDir:1,strikes:[]};arsenal.updateSlaughter(arsenal.action,0);arsenal.updateSlaughter(arsenal.action,1600);arsenal.stopForView();assert(arsenal.action.strikes[0].released);assert(arsenal.action.strikes.slice(1).every(s=>s.done));const released=arsenal.action.strikes.length;arsenal.updateSlaughter(arsenal.action,2300);assert.equal(arsenal.action.strikes.length,released,'view loss cannot prepare more slashes');assert(arsenal.action.strikes[0].previous>arsenal.action.strikes[0].sx,'released phantom continues after view loss');
+assert(arsenal.action.strikes.every(s=>s.warningLine.objects.every(o=>!o.active)),'view loss clears retired warnings');
 arsenal.action={kind:'slaughter',strikeCount:6,slashDir:1,strikes:[]};arsenal.updateSlaughter(arsenal.action,0);arsenal.updateSlaughter(arsenal.action,1600);const interrupted=arsenal.action;arsenal.cancel('environment hit');assert.equal(arsenal.action,interrupted,'caster interruption cannot clear a released phantom');arsenal.updateSlaughter(interrupted,3500);assert.equal(interrupted.strikes[0].previous,interrupted.strikes[0].ex,'interrupted phantom reaches the locked far edge');assert.equal(interrupted.strikes.filter(s=>s.released).length,1,'caster interruption retires all unreleased slashes');
 let cleared=null;e.damage={clearCast:id=>cleared=id};arsenal.action.castId='cleanup';arsenal.cancel('test');assert.equal(cleared,'cleanup');assert.equal(arsenal.action,null);
 console.log('PASS FullPortArsenal: production 6-slash frame replay/700 ms interval and cancelled-cast cleanup');

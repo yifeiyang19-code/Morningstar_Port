@@ -10,4 +10,12 @@ export default {
  },
  assets:[SHARED_ASSETS.steel,SHARED_ASSETS.interior,SHARED_ASSETS.ramp,
   {"order":13,"type":"image","key":"production-fan","url":"assets/images/rework/full-port/fan-parts-v1.png"}],
+ initialize(art,s,data){
+  if(!data.underEastTunnel?.graybox)return;
+  // Flat greybox voids stay behind actors and cover obsolete wall fixtures.
+  // Reorder only these regional backgrounds; retain every shared object/asset.
+  const voids=data.art.filter(o=>o.graybox&&o.layer<=8&&o.name.startsWith('UnderEast greybox'));
+  const anchors=data.art.filter(o=>o.graybox&&o.anchorId&&o.layer<=8);
+  data.art=data.art.filter(o=>!voids.includes(o)&&!anchors.includes(o)).concat(voids,anchors);
+ },
 };
