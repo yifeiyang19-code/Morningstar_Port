@@ -1,0 +1,34 @@
+import BossBgmManager from '../BossBgmManager.js';
+import RegionAmbience from './RegionAmbience.js';
+import { REGIONS } from '../full-port/FullPortLayout.js';
+
+export default class PortAudioDirector {
+  constructor(scene) {
+    this.scene = scene; this.bgm = scene.bgm = new BossBgmManager(scene);
+    this.ambience = scene.regionAmbience = new RegionAmbience(scene);
+    this.lastPhase = null; this.lastEnding = null;
+    this.listener = () => this.update();
+    scene.events.on('update', this.listener);
+    scene.events.once('shutdown', () => this.destroy());
+  }
+  update() {
+    const s = this.scene, e = s.encounter;
+    if (!s.ready || s.overviewOpen || s.exporting || !e) return;
+    const p = s.player.body.center;
+    const region = REGIONS.find(r => p.x >= r.bounds[0] && p.x <= r.bounds[0] + r.bounds[2] && p.y >= r.bounds[1] && p.y <= r.bounds[1] + r.bounds[3]);
+    this.ambience.setRegion(region?.id || 'west');
+    if (s.inspection) { if (this.bgm.started) this.bgm.stop(); this.lastPhase = null; return; }
+    if (e.result === 'defeat') { if (this.lastEnding !== 'defeat') this.bgm.fadeOut(700); this.lastEnding = 'defeat'; return; }
+    const stage = e.energy.phase;
+    if (['scan', 'retreat', 'victory'].includes(stage)) {
+      const ending = stage === 'victory' ? 'victory' : 'evacuation';
+      if (this.lastEnding !== ending) this.bgm.setEnding(ending);
+      this.lastEnding = ending; return;
+    }
+    const phase = stage === 'berserk' ? 4 : e.energy.remaining > 2 / 3 ? 1 : e.energy.remaining > 1 / 3 ? 2 : 3;
+    if (!this.bgm.started) this.bgm.setPhase(phase);
+    this.bgm.start();
+    if (phase !== this.lastPhase) { this.bgm.setPhase(phase); this.lastPhase = phase; }
+  }
+  destroy() { this.scene.events.off('update', this.listener); this.bgm.destroy(); this.ambience.destroy(); }
+}
