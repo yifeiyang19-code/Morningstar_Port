@@ -1,9 +1,10 @@
 import MissileTargetWindow from '../vfx/MissileTargetWindow.js';
+import PhantomWarningLine from '../vfx/PhantomWarningLine.js';
 import ReworkBossArsenal from '../ReworkBossArsenal.js';
 import { centeredCombatView, BOSS_VIEW_INSET } from '../CombatView.js';
 
 export const PHANTOM_COUNT=6, PHANTOM_INTERVAL=700;
-// October 1 screen-crossing revision. Speed is a trial +17% over the old 1800/s lunge.
+// October 1 confirmed rhythm: 1600ms per slash, +17% over the old 1800/s lunge.
 export const PHANTOM_TUNING=Object.freeze({warning:1600,speed:2100,recover:150,trailInterval:45,trailLife:150});
 export function phantomLane(scene,direction){
   const p=scene.player.body,c=scene.cameras.main;
@@ -114,7 +115,8 @@ export default class FullPortArsenal extends ReworkBossArsenal {
     this.objects.push(mech);
     const warning=this.s.add.sprite(sx,feet,purple?'purple_warning':'green_warning',0).setOrigin(.5,1).setScale(25/6).setFlipX(facing<0).setDepth(450);
     this.objects.push(warning);mech.setVisible(false);
-    const strike={index,sx,ex,sy,feet,hitY:feet-45,facing,color,mech,warning,previous:sx,ghosts:[],nextTrailAt:0,view};
+    const warningLine=new PhantomWarningLine(this.s,sx,ex,feet-45);this.objects.push(...warningLine.objects);
+    const strike={index,sx,ex,sy,feet,hitY:feet-45,facing,color,mech,warning,warningLine,previous:sx,ghosts:[],nextTrailAt:0,view};
     this.e.log('slash-lock',{index,unit:purple?'purple':'green',x:p.center.x,sx,ex,dir,feet,warningMs:PHANTOM_TUNING.warning,speed:PHANTOM_TUNING.speed,view});return strike;
   }
   update(delta){
@@ -134,7 +136,7 @@ export default class FullPortArsenal extends ReworkBossArsenal {
     const a=this.action;
     if(!a.viewStopped){
       a.viewStopped=true;
-      for(const strike of a.strikes)if(!strike.released&&!strike.skipped){strike.warning.destroy();strike.mech.destroy();strike.done=true;}
+      for(const strike of a.strikes)if(!strike.released&&!strike.skipped){strike.warning.destroy();strike.warningLine.destroy();strike.mech.destroy();strike.done=true;}
       this.e.log('arsenal-view-stopped',{attack:a.kind,reason,released:a.strikes.filter(s=>s.released).length});
     }
     return a.strikes.some(s=>s.released&&!s.done);
@@ -148,10 +150,11 @@ export default class FullPortArsenal extends ReworkBossArsenal {
       if(flightAge<0){
         const progress=t/PHANTOM_TUNING.warning;
         strike.warning.setFrame(progress<.65?0:1).setAlpha(.45+.5*progress);
+        strike.warningLine.update(t,PHANTOM_TUNING.warning);
         continue;
       }
       if(!strike.released){
-        strike.released=true;strike.warning.destroy();strike.mech.setVisible(true);
+        strike.released=true;strike.warning.destroy();strike.warningLine.destroy();strike.mech.setVisible(true);
         strike.slash=this.sprite('slash',strike.sx,strike.feet-200,440,520).setTint(strike.color).setFlipX(strike.facing<0);
         this.e.log('slash-strike',{index:strike.index,unit:strike.index%2?'green':'purple',sx:strike.sx,ex:strike.ex,feet:strike.feet,speed:PHANTOM_TUNING.speed});this.e.sound('destruction_fire_clean');
       }
