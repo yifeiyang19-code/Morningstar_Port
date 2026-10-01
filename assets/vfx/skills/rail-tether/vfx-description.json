@@ -38,7 +38,11 @@
       "frames": 4,
       "flashFrames": 1,
       "normal": "draft/lock-line.gif",
-      "slow": "draft/lock-line-quarter-speed.gif"
+      "slow": "draft/lock-line-quarter-speed.gif",
+      "date": "2026-10-01",
+      "status": "implemented-awaiting-review",
+      "authorizedForCoreIntegration": false,
+      "previewSpec": "draft/lock-line-preview.json"
     },
     {
       "item": 5,

@@ -1,0 +1,146 @@
+{
+  "date": "2026-10-01",
+  "item": 4,
+  "name": "锁定线",
+  "status": "implemented-awaiting-review",
+  "authorizedForCoreIntegration": false,
+  "authorization": false,
+  "camera": {
+    "canvas": [
+      1920,
+      1080
+    ],
+    "zoom": 0.48,
+    "offlinePreview": true
+  },
+  "normal": "draft/lock-line.gif",
+  "slow": "draft/lock-line-quarter-speed.gif",
+  "assets": [
+    {
+      "id": "lock-line-body",
+      "file": "draft/lock-line-body.png",
+      "frames": 4,
+      "frameSize": [
+        64,
+        12
+      ],
+      "columns": 4,
+      "pivot": [
+        32,
+        6
+      ],
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "classification": "modified",
+      "source": "source/lock-beam.png",
+      "visibleThicknessPx": 6,
+      "alphaMode": "binary",
+      "loop": true,
+      "durationsMs": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "stretch": "none"
+    },
+    {
+      "id": "lock-line-flash",
+      "file": "draft/lock-line-flash.png",
+      "frames": 1,
+      "frameSize": [
+        64,
+        12
+      ],
+      "columns": 1,
+      "pivot": [
+        32,
+        6
+      ],
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "classification": "modified",
+      "source": "source/lock-beam.png",
+      "visibleThicknessPx": 6,
+      "alphaMode": "binary",
+      "loop": false,
+      "durationsMs": [
+        50
+      ],
+      "stretch": "none"
+    }
+  ],
+  "textureContract": {
+    "tileLengthPx": 64,
+    "tileWorldLength": {
+      "numerator": 400,
+      "denominator": 3
+    },
+    "scale": {
+      "numerator": 25,
+      "denominator": 12
+    },
+    "visibleThicknessPx": 6,
+    "lengthRule": "repeat full texture tiles; crop the final tile; no nonuniform scaling",
+    "origin": "line centre from crate centre; crates/wrap occlude the body at source; white flash last",
+    "angles": "horizontal, diagonal, near vertical and six simultaneous rays",
+    "runtimeOrientationValidationPending": true
+  },
+  "timing": {
+    "previewLockMs": 600,
+    "warningFrameMs": 100,
+    "whiteFlashMsAssumption": 50,
+    "lockWindowContractMs": [
+      400,
+      600
+    ],
+    "launchTimingOwner": "skill/core; preview does not authorize game timing or speed"
+  },
+  "budget": {
+    "maxCrates": 10,
+    "maxArrayCrates": 6,
+    "maxTrackingCrates": 4,
+    "trackingOrangeLines": 0,
+    "maxRangeExampleWorld": 2400,
+    "maxTilesPerArrayCrate": 18,
+    "flashReusesLinePool": true,
+    "extraEmitterParticles": 0,
+    "actualRuntimePerformanceMeasured": false,
+    "lineTextureInstancesAt2400World": 108,
+    "generalCountRule": "sum ceil(lineCanvasLength/64) over active array locks"
+  },
+  "layerOrder": [
+    "dust",
+    "orange lock line",
+    "cargo and purple wrap",
+    "sparks and dust bursts",
+    "white flash"
+  ],
+  "sources": {
+    "warningLine": "modified existing source/lock-beam.png; quantized to danger palette; ordinary white core converted to saturated orange",
+    "context": "direct approved magnetic-cargo-wrap.png, existing blue/red/yellow cargo atlas and player-idle; no new mech action"
+  },
+  "validation": {
+    "canvas": [
+      1920,
+      1080
+    ],
+    "sourceFramesDistinct": true,
+    "nativeTileSeamsContinuous": true,
+    "normalContainsWhiteCore": false,
+    "normalDurationMs": 6000,
+    "decodedFrames": 91,
+    "quarterSpeedSamePixels": true,
+    "quarterSpeedDurationRatio": 4,
+    "previewPeakTiles": 46
+  },
+  "pending": [
+    "user visual approval",
+    "formal manifest packaging after approval",
+    "core arbitrary-angle sampling, live timing and full-load validation"
+  ]
+}
