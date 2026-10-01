@@ -105,6 +105,9 @@ window.__acceptance = {
      minY=Math.min(minY,s.y);
      if(Math.abs(s.x-target.x)<18&&Math.abs(s.y-target.y)<9&&s.grounded&&(!target.jump||jumped!==null)&&(!target.minRise||startY-minY>=target.minRise))break;
      assert(Date.now()<deadline,`Route stalled: ${target.name}; actual ${s.x}, ${s.y}`);
+     // A missed double jump must retry the same real inputs, not wait forever below R2.
+     // Keep the original target, grounded/rise assertions and 20-second deadline.
+     if(target.jump==='around'&&jumped!==null&&s.grounded&&Math.abs(s.y-target.y)>=9&&s.clock-jumped>1500){jumped=null;second=false;clearedEdge=false;}
      if(target.jump==='around'&&jumped!==null&&s.y<=target.y-4)clearedEdge=true;
      const aim=target.jump==='around'&&!clearedEdge?target.edge:target.x;
      const key=Math.abs(aim-s.x)>8?(aim>s.x?'d':'a'):'';
