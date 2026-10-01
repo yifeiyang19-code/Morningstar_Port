@@ -225,6 +225,7 @@ A/D 移动｜仅空格 跳跃（可二段跳，W 不跳跃）｜W 向上输入�
 - [ ] **音频核心第一阶段**（已实现待验收）：混音/事件/音乐引擎已接，待环境素材与听感。`docs/audio/README.md`
 - [ ] **磁轨牵引v2**（已实现待验收）：规则与9项实机通过，待专属机体/特效联调。`docs/Boss-magnetic-integration.md`
 - [ ] **Boss 能源与玩家炮台**（已实现待验收）：完整生存流程通过，待视觉/平衡验收。`docs/acceptance.md`
+- [ ] **Boss追击防卡位**（已实现待验收）：取消量子，出招前蓝光接近可站空位。`docs/Boss-skills-integration.md`
 - [ ] **Cargo—左塔同镜头材质概念**（已实现待验收）：等用户判定概念；通过后做模块清单。`docs/map-rework/Cargo-west-slice-review.md`
 - [ ] **Cargo东下屏明暗收尾**（已实现待验收）：补墙、箱与梁腹层次，顶沿保持。`docs/map-rework/cargo-whole/east-live/`
 - [ ] **Cargo邻屏背景统一**（未完成）：四箱背景一屏已通过，待邻屏推广。`docs/map-rework/cargo-whole/east-gap-live/`
