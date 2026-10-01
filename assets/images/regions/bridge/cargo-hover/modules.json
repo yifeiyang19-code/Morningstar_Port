@@ -551,7 +551,7 @@
     "rootBinding": "布局同步可能改变全图数字ID；initialize按spanKey对应的锁定灰盒矩形识别原平台，bridgeRootId取该平台真实id，子段使用fractureRoot。素材不硬编码审核时数字ID。"
   },
   "nextStage": {
-    "requires": "先确认重设计后的模块细节；完好桥概念保持已锁定，不重新铺开其他区域。",
+    "requires": "本清单为重设计提案；先在真实镜头尺度确认粉碎关键状态，再锁定模块细节并制作中间帧/拼装。完好桥概念保持已通过，不推广其他区域。",
     "firstDeliverable": "在已通过的一屏概念和真实镜头尺度上，制作局部粒化、细粒/粉尘、消散后缺口三种关键状态供确认；随后做完整原生素材/中间帧。",
     "artAcceptance": "同机位概念/实机/Rec.709灰度；检查剪影、细粒尺度、粉尘透明度、人物可见、Cargo背景保持。概念图不能代替实机截图。",
     "behaviorAcceptance": "正式接入后A/D+空格二段跳往返；核对扫过桥面逐步消失、实际碰撞与所有材料一致、悬浮单元局部粉碎；覆盖重复切、跨已有空洞、切穿单元、全毁、打断尾段、暂停/恢复、重试及失足退路。",
@@ -559,12 +559,13 @@
   },
   "validation": {
     "date": "2026-10-01",
-    "testedCodeHead": "6170863",
+    "testedCodeHead": "3e5ff3903ced6f4a1773d13e5d3716c1993a9ac8",
     "moduleManifest": "PASS：9类/19张计划纹理；原生尺寸、帧图集、源图与灰盒误差、所有状态、范围、真实根对象绑定及未实施核心接口核对。",
-    "acceptance": "待本轮合并前回归。",
+    "acceptance": "PASS：同步main后运行node tools/acceptance.cjs，41项/32段按键路线，浏览器错误0，报告与trace完成，源文件哈希一致；不是粉碎动画实机验收。",
     "userApproval": "用户已指定逐步齑粉方向；重设计模块细节、关键状态、动态与实机均待验收。",
     "bridgeChecks": "PASS：check_full_port_bridge_cut 6项、check_full_port_fracture 16项；本轮未改运行时代码。",
-    "regionSplit": "FAIL：旧全图基线未包含main中east/underEast的已合入灰盒调整，且数字ID随前序对象数量改变；本轮未修改共享断言或这些区域。"
+    "regionSplit": "FAIL：旧全图基线未包含main中east/underEast的已合入灰盒调整，且数字ID随前序对象数量改变；本轮未修改共享断言或这些区域。",
+    "evidence": "artifacts/acceptance/2026-10-01T22-28-51-393Z/"
   },
   "designDirection": {
     "date": "2026-10-01",
