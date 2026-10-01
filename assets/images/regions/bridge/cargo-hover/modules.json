@@ -403,10 +403,10 @@
   },
   "validation": {
     "date": "2026-10-01",
-    "testedCodeHead": "c72eb9c",
+    "testedCodeHead": "b2747ea",
     "moduleManifest": "PASS：7类/15张计划贴图；来源、根几何、状态、尺寸误差及前后层切片核对。",
-    "acceptance": "PASS：node tools/acceptance.cjs，41项，最终同步main后运行。",
-    "evidence": "artifacts/acceptance/2026-10-01T19-30-37-572Z/",
+    "acceptance": "PASS：最终合并main（含连斩与音频更新）后运行node tools/acceptance.cjs，41项；报告和trace均已完成。",
+    "evidence": "artifacts/acceptance/2026-10-01T19-35-39-698Z/",
     "userApproval": "模块清单待确认；不等于最终素材或实机美术通过。"
   }
 }
