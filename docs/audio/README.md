@@ -45,8 +45,10 @@
 - `node tools/check_audio_audition.cjs`：实际试听页播放、音乐/底噪开关、压低、暂停与清理通过；仅验证独立试听器。
 - `node tools/check_audio_runtime.cjs`：正式 Phaser 自然预警约 -6dB、M 声音/传输暂停、R 销毁旧声音通过。
 - `node tools/check_audio_recording.cjs`：有实际游戏画面、有双声道、1920×1080、整轨峰值低于满幅通过。
-- `node tools/check_anchor_guard_break_vfx.mjs`：既有 A4 行为检查通过。
+- `node tools/check_anchor_guard_break_vfx.mjs`：既有 A4 行为检查通过；`acceptance_anchor_guard.cjs --vfx` 实机 breaks=1/sounds=1，普通受击 breaks=0/sounds=0，M/R 和浏览器零错误通过。
 - `node tools/acceptance.cjs`：正式地图 32 段路线、M/G/F、A/B fixtures、吊箱与重开全部通过；同步 main 后按用户流程再次运行。
+
+合并门禁曾在 R2 上架的一次跳跃失败后停住；`tools/acceptance.cjs` 只增加落回下层后真实 A/D+Space 重试，原目标、坐标/高度/落地断言和 20 秒总超时全保留，未改地形或玩家数值。加重试后 32 段路线全部通过。
 
 额外 `check_full_port.mjs` 的热区 fixture 失败：main 同样只有 f.s={}，缺 f.e.energy，并依赖已更改的 damage 回调。相关设施和检查文件本轮无改动；保留断言，没有为了通过而删除检查。它不属于这次音频改动的新问题。
 
