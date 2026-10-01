@@ -13,18 +13,18 @@
     "height": 8192
   },
   "bounds": [
-    28121.666666666624,
+    28241.666666666624,
     6336,
     4000,
     2250
   ],
   "zoom": 0.48,
   "center": [
-    30121.666666666624,
+    30241.666666666624,
     7461
   ],
-  "frozenTime": 19041.9,
-  "encounterTime": 249.85333333333352,
+  "frozenTime": 7934.8,
+  "encounterTime": 249.9166666666664,
   "facilities": {
     "gPower": {
       "on": false,
@@ -590,15 +590,15 @@
           "releaseSeconds": 15,
           "angle": 0.04171540873744723,
           "standing": false,
-          "footError": 4323.42130994103,
+          "footError": 4318.412555184943,
           "player": [
-            30121.666666666624,
+            30241.666666666624,
             7496
           ],
           "surface": [
             8109.69917630975,
             8877.031045881618,
-            3172.5786900589706
+            3177.587444815057
           ],
           "holdingE": false,
           "controlsLocked": false,
@@ -606,7 +606,7 @@
           "playerHp": 2000,
           "bossHp": 100,
           "hurtUntil": 0,
-          "encounterTime": 249.85333333333352,
+          "encounterTime": 249.9166666666664,
           "hitPlayer": false,
           "hitBoss": false,
           "stats": {
@@ -632,15 +632,15 @@
           "releaseSeconds": 15,
           "angle": 0.04171540873744723,
           "standing": false,
-          "footError": 3451.9267250116395,
+          "footError": 3446.9179702555525,
           "player": [
-            30121.666666666624,
+            30241.666666666624,
             7496
           ],
           "surface": [
             10230.533242531801,
             10997.865112103671,
-            4044.0732749883605
+            4049.0820297444475
           ],
           "holdingE": false,
           "controlsLocked": false,
@@ -648,7 +648,7 @@
           "playerHp": 2000,
           "bossHp": 100,
           "hurtUntil": 0,
-          "encounterTime": 249.85333333333352,
+          "encounterTime": 249.9166666666664,
           "hitPlayer": false,
           "hitBoss": false,
           "stats": {
@@ -677,7 +677,7 @@
         1080
       ],
       "world": [
-        28121.666666666624,
+        28241.666666666624,
         6336,
         4000,
         2250

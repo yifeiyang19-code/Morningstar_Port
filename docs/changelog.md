@@ -13,7 +13,7 @@
 ### 右塔与东地下静态灰盒落地（已实现待验收）
 - 地图代码仅east.js、underEast.js、underEast.art.js：右塔下屏5台600×50与已锁横移范围；地下21064长、400净高、7496玩家检修道、两站三坡、2杆6口位置；不放可推箱。
 - 真实输入：右塔从G用A/D+空格二段到全部5台并回G；隧道A/D走两站、三坡、检修道、东西口并回B2。全程不传送路线；运动/充能/高跳、列车及设备逻辑未测试、未实现。本体实测整帧400、碰撞325、可见待机279.1667高。
-- 数据校核通过；check_ramp_traversal 46坡/276模拟及check_full_port_lifts通过；正式acceptance PASS（2026-10-01T19-25-16-368Z）。check_full_port.mjs热区fixture缺f.e.energy，主目录原代码同样复现，未改共享测试。
+- 数据校核通过；check_ramp_traversal 46坡/276模拟及check_full_port_lifts通过；正式acceptance初跑及同步最新main后复跑PASS（最终2026-10-01T19-37-54-674Z，41项/32段路线、错误0、源码哈希无漂移）。check_full_port.mjs热区fixture缺f.e.energy，主目录原代码同样复现，未改共享测试。
 - map-art需把已通过梯目标x32008–32448及G地面/呼叫位外移；本分支保留原梯/井口31650–32090。P1静态中心31318避当前门32，完整横移待接口完成；上部旧塔保留，续接尚未完成。Defense仅复查，5项差距不改。
 - [右塔实机](../assets/images/regions/east/greybox/right-tower-greybox-live.png)、[右塔站](../assets/images/regions/underEast/greybox/right-tower-station-greybox-live.png)、[中段站](../assets/images/regions/underEast/greybox/maintenance-station-greybox-live.png)、[方案/接口](map-rework/east-greybox-plan.md)。均Phaser导出1920×1080/0.48，截图与独立键盘通行记录分开标明。
 
