@@ -96,6 +96,7 @@ export default class BootScene extends Phaser.Scene {
     
     this.load.audio("bgm_boss_main", DEFAULT_GAME_CONFIG.assets.audio.bgm_boss_main || "assets/audio/boss_bgm_protocol_for_nothing.mp3");
     this.load.audio("bgm_menu_weight_of_stone", "assets/audio/The_Weight_of_Stone.mp3");
+    this.load.audio("bgm_protocol", "assets/audio/boss_bgm_protocol_for_nothing.mp3");
 
     
     

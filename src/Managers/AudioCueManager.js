@@ -1,3 +1,4 @@
+import UnifiedAudioSystem from '../Systems/audio/UnifiedAudioSystem.js';
 const DISABLED_PLAYER_CUES = Object.freeze(new Set());
 
 const DEFAULT_DIRECT_CUES = Object.freeze({
@@ -61,147 +62,53 @@ const DEFAULT_DIRECT_CUES = Object.freeze({
 export default class AudioCueManager {
   constructor(scene) {
     this.scene = scene;
-    const config = scene.registry.get("gameConfig") || {};
-    this.audioConfig = config.audio || {};
-    this.enabled = this.audioConfig.enabled !== false;
-    this.masterVolume = Number.isFinite(this.audioConfig.masterVolume)
-      ? this.audioConfig.masterVolume
-      : 0.35;
+    this.audioConfig = scene.registry.get('gameConfig')?.audio || {};
+    this.system = scene.audioSystem && !scene.audioSystem.destroyed ? scene.audioSystem : new UnifiedAudioSystem(scene);
+    scene.audioSystem = this.system;
     this.cues = this.audioConfig.cues || {};
     this.directCues = { ...DEFAULT_DIRECT_CUES, ...(this.audioConfig.directCues || {}) };
-    this.lastPlayedAt = new Map();
-    this.activeLoops = new Map();
-    this.sequenceCounters = new Map();
-    this.listener = (payload) => this.playFrameCue(payload);
+    this.activeLoops = new Map(); this.sequenceCounters = new Map();
+    this.listener = payload => this.playFrameCue(payload);
+    this.started = false;
   }
-
+  get enabled() { return this.system.enabled; }
+  get masterVolume() { return this.system.masterVolume; }
+  set masterVolume(value) { this.system.setMasterVolume(value); }
   start() {
-    if (!this.enabled) return this;
-    this.scene.events.on("sprite-frame-sound", this.listener);
-    return this;
+    if (!this.started) this.scene.events.on('sprite-frame-sound', this.listener);
+    this.started = true; return this;
   }
-
   stop() {
-    this.scene.events.off("sprite-frame-sound", this.listener);
-    for (const sound of this.activeLoops.values()) {
-      sound?.destroy?.();
-    }
-    this.activeLoops.clear();
+    this.scene.events.off('sprite-frame-sound', this.listener);
+    this.started = false; this.activeLoops.clear(); this.sequenceCounters.clear(); this.system.destroy();
   }
-
   play(cueName, options = {}) {
-    if (!this.enabled || !cueName || DISABLED_PLAYER_CUES.has(cueName)) return null;
-
+    if (!cueName || DISABLED_PLAYER_CUES.has(cueName)) return null;
     const cue = this.directCues[cueName] || this.cues[cueName];
     if (!cue) return null;
-
-    const key = this.resolveCueKey(cue, cueName, options);
-    if (!key) return null;
-
-    return this.playKey(key, {
-      ...cue,
-      ...options,
-      cooldownName: options.cooldownName || cueName
-    });
+    return this.playKey(this.resolveCueKey(cue, cueName, options), { ...cue, bus: cue.bus || (/^ui|abilityFail|phaseTitle|bossVoiceGlitch/.test(cueName) ? 'ui' : undefined), ...options, cooldownName: options.cooldownName || cueName });
   }
-
-  resolveCueKey(cue, cueName = "cue", options = {}) {
+  resolveCueKey(cue, cueName = 'cue', options = {}) {
     if (cue.key) return cue.key;
-    const keys = cue.keys || cue.keyList;
-    if (!Array.isArray(keys) || keys.length <= 0) return null;
-
-    if (Number.isInteger(options.index)) {
-      return keys[Phaser.Math.Clamp(options.index, 0, keys.length - 1)];
-    }
-
-    if (cue.sequence) {
-      const current = this.sequenceCounters.get(cueName) || 0;
-      this.sequenceCounters.set(cueName, current + 1);
-      return keys[current % keys.length];
-    }
-
-    return Phaser.Utils.Array.GetRandom(keys);
+    const keys = cue.keys || cue.keyList; if (!keys?.length) return null;
+    if (Number.isInteger(options.index)) return keys[Math.max(0, Math.min(keys.length - 1, options.index))];
+    if (cue.sequence) { const n = this.sequenceCounters.get(cueName) || 0; this.sequenceCounters.set(cueName, n + 1); return keys[n % keys.length]; }
+    return keys[Math.floor(Math.random() * keys.length)];
   }
-
-  playKey(key, options = {}) {
-    if (!this.enabled || !key) return null;
-
-    const audioCache = this.scene.cache?.audio;
-    const hasAudio = Boolean(audioCache?.exists?.(key) || audioCache?.has?.(key));
-    if (!hasAudio) return null;
-
-    const now = this.scene.time?.now || 0;
-    const cooldownMs = Number.isFinite(options.cooldownMs) ? options.cooldownMs : 80;
-    const cooldownName = options.cooldownName || key;
-    const last = this.lastPlayedAt.get(cooldownName) || -Infinity;
-    if (now - last < cooldownMs) return null;
-    this.lastPlayedAt.set(cooldownName, now);
-
-    return this.scene.sound.play(key, {
-      volume: (Number.isFinite(options.volume) ? options.volume : 1) * this.masterVolume,
-      rate: Number.isFinite(options.rate) ? options.rate : 1,
-      detune: Number.isFinite(options.detune) ? options.detune : 0
-    });
-  }
-
+  playKey(key, options = {}) { return this.system.playKey(key, options); }
   startLoop(cueName, options = {}) {
-    if (!this.enabled || !cueName || DISABLED_PLAYER_CUES.has(cueName) || this.activeLoops.has(cueName)) return null;
-    const cue = this.directCues[cueName] || this.cues[cueName];
-    if (!cue) return null;
-    const key = this.resolveCueKey(cue, cueName, options);
-    if (!key) return null;
-    const audioCache = this.scene.cache?.audio;
-    const hasAudio = Boolean(audioCache?.exists?.(key) || audioCache?.has?.(key));
-    if (!hasAudio) return null;
-
-    const sound = this.scene.sound.add(key, {
-      loop: true,
-      volume: (Number.isFinite(options.volume) ? options.volume : (cue.volume ?? 1)) * this.masterVolume,
-      rate: options.rate ?? cue.rate ?? 1
-    });
-    sound.play();
-    this.activeLoops.set(cueName, sound);
+    if (this.activeLoops.has(cueName)) return this.activeLoops.get(cueName);
+    const sound = this.play(cueName, { ...options, loop: true, maxConcurrent: 1 });
+    if (sound) { this.activeLoops.set(cueName, sound); sound.once?.('destroy', () => this.activeLoops.delete(cueName)); }
     return sound;
   }
-
   stopLoop(cueName, fadeMs = 0) {
-    const sound = this.activeLoops.get(cueName);
-    if (!sound) return;
-    this.activeLoops.delete(cueName);
-
-    if (fadeMs > 0 && this.scene.tweens) {
-      this.scene.tweens.add({
-        targets: sound,
-        volume: 0,
-        duration: fadeMs,
-        onComplete: () => sound.destroy()
-      });
-    } else {
-      sound.destroy();
-    }
+    const sound = this.activeLoops.get(cueName); if (!sound) return;
+    this.activeLoops.delete(cueName); this.system.fadeAndStop(sound, fadeMs);
   }
-
   playFrameCue(payload = {}) {
-    if (!this.enabled || !payload.sound || DISABLED_PLAYER_CUES.has(payload.sound)) return;
-
-    const cue = this.cues[payload.sound] || this.directCues[payload.sound];
-    if (!cue) return;
-    const key = this.resolveCueKey(cue, payload.sound, payload);
-    if (!key) return;
-    const audioCache = this.scene.cache?.audio;
-    const hasAudio = Boolean(audioCache?.exists?.(key) || audioCache?.has?.(key));
-    if (!hasAudio) return;
-
-    const now = this.scene.time?.now || 0;
-    const cooldownMs = Number.isFinite(cue.cooldownMs) ? cue.cooldownMs : 80;
-    const cooldownKey = `${payload.spriteKey || "sprite"}:${payload.sequenceKey || "sequence"}:${payload.sound}`;
-    const last = this.lastPlayedAt.get(cooldownKey) || -Infinity;
-    if (now - last < cooldownMs) return;
-    this.lastPlayedAt.set(cooldownKey, now);
-
-    this.scene.sound.play(key, {
-      volume: (Number.isFinite(cue.volume) ? cue.volume : 1) * this.masterVolume,
-      rate: Number.isFinite(cue.rate) ? cue.rate : 1
-    });
+    if (!payload.sound) return;
+    this.play(payload.sound, { ...payload, position: payload.position || (payload.sprite ? () => ({ x: payload.sprite.x, y: payload.sprite.y }) : null),
+      cooldownName: `${payload.spriteKey || 'sprite'}:${payload.sequenceKey || 'sequence'}:${payload.sound}` });
   }
 }

@@ -21,7 +21,8 @@ export default class AnchorGuardBreakVfx {
   // Anchor the broken shield at the collision, not on the flying character.
   this.spawn('shield',p.x,p.y,{flip:p.direction<0});
   this.flight={at:this.s.encounter.clock,seenAir:false,lastTrail:-Infinity,trailCount:0,direction:p.direction<0?-1:1};
-  if(this.s.cache.audio.exists('anchor-gb-metal')){
+  if(this.s.skillAudio?.find('anchor',p.castId)?.guardBreakSound)this.metrics.sounds++;
+  if(!this.s.skillAudio&&this.s.cache.audio.exists('anchor-gb-metal')){
    const sound=this.s.sound.add('anchor-gb-metal',{volume:.5});this.sounds.add(sound);sound.once('complete',()=>{this.sounds.delete(sound);sound.destroy();});sound.play();this.metrics.sounds++;
   }
  }

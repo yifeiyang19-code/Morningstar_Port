@@ -1,0 +1,55 @@
+# 音频核心第一阶段
+
+日期：2026-10-01。状态：已实现待验收（不代表用户已通过听感）。
+
+目标：正式 FullPortScene 的统一混音、事件音效与可接真实分轨的音乐引擎。
+范围：音频运行时与少量共享接入口；未修改任何技能判定/招式文件、地图几何或既有音频素材。
+预览：8010；试听页 `tools/audio-audition.html`。`?scene=rework&audioReview=1&combatLog=1` 显示音频状态、录制及截图控件。
+
+## 系统与接口
+
+- `UnifiedAudioSystem` 统一管理 music / sfx / ambience / ui / warning 五路、主音量、同类并发和输出余量。`playKey` 返回声音对象；完整声音生命周期、淡化、暂停和停止由核心负责。
+- `AudioCueManager` 保留 play/startLoop/stopLoop/frame cue 接口，转交统一核心。`BossBgmManager` 保留 start/setPhase/fadeOut/stop/destroy，并提供 setEnding/setLayerEnabled/setVolume。
+- `SkillAudioAdapter` 订阅锚链七事件、scavenger-vfx 和磁轨现有事件；castId 归属去重，取消/收招清预警循环。释放的尾音自然结束；重开全部清理。
+- 最小共享入口修改：`FullPortEncounter.sound(key)` 先检查 `skillAudio.suppressDirect`，再走混音器。保留所有技能文件原调用；只抑制已由事件接管的同一 cast、同一时机，其他技能复用同一素材不受影响。
+- 另收口清道夫表现层 sound 与锚链 A4 金属声，避免 VFX 和音频重复播放；原 A4 实际声音计数仍兼容。Boot 只新增第三首现有歌曲的加载 key，BossScene 的音量按钮改走统一入口。
+- 空间衰减与左右声像读取实时 camera worldView/zoom；唯一缩放默认来自 CombatView，未散落 0.48。玩家反馈按玩家位置，技能事件按事件位置；旧通用技能声音缺源位置时按 Boss 位置。
+- M 暂停声音与传输时钟，R/shutdown 销毁全部声音、cast 与回调。预警时 music/ambience 约 -6 dB，重叠预警不提前释放；结束后平滑恢复。各路合成增益上限预留余量，不宣称能替代最终主观听感。
+
+## 示例与假设
+
+现有三首完整歌曲互斥切换，三段机体底噪叠加在 ambience。默认示例是 120 BPM / 4/4；按小节线调度不等于已有 MP3 的真实节拍已对齐。真正 stems 通过 bgm.states.*.layers 配置，独立 id/key、volume、loopBars 与共同传输位置，可同时播放并开关。
+
+正式能源没有 I/II/III 三个音乐段的边界，本阶段示例按主能源 2/3、1/3 切换，berserk 进入 rage；scan/retreat 进入 evacuation，victory 进入 victory。这只选择音乐，不改变能源和技能。阶段过场暂用现有 2 秒 overload，狂暴加强现有曲目和底噪；撤离淡去音乐，胜利复用 shutdown 作为占位。
+
+`RegionAmbience` 为 rainFar/rainNear/waves/distantAlarm/electronicPrompt 提供八区音量与 1600ms 淡化。配置 gameConfig.audio.environment[slot] = {key,volume,fadeMs}，已加载素材自动接入。**现有库没有这些环境素材，槽位留空；探索实际仍是静默，不能声称已经听到雨和海浪。** 未用机体底噪冒充雨浪。悲伤尾奏、真正同曲音乐分轨、高强度新声部也仍缺素材。
+
+## 素材交付给音效 agent
+
+继续用包内 manifest/audio 项及 VFX 技能事件。只交音频文件与元数据，不自行修改技能或创建第二套技能时钟。条目至少说明 id/file/loop/gain、对应事件和 cast 结束方式；新增素材登记来源与许可，运行时 key/分轨/并发由 audio-core 接入。危险预警走 warning，广播字幕配电子提示音，不配人声。没有授权证明的新音频不能加入正式素材。
+
+现有 39 个音频和 1 个继承素材的破防声音全部已登记，来源许可仍待用户确认；本阶段没有添加新的未知许可音频。详见 `assets/audio/LICENSES.md`、`assets/audio/audio-analysis.json` 和 `现有BGM与响度报告.md`。
+
+## 实际证据与检查
+
+本 worktree 的 `artifacts/audio/audio-core-live.webm` 为 137.04 秒实机录像，1920×1080、双声道。真实操作：进入战斗、D/右行、空格跳跃、F 格挡、M 暂停/恢复；使用项目已有 debug=1&debugEnergySeconds=60 加快阶段转换，不传送、不强制起招、不改生命。自然出现 phase1/phase2/phase3 与预警 -6 dB。`audio-core-live.json` 留逐段播放状态，`recording-check.json` 为完整音轨解码复验；录像 sample peak -6.42 dBFS，整段含暂停与战后静默的 RMS -29.45 dBFS。非认证 true-peak/LUFS 实机测量，不能排除所有接缝点击声或替代用户试听。
+
+`audio-core-live.png` 从有效实机录像提取，未生成或重绘。首次单图捕获黑帧已通过 postrender 捕获修复，原黑图不作为证据。
+
+检查命令：
+
+- `node tools/check_audio_core.mjs`：五路独立音量、-6dB 重叠预警、并发、实时镜头衰减/声像、暂停、淡化、输出余量与重开清理通过。
+- `node tools/check_audio_bgm.mjs`：真实多层 fixture、8/16 小节 seek、暂停、结束段与重开通过；117.5/120/143 BPM 不规则帧最大小节误差 16.894ms（不超过一帧）。
+- `node tools/check_skill_audio.mjs`：七锚事件、清道夫/磁轨、同 tick 的其他技能不被误抑制、预警循环与回调清理通过。
+- `node tools/check_audio_assets.mjs`：40 文件 SHA 未改变，许可条目、测量与试听覆盖通过。
+- `node tools/check_audio_audition.cjs`：实际试听页播放、音乐/底噪开关、压低、暂停与清理通过；仅验证独立试听器。
+- `node tools/check_audio_runtime.cjs`：正式 Phaser 自然预警约 -6dB、M 声音/传输暂停、R 销毁旧声音通过。
+- `node tools/check_audio_recording.cjs`：有实际游戏画面、有双声道、1920×1080、整轨峰值低于满幅通过。
+- `node tools/check_anchor_guard_break_vfx.mjs`：既有 A4 行为检查通过；`acceptance_anchor_guard.cjs --vfx` 实机 breaks=1/sounds=1，普通受击 breaks=0/sounds=0，M/R 和浏览器零错误通过。
+- `node tools/acceptance.cjs`：正式地图 32 段路线、M/G/F、A/B fixtures、吊箱与重开全部通过；同步 main 后按用户流程再次运行。
+
+合并门禁曾在 R2 上架的一次跳跃失败后停住；`tools/acceptance.cjs` 只增加落回下层后真实 A/D+Space 重试，原目标、坐标/高度/落地断言和 20 秒总超时全保留，未改地形或玩家数值。加重试后 32 段路线全部通过。
+
+额外 `check_full_port.mjs` 的热区 fixture 失败：main 同样只有 f.s={}，缺 f.e.energy，并依赖已更改的 damage 回调。相关设施和检查文件本轮无改动；保留断言，没有为了通过而删除检查。它不属于这次音频改动的新问题。
+
+总纲没有绝对 LUFS 验收区间，报告只能提供测量和建议，不能声称符合未定义的区间。所有主观听感、许可、新环境/音乐素材等待用户/素材 agent 后续处理。

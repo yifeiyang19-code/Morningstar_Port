@@ -1,111 +1,60 @@
+import AdaptiveBgmEngine from "./audio/AdaptiveBgmEngine.js";
+
+/** Legacy scene API backed by shared buses and the pause-aware transport. */
 export default class BossBgmManager {
   constructor(scene) {
     this.scene = scene;
-    this.music = null;
-    this.machineBed = null;
-    this.currentMachineBedCue = null;
-    this.started = false;
+    this.config = scene.registry?.get?.("gameConfig")?.audio?.bgm || {};
+    this.engine = null;
     this.currentPhase = 1;
-    this.config = scene.registry.get("gameConfig")?.audio?.bgm || {};
+    this.destroyed = false;
+    this.updateListener = () => this.engine?.update();
+    this.scene.events?.on?.("update", this.updateListener);
+  }
+
+  get system() { return this.scene.audioSystem || this.scene.audioCues?.system; }
+  get started() { return Boolean(this.engine?.started); }
+  get music() {
+    return [...(this.engine?.layers.values() || [])].find(layer => layer.bus === "music")?.sound || null;
+  }
+  get machineBed() { return this.engine?.layers.get("machine")?.sound || null; }
+  get currentMachineBedCue() { return this.started ? this.getMachineBedCue(this.currentPhase) : null; }
+
+  ensureEngine() {
+    if (this.destroyed || !this.system) return null;
+    if (!this.engine) this.engine = new AdaptiveBgmEngine(this.system, this.config);
+    return this.engine;
   }
 
   start() {
-    if (this.started || this.scene.gameOver) return;
-    if (!this.scene.sound || !this.scene.cache.audio.exists("bgm_boss_main")) {
-      console.warn("[BossBgmManager] Missing bgm_boss_main audio asset.");
-      return;
-    }
-
-    const audioConfig = this.scene.registry.get("gameConfig")?.audio || {};
-    if (audioConfig.enabled === false) return;
-
-    const volume = Number.isFinite(this.config.volume)
-      ? this.config.volume
-      : Phaser.Math.Clamp((audioConfig.masterVolume ?? 0.35) * 0.72, 0, 1);
-
-    this.music = this.scene.sound.add("bgm_boss_main", {
-      loop: Boolean(this.config.loop ?? false),
-      volume: 0
-    });
-
-    this.music.play();
-    this.scene.tweens.add({
-      targets: this.music,
-      volume,
-      duration: this.config.fadeInMs ?? 1200,
-      ease: "Sine.easeOut"
-    });
-
-    this.started = true;
-    this.setPhase(this.scene.bossPhase || 1, true);
+    if (this.started || this.scene.gameOver || this.destroyed) return;
+    if (this.scene.registry?.get?.("gameConfig")?.audio?.enabled === false) return;
+    this.currentPhase = this.scene.bossPhase || this.currentPhase;
+    this.ensureEngine()?.start(this.stateForPhase(this.currentPhase));
   }
 
-  getMachineBedCue(phase) {
-    if (phase >= 3) return "bossMachineBedPhase3";
-    if (phase >= 2) return "bossMachineBedPhase2";
-    return "bossMachineBedPhase1";
-  }
+  stateForPhase(phase) { return phase >= 4 ? "rage" : `phase${Math.max(1, Math.min(3, phase))}`; }
+  getMachineBedCue(phase) { return `bossMachineBedPhase${Math.max(1, Math.min(3, phase))}`; }
 
   setPhase(phase, immediate = false) {
     this.currentPhase = phase;
-
-    
-    
-    
-    if (!this.started || !this.scene.audioCues) return;
-
-    const cueName = this.getMachineBedCue(phase);
-    if (cueName === this.currentMachineBedCue) return;
-
-    const oldCue = this.currentMachineBedCue;
-    this.currentMachineBedCue = cueName;
-
-    if (oldCue) {
-      this.scene.audioCues.stopLoop(oldCue, immediate ? 0 : 450);
-    }
-
-    const phaseVolume = phase >= 3 ? 0.10 : phase >= 2 ? 0.07 : 0.04;
-    this.machineBed = this.scene.audioCues.startLoop(cueName, {
-      volume: phaseVolume
-    });
+    if (this.started) this.engine.requestState(this.stateForPhase(phase), { immediate });
   }
 
-  fadeOut(duration = 900) {
-    if (this.currentMachineBedCue) {
-      this.scene.audioCues?.stopLoop?.(this.currentMachineBedCue, Math.min(duration, 450));
-      this.currentMachineBedCue = null;
-      this.machineBed = null;
-    }
-
-    if (!this.music) return;
-
-    this.scene.tweens.killTweensOf(this.music);
-    this.scene.tweens.add({
-      targets: this.music,
-      volume: 0,
-      duration,
-      ease: "Sine.easeIn",
-      onComplete: () => this.stop()
-    });
+  setEnding(ending, immediate = false) {
+    if (ending !== "evacuation" && ending !== "victory") return false;
+    return this.started && this.engine.requestState(ending, { immediate, transition: false });
   }
 
-  stop() {
-    if (this.currentMachineBedCue) {
-      this.scene.audioCues?.stopLoop?.(this.currentMachineBedCue, 0);
-      this.currentMachineBedCue = null;
-      this.machineBed = null;
-    }
-
-    if (this.music) {
-      this.scene.tweens.killTweensOf(this.music);
-      this.music.stop();
-      this.music.destroy();
-      this.music = null;
-    }
-    this.started = false;
-  }
+  setLayerEnabled(id, enabled) { this.ensureEngine()?.setLayerEnabled(id, enabled); }
+  setVolume(volume) { this.config.volume = volume; this.engine?.setVolume(volume); }
+  fadeOut(duration = 900) { this.engine?.fadeOut(duration); }
+  stop() { this.engine?.stop(); }
+  snapshot() { return this.engine?.snapshot() || { state: "exploration", started: false }; }
 
   destroy() {
-    this.stop();
+    this.scene.events?.off?.("update", this.updateListener);
+    this.engine?.destroy();
+    this.destroyed = true;
   }
 }
