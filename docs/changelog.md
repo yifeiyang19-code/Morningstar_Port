@@ -13,6 +13,7 @@
 - 1920×1080/.48 Phaser renderer截图、机位JSON和control-room-input-route.json均留本地artifacts/map-east/control-room/，不提交。截帧隐藏UI、冻结物理动画，无生成图片；设备仅灰盒占位，控制台逻辑/屏幕记录美术尚未接入。旧已提交证据作为历史保留。
 - 合并回归node tools/acceptance.cjs原样复跑通过：41项/32段键盘路线，错误0，166份生产源码哈希与当时受测文件一致，证据artifacts/acceptance/2026-10-01T23-00-09-856Z/。首次在未改的Cargo→左塔route15失败，保留2026-10-01T22-57-37-087Z失败记录，未删除或弱化断言。
 - 最终同步main fad8f9c（Boss蓝光接近/出招落点）后，总控室真实键盘与Boss检查10项再次PASS/错误0，Boss显现后Rush实际命中250，图片在本地artifacts/map-east/control-room/final/。最终acceptance 41项/32段路线全部PASS/退出0/错误0，166份源码哈希与最终文件一致，证据artifacts/acceptance/2026-10-01T23-06-59-862Z/。
+- 随后同步main 3c3548a（仅断桥概念素材/清单/记录），最终合并后acceptance再次退出0：41项/32段键盘路线PASS、错误0、166份源码哈希一致；证据artifacts/acceptance/2026-10-01T23-11-18-944Z/。总控室源码与上一组10项实机复测一致，过程截图未提交。
 - 六口锚点已取消，管网超压新的设备位置由boss-core决定。五台×每台一格达不到v2推荐六格；另狂暴60秒内E/W/S均禁新启梯行程、scan后解锁，总控室临时无返G通路。这两项已记design-spec第7节，本轮未改核心规则或额外开通道。灰盒实机尚待用户确认，不进入概念阶段。
 
 
