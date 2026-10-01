@@ -189,5 +189,5 @@
 
 - 实机证据：[右塔五台](../../assets/images/regions/east/greybox/right-tower-greybox-live.png)、[右塔站](../../assets/images/regions/underEast/greybox/right-tower-station-greybox-live.png)、[中段站](../../assets/images/regions/underEast/greybox/maintenance-station-greybox-live.png)。尺寸均1920×1080、实际镜头0.48，由Phaser原始renderer导出。
 - 输入证据：[右塔](../../assets/images/regions/east/greybox/input-route.json)、[隧道](../../assets/images/regions/underEast/greybox/input-route.json)。后续取景重导出的图片只证明当前画面，通行以独立键盘路线记录为准。
-- 数据检查、坡道模拟和电梯脚本通过；正式acceptance最终复跑通过（2026-10-01T19-37-54-674Z，41项/32段路线，错误0，源码哈希一致）。check_full_port.mjs热区fixture缺f.e.energy，在未改的主目录也复现，未修改共享脚本或删断言。
+- 数据检查、坡道模拟和电梯脚本通过；正式acceptance最终复跑通过（2026-10-01T19-49-17-851Z，41项/32段路线，错误0，源码哈希一致）。check_full_port.mjs热区fixture缺f.e.energy，在未改的主目录也复现，未修改共享脚本或删断言。
 - 当前梯与井口仍31650–32090；map-art移至32008–32448后须同步井口并补G地面、左侧呼叫位。P1完整运动范围须等此接口完成，静态停在31318可避门32。上部旧塔结构暂保留，五台到上部续接未完成。Defense只读差距保留。
