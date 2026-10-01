@@ -21,7 +21,7 @@
 - **不动已通过的部分**：任务范围外的已确认内容不得改动；必须改动时在汇报中说明原因。
 - **不要漏接已有资源**：接入新系统前，先查一下有没有相关的现有动画、招式和素材（例如 Boss 行走动画），有就直接用，不要重做。不需要写盘点清单。已停用的玩法（例如旧开路者）不再接入，但原始素材不删除。
 - **默认不产出**设计稿 v1/v2/v3、HTML 预览页、录像、imagegen 提示词记录、审阅报告、验收报告文档。只有用户要求时才做。验收要求的截图照常交付，放在汇报里即可。
-- （2026-10-01 确认：区域并行施工）map-art 负责 west / underWest / cargo / bridge 及全部跨区接口（8002）；map-dock 负责 dock（8007）；map-east 负责 defense / east / underEast（8008）。只改各自区域模块，公共常量与汇总入口只读，须用户确认后由 map-art 修改。新环境素材放 `assets/images/regions/<id>/`，旧目录兼容保留；边界约定见 `docs/map-rework/region-boundaries.md`。
+- （2026-10-01 确认：区域并行施工）map-art 负责 west / underWest / cargo 及全部跨区接口（8002）；map-dock 负责 dock（8007）；map-east 负责 defense / east / underEast（8008）；map-bridge 负责 bridge（端口由用户指定）。只改各自区域模块，公共常量与汇总入口只读，须用户确认后由 map-art 修改。新环境素材放 `assets/images/regions/<id>/`，旧目录兼容保留；边界约定见 `docs/map-rework/region-boundaries.md`。
 
 ### 0.2 每轮汇报格式（保持简短）
 ```
@@ -219,7 +219,7 @@ A/D 移动｜仅空格 跳跃（可二段跳，W 不跳跃）｜W 向上输入�
 - [ ] **Cargo—左塔同镜头材质概念**（已实现待验收）：等用户判定概念；通过后做模块清单。`docs/map-rework/Cargo-west-slice-review.md`
 - [ ] **Cargo东下屏明暗收尾**（已实现待验收）：补墙、箱与梁腹层次，顶沿保持。`docs/map-rework/cargo-whole/east-live/`
 - [ ] **Cargo邻屏背景统一**（未完成）：四箱背景一屏已通过，待邻屏推广。`docs/map-rework/cargo-whole/east-gap-live/`
-- [ ] **区域结构拆分**（已批准待实现）：八区模块与公共接口分离，待数值/通行验收。`docs/map-rework/region-boundaries.md`
+- [ ] **区域结构拆分**（已实现待验收）：八区模块与公共接口已分离，待用户确认。`docs/map-rework/region-boundaries.md`
 - [ ] **全图精细美术与多状态通行**（未完成）：全图 8 类状态的去回程未完成。`docs/map-rework/Full-map-art-and-traversal-review.md`
 - [ ] **首组 Boss 技能接入**（已实现待验收）：6 斩 / 700ms / 逐斩格挡等。`docs/Boss-skills-integration.md`
 - [ ] **连斩导航修复**（已实现待验收）：`docs/map-rework/Full-port-pursuit-live-check.json`
