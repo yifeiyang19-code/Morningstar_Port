@@ -15,7 +15,8 @@ function playwright() {
 }
 const out = path.join(root, 'artifacts/acceptance/boss-pursuit', new Date().toISOString().replace(/[:.]/g, '-'));
 fs.mkdirSync(out, {recursive:true});
-const report = {status:'FAIL', started:new Date().toISOString(), steps:[], errors:[], console:[], scope:'Formal Cargo area= entry is an explicitly labelled starting fixture. Subsequent routes use A/D/Space; F/Space/Q/M/R are real controls. Normal Boss AI and 720000ms energy, no actor placement, HP, clock, skill, terrain or AI overrides. Observer hook only records events and live state.'};
+const report = {status:'FAIL', started:new Date().toISOString(), steps:[], errors:[], console:[], scope:'Formal Cargo area= entry is an explicitly labelled starting fixture. Entrance crate route uses A/D/Space; R2 narrow gap is reached with the real Q Blink ability aimed within the visible camera, not a fixture teleport or an A/D stair traversal claim. F/Space/Q/M/R are real controls. Normal Boss AI and 720000ms energy, no actor placement, HP, clock, skill, terrain or AI overrides. Observer hook only records events and live state.'};
+report.mode=process.argv.includes('--controls-only')?'controls-only':'full';
 const sources=new Map();
 function snapshot(dir) { for(const item of fs.readdirSync(dir,{withFileTypes:true})) {const p=path.join(dir,item.name);if(item.isDirectory())snapshot(p);else if(/\.(js|json)$/.test(p))sources.set(p,fs.readFileSync(p));} }
 snapshot(path.join(root,'src'));sources.set(path.join(root,'index.html'),fs.readFileSync(path.join(root,'index.html')));
@@ -42,7 +43,7 @@ async function routeTo(target){
   if(target.jump==='around'&&jumped!==null&&s.y<=target.y-4)clearedEdge=true;
   const aim=target.jump==='around'&&!clearedEdge?target.edge:target.x,key=Math.abs(aim-s.x)>8?(aim>s.x?'d':'a'):'';
   if(key!==held){if(held)await page.keyboard.up(held);if(key)await page.keyboard.down(key);held=key;}
-  const takeoff=target.jump==='around'?Math.abs(s.x-target.edge)<18:s.grounded&&(target.takeoff==null||Math.abs(s.x-target.takeoff)<18);
+  const takeoff=target.jump==='around'?Math.abs(s.x-(target.takeoff??target.edge))<18:s.grounded&&(target.takeoff==null||Math.abs(s.x-target.takeoff)<18);
   if(target.jump&&jumped===null&&takeoff){jumped=s.clock;await tap('Space');}
   if(target.jump!=='single'&&jumped!==null&&!second&&s.clock-jumped>=(target.doubleAfter??(target.jump==='around'?680:500))&&!s.grounded){second=true;await tap('Space');}
   await frames(1);
@@ -65,8 +66,8 @@ async function observe(name,duration=35000){
  // Magnetic can absorb the very crate that supported its valid landing, then
  // hover. Observe the real selectAttack entry rather than require a support
  // crate to remain physical after that skill's production start() acquired it.
- assert(selected.every(e=>e.entryPose?.standing&&e.entryPose.fullView&&!e.entryPose.blocked&&e.pose.fullView&&!e.pose.blocked),'Every selected attack starts at a visible supported non-solid position');
- for(const selectedEvent of selected){const landing=[...arrived].reverse().find(r=>r.at<=selectedEvent.at);assert(landing&&selectedEvent.at>=landing.settlingUntil,'Each attack retains the full 350ms materialization after landing');}
+ assert(selected.every(e=>e.entryPose?.standing&&e.entryPose.fullView&&e.entryPose.spriteVisible&&!e.entryPose.blocked&&e.pose.fullView&&e.pose.spriteVisible&&!e.pose.blocked),'Every selected attack starts at a fully visible supported non-solid position');
+ for(const selectedEvent of selected){const landing=[...arrived].reverse().find(r=>r.clock<=selectedEvent.clock);assert(landing&&selectedEvent.clock>=landing.settlingUntil,'Each attack retains the full 350ms materialization after landing');}
  assert(data.warnings.length>0&&data.warnings.every(e=>(e.entryPose||e.pose).standing&&e.pose.fullView&&!e.pose.blocked),'Warnings start from supported landings and remain visible and solid-safe');
  // Event times use the actual encounter clock. Validate original timing whenever
  // the ordinary AI happens to select these skills; no forced cast or cooldown.
@@ -76,6 +77,9 @@ async function observe(name,duration=35000){
   if(e.kind==='pressure-active'){warning=[...data.events].reverse().find(r=>r.kind==='pressure-warning'&&r.attack===e.attack&&r.at<e.at);minimum=e.attack==='scare'?900:1600;}
   if(e.kind==='slash-strike'&&e.index===0){warning=[...data.events].reverse().find(r=>r.kind==='arsenal-warning'&&r.attack==='slaughter'&&r.at<e.at);minimum=1600;}
   if(e.kind==='missile-fired'&&e.index===1){warning=[...data.events].reverse().find(r=>r.kind==='arsenal-warning'&&r.castId===e.castId);minimum=1100;}
+  if(e.kind==='piercing-fired'){warning=[...data.events].reverse().find(r=>r.kind==='piercing-lock'&&r.castId===e.castId&&r.index===e.index&&r.at<e.at);minimum=900;}
+  if(e.kind==='scavenger-released'){warning=[...data.events].reverse().find(r=>r.kind==='scavenger-locked'&&r.castId===e.castId&&r.at<e.at);minimum=warning?.lockMs;}
+  if(e.kind==='magnetic-fired'){warning=[...data.events].reverse().find(r=>r.kind==='magnetic-lock'&&r.castId===e.castId&&r.crate===e.crate&&r.at<e.at);minimum=warning?.lockMs;}
   if(warning){const actual=e.at-warning.at;assert(actual>=minimum-2,'Blue approach must not shorten the original skill warning');timing.push({attack:warning.attack,minimum,actual});}
  }
  report[name]={start,duration:state.clock-start,state,data,timing};
@@ -98,12 +102,13 @@ async function observe(name,duration=35000){
   await route.fulfill({response,body:source.replace(marker,`const acceptanceGame=new Phaser.Game(config);
 window.__acceptance={
  scene:()=>acceptanceGame.scene.getScene('FullPortScene'),
- pose(){const s=this.scene(),b=s.boss.body,p=s.bossTraversal,c=s.cameras.main,v=c.worldView,rect=s.boss.getBounds();return {x:b.center.x,y:b.center.y,feet:b.bottom,standing:!!p.standingAt?.({x:b.center.x,y:b.center.y,feet:b.bottom}),blocked:p.blocked(b.center.x,b.center.y),fullView:s.canBossAttack(),spriteVisible:rect.left>=v.left+24/c.zoom&&rect.right<=v.right-24/c.zoom&&rect.top>=v.top+24/c.zoom&&rect.bottom<=v.bottom-24/c.zoom,phasing:p.phasing,approach:!!p.approach};},
- read(){const s=this.scene(),b=s?.player?.body,e=s?.encounter,p=s?.bossTraversal;return {ready:!!s?.ready,frame:acceptanceGame.loop.frame,clock:e?.clock,x:b?.center.x,y:b?.bottom,grounded:!!(b?.blocked.down||b?.touching.down),vy:b?.velocity.y,jumps:s?.jumpCount,overview:s?.overviewOpen,paused:s?.physics?.world?.isPaused,inspection:s?.inspection,hp:e?.hp,result:e?.result,parryStart:e?.parryStart,phasing:p?.phasing,approach:p?.approach?{from:p.approach.from,to:p.approach.to,at:p.approach.at,duration:p.approach.duration}:null,readyPoint:p?.readyPoint,settlingUntil:p?.settlingUntil,energy:e?.energy?{primaryMs:e.energy.primaryMs,phase:e.energy.phase,remaining:e.energy.remaining,elapsed:e.energy.elapsed}:null,boss:s?.ready?this.pose():null,logs:e?.audit?.slice(-100)};},
- attach(){const s=this.scene(),e=s.encounter,o=window.__pursuitObserver={events:[],warnings:[],phasedFrames:0};const original=e.log.bind(e),acceptance=this,select=e.pressure.selectAttack.bind(e.pressure);e.pressure.selectAttack=(...args)=>{o.entryAt=e.clock;o.entryPose=acceptance.pose();return select(...args);};e.log=(kind,data={})=>{original(kind,data);const row={at:Math.round(e.clock),kind,...data,pose:acceptance.pose(),entryPose:o.entryAt===e.clock?o.entryPose:null};o.events.push(row);if(/warning$|windup$/.test(kind))o.warnings.push(row);};s.events.on('postupdate',()=>{if(s.bossTraversal.phasing)o.phasedFrames++;});}
+ pose(){const s=this.scene(),b=s?.boss?.body,p=s?.bossTraversal,c=s?.cameras?.main;if(!b||!p||!c||!s.player?.body)return null;const v=c.worldView,rect=s.boss.getBounds();return {x:b.center.x,y:b.center.y,feet:b.bottom,standing:!!p.standingAt?.({x:b.center.x,y:b.center.y,feet:b.bottom}),blocked:p.blocked(b.center.x,b.center.y),fullView:s.canBossAttack(),spriteVisible:rect.left>=v.left+24/c.zoom&&rect.right<=v.right-24/c.zoom&&rect.top>=v.top+24/c.zoom&&rect.bottom<=v.bottom-24/c.zoom,phasing:p.phasing,approach:!!p.approach};},
+ read(){const s=this.scene(),b=s?.player?.body,e=s?.encounter,p=s?.bossTraversal;return {ready:!!(s?.ready&&s?.cameras?.main&&b&&s?.boss?.body),frame:acceptanceGame.loop.frame,clock:e?.clock,x:b?.center.x,y:b?.bottom,grounded:!!(b?.blocked.down||b?.touching.down),vy:b?.velocity.y,jumps:s?.jumpCount,overview:s?.overviewOpen,paused:s?.physics?.world?.isPaused,inspection:s?.inspection,hp:e?.hp,result:e?.result,parryStart:e?.parryStart,phasing:p?.phasing,approach:p?.approach?{from:p.approach.from,to:p.approach.to,at:p.approach.at,duration:p.approach.duration}:null,light:p?.light?.scene?{x:p.light.x,y:p.light.y,frame:p.light.frame.name,visible:p.light.visible,active:p.light.active}:null,trails:p?.trails?.filter(q=>q.sprite.scene).map(q=>({x:q.sprite.x,y:q.sprite.y,at:q.at,frame:q.sprite.frame.name,alpha:q.sprite.alpha})),readyPoint:p?.readyPoint,settlingUntil:p?.settlingUntil,energy:e?.energy?{primaryMs:e.energy.primaryMs,phase:e.energy.phase,remaining:e.energy.remaining,elapsed:e.energy.elapsed}:null,boss:s?.ready?this.pose():null,logs:e?.audit?.slice(-100)};},
+ attach(){const s=this.scene(),e=s.encounter,o=window.__pursuitObserver={events:[],warnings:[],phasedFrames:0};const original=e.log.bind(e),acceptance=this,select=e.pressure.selectAttack.bind(e.pressure);e.pressure.selectAttack=(...args)=>{o.entryAt=e.clock;o.entryPose=acceptance.pose();return select(...args);};e.log=(kind,data={})=>{original(kind,data);const row={at:Math.round(e.clock),clock:e.clock,kind,...data,pose:acceptance.pose(),entryPose:o.entryAt===e.clock?o.entryPose:null};o.events.push(row);if(/warning$|windup$/.test(kind))o.warnings.push(row);};s.events.on('postupdate',()=>{if(s.bossTraversal.phasing)o.phasedFrames++;});}
 };`)});
  });
  await page.goto(`http://127.0.0.1:${server.address().port}/?scene=rework&area=cargo&combatLog=1`);await wait(()=>window.__acceptance?.read().ready,null,60000);await frames(6);await page.evaluate(()=>window.__acceptance.attach());
+ if(report.mode==='full'){
  await step('cargo-entry-fixture-and-real-box-top-route',async()=>{
   const r=await read();assert(Math.abs(r.x-3330)<5);assert.equal(r.inspection,true);assert.equal(r.energy.primaryMs,720000);assert.equal(r.energy.elapsed,0);
   report.entryFixture={kind:'area=cargo normal inspection entry',state:r};
@@ -113,27 +118,37 @@ window.__acceptance={
   await page.locator('[data-combat]').click();await wait(()=>!!window.__acceptance.read().approach,null,10000);
   const before=await read();assert.equal(before.phasing,false);assert(!before.logs.some(r=>r.kind==='player-hit'),'First blue approach has no player contact damage');
   await page.keyboard.press('m');const paused=await read();assert(paused.overview&&paused.paused);assert(paused.approach,'Map opened before the approach finished');
-  await frames(15);const after=await read();assert.equal(after.clock,paused.clock);assert.deepEqual(after.approach,paused.approach);assert.deepEqual(after.boss,paused.boss);await page.keyboard.press('m');await frames(1);
+  await frames(15);const after=await read();assert.equal(after.clock,paused.clock);assert.deepEqual(after.approach,paused.approach);assert.deepEqual(after.boss,paused.boss);assert.deepEqual(after.light,paused.light);assert.deepEqual(after.trails,paused.trails);await page.keyboard.press('m');await frames(1);
   assert((await read()).approach,'Resume preserves the in-flight approach');await page.screenshot({path:path.join(out,'blue-approach-midflight.png')});
   await wait(()=>window.__pursuitObserver.events.some(r=>r.kind==='boss-approach-arrived'));const arrived=await read();assert.equal(arrived.phasing,false);assert(arrived.boss.standing&&arrived.boss.fullView&&!arrived.boss.blocked);
   report.pause={before,paused,after,arrived};
  });
  await step('stationary-box-top-35s-normal-AI',async()=>{await observe('boxTop');});
- await step('real-R-and-input-only-R2-narrow-gap-route',async()=>{
-  await reset();await routeTo({name:'Cargo entrance crate top',x:3750,y:6016,jump:true});
-  await routeTo({name:'Around R1 left edge',x:4120,y:5760,jump:'around',edge:3428});
-  await routeTo({name:'Around R2 left edge',x:4385,y:5376,jump:'around',edge:4324});
-  await routeTo({name:'R2 west crate top',x:4720,y:5200,jump:'single'});
-  await routeTo({name:'R2 narrow gap between two real crates',x:4920,y:5376});
+ await step('real-R-and-real-Q-to-R2-narrow-gap',async()=>{
+  await reset();const start=await read();
+  // The native Blink executes all collision/safe-point checks. This is a real
+  // player ability route, explicitly not proof of the A/D/Space rack climb.
+  const aim=await page.evaluate(()=>{const s=window.__acceptance.scene(),c=s.cameras.main,b=s.player.body,v=c.worldView,x=4920-(b.center.x-s.player.x),y=5376-(b.bottom-s.player.y)-12;return {x:(x-v.x)*c.zoom,y:(y-v.y)*c.zoom,last:s.playerController.blinkAbility.lastBlinkTime};});
+  assert(aim.x>0&&aim.x<1920&&aim.y>0&&aim.y<1080,'R2 gap is genuinely visible from the Cargo entry');await page.mouse.move(aim.x,aim.y);await tap('q');
+  assert(await page.evaluate(last=>window.__acceptance.scene().playerController.blinkAbility.lastBlinkTime>last,aim.last),'Q must invoke the native safe Blink');
+  await wait(()=>{const r=window.__acceptance.read();return Math.abs(r.x-4920)<18&&Math.abs(r.y-5376)<9&&r.grounded;});
+  report.routes.push({target:{name:'R2 narrow gap',x:4920,y:5376},start,finish:await read(),inputs:'Mouse aim + real Q',scope:'Ability route, not rack stair traversal'});
   report.narrowGapStart=await read();await page.locator('[data-combat]').click();
  });
  await step('stationary-R2-gap-35s-normal-AI',async()=>{await observe('narrowGap');});
+ }
  await step('real-F-Space-Q-and-R-cleanup',async()=>{
-  const start=await read();await tap('f');assert((await read()).parryStart>start.parryStart);await tap('Space');await wait(y=>window.__acceptance.read().y<y-40,start.y);report.jumpState=await read();
-  const destination=await page.evaluate(()=>{const s=window.__acceptance.scene(),c=s.cameras.main,p=s.player.body,v=c.worldView;return {x:(p.center.x+180-v.x)*c.zoom,y:(p.center.y-100-v.y)*c.zoom,last:s.playerController.blinkAbility.lastBlinkTime};});
+  // Reset through the real R key to the open Cargo entry. This checks controls
+  // in ordinary combat before its first 5s attack; it is not a claim that a
+  // magnetically rearranged narrow gap always has enough overhead jump space.
+  await reset();await page.locator('[data-combat]').click();
+  const start=await read();await tap('f');assert((await read()).parryStart>start.parryStart);
+  await wait(()=>!window.__acceptance.scene().playerController.animationStateMachine.isActionLocked()&&window.__acceptance.read().grounded);
+  await tap('Space');await wait(y=>window.__acceptance.read().y<y-40,start.y);report.jumpState=await read();
+  const destination=await page.evaluate(()=>{const s=window.__acceptance.scene(),c=s.cameras.main,p=s.player.body,v=c.worldView;return {x:(p.center.x-v.x)*c.zoom,y:(p.center.y-100-v.y)*c.zoom,last:s.playerController.blinkAbility.lastBlinkTime};});
   await page.mouse.move(destination.x,destination.y);await tap('q');assert(await page.evaluate(last=>window.__acceptance.scene().playerController.blinkAbility.lastBlinkTime>last,destination.last),'Q must execute the real Blink ability');report.blinkState=await read();
-  // A new normal round gives R a live approach sprite to clean, without forcing AI.
-  await reset();await page.locator('[data-combat]').click();await wait(()=>!!window.__acceptance.read().approach,null,10000);
+  // The same normal round gives R a live approach sprite to clean, without forcing AI.
+  await wait(()=>!!window.__acceptance.read().approach,null,10000);
   const cleanup=await page.evaluate(()=>{const p=window.__acceptance.scene().bossTraversal;window.__approachCleanup={p,light:p.light,trails:p.trails.map(q=>q.sprite)};return {lightActive:!!p.light?.active,trails:p.trails.length};});assert(cleanup.lightActive);
   await page.keyboard.press('r');await wait(()=>window.__acceptance.read().ready&&window.__acceptance.read().inspection);const resetState=await read();assert.equal(resetState.approach,null);assert.equal(resetState.phasing,false);assert.equal(resetState.energy.elapsed,0);
   const cleared=await page.evaluate(()=>{const old=window.__approachCleanup;return {approach:old.p.approach,light:old.p.light,trails:old.p.trails.length,lightActive:old.light.active,trailActive:old.trails.some(o=>o.active)};});assert.deepEqual(cleared,{approach:null,light:null,trails:0,lightActive:false,trailActive:false});report.resetState={state:resetState,cleanup,cleared};

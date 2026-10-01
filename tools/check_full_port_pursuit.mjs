@@ -277,6 +277,28 @@ assert.equal(interrupted.s.boss.alpha,1,'cancellation restores the visible Boss'
 assert.deepEqual(interrupted.body.velocity,{x:0,y:0});
 console.log('PASS blue approach cancellation restores the ordinary visible Boss with no attack-ready cache.');
 
+// Phaser shutdown may destroy Arcade bodies before scene shutdown callbacks.
+// Presentation cleanup must not touch that old body or log into the old
+// encounter; R/restart otherwise fails while a blue approach is in flight.
+const shuttingDown=fixture([floor]);
+assert.equal(shuttingDown.pursuit.prepareAttack(0),false);
+shuttingDown.tick(50);
+const orphanLight=shuttingDown.pursuit.light;
+const orphanTrails=shuttingDown.pursuit.trails.map(q=>q.sprite);
+assert(orphanLight,'shutdown regression begins with an active blue light');
+assert(orphanTrails.length>0,'shutdown regression begins with active blue trails');
+delete shuttingDown.s.boss.body;
+shuttingDown.s.boss.setVelocity=()=>{throw new Error('destroyed Arcade body accessed during shutdown');};
+shuttingDown.s.encounter.log=()=>{throw new Error('old encounter accessed during shutdown');};
+assert.doesNotThrow(()=>shuttingDown.pursuit.cancelApproach('shutdown'),'shutdown cleanup must work after Phaser has removed the Boss body');
+assert.equal(orphanLight.active,false,'shutdown destroys the orphan blue light');
+assert(orphanTrails.every(q=>q.active===false),'shutdown destroys every orphan trail');
+assert.equal(shuttingDown.pursuit.light,null);
+assert.deepEqual(shuttingDown.pursuit.trails,[]);
+assert.equal(shuttingDown.pursuit.approach,null);
+assert.equal(shuttingDown.pursuit.readyPoint,null);
+console.log('PASS blue approach shutdown cleanup after Arcade body destruction avoids stale body and encounter access.');
+
 // Newly cast skills wait for entity reveal. An already-controlled turret keeps
 // its firing lease while the visible caster moves; leaving view or the combat
 // phase still ends that permission.

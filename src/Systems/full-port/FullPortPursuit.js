@@ -77,7 +77,11 @@ export default class FullPortPursuit {
  cancelApproach(reason='cancel'){
    const moving=!!this.approach;this.approach=null;this.readyPoint=null;this.settlingUntil=0;
    this.light?.destroy();this.light=null;for(const q of this.trails)q.sprite.destroy();this.trails=[];
-   if(moving){this.s.boss.setVisible(true).setAlpha(1).setVelocity(0,0);this.s.encounter?.log('boss-approach-cancelled',{reason});}
+   // Phaser destroys display bodies before user shutdown listeners run.
+   if(moving&&reason!=='shutdown'){
+     if(this.s.boss?.body)this.s.boss.setVisible(true).setAlpha(1).setVelocity(0,0);
+     this.s.encounter?.log('boss-approach-cancelled',{reason});
+   }
  }
  consumeAttackReady(){this.readyPoint=null;this.settlingUntil=0;}
  prepareAttack(delta){
