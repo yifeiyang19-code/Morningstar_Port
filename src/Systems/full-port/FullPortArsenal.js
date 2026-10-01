@@ -1,7 +1,17 @@
 import MissileTargetWindow from '../vfx/MissileTargetWindow.js';
 import ReworkBossArsenal from '../ReworkBossArsenal.js';
+import { centeredCombatView, BOSS_VIEW_INSET } from '../CombatView.js';
 
 export const PHANTOM_COUNT=6, PHANTOM_INTERVAL=700;
+// October 1 screen-crossing revision. Speed is a trial +17% over the old 1800/s lunge.
+export const PHANTOM_TUNING=Object.freeze({warning:1600,speed:2100,recover:150,trailInterval:45,trailLife:150});
+export function phantomLane(scene,direction){
+  const p=scene.player.body,c=scene.cameras.main;
+  const view=centeredCombatView(p.center.x,p.center.y,c.width,c.height,c.zoom);
+  const half=Math.max(scene.boss.body.width/2,64*25/6),inset=BOSS_VIEW_INSET/c.zoom;
+  const left=view.x+half+inset,right=view.x+view.width-half-inset;
+  return {sx:direction>0?left:right,ex:direction>0?right:left,view};
+}
 // Prototype tuning, not approved design constants.
 export const MISSILE_TUNING={count:16,interval:80,speed:920,turnRate:Math.PI,lockDistance:500,range:2200,warningMs:1400,boostDistance:120};
 export const MISSILE_FAN_DEGREES=[-65,45,-25,8,-45,65,-8,25];
@@ -36,13 +46,21 @@ export default class FullPortArsenal extends ReworkBossArsenal {
     this.ready[kind]=e.clock+(kind==='missiles'?19000:28000);
     b.setVelocity(0,0);this.s.bossTraversal.fx.clear();this.s.boss.play('boss_attack_anim',true);
     e.log('arsenal-warning',{attack:kind,castId:this.action.castId});
-    e.say(kind==='slaughter'?'PHANTOM ASSAULT — 6 locked-direction slashes. Parry blocks only one slash.':'导弹群来袭：分散射出后追踪，接近后锁定；移动、掩体或格挡躲避。');
+    e.say(kind==='slaughter'?'幻影突袭：背向屏幕边缘预警后横贯，路线锁定；跳跃、闪避或逐斩格挡。':'导弹群来袭：分散射出后追踪，接近后锁定；移动、掩体或格挡躲避。');
     if(kind==='missiles')this.s.vfx?.play('missile.charge',{castId:this.action.castId,action:this.action,arsenal:this,x:b.center.x,y:b.center.y-18});
     e.sound('destruction_charge_clean');return true;
   }
   cancel(reason){
+    if(this.action?.kind==='slaughter'&&['environment hit','stagger','boss outside combat view'].includes(reason)&&this.retirePhantoms(reason))return;
     const castId=this.action?.castId;this.s.vfx?.play('missile.cancel',{castId});super.cancel(reason);
     if(castId)this.e.damage?.clearCast(castId);
+  }
+  finish(){
+    if(this.action?.kind!=='slaughter')return super.finish();
+    this.cancel('complete');this.e.log('arsenal-ended',{attack:'slaughter'});
+    this.e.nextAttack=Math.max(this.e.nextAttack||0,this.e.clock+1100);
+    // An independent phantom finishing must not shorten its caster's stun or hurt pose.
+    if(this.e.clock>=(this.e.stunUntil||0)&&!this.e.result)this.s.boss.play('blue_idle_anim',true);
   }
   contact(source,canParry=true){
     const e=this.e,a=this.action;
@@ -98,74 +116,87 @@ export default class FullPortArsenal extends ReworkBossArsenal {
   }
   prepareStrike(a,index) {
     const p=this.s.player.body,dir=a.slashDir,sy=p.bottom-this.s.boss.body.height/2;
-    let sx=p.center.x-dir*102,ex=p.center.x+dir*63;
-    // Spawn only with room for a whole mech; stop the slash before any blocking structure.
-    if(!this.s.bossTraversal.planner.clearAt(sx,sy)){
-      this.e.log('slash-no-space',{index,dir});return {skipped:true,index};
-    }
-    const facing=ex>sx?1:-1;let clearX=sx;
-    for(let x=sx;facing*(ex-x)>0;x+=facing*6){
-      if(!this.s.bossTraversal.planner.clearAt(x,sy))break;clearX=x;
-    }
+    const {sx,ex,view}=phantomLane(this.s,dir);
+    // Phantoms have no terrain collision, including an occupied screen-edge origin.
+    const facing=dir;
     const purple=index%2===0,color=purple?0xdb9aff:0x8cff92;
     // 128px canvas adds 16px padding around the original 96px sprite on all sides.
     // Same center, source-pixel scale and original machine parts; only joints move.
     const feet=p.bottom;
     const mech=this.s.add.sprite(sx,feet,purple?'purple_melee_original':'green_melee_original',0).setOrigin(.5,112/128).setScale(25/6).setFlipX(facing<0).setDepth(49);
     this.objects.push(mech);
-    const strike={index,sx,ex:clearX,sy,feet,hitY:feet-45,facing,color,mech,previous:sx,ghosts:[]};
-    this.e.log('slash-lock',{index,unit:purple?'purple':'green',x:p.center.x,sx,ex:clearX,dir});return strike;
+    const warning=this.s.add.sprite(sx,feet,purple?'purple_warning':'green_warning',0).setOrigin(.5,1).setScale(25/6).setFlipX(facing<0).setDepth(450);
+    this.objects.push(warning);mech.setVisible(false);
+    const strike={index,sx,ex,sy,feet,hitY:feet-45,facing,color,mech,warning,previous:sx,ghosts:[],nextTrailAt:0,view};
+    this.e.log('slash-lock',{index,unit:purple?'purple':'green',x:p.center.x,sx,ex,dir,feet,warningMs:PHANTOM_TUNING.warning,speed:PHANTOM_TUNING.speed,view});return strike;
+  }
+  update(delta){
+    if(this.action?.kind!=='slaughter')return super.update(delta);
+    if(!this.e.canBossAttack())this.stopForView();
+    const a=this.action;if(!a)return false;
+    this.fx.clear();
+    if(!a.viewStopped){this.s.boss.body.setVelocity(0,0);this.s.bossTraversal.cue.setPosition(this.s.boss.body.center.x,this.s.boss.body.top-18).setText('PHANTOM ASSAULT');}
+    this.updateSlaughter(a,this.e.clock-a.at);
+    this.objects=this.objects.filter(o=>o.active);return true;
+  }
+  stopForView(){
+    const a=this.action;if(a?.kind!=='slaughter')return super.stopForView();
+    if(!a.viewStopped)this.cancel('boss outside combat view');
+  }
+  retirePhantoms(reason){
+    const a=this.action;
+    if(!a.viewStopped){
+      a.viewStopped=true;
+      for(const strike of a.strikes)if(!strike.released&&!strike.skipped){strike.warning.destroy();strike.mech.destroy();strike.done=true;}
+      this.e.log('arsenal-view-stopped',{attack:a.kind,reason,released:a.strikes.filter(s=>s.released).length});
+    }
+    return a.strikes.some(s=>s.released&&!s.done);
   }
   updateSlaughter(a,age) {
-    if(age<1100){
-      const b=this.s.boss.body;
-      for(let i=0;i<a.strikeCount;i++)this.fx.fillStyle(i%2?0x8cff92:0xdb9aff).fillRect(b.center.x-95+i*20,b.top-50,14,10);
-      return;
-    }
-    const sequenceAge=age-1100,index=Math.min(a.strikeCount-1,Math.floor(sequenceAge/PHANTOM_INTERVAL));
-    while(a.strikes.length<=index)a.strikes.push(this.prepareStrike(a,a.strikes.length));
+    const index=Math.min(a.strikeCount-1,Math.floor(age/PHANTOM_INTERVAL));
+    while(!a.viewStopped&&a.strikes.length<=index)a.strikes.push(this.prepareStrike(a,a.strikes.length));
     for(const strike of a.strikes){
-      if(strike.skipped)continue;const t=sequenceAge-strike.index*PHANTOM_INTERVAL;
-      // Explicit key poses follow encounter time, so map pause freezes the exact pose.
-      const pose=t<220?Math.min(2,Math.floor(t/74)):t<310?3+Math.min(2,Math.floor((t-220)/30)):t<385?6:7;
-      strike.mech.setFrame(pose);
-      if(t<220){
-        this.fx.lineStyle(3,strike.color,.9).lineBetween(strike.sx,strike.hitY,strike.ex,strike.hitY);
-        strike.mech.setAlpha(.55+t/550);continue;
+      if(strike.skipped||strike.done)continue;
+      const t=age-strike.index*PHANTOM_INTERVAL,flightAge=t-PHANTOM_TUNING.warning;
+      if(flightAge<0){
+        const progress=t/PHANTOM_TUNING.warning;
+        strike.warning.setFrame(progress<.65?0:1).setAlpha(.45+.5*progress);
+        continue;
       }
-      if(!strike.slash){
+      if(!strike.released){
+        strike.released=true;strike.warning.destroy();strike.mech.setVisible(true);
         strike.slash=this.sprite('slash',strike.sx,strike.feet-200,440,520).setTint(strike.color).setFlipX(strike.facing<0);
-        // Weapon articulation uses source-pixel frames; the energy arc stays separate.
-        this.e.log('slash-strike',{index:strike.index,unit:strike.index%2?'green':'purple'});this.e.sound('destruction_fire_clean');
+        this.e.log('slash-strike',{index:strike.index,unit:strike.index%2?'green':'purple',sx:strike.sx,ex:strike.ex,feet:strike.feet,speed:PHANTOM_TUNING.speed});this.e.sound('destruction_fire_clean');
       }
-      const progress=Math.min(1,(t-220)/90),x=Phaser.Math.Linear(strike.sx,strike.ex,progress);
-      strike.mech.setPosition(x,strike.feet);strike.slash.setPosition(x+strike.facing*36,strike.feet-200);
-      strike.slash.setRotation(strike.facing*(progress-.5)*1.1);
-      if(t<310)strike.mech.setAlpha(1);
-      // Capture the actual articulated silhouette along the lunge, not a recolored substitute.
-      while(strike.ghosts.length<3&&progress>=[.15,.45,.75][strike.ghosts.length]){
-        const fraction=[.15,.45,.75][strike.ghosts.length];
-        const ghost=this.s.add.sprite(Phaser.Math.Linear(strike.sx,strike.ex,fraction),strike.feet,strike.mech.texture.key,3+strike.ghosts.length)
+      if(strike.endedAt===undefined){
+        const x=strike.sx+strike.facing*Math.min(Math.abs(strike.ex-strike.sx),PHANTOM_TUNING.speed*flightAge/1000);
+        strike.mech.setPosition(x,strike.feet).setFrame(3+Math.min(2,Math.floor(flightAge/30))).setAlpha(1);
+        strike.slash.setPosition(x+strike.facing*36,strike.feet-200).setRotation(strike.facing*.2);
+        while(strike.nextTrailAt<=flightAge&&strike.nextTrailAt<=Math.abs(strike.ex-strike.sx)/PHANTOM_TUNING.speed*1000){
+          const gx=strike.sx+strike.facing*PHANTOM_TUNING.speed*strike.nextTrailAt/1000;
+          const ghost=this.s.add.sprite(gx,strike.feet,strike.mech.texture.key,5)
           .setOrigin(.5,112/128).setScale(25/6).setFlipX(strike.facing<0).setDepth(48).setAlpha(.32);
-        strike.ghosts.push({sprite:ghost,at:220+fraction*90});this.objects.push(ghost);
+          strike.ghosts.push({sprite:ghost,at:age-flightAge+strike.nextTrailAt});this.objects.push(ghost);strike.nextTrailAt+=PHANTOM_TUNING.trailInterval;
+        }
+        if(!strike.hit){
+          const p=this.s.player.body,fraction=segmentRectFraction(strike.previous,strike.hitY,x+strike.facing*40,strike.hitY,[p.x-12,p.y-22,p.width+24,p.height+44]);
+          if(fraction!==null){strike.hit=true;this.contact('Slaughter');if(!this.action)return;}
+        }
+        strike.previous=x;
+        if(Math.abs(x-strike.ex)<.001)strike.endedAt=age;
       }
       for(const ghost of strike.ghosts){
         if(!ghost.sprite.active)continue;
-        const opacity=.32*Math.max(0,1-(t-ghost.at)/150);
+        const opacity=.32*Math.max(0,1-(age-ghost.at)/PHANTOM_TUNING.trailLife);
         ghost.sprite.setAlpha(opacity);if(opacity===0)ghost.sprite.destroy();
       }
-      if(!strike.hit&&t<340){
-        const p=this.s.player.body,line=new Phaser.Geom.Line(strike.previous,strike.hitY,x+strike.facing*40,strike.hitY);
-        if(Phaser.Geom.Intersects.LineToRectangle(line,new Phaser.Geom.Rectangle(p.x-12,p.y-22,p.width+24,p.height+44))){strike.hit=true;this.contact('Slaughter');if(!this.action)return;}
-      }
-      strike.previous=x;
-      if(t>=310){
-        const alpha=Math.max(0,1-(t-310)/150);strike.mech.setAlpha(alpha*.6);strike.slash.setAlpha(alpha);
-        // Fading original silhouette, with the same proportions and palette, is the afterimage.
-        if(t>=460){strike.mech.setVisible(false);strike.slash.setVisible(false);}
+      if(strike.endedAt!==undefined){
+        const recover=age-strike.endedAt,alpha=Math.max(0,1-recover/PHANTOM_TUNING.recover);
+        strike.mech.setFrame(recover<75?6:7).setAlpha(alpha*.6);strike.slash.setAlpha(alpha);
+        if(alpha===0){strike.mech.setVisible(false);strike.slash.setVisible(false);strike.done=true;}
       }
     }
-    if(sequenceAge>=(a.strikeCount-1)*PHANTOM_INTERVAL+460)this.finish();
+    if((a.viewStopped||a.strikes.length===a.strikeCount)&&a.strikes.every(s=>s.skipped||s.done))this.finish();
   }
 }
 
