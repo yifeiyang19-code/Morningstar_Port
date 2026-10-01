@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "packageId": "skill.rail-tether",
+  "kind": "skill",
+  "status": "user-approved",
+  "authorization": "已授权交给核心接入",
+  "authorizedForCoreIntegration": true,
+  "sheets": [
+    {
+      "id": "magnetic-field",
+      "file": "magnetic-field.png",
+      "frameWidth": 576,
+      "frameHeight": 576,
+      "columns": 3,
+      "rows": 3,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 288.0,
+        "y": 288.0
+      },
+      "mirrorX": true,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/magnetic-purple.png"
+    }
+  ],
+  "animations": [
+    {
+      "id": "magnetic-field",
+      "sheet": "magnetic-field",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": []
+    }
+  ],
+  "frameData": {
+    "magnetic-field": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 210,
+          "y": 211,
+          "width": 157,
+          "height": 154
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 164,
+          "y": 162,
+          "width": 252,
+          "height": 251
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 114,
+          "y": 119,
+          "width": 338,
+          "height": 335
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 84,
+          "y": 93,
+          "width": 404,
+          "height": 383
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 35,
+          "y": 56,
+          "width": 509,
+          "height": 470
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 18,
+          "y": 27,
+          "width": 548,
+          "height": 513
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 11,
+          "y": 18,
+          "width": 552,
+          "height": 536
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 40,
+          "y": 36,
+          "width": 506,
+          "height": 503
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ]
+  },
+  "audio": [],
+  "sources": [
+    {
+      "files": [
+        "magnetic-field.png"
+      ],
+      "classification": "new",
+      "origin": "imagegen reference edit from assets/images/effects/blast.png and assets/images/brothers/purple_idle.png; raw output source/magnetic-field-source.png",
+      "license": "existing-project-reference and project-generated-art",
+      "changes": "Offline target pixel grid, fixed row registration, hard alpha, five-colour project Boss-purple palette. Approved PNG copied byte-for-byte from draft."
+    }
+  ],
+  "approvals": [
+    {
+      "date": "2026-09-30",
+      "scope": "item1 magnetic-field: current eight-frame outward ripple, purple palette, silhouette, scale and draft timing",
+      "status": "user-approved",
+      "authorization": "已授权交给核心接入",
+      "source": "direct user reply 通过 in skill VFX materials thread",
+      "preview": "draft/magnetic-field.gif"
+    }
+  ]
+}

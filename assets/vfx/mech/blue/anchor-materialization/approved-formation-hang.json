@@ -1,0 +1,15 @@
+{
+  "date": "2026-09-29",
+  "status": "user-approved",
+  "scope": "凝聚和挂链；作为后续挥斩K1起手，未确认后续甩后/挥斩新姿势",
+  "sha256": {
+    "source/materialization-preview.gif": "8eb0f011e9b51321a80cd9009b11aa490673ba02881279e7603e052027fb3b24",
+    "source/materialization-preview-quarter-speed.gif": "81a290359f5ae27606ff5ab20ddb802d329a692bff3199a3f6c145608f0e9d6f",
+    "source/high-hold-key.png": "c3ebbd54044c6c40d89ba7225bc6cc89929438057b80365888ea05306a431ebc",
+    "anchor-physical-directions.png": "d2ce43a999685516f5c0e102a1907130c7f10abd08f569f3b477dea437a37ead",
+    "chain-single-directions.png": "e5f0e9baab7aa0e825fc434ad2a81706636d00302ab7c03c9c275e1a4cfa15d3",
+    "anchor-outline-directions.png": "03b794f7a7b85a39b30d3a16c35dfe8316e0b99f42068cb3d73c745e344c5c7d",
+    "chain-outline-directions.png": "979cf8504a6cb666831e0964d25db021e95ccc415ca750911e6771c62f2ac5bb",
+    "purple-point-fragments.png": "771d22861fd42113bd8b5a9068d34f1279e8a31cdf9714e5ea41fab91a0877db"
+  }
+}

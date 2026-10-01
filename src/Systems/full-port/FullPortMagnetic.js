@@ -1,91 +1,119 @@
 import { REGIONS } from './FullPortLayout.js';
+import FullPortAnchorSweep, { anchorSweepFraction } from './FullPortAnchorSweep.js';
 
-// Trial cadence and travel; the 250 damage budget is confirmed design.
-export const MAGNETIC_TUNING=Object.freeze({warning:1400,speed:160,distance:320,recover:700,cooldown:26000,passage:48});
-const overlap=(a,b)=>a[0]<b[0]+b[2]-.01&&a[0]+a[2]>b[0]+.01&&a[1]<b[1]+b[3]-.01&&a[1]+a[3]>b[1]+.01;
-const rect=b=>[b.x,b.y,b.width,b.height];
-export function cargoStack(scene,base){
- if(!base||!base.loose||base.fixed||base.cluster!=='cargo'||base.hp<=0)return [];
- const group=[base];let changed=true;
- while(changed){changed=false;for(const box of scene.crateSprites){if(box.hp<=0||group.includes(box))continue;
-  if(group.some(b=>Math.abs(box.y+box.h-b.y)<3&&box.x<b.x+b.w-4&&box.x+box.w>b.x+4)){
-   if(box.fixed||box.cluster!=='cargo')return [];group.push(box);changed=true;
-  }
- }}return group;
+export const MAGNETIC_TUNING=Object.freeze({gather:800,count:Object.freeze([4,6]),radius:1200,orbitSpeed:.6,lockMs:Object.freeze([400,600]),interval:500,speed:3200,damage:120,cap:480,reflectSpeed:1800,maxRange:2400,ignoreTerrain:true,recover:800,cooldown:26000,magnetize:Object.freeze({duration:3000,radius:900,maxCrates:4,windup:400,speed:700,damage:100,hitImmunity:400}),rage:Object.freeze({count:6,interval:350})});
+const rect=b=>[b.left??b.x,b.top??b.y,b.width,b.height];
+const overlaps=(a,b)=>a[0]<b[0]+b[2]-.01&&a[0]+a[2]>b[0]+.01&&a[1]<b[1]+b[3]-.01&&a[1]+a[3]>b[1]+.01;
+const center=b=>({x:b.x+b.w/2,y:b.y+b.h/2});
+const unit=(x,y)=>{const d=Math.hypot(x,y)||1;return {dx:x/d,dy:y/d};};
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+export function magneticEligible(scene,b){
+ const [x,y,w,h]=REGIONS.find(r=>r.id==='cargo').bounds;
+ return !!(b&&b.x>=x&&b.x+b.w<=x+w&&b.y>=y&&b.y+b.h<=y+h&&b.loose&&!b.fixed&&!b.explosive&&b.hp>0&&!b.magneticLocked&&!b.anchorFlying&&scene.arena.allRects.includes(b.values)&&!scene.crateSprites.some(o=>o!==b&&o.hp>0&&Math.abs(o.y+o.h-b.y)<4&&o.x<b.x+b.w-4&&o.x+o.w>b.x+4));
 }
-export function supported(scene,group,dx=0){
- const own=new Set(group.map(b=>b.values));
- return group.every(b=>{
-  const spans=scene.arena.allRects.filter(r=>Math.abs(r[1]-b.y-b.h)<3).map(r=>[r[0]+(own.has(r)?dx:0),r[0]+r[2]+(own.has(r)?dx:0)]).sort((a,b)=>a[0]-b[0]);
-  let edge=b.x+dx+2;for(const [lo,hi] of spans){if(lo>edge+.1)break;if(hi>edge)edge=hi;}return edge>=b.x+dx+b.w-2;
- });
-}
-// Continuous horizontal sweep, preserving a usable gap beside external obstacles.
-export function magneticTravel(scene,group,dx){
- let free=Math.abs(dx);const dir=Math.sign(dx),own=new Set(group.map(b=>b.values));
- for(const b of group)for(const r of scene.arena.allRects){if(own.has(r)||r[1]>=b.y+b.h-.1||r[1]+r[3]<=b.y+.1)continue;
-  if(overlap(b.values,r))return 0;
-  const gap=dir>0?r[0]-b.x-b.w:b.x-r[0]-r[2];if(gap>=-.1)free=Math.min(free,Math.max(0,gap-MAGNETIC_TUNING.passage));
- }
- // Sample support at small increments, so a narrow pit cannot be crossed by a long frame.
- for(let d=0;d<=free;d+=Math.min(4,free-d)||1){if(!supported(scene,group,dir*d))return dir*Math.max(0,d-4);if(d===free)break;}
- return dir*free;
-}
+export function magneticCandidates(scene,origin,radius){return scene.crateSprites.filter(b=>magneticEligible(scene,b)&&Math.hypot(center(b).x-origin.x,center(b).y-origin.y)<=radius).sort((a,b)=>Math.hypot(center(a).x-origin.x,center(a).y-origin.y)-Math.hypot(center(b).x-origin.x,center(b).y-origin.y));}
 export default class FullPortMagnetic {
- constructor(owner){this.owner=owner;this.e=owner.e;this.s=owner.scene;this.action=null;this.pending=null;this.readyAt=12000;this.serial=0;
-  this.fx=this.s.add.graphics().setDepth(450);this.label=this.s.add.text(0,0,'',{fontSize:'25px',color:'#aaf5ff',stroke:'#102030',strokeThickness:5}).setOrigin(.5,1).setDepth(451).setVisible(false);
-  this.s.events.once('shutdown',()=>this.cancel('shutdown'));
- }
+ constructor(owner){this.owner=owner;this.e=owner.e;this.s=owner.scene;this.action=null;this.pending=null;this.flights=[];this.magnetized=null;this.triggered=new Set();this.readyAt=12000;this.serial=0;this.homeImmuneUntil=0;this.s.events.once('shutdown',()=>this.cancel('shutdown'));}
+ emit(type,data){this.s.events.emit?.(type,data);}
  inCargo(){const [x,y,w,h]=REGIONS.find(r=>r.id==='cargo').bounds,p=this.s.player.body;return p.center.x>=x&&p.center.x<=x+w&&p.bottom>=y&&p.bottom<=y+h+3;}
- choose(){this.pending=null;if(this.action||this.e.clock<this.readyAt||!this.inCargo()||!this.e.canBossAttack())return false;
-  const p=this.s.player.body;for(const base of [...this.s.crateSprites].sort((a,b)=>Math.abs(a.x-p.center.x)-Math.abs(b.x-p.center.x))){
-   if(Math.abs(base.y+base.h-p.bottom)>600||Math.abs(base.x+base.w/2-p.center.x)>1800)continue;
-   const group=cargoStack(this.s,base);if(!group.length)continue;
-   const preferred=p.center.x>=base.x+base.w/2?1:-1;
-   for(const direction of [preferred,-preferred])if(Math.abs(magneticTravel(this.s,group,direction*MAGNETIC_TUNING.distance))>=80){this.pending={base,direction};return true;}
-  }return false;
+ profile(){return this.e.learning?.railTetherProfile?.()??{strength:0,count:5,reflectRate:0,blinkUses:0,prediction:null};}
+ choose(){this.pending=null;if(this.action||this.hasDangerousFlights()||this.magnetized||this.e.clock<this.readyAt||!this.inCargo()||!this.e.canBossAttack())return false;
+  const profile=this.profile(),blink=this.s.playerController?.blinkAbility;
+  if(profile.blinkUses>=2&&blink&&this.s.time&&this.s.time.now-blink.lastBlinkTime>=(this.s.playerController.config?.blinkCooldown??6500)-MAGNETIC_TUNING.gather-600)return false;
+  const crates=magneticCandidates(this.s,this.s.boss.body.center,MAGNETIC_TUNING.radius);if(crates.length<2)return false;this.pending={crates,profile};return true;
  }
- start(plan=this.pending){if(this.action||this.e.clock<this.readyAt||!this.inCargo()||!this.e.canBossAttack())return false;if(!plan){if(!this.choose())return false;plan=this.pending;}
-  const group=cargoStack(this.s,plan.base),direction=Math.sign(plan.direction);if(!group.length||!direction)return false;
-  const distance=Math.abs(magneticTravel(this.s,group,direction*MAGNETIC_TUNING.distance));if(distance<80)return false;
-  const a=this.action={id:`magnetic-${++this.serial}`,kind:'magnetic',group,direction,distance,moved:0,at:this.e.clock,stage:'warning',hit:false};this.readyAt=this.e.clock+MAGNETIC_TUNING.cooldown;this.pending=null;
-  for(const b of group)b.magneticLocked=true;this.s.boss.body.setVelocity(0,0);this.s.bossTraversal.fx.clear();this.s.boss.play('boss_attack_anim',true);
-  this.e.log('magnetic-warning',{castId:a.id,crates:group.map(b=>b.id),direction,distance});this.e.sound('destruction_charge_clean');this.e.say('磁轨牵引：箭头方向已锁定；避开箱侧夹道，Boss 原地暴露。');return true;
+ start(plan=this.pending){if(this.action||this.hasDangerousFlights()||this.magnetized||this.e.clock<this.readyAt||!this.inCargo()||!this.e.canBossAttack())return false;
+  if(!plan){if(!this.choose())return false;plan=this.pending;}
+  const t=MAGNETIC_TUNING,profile=plan.profile??this.profile(),rage=this.owner.berserk,count=rage?t.rage.count:clamp(profile.count??5,...t.count),group=(plan.crates??magneticCandidates(this.s,this.s.boss.body.center,t.radius)).filter(b=>magneticEligible(this.s,b)&&Math.hypot(center(b).x-this.s.boss.body.center.x,center(b).y-this.s.boss.body.center.y)<=t.radius).slice(0,count);
+  if(group.length<2)return false;
+  const boss={...this.s.boss.body.center},radius=Math.max(650,Math.max(...group.map(b=>b.w))*group.length/Math.PI*1.12);
+  const a=this.action={id:`magnetic-${++this.serial}`,kind:'magnetic',group,profile,boss,at:this.e.clock,stage:'gather',interval:rage?t.rage.interval:t.interval,lockMs:rage?t.lockMs[0]:clamp(t.lockMs[1]-(t.lockMs[1]-t.lockMs[0])*Math.max(profile.strength??0,profile.reflectRate>=.65?.8:0),...t.lockMs),entries:[]};
+  for(let i=0;i<group.length;i++){const b=group[i],angle=-Math.PI*.85+Math.PI*.7*i/Math.max(1,group.length-1),slot={x:boss.x+Math.cos(angle)*radius,y:boss.y+Math.sin(angle)*radius};a.entries.push(this.acquire(b,a.id,'gather',{slot,from:{...center(b)},index:i,angle,radius}));}
+  this.pending=null;this.readyAt=this.e.clock+t.cooldown;this.s.boss.body.setVelocity(0,0);this.s.bossTraversal.fx.clear();this.s.boss.play('boss_attack_anim',true);
+  this.emit('magnetic-gather',{castId:a.id,boss,crates:a.entries.map(f=>({id:f.b.id,x:f.from.x,y:f.from.y,slotX:f.slot.x,slotY:f.slot.y}))});this.e.log('magnetic-warning',{castId:a.id,crates:group.map(b=>b.id),lockMs:a.lockMs,interval:a.interval,profile});this.e.sound('destruction_charge_clean');return true;
  }
- actorShift(actor,dx,group){const p=actor.body,r=rect(p),own=new Set(group.map(b=>b.values));
-  const sweep=[Math.min(r[0],r[0]+dx),r[1]+.1,r[2]+Math.abs(dx),r[3]-.2];
-  if(this.s.arena.allRects.some(o=>!own.has(o)&&overlap(sweep,o)))return false;
-  actor.x+=dx;p.updateFromGameObject();if(p.prev)p.prev.x+=dx;if(p.prevFrame)p.prevFrame.x+=dx;return true;
+ acquire(b,id,phase,extra={}){const f={b,id,phase,travel:0,vx:0,vy:0,at:this.e.clock,original:{x:b.x,y:b.y},depth:b.sprite.depth,tint:b.sprite.tintTopLeft,...extra};b.magneticLocked=true;b.anchorFlying=true;b.obj.body.enable=false;b.sprite.setDepth?.(452);this.s.arena.solidRects=this.s.arena.solidRects.filter(r=>r!==b.values);this.s.arena.sync();this.flights.push(f);return f;}
+ move(f,x,y){FullPortAnchorSweep.prototype.move.call(this,f,x,y);}
+ moveCenter(f,x,y){this.move(f,x-f.b.w/2,y-f.b.h/2);}
+ aim(f,a){const p=this.s.player.body.center,pred=a.profile.prediction;let x=p.x,y=p.y;
+  if(f.index>=2&&(a.profile.strength??0)>=.5&&pred){const horizon=Math.min(1,Math.hypot(p.x-center(f.b).x,p.y-center(f.b).y)/MAGNETIC_TUNING.speed+a.lockMs/1000);x+=clamp(pred.dx,-700,700)*horizon;y+=clamp(pred.dy,-450,450)*horizon;}
+  f.aim={x,y,...unit(x-center(f.b).x,y-center(f.b).y)};
  }
- move(a,dx){
-  const s=this.s,p=s.player.body,pr=rect(p),boss=rect(s.boss.body);
-  if(a.group.some(b=>overlap([b.x+Math.min(0,dx),b.y,b.w+Math.abs(dx),b.h],boss)))return false;
-  let shift=0,rider=false;
-  for(const b of a.group){if(Math.abs(p.bottom-b.y)<4&&p.right>b.x+2&&p.left<b.x+b.w-2){shift=dx;rider=true;break;}
-   if(overlap([b.x+Math.min(0,dx),b.y,b.w+Math.abs(dx),b.h],pr)){const needed=dx>0?b.x+b.w+dx-p.left:b.x+dx-p.right;shift=dx>0?Math.max(shift,needed):Math.min(shift,needed);}
+ update(){const a=this.action;if(!a)return false;
+  if(!this.inCargo()||!this.e.canBossAttack()){this.cancel('region/view changed');return false;}
+  const now=this.e.clock,t=MAGNETIC_TUNING;this.s.boss.body.setVelocity(0,0);this.s.bossTraversal.fx.clear();
+  if(a.stage==='gather'){
+   const progress=clamp((now-a.at)/t.gather,0,1),ease=progress*progress*(3-2*progress);
+   for(const f of a.entries)if(f.b.hp>0)this.moveCenter(f,f.from.x+(f.slot.x-f.from.x)*ease,f.from.y+(f.slot.y-f.from.y)*ease);
+   if(progress<1)return true;a.stage='volley';a.volleyAt=now;this.e.log('magnetic-volley',{castId:a.id});
   }
-  if(shift&&!this.actorShift(s.player,shift,a.group)){
-   // A carrier approaching a roof is stopped without damage. Only side compression is a squeeze.
-   if(!rider&&!a.hit){a.hit=true;this.e.log('magnetic-pinch',{castId:a.id});this.e.hurt('磁轨牵引夹挤',{amount:250,cap:250,castId:a.id});}return false;
+  for(const f of a.entries){if(f.b.hp<=0){this.settle(f);continue;}
+   // Keep locked crates on the same Boss-centred orbit up to their own fire frame.
+   if(['gather','array','lock'].includes(f.phase)){const angle=f.angle+(now-a.volleyAt)*t.orbitSpeed/1000;this.moveCenter(f,a.boss.x+Math.cos(angle)*f.radius,a.boss.y+Math.sin(angle)*f.radius);}
+   if(f.phase==='gather'||f.phase==='array'){
+    f.phase='array';
+    if(now>=a.volleyAt+f.index*a.interval){f.phase='lock';f.lockAt=now;this.aim(f,a);this.emit('magnetic-lock',{castId:a.id,crateId:f.b.id,...center(f.b),dx:f.aim.dx,dy:f.aim.dy,targetX:f.aim.x,targetY:f.aim.y,lockMs:a.lockMs});this.e.log('magnetic-lock',{castId:a.id,crate:f.b.id,index:f.index,lockMs:a.lockMs});}
+   }
+   if(f.phase==='lock'){
+    this.aim(f,a);
+    if(now-f.lockAt>=a.lockMs){f.phase='shot';f.vx=f.aim.dx*t.speed;f.vy=f.aim.dy*t.speed;f.direction={dx:f.aim.dx,dy:f.aim.dy};f.firedAt=now;this.emit('magnetic-fire',{castId:a.id,crateId:f.b.id,...center(f.b),...f.direction,speed:t.speed});this.e.log('magnetic-fired',{castId:a.id,crate:f.b.id,index:f.index,direction:f.direction,speed:t.speed});this.e.sound('destruction_fire_clean');}
+   }
   }
-  for(const b of a.group){b.x+=dx;b.sprite.x=b.x;b.values[0]=b.x;b.obj.setPosition(b.x+b.w/2,b.y+b.h/2);b.obj.body.updateFromGameObject();}s.arena.sync();a.moved+=Math.abs(dx);return true;
+  if(a.stage==='volley'&&a.entries.every(f=>!['gather','array','lock'].includes(f.phase))){a.stage='recover';a.recoverAt=now;}
+  if(a.stage==='recover'&&now-a.recoverAt>=t.recover)this.cancel('complete');return true;
  }
- update(delta=16.667){const a=this.action;if(!a)return false;
-  if(!this.inCargo()||!this.e.canBossAttack()||a.group.some(b=>b.hp<=0||!this.s.arena.allRects.includes(b.values))||!supported(this.s,a.group)){this.cancel('region/view/support changed');return false;}
-  // A newly landed crate was not part of the visible lock. Never silently acquire it
-  // or pull its supporting box away underneath it; release and let normal gravity resume.
-  const liveGroup=cargoStack(this.s,a.group[0]);
-  if(liveGroup.length!==a.group.length||liveGroup.some(b=>!a.group.includes(b))){this.cancel('stack changed');return false;}
-  this.s.boss.body.setVelocity(0,0);this.s.bossTraversal.fx.clear();this.s.bossTraversal.cue?.setText('磁轨牵引 · 实体暴露');this.fx.clear();const base=a.group[0],now=this.e.clock;
-  this.label.setVisible(true).setPosition(base.x+base.w/2,Math.min(...a.group.map(b=>b.y))-35).setText(`磁轨牵引 ${a.direction>0?'→':'←'} · ${a.stage==='warning'?'方向锁定':a.stage==='pull'?'牵引':'收势'}`);
-  for(const b of a.group){this.fx.lineStyle(4,0x73e8ff,.8).strokeRect(b.x,b.y,b.w,b.h);const x=b.x+b.w/2,y=b.y+b.h/2,end=x+a.direction*140;this.fx.lineBetween(x,y,end,y).lineBetween(end,y,end-a.direction*30,y-24).lineBetween(end,y,end-a.direction*30,y+24);}
-  if(a.stage==='warning'&&now-a.at>=MAGNETIC_TUNING.warning){a.stage='pull';this.e.log('magnetic-pull',{castId:a.id});}
-  if(a.stage==='pull'){
-   const requested=a.direction*Math.min(a.distance-a.moved,MAGNETIC_TUNING.speed*Math.min(Math.max(delta,0),50)/1000),dx=magneticTravel(this.s,a.group,requested);
-   if(Math.abs(dx)<.01||!this.move(a,dx)||a.moved>=a.distance-.01){if(this.action!==a)return true;a.stage='recover';a.recoverAt=now;this.e.log('magnetic-stopped',{castId:a.id,moved:a.moved});}
-  }else if(a.stage==='recover'&&now-a.recoverAt>=MAGNETIC_TUNING.recover)this.cancel('complete');return true;
+ magnetize(id){if(this.triggered.has(id))return;this.triggered.add(id);const t=MAGNETIC_TUNING.magnetize,p={...this.s.player.body.center},group=magneticCandidates(this.s,p,t.radius).slice(0,t.maxCrates);
+  this.magnetized={id,until:this.e.clock+t.duration};this.emit('magnetic-magnetize',{castId:id,...p,durationMs:t.duration,crateIds:group.map(b=>b.id)});this.e.log('magnetic-magnetized',{castId:id,crates:group.map(b=>b.id),until:this.magnetized.until});
+  for(const b of group){this.acquire(b,id,'home-windup',{from:{...center(b)}});this.emit('magnetic-home',{castId:id,crateId:b.id,...center(b),windupMs:t.windup});}
  }
- cancel(reason='interrupted'){const a=this.action;if(a){for(const b of a.group)b.magneticLocked=false;this.e.log('magnetic-ended',{castId:a.id,reason,moved:a.moved});this.e.damage?.clearCast(a.id);this.e.nextAttack=Math.max(this.e.nextAttack,this.e.clock+1200);}
-  this.action=null;this.pending=null;this.fx.clear();this.label.setVisible(false);
+ demagnetize(reason){const m=this.magnetized;if(!m)return;this.magnetized=null;this.emit('magnetic-demagnetize',{castId:m.id,reason});this.e.log('magnetic-demagnetized',{castId:m.id,reason});if(reason==='blink')this.e.learning?.recordRailOutcome?.('blink',{castId:m.id});for(const f of this.flights)if(f.id===m.id&&['home','home-windup'].includes(f.phase))this.drop(f);this.clearBudget(m.id);}
+ reflect(f){const p=center(f.b),boss=this.s.boss.body.center,dir=unit(boss.x-p.x,boss.y-p.y);f.phase='reflect';f.vx=dir.dx*MAGNETIC_TUNING.reflectSpeed;f.vy=dir.dy*MAGNETIC_TUNING.reflectSpeed;f.direction=dir;this.e.parrySuccess({phantom:true});this.e.learning?.recordRailOutcome?.('reflect',{castId:f.id,crateId:f.b.id});this.emit('magnetic-reflect',{castId:f.id,crateId:f.b.id,...p,...dir});this.e.log('magnetic-reflected',{castId:f.id,crate:f.b.id});}
+ hitBoss(f){const p=center(f.b);if(this.e.environmentHit('磁轨牵引货箱',{castId:f.id,crateId:f.b.id,reflected:f.phase==='reflect'}))this.e.learning?.recordWeaponHit?.('磁轨牵引货箱',{castId:f.id,crateId:f.b.id});this.emit('magnetic-reflect-hit',{castId:f.id,crateId:f.b.id,...p,explosive:false});this.e.log('magnetic-boss-hit',{castId:f.id,crate:f.b.id});this.drop(f);}
+ hitPlayer(f){const e=this.e,p=this.s.player.body,guarding=e.clock>=e.parryStart+50&&e.clock<=e.parryUntil;if(guarding){this.reflect(f);return;}
+  const home=f.phase==='home',immune=home&&e.clock<this.homeImmuneUntil;
+  const amount=immune?0:e.hurt(home?'磁化追踪货箱':'磁轨齐射',{amount:home?MAGNETIC_TUNING.magnetize.damage:MAGNETIC_TUNING.damage,castId:f.id,cap:MAGNETIC_TUNING.cap});
+  this.emit('magnetic-hit',{castId:f.id,crateId:f.b.id,...center(f.b),target:'player',explosive:false});this.e.log('magnetic-player-hit',{castId:f.id,crate:f.b.id,home,amount,immune});
+  if(amount>0&&!e.result){if(home)this.homeImmuneUntil=e.clock+MAGNETIC_TUNING.magnetize.hitImmunity;else{this.e.learning?.recordRailOutcome?.('hit',{castId:f.id,crateId:f.b.id});this.magnetize(f.id);}const direction=Math.sign(f.vx||p.center.x-center(f.b).x)||1;this.recoil={direction,until:e.clock+160};p.setVelocityX(direction*380);p.setVelocityY(-160);}
+  if(this.flights.includes(f))this.drop(f);
+ }
+ liftToClear(f){const b=f.b;b.x=clamp(b.x,160,32448-b.w);for(let i=0;i<256;i++){const overlapsNow=this.s.arena.allRects.filter(r=>r!==b.values&&overlaps([b.x,b.y,b.w,b.h],r));if(!overlapsNow.length)break;b.y=Math.min(...overlapsNow.map(r=>r[1]-b.h-.02));}this.move(f,b.x,b.y);}
+ drop(f){if(!this.flights.includes(f))return;f.phase='drop';f.vx=0;f.vy=0;this.liftToClear(f);}
+ settle(f){const b=f.b;
+  // A harmless falling crate must not materialize a wall around the exposed Boss.
+  if(b.hp>0&&overlaps(b.values,rect(this.s.boss.body)))return false;
+  if(!FullPortAnchorSweep.prototype.settle.call(this,f))return false;f.phase='settled';b.magneticLocked=false;b.sprite.setDepth?.(f.depth??-12);if(f.tint!==undefined)b.sprite.setTint?.(f.tint);this.e.log('magnetic-landed',{castId:f.id,crate:b.id,x:b.x,y:b.y});return true;}
+ clearBudget(id){if(this.action?.id!==id&&this.magnetized?.id!==id&&!this.flights.some(f=>f.id===id)){this.e.damage?.clearCast(id);this.triggered.delete(id);}}
+ hasDangerousFlights(){return this.flights.some(f=>['shot','home','home-windup','reflect'].includes(f.phase));}
+ // magnetic-end ends Boss casting, not released crates. VFX follows this live view
+ // through complete/cancel until each crate falls/settles; shutdown owns full cleanup.
+ presentationState(){return {castId:this.action?.id??null,stage:this.action?.stage??null,magnetized:this.magnetized?{castId:this.magnetized.id,until:this.magnetized.until}:null,crates:this.flights.map(f=>({castId:f.id,crateId:f.b.id,mode:f.phase,...center(f.b),vx:f.vx,vy:f.vy,targetX:f.phase==='lock'?f.aim?.x:null,targetY:f.phase==='lock'?f.aim?.y:null,lockAt:f.lockAt,lockMs:this.action?.id===f.id?this.action.lockMs:null}))};}
+ fall(f,dt){const b=f.b;f.vy=Math.min(1000,f.vy+900*dt);const dy=f.vy*dt;let first=1,obstacle=null;
+  for(const r of this.s.arena.allRects){if(r===b.values)continue;const hit=anchorSweepFraction(b.values,0,dy,r);if(hit!==null&&hit<first){first=hit;obstacle=r;}}
+  this.move(f,b.x,b.y+dy*Math.max(0,first-.0001));
+  if(obstacle||b.y+b.h>=8120){if(obstacle)this.move(f,b.x,obstacle[1]-b.h);else this.move(f,b.x,8120-b.h);if(!this.settle(f)){FullPortAnchorSweep.prototype.separatePlayer.call(this,f,0,0);if(!this.settle(f)){const bodies=[this.s.player.body,this.s.boss.body].filter(body=>overlaps(b.values,rect(body)));this.move(f,b.x,Math.min(b.y,...bodies.map(body=>body.top-b.h-.02)));f.vy=0;}}}
+ }
+ tick(delta=16.667){const e=this.e,now=e.clock,t=MAGNETIC_TUNING;
+  if(this.magnetized){if(this.s.playerController.blinkAbility.isBlinking)this.demagnetize('blink');else if(now>=this.magnetized.until)this.demagnetize('timeout');}
+  if(this.recoil&&now<this.recoil.until&&!this.s.inspection&&!e.result)this.s.player.body.setVelocityX(this.recoil.direction*380);else this.recoil=null;
+  for(const f of [...this.flights]){if(!this.flights.includes(f))continue;const b=f.b;if(b.hp<=0){this.settle(f);continue;}
+   if(f.phase==='return'){const progress=clamp((now-f.returnAt)/400,0,1);this.move(f,f.returnFrom.x+(f.original.x-f.returnFrom.x)*progress,f.returnFrom.y+(f.original.y-f.returnFrom.y)*progress);if(progress>=1)this.drop(f);continue;}
+   if(f.phase==='home-windup'){this.moveCenter(f,f.from.x+Math.sin((now-f.at)*.09)*3,f.from.y);if(now-f.at<t.magnetize.windup)continue;f.phase='home';const d=unit(this.s.player.body.center.x-center(b).x,this.s.player.body.center.y-center(b).y);f.vx=d.dx*80;f.vy=d.dy*80;}
+   if(!['shot','home','reflect','drop'].includes(f.phase))continue;
+   let remaining=Math.min(100,Math.max(0,delta))/1000;
+   while(remaining>0&&this.flights.includes(f)){const dt=Math.min(remaining,1/120);remaining-=dt;if(f.phase==='drop'){this.fall(f,dt);continue;}
+    if(f.phase==='home'){const p=this.s.player.body.center,current=Math.atan2(f.vy,f.vx),target=Math.atan2(p.y-center(b).y,p.x-center(b).x),difference=Math.atan2(Math.sin(target-current),Math.cos(target-current)),angle=current+clamp(difference,-1.8*dt,1.8*dt),speed=Math.min(t.magnetize.speed,Math.hypot(f.vx,f.vy)+1800*dt);f.vx=Math.cos(angle)*speed;f.vy=Math.sin(angle)*speed;}
+    const speed=Math.hypot(f.vx,f.vy),rangeLeft=Math.max(0,t.maxRange-f.travel),distance=Math.min(speed*dt,rangeLeft),dx=speed?f.vx/speed*distance:0,dy=speed?f.vy/speed*distance:0;
+    const ph=f.phase==='reflect'||this.s.playerController.blinkAbility.isBlinking?null:anchorSweepFraction(b.values,dx,dy,rect(this.s.player.body));
+    const bh=['reflect','home'].includes(f.phase)?anchorSweepFraction(b.values,dx,dy,rect(this.s.boss.body)):null;
+    const first=Math.min(1,ph??Infinity,bh??Infinity);this.move(f,b.x+dx*first,b.y+dy*first);f.travel+=distance*first;
+    if(bh!==null&&bh<=first){this.hitBoss(f);continue;}if(ph!==null&&ph<=first){this.hitPlayer(f);continue;}
+    if(f.travel>=t.maxRange-.001){this.emit('magnetic-hit',{castId:f.id,crateId:f.b.id,...center(b),target:'range-end',explosive:false});this.drop(f);}
+   }
+  }
+ }
+ cancel(reason='interrupted'){const a=this.action;this.action=null;this.pending=null;
+  if(a){for(const f of a.entries)if(this.flights.includes(f)&&['gather','array','lock'].includes(f.phase)){f.phase='return';f.returnAt=this.e.clock;f.returnFrom={x:f.b.x,y:f.b.y};}const terminal=reason==='complete'?'complete':this.e.clock<this.e.stunUntil||reason==='environment hit'?'stunned':'cancel';this.emit('magnetic-end',{castId:a.id,reason:terminal});this.e.log('magnetic-ended',{castId:a.id,reason:terminal,detail:reason});this.e.nextAttack=Math.max(this.e.nextAttack,this.e.clock+1200);this.clearBudget(a.id);}
+  if(reason==='shutdown'){for(const f of this.flights){f.b.magneticLocked=false;f.b.anchorFlying=false;}this.flights=[];this.magnetized=null;this.triggered.clear();this.recoil=null;return;}
+  if(['inspection','end','encounter ended'].includes(reason)){if(this.magnetized)this.demagnetize('timeout');this.recoil=null;for(const f of this.flights)this.drop(f);for(let i=0;i<180&&this.flights.length;i++)this.tick(50);}
  }
 }

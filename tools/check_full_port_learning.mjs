@@ -119,3 +119,11 @@ check('walls and offscreen movement hide new evidence but retain learned samples
   assert.equal(f.learning.events, before + 1);
 });
 console.log(`PASS FullPortLearning ${count} scenarios`);
+check('anchor guard break records failed parry once as explicit evidence, including lethal hit',()=>{
+ const f=fixture();f.e.result='defeat';
+ assert(f.learning.failedParry('anchorSweep',{castId:'anchor-1',reason:'guard-break'}));
+ assert.equal(f.learning.memory.entries.get('parry-failure:anchorSweep').count,1);
+ assert.equal(f.logs.filter(x=>x.kind==='learning-parry-failure').length,1);
+ f.scene.inspection=true;assert.equal(f.learning.failedParry('anchorSweep'),false);
+ assert.equal(f.learning.memory.entries.get('parry-failure:anchorSweep').count,1);
+});

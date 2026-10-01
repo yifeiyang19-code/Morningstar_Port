@@ -8,7 +8,7 @@ function check(name, test) {
     catch (error) { console.error(`FAIL ${name}`); throw error; }
 }
 const body = (x,y,w=34,h=70) => ({x,y,left:x,top:y,right:x+w,bottom:y+h});
-const scene = (rects=[],stairs=[],bDone=false) => ({arena:{allRects:rects},layout:{stairs},facilities:{bDone}});
+const scene = (rects=[],stairs=[],bDone=false) => ({arena:{allRects:rects},layout:{stairs},facilities:{bDone,returnUnlocked:bDone}});
 
 check('locked horizontal ray hits initial position and misses after player leaves line', () => {
     const ray = Object.freeze({x:0,y:100,dx:1,dy:0,range:1000});
@@ -52,11 +52,14 @@ check('surface identity does not attach a stale field to a replacement crate', (
     const old=[100,200,300,100],s=scene([[...old]]);
     assert.equal(surfaceSpan(s,{rect:old,offset:150}),null);
 });
-check('ramp height interpolates in either orientation, unlocked only by B', () => {
+check('ramp height interpolates in either orientation, unlocked only by an opened B route', () => {
     const ramp={x1:100,y1:500,x2:500,y2:100,requiresB:true};
     const s=scene([], [ramp]);
     assert.equal(surfaceBelow(s,200,0),null);
     s.facilities.bDone=true;
+    assert.equal(surfaceBelow(s,200,0),null,'B completed during berserk must not create a new route');
+    assert.equal(surfaceSpan(s,{ramp,x:200}),null,'B-powered turret is independent from route availability');
+    s.facilities.returnUnlocked=true;
     assert.equal(surfaceBelow(s,200,0).y,400);
     const field={ramp,x:200};
     assert.equal(surfaceSpan(s,field).y(300),300);
@@ -64,6 +67,7 @@ check('ramp height interpolates in either orientation, unlocked only by B', () =
     const sr=scene([], [reverse]);
     assert.equal(surfaceBelow(sr,200,0).y,400);
     s.facilities.bDone=false;
+    s.facilities.returnUnlocked=false;
     assert.equal(surfaceSpan(s,field),null);
 });
 check('nearest ramp blocks floor below; removed ramp stops field', () => {
@@ -99,7 +103,7 @@ function harness() {
 check('actual tick applies all 24 DOT ticks under jitter and clears finished cast', () => {
     const {skills,rect,damage,hits,e}=harness();
     damage.take({amount:150,castId:'electric',cap:450},0);
-    skills.fields.push({rect,id:'electric',offset:100,until:6000,nextTick:250,sprites:[]});
+    skills.fields.push({rect,id:'electric',offset:100,startedAt:0,until:6000,nextTick:250,sprites:[]});
     let at=0,index=0;
     const jitter=[16,33,27,50,19];
     while(at<6020){at+=jitter[index++%jitter.length];e.clock=at;skills.tick();}
@@ -110,7 +114,7 @@ check('actual tick applies all 24 DOT ticks under jitter and clears finished cas
 });
 check('actual tick skips Dash and Blink immunity without deferred damage', () => {
     const {skills,rect,damage,hits,e,s}=harness();
-    skills.fields.push({rect,id:'electric',offset:100,until:1000,nextTick:250,sprites:[]});
+    skills.fields.push({rect,id:'electric',offset:100,startedAt:0,until:1000,nextTick:250,sprites:[]});
     s.playerController.directionalDash.isDashing=true;e.clock=250;skills.tick();
     s.playerController.directionalDash.isDashing=false;s.playerController.blinkAbility.isBlinking=true;e.clock=500;skills.tick();
     s.playerController.blinkAbility.isBlinking=false;e.clock=750;skills.tick();
@@ -120,7 +124,7 @@ check('actual tick skips Dash and Blink immunity without deferred damage', () =>
 });
 check('actual tick never damages after support removal', () => {
     const {skills,rect,hits,e,s}=harness();
-    skills.fields.push({rect,id:'electric',offset:100,until:6000,nextTick:250,sprites:[]});
+    skills.fields.push({rect,id:'electric',offset:100,startedAt:0,until:6000,nextTick:250,sprites:[]});
     s.arena.allRects=[];e.clock=250;skills.tick();
     assert.equal(hits.length,0);
     assert.equal(skills.fields.length,0);

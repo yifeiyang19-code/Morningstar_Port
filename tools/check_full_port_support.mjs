@@ -1,3 +1,4 @@
+import { pressureFixture } from './pressure-fixture.mjs';
 import assert from 'node:assert/strict';
 import FullPortSupport,{firstSolid,safeRise,radarAngle,SUPPORT_TUNING} from '../src/Systems/full-port/FullPortSupport.js';
 import FullPortDamage from '../src/Systems/full-port/FullPortDamage.js';
@@ -41,7 +42,7 @@ check('lethal bomb and bullet callbacks clear synchronously without resurrecting
 });
 check('released bombs or bullets retain the exclusive direct-attack slot after cancellation',()=>{
  for(const pending of ['bombs','bullets']){
-  const pressure={support:{action:null,bombs:[],bullets:[]},get skills(){assert.fail('Another skill must not be considered while released support ordnance remains');}};
+  const pressure=pressureFixture({support:{action:null,bombs:[],bullets:[]},get skills(){assert.fail('Another skill must not be considered while released support ordnance remains');}});
   pressure.support[pending].push({});assert.equal(FullPortPressure.prototype.update.call(pressure,16),true);
  }
 });

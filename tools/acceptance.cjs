@@ -103,8 +103,14 @@ window.__acceptance = {
   for(const [id,x,y] of [['A',1950,7808],['B',10624,7040]])await step(`fixture-dial-${id}`,async()=>{
    // Explicit fixture placement only; never counted as map traversal.
    await page.evaluate(({x,y})=>{const s=window.__acceptance.scene();s.place(s.player,x,y);},{x,y});await frames(5);await tap('e');
-   for(let index=0;index<6;index++){
+   for(let index=0;index<3;index++){
     await wait(index=>{const q=window.__acceptance.read().qte;return q&&q.index===index&&q.cycle>=.43&&q.cycle<=.52;},index,6000);
+    if(index===1){
+     const wrong=(await read()).qte.key==='A'?'d':'a';await tap(wrong);assert.equal((await read()).qte.index,1,'Failed attempt preserves first success');
+     await tap('e');assert.equal((await read()).qte,null);await page.keyboard.down('d');await frames(12);await page.keyboard.up('d');
+     await page.keyboard.down('a');await frames(12);await page.keyboard.up('a');await tap('e');assert.equal((await read()).qte.index,1,'E exit and real movement preserve success');
+     await wait(()=>{const q=window.__acceptance.read().qte;return q&&q.cycle>=.43&&q.cycle<=.52;},null,6000);
+    }
     const key=(await read()).qte.key.toLowerCase();await tap(key);
    }
    await wait(id=>window.__acceptance.read()[id.toLowerCase()]===true,id);
@@ -149,4 +155,3 @@ window.__acceptance = {
   report.finished=new Date().toISOString();write();console.log('Evidence: '+out);
  }
 })();
-

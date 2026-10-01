@@ -1,9 +1,15 @@
+import MagneticEffects from '../Systems/vfx/MagneticEffects.js';
+import MagneticPresentation from '../Systems/vfx/MagneticPresentation.js';
+import AnchorPresentation from '../Systems/vfx/AnchorPresentation.js';
+import AnchorSkillEffects from '../Systems/vfx/AnchorSkillEffects.js';
+import MissileTargetWindow from '../Systems/vfx/MissileTargetWindow.js';
 import FullPortArena from '../Systems/full-port/FullPortArena.js';
 import FullPortArt from '../Systems/full-port/FullPortArt.js';
 import CargoCraneC2Art from '../Systems/full-port/CargoCraneC2Art.js';
 import FullPortEncounter from '../Systems/full-port/FullPortEncounter.js';
 import FullPortPursuit from '../Systems/full-port/FullPortPursuit.js';
 import FullPortFacilities from '../Systems/full-port/FullPortFacilities.js';
+import FullPortPlayerTurret from '../Systems/full-port/FullPortPlayerTurret.js';
 import captureFullPort from '../Systems/full-port/FullPortCapture.js';
 import RampTraversal from '../Systems/full-port/RampTraversal.js';
 import FullPortWalkReview from '../Systems/full-port/FullPortWalkReview.js';
@@ -13,10 +19,21 @@ import BossScene from './BossScene.js';
 import {COMBAT_ZOOM,centeredCombatView,bossInsideCombatView} from '../Systems/CombatView.js';
 import {REGIONS,WORLD} from '../Systems/full-port/FullPortLayout.js';
 import {portScreenLayout} from '../Systems/ScreenLayout.js';
+import AnchorGuardBreakVfx from '../Systems/vfx/AnchorGuardBreakVfx.js';
+import AnchorWarningPresentation from '../Systems/vfx/AnchorWarningPresentation.js';
+import ScavengerPresentation from '../Systems/vfx/ScavengerPresentation.js';
 
 export default class FullPortScene extends Phaser.Scene {
  constructor(){super('FullPortScene');}
  preload(){
+   MagneticEffects.preload(this);
+   MissileTargetWindow.preload(this);
+   AnchorGuardBreakVfx.preload(this);
+   AnchorWarningPresentation.preload(this);
+   AnchorPresentation.preload(this);
+   AnchorSkillEffects.preload(this);
+   ScavengerPresentation.preload(this);
+   FullPortPlayerTurret.preload(this);
    FullPortArt.preload(this);
    this.load.spritesheet('fullport_steam','assets/images/rework/full-port/steam-smoke.png',{frameWidth:48,frameHeight:48});
    this.load.image('fullport_steam_nozzle','assets/images/rework/full-port/steam-nozzle.png');
@@ -28,10 +45,14 @@ export default class FullPortScene extends Phaser.Scene {
    this.ready=false;this.gameOver=false;this.controlsLocked=false;this.overviewOpen=false;this.inspection=true;this.facilities=null;this.stableMovementBody=true;this.playerLiftInvulnerable=false;this.tweens.resumeAll();this.physics.world.gravity.y=900;
    this.arena=new FullPortArena(this).build();this.layout=this.arena.data;
    this.playerController=new PlayerController(this);this.player=this.playerController.create();this.playerController.blessingTreeAbility.destroy();this.playerController.blessingTreeAbility=null;
-   BossScene.prototype.createBoss.call(this);this.boss.clearTint();this.bossMetadata=this.boss.getData('spriteMetadata');this.bossMetadata.options.applyHitbox=false;this.bossMetadata.options.applyRegistration=false;
+   BossScene.prototype.createBoss.call(this);this.boss.setScale(25/6).clearTint();this.bossMetadata=this.boss.getData('spriteMetadata');this.bossMetadata.options.applyHitbox=false;this.bossMetadata.options.applyRegistration=false;
    this.place(this.player,2150,6272);this.place(this.boss,3900,this.layout.cargoMass.front.find(b=>3900>=b.x&&3900<=b.x+b.w&&b.bearing==='G').y);
    this.physics.add.collider(this.player,this.solidBodies);this.physics.add.collider(this.player,this.platformBodies,null,this.arena.processOneWayPlatform,this.arena);
    this.bossTraversal=new FullPortPursuit(this);this.encounter=new FullPortEncounter(this);
+   this.anchorGuardBreakVfx=new AnchorGuardBreakVfx(this);
+   this.anchorWarningPresentation=new AnchorWarningPresentation(this);
+   this.magneticPresentation=new MagneticPresentation(this,new MagneticEffects(this));
+   this.anchorPresentation=new AnchorPresentation(this,new AnchorSkillEffects(this));
    this.art=new FullPortArt(this,this.layout);this.player.setDepth(20);this.crateSprites=[];this.createCrates();this.facilities=new FullPortFacilities(this);
    this.ramps=new RampTraversal(this);
    if(this.art.reviewGrey)for(const o of this.children.list)if(o.type==='Text'||o.texture?.key?.startsWith('port-part-')||o.texture?.key?.startsWith('lift-'))o.setVisible(false);
@@ -39,9 +60,10 @@ export default class FullPortScene extends Phaser.Scene {
    this.cameras.main.removeBounds().setZoom(COMBAT_ZOOM).startFollow(this.player.body.center,false,1,1);this.cameras.main.shake=()=>this.cameras.main;
    this.art.makeOverview(true);this.createOverview();this.createPanel();
    this.walkReview=new FullPortWalkReview(this);
+   this.scavengerPresentation=new ScavengerPresentation(this);
    this.input.keyboard.on('keydown-M',()=>this.toggleOverview());this.input.keyboard.on('keydown-R',()=>{if(!this.exporting)this.scene.restart();});
    this.input.keyboard.on('keydown-ESC',()=>{if(!this.exporting)this.overviewOpen?this.toggleOverview():this.scene.start('MenuScene');});
-   const uiRoots=[this.hud,this.overview,this.miniMap,this.miniMarker,this.encounter.banner];this.uiCamera=this.cameras.add(0,0,this.scale.width,this.scale.height);this.cameras.main.ignore(uiRoots);const seen=new WeakSet();
+   const uiRoots=[this.hud,this.overview,this.miniMap,this.miniMarker,this.encounter.banner,this.encounter.energyView.root];this.uiCamera=this.cameras.add(0,0,this.scale.width,this.scale.height);this.cameras.main.ignore(uiRoots);const seen=new WeakSet();
    this.routeCameras=()=>{for(const o of this.children.list){if(seen.has(o))continue;seen.add(o);if(!uiRoots.includes(o))this.uiCamera.ignore(o);}};this.routeCameras();this.events.on('postupdate',this.routeCameras);
    this.events.once('shutdown',()=>{this.panel?.remove();this.events.off('postupdate',this.routeCameras);});
    this.ready=true;this.art.update(0);this.gotoRegion(new URLSearchParams(location.search).get('area')||'west');
@@ -72,7 +94,7 @@ export default class FullPortScene extends Phaser.Scene {
    this.miniMap=this.add.image(mini.x,mini.y,this.art.overviewTexture).setOrigin(0).setDisplaySize(mini.width,mini.height).setScrollFactor(0).setDepth(8100).setAlpha(.85);
    this.miniMarker=this.add.graphics().setScrollFactor(0).setDepth(8101);
  }
- toggleOverview(){if(this.exporting)return;this.overviewOpen=!this.overviewOpen;this.overview.visible=this.overviewOpen;this.miniMap.visible=this.miniMarker.visible=!this.overviewOpen;if(this.overviewOpen){this.physics.world.pause();this.tweens.pauseAll();const p=this.player.body.center,m=this.screenLayout.overview;this.overviewMarker.setPosition(m.x+p.x/WORLD.width*m.width,m.y+p.y/WORLD.height*m.height);}else{this.physics.world.resume();this.tweens.resumeAll();}}
+ toggleOverview(){if(this.exporting)return;this.overviewOpen=!this.overviewOpen;this.overview.visible=this.overviewOpen;this.miniMap.visible=this.miniMarker.visible=!this.overviewOpen;if(this.overviewOpen){this.physics.world.pause();this.tweens.pauseAll();this.boss.anims.pause();const p=this.player.body.center,m=this.screenLayout.overview;this.overviewMarker.setPosition(m.x+p.x/WORLD.width*m.width,m.y+p.y/WORLD.height*m.height);}else{this.physics.world.resume();this.tweens.resumeAll();this.boss.anims.resume();}}
  gotoRegion(id){const r=REGIONS.find(r=>r.id===id)||REGIONS[0];if(!this.inspection)return;if(this.overviewOpen)this.toggleOverview();this.clearHeldKeys();this.playerController.directionalDash.interrupt();this.playerController.blinkAbility.interrupt();this.playerController.movement.stopClimbing?.(true);this.player.body.allowGravity=true;this.onStair=false;this.place(this.player,...r.entry);this.art.nextChunks=0;this.currentArea=r.name;}
  clearHeldKeys(){for(const key of ['A','D','W','S','E']){const k=this.input.keyboard.addKey(key);k.isDown=false;k.isUp=true;}this.panel?.querySelectorAll('[aria-pressed]').forEach(b=>{b.setAttribute('aria-pressed','false');b.textContent=b.textContent.replace(/^停止/,'');});if(this.facilities)this.facilities.qte=null;this.controlsLocked=false;}
  createPanel(){
@@ -110,7 +132,7 @@ export default class FullPortScene extends Phaser.Scene {
  update(time,delta){
    if(!this.ready||this.overviewOpen||this.exporting)return;this.walkReview?.update();this.playerController.update(time,delta);this.encounter.update(delta);this.facilities?.update(delta);this.art.update(time);
    const p=this.player.body,region=REGIONS.find(r=>p.center.x>=r.bounds[0]&&p.center.x<=r.bounds[0]+r.bounds[2]&&p.center.y>=r.bounds[1]&&p.center.y<=r.bounds[1]+r.bounds[3]);
-   this.hud.setText([`MORNINGSTAR PORT · ${region?.name||'港口'} · ${this.inspection?'巡览 / Boss 待机':'战斗'}`,`生命 ${Math.ceil(this.encounter.hp)}/${this.encounter.maxHp} · Boss ${Math.ceil(this.encounter.bossHp)}/120`,'A/D 移动 · 空格二段跳 · 双击方向 Dash · Q 闪现','A/D 自然上下坡 · S 下穿 · E 互动 · F 格挡 · M 全图 · R 重试',this.encounter.clock<this.encounter.messageUntil?this.encounter.message:this.facilities?.prompt||'']);
+   this.hud.setText([`MORNINGSTAR PORT · ${region?.name||'港口'} · ${this.inspection?'巡览 / Boss 待机':'战斗'}`,`生命 ${Math.ceil(this.encounter.hp)}/${this.encounter.maxHp}`,'A/D 移动 · 空格二段跳 · 双击方向 Dash · Q 闪现','A/D 自然上下坡 · S 下穿 · E 互动 · F 格挡 · M 全图 · R 重试',this.encounter.clock<this.encounter.messageUntil?this.encounter.message:this.facilities?.prompt||'']);
    this.panel.querySelector('output').textContent=`玩家 ${Math.round(p.center.x)}, ${Math.round(p.bottom)} · ${this.currentArea||region?.name||''} · 货箱 ${this.crateSprites.filter(b=>b.hp>0).length} · 风机 ${this.art.fans.length}\n${this.facilities?.status||'新版全图结构 / 设施接入中'}`;
    const m=this.screenLayout.mini,k=m.width/WORLD.width,v=centeredCombatView(p.center.x,p.center.y,this.scale.width,this.scale.height,this.cameras.main.zoom);
    const x=Math.max(0,v.x),y=Math.max(0,v.y),right=Math.min(WORLD.width,v.x+v.width),bottom=Math.min(WORLD.height,v.y+v.height);

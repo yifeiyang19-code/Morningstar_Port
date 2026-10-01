@@ -1,3 +1,4 @@
+import { pressureFixture } from './pressure-fixture.mjs';
 import assert from 'node:assert/strict';
 import FullPortShaftJet,{SHAFT_JET_TUNING as T} from '../src/Systems/full-port/FullPortShaftJet.js';
 import FullPortDamage from '../src/Systems/full-port/FullPortDamage.js';
@@ -12,7 +13,7 @@ function setup(){const logs=[],lifts=[],shutdown={};const s={player:{body:body()
  const owner={e,scene:s,skills:{action:null,beams:[]}},skill=new FullPortShaftJet(owner);return {s,e,owner,skill,logs,shutdown};}
 const fire=q=>{q.e.clock+=T.warning;q.skill.update();};
 check('normal pressure selector starts eligible regional jet',()=>{
- let starts=0;const p={support:{action:null,bombs:[],bullets:[]},prediction:{action:null,projectile:null},magnetic:{action:null,choose:()=>false},shaftJet:{action:null,choose:()=>true,start(){starts++;return true;},update:()=>true},barrier:{action:null,barrier:null},skills:{action:null,fields:[]},action:null,arsenal:{action:null},e:{clock:10,nextAttack:0,stunUntil:0,action:null}};
+ let starts=0;const p=pressureFixture({support:{action:null,bombs:[],bullets:[]},prediction:{action:null,projectile:null},magnetic:{action:null,choose:()=>false},shaftJet:{action:null,choose:()=>true,start(){starts++;return true;},update:()=>true},barrier:{action:null,barrier:null},skills:{action:null,fields:[]},action:null,arsenal:{action:null},e:{clock:10,nextAttack:0,stunUntil:0,action:null}});
  assert.equal(FullPortPressure.prototype.update.call(p,16),true);assert.equal(starts,1);
 });
 check('piercing also refuses selection and direct start while jet exists',()=>{

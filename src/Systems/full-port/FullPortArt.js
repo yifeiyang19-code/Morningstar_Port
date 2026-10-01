@@ -122,7 +122,7 @@ export default class FullPortArt {
  render(c,view,layer){
    c.save();if(!this.overviewRendering){this.cargoSlice?.exclude(c,view);this.cargoUpper?.exclude(c,view);this.cargoEast?.exclude(c,view);this.cargoEastGap?.exclude(c,view);}
    if(layer==='back')for(const w of this.d.walls)this.wall(c,w,view);
-   for(const o of this.d.art)if((!o.requiresB||this.s.facilities?.bDone)&&(layer==='back'?o.layer<=8:o.layer>8)){
+   for(const o of this.d.art)if((!o.requiresB||this.s.facilities?.returnUnlocked)&&(layer==='back'?o.layer<=8:o.layer>8)){
      c.save();if(this.cargoC3?.replaces(o))this.cargoC3.exclude(c,view);this.object(c,o,view);c.restore();
    }
    c.restore();

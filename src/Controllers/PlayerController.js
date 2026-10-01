@@ -199,7 +199,7 @@ export default class PlayerController {
     this.blessingTreeAbility?.update();
     this.updateRootScars();
 
-    if (scene.controlsLocked || scene.gameOver) return;
+    if (scene.controlsLocked || scene.gameOver || scene.encounter?.clock < (scene.encounter?.guardBreakUntil || 0)) return;
 
     if (
       this.directionalDash?.isDashing ||

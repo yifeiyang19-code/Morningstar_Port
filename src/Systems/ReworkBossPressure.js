@@ -70,7 +70,7 @@ export default class ReworkBossPressure {
           else {e.hurt('Rush');e.log('rush-contact');}
           if(e.result)return true;
         }
-        const remaining=a.distance-Math.abs(b.center.x-a.startX),step=Math.min(720*dt,Math.max(0,remaining));
+        const remaining=a.distance-Math.abs(b.center.x-a.startX),step=Math.min((this.rushSpeed??720)*dt,Math.max(0,remaining));
         const next={x:b.center.x+a.dir*step,y:b.center.y};
         const support=!a.grounded||s.arena.allRects.some(([x,y,w])=>next.x>=x&&next.x<=x+w&&y-b.bottom>=-2&&y-b.bottom<=40);
         if(remaining<3||!support||!s.bossTraversal.planner.clearSegment(b.center,next)||e.clock-a.rushAt>850){

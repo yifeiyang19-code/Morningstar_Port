@@ -1,0 +1,13 @@
+{
+  "date": "2026-09-29",
+  "status": "user-approved",
+  "scope": "K2/K4/K5长链关键姿势；链长288画布像素、12物理段；K4锚位于身后近地，K5前脚踏出",
+  "sha256": {
+    "K2.png": "1b621f8df7b7df4d55e6fa1308b00dd1799b67702d12ab1a57ff00357bb4fdd5",
+    "K4.png": "9ec2eddc2e1ec82dbb550fe770351b0bb6f9ee47b9028f277e1fb9dc69d95b8d",
+    "K5.png": "ea17a24515eb4bd65c0148a1b35c0bb19304447522163d70d90ff3cb2f90a559",
+    "keyposes.png": "33693d02f6bd742e7d2e9116470e498ffe8ac697015bc289c18c3105915082b9",
+    "chain-segment-directions.png": "bc06b5a110898fb45add8bd34742c26d4cbe76a522a5a387fbbc21d759513290",
+    "source/poses.json": "1e659dbded8020967c6c54003d7fa65606fcdaa05fdda742b1637d2c4a58db0c"
+  }
+}
