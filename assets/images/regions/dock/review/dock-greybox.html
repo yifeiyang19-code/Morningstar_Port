@@ -11,13 +11,13 @@
     #dock-greybox-review .dock-swatch.heat { background:var(--viz-series-2); }
     #dock-greybox-review .dock-swatch.repair { background:var(--viz-series-3); }
   </style>
-  <div class="viz-row"><strong>码头灰盒 · 保留残段，修复扩宽</strong><span class="text-small">主机区范围已通过；残段尺寸待确认</span></div>
+  <div class="viz-row"><strong>码头灰盒 · 分散断缝与断梯</strong><span class="text-small">主机区范围已通过；断缝位置待确认</span></div>
   <div class="viz-controls" aria-label="修复阶段">
     <button class="btn" type="button" data-stage="0" aria-pressed="true">初始残段</button>
-    <button class="btn" type="button" data-stage="1" aria-pressed="false">A 中层落脚点扩大</button>
-    <button class="btn" type="button" data-stage="2" aria-pressed="false">B 甲板落脚点扩大</button>
+    <button class="btn" type="button" data-stage="1" aria-pressed="false">A 中层 / 下梯加固</button>
+    <button class="btn" type="button" data-stage="2" aria-pressed="false">B 甲板 / 上梯加固</button>
   </div>
-  <svg class="dock-map" role="img" aria-label="中层三节与甲板四节初始落脚点、既有上行楼梯、修复后的扩宽边缘及右机舱"></svg>
+  <svg class="dock-map" role="img" aria-label="中层六节与甲板六节错开的残段，三处各有两条独立断缝的楼梯，修复后的扩宽边缘及右机舱"></svg>
   <div class="dock-key text-small">
     <span>实线：初始残段 / 楼梯 / 隔墙</span><span>虚线：计划拓宽边缘</span>
     <span><i class="dock-swatch"></i>已扩大的落脚点</span>
@@ -28,15 +28,16 @@
   <table class="table table-sm" aria-label="出入口、修复激活与两阶段施工位置">
     <thead><tr><th>标记 / 用途</th><th>位置与范围（世界单位）</th><th>操作 / 通行</th></tr></thead>
     <tbody>
-      <tr><td>C1 · 固定冷舱口</td><td>甲板口 x13580–14640，y5408；中层坡头净空 x14500–14680，y5888；下梯 (15220,6432) → (14500,5888)，水平转接至 x14300，上梯至 (13580,5408)</td><td>甲板 ↔ 中层 ↔ 下层；两段均向左上，之间留200宽水平转接，上行 A、下行 D。坡头净空不参与 A / B 修复，两阶段均保留退路。</td></tr>
-      <tr><td>C2 · 分段断口</td><td>甲板初始四节残段位于 x14640–17000，中层三节位于 x14920–16320；具体范围见 A / B</td><td>初始已有落脚点，可跳越断缝；上层断缝可下落进入冷舱。修复缩小断缝、扩大落脚面；返程 C1 / C3 均从初始可用。</td></tr>
-      <tr><td>C3 · 既有楼梯上口</td><td>甲板净空 x15900–16120，y5408；既有楼梯 (15420,5888) → (16120,5408)</td><td>楼梯、坡脚与坡头从初始保留，中层 ↔ 上甲板双向通行；A / B 均不生成楼梯，不补坡头净空。</td></tr>
+      <tr><td>C1 · 固定冷舱口</td><td>甲板口 x13580–14640，y5408；中层坡头净空 x14500–14680，y5888；下梯 (15220,6432) → (14500,5888)，水平转接至 x14300，上梯至 (13580,5408)</td><td>甲板 ↔ 中层 ↔ 下层；两梯均向左上、各保留三段，之间留200宽水平转接。A/D 沿残段走，空格跨断缝；坡头与转接平台不切、不填。</td></tr>
+      <tr><td>C2 · 分散断口</td><td>甲板六节位于 x14640–17000，中层六节位于 x14920–16320；具体范围见 A / B</td><td>上下层断缝错开：甲板前两处断缝正下方保留中层落脚面。初始可落在残段上；跳跃路线待实测。修复只扩大同一批落脚点。</td></tr>
+      <tr><td>C3 · 既有楼梯上口</td><td>甲板净空 x15900–16120，y5408；楼梯 (15420,5888) → (16120,5408)，拆成三段</td><td>初始保留坡脚、坡头与中间残段，增加两条断缝。A/D 行走加空格跳越；B 只拓宽三段踏步，不新建楼梯、不补坡头净空。</td></tr>
+      <tr><td>断梯 · 六处独立断缝</td><td>沿坡脚→坡头的比例 t：C1下 .25–.375 / .65–.775；C1上 .28–.405 / .69–.815；C3 260/700–320/700 / 500/700–560/700</td><td>每梯两缝：C1初始水平投影各90、竖差60–68；C3各60、竖差约41，正下方保留中层残段。各残段水平长≥133。修复各缩至30，仍须空格跨缝。C1下由 A 修；C1上与 C3 由 B 修。</td></tr>
       <tr><td>H1 · 下人员口</td><td>左隔墙 x17000–17080；开口 y6192–6432，净高240</td><td>冷舱下层 ↔ 机舱下层；固定开放。</td></tr>
       <tr><td>H2 · 上人员口</td><td>同一左隔墙；开口 y5648–5888，净高240；内部楼梯 (18040,6432) → (17340,5888)，平台坡头净空 x17340–17520</td><td>冷舱中层右平台 ↔ 机舱操作平台；内部楼梯接 H1 下层。坡头只切内部平台，无顶口、右口。</td></tr>
       <tr><td>T · 修复小队终端</td><td>左冷舱下层 x14600，支撑面 y6432；E 激活区 x14480–14720、y6312–6432</td><td>站在终端同侧激活区内，按一次 E。无需先开机或按住 E；小队自动先 A 后 B，离开后继续施工。</td></tr>
-      <tr><td>S · 船舱修复区域</td><td>左冷舱 x13680–17000、y5408–6432；施工为现有残段的边缘扩宽与加固</td><td>拓宽中层与甲板落脚点；保留原路线、全部楼梯和净空。不修右主机区，不扩大 H 热区，不封 C1 / H1 / H2。</td></tr>
-      <tr><td>A · 中层三节扩宽</td><td>初始 x14920–15260 / 15380–15800 / 16020–16320；修复后 x14920–15320 / 15360–15900 / 15960–16320；y5888，厚42</td><td>落脚面宽340 / 420 / 300 → 400 / 540 / 360；两条断缝120 / 220 → 40 / 60。中间残段从初始承接 C3 坡脚。</td></tr>
-      <tr><td>B · 甲板四节扩宽</td><td>初始 x14640–15100 / 15340–15800 / 16120–16420 / 16660–16920；修复后 x14640–15220 / 15280–15900 / 16120–16540 / 16600–17000；y5408</td><td>落脚面宽460 / 460 / 300 / 260 → 580 / 620 / 420 / 400。断缝收窄，C3净空220始终保留；既有楼梯保持。</td></tr>
+      <tr><td>S · 船舱修复区域</td><td>左冷舱 x13580–17000、y5408–6432；包含 C1 上梯、下梯与 C3；施工为现有残段边缘扩宽与加固</td><td>拓宽中层、甲板与断梯；保留原路线和净空。右主机区内部楼梯、H 热区及 H1 / H2 保持，下层撤退面连续。</td></tr>
+      <tr><td>A · 中层六节 + C1下梯</td><td>初始 x14920–15080 / 15160–15320 / 15400–15600 / 15680–15840 / 15920–16080 / 16160–16320；修复后 x14920–15100 / 15130–15350 / 15380–15630 / 15660–15870 / 15900–16100 / 16130–16320；y5888，厚42</td><td>五条独立断缝均80 → 30；六节落脚面宽160 / 160 / 200 / 160 / 160 / 160 → 180 / 220 / 250 / 210 / 200 / 190。第三节承接 C3 坡脚。C1下梯同时加固。</td></tr>
+      <tr><td>B · 甲板六节 + 两处上梯</td><td>初始 x14640–15160 / 15280–15440 / 15580–15800 / 16120–16360 / 16480–16700 / 16840–16980；修复后 x14640–15200 / 15240–15490 / 15530–15900 / 16120–16400 / 16440–16740 / 16780–17000；y5408</td><td>四条普通断缝120 / 140 / 120 / 140 → 各40；C3上口处320 → 220，保留既有净空。C1上梯与 C3 同时加固，仍各有两条30宽断缝。</td></tr>
       <tr><td>附加 · 断桥修复</td><td>顶层 Broken Bridge 中被 Boss 实际击毁的原有桥段；不在本码头位置图内</td><td>同次激活修复小队可恢复这些桥段的原有站立面、碰撞与美术；不填桥梁原设计缺口、不增跨区连接。接入范围由 map-bridge / map-art 配合。</td></tr>
       <tr><td>I1 / I2 · 发动机</td><td>I1 启动 x17200；I2 保险 x19200；支撑面均为 y6432，间距2000</td><td>先在 I1 按 E，再在 I2 按 E 才开始升温。两点之间与 H1 之间保留连续维修通道；冷却后可重启。</td></tr>
       <tr><td>H · 主机区 / 热区</td><td>主机区 x17040–19600、y5408–6432；热区内缘 x17080–19560、y5448–6432</td><td>范围已通过。顶、底、右侧封闭，左侧仅 H1 / H2；左冷舱不发热。CABIN 运行时尚未改动。</td></tr>
@@ -46,12 +47,12 @@
     <thead><tr><th>区域互动</th><th>玩家</th><th>Boss</th></tr></thead>
     <tbody>
       <tr><td>发动机 · H 内</td><td>随热量减速0–90%；超过65%时50 HP/秒，每0.25秒结算12.5。离开 H 解除减速与热伤。</td><td>随热量减速0–90%；超过65%后连续暴露每满3秒，主能源耗速永久增加基础速率的2.5%。离开后保留累计增量；不按玩家热伤扣血。</td></tr>
-      <tr><td>修复小队 · A → B</td><td>既有落脚点扩大、跳越断缝变窄，落地更宽容；不新增去处、不回血。扩宽位置被占据时等待净空，不推挤、传送或埋住玩家。</td><td>使用相同的扩宽地形；不修理 Boss、不直接扣能源。占据施工位置同样等待；机舱须保留完整显形空间。</td></tr>
+      <tr><td>修复小队 · A → B</td><td>既有平台与踏步残段扩大，跳越的断缝变窄，落地更宽容；不新增去处、不回血。扩宽位置被占据时等待净空，不推挤、传送或埋住玩家。</td><td>使用相同的扩宽地形；不修理 Boss、不直接扣能源。占据施工位置同样等待；机舱须保留完整显形空间。</td></tr>
       <tr><td>附加 · 已毁桥段</td><td>恢复 Boss 破坏前存在的桥梁站立面，原生缺口保持；不提供额外保底平台。</td><td>修复只恢复已有桥段；Boss 的桥梁累计破坏上限仍不受限。修复与再次切毁的处理待接入。</td></tr>
       <tr><td>锚链横扫 · 码头</td><td>舱壁不挡横扫；机舱内仍会受攻击。</td><td>沿用1428半径、旋转半圆判定。可动货箱只放船外装卸区，范围内仍会被击飞；船舱不放可动货箱。</td></tr>
     </tbody>
   </table>
-  <div class="text-small">消息节点：小队已激活 → 正在加固中层 / 甲板 / 已毁桥段 → 等待净空 → 该段修复完成。</div>
+  <div class="text-small">消息节点：小队已激活 → 正在加固中层 / 甲板 / 断梯 / 已毁桥段 → 等待净空 → 该段修复完成。</div>
   <div class="text-small">待确认：已完成段保留至本局结束，R 重试重置；狂暴禁止新激活，尚未完成段暂停。</div>
   <div class="text-small text-muted">位置示意，非实机截图 / 镜头概念。跨区地下封板保持；无通向东地下的新缺口。</div>
   <script>
@@ -61,9 +62,14 @@
       const buttons=[...root.querySelectorAll('[data-stage]')];
       const detail=root.querySelector('.dock-state');
       const NS='http://www.w3.org/2000/svg';
-      const design='dock-greybox-wider-landings';
-      const middle=[[[14920,15260],[14920,15320]],[[15380,15800],[15360,15900]],[[16020,16320],[15960,16320]]];
-      const upper=[[[14640,15100],[14640,15220]],[[15340,15800],[15280,15900]],[[16120,16420],[16120,16540]],[[16660,16920],[16600,17000]]];
+      const design='dock-greybox-separated-gaps';
+      const middle=[[[14920,15080],[14920,15100]],[[15160,15320],[15130,15350]],[[15400,15600],[15380,15630]],[[15680,15840],[15660,15870]],[[15920,16080],[15900,16100]],[[16160,16320],[16130,16320]]];
+      const upper=[[[14640,15160],[14640,15200]],[[15280,15440],[15240,15490]],[[15580,15800],[15530,15900]],[[16120,16360],[16120,16400]],[[16480,16700],[16440,16740]],[[16840,16980],[16780,17000]]];
+      const stairs=[
+        {id:'C1上',a:[14300,5888],b:[13580,5408],gaps:[[.28,.405],[.69,.815]],phase:2},
+        {id:'C1下',a:[15220,6432],b:[14500,5888],gaps:[[.25,.375],[.65,.775]],phase:1},
+        {id:'C3',a:[15420,5888],b:[16120,5408],gaps:[[260/700,320/700],[500/700,560/700]],phase:2}
+      ];
       let stage=0;
       function readStage(st){
         const v=st?.privateContent?.stage ?? st?.modelContent?.stage ?? st?.stage;
@@ -85,8 +91,8 @@
         const height=Math.ceil(bottom+(narrow?157:142));
         const x=v=>22+(v-13200)*scale,y=v=>top+(v-5408)*scale;
         svg.setAttribute('viewBox',`0 0 ${W} ${height}`);svg.style.height=height+'px';svg.replaceChildren();
-        node('title',{},'码头三层灰盒：初始保留三节中层、四节甲板与既有楼梯；修复逐段扩宽落脚点');
-        node('desc',{},'同一横纵比例的世界坐标示意。初始残段与楼梯已有同样去处，修复主要扩大落脚面与缩小断缝。T终端一次E激活小队；预设附加可修复Boss击毁的原有顶层断桥。机舱热区不变。');
+        node('title',{},'码头三层灰盒：中层六节、甲板六节，三处楼梯各有两条独立断缝');
+        node('desc',{},'同一横纵比例的世界坐标示意。分散断缝在上下层错开，楼梯各留三段踏步，坡头与坡脚保持。A修中层与下梯，B修甲板与两处上梯，扩宽后仍有断缝。T终端一次E激活小队；附加可修复Boss击毁的原有顶层断桥。机舱热区不变，真实跳跃待验收。');
         const fg='var(--foreground)',edge='var(--border)',repair='var(--viz-series-1)',heat='var(--viz-series-2)',area='var(--viz-series-3)';
         function line(a,b,stroke=edge,width=1,dash=''){
           return node('line',{x1:x(a[0]),y1:y(a[1]),x2:x(b[0]),y2:y(b[1]),stroke,'stroke-width':width,'stroke-dasharray':dash});
@@ -109,22 +115,42 @@
             }
           }
         }
+        function brokenStair(s){
+          const ready=stage>=s.phase,span=Math.abs(s.b[0]-s.a[0]);
+          const at=t=>[s.a[0]+(s.b[0]-s.a[0])*t,s.a[1]+(s.b[1]-s.a[1])*t];
+          const gaps=s.gaps.map(([lo,hi])=>ready?[(lo+hi)/2-15/span,(lo+hi)/2+15/span]:[lo,hi]);
+          let last=0;
+          gaps.forEach(([lo,hi],i)=>{
+            const segment=line(at(last),at(lo),ready?repair:fg,ready?2:1.5);
+            segment.setAttribute('data-stair-piece',s.id);
+            if(!ready){
+              const [oldLo,oldHi]=s.gaps[i],center=(oldLo+oldHi)/2;
+              line(at(oldLo),at(center-15/span),fg,1,'2 2');
+              line(at(center+15/span),at(oldHi),fg,1,'2 2');
+            }
+            const gap=node('circle',{cx:x(at((lo+hi)/2)[0]),cy:y(at((lo+hi)/2)[1]),r:3,fill:'none',stroke:fg,'stroke-width':1,'data-stair-gap':s.id});
+            const originalWidth=Math.round((s.gaps[i][1]-s.gaps[i][0])*span);
+            gap.setAttribute('data-tooltip',`${s.id}：水平断缝 ${ready?30:originalWidth}；空格跳越，通行待实测`);
+            last=hi;
+          });
+          const end=line(at(last),at(1),ready?repair:fg,ready?2:1.5);
+          end.setAttribute('data-stair-piece',s.id);
+        }
         // The exterior contour excludes the missing deck; a faint roof line must not look walkable.
         const outer=[[13460,5408],[13530,5840],[13640,6140],[13860,6350],[14200,6464],[19920,6464],[20320,6380],[20575,6170],[20670,5840],[20670,5408]];
         node('polyline',{points:outer.map(a=>x(a[0])+','+y(a[1])).join(' '),fill:'none',stroke:edge,'stroke-width':1});
-        node('rect',{x:x(13680),y:y(5408),width:3320*scale,height:1024*scale,fill:area,'fill-opacity':.07,stroke:area,'stroke-width':1,'stroke-dasharray':'2 4'});
+        node('rect',{x:x(13580),y:y(5408),width:3420*scale,height:1024*scale,fill:area,'fill-opacity':.07,stroke:area,'stroke-width':1,'stroke-dasharray':'2 4'});
         node('rect',{x:x(17080),y:y(5448),width:2480*scale,height:984*scale,fill:heat,'fill-opacity':.12});
         for(const [a,b] of [[[13320,5408],[13580,5408]],[[17040,5408],[20670,5408]],[[13680,5888],[14500,5888]],[[14680,5888],[14920,5888]],[[16320,5888],[17000,5888]],[[17080,5888],[17340,5888]],[[17520,5888],[18100,5888]],[[13960,6432],[20100,6432]]])structure(a,b);
         // Partition thickness matters: its roof is a standing surface starting at x17000.
         for(const [yy,h] of [[5408,240],[5888,304]])node('rect',{x:x(17000),y:y(yy),width:80*scale,height:h*scale,fill:fg});
         line([17040,5648],[17040,5888],heat,2,'3 3');line([17040,6192],[17040,6432],heat,2,'3 3');
         structure([17040,5408],[19600,5408]);structure([17040,6432],[19600,6432]);structure([19600,5408],[19600,6432]);
-        // Same-direction fixed stairs use a 200-wide transfer; no reversal or shared-endpoint switch.
-        for(const [a,b] of [[[14300,5888],[13580,5408]],[[15220,6432],[14500,5888]],[[18040,6432],[17340,5888]]])line(a,b,fg,1.5);
+        // Cold stairs keep endpoints and the 200-wide transfer, with two real omissions each.
+        stairs.forEach(brokenStair);
+        line([18040,6432],[17340,5888],fg,1.5);
         landingPieces(middle,5888,stage>=1);
         landingPieces(upper,5408,stage>=2);
-        // This stair exists in the initial state; repair never creates it.
-        line([15420,5888],[16120,5408],fg,1.5);
         // Equipment outline is a background footprint, not a new blocking collider.
         node('rect',{x:x(17750),y:y(5520),width:1200*scale,height:650*scale,fill:'var(--muted)',stroke:edge,'stroke-width':1});
         if(!narrow){label('S 左冷舱施工',x(15070),y(6140));label('主机 · H 热区',x(18350),y(5790));}
@@ -134,21 +160,21 @@
         function control(xx,id){node('rect',{x:x(xx)-3,y:y(6370)-3,width:6,height:6,fill:repair});label(id,x(xx),y(6370)-9);}
         control(14600,'T');control(17200,'I1');control(19200,'I2');
         leader('C1 固定口',[14280,5408],Math.max(65,x(14070)),34);
-        leader(stage<2?'C2 四节甲板残段':'C2 甲板落脚点扩大',[16790,5408],narrow?W*.60:x(16200),narrow?62:54);
+        leader(stage<2?'C2 六节甲板残段':'C2 六节甲板扩宽',[16790,5408],narrow?W*.60:x(16200),narrow?62:54);
         leader('顶 / 右壁封闭',[19600,5600],Math.min(W-66,x(19980)),narrow?92:34);
         if(!narrow)leader('C3 既有楼梯口',[16010,5408],x(15680),84);
         else label('C3 既有楼梯口',W*.42,112);
-        leader(stage>=1?'A 中层三节已扩宽':'A 中层三节残段',[15500,5888],narrow?W*.43:x(15500),bottom+29);
+        leader(stage>=1?'A 六节中层已扩宽':'A 六节中层残段',[15500,5888],narrow?W*.43:x(15500),bottom+29);
         leader('H1 下口',[17040,6312],narrow?W*.55:x(16950),bottom+58);
         leader('H2 上口',[17040,5768],narrow?W*.84:x(18580),bottom+58);
         label('T：E 激活 · I1 → I2：各按 E',W/2,bottom+90);
         label('I1 / I2 间距 2000 · 热区范围保持',W/2,bottom+112);
-        label('上 y5408 · 中 y5888 · 下 y6432',W/2,bottom+134);
+        label('○ 三梯各两缝 · 下层撤退面连续',W/2,bottom+134);
         buttons.forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.stage)===stage?'true':'false'));
         detail.textContent=[
-          '初始：中层三节、甲板四节落脚点与 C3 楼梯已存在；可跳越断缝，路线待实测。',
-          'A 完成：中层三节落脚点扩大，两条断缝120 / 220缩至40 / 60；既有楼梯保持。',
-          'B 完成：甲板四节落脚点扩大，原去处与全部楼梯保持，C3净空220不补。'
+          '初始：甲板六节、中层六节；三处楼梯各留三段、两条断缝。C1断缝90、C3断缝60；A/D + 空格路线待实测。',
+          'A 完成：中层五条80宽断缝缩至30，六节落脚点扩大；C1下梯两条90宽断缝缩至30，上梯仍破损。',
+          'B 完成：甲板六节扩大，普通断缝缩至40；C1上梯与C3两条断缝分别缩至30。全部残段仍分离，C3净空220保留。'
         ][stage];
       }
       buttons.forEach(b=>b.addEventListener('click',()=>{
