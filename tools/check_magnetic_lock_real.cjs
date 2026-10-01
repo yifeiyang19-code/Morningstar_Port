@@ -6,7 +6,7 @@ const base = process.env.VFX_PREVIEW_URL || 'http://127.0.0.1:8004';
 const out = path.join(root, 'artifacts/vfx/magnetic-lock-real'); fs.mkdirSync(out, { recursive: true });
 const runId = new Date().toISOString().replace(/[:.]/g, '-');
 const report = { runId, status: 'FAIL', scope: 'True FullPortMagnetic choose/start/events and actual D/A/M/R inputs; positions and isolated AI are explicit fixtures. No synthetic magnetic events, no geometry, collision, core-clock or trajectory replacement. Dedicated warning art only, not speed/mech/full-skill approval.', checks: [], fixtures: [], errors: [], uncovered: [],
-  sourceHashes: Object.fromEntries(['src/Scenes/FullPortScene.js', 'src/Systems/full-port/FullPortMagnetic.js', 'src/Systems/vfx/MagneticPresentation.js', 'src/Systems/vfx/MagneticEffects.js', 'src/Systems/vfx/MagneticLockEffects.js', 'assets/vfx/skills/rail-tether/manifest.json', 'assets/vfx/skills/rail-tether/integration.json'].map(f => [f, crypto.createHash('sha256').update(fs.readFileSync(path.join(root, f))).digest('hex')])) };
+  sourceHashes: Object.fromEntries(['src/Scenes/FullPortScene.js', 'src/Systems/full-port/FullPortMagnetic.js', 'src/Systems/vfx/MagneticPresentation.js', 'src/Systems/vfx/MagneticEffects.js', 'src/Systems/vfx/MagneticLockEffects.js', 'src/Systems/audio/SkillAudioAdapter.js', 'tools/check_magnetic_lock_real.cjs', 'assets/vfx/skills/rail-tether/manifest.json', 'assets/vfx/skills/rail-tether/integration.json'].map(f => [f, crypto.createHash('sha256').update(fs.readFileSync(path.join(root, f))).digest('hex')])) };
 (async () => {
  const browser = await chromium.launch({ headless: true, channel: 'msedge' }); let page;
  try {
@@ -116,9 +116,10 @@ const report = { runId, status: 'FAIL', scope: 'True FullPortMagnetic choose/sta
   await wait(() => [...window.__lockGame.scene.getScene('FullPortScene').magneticPresentation.effects.lockWarnings.records.values()].some(m => [...m.values()].some(r => r.phase === 'lock')));
   const beginning = await state(); assert(beginning.ready); assert.deepEqual(beginning.canvas, [1920, 1080]); assert.equal(beginning.zoom, .48);
   assert.equal(beginning.textures.length, 19); assert(!beginning.textures.some(k => /rail-launch|magnetic-lock:|player-magnetic/.test(k)));
-  const oldX = beginning.player.x; await page.keyboard.down('d'); await page.waitForTimeout(85); await page.keyboard.up('d'); const movedD = await state(); assert(movedD.player.x > oldX + 5);
-  await page.keyboard.down('a'); await page.waitForTimeout(60); await page.keyboard.up('a'); const movedA = await state(); assert(movedA.player.x < movedD.player.x - 5);
-  report.checks.push({ name: 'true lock events, approved nineteen-sheet gate and actual D/A move target', count: report.primaryCast.count, movementD: movedD.player.x - oldX, movementA: movedA.player.x - movedD.player.x });
+  const oldX = beginning.player.x; await page.keyboard.down('d'); try { await nextFrames(6); } finally { await page.keyboard.up('d'); } const movedD = await state(); assert(movedD.player.x > oldX + 5);
+  await page.keyboard.down('a'); try { await nextFrames(5); } finally { await page.keyboard.up('a'); } const movedA = await state(); assert(movedA.player.x < movedD.player.x - 5);
+  report.checks.push({ name: 'true lock events, approved nineteen-sheet gate and actual D/A move target', count: report.primaryCast.count, heldRenderingFrames: {d:6,a:5}, movementD: movedD.player.x - oldX, movementA: movedA.player.x - movedD.player.x });
+  await wait(() => [...window.__lockGame.scene.getScene('FullPortScene').magneticPresentation.effects.lockWarnings.records.values()].some(m => [...m.values()].some(r => r.phase === 'lock')));
   await mapKey(true); const paused = await state(); assert(paused.lines.some(l => l.phase === 'lock')); await page.waitForTimeout(300); const frozen = await state(); assert.equal(frozen.clock, paused.clock); assert.deepEqual(frozen.core, paused.core); assert.deepEqual(frozen.lines, paused.lines);
   report.checks.push({ name: 'actual M freezes core clock, crate states, line frames and both pulses', clock: paused.clock }); await mapKey(false);
   const image = await page.evaluate(() => new Promise(resolve => window.__lockGame.renderer.snapshot(img => resolve(img.src))));
@@ -169,12 +170,37 @@ const report = { runId, status: 'FAIL', scope: 'True FullPortMagnetic choose/sta
   await wait(() => window.__lockAudit.events.some(e => e.type === 'end' && e.payload.reason === 'cancel')); await nextFrames(4); const cancelled = await state(); assert.equal(cancelled.lines.length, 0); assert.deepEqual(cancelled.audit.faults, []); report.cancelled = cancelled;
   report.checks.push({ name: 'actual A crossing Cargo boundary cancels and clears un-fired warnings', cast: cancellingCast, firesBeforeCancel: cancelled.audit.fires.length });
   await fresh(west); await start(); await wait(() => [...window.__lockGame.scene.getScene('FullPortScene').magneticPresentation.effects.lockWarnings.records.values()].some(m => m.size));
-  await page.evaluate(() => { const s = window.__lockGame.scene.getScene('FullPortScene'); window.__oldLockView = s.magneticPresentation; window.__oldLineObjects = [...s.magneticPresentation.effects.lockWarnings.records.values()].flatMap(m => [...m.values()].flatMap(r => [...r.body, ...r.field, ...r.pulses])); });
+  await page.evaluate(() => {
+   const s = window.__lockGame.scene.getScene('FullPortScene'); window.__oldLockScene = s; window.__oldLockView = s.magneticPresentation; window.__oldSkillAudio = s.skillAudio || null;
+   // Preserve function identities before shutdown clears the audio handler map.
+   window.__oldVfxHandlers = [...s.magneticPresentation.handlers];
+   window.__oldAudioHandlers = [...s.skillAudio?.handlers || []].filter(([event]) => s.magneticPresentation.handlers.has(event));
+   window.__oldLineObjects = [...s.magneticPresentation.effects.lockWarnings.records.values()].flatMap(m => [...m.values()].flatMap(r => [...r.body, ...r.field, ...r.pulses]));
+  });
   await page.keyboard.down('r'); try { await wait(() => window.__oldLockView.dead, null, 5000); } finally { await page.keyboard.up('r'); }
   await wait(() => { const s = window.__lockGame.scene.getScene('FullPortScene'); return s.ready && s.inspection; }, null, 60000);
-  const reset = await page.evaluate(() => { const s = window.__lockGame.scene.getScene('FullPortScene'), view = s.magneticPresentation; return { oldDead: window.__oldLockView.dead, oldRecords: window.__oldLockView.effects.lockWarnings.records.size, oldActive: window.__oldLineObjects.filter(o => o.active).length, oldCount: window.__oldLineObjects.length, newRecords: view.effects.lockWarnings.records.size, newCasts: view.casts.size, handlers: [...view.handlers.keys()].map(k => [k, s.events.listenerCount(k)]), core: s.encounter.pressure.magnetic.presentationState() }; });
-  assert(reset.oldCount > 0 && reset.oldDead); assert.equal(reset.oldRecords, 0); assert.equal(reset.oldActive, 0); assert.equal(reset.newRecords, 0); assert.equal(reset.newCasts, 0); assert(reset.handlers.every(([, count]) => count === 1)); assert.deepEqual(reset.core.crates, []); report.reset = reset;
-  report.checks.push({ name: 'actual R destroys line sprites/records and recreates exactly ten production subscriptions', lineObjectsDestroyed: reset.oldCount });
+  const reset = await page.evaluate(() => {
+   const s = window.__lockGame.scene.getScene('FullPortScene'), view = s.magneticPresentation, audio = s.skillAudio;
+   const identityCount = (emitter, event, fn) => fn ? emitter.listeners(event).filter(listener => listener === fn).length : 0;
+   const oldIdentities = pairs => pairs.map(([event, fn]) => ({event, oldScene:identityCount(window.__oldLockScene.events,event,fn), newScene:identityCount(s.events,event,fn)}));
+   return {
+    oldDead: window.__oldLockView.dead, oldRecords: window.__oldLockView.effects.lockWarnings.records.size, oldActive: window.__oldLineObjects.filter(o => o.active).length, oldCount: window.__oldLineObjects.length,
+    oldAudioPresent: !!window.__oldSkillAudio, oldAudioDestroyed: window.__oldSkillAudio?.destroyed ?? null,
+    oldVfxHandlers: oldIdentities(window.__oldVfxHandlers), oldAudioHandlers: oldIdentities(window.__oldAudioHandlers),
+    newRecords: view.effects.lockWarnings.records.size, newCasts: view.casts.size,
+    handlers: [...view.handlers].map(([event, vfx]) => {
+     const audioHandler = audio?.handlers.get(event), audioExpected = audioHandler ? 1 : 0;
+     return {event, vfx:identityCount(s.events,event,vfx), audio:identityCount(s.events,event,audioHandler), audioExpected, distinct:!audioHandler || audioHandler!==vfx, total:s.events.listenerCount(event), expectedTotal:1+audioExpected};
+    }), core: s.encounter.pressure.magnetic.presentationState()
+   };
+  });
+  assert(reset.oldCount > 0 && reset.oldDead); assert.equal(reset.oldRecords, 0); assert.equal(reset.oldActive, 0); assert.equal(reset.newRecords, 0); assert.equal(reset.newCasts, 0);
+  assert.equal(reset.oldVfxHandlers.length,10); assert(reset.oldVfxHandlers.every(h=>h.oldScene===0 && h.newScene===0));
+  if(reset.oldAudioPresent) { assert.equal(reset.oldAudioDestroyed,true); assert.equal(reset.oldAudioHandlers.length,10); }
+  assert(reset.oldAudioHandlers.every(h=>h.oldScene===0 && h.newScene===0));
+  assert.equal(reset.handlers.length,10); assert(reset.handlers.every(h=>h.vfx===1 && h.audio===h.audioExpected && h.distinct && h.total===h.expectedTotal));
+  assert.deepEqual(reset.core.crates, []); report.reset = reset;
+  report.checks.push({ name: 'actual R destroys line sprites/records, removes old VFX/audio function identities and recreates each handler exactly once', lineObjectsDestroyed: reset.oldCount, magneticEvents:reset.handlers.length, expectedListenersPerEvent:reset.handlers.map(h=>h.expectedTotal) });
   assert.deepEqual(report.errors, []); report.status = 'PASS'; console.log('PASS magnetic lock real: ' + report.checks.length + ' checks; real choose/start/D/A/M/R; angles ' + JSON.stringify(report.angleCoverage));
  } catch (error) {
   report.failure = error.stack || String(error); if (page) { try { report.failureState = await page.evaluate(() => ({ audit: { ...window.__lockAudit, ids: undefined, owned: undefined }, s: (() => { const s = window.__lockGame?.scene.getScene('FullPortScene'); return s ? { clock: s.encounter.clock, player: { x: s.player.body.center.x, y: s.player.body.center.y }, canAttack: s.encounter.canBossAttack(), core: s.encounter.pressure.magnetic.presentationState() } : null; })() })); } catch {} try { await page.screenshot({ path: path.join(out, 'FAIL-' + runId + '.png') }); } catch {} }
