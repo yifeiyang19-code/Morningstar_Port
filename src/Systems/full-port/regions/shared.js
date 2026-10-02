@@ -9,5 +9,5 @@ export const REGIONS=[
  {id:'east',name:'右塔',bounds:[29376,224,3072,6048],entry:[30400,6272]},
  {id:'bridge',name:'断桥',bounds:[160,0,32288,1500],entry:[22800,128]},
  {id:'underWest',name:'西地下',bounds:[160,6376,11104,1700],entry:[1950,7808]},
- {id:'underEast',name:'东地下',bounds:[11384,6976,21064,1180],entry:[29900,7808]},
+ {id:'underEast',name:'东地下',bounds:[29376,6376,3072,1816],entry:[30480,7808]},
 ];
