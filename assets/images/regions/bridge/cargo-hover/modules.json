@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "region": "bridge",
   "date": "2026-10-01",
   "stage": "原生模块与粉碎中间帧",
@@ -64,7 +64,7 @@
   },
   "spanSources": [
     {
-      "rootId": 594,
+      "rootId": 528,
       "rect": [
         3232,
         128,
@@ -83,7 +83,7 @@
       "rootIdUse": "本次布局实际ID，仅作核对；正式接入按spanKey对应的锁定灰盒矩形定位原平台并读取实时id，不硬编码该数字。"
     },
     {
-      "rootId": 596,
+      "rootId": 530,
       "rect": [
         5510,
         320,
@@ -145,7 +145,8 @@
         "method": "imagegen参考编辑/既有材料裁取，离线最近邻等比缩图与桥区色板量化；原生候选尚未接入。",
         "runtimeLoaded": false,
         "geometryChanged": false
-      }
+      },
+      "reconstruction": "整段桥壳参考编辑并补完整暗槽，不内嵌发光芯；废弃有透空/接缝的初稿。西桥前116px为本屏镜头外补齐，镜头外和原生分缝节奏仍需邻屏/拼装确认，不推广其他桥段。"
     },
     {
       "id": "B02",
@@ -238,13 +239,14 @@
       },
       "layer": "图集后48px/前144px分别取用；裂齿没有碰撞，不作为可站立边缘。",
       "movingParts": "原有倾斜悬浮单元按B05拆件，预绘角度。",
-      "assetStatus": "未完成",
+      "assetStatus": "已实现待验收",
       "production": {
         "date": "2026-10-01",
         "method": "imagegen参考编辑/既有材料裁取，离线最近邻等比缩图与桥区色板量化；原生候选尚未接入。",
         "runtimeLoaded": false,
         "geometryChanged": false
-      }
+      },
+      "splitNote": "right前切片已移出2491个倾斜悬浮件像素，改由B05独立壳/芯/光晕同坐标重组；不改变批准剪影。"
     },
     {
       "id": "B04",
@@ -328,6 +330,27 @@
             120,
             24
           ]
+        },
+        {
+          "file": "modules/damaged-hover-shell.png",
+          "size": [
+            60,
+            72
+          ]
+        },
+        {
+          "file": "modules/damaged-hover-core.png",
+          "size": [
+            48,
+            48
+          ]
+        },
+        {
+          "file": "modules/damaged-hover-glow.png",
+          "size": [
+            60,
+            36
+          ]
         }
       ],
       "states": {
@@ -337,13 +360,58 @@
         "destroyed": "最后一部分被切掉才完全消失，光晕也不独立留在缺口。"
       },
       "layer": "脚下；光晕在壳体后，裁切不能照亮被删空区间。",
-      "movingParts": "仅制作粉碎相关状态；桥面不浮动，不额外加入待确认的待机脉冲。",
+      "movingParts": "正常与初始倾斜损坏状态均预绘角度，不运行时普通旋转；仅制作粉碎相关状态，不加入待确认的待机脉冲。",
       "assetStatus": "已实现待验收",
       "production": {
         "date": "2026-10-01",
         "method": "imagegen参考编辑/既有材料裁取，离线最近邻等比缩图与桥区色板量化；原生候选尚未接入。",
         "runtimeLoaded": false,
         "geometryChanged": false
+      },
+      "assembly": {
+        "normalFrameOrigin": "120×48正常壳左上",
+        "normalCoreOffset": [
+          24,
+          12
+        ],
+        "normalGlowOffset": [
+          0,
+          29
+        ],
+        "damagedFrameOrigin": "B03-right的front slice左上；位置锁定原根断口，不另加实体",
+        "damagedShellOffset": [
+          0,
+          80
+        ],
+        "damagedCoreOffset": [
+          0,
+          104
+        ],
+        "damagedGlowOffset": [
+          0,
+          116
+        ],
+        "damagedAtlasOffsets": [
+          [
+            0,
+            128
+          ],
+          [
+            0,
+            152
+          ],
+          [
+            0,
+            164
+          ]
+        ],
+        "damagedOriginalRecomposition": "拆前60×192范围内可见RGBA差异0；壳另保留原概念在旧裁片下方的8px可见部分。",
+        "drawOrder": [
+          "glow behind shell",
+          "shell",
+          "core"
+        ],
+        "eroding": "三件与B03、桥体采用同一实际存活区间与根时钟，不能整件先删或独立残留。"
       }
     },
     {
@@ -566,7 +634,7 @@
     "phase": "所有主壳、重复顶沿、挡板、芯光和悬浮单元都锚定原根坐标；子段起点不得成为新的重复起点。",
     "rendering": "bridge.art.js只接管本屏专属元数据的deck/trussRun；其他绘制委托原方法。悬浮单元由原根位置与存活区间相交派生，不能另加不受切割控制的独立art行。",
     "preciseRemoval": "静态顶沿、壳体、挡板、芯光与悬浮单元在碰撞删除当帧裁切；原材质快照只取实际新删区间的交集，重叠空洞不重复粉碎，小数切割坐标不改。粒子没有完整可站立轮廓。",
-    "limits": "累计破坏无上限；完全毁掉的区间不绘制、不碰撞、不导航；无掉落伤害、无下方恢复平台。",
+    "limits": "累计破坏无上限；完全毁掉的区间不绘制、不碰撞、不导航；无掉落伤害、无下方保底平台。缺口持续到玩家启动码头修复并完成对应桥段；初始原生桥梁缺口保持，恢复请求接口本轮未接。",
     "interfaces": "A1两段主桥端点与高差不变；A2/A3、C3、坡道、维修井及塔顶均不修改。",
     "coordination": {
       "thread": "技能agent",
@@ -659,7 +727,7 @@
       {
         "state": "永久空缺",
         "trigger": "瞬态尾迹结束",
-        "collision": "持续缺失，不恢复",
+        "collision": "持续缺失；只有玩家授权的对应桥段修复完成后才恢复，不因粉尘结束自动恢复。",
         "art": "只留真实剩余桥段及其薄侵蚀断缘"
       }
     ],
@@ -818,12 +886,22 @@
   },
   "nativeProduction": {
     "date": "2026-10-01",
-    "status": "未完成",
-    "createdPNG": 19,
-    "alphaAndPalette": "19张尺寸/真透明/265色板检查PASS；mask只携带alpha，RGB为白色载体，不作色彩美术。",
+    "status": "已实现待验收",
+    "createdPNG": 22,
+    "alphaAndPalette": "22张尺寸、真透明及265色板检查；mask仅承载alpha，不作RGB色彩美术。",
     "animation": "三档mask、三材质颗粒与粉尘各8帧，末帧透明；120/200/400ms仍为试配。",
-    "pending": "原断口倾斜损坏悬浮件进一步拆出；资产图集候选与动态未获用户通过。",
+    "pending": "原生候选、试配密度/节奏与正式实机美术另验收；连续提交接口仍未实现。",
     "runtimeLoaded": false,
-    "scope": "只Cargo一屏候选素材；不改几何、共享接口、技能核心或Cargo背景。"
+    "scope": "只Cargo一屏候选素材；不改几何、共享接口、技能核心或Cargo背景。",
+    "assetCountReason": "原19张计划增加B05倾斜损坏壳、芯光、光晕3张，满足原断口独立拆件及共同粉化；仍是9类模块。",
+    "validation": {
+      "assetCheck": "PASS：22张PNG尺寸、真透明、透明RGB归零、265色板；掩膜alpha跨帧单调减少，颗粒/粉尘帧边无残片，全部末帧透明。",
+      "evidence": "artifacts/acceptance/bridge-native-production/asset-check.json",
+      "acceptance": "PASS：同步main后41项/32段真实按键路线；错误0，169源文件哈希一致，报告/trace完整；不是新素材实机或粉碎动态通过。",
+      "testedCodeHead": "a575361fc1f9ac49648a2597dd1804cf4610b780",
+      "acceptanceEvidence": "artifacts/acceptance/2026-10-02T02-39-06-717Z/",
+      "userApproval": "三态关键概念用户已通过，原生素材/动态未通过。",
+      "splitRecomposition": "PASS：倾斜悬浮件同坐标重组，拆前60×192可见RGBA差异0；无普通旋转。"
+    }
   }
 }
