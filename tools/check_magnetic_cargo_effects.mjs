@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { EventEmitter } from 'node:events';
-import MagneticEffects, { selectApprovedMagneticAssets } from '../src/Systems/vfx/MagneticEffects.js';
+import MagneticEffects, { selectApprovedMagneticAssets, nativeMagneticCrateVariant } from '../src/Systems/vfx/MagneticEffects.js';
 import MagneticPresentation from '../src/Systems/vfx/MagneticPresentation.js';
 import VfxAssetPackage, { packageKey, sheetKey, validatePackage } from '../src/Systems/vfx/VfxAssetPackage.js';
 import { COMBAT_ZOOM } from '../src/Systems/CombatView.js';
@@ -61,7 +61,10 @@ function fixture() {
           setFrame(a) { this.frame = a; return this; },
           setVisible(a) { this.visible = a; return this; },
           setFlipX(a) { this.flipX = a; return this; },
-          setAlpha: forbid('sprite.setAlpha'), setTint: forbid('sprite.setTint'), setBlendMode: forbid('sprite.setBlendMode'),
+          setFlipY(a) { this.flipY = a; return this; },
+          setCrop(...a) { this.crop=a;return this; },
+          setTint(a) {if(this.key.startsWith('cargo-east-built-crate-')){this.tint=a;return this;}return forbid('sprite.setTint')(a);},
+          setAlpha: forbid('sprite.setAlpha'), setBlendMode: forbid('sprite.setBlendMode'),
           play: forbid('sprite.play'),
           destroy() { this.active = false; this.visible = false; this.destroyCalls++; }
         };
@@ -107,6 +110,7 @@ function fixture() {
     },
     move(b, x, y, target = c) {
       b.x = x; b.y = y; b.values[0] = x; b.values[1] = y;
+      if(Number.isFinite(b.sprite.x)){b.sprite.x=x;b.sprite.y=y;}
       const row = target.crates.get(b.id); if (row) { row.x = x + b.w / 2; row.y = y + b.h / 2; }
     },
     at(now, target = c) { s.encounter.clock = now; effects.update(target, now); },
@@ -117,6 +121,11 @@ function fixture() {
     cleanup() { effects.destroy(); }
   };
   return f;
+}
+function nativeBox(f,id='square',width=123,colour='red') {
+ const scale=25/12,b=f.box(id,{w:width*scale,h:256,texture:`cargo-east-built-crate-${colour}-${width}-123`,displayWidth:width*scale,displayHeight:123*scale});
+ Object.assign(b.sprite,{x:b.x,y:b.y,scaleX:scale,scaleY:scale,originX:0,originY:(123*scale-b.h)/(123*scale),flipX:false,flipY:false,frame:{name:'__BASE',cutWidth:width,cutHeight:123}});
+ return b;
 }
 function check(name, run) {
   let f;
@@ -420,6 +429,56 @@ check('real player impact preserves the same purple cargo layers through continu
   f.s.encounter.clock+=80;view.update();assert.equal(wrap.x,5600);assert(wrap.active);assert(body.active);
   f.s.events.emit('magnetic-hit',{castId:'live',crateId:a.id,x:6000,y:5200,target:'range-end'});
   assertPurpleGone(first);assert.equal(wrap.destroyCalls,1);assert(second.wrap.active);view.destroy();
+});
+
+check('native Cargo square and shorter rectangles crop the approved wrap edges without stretching or changing true artwork',f=>{
+ for(const [width,colour]of [[123,'red'],[180,'blue'],[262,'yellow']]){
+  const b=nativeBox(f,'native-'+width,width,colour),before=JSON.stringify(b.sprite),v=nativeMagneticCrateVariant(b);
+  assert.equal(v.status,'runtime-adaptation-awaiting-review');assert.equal(v.cloneTerrain,true);assert.deepEqual(v.nativeFootprint,[width,123]);
+  f.gather([b]);f.at(1080);const e=f.record(b);assert.equal(e.wrapParts.length,2);assert.equal(e.wrap,e.wrapParts[0]);
+  const bounds=e.wrapParts.map((o,i)=>{near(o.scaleX,25/12);near(o.scaleY,25/12);assert.deepEqual(o.crop,v.parts[i].crop);
+   return [o.x+(o.crop[0]-o.originX*336)*25/12,o.x+(o.crop[0]+o.crop[2]-o.originX*336)*25/12];});
+  near(bounds[0][1],bounds[1][0]);near(bounds[1][1]-bounds[0][0],(width+74)*25/12);
+  near((bounds[0][0]+bounds[1][1])/2,b.x+b.w/2);assert.equal(JSON.stringify(b.sprite),before);
+  assert.equal(e.body.key,b.sprite.texture.key);assert.equal(e.body.frame,b.sprite.frame.name);near(e.body.originX,b.sprite.originX);near(e.body.originY,b.sprite.originY);
+  near(e.body.scaleX,b.sprite.scaleX);near(e.body.scaleY,b.sprite.scaleY);assert.equal(e.body.tint,0xc781ff);
+ }
+});
+check('123-square crop is exactly 99 plus 98 source pixels with a 139-pixel middle omission',f=>{
+ const b=nativeBox(f),v=nativeMagneticCrateVariant(b);assert.deepEqual(v.parts.map(p=>p.crop),[[0,0,99,216],[238,0,98,216]]);
+ assert.equal(v.parts[1].crop[0]-v.parts[0].crop[2],139);assert.equal(v.parts[0].crop[2]+v.parts[1].crop[2],197);
+});
+check('native adaptation rejects unknown colours, tall tiers, excess width, wrong scale, wrong collision and wrong texture frame',f=>{
+ const good=nativeBox(f);assert(nativeMagneticCrateVariant(good));
+ for(const patch of [{w:good.w+2},{h:258},{sprite:{...good.sprite,texture:{key:'cargo-east-built-crate-green-123-123'}}},
+  {sprite:{...good.sprite,texture:{key:'cargo-east-built-crate-red-263-123'}}},{sprite:{...good.sprite,scaleX:2}},
+  {sprite:{...good.sprite,displayHeight:260}},{sprite:{...good.sprite,frame:{...good.sprite.frame,cutWidth:122}}},
+  {sprite:{...good.sprite,texture:{key:'cargo-east-built-crate-red-tall-123-123'}}}])assert.equal(nativeMagneticCrateVariant({...good,...patch}),undefined);
+});
+check('native two-piece wrap retains all eight frames and actual-source terrain visibility while following its real crate',f=>{
+ const b=nativeBox(f);f.gather([b]);const e=f.record(b),parts=[...e.wrapParts],source=e.body;
+ for(let frame=0;frame<8;frame++){f.move(b,4200+frame*50,5100-frame*20);f.at(1000+frame*80);
+  for(const p of parts){assert.equal(p.frame,frame);near(p.x,b.x+b.w/2);near(p.y,b.y+b.h/2);}
+  near(source.x,b.sprite.x);near(source.y,b.sprite.y);assert.equal(source.visible,false);
+ }
+ const row=f.c.crates.get(b.id);f.s.arena.solidRects.push([row.x-1,row.y-1,2,2]);f.at(1600);assert.equal(source.visible,true);
+ f.s.arena.solidRects=[];f.at(1680);assert.equal(source.visible,false);
+});
+check('native player hit and Boss ending preserve both wrap pieces until actual range end and remove all owned layers once',f=>{
+ const b=nativeBox(f),view=new MagneticPresentation(f.s,f.effects),row=f.row(b,'gather','live');
+ f.snapshot({castId:'live',stage:'gather',crates:[row]});f.s.events.emit('magnetic-gather',{castId:'live',crates:[{id:b.id,x:row.x,y:row.y}]});
+ f.snapshot({castId:'live',stage:'volley',crates:[{...row,mode:'shot'}]});view.update();const c=view.casts.get('live'),e=f.record(b,c),parts=[...e.wrapParts],body=e.body;
+ f.s.events.emit('magnetic-hit',{castId:'live',crateId:b.id,x:row.x,y:row.y,target:'player'});
+ f.s.events.emit('magnetic-end',{castId:'live',reason:'complete'});assert(parts.every(p=>p.active));assert(body.active);
+ f.move(b,5500,4800,c);f.snapshot({crates:[{...row,mode:'shot',playerHit:true,x:b.x+b.w/2,y:b.y+b.h/2}]});f.s.encounter.clock=1800;view.update();
+ assert(parts.every(p=>p.active&&p.x===b.x+b.w/2));assert.equal(body.x,b.sprite.x);
+ f.s.events.emit('magnetic-hit',{castId:'live',crateId:b.id,x:6000,y:4800,target:'range-end'});
+ assert(parts.every(p=>p.destroyCalls===1));assert.equal(body.destroyCalls,1);assert.equal(e.wrapParts,null);assertPurpleGone(e);view.destroy();
+});
+check('native reflection and R shutdown each destroy both crop parts and clone without altering real crate',f=>{
+ for(const mode of ['reflect','shutdown']){const b=nativeBox(f,mode),before=JSON.stringify(b.sprite);f.gather([b]);const e=f.record(b),owned=[...e.wrapParts,e.body];
+  if(mode==='reflect')f.mode(b,'reflect');else f.effects.clear(f.c);assert(owned.every(o=>o.destroyCalls===1));assert.equal(JSON.stringify(b.sprite),before);
+ }
 });
 
 check('one actual entity removal clears only its crate record and owned purple sprites', f => {

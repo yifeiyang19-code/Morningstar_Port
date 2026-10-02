@@ -24,6 +24,23 @@ export function selectApprovedMagneticAssets(m,d) {
  return validatePackage({...m,sheets,animations,frameData:Object.fromEntries(ids.map(id=>[id,m.frameData[id]])),audio:[]});
 }
 const selected=selectApprovedMagneticAssets(manifest,delivery);
+const NATIVE_SCALE=25/12;
+// Existing approved pixels are cropped at their native scale, never stretched.
+export function nativeMagneticCrateVariant(b) {
+ const sprite=b?.sprite,match=/^cargo-east-built-crate-(blue|red|yellow)-(\d+)-123$/.exec(sprite?.texture?.key||'');
+ if(!match)return;
+ const width=Number(match[2]),height=123;
+ if(width<1||width>262||![b.w,b.h,sprite.displayWidth,sprite.displayHeight,sprite.scaleX,sprite.scaleY,sprite.originX,sprite.originY].every(Number.isFinite)||
+    Math.abs(b.w-width*NATIVE_SCALE)>1||Math.abs(b.h-height*NATIVE_SCALE)>1||
+    Math.abs(sprite.displayWidth-b.w)>1||Math.abs(sprite.displayHeight-b.h)>1||
+    Math.abs(sprite.scaleX-NATIVE_SCALE)>1e-9||Math.abs(sprite.scaleY-NATIVE_SCALE)>1e-9||
+    sprite.frame?.cutWidth!==width||sprite.frame?.cutHeight!==height)return;
+ const padded=width+74,left=Math.ceil(padded/2),right=padded-left;
+ return {colour:match[1],nativeFootprint:[width,height],wrap:WRAP,cloneTerrain:true,
+  status:'runtime-adaptation-awaiting-review',
+  parts:[{crop:[0,0,left,216],origin:[padded/2/336,.5]},
+   {crop:[336-right,0,right,216],origin:[(336-padded/2)/336,.5]}]};
+}
 
 /** Artwork follows authoritative crate centres; no motion, selection or damage is simulated here. */
 export default class MagneticEffects {
@@ -36,11 +53,12 @@ export default class MagneticEffects {
  actual(id){return this.s.crateSprites?.find(b=>b.id===id&&b.hp>0&&b.sprite?.active!==false);}
  variant(b) {
   const texture=b?.sprite?.texture?.key;
-  return this.variants.find(v=>texture===`port-part-box${v.colour[0].toUpperCase()+v.colour.slice(1)}`&&
+  const approved=this.variants.find(v=>texture===`port-part-box${v.colour[0].toUpperCase()+v.colour.slice(1)}`&&
    Math.abs(b.h-v.worldHeight)<=1&&Math.abs(b.w*COMBAT_ZOOM-v.nativeFootprint[0])<=1&&Math.abs(b.h*COMBAT_ZOOM-v.nativeFootprint[1])<=1&&
    (!Number.isFinite(b.sprite.displayWidth)||Math.abs(b.sprite.displayWidth*COMBAT_ZOOM-v.bodyVisibleBounds[2])<=1)&&
    (!Number.isFinite(b.sprite.displayHeight)||Math.abs(b.sprite.displayHeight*COMBAT_ZOOM-v.bodyVisibleBounds[3])<=1)&&
    this.assets.sheets.has(v.wrap)&&this.assets.sheets.has(v.terrainBody));
+  return approved??(this.assets.sheets.has(WRAP)&&this.assets.animations.has(WRAP)?nativeMagneticCrateVariant(b):undefined);
  }
  supported(b){return !!this.variant(b);}
  own(c,id,x,y,depth){const sprite=this.assets.create(id,x,y,depth);c.objects.push(sprite);this.assets.sample(sprite,id,0);return sprite;}
@@ -58,6 +76,14 @@ export default class MagneticEffects {
   const b=this.actual(crate.crateId);if(!b)return;
   const variant=this.variant(b);if(!variant){this.missingCrateTypes.add(`${b.sprite?.texture?.key}:${b.w}x${b.h}`);return;}
   const depth=b.sprite.depth??452;entry.wrapAnimation=variant.wrap;entry.bodyAnimation=variant.terrainBody;
+  if(variant.cloneTerrain) {
+   entry.adaptation=variant;
+   if(!entry.wrap){entry.wrapParts=variant.parts.map(part=>this.own(c,WRAP,crate.x,crate.y,depth+2).setCrop(...part.crop).setOrigin(...part.origin));entry.wrap=entry.wrapParts[0];}
+   if(!entry.body){const sprite=b.sprite;entry.body=this.s.add.sprite(sprite.x,sprite.y,sprite.texture.key,sprite.frame.name)
+    .setScale(sprite.scaleX,sprite.scaleY).setOrigin(sprite.originX,sprite.originY).setDepth(depth+1)
+    .setTint(0xc781ff).setFlipX(sprite.flipX).setFlipY(sprite.flipY).setVisible(false);c.objects.push(entry.body);this.s.uiCamera?.ignore(entry.body);}
+   return;
+  }
   if(!entry.wrap&&this.assets.sheets.has(variant.wrap))entry.wrap=this.own(c,variant.wrap,crate.x,crate.y,depth+2);
   if(!entry.body&&this.assets.sheets.has(variant.terrainBody))entry.body=this.own(c,variant.terrainBody,crate.x,crate.y,depth+1).setVisible(false);
  }
@@ -103,8 +129,12 @@ export default class MagneticEffects {
   for(const entry of this.cargo.get(c.id)?.values()||[]) {
    const crate=c.crates.get(entry.crateId),b=this.actual(entry.crateId);
    if(!crate||!b||!PURPLE.has(crate.mode)||entry.reflected){this.removePurple(entry);continue;}
-   if(entry.wrap?.active){entry.wrap.setPosition(crate.x,crate.y);this.assets.sample(entry.wrap,entry.wrapAnimation,now-entry.at);}
-   if(entry.body?.active){entry.body.setPosition(crate.x,crate.y);this.assets.sample(entry.body,entry.bodyAnimation,now-entry.at);entry.body.setVisible(this.obstructed(b,crate));}
+   for(const wrap of entry.wrapParts??[entry.wrap])if(wrap?.active){wrap.setPosition(crate.x,crate.y);this.assets.sample(wrap,entry.wrapAnimation,now-entry.at);}
+   if(entry.body?.active){
+    if(entry.adaptation){const sprite=b.sprite;entry.body.setPosition(sprite.x,sprite.y).setOrigin(sprite.originX,sprite.originY).setFrame(sprite.frame.name).setFlipX(sprite.flipX).setFlipY(sprite.flipY);}
+    else{entry.body.setPosition(crate.x,crate.y);this.assets.sample(entry.body,entry.bodyAnimation,now-entry.at);}
+    entry.body.setVisible(this.obstructed(b,crate));
+   }
   }
   this.lockWarnings.update(c,now);
   const departures=this.departures.get(c.id)||[];
@@ -119,7 +149,7 @@ export default class MagneticEffects {
   const i=entry.context.objects.indexOf(sprite);if(i>=0)entry.context.objects.splice(i,1);
   entry.sprite=null;
  }
- removePurple(entry){if(!entry)return;for(const key of ['wrap','body']){this.remove({sprite:entry[key],context:entry.context});entry[key]=null;}}
+ removePurple(entry){if(!entry)return;for(const sprite of entry.wrapParts??[entry.wrap])this.remove({sprite,context:entry.context});this.remove({sprite:entry.body,context:entry.context});entry.wrapParts=null;entry.wrap=null;entry.body=null;}
  clear(c){this.mech.clear(c);this.lockWarnings.clear(c);this.remove(this.fields.get(c.id));this.fields.delete(c.id);for(const e of this.cargo.get(c.id)?.values()||[])this.removePurple(e);this.cargo.delete(c.id);for(const e of this.departures.get(c.id)||[])this.remove(e);this.departures.delete(c.id);}
  destroy(){if(this.dead)return;const contexts=new Set([...this.fields.values(),...[...this.cargo.values()].flatMap(m=>[...m.values()]),...[...this.departures.values()].flat()].map(e=>e.context));for(const c of contexts)this.clear(c);this.fields.clear();this.cargo.clear();this.departures.clear();this.lockWarnings.destroy();this.mech.destroy();this.dead=true;}
 }
