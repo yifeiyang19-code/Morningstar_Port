@@ -1,7 +1,7 @@
 """Package captured FullPortScene PNGs without changing their composition.
 
-Usage: python pack_lock_line_real.py <temporary-capture-directory>
-The only outputs are the five lock-line-real preview files in ../draft/.
+Usage: python pack_lock_line_real.py <temporary-capture-directory> [output-stem]
+The only outputs are five preview files in ../draft/; the default stem is lock-line-real.
 """
 
 from __future__ import annotations
@@ -9,6 +9,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import re
 import shutil
 import statistics
 import sys
@@ -194,7 +195,12 @@ def encode_and_check(images, holds):
 
 
 def main():
-    require(len(sys.argv) == 2, "Usage: pack_lock_line_real.py <capture-directory>")
+    global OUTPUT_NAMES
+    require(len(sys.argv) in (2, 3), "Usage: pack_lock_line_real.py <capture-directory> [output-stem]")
+    if len(sys.argv) == 3:
+        stem = sys.argv[2]
+        require(re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", stem) is not None, "Output stem must be a simple local name")
+        OUTPUT_NAMES = (stem + ".gif", stem + "-quarter-speed.gif", stem + "-preview.png", stem + "-gray.png", stem + "-preview.json")
     capture_dir = Path(sys.argv[1]).resolve()
     manifest_file = capture_dir / "capture.json"
     meta = json.loads(manifest_file.read_text(encoding="utf-8-sig"))
@@ -256,6 +262,7 @@ def main():
         "checks": {"canvas": list(CANVAS), "normalAndSlowPixelsIdentical": True, "slowTotalDurationRatio": 4,
                    "atLeastOneActualFlashRetained": True},
         "knownIssues": issues,
+        "integrationEvidence": meta.get("integrationEvidence"),
     }
     (OUTPUT / OUTPUT_NAMES[4]).write_text(json.dumps(preview_meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     oversize = [name for name in OUTPUT_NAMES if (OUTPUT / name).stat().st_size > MAX_FILE_BYTES]

@@ -100,3 +100,13 @@ cargo-colours与cargo-colours-terrain的正常及quarter-speed预览均1920×108
 正常：draft/lock-line-real.gif（4.55秒）；0.25倍慢放：draft/lock-line-real-quarter-speed.gif（18.20秒）。112个真实录制取帧，GIF保留34帧及所有9个记录到白闪的采样帧；256色无抖动，正常与慢放逐帧相同，慢放只将每帧时长乘四。为控制下载量采用约100ms普通采样，白闪额外保留，两个文件各约34.7MB。来源及精确采样记录在draft/lock-line-real-preview.json，截图与Rec.709灰度为同一真实源帧。新增GIF走本目录Git LFS规则，运行时PNG与所有已通过素材不动。
 
 本片段仍显示当前集成缺口：新Cargo箱型缺少整箱紫光适配；白闪尚依赖上一锁定长度与发射方向，待核心取得发射当帧targetX/Y后精确对齐。轨道中的源箱可能出镜；不为将其强塞入屏幕而改镜头。此交付不代表用户已通过实机或整招效果；机体、速度与其它候选均沿用原范围。
+
+## 2026-10-02 已接入正式镜头预览（实机视觉待确认）
+
+[正常](draft/rail-tether-integrated.gif) / [0.25倍速](draft/rail-tether-integrated-quarter-speed.gif) / [原始实机截图](draft/rail-tether-integrated-preview.png) / [同帧灰度](draft/rail-tether-integrated-gray.png)。真实 FullPortScene 来自 boss-core 的83e0db9，1920×1080 / 0.48，原生画布录制；仅声明初始合法机位与隔离其他AI为预览条件，实际选箱、吸附、公转、锁定、逐发、玩家命中和射程终点均由真实技能产生，含实际A/D输入。没有新箱、假特效事件、改轨迹、改时间轴、重绘或重构镜头。
+
+本次捕获113帧，GIF编码37帧，保留7个真实白闪观测；正常4.56秒、慢放18.24秒，同帧像素一致、时长精确4倍。释放波纹/九档原贴图未改。两只已适配原生123高east-built方箱（crate137、132）玩家命中后所有观测shot帧保持紫光，到该箱技能range-end再结束；不将本预览当作满载性能或用户整招通过。完整事件/时钟证据摘要见draft/rail-tether-integrated-preview.json。
+
+新方箱采用核心侧原生裁片包裹和自身箱纹理紫色穿墙副本，状态runtime-adaptation-awaiting-review；不属于新增PNG批准。捕获仍有六类实际箱型未适配，包含84高east-built、final-built、F53及246宽final-built123高箱；具体列表写在预览JSON，真实箱照常飞行，专属紫光缺失范围已同步核心/技能侧。原锁定线白闪终点交接及跟随镜头偶尔裁到轨道仍待核心联调。
+
+新方箱候选每箱两张包裹裁片与一张自身穿墙副本，固定25/12；十箱两项含脱离瞬间尘土/火花保守上限70贴图对象（20包裹+10穿墙+10尘土+30火花），额外粒子发射器0。预警、Boss波纹和机体另计；原九档正式包预算不改，候选满载性能未实测。
