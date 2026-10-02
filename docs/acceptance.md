@@ -4,7 +4,7 @@
 
 清道夫真实推箱组合：`node tools/acceptance_scavenger_push.cjs`。脚本使用 boss-core 的 8003 端口，运行前关闭占用该端口的预览；从 Cargo / 东地下的正式区域入口开始，以 A/D、空格和双击方向键走到箱旁、上箱、推箱和脱离。仅定位并固定 Boss、隔离其他自动技能和指定单招，不改玩家/箱体坐标、生命、时钟或地图。检查地面电面随邻箱改变轮廓、箱顶电面随实际推箱平移、Dash 期间免伤、离开后无残留伤害、六秒到期和 R 清理，输出 PASS/FAIL、截图、状态与追踪到 `artifacts/acceptance/scavenger-push/<UTC时间>/`。未覆盖真实摧毁承载箱、全部斜坡/箱堆组合或自然全技能战斗；Cargo 上层货架先挡住落雷的箱顶不作为箱顶承载用例。
 
-管网超压专项：`node tools/check_full_port_steam_flow.mjs`、`node tools/check_full_port_overpressure.mjs` 检查真实空隙传播、伤害与互斥；`node tools/acceptance_overpressure.cjs` 用 A 撤离、D＋空格二段跳越过现有货箱，实测箱后先安全、可见漏流到达后才受伤，并检查暂停、消散及 R 清理。证据在 `artifacts/acceptance/boss-overpressure/<UTC时间>/`。采用 24 世界单位保守网格，格内碰到实体即封闭，过窄缝隙不模拟；不是流体仿真或全技能平衡验收。烟汽六帧和喷口分别复用已购 CraftPix Basement 的 `4 Animated objects/Smoke.png`、`3 Objects/1 Pipe/2.png`，未重画或缩放源文件。
+管网超压专项（2026-10-01：只限西地下，东地下禁止选用）：`node tools/check_full_port_steam_flow.mjs`、`node tools/check_full_port_overpressure.mjs` 检查真实空隙传播、伤害与互斥；`node tools/acceptance_overpressure.cjs` 用 A 撤离、D＋空格二段跳越过现有货箱，实测箱后先安全、可见漏流到达后才受伤，并检查暂停、消散及 R 清理。证据在 `artifacts/acceptance/boss-overpressure/<UTC时间>/`。采用 24 世界单位保守网格，格内碰到实体即封闭，过窄缝隙不模拟；不是流体仿真或全技能平衡验收。烟汽六帧和喷口分别复用已购 CraftPix Basement 的 `4 Animated objects/Smoke.png`、`3 Objects/1 Pipe/2.png`，未重画或缩放源文件。
 
 断层裁决专项：`node tools/check_full_port_bridge_cut.mjs`、`node tools/check_full_port_fracture.mjs` 检查桥段拆分和技能规则；`node tools/acceptance_fracture.cjs` 在显式桥段定位后用 A 撤离、D 走入真实断口并自然落地，核对 300 伤害上限、环境中断与 R 恢复。证据在 `artifacts/acceptance/boss-fracture/<UTC时间>/`。不增加保底平台；未覆盖全图所有破坏组合或自由战斗平衡。
 
@@ -63,3 +63,5 @@ Boss 主动出招专项：`node tools/acceptance_aggression.cjs`。默认12分�
 清道夫局部特效接入（2026-09-29）：使用独立ScavengerPresentation适配层，仅订阅现有事件一次；不设置全接管scene.scavengerVfx；轮廓接口供预警、电流与伤害共用，正式场景不再走坡面旧电弧回退。模块检查：check_vfx_asset_package.mjs、check_scavenger_call_vfx.mjs、check_scavenger_lightning_vfx.mjs、check_scavenger_targeting_vfx.mjs。素材来自boss-vfx 4b9ed08，未取飞弹/锚链；signal-flare-trail粗稿仅随manifest预载，不播放；特效核心已另行确认新信号方向获通过，正式信号、余雷及水平电面已从c9e53ac定点接入，另跑check_scavenger_signal_vfx.mjs和check_scavenger_aftermath_vfx.mjs；最新规则取消云层；实机验证信号出屏与固定红圈锁定同帧、没有额外寻找延迟。当前不代表完整清道夫美术、主观音效或全场平衡通过。
 
 轮廓专项：`node tools/check_scavenger_contour.mjs`、`node tools/check_scavenger_contour_vfx.mjs`，以及 `node tools/acceptance_scavenger.cjs` 的Cargo真箱/入口斜坡真实D+Space步骤。初始定位和单招隔离明确为fixture；移动箱及移除目前是逻辑验证，凸角/端帽精修和坡面裁片接缝待视觉审阅。
+
+右塔五台切片：`node tools/acceptance_tower.cjs` 以真实A/D、Space、S、M、R输入，等待自然12秒选台/4秒充满，检查一次贡献、高跳、移动承载、重复踩台、暂停及重试清理；输出明确PASS/FAIL与失败步骤。截图、输入状态、源码哈希和trace保存在本地 `artifacts/acceptance/tower/<UTC时间>/`，不提交。`node tools/check_tower_charge.mjs` 和 `node tools/check_global_emp.mjs` 检查调参、事件、冷却、EMP效果与清理；六/八台夹具仅规则验证，当前五台不能自然触发六格EMP。五台完整行程已随最右梯启用，整塔攀登/专属表现/总控室和子弹时间另验收。

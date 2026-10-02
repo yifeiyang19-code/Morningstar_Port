@@ -27,6 +27,19 @@
 - 用户反馈“损毁的太少。主机区两个按钮太近，范围通过。激活修复的方式，区域未写明。”仅锁定右侧主机区 x17040–19600、y5408–6432，热区内缘 x17080–19560、y5448–6432，左冷舱不发热；规则改写 design-spec 3.5 的旧整船舱升温条目。
 - 整体灰盒未通过；扩大两层损毁、拉开按钮、明确左冷舱终端与 E 激活区及两阶段施工范围的修订待确认。位置示意：`assets/images/regions/dock/review/dock-greybox.html`，不是实机截图或镜头概念；运行时 CABIN 与区域几何尚未改动。
 - map-dock 已合并 main 0e26614；采用 dock.js / dock.art.js 分工，shared.js 及跨区接口只读。后续先通过灰盒，再进入实机与镜头概念。
+
+### boss-core：右塔充能基础切片与西地下管网超压
+
+- 2026-10-01用户批准总控室/双时钟方案，并明确删除东地下管网超压、仅西地下可用。区域选择与21项规则检查同步，不新增东地下替代招式；旧素材保留。右塔不重复贡献凑六格，等上方平台扩建。
+- 新TowerChargeState / FullPortTowerCharge复用五台600×50灰盒和同一碰撞/导航位置，12秒选2台、4秒满能、每台一格、高跳首跳速度乘sqrt(1.5)、随脉冲台进度60→220/s、S下穿、载人、M冻结和R清理。FullPortGlobalEMP接三波传播、一次环境命中、4秒/狂暴2秒击晕、墙内完整机体移出、召唤物清除、炮台断电与控制台10秒断电接口；干扰只提供世界期限，专属特效待核心接入。所有推荐参数集中TOWER_TUNING；事件及双时钟待实现协议见Right-tower-console-clock-plan.md。
+- 新规则检查：充能10组、EMP10组PASS；既有管网21项、能源8项、伤害9项、追击10组PASS。六/八台夹具不替代自然六格实机或狂暴验收。
+- 初次五台实机使用area=east普通巡览入口作为明确起点，A/D、Space、S、M、R真实输入，无状态/位置/时钟/生命赋值。6步/7段路线PASS、错误0、169份源码哈希一致：普通跳高251.25→378.42（1.506倍），无输入两秒平台/玩家同移−228.56；一次贡献、再踩不加格和高跳保留通过。证据仅本地artifacts/acceptance/tower/2026-10-02T00-55-41-912Z/。原脚本短间隔D误触Dash的FAIL保留，改等待实际双击窗口，不改玩法。
+- 同步新地图前基础验收41项/32段真实键盘路线PASS、错误0，证据artifacts/acceptance/2026-10-02T00-56-27-105Z/。此时P1因旧梯位置暂静止；main随后完成右梯外移，合并后须重测五台动态，不以本组替代。
+- 最终合并main 9b7be33（最右梯/左按钮、总控室井口及东外侧封填）为b1b531b，两处规格/任务冲突按最新地图与技能规则合并。五台均自动启用完整横移，未改地图坐标。新版真实A/D对齐移动P1后Space登台，S/S逐层返回G、再登P1不重复加格；6步/7段路线PASS、错误0、169份源码哈希一致，载人同移−226.67。证据artifacts/acceptance/tower/2026-10-02T01-03-51-461Z/；原单S必到G的旧脚本假设FAIL保留。最终基础acceptance 41项/32路线PASS、错误0、169份哈希一致（artifacts/acceptance/2026-10-02T01-02-16-634Z/）。东梯接口专项PASS。
+- 西地下实机脚本移除已取消的东地下固定坐标，使用西B2真实退路及西B1现有箱(6470,6864)、374.4×176；8项PASS/错误0/169份源码哈希一致。A退避、D+两次Space越箱、可见绕流先到再20/跳DOT、累计300≤480、封锁互斥/M暂停及R清理通过；明确定位东总控室时Boss可见但inRegion/choose/start皆false。证据artifacts/acceptance/boss-overpressure/2026-10-02T01-06-05-223Z/。初始位置和专招冷却是隔离夹具，非全图走路或自由战斗证明；西区真实地形/箱子未注入。旧夹具位置、selector收招wasBusy及浮点600ms修正仅测试，FAIL保留。
+- 本轮代码文件：PlayerController、PlayerMovement、FullPortScene、FullPortArena、FullPortEncounter、FullPortOverpressure；新增TowerChargeState、FullPortTowerCharge、FullPortGlobalEMP，以及check_tower_charge、check_global_emp、acceptance_tower；更新管网检查及验收说明。截图/输入日志/trace仅留artifacts/，不提交。
+
+
 ### map-east：总控室结构变更（已实现待验收）
 
 - 用户明确确认v2：东地下由货运隧道改为右塔下方总控室，仅B2梯进出；取消隧道/列车、检修道、两站两杆、六个固定喷口与格挡充能。右塔03五台方案保持，Defense仍只读。已整份读取主目录tmp/handoff/right-tower-underground-brief.md，worktree内该临时文件不存在；未把推荐数值当成结构验收通过。
@@ -718,3 +731,11 @@
 - 对照图依次为新关键状态概念、上轮同机位实机参考及其实机Rec.709灰度。实机参考明确沿用上轮；本轮运行时代码/几何均未修改，不用概念图冒充新粉碎实机效果。
 
 - 最终同步main的Boss追击修复后，以6e1dc95运行规定合并回归：41项/32段真实按键路线PASS，浏览器错误0，166个源文件哈希一致，报告与trace完整。三态1920×1080/265色色板/编辑范围外RGBA差异0检查与独立只读范围核对通过；无运行时代码差分。证据：artifacts/acceptance/2026-10-01T23-05-00-419Z/。关键概念仍待用户判定，粉碎动态未接入。
+
+### 右塔电梯与东地下接口（2026-10-01，已实现待验收）
+- 按用户确认将east舱移至32008–32448、保持440宽、G/B2停靠与初始B2；两层按钮、互动区和标签统一井左31918。G地面止于32008，门槛无缝承接，删除旧右地面。
+- 合入map-east 609786e/5d7a4ad的实际井口裁切和设备占位；共享underEast范围[29376,6376,3072,1816]、入口[30480,7808]。五台已通过平台的尺寸、坐标、横移范围保持。
+- 只填实原右边界外侧空带，内侧x32448保持；正式Blink落点算法拒绝(32560,7773)，左呼叫点仍有效。
+- 浏览器使用明确的局部起点，A/D正常进出舱、同一E互动入口呼叫和可见W/S输入控件选层。G→B2及B2→G均测到1120/s可见升降、全程闭门遮挡/站立/无敌、到站释放、左侧退出关门、保持关闭及再次按铃开门。局部乘梯证据不算全图通行。
+- 本地证据：artifacts/acceptance/east-lift-20261001/Lift-east-{S,W}-input.json及两张FullPortCapture原始1920×1080实机PNG；过程图不提交。check_east_lift_interface、check_full_port_lifts、check_lift_input、check_lift_presentation通过；acceptance证据见artifacts/acceptance/2026-10-01T23-38-35-474Z/。
+- 尚待用户确认接口与新总控室灰盒；设备功能、悬浮平台运动/充能、Boss室内体验由map-east/boss-core继续，Cargo美术另行恢复。

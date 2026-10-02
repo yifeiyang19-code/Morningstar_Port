@@ -37,7 +37,7 @@ export default class FullPortFacilities {
    l.view=new LiftPresentation(this.s,l);l.car=l.view.back;l.left=l.view.left;l.right=l.view.right;
    l.floor=this.s.arena.createStaticRect(spec.id+' car floor',l.x,l.y,l.w,22,this.s.platformBodies,{kind:'platform',oneWay:true});l.floorValues=[l.x,l.y,l.w,22];this.s.arena.platformRects.push(l.floorValues);
    for(let y=Math.min(...l.ys)-220;y<Math.max(...l.ys);y+=430*l.scale)this.renderer.sprite('rail',l.x+l.w*.35,y,l.scale,-20);
-   spec.stops.forEach((f,i)=>{const n=this.node('lift',`${spec.id} ${f}`,l.x+l.w+90,l.ys[i]);n.lift=l;n.stop=i;});return l;
+   spec.stops.forEach((f,i)=>{const n=this.node('lift',`${spec.id} ${f}`,spec.callX??l.x+l.w+90,l.ys[i]);n.lift=l;n.stop=i;});return l;
   });
  }
  createCranes(){

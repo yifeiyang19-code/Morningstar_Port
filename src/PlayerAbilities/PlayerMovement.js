@@ -87,7 +87,7 @@ export default class PlayerMovement {
       scene.jumpCount < scene.maxJumps
     ) {
       const power = scene.jumpCount === 0
-        ? jumpPower
+        ? (scene.towerCharge?.jumpPower(jumpPower) ?? jumpPower)
         : doubleJumpPower;
 
       player.setVelocityY(power);
