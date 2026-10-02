@@ -13,6 +13,8 @@
 - 日常坡道专项49条/294双向模拟PASS；26目标扩宽-only、CABIN/地下封板不变、图形与碰撞对应、船内无箱以及局部刷新边界专项PASS。实机图及输入记录仅留当前任务本地目录，图为1920×1080、COMBAT_ZOOM尺度，非生成图。
 - 修正核对输入后，修复态C3错层甲板10点与C1上下断梯8点往返均PASS；初始/加固后同取景截图为任务本地 `dock-fractured-current-live.png` / `dock-fractured-repaired-current-live.png`。修复绘制26次身份连续记录 `dock-fractured-repair-state.json`、实际贴墙A输入状态 `dock-wall-held-A-state.txt` 同目录保存。首遍短缝漏跳FAIL记录保留，未用定位、速度覆盖或改平地形替代路线。
 - 合并前正式 `node tools/acceptance.cjs` 退出0，41项/32段真实键盘路线PASS、浏览器错误0；证据 `artifacts/acceptance/2026-10-02T02-23-30-503Z/result.json`，169份源码SHA256与最终源码一致。8007改为本地无缓存预览，避免刷新时仍显示旧码头脚本；运行时只改dock两个文件，共享模块与断言保持。
+- 同步main d48e591东地下新内容后，最终验收再次退出0、41项/32段路线PASS、浏览器错误0；`artifacts/acceptance/2026-10-02T02-28-17-977Z/result.json` 的169份源码SHA256与最终工作树完全一致。
+
 ### map-east：总控室陈设减法与漏电监视墙（已实现待验收）
 
 - 按用户最新陈设要求删除通信柜、记录服务器、备用电池柜、信号机架、检修面板与装饰加固门，只保留总控台和八屏监视墙。总控台仍使用underEast-console锚点(30480,7808)，本轮推荐灰盒宽280/高48，低于玩家70体高，台体无碰撞；室内结构、400/325 Boss尺度、最右B2梯/井左按钮及全部共享接口原样保持。
