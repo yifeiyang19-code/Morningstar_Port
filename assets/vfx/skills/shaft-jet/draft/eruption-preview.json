@@ -1,0 +1,701 @@
+{
+  "date": "2026-10-02",
+  "status": "implemented-awaiting-review",
+  "authorizedForCoreIntegration": false,
+  "scope": "Eruption column cycle and rising steam head material previews only; no engine/gameplay/main changes. Approved pressure assets unchanged.",
+  "formalCamera": {
+    "canvas": [
+      1920,
+      1080
+    ],
+    "zoom": 0.48
+  },
+  "scale": {
+    "numerator": 25,
+    "denominator": 12
+  },
+  "columns": [
+    {
+      "centerX": 758,
+      "bottomY": 925,
+      "height": 360,
+      "width": 86
+    },
+    {
+      "centerX": 960,
+      "bottomY": 925,
+      "height": 540,
+      "width": 86
+    },
+    {
+      "centerX": 1162,
+      "bottomY": 925,
+      "height": 720,
+      "width": 86
+    }
+  ],
+  "previewTiming": {
+    "warningMs": 1800,
+    "riseMs": 90,
+    "riseCurve": "ease-out cubic, previously confirmed core visual fixture only",
+    "holdMs": 1280,
+    "frameMs": 80,
+    "inspectionGapsMs": [
+      400,
+      600
+    ]
+  },
+  "actualGameplayTiming": "Actual v2 frontY currently supplied by skill core at3000world/s. This composite90ms fixture does not replace actual frontY or change damage, warning, hold or recovery.",
+  "background": "Unedited native1920x1080 PTS3.015s frame of user-confirmed shaft-jet-demo.webm; this is a material composite, not new runtime acceptance.",
+  "parts": [
+    {
+      "id": "eruption-body",
+      "file": "draft/eruption-body.png",
+      "nativeFrame": [
+        96,
+        144
+      ],
+      "frames": 8,
+      "pivot": {
+        "x": 48,
+        "y": 72
+      },
+      "source": "new",
+      "stretch": "none",
+      "columns": 4,
+      "rows": 2,
+      "durationsMs": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "origin": "source/eruption-body-generated.png; source/eruption-body-reference.png; source/eruption-body-core-reference.png",
+      "frameData": [
+        {
+          "frame": 0,
+          "bounds": {
+            "x": 15,
+            "y": 0,
+            "width": 73,
+            "height": 144
+          },
+          "sockets": {
+            "flowCenter": {
+              "x": 48,
+              "y": 72
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 1,
+          "bounds": {
+            "x": 13,
+            "y": 0,
+            "width": 72,
+            "height": 144
+          },
+          "sockets": {
+            "flowCenter": {
+              "x": 48,
+              "y": 72
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 2,
+          "bounds": {
+            "x": 11,
+            "y": 0,
+            "width": 70,
+            "height": 144
+          },
+          "sockets": {
+            "flowCenter": {
+              "x": 48,
+              "y": 72
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 3,
+          "bounds": {
+            "x": 9,
+            "y": 0,
+            "width": 74,
+            "height": 144
+          },
+          "sockets": {
+            "flowCenter": {
+              "x": 48,
+              "y": 72
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 4,
+          "bounds": {
+            "x": 14,
+            "y": 0,
+            "width": 73,
+            "height": 144
+          },
+          "sockets": {
+            "flowCenter": {
+              "x": 48,
+              "y": 72
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 5,
+          "bounds": {
+            "x": 15,
+            "y": 0,
+            "width": 70,
+            "height": 144
+          },
+          "sockets": {
+            "flowCenter": {
+              "x": 48,
+              "y": 72
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 6,
+          "bounds": {
+            "x": 9,
+            "y": 0,
+            "width": 75,
+            "height": 144
+          },
+          "sockets": {
+            "flowCenter": {
+              "x": 48,
+              "y": 72
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 7,
+          "bounds": {
+            "x": 10,
+            "y": 0,
+            "width": 72,
+            "height": 144
+          },
+          "sockets": {
+            "flowCenter": {
+              "x": 48,
+              "y": 72
+            }
+          },
+          "contacts": []
+        }
+      ]
+    },
+    {
+      "id": "eruption-core",
+      "file": "draft/eruption-core.png",
+      "nativeFrame": [
+        96,
+        144
+      ],
+      "frames": 8,
+      "pivot": {
+        "x": 48,
+        "y": 72
+      },
+      "source": "modified",
+      "stretch": "none",
+      "notes": "Extracted authored core pixels from the new body; synced phase, no drawn lines",
+      "columns": 4,
+      "rows": 2,
+      "durationsMs": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "origin": "source/eruption-body-generated.png; source/eruption-body-reference.png; source/eruption-body-core-reference.png",
+      "frameData": [
+        {
+          "frame": 0,
+          "bounds": {
+            "x": 34,
+            "y": 0,
+            "width": 28,
+            "height": 144
+          },
+          "sockets": {
+            "flowCenter": {
+              "x": 48,
+              "y": 72
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 1,
+          "bounds": {
+            "x": 34,
+            "y": 0,
+            "width": 28,
+            "height": 144
+          },
+          "sockets": {
+            "flowCenter": {
+              "x": 48,
+              "y": 72
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 2,
+          "bounds": {
+            "x": 34,
+            "y": 0,
+            "width": 28,
+            "height": 144
+          },
+          "sockets": {
+            "flowCenter": {
+              "x": 48,
+              "y": 72
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 3,
+          "bounds": {
+            "x": 34,
+            "y": 0,
+            "width": 28,
+            "height": 144
+          },
+          "sockets": {
+            "flowCenter": {
+              "x": 48,
+              "y": 72
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 4,
+          "bounds": {
+            "x": 34,
+            "y": 0,
+            "width": 28,
+            "height": 144
+          },
+          "sockets": {
+            "flowCenter": {
+              "x": 48,
+              "y": 72
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 5,
+          "bounds": {
+            "x": 34,
+            "y": 0,
+            "width": 28,
+            "height": 144
+          },
+          "sockets": {
+            "flowCenter": {
+              "x": 48,
+              "y": 72
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 6,
+          "bounds": {
+            "x": 34,
+            "y": 0,
+            "width": 28,
+            "height": 144
+          },
+          "sockets": {
+            "flowCenter": {
+              "x": 48,
+              "y": 72
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 7,
+          "bounds": {
+            "x": 34,
+            "y": 0,
+            "width": 28,
+            "height": 144
+          },
+          "sockets": {
+            "flowCenter": {
+              "x": 48,
+              "y": 72
+            }
+          },
+          "contacts": []
+        }
+      ]
+    },
+    {
+      "id": "eruption-head",
+      "file": "draft/eruption-head.png",
+      "nativeFrame": [
+        144,
+        96
+      ],
+      "frames": 8,
+      "pivot": {
+        "x": 72,
+        "y": 8
+      },
+      "source": "new",
+      "stretch": "none",
+      "columns": 8,
+      "rows": 1,
+      "durationsMs": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "origin": "source/eruption-head-generated.png; source/eruption-head-reference.png",
+      "frameData": [
+        {
+          "frame": 0,
+          "bounds": {
+            "x": 7,
+            "y": 10,
+            "width": 129,
+            "height": 63
+          },
+          "sockets": {
+            "bodyJoin": {
+              "x": 72,
+              "y": 71
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 1,
+          "bounds": {
+            "x": 10,
+            "y": 10,
+            "width": 127,
+            "height": 63
+          },
+          "sockets": {
+            "bodyJoin": {
+              "x": 72,
+              "y": 71
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 2,
+          "bounds": {
+            "x": 7,
+            "y": 9,
+            "width": 130,
+            "height": 64
+          },
+          "sockets": {
+            "bodyJoin": {
+              "x": 72,
+              "y": 71
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 3,
+          "bounds": {
+            "x": 10,
+            "y": 10,
+            "width": 127,
+            "height": 63
+          },
+          "sockets": {
+            "bodyJoin": {
+              "x": 72,
+              "y": 72
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 4,
+          "bounds": {
+            "x": 7,
+            "y": 8,
+            "width": 131,
+            "height": 65
+          },
+          "sockets": {
+            "bodyJoin": {
+              "x": 72,
+              "y": 72
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 5,
+          "bounds": {
+            "x": 10,
+            "y": 8,
+            "width": 126,
+            "height": 65
+          },
+          "sockets": {
+            "bodyJoin": {
+              "x": 72,
+              "y": 71
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 6,
+          "bounds": {
+            "x": 8,
+            "y": 10,
+            "width": 129,
+            "height": 63
+          },
+          "sockets": {
+            "bodyJoin": {
+              "x": 72,
+              "y": 72
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 7,
+          "bounds": {
+            "x": 8,
+            "y": 10,
+            "width": 129,
+            "height": 63
+          },
+          "sockets": {
+            "bodyJoin": {
+              "x": 72,
+              "y": 72
+            }
+          },
+          "contacts": []
+        }
+      ]
+    }
+  ],
+  "joinRows": [
+    71,
+    71,
+    71,
+    72,
+    72,
+    71,
+    72,
+    72
+  ],
+  "verticalRepeat": "All body/core source first and last rows equal per frame; repeat same phase, crop final native segment. No scaling width/height.",
+  "visualOpacity": {
+    "body": 0.88,
+    "core": 0.82,
+    "head": 0.88
+  },
+  "fourColumnCoverage": [
+    {
+      "ageMs": 30,
+      "columns": [
+        {
+          "centerX": 758,
+          "meanAlpha": 0.2746,
+          "opaqueFraction": 0.0119
+        },
+        {
+          "centerX": 960,
+          "meanAlpha": 0.2652,
+          "opaqueFraction": 0.0079
+        },
+        {
+          "centerX": 1162,
+          "meanAlpha": 0.2645,
+          "opaqueFraction": 0.0059
+        },
+        {
+          "centerX": 1364,
+          "meanAlpha": 0.262,
+          "opaqueFraction": 0.0059
+        }
+      ]
+    },
+    {
+      "ageMs": 90,
+      "columns": [
+        {
+          "centerX": 758,
+          "meanAlpha": 0.3891,
+          "opaqueFraction": 0.0119
+        },
+        {
+          "centerX": 960,
+          "meanAlpha": 0.3756,
+          "opaqueFraction": 0.0079
+        },
+        {
+          "centerX": 1162,
+          "meanAlpha": 0.3567,
+          "opaqueFraction": 0.0059
+        },
+        {
+          "centerX": 1364,
+          "meanAlpha": 0.371,
+          "opaqueFraction": 0.0059
+        }
+      ]
+    },
+    {
+      "ageMs": 330,
+      "columns": [
+        {
+          "centerX": 758,
+          "meanAlpha": 0.3891,
+          "opaqueFraction": 0.0119
+        },
+        {
+          "centerX": 960,
+          "meanAlpha": 0.3696,
+          "opaqueFraction": 0.0079
+        },
+        {
+          "centerX": 1162,
+          "meanAlpha": 0.345,
+          "opaqueFraction": 0.0059
+        },
+        {
+          "centerX": 1364,
+          "meanAlpha": 0.3593,
+          "opaqueFraction": 0.0059
+        }
+      ]
+    },
+    {
+      "ageMs": 650,
+      "columns": [
+        {
+          "centerX": 758,
+          "meanAlpha": 0.3696,
+          "opaqueFraction": 0.0119
+        },
+        {
+          "centerX": 960,
+          "meanAlpha": 0.3673,
+          "opaqueFraction": 0.0079
+        },
+        {
+          "centerX": 1162,
+          "meanAlpha": 0.3652,
+          "opaqueFraction": 0.0059
+        },
+        {
+          "centerX": 1364,
+          "meanAlpha": 0.3617,
+          "opaqueFraction": 0.0059
+        }
+      ]
+    }
+  ],
+  "particleEmitters": 0,
+  "files": {
+    "eruption-column.gif": {
+      "frames": 18,
+      "durationMs": 2280,
+      "bytes": 5878297
+    },
+    "eruption-column-quarter-speed.gif": {
+      "frames": 18,
+      "durationMs": 9120,
+      "bytes": 5878297
+    },
+    "eruption-front.gif": {
+      "frames": 45,
+      "durationMs": 4170,
+      "bytes": 10652231
+    },
+    "eruption-front-quarter-speed.gif": {
+      "frames": 45,
+      "durationMs": 16680,
+      "bytes": 10652231
+    }
+  },
+  "checks": [
+    "PNG grid/alpha/palette/nonempty and fixed pivots",
+    "body/core per-frame vertical seams equal",
+    "approved warning PNG/GIF hashes unchanged",
+    "all GIF frames decoded and durations verified",
+    "normal/slow exact4x timing and samepixels",
+    "1920x1080 formal canvas"
+  ],
+  "missing": [
+    "User visual approval for eruption body/core/head",
+    "Formal packaging and core integration authorization for these new textures",
+    "Runtime player-operation acceptance",
+    "Burst, grate cover motion, lateral spill, top cloud, shock ring, decay and player state effects"
+  ],
+  "gifTiming": {
+    "riseFrameMs": [
+      20,
+      20,
+      20,
+      30
+    ],
+    "minFrameMs": 20,
+    "quarterSpeedMultiplier": 4,
+    "browserDelayClampAvoided": true
+  },
+  "objectBudget": {
+    "maxPreviewHeightCanvasPx": 720,
+    "nativeBodySegmentsPerColumnMax": 5,
+    "bodyAndCoreLayers": 2,
+    "headAndGratePerColumn": 2,
+    "fourColumnDrawBlocksMax": 48,
+    "particleEmitters": 0
+  }
+}
