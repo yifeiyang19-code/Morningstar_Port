@@ -1,3 +1,5 @@
+import { jumpProfile } from './JumpProfile.js';
+
 export default class PlayerMovement {
   constructor(scene, player, config, updateHitbox, stateMachine = null) {
     this.scene = scene;
@@ -12,6 +14,52 @@ export default class PlayerMovement {
     this.previousVelocityY = 0;
     this.autoStepHeights = this.config.autoStepHeights ?? [18, 34, 52, 66];
     this.lastAutoStepAt = 0;
+    this.jumpBurst = null;
+    this.afterPhysicsStep = () => this.refreshJumpBurst();
+    const physicsWorld = scene.physics?.world;
+    physicsWorld?.on?.('worldstep', this.afterPhysicsStep);
+    scene.events?.once?.('shutdown', () => {
+      this.cancelJumpBurst();
+      physicsWorld?.off?.('worldstep', this.afterPhysicsStep);
+    });
+  }
+
+  baseBodyGravity() {
+    const gravity = this.player?.body?.gravity?.y ?? 0;
+    return this.jumpBurst && Math.abs(gravity - this.jumpBurst.appliedBodyGravity) < 1e-6
+      ? this.jumpBurst.bodyGravity : gravity;
+  }
+
+  profile(power) {
+    const world = this.scene.physics?.world;
+    const multiplier = this.scene.sys?.settings?.key === 'FullPortScene' ? (this.config.jumpBurstMultiplier ?? 1) : 1;
+    return jumpProfile(power, (world?.gravity?.y ?? 900) + this.baseBodyGravity(), multiplier, 1 / (world?.fps || 60));
+  }
+
+  cancelJumpBurst() {
+    const body = this.player?.body, burst = this.jumpBurst;
+    if (body?.gravity && burst && Math.abs(body.gravity.y - burst.appliedBodyGravity) < 1e-6) body.gravity.y = burst.bodyGravity;
+    this.jumpBurst = null;
+  }
+
+  refreshJumpBurst() {
+    if (!this.jumpBurst) return;
+    const s = this.scene, b = this.player?.body;
+    if (!b || b.enable === false || b.allowGravity === false || b.velocity.y >= 0 || b.blocked.up || b.touching.up ||
+        s.controlsLocked || s.gameOver || s.playerLiftInvulnerable || this.isClimbing ||
+        s.playerController?.directionalDash?.isDashing || s.playerController?.blinkAbility?.isBlinking ||
+        Math.abs((b.gravity?.y ?? 0) - this.jumpBurst.appliedBodyGravity) > 1e-6) this.cancelJumpBurst();
+  }
+
+  launchJump(power) {
+    this.cancelJumpBurst();
+    const body = this.player?.body, profile = this.profile(power);
+    if (!profile || !body?.gravity || profile.ascentGravity === profile.baseGravity) return power;
+    const bodyGravity = body.gravity.y;
+    const appliedBodyGravity = bodyGravity + profile.ascentGravity - profile.baseGravity;
+    this.jumpBurst = {...profile, bodyGravity, appliedBodyGravity};
+    body.gravity.y = appliedBodyGravity;
+    return profile.velocity;
   }
 
   update(time, delta) {
@@ -19,6 +67,7 @@ export default class PlayerMovement {
     const player = this.player;
 
     if (!player || !player.active || !player.body) return;
+    this.refreshJumpBurst();
 
     if (this.updateLadderMovement(time, delta)) {
       return;
@@ -87,7 +136,7 @@ export default class PlayerMovement {
       scene.jumpCount < scene.maxJumps
     ) {
       const basePower = scene.jumpCount === 0 ? jumpPower : doubleJumpPower;
-      const power = scene.towerCharge?.jumpPower(basePower) ?? basePower;
+      const power = scene.towerCharge?.jumpPower(basePower, p => this.launchJump(p)) ?? this.launchJump(basePower);
 
       player.setVelocityY(power);
       const jumpKind = scene.jumpCount === 0 ? "jump" : "double";

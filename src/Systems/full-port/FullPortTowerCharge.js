@@ -92,13 +92,13 @@ export default class FullPortTowerCharge {
   this.emit('tower-jump-ready',{cycleId:this.model.cycleId,platformId:p.key,x:this.s.player.body.center.x,y:p.y});
   return true;
  }
- jumpPower(basePower){
+ jumpPower(basePower,launch=p=>p){
   if(!Number.isFinite(basePower)||basePower>=0)return basePower;
   // Pickup can happen on the landing/jump frame before Scene.update advances
   // the tower. Store it on the player, so walking off cannot lose the benefit.
   this.collect(this.standingPlatform());
-  const boost=this.jumpBoost;if(!boost)return basePower;this.jumpBoost=null;
-  const power=basePower*TOWER_TUNING.jumpVelocityMultiplier;
+  const boost=this.jumpBoost;if(!boost)return launch(basePower);this.jumpBoost=null;
+  const power=launch(basePower*TOWER_TUNING.jumpVelocityMultiplier);
   this.emit('tower-platform-boost',{cycleId:boost.cycleId,platformId:boost.platformId,x:this.s.player.body.center.x,y:this.s.player.body.bottom,jumpVelocity:power});
   return power;
  }

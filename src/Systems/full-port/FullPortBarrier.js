@@ -1,4 +1,5 @@
 import PlayerAbilityConfig from '../../PlayerAbilities/PlayerAbilityConfig.js';
+import {jumpProfile,jumpRiseAt} from '../../PlayerAbilities/JumpProfile.js';
 
 export const BARRIER_TUNING=Object.freeze({warning:1400,duration:6000,cooldown:28000,width:64,height:96});
 const overlap=(a,b)=>a[0]<b[0]+b[2]&&a[0]+a[2]>b[0]&&a[1]<b[1]+b[3]&&a[1]+a[3]>b[1];
@@ -8,13 +9,14 @@ const overlap=(a,b)=>a[0]<b[0]+b[2]&&a[0]+a[2]>b[0]&&a[1]<b[1]+b[3]&&a[1]+a[3]>b
 export function barrierPlacement(scene,candidate,ignore=null){
  if(!candidate||!Number.isFinite(candidate.x)||!Number.isFinite(candidate.y))return null;
  const cfg=scene.playerController?.config||PlayerAbilityConfig,p=scene.player.body;
- const gravity=scene.physics.world.gravity.y+(p.gravity?.y||0),v=-cfg.jumpPower,speed=cfg.runSpeed;
- if(gravity<=0||v<=0||speed<=0)return null;
- const t=2*v/gravity,half=speed*t/2,w=p.width,h=p.height,x=candidate.x;
+ const movement=scene.playerController?.movement,gravity=scene.physics.world.gravity.y+(movement?.baseBodyGravity?.()??p.gravity?.y??0),speed=cfg.runSpeed;
+ const profile=movement?.profile?.(cfg.jumpPower)??jumpProfile(cfg.jumpPower,gravity);
+ if(!profile||speed<=0)return null;
+ const t=profile.duration,half=speed*t/2,w=p.width,h=p.height,x=candidate.x;
  const floor=scene.arena.allRects.find(r=>r!==ignore&&Math.abs(r[1]-candidate.y)<100&&r[0]<=x-half-w&&r[0]+r[2]>=x+half+w);
  if(!floor)return null;
  const y=floor[1],rect=[x-BARRIER_TUNING.width/2,y-BARRIER_TUNING.height,BARRIER_TUNING.width,BARRIER_TUNING.height];
- const envelope=[x-half-w,y-v*v/(2*gravity)-h-8,2*(half+w),v*v/(2*gravity)+h+16];
+ const envelope=[x-half-w,y-profile.height-h-8,2*(half+w),profile.height+h+16];
  const layout=scene.layout;
  if((layout.stairs||[]).some(r=>overlap(envelope,[Math.min(r.x1,r.x2)-40,Math.min(r.y1,r.y2)-40,Math.abs(r.x2-r.x1)+80,Math.abs(r.y2-r.y1)+80])))return null;
  if((layout.lifts||[]).some(r=>x+half+w>r.x-80&&x-half-w<r.x+r.w+80))return null;
@@ -24,7 +26,7 @@ export function barrierPlacement(scene,candidate,ignore=null){
  // Swept sample bounds include 1/120 s motion and extra clearance so no thin
  // ceiling/wall can hide between samples. Reverse direction uses the same arc.
  for(let i=0;i<=180;i++){
-  const time=t*i/180,feet=y-v*time+.5*gravity*time*time;
+  const time=t*i/180,feet=y-jumpRiseAt(profile,time);
   const body=[x-half+speed*time-w/2-4,feet-h-4,w+8,h+8];
   if(obstacles.some(r=>overlap(body,r)))return null;
   if(time>0&&time<t&&overlap(body,rect))return null;
