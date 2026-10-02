@@ -1,3 +1,5 @@
+import { uiNow } from "./full-port/FullPortTime.js";
+
 export default class InputBuffer {
   constructor(scene, defaultWindowMs = 130) {
     this.scene = scene;
@@ -9,7 +11,7 @@ export default class InputBuffer {
     this.buffer.set(action, {
       action,
       payload,
-      expiresAt: this.scene.time.now + windowMs
+      expiresAt: uiNow(this.scene) + windowMs
     });
   }
 
@@ -35,7 +37,7 @@ export default class InputBuffer {
   }
 
   expire() {
-    const now = this.scene.time.now;
+    const now = uiNow(this.scene);
     for (const [action, entry] of this.buffer.entries()) {
       if (entry.expiresAt <= now) this.buffer.delete(action);
     }

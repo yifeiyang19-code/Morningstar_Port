@@ -104,7 +104,7 @@ export default class FullPortEncounter {
    this.banner.setVisible(true).setText(result==='victory'?'Boss 已撤离 · 生还胜利 · R 重新开始':'信号丢失 · R 重新开始');
  }
  update(delta){
-   if(this.result)return;const dt=Math.min(delta,50);this.clock+=dt;
+   if(this.result)return;const dt=Math.min(delta,50);this.clock=this.scene.clocks?.worldNow??this.clock+dt;
    const regenBlocked=this.statuses?.regenBlocked;this.statuses?.update(dt,this.clock);if(this.result)return;
    if(!this.scene.inspection){if(!regenBlocked&&!this.statuses?.regenBlocked)this.damage.update(dt);this.handleEnergyEvents(this.energy.update(dt));}
    this.energyView.update(dt);this.scene.bossTraversal.tickPresentation();

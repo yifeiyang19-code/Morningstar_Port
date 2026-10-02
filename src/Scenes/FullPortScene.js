@@ -27,6 +27,7 @@ import {portScreenLayout} from '../Systems/ScreenLayout.js';
 import AnchorGuardBreakVfx from '../Systems/vfx/AnchorGuardBreakVfx.js';
 import AnchorWarningPresentation from '../Systems/vfx/AnchorWarningPresentation.js';
 import ScavengerPresentation from '../Systems/vfx/ScavengerPresentation.js';
+import FullPortTime from '../Systems/full-port/FullPortTime.js';
 
 export default class FullPortScene extends Phaser.Scene {
  constructor(){super('FullPortScene');}
@@ -48,6 +49,7 @@ export default class FullPortScene extends Phaser.Scene {
  }
  create(){
    this.ready=false;this.gameOver=false;this.controlsLocked=false;this.overviewOpen=false;this.inspection=true;this.facilities=null;this.stableMovementBody=true;this.playerLiftInvulnerable=false;this.tweens.resumeAll();this.physics.world.gravity.y=900;
+   this.clocks=new FullPortTime(this);
    this.audioCues=new AudioCueManager(this).start();this.sfx=this.audioCues;this.skillAudio=new SkillAudioAdapter(this).start();this.audioDirector=new PortAudioDirector(this);
    this.arena=new FullPortArena(this).build();this.layout=this.arena.data;
    this.playerController=new PlayerController(this);this.player=this.playerController.create();this.playerController.blessingTreeAbility.destroy();this.playerController.blessingTreeAbility=null;
@@ -138,7 +140,9 @@ export default class FullPortScene extends Phaser.Scene {
    // RampTraversal resolves ordinary A/D movement during the physics step.
  }
  update(time,delta){
-   if(!this.ready||this.overviewOpen||this.exporting)return;this.walkReview?.update();this.playerController.update(time,delta);this.encounter.update(delta);this.facilities?.update(delta);this.towerCharge.update();this.art.update(time);
+   if(!this.ready||this.overviewOpen||this.exporting||this.clocks.worldPaused)return;this.walkReview?.update();
+   const worldDelta=this.clocks.worldDelta;
+   this.playerController.update(this.clocks.worldNow,worldDelta);this.encounter.update(worldDelta);this.facilities?.update(worldDelta);this.towerCharge.update();this.art.update(this.clocks.worldNow);
    const p=this.player.body,region=REGIONS.find(r=>p.center.x>=r.bounds[0]&&p.center.x<=r.bounds[0]+r.bounds[2]&&p.center.y>=r.bounds[1]&&p.center.y<=r.bounds[1]+r.bounds[3]);
    const tower=this.towerCharge.snapshot();
    this.hud.setText([`MORNINGSTAR PORT · ${region?.name||'港口'} · ${this.inspection?'巡览 / Boss 待机':'战斗'}`,`生命 ${Math.ceil(this.encounter.hp)}/${this.encounter.maxHp}${this.encounter.statuses?.regenBlocked?' · 恢复被禁用':''}`,'A/D 移动 · 空格二段跳 · 双击方向 Dash · Q 闪现','A/D 自然上下坡 · S 下穿 · E 互动 · F 格挡 · M 全图 · R 重试',this.encounter.clock<this.encounter.messageUntil?this.encounter.message:this.facilities?.prompt||'',...(tower.boostPending?['强化跳跃：就绪（1次）']:[])]);

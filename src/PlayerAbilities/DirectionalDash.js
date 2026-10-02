@@ -1,3 +1,5 @@
+import { uiNow, worldNow } from "../Systems/full-port/FullPortTime.js";
+
 export default class DirectionalDash {
   constructor(scene, player, config, flash) {
     this.scene = scene;
@@ -56,7 +58,8 @@ export default class DirectionalDash {
 
     if (!tappedThisFrame) return;
 
-    const now = scene.time.now;
+    // Double taps describe the player's physical input rhythm, even in slow motion.
+    const now = uiNow(scene);
 
     const tappedFastEnough =
       now - this.lastTap[keyName] <= this.config.dashDoubleTapWindow;
@@ -71,7 +74,7 @@ export default class DirectionalDash {
   tryDash(dirX, dirY, cooldownGroup) {
     const scene = this.scene;
     const player = this.player;
-    const now = scene.time.now;
+    const now = worldNow(scene);
 
     if (!player || !player.active || !player.body) return false;
     if (now < (scene.gravityMovementLockUntil || scene.gravityDebuffUntil || 0)) return false;
@@ -134,7 +137,7 @@ export default class DirectionalDash {
       duration: remainingDuration,
       ease: "Linear",
       onUpdate: () => {
-        scene.playerGhostTrail?.update?.(scene.time.now);
+        scene.playerGhostTrail?.update?.(worldNow(scene));
       },
       onComplete: () => {
         if (player && player.active && player.body) {
