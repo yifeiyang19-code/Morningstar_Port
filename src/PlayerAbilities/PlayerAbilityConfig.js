@@ -3,6 +3,7 @@ const PlayerAbilityConfig = {
 
   jumpPower: -680,
   doubleJumpPower: -640,
+  jumpBurstMultiplier: 1.5, // FullPort: faster ascent, same stepped jump height.
   maxJumps: 2,
   maxFallSpeed: 820,
 

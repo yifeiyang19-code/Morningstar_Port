@@ -38,6 +38,7 @@ export default class FullPortEncounter {
    const legacy={Rush:250,Missile:60,Slaughter:90,Pulse:150,Breach:150,'吊箱坠落':300,'下落货箱':300,'货箱爆炸':250,'主机舱高温':50,'炮台穿墙激光':250,'炮台炮弹':150};
    const amount=this.damage.take({amount:legacy[source]??150,...options},this.clock);this.invulnerableUntil=this.damage.invulnerableUntil;
    if(!amount)return 0;
+   if(!options.dot)this.scene.playerController.movement?.cancelJumpBurst();
    if(!options.dot){this.hurtUntil=this.clock+200;this.parryStart=-Infinity;this.parryUntil=0;this.parryPending=false;this.scene.playerController.animationStateMachine.requestAction('hurt',{lockMs:200,ignoreIfPlaying:false});this.sound('player_hurt_clean');}
    this.log('player-hit',{source,amount,hp:this.hp,castId:options.castId,dot:!!options.dot});
    if(!options.dot)this.learning.receivedHit(source,{amount});

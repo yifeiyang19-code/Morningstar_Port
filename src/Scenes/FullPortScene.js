@@ -76,6 +76,7 @@ export default class FullPortScene extends Phaser.Scene {
    this.ready=true;this.art.update(0);this.gotoRegion(new URLSearchParams(location.search).get('area')||'west');
  }
  place(actor,x,feet){
+   if(actor===this.player)this.playerController?.movement?.cancelJumpBurst();
    const b=actor.body;actor.x=x;b.updateFromGameObject();actor.x+=x-b.center.x;actor.y+=feet-b.bottom;
    b.reset(actor.x,actor.y);b.updateFromGameObject();b.prev.copy(b.position);b.prevFrame.copy(b.position);b.autoFrame.copy(b.position);actor.setVelocity(0,0);
    if(actor===this.player)this.ramps?.reset();
