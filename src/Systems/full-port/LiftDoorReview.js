@@ -14,8 +14,9 @@ export default class LiftDoorReview {
   if(id==='crown'&&!s.facilities.gDone){s.place(s.player,2280,6272);s.facilities.interactNearest();}
   const l=s.facilities.lifts.find(l=>l.id===id),stop=l.ys.indexOf(direction==='W'?Math.max(...l.ys):Math.min(...l.ys));
   if(l.passenger||l.moving)return;
-  s.place(s.player,l.x+l.w+100,l.ys[stop]);s.facilities.interactNearest();
-  this.active={l,direction,at:s.time.now,samples:[],boarded:false,captured:false,initialY:l.ys[stop],expectedY:direction==='W'?Math.min(...l.ys):Math.max(...l.ys),targetY:null};
+  const callX=l.callX??l.x+l.w+100,side=callX<l.x+l.w/2?-1:1;
+  s.place(s.player,callX,l.ys[stop]);s.facilities.interactNearest();
+  this.active={l,direction,side,callX,at:s.time.now,samples:[],boarded:false,captured:false,initialY:l.ys[stop],expectedY:direction==='W'?Math.min(...l.ys):Math.max(...l.ys),targetY:null};
  }
  update(){
   const a=this.active,s=this.s;if(!a||s.exporting)return;
@@ -23,11 +24,11 @@ export default class LiftDoorReview {
   const row={t,phase:l.phase,door:l.door,waiting:l.awaitingChoice,carY:l.y,playerFeet:b.bottom,playerX:b.center.x,animation:s.player.anims.currentAnim?.key,paused:s.player.anims.isPaused,playerVisible:s.player.visible,playerDepth:s.player.depth,doorDepth:l.left.depth,immune:s.playerLiftInvulnerable,recall:!!a.recall};
   a.samples.push(row);
   this.r.out.textContent=`门遮挡验收 ${l.id} · ${l.phase} · 门 ${l.door.toFixed(2)} · ${row.animation} · 保护 ${row.immune?'开':'关'}`;
-  if(l.phase==='open'&&!a.boarded){this.r.hold(b.center.x>l.x+l.w/2+10?-1:0);if(l.awaitingChoice){a.waitAt??=t;if(t-a.waitAt>=600)this.r.out.textContent=`${l.id} 已进舱，门保持开启，等待实际按 ${a.direction} 选择楼层。`;}}
-  if(l.passenger){a.boarded=true;a.targetY=l.ys[l.target];this.r.hold(1);}
+  if(l.phase==='open'&&!a.boarded){this.r.hold(a.side*(b.center.x-l.x-l.w/2)>10?-a.side:0);if(l.awaitingChoice){a.waitAt??=t;if(t-a.waitAt>=600)this.r.out.textContent=`${l.id} 已进舱，门保持开启，等待实际按 ${a.direction} 选择楼层。`;}}
+  if(l.passenger){a.boarded=true;a.targetY=l.ys[l.target];this.r.hold(a.side);}
   if(a.boarded&&!l.passenger){
-   this.r.hold(b.center.x<l.x+l.w+100?1:0);
-   if(l.phase==='idle'&&l.door===0&&b.center.x>=l.x+l.w+100){
+   this.r.hold(a.side*(b.center.x-a.callX)<0?a.side:0);
+   if(l.phase==='idle'&&l.door===0&&a.side*(b.center.x-a.callX)>=0){
     a.parkedAt??=t;
     if(!a.captured){a.captured=true;captureFullPort(s,{bounds:[l.x+l.w/2-2000,l.y-1125,4000,2250],zoom:.48,filename:`Lift-${l.id}-${a.direction}-live.png`});}
     if(t-a.parkedAt>=1200&&!a.recall){a.recall=true;s.facilities.interactNearest();}

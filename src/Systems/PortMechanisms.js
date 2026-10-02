@@ -146,7 +146,7 @@ export default class PortMechanisms {
     this.e.sound('destruction_fire_clean');this.e.log('fire-control-shot',{id:t.id,owner:shot.owner,laser:shot.laser,index:event.index});
   }
   updateTurrets(dt){
-    const activeRegion=inBox(this.s.player.body.center,this.defenseRegion||layout.region)&&this.e.canBossAttack();
+    const activeRegion=inBox(this.s.player.body.center,this.defenseRegion||layout.region)&&(this.e.canBossSustainFire?.()??this.e.canBossAttack());
     for(const t of this.turrets){
       const m=t.model;
       if(this.playerTurret?.owns(t))continue;

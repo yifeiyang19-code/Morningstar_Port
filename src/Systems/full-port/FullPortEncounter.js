@@ -25,7 +25,9 @@ export default class FullPortEncounter {
  log(kind,data={}){const row={at:Math.round(this.clock),kind,...data};if(this.traceCombat)row.view={inside:!!(this.scene.player?.body&&this.scene.boss?.body&&this.scene.cameras?.main&&this.scene.canBossAttack()),zoom:this.scene.cameras?.main?.zoom??null,canvas:[this.scene.scale?.width??0,this.scene.scale?.height??0]};this.logs.push(row);if(this.logs.length>3000)this.logs.shift();this.audit.push(row);if(this.audit.length>3000)this.audit.shift();if(this.combatOutput)this.combatOutput.textContent=this.audit.slice(-80).map(r=>JSON.stringify(r)).join('\n');}
  say(message){this.message=message;this.messageUntil=this.clock+5500;}
  sound(key){if(this.scene.skillAudio?.suppressDirect(key,{encounter:this}))return null;return this.scene.audioSystem?.playKey(key,{volume:.65,position:/^player_|^tree_/.test(key)?this.scene.player.body.center:this.scene.boss.body.center});}
- canBossAttack(){const b=this.scene.boss.body;return this.energy.canAttack&&!this.scene.inspection&&!this.scene.bossTraversal.phasing&&!this.scene.bossTraversal.blocked(b.center.x,b.center.y)&&this.scene.canBossAttack();}
+ canBossAttack(){const b=this.scene.boss.body,t=this.scene.bossTraversal;return this.energy.canAttack&&!this.scene.inspection&&!t.approach&&this.clock>=(t.settlingUntil||0)&&!t.blocked(b.center.x,b.center.y)&&this.scene.canBossAttack();}
+ // An already-powered weapon keeps its lease while the caster repositions.
+ canBossSustainFire(){return this.energy.canAttack&&!this.scene.inspection&&this.scene.canBossAttack();}
  nearby(o,r=160){const p=this.scene.player.body;return Math.hypot(p.center.x-(o.x+(o.width??o.w??64)/2),p.bottom-(o.y+(o.height??o.h??0)))<r;}
  interaction(){return this.scene.facilities?.interaction();}
  dropCargo(){this.scene.facilities?.interactNearest();}
@@ -49,10 +51,16 @@ export default class FullPortEncounter {
  damageBoss(amount,source,context={}){
    if(source==='turret-hit')return this.turretHit(context);
    if(!this.environmentHit(source,context))return;
-   this.learning.recordWeaponHit(source,{amount,...context});this.scene.facilities?.cancelLink('environment hit');this.pressure.cancel('environment hit');
-   this.action=null;this.demolition=null;this.stunUntil=this.clock+(source==='易爆货箱'?2500:2300);this.nextAttack=this.stunUntil+400;
-   this.scene.boss.setVelocity(0,0).play('boss_hurt_anim',false);this.sound('boss_landing_impact_clean');
+   this.interruptBoss(source,source==='易爆货箱'?2500:2300,{amount,...context});
    this.log('environment-damage',{amount,source,...context});
+ }
+ interruptBoss(source,stunMs=2300,context={}){
+   if(this.result||this.scene.inspection||!this.energy.canAttack)return false;
+   this.scene.bossTraversal.cancelApproach('environment hit');
+   this.learning.recordWeaponHit(source,context);this.scene.facilities?.cancelLink('environment hit');this.pressure.cancel('environment hit');
+   this.action=null;this.demolition=null;this.stunUntil=this.clock+stunMs;this.nextAttack=this.stunUntil+400;
+   this.scene.boss.setVelocity(0,0).play('boss_hurt_anim',false);this.sound('boss_landing_impact_clean');
+   this.log('boss-interrupted',{source,stunMs,...context});return true;
  }
  turretHit(context={}){
    if(this.result||this.scene.inspection)return 0;
@@ -63,6 +71,7 @@ export default class FullPortEncounter {
    for(const event of events){
      const phase=event.to;this.log('energy-phase',{phase,...event});
      if(phase==='transition'||phase==='scan'){
+       this.scene.bossTraversal.cancelApproach('energy transition');
        this.pressure.cancel('encounter ended');this.action=null;this.demolition=null;this.scene.facilities?.cancelLink('energy transition');
        for(const t of this.scene.facilities?.turrets||[])if(t.model.owner==='boss'){t.model.finish();t.locked=null;}
        if(this.scene.facilities){this.scene.facilities.shots=[];this.scene.facilities.beams=[];}
@@ -83,6 +92,7 @@ export default class FullPortEncounter {
  }
  finish(result){
    if(this.result||result==='victory'&&this.energy.phase!=='victory')return;
+   this.scene.bossTraversal.cancelApproach('encounter ended');
    this.pressure.cancel('encounter ended');this.scene.facilities?.playerTurret?.stop('encounter ended');
    this.scene.facilities?.playerTurret?.clearProjectiles();
    if(result==='defeat')CargoEncounter.prototype.finish.call(this,result);
@@ -92,7 +102,7 @@ export default class FullPortEncounter {
  update(delta){
    if(this.result)return;const dt=Math.min(delta,50);this.clock+=dt;
    if(!this.scene.inspection){this.damage.update(dt);this.handleEnergyEvents(this.energy.update(dt));}
-   this.energyView.update(dt);
+   this.energyView.update(dt);this.scene.bossTraversal.tickPresentation();
    if(this.result)return;
    if(this.parryPending&&this.clock>this.parryUntil){this.parryPending=false;this.parryReady=this.clock+300;}
    if(Phaser.Input.Keyboard.JustDown(this.keyE)&&!(this.clock<this.guardBreakUntil))this.dropCargo();
@@ -112,14 +122,22 @@ export default class FullPortEncounter {
    this.pressure.airspace.tick(delta);
    this.pressure.overpressure.tick(delta);
    if(this.result)return;
-   if(this.scene.inspection){this.scene.boss.setVelocity(0,0);this.scene.bossTraversal.cue.setText('巡览 · Boss 待机');}
+   if(this.scene.inspection){this.scene.bossTraversal.cancelApproach('inspection');this.scene.boss.setVelocity(0,0);this.scene.bossTraversal.cue.setText('巡览 · Boss 待机');}
    else if(this.clock<this.stunUntil){
+     if(this.scene.bossTraversal.approach||this.scene.bossTraversal.readyPoint)this.scene.bossTraversal.cancelApproach('stagger');
      // Released phantoms are independent of their stunned caster; no new slash can start.
      if(this.pressure.arsenal.action?.kind==='slaughter'&&this.pressure.arsenal.action.viewStopped)this.pressure.arsenal.update(delta);
      this.scene.boss.setVelocity(0,0);
    }
    else if(this.pressure.skills.action||this.pressure.support.action||this.pressure.support.bombs.length||this.pressure.support.bullets.length||this.pressure.prediction.action||this.pressure.prediction.projectile||this.pressure.barrier.action||this.pressure.magnetic.action||this.pressure.shaftJet.action||this.pressure.anchorSweep.action||this.pressure.anchorSweep.hasDangerousFlights()||this.pressure.airspace.action||this.pressure.fracture.action||this.pressure.overpressure.action)this.pressure.update(delta);
-   else if(!this.scene.facilities?.updateBoss(delta)&&!this.pressure.update(delta))this.scene.bossTraversal.update(delta);
+   else{
+     const traversal=this.scene.bossTraversal,linking=this.scene.facilities?.turrets.some(t=>t.model.state==='linking');
+     const preparing=!this.pressure.busy()&&!linking&&!this.action&&!this.demolition&&this.clock>=this.nextAttack;
+     if(!preparing||traversal.prepareAttack(delta)){
+       if(this.scene.facilities?.updateBoss(delta)||this.pressure.update(delta))traversal.consumeAttackReady();
+       else if(!traversal.readyPoint)traversal.update(delta);
+     }
+   }
    CargoEncounter.prototype.presentPlayerAction.call(this);CargoEncounter.prototype.drawParryFeedback.call(this);
  }
 }

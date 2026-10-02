@@ -86,9 +86,8 @@ export default class PlayerMovement {
       !this.stateMachine?.isActionLocked?.() &&
       scene.jumpCount < scene.maxJumps
     ) {
-      const power = scene.jumpCount === 0
-        ? jumpPower
-        : doubleJumpPower;
+      const basePower = scene.jumpCount === 0 ? jumpPower : doubleJumpPower;
+      const power = scene.towerCharge?.jumpPower(basePower) ?? basePower;
 
       player.setVelocityY(power);
       const jumpKind = scene.jumpCount === 0 ? "jump" : "double";

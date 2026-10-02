@@ -23,6 +23,10 @@
 - **默认不产出**设计稿 v1/v2/v3、HTML 预览页、录像、imagegen 提示词记录、审阅报告、验收报告文档。只有用户要求时才做。验收要求的截图照常交付，放在汇报里即可。
 - （2026-10-01 确认：区域并行施工）map-art 负责 west / underWest / cargo 及全部跨区接口（8002）；map-dock 负责 dock（8007）；map-east 负责 defense / east / underEast（8008）；map-bridge 负责 bridge（端口由用户指定）。只改各自区域模块，公共常量与汇总入口只读，须用户确认后由 map-art 修改。新环境素材放 `assets/images/regions/<id>/`，旧目录兼容保留；边界约定见 `docs/map-rework/region-boundaries.md`。
 
+- （2026-10-01 确认：Git LFS）新的音频、视频、GIF和源文件自动走LFS，提交前检查 `git lfs ls-files`；单个文件超过50 MB先告诉用户。只转换当前及后续匹配文件，不改写历史、不强制推送；运行时小PNG保留普通Git。
+
+- （2026-10-01 确认：map-east过程证据）东区结构施工截图与输入记录仅留本地artifacts/，不提交；实机截图仍交用户验收。
+
 ### 0.2 每轮汇报格式（保持简短）
 ```
 改了什么：（3–6 条）
@@ -121,6 +125,8 @@ A/D 移动｜仅空格 跳跃（可二段跳，W 不跳跃）｜W 向上输入�
 
 - （2026-10-01 用户已通过：Cargo侧断桥一屏概念）锁定高科技悬浮桥的斜切蓝钢装甲、内嵌冷青导轨与独立悬浮单元，沿用Cargo背景；去掉人物标识及断口下方平台。仅本屏镜头概念通过，实机美术接入另行验收。
 
+- （2026-10-01 用户指定：断桥粉碎表现）Boss切割前沿经过时，桥体、顶沿、挡板、导轨及悬浮单元逐步化为细粒和短时粉尘；消散后只留真实剩余桥端与永久空缺。完好桥沿用已通过概念，不以大块坠落或整件瞬间消失表现粉碎；先重设计Cargo侧一屏模块，关键状态与动态另验收。
+
 ### 2.3 比例
 - 人物相对货箱要小：一个货箱约三个人高，以突出港口机械的尺度。
 
@@ -218,12 +224,17 @@ A/D 移动｜仅空格 跳跃（可二段跳，W 不跳跃）｜W 向上输入�
 ## 5. 当前任务
 > 每项一行；详细过程和证据见链接或 `docs/changelog.md`。用户已通过的项目移到 changelog。
 
+- [ ] **右塔悬浮平台充能**（已实现待验收）：一次高跳/耗散已接，待体验及完整EMP。`docs/Right-tower-console-clock-plan.md`
+- [ ] **总控室与双时钟**（已批准待实现）：方案通过，待远控/音效接入。`docs/Right-tower-console-clock-plan.md`
+- [ ] **东地下总控室灰盒**（已实现待验收）：仅台+8屏，待截图/动画确认。`docs/map-rework/east-greybox-plan.md`
 - [ ] **音频核心第一阶段**（已实现待验收）：混音/事件/音乐引擎已接，待环境素材与听感。`docs/audio/README.md`
 - [ ] **磁轨牵引v2**（已实现待验收）：规则与9项实机通过，待专属机体/特效联调。`docs/Boss-magnetic-integration.md`
 - [ ] **Boss 能源与玩家炮台**（已实现待验收）：完整生存流程通过，待视觉/平衡验收。`docs/acceptance.md`
+- [ ] **Boss追击防卡位**（已实现待验收）：取消量子，出招前蓝光接近可站空位。`docs/Boss-skills-integration.md`
 - [ ] **Cargo—左塔同镜头材质概念**（已实现待验收）：等用户判定概念；通过后做模块清单。`docs/map-rework/Cargo-west-slice-review.md`
 - [ ] **Cargo东下屏明暗收尾**（已实现待验收）：补墙、箱与梁腹层次，顶沿保持。`docs/map-rework/cargo-whole/east-live/`
 - [ ] **Cargo邻屏背景统一**（未完成）：四箱背景一屏已通过，待邻屏推广。`docs/map-rework/cargo-whole/east-gap-live/`
+- [ ] **断桥粉碎关键状态**（已实现待验收）：Cargo侧三态概念待确认，动画未接。`assets/images/regions/bridge/cargo-hover/modules.json`
 - [ ] **区域结构拆分**（已实现待验收）：八区模块与公共接口已分离，待用户确认。`docs/map-rework/region-boundaries.md`
 - [ ] **全图精细美术与多状态通行**（未完成）：全图 8 类状态的去回程未完成。`docs/map-rework/Full-map-art-and-traversal-review.md`
 - [ ] **首组 Boss 技能接入**（已实现待验收）：清道夫/强光/飞弹待验收，幻影已通过。`docs/Boss-skills-integration.md`

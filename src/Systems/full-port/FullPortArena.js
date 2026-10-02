@@ -38,6 +38,7 @@ export default class FullPortArena extends ArenaBuilder {
  setGateOpen(r,open){const obj=this.bindings.get(r.id);if(!obj||obj.body.enable===!open)return;obj.body.enable=!open;const row=this.rectBindings.get(r.id);this.solidRects=this.solidRects.filter(a=>a!==row);if(!open&&row)this.solidRects.push(row);this.sync();}
  processOneWayPlatform(actor,platform){
    if(actor===this.scene.boss)return false;
+   if(this.scene.towerCharge?.ignoresPlatform(platform))return false;
    return super.processOneWayPlatform(actor,platform);
  }
  nearStair(b){return this.data.stairs.some(r=>!r.requiresB||this.scene.facilities?.returnUnlocked?b.center.x>Math.min(r.x1,r.x2)-70&&b.center.x<Math.max(r.x1,r.x2)+70&&Math.abs(b.bottom-(r.y1+(r.y2-r.y1)*(b.center.x-r.x1)/(r.x2-r.x1)))<110:false);}

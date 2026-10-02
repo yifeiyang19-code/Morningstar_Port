@@ -25,9 +25,9 @@ export function buildEast(ctx){
   const surface=deck('East floating '+p.key,p.centerX-300,p.y,600,50,false,
    {graybox:true,rail:false,region:'east',platformKey:p.key,fill:'#a6bac4'});
   return {...p,surfaceId:surface.id,width:600,thickness:50,phase:'static-greybox',
-   motionReady:false,pending:['boss-core-motion','map-art-east-lift-relocation']};
+   motionReady:false,pending:['boss-core-motion']};
  });
- // Keep the map-art-owned B2 lift and sill byte-for-byte; relocation is a handoff.
- d.lifts.push({id:'east',x:31650,w:440,stops:['G','B2'],ys:[6272,7808],initial:'B2',rule:'east'});
- solid('East elevator ground sill',31650,6272,440,104);
+ // User-approved map-art interface: shaft meets the east boundary; calls stay on its left.
+ d.lifts.push({id:'east',x:32008,w:440,callX:31918,callSide:'left',stops:['G','B2'],ys:[6272,7808],initial:'B2',rule:'east'});
+ solid('East elevator ground sill',32008,6272,440,104);
 }
