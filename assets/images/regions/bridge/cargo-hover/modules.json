@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "region": "bridge",
   "date": "2026-10-01",
-  "stage": "原生模块与粉碎中间帧",
+  "stage": "Cargo侧一屏实机拼装",
   "status": "已实现待验收",
   "purpose": "按用户指定的逐步化为齑粉表现，重新设计Cargo侧一屏桥梁模块；清单不加载进游戏，未制作或接入粉碎动画。",
   "scope": {
@@ -143,8 +143,10 @@
       "production": {
         "date": "2026-10-01",
         "method": "imagegen参考编辑/既有材料裁取，离线最近邻等比缩图与桥区色板量化；原生候选尚未接入。",
-        "runtimeLoaded": false,
-        "geometryChanged": false
+        "runtimeLoaded": true,
+        "geometryChanged": false,
+        "runtimeScope": "仅3700..7700的一屏，原生固定25/12；灰盒模式与其他桥段委托旧绘制。",
+        "assemblyDate": "2026-10-02"
       },
       "reconstruction": "整段桥壳参考编辑并补完整暗槽，不内嵌发光芯；废弃有透空/接缝的初稿。西桥前116px为本屏镜头外补齐，镜头外和原生分缝节奏仍需邻屏/拼装确认，不推广其他桥段。"
     },
@@ -176,8 +178,10 @@
       "production": {
         "date": "2026-10-01",
         "method": "imagegen参考编辑/既有材料裁取，离线最近邻等比缩图与桥区色板量化；原生候选尚未接入。",
-        "runtimeLoaded": false,
-        "geometryChanged": false
+        "runtimeLoaded": true,
+        "geometryChanged": false,
+        "runtimeScope": "仅3700..7700的一屏，原生固定25/12；灰盒模式与其他桥段委托旧绘制。",
+        "assemblyDate": "2026-10-02"
       }
     },
     {
@@ -243,8 +247,10 @@
       "production": {
         "date": "2026-10-01",
         "method": "imagegen参考编辑/既有材料裁取，离线最近邻等比缩图与桥区色板量化；原生候选尚未接入。",
-        "runtimeLoaded": false,
-        "geometryChanged": false
+        "runtimeLoaded": true,
+        "geometryChanged": false,
+        "runtimeScope": "仅3700..7700的一屏，原生固定25/12；灰盒模式与其他桥段委托旧绘制。",
+        "assemblyDate": "2026-10-02"
       },
       "splitNote": "right前切片已移出2491个倾斜悬浮件像素，改由B05独立壳/芯/光晕同坐标重组；不改变批准剪影。"
     },
@@ -298,8 +304,10 @@
       "production": {
         "date": "2026-10-01",
         "method": "imagegen参考编辑/既有材料裁取，离线最近邻等比缩图与桥区色板量化；原生候选尚未接入。",
-        "runtimeLoaded": false,
-        "geometryChanged": false
+        "runtimeLoaded": true,
+        "geometryChanged": false,
+        "runtimeScope": "仅3700..7700的一屏，原生固定25/12；灰盒模式与其他桥段委托旧绘制。",
+        "assemblyDate": "2026-10-02"
       }
     },
     {
@@ -365,8 +373,10 @@
       "production": {
         "date": "2026-10-01",
         "method": "imagegen参考编辑/既有材料裁取，离线最近邻等比缩图与桥区色板量化；原生候选尚未接入。",
-        "runtimeLoaded": false,
-        "geometryChanged": false
+        "runtimeLoaded": true,
+        "geometryChanged": false,
+        "runtimeScope": "仅3700..7700的一屏，原生固定25/12；灰盒模式与其他桥段委托旧绘制。",
+        "assemblyDate": "2026-10-02"
       },
       "assembly": {
         "normalFrameOrigin": "120×48正常壳左上",
@@ -449,8 +459,10 @@
       "production": {
         "date": "2026-10-01",
         "method": "imagegen参考编辑/既有材料裁取，离线最近邻等比缩图与桥区色板量化；原生候选尚未接入。",
-        "runtimeLoaded": false,
-        "geometryChanged": false
+        "runtimeLoaded": true,
+        "geometryChanged": false,
+        "runtimeScope": "仅3700..7700的一屏，原生固定25/12；灰盒模式与其他桥段委托旧绘制。",
+        "assemblyDate": "2026-10-02"
       }
     },
     {
@@ -518,8 +530,10 @@
       "production": {
         "date": "2026-10-01",
         "method": "imagegen参考编辑/既有材料裁取，离线最近邻等比缩图与桥区色板量化；原生候选尚未接入。",
-        "runtimeLoaded": false,
-        "geometryChanged": false
+        "runtimeLoaded": true,
+        "geometryChanged": false,
+        "runtimeScope": "仅3700..7700的一屏，原生固定25/12；灰盒模式与其他桥段委托旧绘制。",
+        "assemblyDate": "2026-10-02"
       }
     },
     {
@@ -562,8 +576,10 @@
       "production": {
         "date": "2026-10-01",
         "method": "imagegen参考编辑/既有材料裁取，离线最近邻等比缩图与桥区色板量化；原生候选尚未接入。",
-        "runtimeLoaded": false,
-        "geometryChanged": false
+        "runtimeLoaded": true,
+        "geometryChanged": false,
+        "runtimeScope": "仅3700..7700的一屏，原生固定25/12；灰盒模式与其他桥段委托旧绘制。",
+        "assemblyDate": "2026-10-02"
       }
     },
     {
@@ -599,15 +615,17 @@
       "production": {
         "date": "2026-10-01",
         "method": "imagegen参考编辑/既有材料裁取，离线最近邻等比缩图与桥区色板量化；原生候选尚未接入。",
-        "runtimeLoaded": false,
-        "geometryChanged": false
+        "runtimeLoaded": true,
+        "geometryChanged": false,
+        "runtimeScope": "仅3700..7700的一屏，原生固定25/12；灰盒模式与其他桥段委托旧绘制。",
+        "assemblyDate": "2026-10-02"
       }
     }
   ],
   "sourceDecision": {
     "purchasedReference": "Bridge Constructor及现有steel-atlas用于钢板、接头和金属明暗参考；现有已购素材没有可直接接入的整套悬浮桥。",
     "newPurchaseRequired": false,
-    "editingMethod": "本轮以已通过概念为参考，通过imagegen内置编辑拆件/补暗槽/补原生桥壳与粒化材料，离线等比缩图、色板量化与透明清理。未接运行时。",
+    "editingMethod": "原生候选已接到Cargo侧一屏；本轮无新图像生成，几何、背景及共享接口保持。",
     "background": "沿用Cargo现状，不制作或替换背景。"
   },
   "cutContract": {
@@ -627,7 +645,8 @@
       "bridgeStyle": "cargo-hover",
       "bridgeOriginalStartState": "原左端状态",
       "bridgeOriginalEndState": "原右端状态",
-      "bridgeSpanKey": "Cargo侧锁定桥段的稳定素材键：cargo-hover-west / cargo-hover-east"
+      "bridgeSpanKey": "Cargo侧锁定桥段的稳定素材键：cargo-hover-west / cargo-hover-east",
+      "bridgeDeckY": "原平台顶面y；前后层共有不可变字段。"
     },
     "mutation": "核心开掉旧支撑行，精确创建剩余区间，同步更新静态碰撞、导航矩形、平台数据和两层美术；已有invalidate刷新区域绘制。",
     "artStates": "同一真实存活区间裁切全部桥体部件；新增端点使用B04侵蚀断缘；原爆炸端点仍存活时保持B03；删除区间只允许短时非实体细粒和粉尘。",
@@ -668,26 +687,27 @@
     },
     "regionalFallback": {
       "path": "bridge.art.js initialize保存本屏根桥存活区间，包装该art实例invalidate；比较old−new，只给真实删除部分生成瞬态素材，随后更新快照。",
-      "limits": "可不改核心，但只能同步现有批次；缺少技能castId，以rootId和本地序号管理。本方案可验证材料同步，不作为连续齑粉表现已完成的替代。"
+      "limits": "可不改核心，但只能同步现有批次；缺少技能castId，以rootId和本地序号管理。本方案可验证材料同步，不作为连续齑粉表现已完成的替代。",
+      "status": "已实现待验收（2026-10-02）：invalidate仅标记dirty，update比较整次提交后的最终存活区间，避免Arena.open中间态误判；按战斗时钟驱动细粒与粉尘。连续提交仍由核心负责。"
     },
     "rootBinding": "布局同步可能改变全图数字ID；initialize按spanKey对应的锁定灰盒矩形识别原平台，bridgeRootId取该平台真实id，子段使用fractureRoot。素材不硬编码审核时数字ID。"
   },
   "nextStage": {
-    "requires": "三态关键概念已确认；本轮原生模块/八帧图集为候选，完成拆件与素材验收后只在Cargo一屏拼装，不推广其他桥段。",
-    "firstDeliverable": "原生模块、粒化掩膜、三材质细粒和薄粉尘八帧图集；素材候选另验收。",
-    "artAcceptance": "同机位概念/实机/Rec.709灰度；检查剪影、细粒尺度、粉尘透明度、人物可见、Cargo背景保持。概念图不能代替实机截图。",
-    "behaviorAcceptance": "正式接入后A/D+空格二段跳往返；核对扫过桥面逐步消失、实际碰撞与所有材料一致、悬浮单元局部粉碎；覆盖重复切、跨已有空洞、切穿单元、全毁、打断尾段、暂停/恢复、重试及失足退路。",
-    "coreDependency": "若技能核心尚未改为连续提交，只能验收批次同步与素材，不宣布连续粉碎完成。"
+    "requires": "Cargo侧一屏实机已实现待验收，不推广其他桥段。",
+    "firstDeliverable": "根据本屏反馈收尾桥壳明暗、原断口摆位与粉碎密度。",
+    "artAcceptance": "同机位概念/实机/Rec.709灰度对照已交，仍需用户判定。",
+    "coreDependency": "连续切割提交与码头修复回调需技能核心/map-art接入；本轮不改共享接口。"
   },
   "validation": {
-    "date": "2026-10-01",
-    "testedCodeHead": "6acec9e0edab6df3d69f93e017b1740eb7b2924e",
-    "moduleManifest": "PASS：9类/22张原生候选，尺寸/真透明/265色板、8帧末透明、倾斜拆件重组一致；素材和动态待用户验收。",
-    "acceptance": "PASS：最新跳跃/右塔规则合并后41项/32段真实按键路线；错误0，170 个源文件哈希一致，报告/trace完整；不是新素材实机或粉碎动态通过。",
-    "userApproval": "三态关键概念已于2026-10-01通过；清单旧回归仅针对未改运行时代码，不代表正式素材或动态通过。",
-    "bridgeChecks": "旧计划回归记录：check_full_port_bridge_cut 6项、check_full_port_fracture 16项PASS；本轮仅素材，未重跑该两项，运行时代码未修改。",
-    "regionSplit": "FAIL：旧全图基线未包含main中east/underEast的已合入灰盒调整，且数字ID随前序对象数量改变；本轮未修改共享断言或这些区域。",
-    "evidence": "artifacts/acceptance/2026-10-02T02-58-15-499Z/"
+    "date": "2026-10-02",
+    "realRoutes": "PASS：局部起点4900/128后仅D/A+两次Space跨初始断口往返，去程5077→5673、回程5540→5096；无途中定位，无掉落伤害。",
+    "cutFixture": "PASS：直接核心夹具删除6100..6275.5，碰撞与全部材料同步；重复删除0且不重复发尾迹，400ms后效果清理。不是自然Boss施放证据。",
+    "pause": "PASS：真实M开/关；战斗时钟及效果帧暂停冻结。",
+    "geometry": "PASS：原几何/ID/顺序10项；素材裁切/根相位6项；bridge cut6项、fracture16项。",
+    "acceptance": "PASS：41项/32条真实按键路线，浏览器错误0，170源文件哈希一致。",
+    "acceptanceEvidence": "artifacts/acceptance/2026-10-02T17-47-17-426Z/",
+    "localEvidence": "artifacts/acceptance/bridge-cargo-assembly/",
+    "userApproval": "实机拼装、明暗及粉碎动态待用户验收。"
   },
   "designDirection": {
     "date": "2026-10-01",
@@ -890,8 +910,8 @@
     "createdPNG": 22,
     "alphaAndPalette": "22张尺寸、真透明及265色板检查；mask仅承载alpha，不作RGB色彩美术。",
     "animation": "三档mask、三材质颗粒与粉尘各8帧，末帧透明；120/200/400ms仍为试配。",
-    "pending": "原生候选、试配密度/节奏与正式实机美术另验收；连续提交接口仍未实现。",
-    "runtimeLoaded": false,
+    "pending": "候选已接Cargo一屏；实机明暗、断口相对概念内移与动态密度/节奏待用户验收；连续提交接口仍未实现。",
+    "runtimeLoaded": true,
     "scope": "只Cargo一屏候选素材；不改几何、共享接口、技能核心或Cargo背景。",
     "assetCountReason": "原19张计划增加B05倾斜损坏壳、芯光、光晕3张，满足原断口独立拆件及共同粉化；仍是9类模块。",
     "validation": {
@@ -904,5 +924,57 @@
       "splitRecomposition": "PASS：倾斜悬浮件同坐标重组，拆前60×192可见RGBA差异0；无普通旋转。"
     },
     "completedDate": "2026-10-02"
+  },
+  "runtimeAssembly": {
+    "date": "2026-10-02",
+    "status": "已实现待验收",
+    "authorization": "允许拼装cargo侧",
+    "scope": [
+      3700,
+      0,
+      4000,
+      1500
+    ],
+    "geometryChanged": false,
+    "sharedOrCoreChanged": false,
+    "backgroundChanged": false,
+    "assets": "22张预加载，装甲/挡板/原爆炸端口/侵蚀端缘/正常与倾斜悬浮件/导轨及8帧粒化、细粒、粉尘已接；熄灭芯图仅预留。",
+    "rendering": "根坐标锚定，所有部件与真实存活区间及本屏相交裁切；原端口完整放在根段内部，不增加碰撞。桥壳绘制y=deckY−2*(25/12)，补偿原图两行透明padding，顶沿可见处与支撑线约1画布像素内对齐。",
+    "timing": "现有约80世界单位批次；120/200/400ms试配。不宣称连续逐帧切割或自然Boss施放完成验收。",
+    "camera": {
+      "bounds": [
+        3700,
+        -840,
+        4000,
+        2250
+      ],
+      "zoom": "COMBAT_ZOOM",
+      "canvas": [
+        1920,
+        1080
+      ]
+    },
+    "evidence": {
+      "live": "bridge-cargo-assembly-live.png",
+      "gray": "bridge-cargo-assembly-gray.png",
+      "granulationFixture": "bridge-cargo-assembly-grain-live.png",
+      "cutFixture": "bridge-cargo-assembly-cut-live.png",
+      "comparison": "bridge-cargo-assembly-comparison.png"
+    },
+    "checks": {
+      "realRoutes": "PASS：局部起点4900/128后仅D/A+两次Space跨初始断口往返，去程5077→5673、回程5540→5096；无途中定位，无掉落伤害。",
+      "cutFixture": "PASS：直接核心夹具删除6100..6275.5，碰撞与全部材料同步；重复删除0且不重复发尾迹，400ms后效果清理。不是自然Boss施放证据。",
+      "pause": "PASS：真实M开/关；战斗时钟及效果帧暂停冻结。",
+      "geometry": "PASS：原几何/ID/顺序10项；素材裁切/根相位6项；bridge cut6项、fracture16项。",
+      "acceptance": "PASS：41项/32条真实按键路线，浏览器错误0，170源文件哈希一致。",
+      "acceptanceEvidence": "artifacts/acceptance/2026-10-02T17-47-17-426Z/",
+      "localEvidence": "artifacts/acceptance/bridge-cargo-assembly/"
+    },
+    "visualGaps": [
+      "实际主体桥壳与挡板中间调约20%，低于结构35–55%目标；顶沿约78%。尚未调亮。",
+      "原断口为了完整留在真实桥段内，较概念内移；桥壳分缝和悬浮摆位与概念仍有差异。",
+      "粉碎沿用现有分批提交，粒子密度与120/200/400ms试配未获用户动态通过。"
+    ],
+    "userApproval": "仅三态概念已通过；本轮实机拼装为已实现待验收。"
   }
 }
