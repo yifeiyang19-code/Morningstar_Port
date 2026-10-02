@@ -1,6 +1,6 @@
 # 通用高温蒸汽素材
 
-状态：已实现待验收。用于井道喷流 / 喷发柱的首个视觉切片；用户尚未确认本包，不构成正式接入授权。
+状态：已实现待验收。2026-10-02用户确认正式预警线通过，指出喷发柱缺失；本轮复用已有头、身、底、白芯与外围蒸汽接入8004正式场景供修复验收，未将本包整体观感标为用户已通过。
 
 ## 本轮制作范围
 
@@ -39,7 +39,7 @@
 
 ## 核心事件已提供，喷发素材仍待接入验收（2026-10-02）
 
-main的井道v2已提供warning（整组columns）、erupt/front/sustain（逐柱）、hit/burn/lift及end事件，以及只读presentationState()。其中columns[].id/topY/bottomY可映射为旧视觉夹具columnId/top/bottom；真实frontY已经提供，不再作为接口缺项。已批准的skill.shaft-jet压力预警由独立ShaftJetWarningEffects在正式场景播放，逐柱erupt当帧清预警。common.steam喷发柱与玩家状态材质仍未获整套接入批准，不在本轮生产接入中播放。
+main的井道v2已提供warning（整组columns）、erupt/front/sustain（逐柱）、hit/burn/lift及end事件，以及只读presentationState()。其中columns[].id/topY/bottomY可映射为旧视觉夹具columnId/top/bottom；真实frontY已经提供，不再作为接口缺项。已批准的skill.shaft-jet压力预警由独立ShaftJetWarningEffects在正式场景播放，逐柱erupt当帧清预警。common.steam喷发柱本轮已由ShaftJetRuntimePresentation接入正式场景待验收；玩家状态材质仍待制作确认。喷发层drawWarning=false，旧steam-warning不会再叠加到已通过的压力预警上。
 
 正式接入应使用统一战斗时钟，M冻结，R/退出/取消清空；绘制穿层柱不删除楼板、不改碰撞体，不修改电梯或地图。循环时长与终止完全来自技能事件，manifest循环只表达视觉，不设技能持续时间。
 
@@ -65,4 +65,4 @@ main的井道v2已提供warning（整组columns）、erupt/front/sustain（逐�
 
 正式地图组演示：`node tools/check_shaft_jet_vfx_real.cjs --group --video`，输出artifacts/vfx/shaft-jet-group/；沿用正式镜头配置，录像画面标明视觉演示、技能判定未联调。新组表现仍待用户确认。
 
-正式v2当前riseSpeed=3000世界单位/秒，约1.5–4层的到顶时间仍约384–1024ms，与用户已确认的约90ms突然起喷节奏不一致。未更改技能判定或调参；需要boss-core按确认节奏统一真实前沿，再做已批准喷发素材的实机联调。压力预警仍读取当前实际warningMs，绝不延迟真实erupt。
+正式v2已由boss-core在main 7019bd0将权威前沿统一为riseMs=90、risePower=3；不同高度均按同一90ms到顶，特效逐柱直接读取frontY，不另建弹道时钟。Runtime适配器订阅warning/erupt/front/sustain/end，用只读presentationState获取真实fade/done；按核心1200ms持续与400ms无伤衰减播放，不在end之后追加旧750ms尾巴。正常结束、取消、R、退出均清整组。已通过的压力预警读取原warningMs，erupt当帧清该柱，PNG及播放参数保持。

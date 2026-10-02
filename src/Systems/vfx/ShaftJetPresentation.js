@@ -62,7 +62,7 @@ export function shaftJetConnections(g, frontSheet, baseSheet, bodySheet, sockets
 export default class ShaftJetPresentation {
   static preload(scene) { VfxAssetPackage.preload(scene, ID, BASE); }
 
-  constructor(scene, { assets, review = false } = {}) {
+  constructor(scene, { assets, review = false, drawWarning = true, subscribe = true, maxObjects = MAX_OBJECTS } = {}) {
     this.s = scene;
     this.assets = assets || new VfxAssetPackage(scene, ID);
     this.ready = IDS.every(id => this.assets.sheets.has(id) && this.assets.animations.has(id)) &&
@@ -75,6 +75,8 @@ export default class ShaftJetPresentation {
           (id === 'steam-body' || finite(join?.x, join?.y) && join.x >= 0 && join.x <= sheet.frameWidth &&
             (id === 'steam-front' ? join.y > sheet.pivot.y && join.y <= sheet.frameHeight : join.y >= 0 && join.y < sheet.pivot.y));
       }));
+    this.drawWarning = drawWarning !== false;
+    this.maxObjects = Number.isFinite(maxObjects) ? clamp(Math.floor(maxObjects), 1, 1024) : MAX_OBJECTS;
     this.records = new Map();
     this.review = review === true;
     this.dead = false;
@@ -86,7 +88,8 @@ export default class ShaftJetPresentation {
       ['postupdate', () => this.update()],
       ['shutdown', () => this.destroy()]
     ];
-    for (const [event, fn] of this.listeners) scene.events.on(event, fn);
+    if (subscribe) for (const [event, fn] of this.listeners) scene.events.on(event, fn);
+    else this.listeners.length = 0;
   }
 
   get ownedSprites() { return [...this.records.values()].flatMap(record => [...record.sprites.values()]); }
@@ -160,10 +163,10 @@ export default class ShaftJetPresentation {
     const lastColumn = view ? clamp(Math.ceil((view.right - gridLeft) / width), 0, columns) : columns;
     const firstRow = view ? clamp(Math.floor(fromTop ? (view.top - rect.top) / height : (rect.bottom - view.bottom) / height), 0, rows) : 0;
     const lastRow = view ? clamp(Math.ceil(fromTop ? (view.bottom - rect.top) / height : (rect.bottom - view.top) / height), 0, rows) : rows;
-    for (let row = firstRow; row < lastRow && specs.length < MAX_OBJECTS; row++) {
+    for (let row = firstRow; row < lastRow && specs.length < this.maxObjects; row++) {
       const y = fromTop ? rect.top + row * height : rect.bottom - (row + 1) * height;
       const top = Math.max(rect.top, y), bottom = Math.min(rect.bottom, y + height);
-      for (let col = firstColumn; col < lastColumn && specs.length < MAX_OBJECTS; col++) {
+      for (let col = firstColumn; col < lastColumn && specs.length < this.maxObjects; col++) {
         const x = gridLeft + col * width, left = Math.max(rect.left, x), right = Math.min(rect.right, x + width);
         if (right <= left || bottom <= top) continue;
         specs.push({ key: `${prefix}:${col}:${row}`, id, x: x + sheet.pivot.x * scale, y: y + sheet.pivot.y * scale,
@@ -180,7 +183,7 @@ export default class ShaftJetPresentation {
     const minColumn = Math.floor((rect.left - left) / span), maxColumn = Math.ceil((rect.right - left) / span);
     const first = view ? clamp(Math.floor((view.left - left) / span), minColumn, maxColumn) : minColumn;
     const last = view ? clamp(Math.ceil((view.right - left) / span), minColumn, maxColumn) : maxColumn;
-    for (let col = first; col < last && specs.length < MAX_OBJECTS; col++) {
+    for (let col = first; col < last && specs.length < this.maxObjects; col++) {
       const fullLeft = left + col * span, fullTop = y - sheet.pivot.y * scale;
       const box = { left: Math.max(rect.left, fullLeft), right: Math.min(rect.right, fullLeft + span),
         top: Math.max(rect.top, fullTop), bottom: Math.min(rect.bottom, fullTop + sheet.frameHeight * scale) };
@@ -193,9 +196,10 @@ export default class ShaftJetPresentation {
 
   specifications(record, now, view) {
     const { geometry: g, data } = record, specs = [];
-    const fade = record.phase === 'fade' ? clamp((now - record.fadeAt) / DISSIPATE_MS, 0, 1) : 0;
+    const fade = Number.isFinite(data.authoritativeFadeProgress) ? clamp(data.authoritativeFadeProgress, 0, 1)
+      : record.phase === 'fade' ? clamp((now - record.fadeAt) / DISSIPATE_MS, 0, 1) : 0;
     const alpha = 1 - fade, age = Math.max(0, now - record.releasedAt);
-    if (record.phase !== 'fade') {
+    if (this.drawWarning && record.phase !== 'fade') {
       const warningSheet = this.assets.sheets.get('steam-warning');
       const halfWidth = warningSheet.frameWidth * SCALE / 2;
       const duration = Number.isFinite(data.warningMs) && data.warningMs > 0 ? data.warningMs : 1;
@@ -235,9 +239,9 @@ export default class ShaftJetPresentation {
       all.push(...specs.map(spec => ({ record, spec })));
     }
     // Keep foreground registration points and warning edges before optional far-away body segments.
-    const priority = spec => spec.id === 'steam-front' || spec.id === 'steam-base' ? 0 : spec.id === 'steam-warning' ? 1 : 2;
+    const priority = spec => spec.id === 'steam-front' || spec.id === 'steam-base' ? 0 : spec.id === 'steam-warning' || spec.id === 'steam-body' ? 1 : 2;
     all.sort((a, b) => priority(a.spec) - priority(b.spec));
-    for (const { record, spec } of all.slice(0, MAX_OBJECTS)) desired.get(record.id).set(spec.key, spec);
+    for (const { record, spec } of all.slice(0, this.maxObjects)) desired.get(record.id).set(spec.key, spec);
     for (const record of this.records.values()) for (const [key, sprite] of record.sprites) {
       if (!desired.get(record.id).has(key)) { sprite.destroy(); record.sprites.delete(key); }
     }
@@ -276,4 +280,3 @@ export default class ShaftJetPresentation {
     this.dead = true;
   }
 }
-
