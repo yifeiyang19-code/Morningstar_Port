@@ -1,4 +1,5 @@
 import { REGIONS } from './FullPortLayout.js';
+import {worldNow} from './FullPortTime.js';
 import FullPortAnchorSweep, { anchorSweepFraction } from './FullPortAnchorSweep.js';
 
 export const MAGNETIC_TUNING=Object.freeze({gather:800,count:Object.freeze([4,6]),radius:1200,orbitSpeed:.6,lockMs:Object.freeze([400,600]),interval:500,speed:3200,damage:120,cap:480,reflectSpeed:1800,maxRange:2400,ignoreTerrain:true,recover:800,cooldown:26000,magnetize:Object.freeze({duration:3000,radius:900,minDistance:300,maxCrates:4,windup:400,shake:Object.freeze([2,10]),speed:700,damage:100,hitImmunity:400}),rage:Object.freeze({count:6,interval:350})});
@@ -19,7 +20,7 @@ export default class FullPortMagnetic {
  profile(){return this.e.learning?.railTetherProfile?.()??{strength:0,count:5,reflectRate:0,blinkUses:0,prediction:null};}
  choose(){this.pending=null;if(this.action||this.hasDangerousFlights()||this.magnetized||this.e.clock<this.readyAt||!this.inCargo()||!this.e.canBossAttack())return false;
   const profile=this.profile(),blink=this.s.playerController?.blinkAbility;
-  if(profile.blinkUses>=2&&blink&&this.s.time&&this.s.time.now-blink.lastBlinkTime>=(this.s.playerController.config?.blinkCooldown??6500)-MAGNETIC_TUNING.gather-600)return false;
+  if(profile.blinkUses>=2&&blink&&worldNow(this.s)-blink.lastBlinkTime>=(this.s.playerController.config?.blinkCooldown??6500)-MAGNETIC_TUNING.gather-600)return false;
   const crates=magneticCandidates(this.s,this.s.boss.body.center,MAGNETIC_TUNING.radius);if(crates.length<2)return false;this.pending={crates,profile};return true;
  }
  start(plan=this.pending){if(this.action||this.hasDangerousFlights()||this.magnetized||this.e.clock<this.readyAt||!this.inCargo()||!this.e.canBossAttack())return false;
