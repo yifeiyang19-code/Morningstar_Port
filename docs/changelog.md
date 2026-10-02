@@ -767,3 +767,8 @@
 - 浏览器使用明确的局部起点，A/D正常进出舱、同一E互动入口呼叫和可见W/S输入控件选层。G→B2及B2→G均测到1120/s可见升降、全程闭门遮挡/站立/无敌、到站释放、左侧退出关门、保持关闭及再次按铃开门。局部乘梯证据不算全图通行。
 - 本地证据：artifacts/acceptance/east-lift-20261001/Lift-east-{S,W}-input.json及两张FullPortCapture原始1920×1080实机PNG；过程图不提交。check_east_lift_interface、check_full_port_lifts、check_lift_input、check_lift_presentation通过；acceptance证据见artifacts/acceptance/2026-10-01T23-38-35-474Z/。
 - 用户于2026-10-01回复“这部分允许通过”，确认9b7be33中的右塔电梯、左侧按钮、G/B2接缝、井口及墙外空带封闭。设计规格3.9与区域边界同轮锁定，AGENTS移除已通过的接口待办。总控室整体灰盒、设备功能、悬浮平台运动/充能及Boss室内体验仍待map-east/boss-core继续验收；Cargo邻屏美术保持独立待验收。
+
+### Cargo侧断桥粉碎三态概念（2026-10-01，用户已通过）
+
+- 用户明确回复“断桥三态确认。”；局部粒化→细粒/薄粉尘→永久空缺三张镜头尺度关键概念通过，范围仅Cargo侧一屏，完好桥样式保持。证据目录：`../assets/images/regions/bridge/cargo-hover/`，对应`bridge-cargo-granulation-concept.png`、`bridge-cargo-powder-concept.png`、`bridge-cargo-gap-concept.png`，细节对照为`bridge-cargo-powder-states-detail.png`。
+- 第5节旧任务“断桥粉碎关键状态”移入本条并标为用户已通过；下一步原生模块与中间帧制作已授权，新任务“断桥粉碎素材”为已批准待实现。动态、正式素材与实机接入仍未通过；本次是美术确认，不新增或修改技能切割规则。
