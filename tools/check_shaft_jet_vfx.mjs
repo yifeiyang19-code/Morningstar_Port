@@ -452,5 +452,130 @@ check('malformed events and data do not allocate artwork or modify another cast'
   assert.deepEqual(snapshot(f), before);
 });
 
+
+function group(f, castId = 'group-a') {
+  const columns = [{ columnId: 'short', x: 4500, height: 750 }, { columnId: 0, x: 5000, height: 1125 },
+    { columnId: 'tall', x: 5500, height: 1500 }];
+  for (const { height, ...column } of columns) f.warning({ castId, ...column, top: 4000 - height });
+  return columns;
+}
+function columnFixture(f, record) {
+  return { ...f, sprites(id) { return [...record.sprites.values()].filter(sprite => sprite.key === sheetKey(ID, id)); } };
+}
+function groupSnapshot(f) {
+  return { records: [...f.driver.records.values()].map(record => ({ castId: record.castId, columnId: record.columnId,
+    data: { ...record.data }, geometry: { ...record.geometry }, phase: record.phase, fadeAt: record.fadeAt })), sprites: snapshot(f) };
+}
+
+check('one cast retains three different-height warnings and releases each identified column without replacement', f => {
+  const columns = group(f); assert.equal(f.driver.records.size, 3);
+  for (const { height, ...column } of columns) {
+    const record = f.driver.findRecord('group-a', column.columnId);
+    assert(record); assert.equal(record.columnId, column.columnId); near(record.geometry.top, 4000 - height);
+    assert([...record.sprites.values()].every(sprite => sprite.key === sheetKey(ID, 'steam-warning')));
+  }
+  f.at(1800);
+  for (const { columnId, height } of columns) f.events.emit('shaft-jet-fired', { castId: 'group-a', columnId,
+    frontY: 4000 - height, releasedAt: 1800 });
+  assert.equal(f.driver.records.size, 3);
+  for (const { columnId, height } of columns) {
+    const record = f.driver.findRecord('group-a', columnId), scoped = columnFixture(f, record);
+    near(record.geometry.frontY, 4000 - height); assert.equal(record.phase, 'jet');
+    partitionCoverage(scoped, record.geometry);
+  }
+  assert(f.driver.ownedSprites.length <= 180); assert.equal(f.log.sprites.filter(sprite => sprite.active).length, f.driver.ownedSprites.length);
+});
+check('group columns preserve independent authoritative fronts through state updates and elapsed time', f => {
+  group(f); f.at(1800);
+  f.driver.play('shaft-jet.state', { castId: 'group-a', columnId: 'short', frontY: 3400, stage: 'rising' });
+  f.driver.play('shaft-jet.state', { castId: 'group-a', columnId: 0, frontY: 3150, stage: 'rising' });
+  f.driver.play('shaft-jet.state', { castId: 'group-a', columnId: 'tall', frontY: 2500, stage: 'holding' });
+  const short = f.driver.findRecord('group-a', 'short'), middle = f.driver.findRecord('group-a', 0), tall = f.driver.findRecord('group-a', 'tall');
+  const middleData = { ...middle.data }, tallData = { ...tall.data };
+  f.driver.play('shaft-jet.state', { castId: 'group-a', columnId: 'short', frontY: 3250, stage: 'holding' });
+  assert.deepEqual(middle.data, middleData); assert.deepEqual(tall.data, tallData); assert.equal(f.driver.records.size, 3);
+  f.at(12000);
+  near(short.geometry.frontY, 3250); near(middle.geometry.frontY, 3150); near(tall.geometry.frontY, 2500);
+  for (const record of [short, middle, tall]) partitionCoverage(columnFixture(f, record), record.geometry);
+});
+check('column end is scoped to its cast and typed identifier; invalid columns never modify another member', f => {
+  group(f); f.jet({ castId: 'group-b', columnId: 'short' });
+  // Numeric 0 is valid and remains distinct from string "0".
+  f.jet({ castId: 'group-a', columnId: '0', x: 5250 }); assert.equal(f.driver.records.size, 5);
+  const before = groupSnapshot(f);
+  for (const columnId of ['', null, {}, [], NaN, Infinity]) {
+    f.driver.play('shaft-jet.state', { castId: 'group-a', columnId, x: 0, width: 200, top: 0, bottom: 500, frontY: 100 });
+    f.driver.play('shaft-jet.ended', { castId: 'group-a', columnId, reason: 'cancel' });
+  }
+  f.events.emit('shaft-jet-ended', { castId: 'group-a', columnId: 'unknown', reason: 'cancel' });
+  assert.deepEqual(groupSnapshot(f), before);
+  const target = f.driver.findRecord('group-a', 0), removed = [...target.sprites.values()];
+  f.events.emit('shaft-jet-ended', { castId: 'group-a', columnId: 0, reason: 'cancel' });
+  assert.equal(f.driver.records.size, 4); assert.equal(f.driver.findRecord('group-a', 0), undefined);
+  assert(f.driver.findRecord('group-a', '0')); assert(f.driver.findRecord('group-b', 'short'));
+  assert(removed.every(sprite => !sprite.active && sprite.destroyCalls === 1));
+});
+check('cast-level cancel clears every grouped and legacy member and preserves a separate active cast', f => {
+  group(f); f.jet({ castId: 'group-a' }); f.jet({ castId: 'group-b', columnId: 'short' });
+  assert.equal(f.driver.records.size, 5);
+  const targeted = [...f.driver.records.values()].filter(record => record.castId === 'group-a').flatMap(record => [...record.sprites.values()]);
+  const survivor = f.driver.findRecord('group-b', 'short'), survivingSprites = [...survivor.sprites.values()];
+  f.events.emit('shaft-jet-ended', { castId: 'group-a', reason: 'cancel' });
+  assert.equal(f.driver.records.size, 1); assert.equal(f.driver.findRecord('group-b', 'short'), survivor);
+  assert(targeted.every(sprite => !sprite.active && sprite.destroyCalls === 1));
+  assert(survivingSprites.every(sprite => sprite.active));
+  f.events.emit('shaft-jet-ended', { castId: 'group-b', reason: 'offscreen' });
+  assert.equal(f.driver.records.size, 0); assert.equal(f.driver.ownedSprites.length, 0);
+});
+check('group completion fades all members together and leaves no objects after 750 battle milliseconds', f => {
+  const columns = group(f); f.at(1800);
+  for (const { columnId, height } of columns) f.driver.play('shaft-jet.state', { castId: 'group-a', columnId, frontY: 4000 - height });
+  f.events.emit('shaft-jet-ended', { castId: 'group-a', reason: 'complete' });
+  assert.equal(f.driver.records.size, 3); assert.equal(f.sprites('steam-warning').length, 0);
+  assert([...f.driver.records.values()].every(record => record.phase === 'fade' && record.fadeAt === 1800));
+  f.at(2175); assert(f.sprites('steam-body').length > 0); assert(f.sprites('steam-body').every(sprite => sprite.alpha === .5));
+  const remaining = [...f.driver.ownedSprites]; f.at(2550);
+  assert.equal(f.driver.records.size, 0); assert.equal(f.driver.ownedSprites.length, 0);
+  assert(remaining.every(sprite => !sprite.active && sprite.destroyCalls === 1));
+});
+check('column completion followed by cast completion does not restart an already fading member', f => {
+  group(f); f.at(1800); f.jet({ castId: 'group-a', columnId: 'short' }); f.jet({ castId: 'group-a', columnId: 'tall' });
+  f.events.emit('shaft-jet-ended', { castId: 'group-a', columnId: 'short', reason: 'complete' });
+  const short = f.driver.findRecord('group-a', 'short'); assert.equal(short.fadeAt, 1800);
+  f.at(2000); f.events.emit('shaft-jet-ended', { castId: 'group-a', reason: 'complete' });
+  assert.equal(short.fadeAt, 1800); assert.equal(f.driver.findRecord('group-a', 'tall').fadeAt, 2000);
+  f.at(2550); assert.equal(f.driver.findRecord('group-a', 'short'), undefined); assert.equal(f.driver.records.size, 2);
+  f.at(2750); assert.equal(f.driver.records.size, 0); assert.equal(f.driver.ownedSprites.length, 0);
+});
+check('M overview and export freeze all grouped fronts and animation phases and preserve partial fades', f => {
+  const columns = group(f); f.at(1800);
+  for (const { columnId, height } of columns) f.driver.play('shaft-jet.state', { castId: 'group-a', columnId, frontY: 4000 - height / 2 });
+  f.at(1900); f.events.emit('shaft-jet-ended', { castId: 'group-a', columnId: 'short', reason: 'complete' });
+  for (const flag of ['overviewOpen', 'exporting']) {
+    f.scene[flag] = true; const frozen = groupSnapshot(f);
+    for (let i = 0; i < 10; i++) {
+      f.events.emit('postupdate');
+      for (const { columnId } of columns) f.driver.play('shaft-jet.state', { castId: 'group-a', columnId, frontY: 1000 });
+      f.warning({ castId: 'group-a', columnId: 'new-column' });
+    }
+    assert.deepEqual(groupSnapshot(f), frozen); f.scene[flag] = false;
+  }
+  f.at(2275); const short = f.driver.findRecord('group-a', 'short'); assert(short);
+  assert(columnFixture(f, short).sprites('steam-body').every(sprite => sprite.alpha === .5));
+  f.at(2650); assert.equal(f.driver.findRecord('group-a', 'short'), undefined); assert.equal(f.driver.records.size, 2);
+});
+check('grouped state is cleared by battle rollback and R shutdown without deleting foreign listeners', f => {
+  group(f); f.at(1800); f.jet({ castId: 'group-a', columnId: 'tall' });
+  const stale = [...f.driver.ownedSprites]; f.at(0);
+  assert.equal(f.driver.records.size, 0); assert(stale.every(sprite => !sprite.active && sprite.destroyCalls === 1));
+  group(f, 'group-new'); assert.equal(f.driver.records.size, 3);
+  let foreignCalls = 0; const foreign = () => foreignCalls++; f.events.on('shaft-jet-ended', foreign);
+  const owned = [...f.driver.ownedSprites]; f.events.emit('shutdown');
+  assert(f.driver.dead); assert.equal(f.driver.records.size, 0); assert.equal(f.driver.ownedSprites.length, 0);
+  assert(owned.every(sprite => !sprite.active && sprite.destroyCalls === 1));
+  assert.equal(f.events.listenerCount('shaft-jet-ended'), 1); f.events.emit('shaft-jet-ended', { castId: 'group-new', reason: 'cancel' });
+  assert.equal(foreignCalls, 1); f.driver.destroy(); assert(owned.every(sprite => sprite.destroyCalls === 1));
+});
+
 console.log(`\n${passed} PASS, ${failures.length} FAIL; material contract: ${existsSync(file) ? 'delivered package' : 'synthetic fixture awaiting PNG package'}`);
 if (failures.length) process.exitCode = 1;

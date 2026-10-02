@@ -98,20 +98,33 @@ export default class ShaftJetPresentation {
     this.lastClock = now;
   }
 
+  // Group members share castId and use a stable columnId. Legacy single-column IDs remain direct map keys.
+  findRecord(castId, columnId) {
+    if (columnId === undefined) return this.records.get(castId);
+    return [...this.records.values()].find(record => record.castId === castId && record.columnId === columnId);
+  }
+
   play(name, params = {}) {
     if (this.dead || !this.ready || !params.castId || !name.startsWith('shaft-jet.')) return;
+    if (params.columnId !== undefined && !(typeof params.columnId === 'string' && params.columnId.length > 0 ||
+        typeof params.columnId === 'number' && Number.isFinite(params.columnId))) return;
     const type = name.slice('shaft-jet.'.length), now = this.now();
     this.syncClock(now);
     if (type === 'ended') {
-      const record = this.records.get(params.castId);
-      if (!record) return;
-      if (params.reason !== 'complete') this.remove(record);
-      else { record.phase = 'fade'; record.fadeAt = now; }
+      // A cast-level end cleans every column; a column-level end leaves siblings running.
+      const records = params.columnId === undefined
+        ? [...this.records.values()].filter(record => record.castId === params.castId)
+        : [this.findRecord(params.castId, params.columnId)].filter(Boolean);
+      if (!records.length) return;
+      for (const record of records) {
+        if (params.reason !== 'complete') this.remove(record);
+        else if (record.phase !== 'fade') { record.phase = 'fade'; record.fadeAt = now; }
+      }
       if (!this.paused()) this.render(now);
       return;
     }
     if (!['warning', 'fired', 'state'].includes(type) || this.paused()) return;
-    const previous = this.records.get(params.castId);
+    const previous = this.findRecord(params.castId, params.columnId);
     const review = params.review === true || previous?.review === true || this.review;
     if ((this.s.inspection || this.s.encounter?.result) && !review) return;
     if (previous?.phase === 'fade') return;
@@ -120,7 +133,9 @@ export default class ShaftJetPresentation {
     if (!geometry) return;
     const warningAt = Number.isFinite(data.warningAt) ? data.warningAt : Number.isFinite(data.at) ? data.at : previous?.warningAt ?? now;
     const releasedAt = Number.isFinite(data.releasedAt) ? data.releasedAt : previous?.releasedAt ?? now;
-    const record = previous || { id: params.castId, sprites: new Map(), review };
+    // Object keys cannot collide with a legacy string ID or a differently typed columnId.
+    const record = previous || { id: params.columnId === undefined ? params.castId : Object.freeze({ castId: params.castId, columnId: params.columnId }),
+      castId: params.castId, columnId: params.columnId, sprites: new Map(), review };
     Object.assign(record, { data, geometry, warningAt, releasedAt,
       phase: type === 'warning' || (type === 'state' && data.stage === 'warning') ? 'warning' : 'jet' });
     this.records.set(record.id, record);
