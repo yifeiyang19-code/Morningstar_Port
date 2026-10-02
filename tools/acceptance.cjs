@@ -121,7 +121,22 @@ window.__acceptance = {
     // This checkpoint is an in-place jump. Airborne A/D correction would
     // double-tap Dash and cease to test the single jump it claims to measure.
     await page.keyboard.up('a');await page.keyboard.up('d');await frames(2);
-    const start=await read();
+    let start=await read();
+    // Releasing a held direction can leave one final physics step on a steep
+    // slope. Align with real ground input before measuring this in-place jump;
+    // observe the existing double-tap window so corrections cannot become Dash.
+    while(!(start.grounded&&Math.abs(start.x-target.x)<18&&Math.abs(start.y-target.y)<9)){
+     assert(Date.now()<deadline,'Single jump ground alignment timed out');
+     assert(start.grounded,'Single jump alignment remains on the supported route');
+     const key=target.x>start.x?'d':'a';
+     await wait(key=>{const s=window.__acceptance.scene(),d=s.playerController.directionalDash;return !d.isDashing&&s.time.now-d.lastTap[key.toUpperCase()]>d.config.dashDoubleTapWindow+20;},key);
+     try{await page.keyboard.down(key);await frames(1);}finally{await page.keyboard.up(key);}
+     await frames(2);
+     await wait(()=>{const s=window.__acceptance.scene();return s.player.body.velocity.x===0&&!s.playerController.directionalDash.isDashing;});
+     start=await read();
+    }
+    await page.evaluate(name=>window.__acceptance.recordRoute(name),target.name);
+    start=await read(); // Ground alignment is not part of the jump-height sample.
     assert(start.grounded&&Math.abs(start.x-target.x)<18&&Math.abs(start.y-target.y)<9,'Single jump starts at the original supported checkpoint');
     await tap('Space');
     await wait(()=>{const a=window.__acceptance;return a.routeProbe.samples.some(s=>s.vy<-100)&&a.read().grounded;},null,6000);
