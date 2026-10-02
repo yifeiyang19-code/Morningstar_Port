@@ -32,7 +32,7 @@ assert(!d.art.some(o=>o.part==='sampleEquipment'),'Unconnected Cargo wall equipm
 assert(!d.platforms.some(p=>p.name==='Cargo transfer ledge'&&p.y===5824),'The redundant hanging ledge was removed');
 assert(![...d.platforms,...d.solids,...d.art].some(p=>p.name==='Cargo transfer ledge'&&p.y===5568),'The circled 1F link has neither artwork nor invisible collision');
 assert(![...d.platforms,...d.solids,...d.art].some(p=>p.y===4864&&p.x>=4420&&p.x<4880&&(p.name==='Cargo shuttle stop'||p.name==='Cargo transfer ledge')),'The circled upper stop, duplicate ledge and attached rail artwork are all removed');
-assert(d.platforms.some(p=>p.name==='Cargo load deck'&&p.tag==='R5'&&p.y===4096),'Keep the real cargo-bearing rack connected to A2');
+assert(d.solids.some(p=>p.name==='Cargo load deck'&&p.tag==='R5'&&p.y===4096&&p.x===4350),'Keep the real cargo-bearing rack connected to A2');
 assert(d.shuttle&&d.controls.some(c=>c.id==='shuttle-west')&&d.controls.some(c=>c.id==='shuttle-cargo'),'Removing the redundant station must not disable the moving platform mechanism');
 const basement=d.walls.find(w=>w.name==='West basement wall backing');
 assert(basement&&basement.y<=FLOORS.G&&basement.y+basement.h>=FLOORS.B2,'Basement wall overlaps behind the G slab and reaches B2');
