@@ -681,13 +681,13 @@
   },
   "validation": {
     "date": "2026-10-01",
-    "testedCodeHead": "1d53b049826546e7416220b238db50bc93e07d50",
+    "testedCodeHead": "6acec9e0edab6df3d69f93e017b1740eb7b2924e",
     "moduleManifest": "PASS：9类/22张原生候选，尺寸/真透明/265色板、8帧末透明、倾斜拆件重组一致；素材和动态待用户验收。",
-    "acceptance": "PASS：最终同步main后41项/32段真实按键路线；错误0，169个源文件哈希一致，报告/trace完整；不是新素材实机或粉碎动态通过。",
+    "acceptance": "PASS：最新跳跃/右塔规则合并后41项/32段真实按键路线；错误0，170 个源文件哈希一致，报告/trace完整；不是新素材实机或粉碎动态通过。",
     "userApproval": "三态关键概念已于2026-10-01通过；清单旧回归仅针对未改运行时代码，不代表正式素材或动态通过。",
     "bridgeChecks": "旧计划回归记录：check_full_port_bridge_cut 6项、check_full_port_fracture 16项PASS；本轮仅素材，未重跑该两项，运行时代码未修改。",
     "regionSplit": "FAIL：旧全图基线未包含main中east/underEast的已合入灰盒调整，且数字ID随前序对象数量改变；本轮未修改共享断言或这些区域。",
-    "evidence": "artifacts/acceptance/2026-10-02T02-54-13-708Z/"
+    "evidence": "artifacts/acceptance/2026-10-02T02-58-15-499Z/"
   },
   "designDirection": {
     "date": "2026-10-01",
@@ -897,11 +897,12 @@
     "validation": {
       "assetCheck": "PASS：22张PNG尺寸、真透明、透明RGB归零、265色板；掩膜alpha跨帧单调减少，颗粒/粉尘帧边无残片，全部末帧透明。",
       "evidence": "artifacts/acceptance/bridge-native-production/asset-check.json",
-      "acceptance": "PASS：最终同步main后41项/32段真实按键路线；错误0，169个源文件哈希一致，报告/trace完整；不是新素材实机或粉碎动态通过。",
-      "testedCodeHead": "1d53b049826546e7416220b238db50bc93e07d50",
-      "acceptanceEvidence": "artifacts/acceptance/2026-10-02T02-54-13-708Z/",
+      "acceptance": "PASS：最新跳跃/右塔规则合并后41项/32段真实按键路线；错误0，170 个源文件哈希一致，报告/trace完整；不是新素材实机或粉碎动态通过。",
+      "testedCodeHead": "6acec9e0edab6df3d69f93e017b1740eb7b2924e",
+      "acceptanceEvidence": "artifacts/acceptance/2026-10-02T02-58-15-499Z/",
       "userApproval": "三态关键概念用户已通过，原生素材/动态未通过。",
       "splitRecomposition": "PASS：倾斜悬浮件同坐标重组，拆前60×192可见RGBA差异0；无普通旋转。"
-    }
+    },
+    "completedDate": "2026-10-02"
   }
 }
