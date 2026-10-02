@@ -22,22 +22,18 @@ export function buildDock(ctx){
  const closedWall=(name,x,y,w,h)=>{const r=solid(name,x,y,w,h,grey);d.art.push({...r,kind:'roomBay',fill:'#69808b',layer:11});return r;};
  d.ship.interior=SHIP_HULL;
  d.ship.dockGreybox={approved:true,terminal:{x:14600,y:6432,activation:{x:14480,y:6312,w:240,h:120}},engineControls:{start:17200,safety:19200,feet:6432},room:{x:17040,y:5408,w:2560,h:1024},repair:{targets:repairTargets,state:'idle'}};
- const fragment=(name,range,repaired,y,phase)=>{
-  const r=deck(name,range[0],y,range[1]-range[0],42,false,grey);
-  r.dockRepairId=r.id;d.art.find(o=>o.id===r.id).dockRepairId=r.id;
-  repairTargets.push({id:r.id,kind:'platform',phase,initial:{x:r.x,y:r.y,w:r.w,h:r.h},repaired:{x:repaired[0],y,w:repaired[1]-repaired[0],h:42}});
- };
- const brokenStair=(name,a,b,gaps,phase)=>{
-  const at=t=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
-  const spans=[[0,gaps[0][0]],[gaps[0][1],gaps[1][0]],[gaps[1][1],1]];
-  const half=15/Math.abs(b[0]-a[0]);
-  const centers=gaps.map(g=>(g[0]+g[1])/2);
-  const grown=[[0,centers[0]-half],[centers[0]+half,centers[1]-half],[centers[1]+half,1]];
-  spans.forEach((span,i)=>{
-   const p=at(span[0]),q=at(span[1]);stair(name+' '+(i+1),...p,...q,grey);
-   const r=d.stairs.at(-1),rp=at(grown[i][0]),rq=at(grown[i][1]);r.dockRepairId=r.id;d.art.find(o=>o.id===r.id).dockRepairId=r.id;
-   repairTargets.push({id:r.id,kind:'stairs',phase,initial:{x1:p[0],y1:p[1],x2:q[0],y2:q[1]},repaired:{x1:rp[0],y1:rp[1],x2:rq[0],y2:rq[1]}});
-  });
+ // Intact left-cabin study. Damage and repair wait for approval of this base.
+ const leftCabin={stage:'intact-pending',bounds:[13460,5408,3620,1024],
+  floors:{deck:5408,middle:5888,lower:6432},ribSpacing:400,
+  ribCenters:Array.from({length:9},(_,i)=>13640+i*400)};
+ d.ship.dockGreybox.leftCabin=leftCabin;
+ d.ship.dockGreybox.repair.state='intact-pending';
+ const floorGrey={...grey,fill:'#bdbdbd',leftCabinBase:true};
+ const stairGrey={...grey,fill:'#eeeeee',leftCabinBase:true};
+ const intactStair=(name,a,b)=>{
+  stair(name,...a,...b,stairGrey);
+  // Reserve the two former middle/end IDs; outside regional bindings stay stable.
+  nextId();nextId();
  };
  // CENTRAL DOCK: deep drydock, three cutaway decks, actual ship hull and wheelhouse.
  deck('dock west rim',11264,6272,1350,100,true);deck('dock east rim',21020,6272,996,100,true);
@@ -51,12 +47,18 @@ export function buildDock(ctx){
  closedWall('Ship stern wall',19680,5408,1060,1066);
  deck('Ship inner keel',13460,6464,7280,56,true,grey);
  deck('Cold shore roof',13320,5408,260,42,false,grey);
- // Fallen plates remain at their damaged elevation after repair. Only their landing area grows.
- const middle=[[[13680,13780],[13680,13850],5888],[[13950,14050],[13910,14090],6000],[[14170,14250],[14130,14260],5968],[[14300,14500],[14290,14500],5888],[[14680,14940],[14680,15000],6048],[[15120,15220],[15060,15280],5984],[[15400,15520],[15340,15580],5888],[[15720,15820],[15660,15880],6032],[[16020,16180],[15940,16260],5968],[[16400,16490],[16320,16580],6048],[[16710,17000],[16640,17000],5888]];
- middle.forEach((p,i)=>fragment('Cold middle fragment '+(i+1),p[0],p[1],p[2],'A'));
- const roof=[[[14640,14960],[14600,15020],5408],[[15180,15400],[15080,15450],5536],[[15640,15820],[15510,15900],5440],[[16120,16260],[16120,16320],5408],[[16480,16640],[16360,16740],5568],[[16860,17000],[16780,17000],5408]];
- roof.forEach((p,i)=>fragment('Cold roof fragment '+(i+1),p[0],p[1],p[2],'B'));
- deck('Cold lower floor',13460,6432,3620,42,true,grey);
+ // One continuous plate per original level, not a collection of remnants.
+ deck('Cold intact deck',13460,5408,3580,42,false,floorGrey);
+ deck('Cold intact middle floor',13460,5888,3620,42,false,floorGrey);
+ d.art.push({id:nextId(),kind:'roomBay',...grey,leftCabinBase:true,
+  x:13460,y:5408,w:3580,h:1024,fill:'#292929',layer:6});
+ for(const x of leftCabin.ribCenters)d.art.push({id:nextId(),kind:'column',
+  name:'Cold intact rib',...grey,leftCabinBase:true,x:x-16,y:5408,w:32,h:1024,
+  fill:'#585858',layer:8});
+ // The replaced floor block used 17 IDs. Reserve unused slots rather than
+ // renumbering engine controls, the gantry, eastern regions or bridge bindings.
+ for(let i=0;i<5;i++)nextId();
+ deck('Cold lower floor',13460,6432,3620,42,true,floorGrey);
  deck('Engine lower floor',17080,6432,2520,42,true,grey);
  deck('Aft lower floor',19600,6432,1070,42,true,grey);
  deck('Engine sealed roof',17040,5408,2560,42,true,grey);
@@ -64,9 +66,9 @@ export function buildDock(ctx){
  closedWall('Engine left upper wall',17000,5408,80,240);
  closedWall('Engine left middle wall',17000,5888,80,304);
  closedWall('Engine right sealed wall',19600,5408,80,1024);
- brokenStair('C1 lower broken stair',[15220,6432],[14500,5888],[[.25,.375],[.65,.775]],'A');
- brokenStair('C1 upper broken stair',[14300,5888],[13580,5408],[[.375,.5],[.69,.815]],'B');
- brokenStair('C3 upper broken stair',[15420,5888],[16120,5408],[[260/700,320/700],[500/700,560/700]],'B');
+ intactStair('C1 lower intact stair',[15220,6432],[14500,5888]);
+ intactStair('C1 upper intact stair',[14300,5888],[13580,5408]);
+ intactStair('C3 upper intact stair',[15420,5888],[16120,5408]);
  deck('Engine middle west landing',17080,5888,260,42,false,grey);
  deck('Engine middle east landing',17520,5888,580,42,false,grey);
  stair('Engine internal stair',18040,6432,17340,5888,grey);
