@@ -50,31 +50,23 @@ export function buildUnderEast(ctx){
  for(const [x,w] of outsideShaft(interior.x,interior.w))
   block('UnderEast control room greybox backdrop',x,interior.y,w,interior.h,'#243743',6,{controlRoomBackdrop:true});
  const console={id:'underEast-console',x:30480,y:floorY,owner:'boss-core',implemented:false,
-  bounds:{x:30340,y:floorY-128,w:280,h:128},collision:false};
- block('UnderEast control room console pedestal',console.bounds.x+32,console.bounds.y+40,216,88,'#8d967d',7,{controlRoomEquipment:true,anchorId:console.id});
- block('UnderEast control room console top',console.bounds.x,console.bounds.y,280,40,'#bbc6a7',7,{controlRoomEquipment:true,anchorId:console.id});
- const screens={bounds:{x:29600,y:6940,w:1600,h:500},panels:[],collision:false};
+  bounds:{x:30340,y:floorY-48,w:280,h:48},collision:false};
+ block('UnderEast control room console pedestal',console.bounds.x+32,console.bounds.y+16,216,32,'#8d967d',7,{controlRoomEquipment:true,anchorId:console.id});
+ block('UnderEast control room console top',console.bounds.x,console.bounds.y,280,16,'#bbc6a7',7,{controlRoomEquipment:true,anchorId:console.id});
+ const screens={bounds:{x:29600,y:6940,w:1600,h:500},panels:[],collision:false,monitoringEquipment:true,static:true,leak:true,
+  abandoned:true,leakPresentation:'local-burst-sparks'};
+ const monitorStates=['broken','powered','tilted-cw','broken','tilted-ccw','broken','powered','tilted-cw'];
  block('UnderEast control room monitor wall',screens.bounds.x,screens.bounds.y,screens.bounds.w,screens.bounds.h,'#46565f',7,{controlRoomEquipment:true});
  for(let row=0;row<2;row++)for(let column=0;column<4;column++){
-  const panel={id:'underEast-screen-'+(row*4+column+1),x:29616+column*396,y:6956+row*242,w:380,h:226};
+  const index=row*4+column,state=monitorStates[index];
+  const panel={id:'underEast-screen-'+(index+1),x:29616+column*396,y:6956+row*242,w:380,h:226,state,
+   damage:{broken:state==='broken',mountLoose:state.startsWith('tilted-'),connected:state==='powered'}};
   screens.panels.push(panel);
-  block('UnderEast control room monitor placeholder',panel.x,panel.y,panel.w,panel.h,'#607986',7,{controlRoomEquipment:true,anchorId:panel.id});
+  block('UnderEast control room monitor placeholder',panel.x,panel.y,panel.w,panel.h,state==='powered'?'#607986':'#1b2c38',7,
+   {controlRoomEquipment:true,anchorId:panel.id,monitorState:state});
  }
- const sceneryDoor={id:'underEast-scenery-door',x:31360,y:floorY-360,w:180,h:360,collision:false,opensRoute:false};
- block('UnderEast control room reinforced door placeholder',sceneryDoor.x,sceneryDoor.y,sceneryDoor.w,sceneryDoor.h,'#757f85',7,{controlRoomEquipment:true,anchorId:sceneryDoor.id});
- // Three practical equipment groups, all backdrop placeholders with no cover.
- // New equipment stays west of both shaft/call layouts and leaves the console exposed.
- const equipment=[
-  {id:'underEast-communications',name:'通信柜',group:'communication',bounds:{x:29552,y:7448,w:152,h:360},function:'port-telemetry-routing',fill:'#526e81'},
-  {id:'underEast-record-server',name:'监控记录服务器',group:'communication',bounds:{x:29728,y:7448,w:216,h:360},function:'port-camera-record-storage',fill:'#526e81'},
-  {id:'underEast-spare-battery',name:'备用电池柜',group:'energy',bounds:{x:30080,y:7552,w:200,h:256},function:'control-room-spare-power',fill:'#928763'},
-  {id:'underEast-monitor-rack',name:'监控信号机架',group:'communication',bounds:{x:30880,y:7504,w:80,h:304},function:'monitor-signal-distribution',fill:'#526e81'},
-  {id:'underEast-service-panel',name:'电气检修面板',group:'maintenance',bounds:{x:31080,y:7448,w:200,h:322},function:'control-room-electrical-service',fill:'#6d826b'},
- ].map(e=>({...e,collision:false,interaction:false}));
- for(const e of equipment){
-  const b=e.bounds;
-  block('UnderEast control room '+e.name,b.x,b.y,b.w,b.h,e.fill,7,{controlRoomEquipment:true,anchorId:e.id,equipmentGroup:e.group});
- }
+ // Retain empty compatibility fields for consumers of the removed furniture.
+ const sceneryDoor=null,equipment=[];
  const regionProposal={bounds:[29376,6376,3072,1816],entry:[30480,7808],owner:'map-art'};
  const actualRegion=d.regions.find(r=>r.id==='underEast');
  const sameCoordinates=(actual,expected)=>actual?.length===expected.length&&expected.every((value,index)=>actual[index]===value);

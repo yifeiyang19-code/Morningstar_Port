@@ -2,6 +2,21 @@ import TowerChargeState,{TOWER_TUNING} from './TowerChargeState.js';
 import FullPortGlobalEMP from './FullPortGlobalEMP.js';
 import {LIFT_PIXEL_SCALE} from './LiftPresentation.js';
 
+export function initialTowerDirection(spec,index){
+ const left=spec.centerX-spec.minCenterX,right=spec.maxCenterX-spec.centerX;
+ const clearance=(spec.maxCenterX-spec.minCenterX)*TOWER_TUNING.initialDirectionClearanceFraction;
+ const preferred=index%2?-1:1;
+ return (preferred>0?right:left)>=clearance?preferred:(left>=right?-1:1);
+}
+export function towerPlatformColor(state,charge){
+ const empty=0xa6bac4,full=0x57e6c8;
+ if(state==='charged')return full;
+ if(state==='charging')return 0xa18ae8;
+ if(state!=='decaying')return empty;
+ const blend=(shift)=>Math.round(((empty>>shift)&255)*(1-charge)+((full>>shift)&255)*charge);
+ return (blend(16)<<16)|(blend(8)<<8)|blend(0);
+}
+
 // The authored geometry stays under map-east/map-art ownership. This adapter
 // moves the same surface used by collision and navigation, never a visual copy.
 export function advanceTowerPlatform(p,distance){
@@ -16,13 +31,13 @@ const overlaps=(a,b)=>a.x<b[0]+b[2]&&a.x+a.width>b[0]&&a.y<b[1]+b[3]&&a.y+a.heig
 
 export default class FullPortTowerCharge {
  constructor(s){
-  this.s=s;this.e=s.encounter;this.lastClock=this.e.clock;this.riderId=null;this.dropUntil=0;this.dropPlatformId=null;this.destroyed=false;
+  this.s=s;this.e=s.encounter;this.lastClock=this.e.clock;this.riderId=null;this.dropUntil=0;this.dropPlatformId=null;this.jumpBoost=null;this.destroyed=false;
   this.globalEMP=new FullPortGlobalEMP(s);
   this.platforms=(s.layout.eastFloatingPlatforms||[]).map((spec,i)=>{
    const surface=s.layout.platforms.find(r=>r.id===spec.surfaceId),obj=s.arena.bindings.get(spec.surfaceId),values=s.arena.rectBindings.get(spec.surfaceId);
    if(!surface||!obj||!values)throw new Error('Missing tower collision surface '+spec.key);
    obj.towerPlatformKey=spec.key;
-   const p={...spec,surface,obj,values,x:surface.x,y:surface.y,width:surface.w,height:surface.h,direction:i%2?-1:1,motionEnabled:false};
+   const p={...spec,surface,obj,values,x:surface.x,y:surface.y,width:surface.w,height:surface.h,direction:initialTowerDirection(spec,i),motionEnabled:false};
    // Preserve the approved greybox while dedicated effects consume the events.
    p.sprite=s.add.rectangle(p.x,p.y,p.width,p.height,0xa6bac4).setOrigin(0).setDepth(24);
    p.motionEnabled=this.motionAllowed(p);return p;
@@ -71,27 +86,36 @@ export default class FullPortTowerCharge {
   const b=this.s.player.body;b.setVelocityY(150);b.position.y+=TOWER_TUNING.footTolerance+1;b.updateCenter();b.blocked.down=b.touching.down=false;
  }
  ignoresPlatform(obj){return !!obj?.towerPlatformKey&&obj.towerPlatformKey===this.dropPlatformId&&this.e.clock<this.dropUntil;}
- jumpPower(basePower){
-  const p=this.standingPlatform(),state=p&&this.model.platforms.get(p.key);
-  if(!state?.boostAvailable)return basePower;
-  const power=basePower*TOWER_TUNING.jumpVelocityMultiplier;
-  this.emit('tower-platform-boost',{cycleId:this.model.cycleId,platformId:p.key,x:this.s.player.body.center.x,y:p.y,jumpVelocity:power});
+ collect(p){
+  if(!p||!this.model.touch(p.key))return false;
+  this.jumpBoost={cycleId:this.model.cycleId,platformId:p.key,chargeSerial:this.model.platforms.get(p.key).chargeSerial};
+  this.emit('tower-jump-ready',{cycleId:this.model.cycleId,platformId:p.key,x:this.s.player.body.center.x,y:p.y});
+  return true;
+ }
+ jumpPower(basePower,launch=p=>p){
+  if(!Number.isFinite(basePower)||basePower>=0)return basePower;
+  // Pickup can happen on the landing/jump frame before Scene.update advances
+  // the tower. Store it on the player, so walking off cannot lose the benefit.
+  this.collect(this.standingPlatform());
+  const boost=this.jumpBoost;if(!boost)return launch(basePower);this.jumpBoost=null;
+  const power=launch(basePower*TOWER_TUNING.jumpVelocityMultiplier);
+  this.emit('tower-platform-boost',{cycleId:boost.cycleId,platformId:boost.platformId,x:this.s.player.body.center.x,y:this.s.player.body.bottom,jumpVelocity:power});
   return power;
  }
  update(){
   if(this.destroyed)return;
   const dt=Math.max(0,this.e.clock-this.lastClock);this.lastClock=this.e.clock;this.model.advance(dt);
-  const rider=this.standingPlatform();this.riderId=rider?.key??null;if(rider)this.model.touch(rider.key);
+  const rider=this.standingPlatform();this.riderId=rider?.key??null;this.collect(rider);
   for(const p of this.platforms){
    const q=this.model.platforms.get(p.key);
-   p.sprite.setFillStyle(q.state==='charged'?0x57e6c8:q.state==='charging'?0xa18ae8:0xa6bac4);
+   p.sprite.setFillStyle(towerPlatformColor(q.state,q.charge));
    p.sprite.setAlpha(q.state==='charging'?.7+.3*Math.sin(this.e.clock*.008)**2:1);
   }
   this.globalEMP.update();
  }
  snapshot(){
-  return {clock:this.model.clock,progress:this.model.progress,capacity:TOWER_TUNING.capacity,speed:this.model.speed,readyAt:this.model.readyAt,cooldownUntil:this.model.cooldownUntil,nextChargeAt:this.model.nextChargeAt,cycleId:this.model.cycleId,riderId:this.riderId,dropUntil:this.dropUntil,
+  return {clock:this.model.clock,progress:this.model.progress,capacity:TOWER_TUNING.capacity,speed:this.model.speed,readyAt:this.model.readyAt,cooldownUntil:this.model.cooldownUntil,nextChargeAt:this.model.nextChargeAt,cycleId:this.model.cycleId,riderId:this.riderId,dropUntil:this.dropUntil,boostPending:!!this.jumpBoost,boostSource:this.jumpBoost?{...this.jumpBoost}:null,
    platforms:this.platforms.map(p=>({...this.model.platforms.get(p.key),phase:this.model.platforms.get(p.key).state,key:p.key,x:p.x,y:p.y,width:p.width,height:p.height,direction:p.direction,motionEnabled:p.motionEnabled,minCenterX:p.minCenterX,maxCenterX:p.maxCenterX,bodyX:p.obj.body.x,surfaceX:p.surface.x,navX:p.values[0]}))};
  }
- destroy(){if(this.destroyed)return;this.destroyed=true;this.globalEMP.destroy();for(const p of this.platforms)p.sprite.destroy();this.riderId=null;}
+ destroy(){if(this.destroyed)return;this.destroyed=true;this.globalEMP.destroy();for(const p of this.platforms)p.sprite.destroy();this.riderId=null;this.jumpBoost=null;}
 }

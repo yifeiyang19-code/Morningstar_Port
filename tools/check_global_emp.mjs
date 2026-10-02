@@ -148,7 +148,9 @@ check('six-platform rule fixture resets tower before EMP subscribers observe fir
  const f=fixture();const tower=new TowerChargeState(['P1','P2','P3','P4','P5','P6'],{emit(name,payload,at){
   if(name==='tower-emp-fired'){assert.equal(tower.progress,0);assert.equal(tower.speed,60);assert.ok([...tower.platforms.values()].every(p=>p.state==='uncharged'&&!p.boostAvailable));f.e.clock=at;f.emp.start(payload);}
  }});
- tower.advance(40000);for(const id of tower.platforms.keys())tower.touch(id);tower.advance(500);
+ tower.advance(16000);tower.touch('P1');tower.touch('P2');
+ tower.advance(12000);tower.touch('P3');tower.touch('P4');
+ tower.advance(12000);tower.touch('P5');tower.touch('P6');tower.advance(500);
  assert.equal(f.emp.cast.castId,'tower-emp-1');assert.equal(f.scene.consolePowerBlockedUntil,50500);
  assert.equal(tower.cycleId,2);assert.equal(tower.cooldownUntil,100500);
 });

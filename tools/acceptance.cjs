@@ -69,7 +69,17 @@ window.__acceptance = {
  scene: () => acceptanceGame.scene.getScene('FullPortScene'),
  read() {
   const s=this.scene(), b=s?.player?.body, f=s?.facilities, e=s?.encounter;
-  return {ready:!!s?.ready,frame:acceptanceGame.loop.frame,clock:e?.clock,x:b?.center.x,y:b?.bottom,grounded:!!(b?.blocked.down||b?.touching.down),vy:b?.velocity.y,jumps:s?.jumpCount,overview:s?.overviewOpen,paused:s?.physics?.world?.isPaused,inspection:s?.inspection,hp:e?.hp,parryStart:e?.parryStart,g:f?.gDone,gRemaining:f?.gRemaining,a:f?.aDone,b:f?.bDone,qte:f?.qte?{index:f.qte.index,cycle:f.qte.cycle,key:f.qte.sequence[f.qte.index]}:null,zoom:s?.cameras?.main?.zoom,canvas:[acceptanceGame.canvas.width,acceptanceGame.canvas.height],logs:e?.audit?.slice(-30)};
+  return {ready:!!s?.ready,frame:acceptanceGame.loop.frame,clock:e?.clock,x:b?.center.x,y:b?.bottom,grounded:!!(b?.blocked.down||b?.touching.down),vy:b?.velocity.y,jumps:s?.jumpCount,routeMinY:this.routeProbe?.minY,overview:s?.overviewOpen,paused:s?.physics?.world?.isPaused,inspection:s?.inspection,hp:e?.hp,parryStart:e?.parryStart,g:f?.gDone,gRemaining:f?.gRemaining,a:f?.aDone,b:f?.bDone,qte:f?.qte?{index:f.qte.index,cycle:f.qte.cycle,key:f.qte.sequence[f.qte.index]}:null,zoom:s?.cameras?.main?.zoom,canvas:[acceptanceGame.canvas.width,acceptanceGame.canvas.height],logs:e?.audit?.slice(-30)};
+ },
+ recordRoute(name) {
+  this.routeProbe={name,samples:[],minY:this.scene().player.body.bottom};
+  if(this.probeAttached)return;this.probeAttached=true;
+  const s=this.scene();s.physics.world.on('worldstep',()=>{
+   if(!this.routeProbe)return;const b=s.player.body,m=s.playerController.movement,r=s.ramps;
+   this.routeProbe.minY=Math.min(this.routeProbe.minY,b.bottom);
+   this.routeProbe.samples.push({clock:s.encounter.clock,x:b.center.x,y:b.bottom,vy:b.velocity.y,gravity:b.gravity.y,blocked:{...b.blocked},touching:{...b.touching},ramp:r.contact,previous:r.previous?{...r.previous}:null,excluded:[...r.excluded],jumpBurst:m.jumpBurst?{...m.jumpBurst}:null,dash:s.playerController.directionalDash.isDashing,keys:{A:s.keyA.isDown,D:s.keyD.isDown,S:s.keyS.isDown,Space:s.cursors.space.isDown}});
+   if(this.routeProbe.samples.length>1800)this.routeProbe.samples.shift();
+  });
  }
 };`)});
   });
@@ -95,26 +105,67 @@ window.__acceptance = {
     {name:'再次从货架二段跳返回左塔 1F',x:3150,y:5568,jump:true,takeoff:3600,doubleAfter:650},
     ...west.slice(16)];
   });
+  // The two long stairwell crossings need a lip takeoff and a descending
+  // second jump, matching a real player's route rather than a fixed 800ms wait.
+  for(const checkpoint of route)if(checkpoint.doubleAfter>=750){
+   checkpoint.takeoff=checkpoint.takeoff==null?2490:1690;
+   checkpoint.secondFallSpeed=180;
+  }
   report.route=route;
   for(let i=0;i<route.length;i++)await step(`route-${String(i+1).padStart(2,'0')}`,async()=>{
+   await frames(2); // Observe the previous key release before starting a new route.
    const target=route[i], deadline=Date.now()+20000;let jumped=null,second=false,clearedEdge=false,held='',minY=(await read()).y,startY=minY;
+   await page.evaluate(name=>window.__acceptance.recordRoute(name),target.name);
    if(target.drop)await tap('s');
+   if(target.jump==='single'&&target.minRise){
+    // This checkpoint is an in-place jump. Airborne A/D correction would
+    // double-tap Dash and cease to test the single jump it claims to measure.
+    await page.keyboard.up('a');await page.keyboard.up('d');await frames(2);
+    let start=await read();
+    // Releasing a held direction can leave one final physics step on a steep
+    // slope. Align with real ground input before measuring this in-place jump;
+    // observe the existing double-tap window so corrections cannot become Dash.
+    while(!(start.grounded&&Math.abs(start.x-target.x)<18&&Math.abs(start.y-target.y)<9)){
+     assert(Date.now()<deadline,'Single jump ground alignment timed out');
+     assert(start.grounded,'Single jump alignment remains on the supported route');
+     const key=target.x>start.x?'d':'a';
+     await wait(key=>{const s=window.__acceptance.scene(),d=s.playerController.directionalDash;return !d.isDashing&&s.time.now-d.lastTap[key.toUpperCase()]>d.config.dashDoubleTapWindow+20;},key);
+     try{await page.keyboard.down(key);await frames(1);}finally{await page.keyboard.up(key);}
+     await frames(2);
+     await wait(()=>{const s=window.__acceptance.scene();return s.player.body.velocity.x===0&&!s.playerController.directionalDash.isDashing;});
+     start=await read();
+    }
+    await page.evaluate(name=>window.__acceptance.recordRoute(name),target.name);
+    start=await read(); // Ground alignment is not part of the jump-height sample.
+    assert(start.grounded&&Math.abs(start.x-target.x)<18&&Math.abs(start.y-target.y)<9,'Single jump starts at the original supported checkpoint');
+    await tap('Space');
+    await wait(()=>{const a=window.__acceptance;return a.routeProbe.samples.some(s=>s.vy<-100)&&a.read().grounded;},null,6000);
+    const finish=await read();
+    assert(start.y-finish.routeMinY>=target.minRise,'Single jump keeps the original minimum height assertion');
+    assert(Math.abs(finish.x-target.x)<18&&Math.abs(finish.y-target.y)<9&&finish.grounded,'Single jump returns to the original supported checkpoint');
+    return;
+   }
    try {
     while(true){
      const s=await read();
-     minY=Math.min(minY,s.y);
+     minY=Math.min(minY,s.y,s.routeMinY??Infinity);
      if(Math.abs(s.x-target.x)<18&&Math.abs(s.y-target.y)<9&&s.grounded&&(!target.jump||jumped!==null)&&(!target.minRise||startY-minY>=target.minRise))break;
      assert(Date.now()<deadline,`Route stalled: ${target.name}; actual ${s.x}, ${s.y}`);
      // A missed double jump must retry the same real inputs, not wait forever below R2.
      // Keep the original target, grounded/rise assertions and 20-second deadline.
      if(target.jump==='around'&&jumped!==null&&s.grounded&&Math.abs(s.y-target.y)>=9&&s.clock-jumped>1500){jumped=null;second=false;clearedEdge=false;}
      if(target.jump==='around'&&jumped!==null&&s.y<=target.y-4)clearedEdge=true;
-     const aim=target.jump==='around'&&!clearedEdge?target.edge:target.x;
-     const key=Math.abs(aim-s.x)>8?(aim>s.x?'d':'a'):'';
+     const verticalOutsideRack=target.jump==='around'&&jumped!==null&&!clearedEdge;
+     const longLipApproach=target.secondFallSpeed!=null&&jumped===null;
+     const aim=longLipApproach?target.takeoff:target.jump==='around'&&!clearedEdge?target.edge:target.x;
+     const keepDirectionAtLip=longLipApproach&&Math.abs(aim-s.x)<8;
+     const key=keepDirectionAtLip?(target.x>s.x?'d':'a'):!verticalOutsideRack&&Math.abs(aim-s.x)>8?(aim>s.x?'d':'a'):'';
      if(key!==held){if(held)await page.keyboard.up(held);if(key)await page.keyboard.down(key);held=key;}
-     const takeoff=target.jump==='around'?Math.abs(s.x-target.edge)<18:s.grounded&&(target.takeoff==null||Math.abs(s.x-target.takeoff)<18);
-     if(target.jump&&jumped===null&&takeoff){jumped=s.clock;await tap('Space');}
-     if(target.jump!=='single'&&jumped!==null&&!second&&s.clock-jumped>=(target.doubleAfter??(target.jump==='around'?680:500))&&!s.grounded){second=true;await tap('Space');}
+     const takeoff=target.jump==='around'?Math.abs(s.x-target.edge)<8:s.grounded&&(target.takeoff==null||Math.abs(s.x-target.takeoff)<(longLipApproach?8:18));
+     if(target.jump&&jumped===null&&takeoff){if(target.jump==='around'&&held){await page.keyboard.up(held);held='';await frames(2);}jumped=(await read()).clock;await tap('Space');}
+     // Trigger near the real first apex. Fixed 500–800ms waits belong to the
+     // old slower launch and can head-butt a rack or miss the second jump.
+     if(target.jump!=='single'&&jumped!==null&&!second&&s.jumps===1&&s.vy>=(target.secondFallSpeed??-120)&&!s.grounded){second=true;await tap('Space');}
      await frames(1);
     }
    }finally{if(held)await page.keyboard.up(held);}
@@ -165,7 +216,7 @@ window.__acceptance = {
  }catch(error){
   report.failedStep=current;report.failure=error.stack||String(error);console.error(`FAIL ${current}: ${error.message}`);process.exitCode=1;
   if(page){
-   try{report.failureState=await read();}catch(e){report.stateReadError=String(e);}
+   try{report.failureState=await read();report.failedRouteProbe=await page.evaluate(()=>window.__acceptance?.routeProbe);}catch(e){report.stateReadError=String(e);}
    // Boot failures may have no hook; still preserve the visible error panel.
    try{await page.screenshot({path:path.join(out,'FAIL.png')});}catch(e){report.screenshotError=String(e);}
   }

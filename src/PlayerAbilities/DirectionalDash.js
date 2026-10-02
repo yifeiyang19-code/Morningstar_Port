@@ -95,6 +95,7 @@ export default class DirectionalDash {
     }
 
     this.lastDash[cooldownGroup] = now;
+    scene.playerController?.movement?.cancelJumpBurst();
     this.isDashing = true;
     scene.audioCues?.play?.("playerDash");
 
