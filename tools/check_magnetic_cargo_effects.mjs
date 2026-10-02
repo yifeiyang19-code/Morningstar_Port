@@ -134,9 +134,11 @@ function assertPurpleGone(entry) {
 check('nineteen authorized sheets use the real delivery loader and preserve the approved scope', f => {
   validatePackage(manifest); assert(f.effects.assets instanceof VfxAssetPackage);
   assert.deepEqual(delivery.scope, IDS);
-  assert.deepEqual(f.log.loads.map(o => o.key), IDS.map(id => sheetKey(ID, id)));
-  assert.equal(f.log.loads.length, 19);
-  for (const { key, path, config } of f.log.loads) {
+  const skillLoads=f.log.loads.filter(o=>o.key.startsWith(packageKey(ID)+':'));
+  assert.deepEqual(skillLoads.map(o => o.key), IDS.map(id => sheetKey(ID, id)));
+  assert.equal(skillLoads.length, 19);
+  assert.equal(f.log.loads.length, 32);
+  for (const { key, path, config } of skillLoads) {
     assert(!path.includes('/draft/') && !path.includes('/source/'));
     const sheet = manifest.sheets.find(s => sheetKey(ID, s.id) === key);
     assert.deepEqual(config, { frameWidth: sheet.frameWidth, frameHeight: sheet.frameHeight, startFrame: 0, endFrame: sheet.frameCount - 1 });
@@ -387,13 +389,38 @@ check('reflection removes only that crate purple layers and retains its record w
   f.mode(a, 'shot'); f.at(1680); assertPurpleGone(ea); assert.equal(f.sprites(WRAP).length, 2, 'Ownership cannot return to purple from a stale old phase');
 });
 
-for (const mode of ['return', 'drop', 'home-windup', 'home']) {
+for (const mode of ['return', 'drop']) {
   check(mode + ' removes that unsupported dedicated purple role without clearing another shot', f => {
     const a = f.box('a'), b = f.box('b', { x: 5000 }); f.gather([a, b]); f.mode(b, 'shot');
     const ew = f.record(a).wrap; f.mode(a, mode); f.at(1500);
     assertPurpleGone(f.record(a)); assert.equal(ew.destroyCalls, 1); assert(f.record(b).wrap.active);
   });
 }
+
+for (const mode of ['home-windup', 'home']) {
+  check(mode + ' uses the approved crate purple role until authoritative demagnetization', f => {
+    const a=f.box('a'),b=f.box('b',{x:5000});f.gather([a,b]);f.mode(b,'shot');
+    const wrap=f.record(a).wrap,body=f.record(a).body;f.mode(a,mode);f.at(1500);
+    assert.equal(f.record(a).wrap,wrap);assert(wrap.active);assert(body.active);assert(f.record(b).wrap.active);
+    f.mode(a,'drop');f.at(1516);assertPurpleGone(f.record(a));assert.equal(wrap.destroyCalls,1);assert(f.record(b).wrap.active);
+  });
+}
+
+check('real player impact preserves the same purple cargo layers through continuing flight until range end', f => {
+  const a=f.box('a'),b=f.box('b',{x:5000}),view=new MagneticPresentation(f.s,f.effects);
+  const rows=[f.row(a,'gather','live'),f.row(b,'gather','live')];
+  f.snapshot({castId:'live',stage:'gather',crates:rows});
+  f.s.events.emit('magnetic-gather',{castId:'live',crates:rows.map(row=>({id:row.crateId,x:row.x,y:row.y}))});
+  f.snapshot({castId:'live',stage:'volley',crates:rows.map(row=>({...row,mode:'shot'}))});view.update();
+  const c=view.casts.get('live'),first=f.record(a,c),second=f.record(b,c),wrap=first.wrap,body=first.body;
+  f.s.events.emit('magnetic-hit',{castId:'live',crateId:a.id,x:5100,y:5200,target:'player'});
+  assert.equal(c.crates.get(a.id).mode,'shot');assert.equal(c.crates.get(a.id).playerHit,true);
+  assert.equal(first.wrap,wrap);assert(wrap.active);assert(body.active);assert(second.wrap.active);
+  f.snapshot({castId:'live',stage:'recover',crates:[{...rows[0],mode:'shot',playerHit:true,x:5600},{...rows[1],mode:'shot'}]});
+  f.s.encounter.clock+=80;view.update();assert.equal(wrap.x,5600);assert(wrap.active);assert(body.active);
+  f.s.events.emit('magnetic-hit',{castId:'live',crateId:a.id,x:6000,y:5200,target:'range-end'});
+  assertPurpleGone(first);assert.equal(wrap.destroyCalls,1);assert(second.wrap.active);view.destroy();
+});
 
 check('one actual entity removal clears only its crate record and owned purple sprites', f => {
   const a = f.box('a'), b = f.box('b', { x: 5000 }); f.gather([a, b]); const removed = f.record(a), other = f.record(b);

@@ -109,7 +109,8 @@ check('all ten event payloads drive only the named crate or cast status', f => {
   f.emit('reflect', { crateId: 'box-2', x: 800, y: 500, vx: -1800, vy: 0 });
   assert.equal(c.crates.get('box-2').mode, 'reflect');
   f.emit('hit', { crateId: 'box-1', x: 1500, y: 250, target: 'player', explosive: false });
-  assert.equal(c.crates.get('box-1').mode, 'drop');
+  assert.equal(c.crates.get('box-1').mode, 'shot');
+  assert.equal(c.crates.get('box-1').playerHit, true);
   assert.equal(c.crates.get('box-2').mode, 'reflect');
   f.emit('magnetize', { x: 700, y: 500, durationMs: 3000, crateIds: ['home-1'] });
   assert.equal(c.magnetized.until, f.s.encounter.clock + 3000);
@@ -123,20 +124,23 @@ check('all ten event payloads drive only the named crate or cast status', f => {
   assert.deepEqual(new Set(f.records.plays.map(p => p.type)), new Set(EVENT_TYPES));
 });
 
-check('concurrent cargo hit and reflected hit finish only their own crates', f => {
+check('player hit retains its flight and reflected Boss hit finishes only its own crate', f => {
   f.begin([cargo('box-1', 'shot'), cargo('box-2', 'reflect'), cargo('box-3', 'shot')]);
   f.emit('hit', { crateId: 'box-1', x: 700, y: 500, target: 'player', explosive: false });
   let c = f.view.casts.get('cast-a');
-  assert.equal(c.crates.get('box-1').mode, 'drop');
+  assert.equal(c.crates.get('box-1').mode, 'shot');
   assert.equal(c.crates.get('box-2').mode, 'reflect');
   assert.equal(c.crates.get('box-3').mode, 'shot');
-  assert.equal(f.trails.has('cast-a:box-1'), false, 'terminal crate loses magnetic trail');
-  assert(f.records.modes.some(x => x.crateId === 'box-1' && x.previousMode === 'shot' && x.mode === 'drop'));
+  assert.equal(f.trails.get('cast-a:box-1'), 'shot', 'player contact retains its magnetic trail');
+  assert.equal(f.records.modes.some(x => x.crateId === 'box-1' && x.previousMode === 'shot' && x.mode === 'drop'), false);
   f.emit('reflect-hit', { crateId: 'box-2', x: 20, y: 500, explosive: false });
   c = f.view.casts.get('cast-a');
   assert.equal(c.crates.get('box-2').mode, 'drop');
   assert.equal(c.crates.get('box-3').mode, 'shot');
   assert.equal(f.trails.get('cast-a:box-3'), 'shot');
+  f.emit('hit', { crateId: 'box-1', x: 2800, y: 500, target: 'range-end', explosive: false });
+  assert.equal(c.crates.get('box-1').mode, 'drop');
+  assert.equal(f.trails.has('cast-a:box-1'), false, 'only actual endpoint removes the retained flight');
 });
 
 check('lock endpoints follow frozen core snapshots rather than player prediction', f => {

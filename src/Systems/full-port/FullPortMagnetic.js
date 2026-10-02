@@ -69,12 +69,14 @@ export default class FullPortMagnetic {
  demagnetize(reason){const m=this.magnetized;if(!m)return;this.magnetized=null;this.emit('magnetic-demagnetize',{castId:m.id,reason});this.e.log('magnetic-demagnetized',{castId:m.id,reason});if(reason==='blink')this.e.learning?.recordRailOutcome?.('blink',{castId:m.id});for(const f of this.flights)if(f.id===m.id&&['home','home-windup'].includes(f.phase))this.drop(f);this.clearBudget(m.id);}
  reflect(f){const p=center(f.b),boss=this.s.boss.body.center,dir=unit(boss.x-p.x,boss.y-p.y);f.phase='reflect';f.vx=dir.dx*MAGNETIC_TUNING.reflectSpeed;f.vy=dir.dy*MAGNETIC_TUNING.reflectSpeed;f.direction=dir;this.e.parrySuccess({phantom:true});this.e.learning?.recordRailOutcome?.('reflect',{castId:f.id,crateId:f.b.id});this.emit('magnetic-reflect',{castId:f.id,crateId:f.b.id,...p,...dir});this.e.log('magnetic-reflected',{castId:f.id,crate:f.b.id});}
  hitBoss(f){const p=center(f.b);if(this.e.environmentHit('磁轨牵引货箱',{castId:f.id,crateId:f.b.id,reflected:f.phase==='reflect'}))this.e.learning?.recordWeaponHit?.('磁轨牵引货箱',{castId:f.id,crateId:f.b.id});this.emit('magnetic-reflect-hit',{castId:f.id,crateId:f.b.id,...p,explosive:false});this.e.log('magnetic-boss-hit',{castId:f.id,crate:f.b.id});this.drop(f);}
- hitPlayer(f){const e=this.e,p=this.s.player.body,guarding=e.clock>=e.parryStart+50&&e.clock<=e.parryUntil;if(guarding){this.reflect(f);return;}
+ hitPlayer(f){if(f.playerHit)return;const e=this.e,p=this.s.player.body,guarding=e.clock>=e.parryStart+50&&e.clock<=e.parryUntil;if(guarding){this.reflect(f);return;}
+  // Contact spends this crate's one player hit, not its remaining flight.
+  // A tracking crate keeps its impact velocity and cannot circle back to hit again.
+  f.playerHit=true;
   const home=f.phase==='home',immune=home&&e.clock<this.homeImmuneUntil;
   const amount=immune?0:e.hurt(home?'磁化追踪货箱':'磁轨齐射',{amount:home?MAGNETIC_TUNING.magnetize.damage:MAGNETIC_TUNING.damage,castId:f.id,cap:MAGNETIC_TUNING.cap});
   this.emit('magnetic-hit',{castId:f.id,crateId:f.b.id,...center(f.b),target:'player',explosive:false});this.e.log('magnetic-player-hit',{castId:f.id,crate:f.b.id,home,amount,immune});
   if(amount>0&&!e.result){if(home)this.homeImmuneUntil=e.clock+MAGNETIC_TUNING.magnetize.hitImmunity;else{this.e.learning?.recordRailOutcome?.('hit',{castId:f.id,crateId:f.b.id});this.magnetize(f.id);}const direction=Math.sign(f.vx||p.center.x-center(f.b).x)||1;this.recoil={direction,until:e.clock+160};p.setVelocityX(direction*380);p.setVelocityY(-160);}
-  if(this.flights.includes(f))this.drop(f);
  }
  liftToClear(f){const b=f.b;b.x=clamp(b.x,160,32448-b.w);for(let i=0;i<256;i++){const overlapsNow=this.s.arena.allRects.filter(r=>r!==b.values&&overlaps([b.x,b.y,b.w,b.h],r));if(!overlapsNow.length)break;b.y=Math.min(...overlapsNow.map(r=>r[1]-b.h-.02));}this.move(f,b.x,b.y);}
  drop(f){if(!this.flights.includes(f))return;f.phase='drop';f.vx=0;f.vy=0;this.liftToClear(f);}
@@ -86,7 +88,7 @@ export default class FullPortMagnetic {
  hasDangerousFlights(){return this.flights.some(f=>['shot','home','home-windup','reflect'].includes(f.phase));}
  // magnetic-end ends Boss casting, not released crates. VFX follows this live view
  // through complete/cancel until each crate falls/settles; shutdown owns full cleanup.
- presentationState(){return {castId:this.action?.id??null,stage:this.action?.stage??null,magnetized:this.magnetized?{castId:this.magnetized.id,until:this.magnetized.until}:null,crates:this.flights.map(f=>({castId:f.id,crateId:f.b.id,mode:f.phase,...center(f.b),vx:f.vx,vy:f.vy,targetX:f.phase==='lock'?f.aim?.x:null,targetY:f.phase==='lock'?f.aim?.y:null,lockAt:f.lockAt,lockMs:this.action?.id===f.id?this.action.lockMs:null}))};}
+ presentationState(){return {castId:this.action?.id??null,stage:this.action?.stage??null,recoverAt:this.action?.recoverAt??null,magnetized:this.magnetized?{castId:this.magnetized.id,until:this.magnetized.until}:null,crates:this.flights.map(f=>({castId:f.id,crateId:f.b.id,mode:f.phase,playerHit:!!f.playerHit,...center(f.b),vx:f.vx,vy:f.vy,targetX:f.phase==='lock'?f.aim?.x:null,targetY:f.phase==='lock'?f.aim?.y:null,lockAt:f.lockAt,lockMs:this.action?.id===f.id?this.action.lockMs:null}))};}
  fall(f,dt){const b=f.b;f.vy=Math.min(1000,f.vy+900*dt);const dy=f.vy*dt;let first=1,obstacle=null;
   for(const r of this.s.arena.allRects){if(r===b.values)continue;const hit=anchorSweepFraction(b.values,0,dy,r);if(hit!==null&&hit<first){first=hit;obstacle=r;}}
   this.move(f,b.x,b.y+dy*Math.max(0,first-.0001));
@@ -101,9 +103,9 @@ export default class FullPortMagnetic {
    if(!['shot','home','reflect','drop'].includes(f.phase))continue;
    let remaining=Math.min(100,Math.max(0,delta))/1000;
    while(remaining>0&&this.flights.includes(f)){const dt=Math.min(remaining,1/120);remaining-=dt;if(f.phase==='drop'){this.fall(f,dt);continue;}
-    if(f.phase==='home'){const p=this.s.player.body.center,current=Math.atan2(f.vy,f.vx),target=Math.atan2(p.y-center(b).y,p.x-center(b).x),difference=Math.atan2(Math.sin(target-current),Math.cos(target-current)),angle=current+clamp(difference,-1.8*dt,1.8*dt),speed=Math.min(t.magnetize.speed,Math.hypot(f.vx,f.vy)+1800*dt);f.vx=Math.cos(angle)*speed;f.vy=Math.sin(angle)*speed;}
+    if(f.phase==='home'&&!f.playerHit){const p=this.s.player.body.center,current=Math.atan2(f.vy,f.vx),target=Math.atan2(p.y-center(b).y,p.x-center(b).x),difference=Math.atan2(Math.sin(target-current),Math.cos(target-current)),angle=current+clamp(difference,-1.8*dt,1.8*dt),speed=Math.min(t.magnetize.speed,Math.hypot(f.vx,f.vy)+1800*dt);f.vx=Math.cos(angle)*speed;f.vy=Math.sin(angle)*speed;}
     const speed=Math.hypot(f.vx,f.vy),rangeLeft=Math.max(0,t.maxRange-f.travel),distance=Math.min(speed*dt,rangeLeft),dx=speed?f.vx/speed*distance:0,dy=speed?f.vy/speed*distance:0;
-    const ph=f.phase==='reflect'||this.s.playerController.blinkAbility.isBlinking?null:anchorSweepFraction(b.values,dx,dy,rect(this.s.player.body));
+    const ph=f.playerHit||f.phase==='reflect'||this.s.playerController.blinkAbility.isBlinking?null:anchorSweepFraction(b.values,dx,dy,rect(this.s.player.body));
     const bh=['reflect','home'].includes(f.phase)?anchorSweepFraction(b.values,dx,dy,rect(this.s.boss.body)):null;
     const first=Math.min(1,ph??Infinity,bh??Infinity);this.move(f,b.x+dx*first,b.y+dy*first);f.travel+=distance*first;
     if(bh!==null&&bh<=first){this.hitBoss(f);continue;}if(ph!==null&&ph<=first){this.hitPlayer(f);continue;}

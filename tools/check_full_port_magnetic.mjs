@@ -32,6 +32,28 @@ check('array120 and tracking100 share480 cap, preserved while delayed flights li
 check('every crate parries independently, reflected crates never hurt player',()=>{const t=setup(),a=start(t);for(const f of a.entries.slice(0,2)){f.phase='shot';t.e.parryStart=t.e.clock-50;t.e.parryUntil=t.e.clock+170;t.m.hitPlayer(f);assert.equal(f.phase,'reflect');close(Math.hypot(f.vx,f.vy),1800);}assert.equal(t.e.hp,2000);assert.equal(t.m.magnetized,null);assert.equal(t.m.action,a);assert.equal(t.events.filter(e=>e.name==='magnetic-reflect').length,2);});
 check('reflect/home Boss collisions each count environment hit with no480 Boss cap/stun',()=>{const t=setup(),a=start(t);for(const f of a.entries){f.phase='reflect';t.m.hitBoss(f);}close(t.e.energy.drainMultiplier,1.125);assert.equal(t.m.action,a);assert.equal(t.e.stunUntil,0);assert.equal(t.events.filter(e=>e.name==='magnetic-reflect-hit').length,5);const f=t.m.acquire(t.group.at(-1),a.id,'home');t.m.hitBoss(f);close(t.e.energy.drainMultiplier,1.15);});
 check('continuous swept flight hits player through intervening wall',()=>{const t=setup(),b=t.group[0];t.s.player.x=4600;t.s.player.y=6000;t.s.player.body.updateFromGameObject();const f=t.m.acquire(b,'wall-hit','shot');t.m.move(f,4400,6000);f.vx=1600;t.s.arena.solidRects.push([4540,5800,20,400]);t.s.arena.sync();advance(t,100,false);assert.equal(t.e.hp,1880);assert(t.events.some(e=>e.name==='magnetic-hit'&&e.target==='player'));});
+check('player impact retains real crate and its remaining2400 flight, with exactly one player hit',()=>{
+ const t=setup(),b=t.group[0];t.group.slice(1).forEach(box=>box.fixed=true);t.s.player.x=4600;t.s.player.y=6000;t.s.player.body.updateFromGameObject();
+ const f=t.m.acquire(b,'through-player','shot');t.m.move(f,4400,6000);f.vx=T.speed;f.vy=0;
+ advance(t,100,false);assert.equal(t.e.hp,1880);assert(f.playerHit);assert.equal(f.phase,'shot');assert(t.m.flights.includes(f));assert(!b.obj.body.enable&&b.magneticLocked);assert(b.x>t.s.player.body.right,'Whole crate continues through and beyond the player');
+ assert.equal(t.m.presentationState().crates.find(c=>c.crateId===b.id).playerHit,true);
+ const before=b.x,travel=f.travel;advance(t,100,false);close(b.x-before,T.speed*.1);close(f.travel-travel,T.speed*.1);
+ // The player can cross this same crate again after ordinary hurt protection.
+ t.e.clock+=700;t.s.player.x=b.x;t.s.player.body.updateFromGameObject();advance(t,10,false);t.m.hitPlayer(f);
+ assert.equal(t.e.hp,1880);assert.equal(t.hits.length,1);assert.equal(t.events.filter(e=>e.name==='magnetic-hit'&&e.target==='player').length,1);assert.equal(t.events.filter(e=>e.name==='magnetic-magnetize').length,1);
+ advance(t,1000,false);assert(['drop','settled'].includes(f.phase));close(f.travel,T.maxRange);assert.equal(t.events.filter(e=>e.name==='magnetic-hit'&&e.target==='range-end').length,1);assert.equal(t.e.hp,1880);
+});
+check('tracking impact flies through on impact velocity instead of circling back; Blink still removes magnetism',()=>{
+ const t=setup(),b=t.group[0];t.s.player.x=4600;t.s.player.y=6000;t.s.player.body.updateFromGameObject();t.s.boss.x=10000;t.s.boss.body.updateFromGameObject();
+ const f=t.m.acquire(b,'through-home','home');t.m.move(f,4480,6000);f.vx=700;f.vy=0;t.m.magnetized={id:f.id,until:t.e.clock+3000};advance(t,80,false);
+ assert(f.playerHit);assert.equal(t.e.hp,1900);assert.equal(f.phase,'home');const velocity={x:f.vx,y:f.vy},before={x:b.x,y:b.y};
+ t.s.player.x=4200;t.s.player.y=5600;t.s.player.body.updateFromGameObject();advance(t,100,false);close(f.vx,velocity.x);close(f.vy,velocity.y);close(b.x-before.x,velocity.x*.1);close(b.y-before.y,velocity.y*.1);assert.equal(t.hits.length,1);
+ t.s.playerController.blinkAbility.isBlinking=true;t.m.tick(10);assert.equal(t.m.magnetized,null);assert(['drop','settled'].includes(f.phase));assert.equal(t.hits.length,1);
+});
+check('immune contact spends only that crate collision and cannot retry damage when protection expires',()=>{
+ const t=setup(),b=t.group[0],f=t.m.acquire(b,'immune-through','home');f.vx=700;t.m.homeImmuneUntil=t.e.clock+400;t.m.hitPlayer(f);assert(f.playerHit);assert.equal(f.phase,'home');assert.equal(t.hits.length,0);
+ t.e.clock+=500;t.m.hitPlayer(f);assert.equal(t.hits.length,0);assert.equal(t.e.hp,2000);assert.equal(t.events.filter(e=>e.name==='magnetic-hit'&&e.target==='player').length,1);
+});
 check('2400 range ends straight flight then no-damage drop',()=>{const t=setup(),b=t.group[0],f=t.m.acquire(b,'range','shot');t.m.move(f,3500,5000);f.vx=-1600;f.travel=2390;advance(t,10,false);assert.equal(f.phase,'drop');close(f.travel,2400);assert(t.events.some(e=>e.name==='magnetic-hit'&&e.target==='range-end'));assert.equal(t.hits.length,0);});
 check('embedded endpoint moves above nearest clear space; reuse settle restores real cargo',()=>{const t=setup(),b=t.group[0],f=t.m.acquire(b,'drop','shot');t.s.arena.solidRects.push([4200,5900,300,200]);t.s.arena.sync();t.m.move(f,4300,5950);t.m.drop(f);assert(b.y+b.h<=5900);advance(t,1000,false);assert(!t.m.flights.includes(f));assert(b.obj.body.enable);assert(!b.magneticLocked&&!b.anchorFlying);assert(t.s.arena.allRects.includes(b.values));assert.equal(b.sprite.depth,-12);assert.equal(t.hits.length,0);});
 check('fall onto player is harmless and cannot restore an overlapping solid',()=>{const t=setup(),b=t.group[0],f=t.m.acquire(b,'safe-drop','shot');t.m.move(f,6000,6000);t.m.drop(f);advance(t,2000,false);assert.equal(t.hits.length,0);if(b.obj.body.enable)assert(b.x+b.w<=t.s.player.body.left||b.x>=t.s.player.body.right||b.y+b.h<=t.s.player.body.top||b.y>=t.s.player.body.bottom);});
