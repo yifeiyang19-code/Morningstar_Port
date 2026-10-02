@@ -209,7 +209,6 @@ function installDockWalkReview(s,panel,onKey,repair){
 function installDockRuntime(art,s,data){
  const spec=data.ship?.dockGreybox,f=s.facilities;
  if(!spec?.approved||!f||s.dockRuntime)return;
- const intactStudy=spec.leftCabin?.stage==='intact-pending';
  const repair=spec.repair,targets=[...(repair.targets||[])].sort((a,b)=>a.phase===b.phase?0:a.phase==='A'?-1:1);
  const ownNodes=f.interactables.filter(n=>n.kind==='start'||n.kind==='safety');
  if(ownNodes.length!==2){s.encounter.log('dock-runtime-unavailable',{reason:'engine nodes missing'});return;}
@@ -227,7 +226,7 @@ function installDockRuntime(art,s,data){
  f.interactables=f.interactables.filter(n=>n!==terminal);
  const runtime={active:false,index:0,elapsed:0,lastClock:s.encounter.clock,completed:[],bridgeState:'待桥梁恢复接口',waiting:null,renderChecks:[]};
  s.dockRuntime=runtime;
- repair.state=intactStudy?'intact-pending':'idle';repair.completed=runtime.completed;repair.bridgeState=runtime.bridgeState;
+ repair.state='idle';repair.completed=runtime.completed;repair.bridgeState=runtime.bridgeState;
  const objects=[terminal.up,terminal.down,terminal.lamp,terminal.label];
  const label=(x,y,text)=>{const o=f.label(x,y,text,24);objects.push(o);return o;};
  label(13910,5260,'C1 · 船舱出入口');
@@ -248,7 +247,7 @@ function installDockRuntime(art,s,data){
  }
  const details=document.createElement('details'),summary=document.createElement('summary'),route=document.createElement('div');
  summary.textContent='查看键盘走法';route.style.cssText='max-width:760px;white-space:pre-line';
- route.textContent=intactStudy?'完好左舱底稿待确认：本轮只审阅结构，不执行路线与修复核对。':'初始：下层 → C1下梯 → 中层转接 → C1上梯 → 西甲板，再原路返回。\nC3路线：中层残段 → C3上行 → 甲板残段 → 机舱屋顶 → 东登船坡，再返回。\n机舱：H1进舱 → 内部固定梯 → H2出舱；双向都走。\nA/D沿踏步走，空格跨断缝。修复前后重复相同路线，起步后不使用巡览定位。';
+ route.textContent='初始：下层 → C1下梯 → 中层转接 → C1上梯 → 西甲板，再原路返回。\nC3路线：中层残段 → C3上行 → 甲板残段 → 机舱屋顶 → 东登船坡，再返回。\n机舱：H1进舱 → 内部固定梯 → H2出舱；双向都走。\nA/D沿踏步走，空格跨断缝。修复前后重复相同路线，起步后不使用巡览定位。';
  details.append(summary,route);panel.append(details);s.panel?.append(panel);
  const message=(state,text)=>{if(runtime.messageState!==state){runtime.messageState=state;s.encounter.say(text);}};
  const available=()=>s.ready&&!s.exporting&&!s.overviewOpen&&!s.encounter.result&&!s.controlsLocked;
@@ -256,7 +255,6 @@ function installDockRuntime(art,s,data){
   if(event.repeat||!available()||s.encounter.clock<(s.encounter.guardBreakUntil||0))return;
   const body=s.player.body,zone=spec.terminal.activation;
   if(inside(body,zone)&&Math.abs(body.bottom-spec.terminal.y)<18&&(body.blocked.down||body.touching.down)){
-   if(intactStudy){s.encounter.say('完好左舱底稿待确认，破损与修复下一步设计。');return;}
    if(runtime.active||repair.state==='complete'){s.encounter.say(repair.state==='complete'?'本局船舱加固已完成。':'修复小队正在施工。');return;}
    if(s.encounter.energy.routeInteractionsLocked){s.encounter.say('狂暴中无法启动修复小队。');return;}
    if(!targets.length||targets.some(t=>!validTarget(t))){repair.state='unavailable';s.encounter.say('修复小队暂未就绪。');s.encounter.log('dock-repair-unavailable',{reason:'invalid approved targets'});return;}
@@ -278,7 +276,7 @@ function installDockRuntime(art,s,data){
   }
  }
  s.input.keyboard.on('keydown-E',onKey);
- if(!intactStudy)installDockWalkReview(s,panel,onKey,repair);
+ installDockWalkReview(s,panel,onKey,repair);
  function update(){
   const clock=s.encounter.clock,dt=Math.max(0,Math.min(50,clock-runtime.lastClock));runtime.lastClock=clock;
   if(s.exporting||s.overviewOpen||!s.ready)return;
@@ -302,7 +300,7 @@ function installDockRuntime(art,s,data){
     }
    }else{runtime.active=false;repair.state='complete';runtime.waiting=null;s.encounter.log('dock-repair-complete',{completed:runtime.completed.length});s.encounter.say('船舱与断梯加固完成；已毁桥段等待恢复接口。');}
   }
-  const state={'intact-pending':'完好底稿待确认',idle:'未启动',A:'加固中层与下梯',B:'加固甲板与上梯',waiting:'等待净空',paused:'狂暴暂停',complete:'本局加固完成',unavailable:'暂未就绪'}[repair.state]||'未启动';
+  const state={idle:'未启动',A:'加固中层与下梯',B:'加固甲板与上梯',waiting:'等待净空',paused:'狂暴暂停',complete:'本局加固完成',unavailable:'暂未就绪'}[repair.state]||'未启动';
   terminal.label.setText('T · 修复小队 · '+state);
   output.textContent='码头修复：'+state+'（'+runtime.completed.length+'/'+targets.length+'）\n主机：'+Math.round(f.heat.temperature*100)+'% · 桥梁：'+runtime.bridgeState;
   output.dataset.dock=JSON.stringify({repair:repair.state,completed:[...runtime.completed],pending:targets[runtime.index]?.id??null,waiting:runtime.waiting,engine:{start:f.heat.startPressed,safety:f.heat.safetyPressed,temperature:f.heat.temperature},bridge:runtime.bridgeState,renderChecks:runtime.renderChecks});
