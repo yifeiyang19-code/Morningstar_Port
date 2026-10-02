@@ -4,6 +4,9 @@ import {COMBAT_ZOOM} from '../../CombatView.js';
 
 const S=25/12,EPS=.001;
 export const BRIDGE_CARGO_SCOPE=Object.freeze({x:3700,y:0,w:4000,h:1500});
+const A1_JOIN_X=BRIDGE_CARGO_SCOPE.x;
+export const BRIDGE_ART_SCOPE=Object.freeze({x:3232,y:0,w:4468,h:1500});
+const A1_FILES=['armor-head','rear-head'];
 const FILES=['armor-west','armor-east','rear-parapet','original-end-left','original-end-right',
  'eroded-edge-left-front','eroded-edge-right-front','eroded-edge-left-rear','eroded-edge-right-rear',
  'hover-shell','hover-core','hover-glow','damaged-hover-shell','damaged-hover-core','damaged-hover-glow',
@@ -33,7 +36,7 @@ export function removedBridgeIntervals(before,after){
  }return removed;
 }
 function clipped(c,left,right,fn){
- if(right-left<=EPS)return;c.save();c.beginPath();c.rect(left,BRIDGE_CARGO_SCOPE.y,right-left,BRIDGE_CARGO_SCOPE.h);c.clip();fn();c.restore();
+ if(right-left<=EPS)return;c.save();c.beginPath();c.rect(left,BRIDGE_ART_SCOPE.y,right-left,BRIDGE_ART_SCOPE.h);c.clip();fn();c.restore();
 }
 function install(art,s,data){
  if(art.reviewGrey||art.bridgeCargo)return;
@@ -43,7 +46,7 @@ function install(art,s,data){
   const name=r.bridgeSpanKey;
   if(!roots.has(name))roots.set(name,{...r,x:r.bridgeStartX,w:r.bridgeEndX-r.bridgeStartX,y:deckY(r)});
  }
- const state={dirty:false,sequence:0,effects:[],retained:new Map(),lastClock:0,recentRemoved:[],scope:BRIDGE_CARGO_SCOPE};
+ const state={dirty:false,sequence:0,effects:[],retained:new Map(),lastClock:0,recentRemoved:[],scope:BRIDGE_ART_SCOPE};
  art.bridgeCargo=state;
  for(const [name,size,rows] of [['material-grains',12,3],['powder-trail',96,1]]){
   const t=s.textures.get(key(name));
@@ -58,16 +61,29 @@ function install(art,s,data){
  }
  function baseMaterial(c,o,layer,withEnds=true){
   const x=o.bridgeStartX,y=deckY(o),end=o.bridgeEndX,name=spanName(o),layout=BRIDGE_CARGO_ASSEMBLY[name];
+  const part=(left,right,fn)=>clipped(c,Math.max(o.x,left),Math.min(o.x+o.w,right),fn);
   if(layer==='back'){
-   const im=source('rear-parapet'),step=im.width*S;
-   for(let px=x+Math.floor((o.x-x)/step)*step;px<o.x+o.w;px+=step)bitmap(c,'rear-parapet',px,y-48*S);
+   if(name==='west')part(x,A1_JOIN_X,()=>bitmap(c,'rear-head',x,y-48*S));
+   part(name==='west'?A1_JOIN_X:x,end,()=>{
+    const im=source('rear-parapet'),step=im.width*S;
+    for(let px=x+Math.floor((o.x-x)/step)*step;px<o.x+o.w;px+=step)bitmap(c,'rear-parapet',px,y-48*S);
+   });
   }else{
-   bitmap(c,'armor-'+name,x,y-2*S);
-   for(const [px,py] of layout.conduits)bitmap(c,'conduit-core',x+px*S,y+py*S);
-   for(const [px,py] of layout.hover){
-    const hx=x+px*S,hy=y+py*S;
+   // A1 uses its approved short armor. The original body is drawn only east
+   // of the join, so transparent head pixels cannot reveal legacy material.
+   if(name==='west')part(x,A1_JOIN_X,()=>{
+    bitmap(c,'armor-head',x,y-2*S);
+    const hx=x+12*S,hy=y+108*S;
     bitmap(c,'hover-glow',hx,hy+29*S);bitmap(c,'hover-shell',hx,hy);bitmap(c,'hover-core',hx+24*S,hy+12*S);
-   }
+   });
+   part(name==='west'?A1_JOIN_X:x,end,()=>{
+    bitmap(c,'armor-'+name,x,y-2*S);
+    for(const [px,py] of layout.conduits)bitmap(c,'conduit-core',x+px*S,y+py*S);
+    for(const [px,py] of layout.hover){
+     const hx=x+px*S,hy=y+py*S;
+     bitmap(c,'hover-glow',hx,hy+29*S);bitmap(c,'hover-shell',hx,hy);bitmap(c,'hover-core',hx+24*S,hy+12*S);
+    }
+   });
   }
   if(!withEnds)return;
   // The original damaged cap remains at its authored root location. Its teeth
@@ -89,12 +105,12 @@ function install(art,s,data){
   if(right<end-EPS)bitmap(c,'eroded-edge-right-'+suffix,right-12*S,edgeY);
  }
  function draw(c,o,layer,withEnds=true){
-  const left=Math.max(o.x,BRIDGE_CARGO_SCOPE.x),right=Math.min(o.x+o.w,BRIDGE_CARGO_SCOPE.x+BRIDGE_CARGO_SCOPE.w);
+  const left=Math.max(o.x,BRIDGE_ART_SCOPE.x),right=Math.min(o.x+o.w,BRIDGE_ART_SCOPE.x+BRIDGE_ART_SCOPE.w);
   clipped(c,left,right,()=>{c.imageSmoothingEnabled=false;baseMaterial(c,o,layer,withEnds);});
  }
  function retained(root){
   return mergeBridgeIntervals(data.platforms.filter(r=>r.bridgeSpanKey===root.bridgeSpanKey&&r.breakable&&s.arena.bindings.has(r.id)&&s.arena.bindings.get(r.id)?.body?.enable!==false)
-   .map(r=>[Math.max(r.x,BRIDGE_CARGO_SCOPE.x),Math.min(r.x+r.w,BRIDGE_CARGO_SCOPE.x+BRIDGE_CARGO_SCOPE.w)]));
+   .map(r=>[Math.max(r.x,BRIDGE_ART_SCOPE.x),Math.min(r.x+r.w,BRIDGE_ART_SCOPE.x+BRIDGE_ART_SCOPE.w)]));
  }
  for(const [name,root] of roots)state.retained.set(name,retained(root));
  function destroyEffect(e){
@@ -176,7 +192,7 @@ function install(art,s,data){
  art.object=function(c,o,view){
   if(!own(o))return original.object.call(this,c,o,view);
   // Preserve the previous renderer outside this approved single screen.
-  c.save();c.beginPath();c.rect(view.x-1,view.y-1,view.w+2,view.h+2);c.rect(BRIDGE_CARGO_SCOPE.x,BRIDGE_CARGO_SCOPE.y,BRIDGE_CARGO_SCOPE.w,BRIDGE_CARGO_SCOPE.h);c.clip('evenodd');
+  c.save();c.beginPath();c.rect(view.x-1,view.y-1,view.w+2,view.h+2);c.rect(BRIDGE_ART_SCOPE.x,BRIDGE_ART_SCOPE.y,BRIDGE_ART_SCOPE.w,BRIDGE_ART_SCOPE.h);c.clip('evenodd');
   original.object.call(this,c,o,view);c.restore();
   const b=this.bounds(o);if(b.x+b.w<=view.x||b.x>=view.x+view.w||b.y+b.h<=view.y||b.y>=view.y+view.h)return;
   draw(c,o,o.kind==='trussRun'?'back':'front');
@@ -203,7 +219,12 @@ function install(art,s,data){
   };
   const capture=document.createElement('button');capture.textContent='导出Cargo侧断桥实机';
   capture.onclick=()=>captureFullPort(s,{bounds:[3700,-840,4000,2250],zoom:COMBAT_ZOOM,filename:'MorningstarPort-bridge-cargo-live-1920x1080.png'}).catch(error=>console.error('Bridge capture',error));
-  panel.append(locate,capture);s.panel.append(panel);
+  const a1Capture=document.createElement('button');a1Capture.textContent='导出A1桥头实机';
+  a1Capture.onclick=()=>{
+   const w=s.scale.width/COMBAT_ZOOM,h=s.scale.height/COMBAT_ZOOM;
+   return captureFullPort(s,{bounds:[3177-w/2,93-h/2,w,h],zoom:COMBAT_ZOOM,filename:'MorningstarPort-bridge-a1-live-1920x1080.png'}).catch(error=>console.error('A1 bridge capture',error));
+  };
+  panel.append(locate,capture,a1Capture);s.panel.append(panel);
  };
  s.events.on('postupdate',ready);
  s.events.once('shutdown',()=>{
@@ -213,7 +234,8 @@ function install(art,s,data){
 }
 export default {
  id:'bridge',parts:{safetyRail:WALL_PARTS.safetyRail,...RAMP_PARTS},
- assets:[SHARED_ASSETS.steel,SHARED_ASSETS.ramp,...FILES.map(name=>({order:18,type:'image',key:key(name),url:'assets/images/regions/bridge/cargo-hover/modules/'+name+'.png'}))],
+ assets:[SHARED_ASSETS.steel,SHARED_ASSETS.ramp,...FILES.map(name=>({order:18,type:'image',key:key(name),url:'assets/images/regions/bridge/cargo-hover/modules/'+name+'.png'})),
+  ...A1_FILES.map(name=>({order:18,type:'image',key:key(name),url:'assets/images/regions/bridge/a1-head/'+name+'.png'}))],
  initialize:install,
 };
 
