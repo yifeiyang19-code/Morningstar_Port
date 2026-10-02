@@ -3,6 +3,8 @@ import shutil
 from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parents[1]
+if (ROOT / 'manifest.json').exists():
+    raise RuntimeError('Approved pressure telegraph is locked; submit a new preview task before regenerating art.')
 GEN = Path('C:/Users/yifei/.codex/generated_images/01a0fe12-6b9d-7a62-b6d6-91959be6d61f/exec-17a28317-09be-4de6-9011-249973eb8485.png')
 SMOKE = Path('C:/Morningstar_Port/assets/images/rework/full-port/steam-smoke.png')
 SPARK = Path('C:/Morningstar_Port/assets/vfx/mech/blue/anchor-overhead-strike/friction-sparks.png')

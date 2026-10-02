@@ -14,6 +14,8 @@ import numpy as np
 from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parents[1]
+if (ROOT / 'manifest.json').exists():
+    raise RuntimeError('Approved pressure telegraph is locked; submit a new preview task before regenerating art.')
 SOURCE = ROOT / 'source'
 DRAFT = ROOT / 'draft'
 STEAM_REFERENCE = Path('C:/Users/yifei/Documents/Codex/Morningstar_Port-worktrees/boss-vfx/assets/vfx/common/steam/steam-warning.png')

@@ -1,7 +1,7 @@
 {
   "date": "2026-10-02",
-  "status": "implemented-awaiting-review",
-  "authorizedForCoreIntegration": false,
+  "status": "user-approved",
+  "authorizedForCoreIntegration": true,
   "scope": "Replacement telegraph texture preview only, no engine/skill/main changes",
   "formalCamera": {
     "canvas": [
@@ -348,9 +348,14 @@
     "final200ms cue inside existing warning duration"
   ],
   "missing": [
-    "user visual approval",
-    "formal manifest and authorized handoff",
     "runtime integration and real player-operation acceptance",
     "other eruption/burn/status texture previews"
-  ]
+  ],
+  "authorization": "已授权交给核心接入",
+  "approval": {
+    "date": "2026-10-02",
+    "scope": "用户确认当前 pressure-warning.gif 的分层压力预警：白热格栅、压力波纹、两侧光边、上滚箭头、压力前锋与小蒸汽、顶角、楼板格栅微震/弱漏气、末200ms白闪内收、零星碎屑，以及三种高度的正式镜头预览。仅本预警素材已授权交给核心接入；不含喷发/强漏气/格栅掀回/灼烧/减速/禁疗、整招实机或平衡。",
+    "status": "user-approved"
+  },
+  "runtimeManifest": "manifest.json"
 }

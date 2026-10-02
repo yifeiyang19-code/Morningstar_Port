@@ -4,6 +4,8 @@ import numpy as np
 from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parents[1]
+if (ROOT / 'manifest.json').exists():
+    raise RuntimeError('Approved pressure telegraph is locked; submit a new preview task before regenerating art.')
 DRAFT = ROOT / 'draft'
 SOURCE = ROOT / 'source'
 parser = argparse.ArgumentParser()
