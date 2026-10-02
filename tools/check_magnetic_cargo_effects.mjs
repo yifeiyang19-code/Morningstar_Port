@@ -65,7 +65,8 @@ function fixture() {
           setCrop(...a) { this.crop=a;return this; },
           setTint(a) {if(/^cargo-(?:east-built-crate-|final-built-|east-gap-crate-)/.test(this.key)){this.tint=a;return this;}return forbid('sprite.setTint')(a);},
           setTexture(a,b) {if(/^cargo-(?:east-built-crate-|final-built-|east-gap-crate-)/.test(this.key)){this.key=a;this.texture={key:a};this.frame=b;return this;}return forbid('sprite.setTexture')(a,b);},
-          setAlpha: forbid('sprite.setAlpha'), setBlendMode: forbid('sprite.setBlendMode'),
+          setAlpha(a) {if(/magnetic-cargo-wrap|terrain-magnetic-body/.test(this.key)||/^cargo-(?:east-built-crate-|final-built-|east-gap-crate-)/.test(this.key)){this.alpha=a;return this;}return forbid('sprite.setAlpha')(a);},
+          setBlendMode: forbid('sprite.setBlendMode'),
           play: forbid('sprite.play'),
           destroy() { this.active = false; this.visible = false; this.destroyCalls++; }
         };
@@ -443,6 +444,66 @@ for (const mode of ['home-windup', 'home']) {
     f.mode(a,'drop');f.at(1516);assertPurpleGone(f.record(a));assert.equal(wrap.destroyCalls,1);assert(f.record(b).wrap.active);
   });
 }
+
+check('home-windup begins at0.1 purple alpha and follows only clamped authoritative windup progress',f=>{
+ const b=f.box();f.gather([b]);const e=f.record(b),before=JSON.stringify(b.sprite);
+ f.mode(b,'home-windup');near(e.wrap.alpha,.1);near(e.body.alpha,.1);
+ const row=f.c.crates.get(b.id);
+ for(const [progress,expected]of [[undefined,.1],[NaN,.1],[Infinity,.1],[-2,.1],[0,.1],[.25,.325],[.5,.55],[.75,.775],[1,1],[2,1]]){
+  row.windupProgress=progress;f.at(5000);near(e.wrap.alpha,expected);near(e.body.alpha,expected);
+ }
+ assert.equal(JSON.stringify(b.sprite),before);
+});
+check('home-windup waits at full purple after400ms and never advances opacity from its own age',f=>{
+ const b=f.box();f.gather([b]);f.mode(b,'home-windup');const e=f.record(b),row=f.c.crates.get(b.id);
+ Object.assign(row,{windupProgress:.5,waitingVolley:true,windupAt:1000,windupMs:400});
+ f.at(50000);near(e.wrap.alpha,.55);near(e.body.alpha,.55);
+ row.windupProgress=1;
+ for(const time of [50400,55000,100000]){f.at(time);near(e.wrap.alpha,1);near(e.body.alpha,1);assert(e.wrap.active&&e.body.active);}
+ assert.equal(f.c.crates.get(b.id).mode,'home-windup');
+});
+check('all other purple modes restore full alpha immediately even when windup fields remain in the record',f=>{
+ const b=f.box();f.gather([b]);const e=f.record(b),wrap=e.wrap,body=e.body,row=f.c.crates.get(b.id);
+ for(const mode of ['gather','array','lock','shot','home']){
+  f.mode(b,'home-windup');row.windupProgress=.25;f.at(1300);near(wrap.alpha,.325);
+  f.mode(b,mode);near(wrap.alpha,1);near(body.alpha,1);assert.equal(e.wrap,wrap);assert.equal(e.body,body);
+ }
+});
+check('all nine legacy native tiers brighten both purple layers without recolouring or changing scale',f=>{
+ for(const colour of ['blue','red','yellow'])for(const h of [256,224,176]){
+  const b=f.box(colour+h,{h,texture:'port-part-box'+colour[0].toUpperCase()+colour.slice(1)});f.gather([b]);const e=f.record(b);
+  f.mode(b,'home-windup');f.c.crates.get(b.id).windupProgress=.5;f.at(1500);
+  near(e.wrap.alpha,.55);near(e.body.alpha,.55);near(e.wrap.scaleX,SCALE);near(e.wrap.scaleY,SCALE);near(e.body.scaleX,SCALE);near(e.body.scaleY,SCALE);
+ }
+});
+check('square wide and tall cropped wraps share the same windup alpha across every piece and own-source terrain layer',f=>{
+ for(const [key,w,h]of [['cargo-east-built-crate-red-123-123',256,256],['cargo-east-built-crate-yellow-246-84',512,176],
+  ['cargo-east-built-crate-blue-tall-261-184',544,384],['cargo-final-built-upper-yellow-large-246-246-frame',512,512]]){
+  const b=nativeGeometryBox(f,key,w,h),{e}=assertNativeParts(f,b),parts=[...e.wrapParts],crops=parts.map(p=>p.crop);
+  f.mode(b,'home-windup');const row=f.c.crates.get(b.id);f.s.arena.solidRects=[[row.x-1,row.y-1,2,2]];
+  for(const progress of [0,.2,.5,1]){row.windupProgress=progress;f.at(2000);assert.equal(e.body.visible,true);near(e.body.alpha,.1+.9*progress);
+   for(const [i,p]of parts.entries()){near(p.alpha,e.body.alpha);assert.deepEqual(p.crop,crops[i]);near(p.scaleX,SCALE);near(p.scaleY,SCALE);assert(p.active);}
+  }
+ }
+});
+check('real adapter keeps core-shaken wrap and actual-source body aligned once, freezes alpha in overview and brightens on launch',f=>{
+ const b=nativeGeometryBox(f,'cargo-final-built-crate-red-123-84-frame',256,176),view=new MagneticPresentation(f.s,f.effects),row=f.row(b,'home-windup','waiting');
+ f.snapshot({castId:'waiting',stage:'volley',crates:[{...row,windupProgress:.5,waitingVolley:true,windupAt:1000,windupMs:400}]});
+ f.s.events.emit('magnetic-home',{castId:'waiting',crateId:b.id,x:row.x,y:row.y,windupMs:400});
+ f.move(b,b.x+12,b.y-8);f.snapshot({castId:'waiting',stage:'volley',crates:[{...row,x:b.x+b.w/2,y:b.y+b.h/2,windupProgress:.5,waitingVolley:true}]});
+ view.update();const c=view.casts.get('waiting'),e=f.record(b,c),parts=[...e.wrapParts];
+ for(const p of parts){near(p.x,b.x+b.w/2);near(p.y,b.y+b.h/2);near(p.alpha,.55);}near(e.body.x,b.sprite.x);near(e.body.y,b.sprite.y);near(e.body.alpha,.55);
+ const before=[...parts,e.body].map(p=>[p.x,p.y,p.alpha,p.frame]);f.s.overviewOpen=true;
+ f.snapshot({castId:'waiting',stage:'volley',crates:[{...row,x:6000,y:4200,windupProgress:1,waitingVolley:true}]});f.s.encounter.clock=5000;view.update();
+ assert.deepEqual([...parts,e.body].map(p=>[p.x,p.y,p.alpha,p.frame]),before);
+ f.s.overviewOpen=false;view.update();assert(parts.every(p=>p.x===6000&&p.y===4200&&p.alpha===1));
+ f.snapshot({castId:'waiting',stage:'recover',crates:[{...row,mode:'home',windupProgress:0,waitingVolley:false}]});view.update();
+ assert(parts.every(p=>p.active&&p.alpha===1));near(e.body.alpha,1);view.destroy();assert(parts.every(p=>p.destroyCalls===1));
+});
+check('home-windup dimming leaves approved Boss field and fixed departure burst opacity untouched',f=>{
+ const b=f.box();f.gather([b]);const untouched=[...f.sprites(FIELD),...f.sprites(DUST),...f.sprites(SPARK)];
+ f.mode(b,'home-windup');f.c.crates.get(b.id).windupProgress=.2;f.at(1080);assert(untouched.every(o=>o.alpha===1));near(f.record(b).wrap.alpha,.28);
+});
 
 check('real player impact preserves the same purple cargo layers through continuing flight until range end', f => {
   const a=f.box('a'),b=f.box('b',{x:5000}),view=new MagneticPresentation(f.s,f.effects);

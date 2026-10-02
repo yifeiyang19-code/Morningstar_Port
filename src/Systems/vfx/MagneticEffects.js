@@ -98,6 +98,12 @@ export default class MagneticEffects {
   if(!records.has(crate.crateId))records.set(crate.crateId,{context:c,crateId:crate.crateId,at:this.s.encounter.clock,wrap:null,body:null,reflected:false,departed:false});
   return records.get(crate.crateId);
  }
+ setCargoAlpha(entry,crate) {
+  const progress=Number.isFinite(crate.windupProgress)?Math.min(1,Math.max(0,crate.windupProgress)):0;
+  const alpha=crate.mode==='home-windup'?0.1+0.9*progress:1;
+  for(const wrap of entry.wrapParts??[entry.wrap])if(wrap?.active)wrap.setAlpha(alpha);
+  if(entry.body?.active)entry.body.setAlpha(alpha);
+ }
  onCrateMode(crate,previous,c) {
   if(this.dead)return;this.lockWarnings.onCrateMode(crate,c);
   const entry=this.entry(crate,c);
@@ -112,10 +118,11 @@ export default class MagneticEffects {
    if(!entry.body){const sprite=b.sprite;entry.body=this.s.add.sprite(sprite.x,sprite.y,sprite.texture.key,sprite.frame.name)
     .setScale(sprite.scaleX,sprite.scaleY).setOrigin(sprite.originX,sprite.originY).setDepth(depth+1)
     .setTint(0xc781ff).setFlipX(sprite.flipX).setFlipY(sprite.flipY).setVisible(false);c.objects.push(entry.body);this.s.uiCamera?.ignore(entry.body);}
-   return;
+   this.setCargoAlpha(entry,crate);return;
   }
   if(!entry.wrap&&this.assets.sheets.has(variant.wrap))entry.wrap=this.own(c,variant.wrap,crate.x,crate.y,depth+2);
   if(!entry.body&&this.assets.sheets.has(variant.terrainBody))entry.body=this.own(c,variant.terrainBody,crate.x,crate.y,depth+1).setVisible(false);
+  this.setCargoAlpha(entry,crate);
  }
  play(type,p,c) {
   if(this.dead)return;this.lockWarnings.play(type,p,c);this.mech.play(type,p,c);
@@ -159,6 +166,7 @@ export default class MagneticEffects {
   for(const entry of this.cargo.get(c.id)?.values()||[]) {
    const crate=c.crates.get(entry.crateId),b=this.actual(entry.crateId);
    if(!crate||!b||!PURPLE.has(crate.mode)||entry.reflected){this.removePurple(entry);continue;}
+   // The core already shakes its real centre and sprite; never add a second offset.
    const depth=Math.max(b.sprite.depth??452,MAGNETIC_CARGO_DEPTH.body-1);
    for(const wrap of entry.wrapParts??[entry.wrap])if(wrap?.active){wrap.setPosition(crate.x,crate.y).setDepth(depth+2);this.assets.sample(wrap,entry.wrapAnimation,now-entry.at);}
    if(entry.body?.active){
@@ -168,6 +176,7 @@ export default class MagneticEffects {
     else{entry.body.setPosition(crate.x,crate.y);this.assets.sample(entry.body,entry.bodyAnimation,now-entry.at);}
     entry.body.setDepth(depth+1).setVisible(this.obstructed(b,crate));
    }
+   this.setCargoAlpha(entry,crate);
   }
   this.lockWarnings.update(c,now);
   const departures=this.departures.get(c.id)||[];
