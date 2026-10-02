@@ -16,7 +16,8 @@ function playwright() {
 }
 const out = path.join(root, 'artifacts/acceptance/boss-shaft-jet', new Date().toISOString().replace(/[:.]/g, '-'));
 fs.mkdirSync(out, {recursive:true});
-const report = {status:'FAIL', started:new Date().toISOString(), steps:[], errors:[], console:[], scope:'Explicit left-tower setup holds unrelated Boss attacks; real A/D dodging and E call plus walk-in boarding, fixed warning, elevator impulse and protection are checked in the formal scene.'};
+const report = {status:'FAIL', started:new Date().toISOString(), steps:[], errors:[], console:[], fixtures:[], scope:'v2 formal west tower: only initial actor positioning, isolated unrelated Boss AI and an explicit real cast are fixtures. No HP, clock, crate or lift positions are written. A/D, double-D Dash, E call, walk-in boarding, M and R use actual keys. New steam art is not yet connected; screenshots prove geometry, HUD and authoritative states, not completed VFX.'};
+report.selection={only:process.argv.find(a=>a.startsWith('--only='))?.slice(7)||null};
 const sources=new Map();
 function snapshot(dir) { for(const item of fs.readdirSync(dir,{withFileTypes:true})) {const p=path.join(dir,item.name);if(item.isDirectory())snapshot(p);else if(/\.(js|json)$/.test(p))sources.set(p,fs.readFileSync(p));} }
 snapshot(path.join(root,'src'));sources.set(path.join(root,'index.html'),fs.readFileSync(path.join(root,'index.html')));
@@ -32,6 +33,7 @@ async function frames(n=2) {
 }
 async function tap(key) { await page.keyboard.down(key); await frames(3); await page.keyboard.up(key); await frames(2); }
 async function step(name, action) {
+  if(report.selection.only&&!name.includes(report.selection.only))return;
   current=name; console.log('RUN '+name); const start=Date.now();
   await action();
   assert.deepEqual(report.errors, [], 'Browser errors / failed resources');
@@ -51,6 +53,7 @@ async function step(name, action) {
    if(sources.has(file))send(null,sources.get(file));else fs.readFile(file,send);
   });
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  report.testUrl=`http://127.0.0.1:${server.address().port}`;report.previewUrl='http://127.0.0.1:8003/?scene=rework&area=west';
   const {chromium}=playwright();
   browser=await chromium.launch({headless:!process.argv.includes('--headed'),channel:process.env.BROWSER_CHANNEL || 'msedge'});
   context=await browser.newContext({viewport:{width:1920,height:1080},deviceScaleFactor:1});
@@ -69,7 +72,7 @@ window.__acceptance = {
  scene: () => acceptanceGame.scene.getScene('FullPortScene'),
  read() {
   const s=this.scene(), b=s?.player?.body, f=s?.facilities, e=s?.encounter;
-  return {ready:!!s?.ready,frame:acceptanceGame.loop.frame,clock:e?.clock,x:b?.center.x,y:b?.bottom,grounded:!!(b?.blocked.down||b?.touching.down),vy:b?.velocity.y,jumps:s?.jumpCount,overview:s?.overviewOpen,paused:s?.physics?.world?.isPaused,inspection:s?.inspection,hp:e?.hp,parryStart:e?.parryStart,g:f?.gDone,gRemaining:f?.gRemaining,a:f?.aDone,b:f?.bDone,qte:f?.qte?{index:f.qte.index,cycle:f.qte.cycle,key:f.qte.sequence[f.qte.index]}:null,zoom:s?.cameras?.main?.zoom,canvas:[acceptanceGame.canvas.width,acceptanceGame.canvas.height],logs:e?.audit?.slice(-30)};
+  return {ready:!!s?.ready,frame:acceptanceGame.loop.frame,clock:e?.clock,x:b?.center.x,y:b?.bottom,left:b?.left,right:b?.right,top:b?.top,grounded:!!(b?.blocked.down||b?.touching.down),vx:b?.velocity.x,vy:b?.velocity.y,overview:s?.overviewOpen,paused:s?.physics?.world?.isPaused,inspection:s?.inspection,hp:e?.hp,g:f?.gDone,dash:!!s?.playerController?.directionalDash?.isDashing,regenBlocked:!!e?.statuses?.regenBlocked,movementMultiplier:e?.statuses?.movementMultiplier,burns:[...(e?.statuses?.burns?.values()||[])],slows:[...(e?.statuses?.slows?.values()||[])],jet:e?.pressure?.shaftJet?.presentationState(),jetReady:e?.pressure?.shaftJet?.readyAt,lifts:f?.lifts?.map(l=>({id:l.id,x:l.x,w:l.w,y:l.y,ys:l.ys,stops:l.stops,target:l.target,phase:l.phase,door:l.door,jetDriven:l.jetDriven,passenger:l.passenger})),playerLift:f?.playerLift?.id,liftProtected:!!s?.playerLiftInvulnerable,bodyEnabled:b?.enable,hud:s?.hud?.text,zoom:s?.cameras?.main?.zoom,canvas:[acceptanceGame.canvas.width,acceptanceGame.canvas.height],logs:e?.audit?.slice(-40)};
  }
 };`)});
   });
@@ -77,66 +80,57 @@ window.__acceptance = {
   await wait(()=>window.__acceptance?.read().ready,null,60000);
 
 
-  await step('fixed-full-height-warning',async()=>{
-   await page.locator('[data-combat]').click();
-   report.warning=await page.evaluate(()=>{const s=window.__acceptance.scene(),e=s.encounter,j=e.pressure.shaftJet;e.pressure.cancel('inspection');s.place(s.boss,2600,6050);s.bossTraversal.phasing=false;e.nextAttack=Infinity;j.readyAt=0;if(!j.start())throw Error('Jet fixture refused');const a=j.action;return {x:a.x,width:a.width,top:a.top,bottom:a.bottom,hp:e.hp,label:j.label.text,labelDepth:j.label.depth,fxDepth:j.fx.depth};});
-   assert.equal(report.warning.width,180);assert.equal(report.warning.top,128);assert.equal(report.warning.bottom,6272);assert(report.warning.label.includes('穿透楼板'));assert(report.warning.fxDepth>400);
+  async function fresh({playerX=2800,floor='G',bossX=2300,feet,bossFeet}={}){
+   for(const key of ['a','d','w','s','Space','e','f','q','m'])await page.keyboard.up(key);
+   await page.goto(`${report.testUrl}/?scene=rework&area=west&combatLog=1`);await wait(()=>window.__acceptance?.read().ready,null,60000);await frames(4);
+   const fixture=await page.evaluate(async({playerX,floor,bossX,feet,bossFeet})=>{
+    const s=window.__acceptance.scene(),e=s.encounter,{FLOORS,REGIONS}=await import('./src/Systems/full-port/FullPortLayout.js'),{SHAFT_JET_TUNING}=await import('./src/Systems/full-port/FullPortShaftJet.js');window.__jetFloors=FLOORS;window.__jetRegion=REGIONS.find(r=>r.id==='west');window.__jetTuning=SHAFT_JET_TUNING;
+    const playerFeet=feet??FLOORS[floor],bossStartFeet=bossFeet??FLOORS[floor]-80;s.place(s.player,playerX,playerFeet);s.place(s.boss,bossX,bossStartFeet);
+    const requested={x:bossX,feet:bossStartFeet},t=s.bossTraversal,b=s.boss.body;
+    if(t.blocked(b.center.x,b.center.y)){const candidates=[];for(let dx=-1024;dx<=1024;dx+=64)for(let dy=-1024;dy<=1024;dy+=64){const point={x:bossX+dx,y:bossStartFeet+dy-b.height/2};if(!t.blocked(point.x,point.y)&&t.visibleAt(point))candidates.push({x:point.x,feet:point.y+b.height/2,distance:Math.hypot(dx,dy)});}candidates.sort((a,b)=>a.distance-b.distance);if(!candidates.length)throw Error('No clear starting Boss fixture');s.place(s.boss,candidates[0].x,candidates[0].feet);}
+    s.bossTraversal.phasing=false;s.bossTraversal.update=()=>s.boss.setVelocity(0,0);e.nextAttack=Infinity;e.pressure.selectAttack=()=>false;
+    window.__jetEvents=[];window.__jetSamples=[];for(const type of ['warning','erupt','front','sustain','hit','burn','lift','end'])s.events.on('shaft-jet-'+type,data=>window.__jetEvents.push({type,at:e.clock,...JSON.parse(JSON.stringify(data))}));
+    s.events.on('postupdate',()=>window.__jetSamples.push(window.__acceptance.read()));
+    return {player:{x:playerX,feet:playerFeet},bossRequested:requested,bossResolved:{x:s.boss.body.center.x,feet:s.boss.body.bottom},wholeBodyClear:!t.blocked(s.boss.body.center.x,s.boss.body.center.y),floors:FLOORS,tuning:SHAFT_JET_TUNING};
+   },{playerX,floor,bossX,feet,bossFeet});report.fixtures.push(fixture);await page.locator('[data-combat]').click();await page.evaluate(()=>window.__acceptance.scene().panel.style.display='none');await frames(5);return fixture;
+  }
+  async function cast(){return page.evaluate(()=>{const s=window.__acceptance.scene(),j=s.encounter.pressure.shaftJet;j.readyAt=0;if(!j.start())throw Error('Real jet refused: '+JSON.stringify({view:s.encounter.canBossAttack(),player:s.player.body.center,boss:s.boss.body.center}));return {state:j.presentationState(),readyAt:j.readyAt,geometry:s.arena.solidRects.map(r=>[...r])};});}
+  async function details(){return page.evaluate(()=>({state:window.__acceptance.read(),events:window.__jetEvents,samples:window.__jetSamples,audit:window.__acceptance.scene().encounter.audit}));}
+  async function hold(key,predicate,arg,timeout=6000){await page.keyboard.down(key);try{await wait(predicate,arg,timeout);}finally{await page.keyboard.up(key);}}
+  const ended=()=>wait(()=>!window.__acceptance.read().jet,null,10000);
+  async function leftGap(start){const sorted=start.state.columns.slice().sort((a,b)=>a.x-b.x),center=start.state.columns[0],left=sorted.filter(c=>c.x<center.x).at(-1);assert(left,'A real gap exists to the left');const gap=(left.x+center.x)/2;await hold('a',x=>window.__acceptance.read().x<=x,gap);await frames(2);const state=await read();assert(state.right<center.x-center.width/2&&state.left>left.x+left.width/2,'The complete player body fits between actual columns');return gap;}
+
+  await step('v2-locked-different-height-columns-M-pause-and-real-A-gap',async()=>{
+   await fresh();const start=await cast(),columns=start.state.columns;report.warning=start;assert.equal(columns.length,3);assert.equal(new Set(columns.map(c=>c.topY)).size,3);assert(columns.every(c=>c.width===report.fixtures.at(-1).tuning.width));const sorted=columns.slice().sort((a,b)=>a.x-b.x);for(let i=1;i<sorted.length;i++)assert(sorted[i].x-sorted[i-1].x-(sorted[i].width+sorted[i-1].width)/2>34,'Column gaps fit a full player');
+   await tap('m');const paused=await read();await frames(20);assert.equal((await read()).clock,paused.clock);assert.deepEqual((await read()).jet,paused.jet);await tap('m');await leftGap(start);
+   assert.deepEqual((await read()).jet.columns.map(c=>({x:c.x,topY:c.topY,bottomY:c.bottomY})),columns.map(c=>({x:c.x,topY:c.topY,bottomY:c.bottomY})),'Locked positions and heights do not follow movement');await wait(()=>window.__acceptance.read().jet?.stage==='active');await page.screenshot({path:path.join(out,'locked-columns-gap-active.png')});await ended();const final=await details();assert.equal(final.state.hp,2000);assert(!final.audit.some(e=>e.kind==='player-hit'&&e.source==='井道喷流'));assert(final.events.some(e=>e.type==='sustain'));report.gap=final;
   });
-  await step('pause-freezes-warning-and-real-D-evades',async()=>{
-   await tap('m');const before=(await read()).clock;await frames(20);assert.equal((await read()).clock,before);await tap('m');
-   await page.keyboard.down('d');try{await wait(x=>window.__acceptance.read().x>x+230,report.warning.x,4000);}finally{await page.keyboard.up('d');}
-   assert.equal(await page.evaluate(()=>window.__acceptance.scene().encounter.pressure.shaftJet.action.x),report.warning.x,'Aim cannot follow player');
-   await wait(()=>window.__acceptance.scene().encounter.pressure.shaftJet.action?.stage==='active',null,4000);
-   report.active=await page.evaluate(()=>{const s=window.__acceptance.scene(),a=s.encounter.pressure.shaftJet.action;return {x:a.x,sprites:a.sprites.length,anim:a.sprites[0].anims.isPlaying,hp:s.encounter.hp};});
-   assert(report.active.sprites>20&&report.active.anim);assert.equal(report.active.hp,2000);
-   await wait(()=>!window.__acceptance.scene().encounter.pressure.shaftJet.action,null,4000);assert.equal((await read()).hp,2000);
+  await step('v2-standing-first-100-and-16-DOT-ticks-cap-300-no-regen',async()=>{
+   await fresh();const initial=await read(),start=await cast();await wait(()=>window.__acceptance.read().jet?.stage==='active');const early=await read();assert.equal(early.hp,initial.hp,'Front below player has no premature hit');assert(early.jet.columns[0].frontY>early.y);await wait(()=>window.__acceptance.read().regenBlocked);const first=await read();assert.equal(initial.hp-first.hp,100);assert(first.hud.includes('恢复被禁用'));await page.screenshot({path:path.join(out,'burn-no-regen-HUD.png')});await wait(()=>!window.__acceptance.read().regenBlocked,null,16000);const final=await details(),hits=final.audit.filter(e=>e.kind==='player-hit'&&e.source==='井道喷流'&&e.castId===start.state.castId),direct=hits.filter(e=>!e.dot),dots=hits.filter(e=>e.dot);assert.equal(direct.length,1);assert.equal(direct[0].amount,100);assert.equal(dots.length,16);assert(dots.every(e=>e.amount===12.5));assert.equal(hits.reduce((n,e)=>n+e.amount,0),300);for(let i=1;i<dots.length;i++)assert(Math.abs(dots[i].at-dots[i-1].at-250)<40,'DOT settles every real quarter-second');const blocked=final.samples.filter(s=>s.regenBlocked);for(let i=1;i<blocked.length;i++)assert(blocked[i].hp<=blocked[i-1].hp,'Burn disables natural recovery');assert(final.events.some(e=>e.type==='burn'&&e.state==='start')&&final.events.some(e=>e.type==='burn'&&e.state==='end'));report.burn=final;
   });
-  await step('standing-in-column-hits-once-after-warning',async()=>{
-   await page.evaluate(()=>{const s=window.__acceptance.scene(),e=s.encounter,j=e.pressure.shaftJet;j.readyAt=0;if(!j.start())throw Error('Hit fixture refused');});
-   assert.equal((await read()).hp,2000);await wait(()=>window.__acceptance.read().hp<1800,null,4000);
-   await wait(()=>!window.__acceptance.scene().encounter.pressure.shaftJet.action,null,4000);
-   report.hits=await page.evaluate(()=>window.__acceptance.scene().encounter.audit.filter(r=>r.kind==='player-hit'&&r.source==='井道喷流'));
-   assert.equal(report.hits.length,1);assert.equal(report.hits[0].amount,300);assert((await read()).hp>=1700);
+  await step('v2-real-A-leaves-column-and-slow-recovers-linearly-in-2s',async()=>{
+   await fresh();const start=await cast();await wait(()=>window.__acceptance.read().regenBlocked);assert(Math.abs((await read()).movementMultiplier-.5)<.03);await leftGap(start);await frames(2);const exit=await read(),slow=exit.slows[0];assert(slow);const observations=[];for(const elapsed of [500,1000,1900,2100]){await wait(at=>window.__acceptance.read().clock>=at,slow.at+elapsed);const observed=await read(),expected=1-slow.amount*Math.max(0,(slow.until-observed.clock)/slow.duration);assert(Math.abs(observed.movementMultiplier-expected)<.02,'Observed speed follows world-time linear recovery');observations.push(observed);}assert.equal(observations.at(-1).movementMultiplier,1);assert.equal(observations.at(-1).slows.length,0);report.slow={exit,observations};await ended();
   });
-  await step('fixture-E-call-and-real-walk-in-boarding',async()=>{
-   await page.evaluate(()=>{const s=window.__acceptance.scene(),e=s.encounter;e.pressure.cancel('inspection');e.stunUntil=Infinity;s.place(s.player,1000,6272);s.place(s.boss,1200,6050);s.bossTraversal.phasing=false;});await frames(5);await tap('e');
-   await wait(()=>window.__acceptance.scene().facilities.lifts.find(l=>l.id==='west').phase==='open',null,13000);
-   await page.keyboard.down('a');try{await wait(()=>!!window.__acceptance.scene().facilities.playerLift,null,4000);}finally{await page.keyboard.up('a');}
-   report.board=await page.evaluate(()=>{const s=window.__acceptance.scene(),l=s.facilities.playerLift,e=s.encounter,j=e.pressure.shaftJet;e.stunUntil=0;s.bossTraversal.phasing=false;j.readyAt=0;if(!j.start())throw Error('Occupied lift jet refused');return {lift:l.id,y:l.y,target:l.stops[l.target],hp:e.hp,protected:s.playerLiftInvulnerable};});
-   assert.equal(report.board.target,'1F');assert(report.board.protected);
+  await step('v2-actual-double-D-Dash-crosses-active-column-immune',async()=>{
+   await fresh();const initial=await read(),start=await cast();await leftGap(start);await wait(()=>{const s=window.__acceptance.read();return s.jet?.stage==='active'&&s.jet.columns[0].frontY<s.top;});const before=await read();await page.keyboard.down('d');await frames(2);await page.keyboard.up('d');await frames(2);await page.keyboard.down('d');try{await wait(()=>window.__jetSamples.some(s=>s.dash)&&!window.__acceptance.read().dash);}finally{await page.keyboard.up('d');}const after=await read();assert(after.left>start.state.columns[0].x+start.state.columns[0].width/2,'Dash actually traverses the full active column');assert(before.right<start.state.columns[0].x-start.state.columns[0].width/2);await ended();const final=await details();assert(final.samples.some(s=>s.dash));assert.equal(final.state.hp,initial.hp);assert(!final.audit.some(e=>e.kind==='player-hit'&&e.source==='井道喷流'));assert(!final.events.some(e=>e.type==='burn'));report.dash=final;
   });
-  await step('jet-redirects-occupied-car-continuously-to-5F',async()=>{
-   await wait(()=>window.__acceptance.scene().facilities.lifts.find(l=>l.id==='west').jetDriven,null,5000);
-   report.push=await page.evaluate(()=>{const s=window.__acceptance.scene(),l=s.facilities.playerLift;return {y:l.y,target:l.stops[l.target],protected:s.playerLiftInvulnerable,hp:s.encounter.hp};});
-   assert.equal(report.push.target,'5F');assert(report.push.y>2560+300,'Car is not teleported to destination');assert(report.push.protected);assert(report.push.hp>=report.board.hp);
-   await wait(()=>{const s=window.__acceptance.scene(),l=s.facilities.lifts.find(l=>l.id==='west');return l.phase==='unloading'&&!s.facilities.playerLift;},null,15000);
-   const arrival=await page.evaluate(()=>{const s=window.__acceptance.scene(),l=s.facilities.lifts.find(l=>l.id==='west');return {y:l.y,feet:s.player.body.bottom,protected:s.playerLiftInvulnerable,enabled:s.player.body.enable,door:l.door};});
-   assert.equal(arrival.y,2560);assert.equal(arrival.door,1);assert.equal(arrival.protected,false);assert(arrival.enabled);assert(Math.abs(arrival.feet-2560)<5);
-   await page.keyboard.down('d');try{await wait(()=>window.__acceptance.read().x>940,null,4000);}finally{await page.keyboard.up('d');}
+  await step('v2-real-E-call-walk-in-and-jet-pushes-cargo-lift-to-highest',async()=>{
+   await fresh({playerX:1000,bossX:1200});await tap('e');await wait(()=>window.__acceptance.read().lifts.find(l=>l.id==='west').phase==='open',null,14000);await hold('a',()=>{const s=window.__acceptance.read(),l=s.lifts.find(l=>l.id==='west');return s.x<l.x+l.w-70;});const boarded=await read(),lift=boarded.lifts.find(l=>l.id==='west');assert(boarded.x>lift.x+45&&boarded.x<lift.x+lift.w-45&&Math.abs(boarded.y-lift.y)<32,'E call and real A enter the actual open cabin');const start=await cast();await wait(()=>window.__acceptance.read().lifts.find(l=>l.id==='west').jetDriven,null,6000);const pushed=await read(),car=pushed.lifts.find(l=>l.id==='west'),highest=Math.min(...car.ys);assert.equal(car.ys[car.target],highest);assert.equal(car.stops[car.target],'5F');assert(car.y>highest+300,'Jet redirects without teleporting');assert(pushed.liftProtected&&pushed.playerLift==='west');assert.equal(pushed.hp,boarded.hp);await page.screenshot({path:path.join(out,'occupied-cargo-lift-jet-push.png')});await wait(()=>{const s=window.__acceptance.read(),l=s.lifts.find(l=>l.id==='west');return l.y===Math.min(...l.ys)&&l.phase==='unloading'&&!s.playerLift;},null,16000);const arrival=await read();assert(!arrival.liftProtected&&arrival.bodyEnabled);assert(Math.abs(arrival.y-highest)<5);assert.equal(arrival.lifts.find(l=>l.id==='west').door,1);await hold('d',()=>{const s=window.__acceptance.read(),l=s.lifts.find(l=>l.id==='west');return s.x>l.x+l.w+50;});report.lift={boarded,pushed,arrival,final:await details(),cast:start};
   });
-  await step('fixture-unpowered-crown-pushes-to-T',async()=>{
-   await page.evaluate(()=>{const s=window.__acceptance.scene(),e=s.encounter,j=e.pressure.shaftJet;e.pressure.cancel('inspection');s.place(s.player,2700,2560);s.place(s.boss,2300,2350);s.bossTraversal.phasing=false;e.stunUntil=0;j.readyAt=0;if(!j.start())throw Error('Crown jet refused');});
-   // The locked column overlaps only the left edge of the crown car. Walk left to evade.
-   await page.keyboard.down('a');try{await wait(()=>window.__acceptance.read().x<2520,null,4000);}finally{await page.keyboard.up('a');}
-   await wait(()=>window.__acceptance.scene().facilities.lifts.find(l=>l.id==='crown').jetDriven,null,4000);
-   assert.equal((await read()).g,false);
-   await wait(()=>{const l=window.__acceptance.scene().facilities.lifts.find(l=>l.id==='crown');return l.y===128&&l.phase==='open';},null,10000);
-   report.crown=await page.evaluate(()=>{const l=window.__acceptance.scene().facilities.lifts.find(l=>l.id==='crown');return {y:l.y,target:l.stops[l.target],jetDriven:l.jetDriven};});assert.equal(report.crown.target,'T');assert.equal(report.crown.jetDriven,false);
+  await step('v2-unpowered-crown-jet-pushes-to-T',async()=>{
+   await fresh({playerX:2700,floor:'5F',bossX:2300});const start=await cast();await leftGap(start);await wait(()=>window.__acceptance.read().lifts.find(l=>l.id==='crown').jetDriven,null,6000);const push=await read(),crown=push.lifts.find(l=>l.id==='crown');assert.equal(push.g,false);assert.equal(crown.stops[crown.target],'T');assert.equal(crown.ys[crown.target],report.fixtures.at(-1).floors.T);await wait(()=>{const l=window.__acceptance.read().lifts.find(l=>l.id==='crown');return l.y===Math.min(...l.ys)&&l.phase==='open';},null,13000);report.crown=await details();assert.equal(report.crown.state.lifts.find(l=>l.id==='crown').jetDriven,false);
   });
-  await step('real-region-exit-cancels-warning-and-retains-cooldown',async()=>{
-   const ready=await page.evaluate(()=>{const s=window.__acceptance.scene(),e=s.encounter,j=e.pressure.shaftJet;e.pressure.cancel('inspection');s.place(s.player,3180,6272);s.place(s.boss,2900,6050);s.bossTraversal.phasing=false;e.stunUntil=0;j.readyAt=0;if(!j.start())throw Error('Exit fixture refused');return j.readyAt;});
-   await page.keyboard.down('d');try{await wait(()=>window.__acceptance.read().x>3270,null,4000);}finally{await page.keyboard.up('d');}
-   assert.equal(await page.evaluate(()=>window.__acceptance.scene().encounter.pressure.shaftJet.action),null);assert.equal(await page.evaluate(()=>window.__acceptance.scene().encounter.pressure.shaftJet.readyAt),ready);
+  await step('v2-real-D-region-exit-cancels-and-retains-cooldown',async()=>{
+   const bounds=await page.evaluate(()=>window.__jetRegion.bounds);await fresh({playerX:bounds[0]+bounds[2]-70,bossX:2900});const start=await cast();await hold('d',x=>window.__acceptance.read().x>x,bounds[0]+bounds[2]+30);await frames(3);const final=await details();assert.equal(final.state.jet,null);assert.equal(final.state.jetReady,start.readyAt);assert(final.events.some(e=>e.type==='end'&&e.reason==='cancel'));assert(!final.events.some(e=>e.type==='erupt'));report.exit=final;
   });
-  await step('retry-cleans-effects-and-impulse-state',async()=>{
-   report.audit=await page.evaluate(()=>window.__acceptance.scene().encounter.audit);await tap('r');await wait(()=>window.__acceptance.read().ready&&window.__acceptance.read().inspection);
-   assert(await page.evaluate(()=>{const s=window.__acceptance.scene();return !s.encounter.pressure.shaftJet.action&&!s.facilities.lifts.some(l=>l.jetDriven)&&!s.playerLiftInvulnerable;}));
+  await step('v2-R-cleans-burn-slow-column-and-lift-impulses',async()=>{
+   await fresh();await cast();await wait(()=>window.__acceptance.read().regenBlocked);await tap('r');await wait(()=>window.__acceptance.read().ready&&window.__acceptance.read().inspection);const reset=await read();assert.equal(reset.jet,null);assert.equal(reset.regenBlocked,false);assert.deepEqual(reset.burns,[]);assert.deepEqual(reset.slows,[]);assert.equal(reset.movementMultiplier,1);assert(!reset.lifts.some(l=>l.jetDriven));assert(!reset.liftProtected);assert(await page.evaluate(()=>!window.__acceptance.scene().encounter.pressure.shaftJet.label.visible));report.retry=reset;
   });
   report.status='PASS';console.log('PASS Boss shaft jet acceptance');
  }catch(error){
   report.failedStep=current;report.failure=error.stack||String(error);console.error(`FAIL ${current}: ${error.message}`);process.exitCode=1;
   if(page){
-   try{report.failureState=await read();}catch(e){report.stateReadError=String(e);}
+   try{report.failureState=await read();report.failureDetails=await page.evaluate(()=>({events:window.__jetEvents,samples:window.__jetSamples,audit:window.__acceptance.scene().encounter.audit}));}catch(e){report.stateReadError=String(e);}
    // Boot failures may have no hook; still preserve the visible error panel.
    try{await page.screenshot({path:path.join(out,'FAIL.png')});}catch(e){report.screenshotError=String(e);}
   }
@@ -144,6 +138,6 @@ window.__acceptance = {
  finally{
   if(context)try{await context.tracing.stop({path:path.join(out,'trace.zip')});}catch(e){report.traceError=String(e);}
   if(browser)await browser.close();if(server)await new Promise(resolve=>server.close(resolve));
-  report.finished=new Date().toISOString();write();console.log('Evidence: '+out);
+  report.finished=new Date().toISOString();write();console.log(report.status+' Shaft jet v2'+(report.selection.only?' (diagnostic selection)':''));console.log('Evidence: '+out);
  }
 })();

@@ -78,6 +78,7 @@ export default class FullPortScene extends Phaser.Scene {
    this.ready=true;this.art.update(0);this.gotoRegion(new URLSearchParams(location.search).get('area')||'west');
  }
  place(actor,x,feet){
+   if(actor===this.player)this.playerController?.movement?.cancelJumpBurst();
    const b=actor.body;actor.x=x;b.updateFromGameObject();actor.x+=x-b.center.x;actor.y+=feet-b.bottom;
    b.reset(actor.x,actor.y);b.updateFromGameObject();b.prev.copy(b.position);b.prevFrame.copy(b.position);b.autoFrame.copy(b.position);actor.setVelocity(0,0);
    if(actor===this.player)this.ramps?.reset();
@@ -142,7 +143,7 @@ export default class FullPortScene extends Phaser.Scene {
    if(!this.ready||this.overviewOpen||this.exporting)return;this.walkReview?.update();this.playerController.update(time,delta);this.encounter.update(delta);this.facilities?.update(delta);this.towerCharge.update();this.art.update(time);
    const p=this.player.body,region=REGIONS.find(r=>p.center.x>=r.bounds[0]&&p.center.x<=r.bounds[0]+r.bounds[2]&&p.center.y>=r.bounds[1]&&p.center.y<=r.bounds[1]+r.bounds[3]);
    const tower=this.towerCharge.snapshot();
-   this.hud.setText([`MORNINGSTAR PORT · ${region?.name||'港口'} · ${this.inspection?'巡览 / Boss 待机':'战斗'}`,`生命 ${Math.ceil(this.encounter.hp)}/${this.encounter.maxHp}`,'A/D 移动 · 空格二段跳 · 双击方向 Dash · Q 闪现','A/D 自然上下坡 · S 下穿 · E 互动 · F 格挡 · M 全图 · R 重试',this.encounter.clock<this.encounter.messageUntil?this.encounter.message:this.facilities?.prompt||'',...(tower.boostPending?['强化跳跃：就绪（1次）']:[])]);
+   this.hud.setText([`MORNINGSTAR PORT · ${region?.name||'港口'} · ${this.inspection?'巡览 / Boss 待机':'战斗'}`,`生命 ${Math.ceil(this.encounter.hp)}/${this.encounter.maxHp}${this.encounter.statuses?.regenBlocked?' · 恢复被禁用':''}`,'A/D 移动 · 空格二段跳 · 双击方向 Dash · Q 闪现','A/D 自然上下坡 · S 下穿 · E 互动 · F 格挡 · M 全图 · R 重试',this.encounter.clock<this.encounter.messageUntil?this.encounter.message:this.facilities?.prompt||'',...(tower.boostPending?['强化跳跃：就绪（1次）']:[])]);
    this.panel.querySelector('output').textContent=`玩家 ${Math.round(p.center.x)}, ${Math.round(p.bottom)} · ${this.currentArea||region?.name||''} · 货箱 ${this.crateSprites.filter(b=>b.hp>0).length} · 风机 ${this.art.fans.length}\n${this.facilities?.status||'新版全图结构 / 设施接入中'}\n右塔 EMP ${tower.progress}/${tower.capacity} · 平台 ${Math.round(tower.speed)}/s · 强化跳跃 ${tower.boostPending?'就绪（1次）':'无'} · ${tower.platforms.map(q=>q.key+':'+({uncharged:'未充能',charging:'充能中',charged:'满能',decaying:'衰退'}[q.phase])+(q.contributed?'✓':'')).join(' / ')}`;
    const m=this.screenLayout.mini,k=m.width/WORLD.width,v=centeredCombatView(p.center.x,p.center.y,this.scale.width,this.scale.height,this.cameras.main.zoom);
    const x=Math.max(0,v.x),y=Math.max(0,v.y),right=Math.min(WORLD.width,v.x+v.width),bottom=Math.min(WORLD.height,v.y+v.height);

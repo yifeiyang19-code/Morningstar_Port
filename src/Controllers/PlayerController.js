@@ -193,6 +193,7 @@ export default class PlayerController {
     scene.facilities?.handleLiftInput?.(this);
     scene.facilities?.handleCraneInput?.();
     scene.towerCharge?.handleInput();
+    this.movement?.refreshJumpBurst();
 
     this.animationStateMachine?.update();
     this.ghostTrail?.update(time);
@@ -341,6 +342,7 @@ export default class PlayerController {
 
     this.directionalDash?.interrupt?.();
     this.blinkAbility?.interrupt?.();
+    this.movement?.cancelJumpBurst();
 
     
     

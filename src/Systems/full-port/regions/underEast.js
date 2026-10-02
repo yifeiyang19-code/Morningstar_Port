@@ -49,17 +49,44 @@ export function buildUnderEast(ctx){
  // The actual shaft is omitted from the backdrop to keep the car/call sites clear.
  for(const [x,w] of outsideShaft(interior.x,interior.w))
   block('UnderEast control room greybox backdrop',x,interior.y,w,interior.h,'#243743',6,{controlRoomBackdrop:true});
+ // Device composition only: no platforms, solids or interaction rules are created.
  const console={id:'underEast-console',x:30480,y:floorY,owner:'boss-core',implemented:false,
-  bounds:{x:30340,y:floorY-48,w:280,h:48},collision:false};
- block('UnderEast control room console pedestal',console.bounds.x+32,console.bounds.y+16,216,32,'#8d967d',7,{controlRoomEquipment:true,anchorId:console.id});
- block('UnderEast control room console top',console.bounds.x,console.bounds.y,280,16,'#bbc6a7',7,{controlRoomEquipment:true,anchorId:console.id});
- const screens={bounds:{x:29600,y:6940,w:1600,h:500},panels:[],collision:false,monitoringEquipment:true,static:true,leak:true};
- block('UnderEast control room monitor wall',screens.bounds.x,screens.bounds.y,screens.bounds.w,screens.bounds.h,'#46565f',7,{controlRoomEquipment:true});
- for(let row=0;row<2;row++)for(let column=0;column<4;column++){
-  const panel={id:'underEast-screen-'+(row*4+column+1),x:29616+column*396,y:6956+row*242,w:380,h:226};
-  screens.panels.push(panel);
-  block('UnderEast control room monitor placeholder',panel.x,panel.y,panel.w,panel.h,'#607986',7,{controlRoomEquipment:true,anchorId:panel.id});
- }
+  bounds:{x:30340,y:floorY-52,w:280,h:52},collision:false,tabletopY:floorY-52,
+  mainScreenId:'underEast-screen-01',slopedFace:true,
+  miniScreens:[{x:30372,y:floorY-82,w:72,h:30},{x:30468,y:floorY-82,w:72,h:30}]};
+ const panel=(number,x,y,w,h,state,extra={})=>({id:'underEast-screen-'+String(number).padStart(2,'0'),
+  number,x,y,w,h,state,collision:false,...extra});
+ const panels=[
+  panel(1,30192,6940,720,360,'working',{role:'main',content:'port-map'}),
+  panel(2,30948,6940,280,168,'working',{role:'record',content:'gate-4-record'}),
+  panel(3,29576,6940,280,168,'snow'),panel(4,29884,6940,280,168,'off'),
+  panel(5,29576,7152,280,168,'snow'),panel(6,29884,7152,280,168,'off'),
+  panel(7,31256,6940,280,168,'snow'),panel(8,30948,7152,280,168,'off'),
+  panel(9,31256,7152,280,168,'cracked'),
+  panel(10,30192,7360,240,140,'snow'),panel(11,30468,7360,240,140,'off'),
+  panel(12,30744,7360,240,140,'off'),panel(13,31020,7360,240,140,'empty'),
+  panel(14,31680,7300,280,168,'hanging',{angle:65,pivot:{x:31680,y:7300},pivotCorner:'top-left',
+   cable:{anchor:{x:31700,y:6892},elbow:{x:31708,y:7216},attachedCorners:1}}),
+  panel(15,31364,7808,280,168,'fallen',{angle:-55,pivot:{x:31364,y:7808},pivotCorner:'bottom-left'}),
+ ];
+ const frame={bounds:{x:29540,y:6876,w:2264,h:684},collision:false,
+  cableTray:{x:29540,y:6876,w:2264,h:24},
+  uprights:[29548,30164,30920,31564].map(x=>({x,y:6900,w:16,h:660})),
+  rails:[{x:29548,y:6912,w:2016,h:16},{x:29548,y:7124,w:2016,h:16},
+   {x:30164,y:7320,w:1400,h:16},{x:29548,y:7544,w:2256,h:16}]};
+ const mainScreen={id:panels[0].id,consoleId:console.id,bounds:{x:30192,y:6940,w:720,h:360},
+  contentBounds:{x:30220,y:7036,w:664,h:166},mapWorldBounds:{x:0,y:0,w:d.width,h:d.height},
+  mapAspect:4,collision:false,presentationOwner:'boss-core',integrationPending:true};
+ const screens={bounds:{x:29540,y:6876,w:2264,h:932},panels,frame,mainScreen,
+  collision:false,compositionGreybox:false,monitoringEquipment:true,abandoned:true,
+  record:{screenId:panels[1].id,gate:4,status:'LOCK CONFIRMED',heatSignals:2,frozen:true},
+  cutCableEnds:[{id:'A',x:31288,y:7312},{id:'B',x:31748,y:7240},{id:'C',x:31160,y:7544}],
+  fragments:[{x:31264,y:7804,w:34,h:4},{x:31520,y:7800,w:24,h:8},{x:31560,y:7804,w:18,h:4}],
+  animationPlan:{implemented:true,clock:'world',working:'slow-scan-and-flicker',
+   snow:{unsynchronized:true,verticalRoll:true,normalFeedMs:500},
+   light:{method:'texture-overlay',working:'cyan',snow:'flickering-grey'},
+   sparks:{source:'cut-cable-ends',randomIntervalMs:[4000,15000],gravity:true,groundBounces:1,damage:false}},
+ };
  // Retain empty compatibility fields for consumers of the removed furniture.
  const sceneryDoor=null,equipment=[];
  const regionProposal={bounds:[29376,6376,3072,1816],entry:[30480,7808],owner:'map-art'};
@@ -68,7 +95,7 @@ export function buildUnderEast(ctx){
  regionProposal.pending=!sameCoordinates(actualRegion?.bounds,regionProposal.bounds)||!sameCoordinates(actualRegion?.entry,regionProposal.entry);
  // Positions only: boss-core owns console rules, batteries, pulses and learning.
  d.underEastControlRoom={
-  graybox:true,bounds:{x:left,y:ceilingY,w:right-left,h:floorY+80-ceilingY},interior,
+  graybox:false,bounds:{x:left,y:ceilingY,w:right-left,h:floorY+80-ceilingY},interior,
   floor,ceiling:{y:ceilingY,bottom:ceilingBottom,thickness:64,segments:ceilings},clearHeight:interior.h,
   sideWalls,roofBacking,floorBacking,exteriorSeal,console,screens,sceneryDoor,equipment,
   bossSpace:{bounds:{...interior},frameHeight:400,minimumBodyClearance:400,cover:false},

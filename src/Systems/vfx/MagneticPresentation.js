@@ -65,7 +65,9 @@ export default class MagneticPresentation {
    this.setCrate(c,{...data,mode:'reflect',reflectedAt:now});
   } else if(type==='hit'||type==='reflect-hit') {
    const b=c.crates.get(p.crateId);
-   if(b)this.setCrate(c,{...b,...data,mode:'drop'});
+   // Player contact is not a flight endpoint. The core retains the real crate
+   // and its flight mode until range end, loss of magnetism or a Boss impact.
+   if(b)this.setCrate(c,{...b,...data,...(type==='reflect-hit'||p.target==='range-end'?{mode:'drop'}:{playerHit:p.target==='player'||b.playerHit})});
   } else if(type==='magnetize') {
    c.magnetized={until:now+p.durationMs,x:p.x,y:p.y,at:now};
   } else if(type==='demagnetize') {
@@ -91,7 +93,7 @@ export default class MagneticPresentation {
   this.coreReady=true;const seen=new Map();
   if(hasId(snapshot.castId)) {
    const c=this.context(snapshot.castId);
-   if(c&&!c.ended)c.stage=snapshot.stage;
+   if(c&&!c.ended){c.stage=snapshot.stage;c.recoverAt=snapshot.recoverAt;}
   }
   for(const state of snapshot.crates) {
    const c=this.context(state.castId);if(!c)continue;
@@ -108,7 +110,7 @@ export default class MagneticPresentation {
    }
    if(m?.castId===c.id) {
     const player=s.player?.body?.center;
-    c.magnetized={...c.magnetized,until:m.until,...(point(player)?{x:player.x,y:player.y}:{})};
+    c.magnetized={...c.magnetized,until:m.until,waitingVolley:!!m.waitingVolley,launchedAt:m.launchedAt??null,...(point(player)?{x:player.x,y:player.y}:{})};
    }else c.magnetized=null;
    this.effects?.update?.(c,now);
    if(c.ended&&!c.crates.size&&!c.magnetized&&!this.effects?.hasActive?.(c))this.clearCast(c);
