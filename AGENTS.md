@@ -232,7 +232,7 @@ A/D 移动｜仅空格 跳跃（可二段跳，W 不跳跃）｜W 向上输入�
 - [ ] **总控室与双时钟**（已批准待实现）：方案通过，待远控/音效接入。`docs/Right-tower-console-clock-plan.md`
 - [ ] **监控墙美术**（已批准待实现）：灰盒已锁定，待概念与动态。[方案](docs/map-rework/east-greybox-plan.md)
 - [ ] **音频核心第一阶段**（已实现待验收）：混音/事件/音乐引擎已接，待环境素材与听感。`docs/audio/README.md`
-- [ ] **磁轨牵引v2**（已实现待验收）：命中续飞/方箱/释放/机体已接，84高箱紫光待适配。`docs/Boss-magnetic-integration.md`
+- [ ] **磁轨牵引v2**（已实现待验收）：全箱紫光/齐射后追踪已修，灰弧未复现，待体验。`docs/Boss-magnetic-integration.md`
 - [ ] **Boss 能源与玩家炮台**（已实现待验收）：完整生存流程通过，待视觉/平衡验收。`docs/acceptance.md`
 - [ ] **Boss追击防卡位**（已实现待验收）：取消量子，出招前蓝光接近可站空位。`docs/Boss-skills-integration.md`
 - [ ] **Cargo—左塔同镜头材质概念**（已实现待验收）：等用户判定概念；通过后做模块清单。`docs/map-rework/Cargo-west-slice-review.md`

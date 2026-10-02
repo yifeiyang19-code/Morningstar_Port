@@ -18,7 +18,9 @@ const out = path.join(root, 'artifacts/acceptance/boss-magnetic', new Date().toI
 fs.mkdirSync(out, {recursive:true});
 const report = {status:'FAIL', started:new Date().toISOString(), steps:[], errors:[], console:[], fixtures:[], scope:'Cargo player/Boss starting positions, isolated AI, explicit start of one real cast and rage phase are labelled fixtures, not traversal proof. Existing crates, HP, damage and clocks use production logic. Dodges, Parry, Blink, region exit, map pause and retry use actual keys. Assertions observe natural player hits, continued visible flight, one player hit per crate, and presentation following authoritative centres. Video is opt-in with --video.'};
 const recordVideo=process.argv.includes('--video');
+const visualRun=process.argv.includes('--visuals'),visualDiagnosis=process.argv.includes('--visual-diagnose');
 report.selection={only:process.argv.find(a=>a.startsWith('--only='))?.slice(7)||null,skip:process.argv.find(a=>a.startsWith('--skip='))?.slice(7)||null};
+report.testKind=visualDiagnosis?'gather visual diagnosis':visualRun?'mechanical acceptance plus rendered Cargo and protected pursuit':process.argv.includes('--inventory')?'read-only crate inventory':'ten mechanical acceptance scenarios';
 const sources=new Map();
 function snapshot(dir,all=false) { for(const item of fs.readdirSync(dir,{withFileTypes:true})) {const p=path.join(dir,item.name);if(item.isDirectory())snapshot(p,all);else if(all||/\.(js|json)$/.test(p))sources.set(p,fs.readFileSync(p));} }
 snapshot(path.join(root,'src'));sources.set(path.join(root,'index.html'),fs.readFileSync(path.join(root,'index.html')));
@@ -35,6 +37,8 @@ async function frames(n=2) {
 }
 async function tap(key) { await page.keyboard.down(key); await frames(3); await page.keyboard.up(key); await frames(2); }
 async function step(name, action) {
+  if(visualDiagnosis&&!name.startsWith('rendered-'))return;
+  if(!visualRun&&!visualDiagnosis&&name.startsWith('rendered-'))return;
   if(process.argv.some(a=>a.startsWith('--only='))&&!name.includes(process.argv.find(a=>a.startsWith('--only=')).slice(7)))return;
   if(report.selection.skip&&name.includes(report.selection.skip))return;
   current=name; console.log('RUN '+name); const start=Date.now();
@@ -73,6 +77,7 @@ async function step(name, action) {
    if(source.split(marker).length!==2)throw new Error('Acceptance hook marker changed');
    await route.fulfill({response,body:source.replace(marker,`const acceptanceGame = new Phaser.Game(config);
 window.__acceptance = {
+ game: acceptanceGame,
  scene: () => acceptanceGame.scene.getScene('FullPortScene'),
  read() {
   const s=this.scene(), b=s?.player?.body, f=s?.facilities, e=s?.encounter;
@@ -82,7 +87,14 @@ window.__acceptance = {
   });
   await page.goto(`http://127.0.0.1:${server.address().port}/?scene=rework&combatLog=1`);
   await wait(()=>window.__acceptance?.read().ready,null,60000);
-
+  if(process.argv.includes('--inventory')) {
+   report.inventory=await page.evaluate(async()=>{
+    const s=window.__acceptance.scene(),{magneticEligible}=await import('./src/Systems/full-port/FullPortMagnetic.js'),{REGIONS}=await import('./src/Systems/full-port/FullPortLayout.js'),bounds=REGIONS.find(r=>r.id==='cargo').bounds;
+    const crates=s.crateSprites.filter(b=>b.x>=bounds[0]&&b.x+b.w<=bounds[0]+bounds[2]&&b.y>=bounds[1]&&b.y+b.h<=bounds[1]+bounds[3]).map(b=>({id:b.id,x:b.x,y:b.y,w:b.w,h:b.h,loose:b.loose,fixed:b.fixed,hp:b.hp,eligible:magneticEligible(s,b),supported:s.magneticPresentation.effects.supported(b),texture:b.sprite.texture.key,frame:b.sprite.frame.name,cutWidth:b.sprite.frame.cutWidth,cutHeight:b.sprite.frame.cutHeight,displayWidth:b.sprite.displayWidth,displayHeight:b.sprite.displayHeight,scaleX:b.sprite.scaleX,scaleY:b.sprite.scaleY,originX:b.sprite.originX,originY:b.sprite.originY,depth:b.sprite.depth}));
+    return {bounds,crates};
+   });
+   fs.writeFileSync(path.join(out,'cargo-inventory.json'),JSON.stringify(report.inventory,null,2));report.status='PASS';console.log('PASS read-only Cargo crate inventory');return;
+  }
 
   async function fresh({playerX=9000,feet=5760,bossX=7800,bossFeet=5980,rage=false}={}){
    for(const key of ['a','d','Space','f','q'])await page.keyboard.up(key);
@@ -100,12 +112,17 @@ window.__acceptance = {
     const resolved={x:s.boss.body.center.x,feet:s.boss.body.bottom};
     e.nextAttack=Infinity;e.pressure.selectAttack=()=>false;s.bossTraversal.update=()=>s.boss.setVelocity(0,0);
     if(rage){e.energy.phase='berserk';e.energy.phaseAt=e.clock;}
-    window.__railEvents=[];window.__railSamples=[];window.__railCrossings=[];window.__bossStart={...s.boss.body.center};
+    window.__railEvents=[];window.__railSamples=[];window.__railCrossings=[];window.__railRenderCaptures=[];window.__bossStart={...s.boss.body.center};
     for(const type of ['gather','lock','fire','hit','magnetize','home','demagnetize','reflect','reflect-hit','end'])s.events.on('magnetic-'+type,data=>window.__railEvents.push({type,at:e.clock,...JSON.parse(JSON.stringify(data))}));
     s.events.on('postupdate',()=>{const m=e.pressure.magnetic,p=s.player.body;for(const f of m.flights.filter(f=>f.phase==='shot'))for(const r of s.arena.allRects)if(r!==f.b.values&&f.b.x<r[0]+r[2]&&f.b.x+f.b.w>r[0]&&f.b.y<r[1]+r[3]&&f.b.y+f.b.h>r[1])if(!window.__railCrossings.some(o=>o.crateId===f.b.id&&o.rect.toString()===r.toString()))window.__railCrossings.push({at:e.clock,crateId:f.b.id,rect:[...r]});window.__railSamples.push({at:e.clock,hp:e.hp,x:p.center.x,y:p.center.y,boss:{...s.boss.body.center},blink:s.playerController.blinkAbility.isBlinking,dash:s.playerController.directionalDash.isDashing,stage:m.action?.stage,magnetized:!!m.magnetized,flights:m.presentationState().crates,visuals:m.flights.map(f=>{const effects=s.magneticPresentation?.effects,entry=effects?.cargo?.get(f.id)?.get(f.b.id),sprite=o=>o?{active:o.active,visible:o.visible,alpha:o.alpha,x:o.x,y:o.y,frame:o.frame?.name,texture:o.texture?.key}:null;return {castId:f.id,crateId:f.b.id,mode:f.phase,sprite:sprite(f.b.sprite),wrap:sprite(entry?.wrap),body:sprite(entry?.body)};}),bossAnimation:s.boss.anims?.currentAnim?.key,bossVisible:s.boss.visible,mech:s.magneticPresentation?.effects?.mech?.cast?{active:s.magneticPresentation.effects.mech.cast.actor.active,visible:s.magneticPresentation.effects.mech.cast.actor.visible,sheet:s.magneticPresentation.effects.mech.cast.sheet,frame:s.magneticPresentation.effects.mech.cast.frame,scale:s.magneticPresentation.effects.mech.cast.actor.scaleX,x:s.magneticPresentation.effects.mech.cast.actor.x,y:s.magneticPresentation.effects.mech.cast.actor.y}:null,field:[...(s.magneticPresentation?.effects?.fields?.values()||[])].map(e=>({active:!!e.sprite?.active,x:e.sprite?.x,y:e.sprite?.y})),lockWarnings:[...(s.magneticPresentation?.effects?.lockWarnings?.records?.values()||[])].flatMap(map=>[...map.values()].map(r=>({crateId:r.crateId,phase:r.phase,body:r.body.filter(o=>o.active).length})))});});
     return {player:{x:playerX,feet},bossRequested:requested,bossResolved:resolved,rage,wholeBodyClear:!t.blocked(s.boss.body.center.x,s.boss.body.center.y),supportedCrates:s.crateSprites.filter(b=>s.magneticPresentation.effects.supported(b)).map(b=>({id:b.id,x:b.x,y:b.y,w:b.w,h:b.h,loose:b.loose,texture:b.sprite.texture.key}))};
    },{playerX,feet,bossX,bossFeet,rage});report.fixtures.push(fixture);
-   await page.evaluate(async()=>{window.__railSweep=(await import('./src/Systems/full-port/FullPortAnchorSweep.js')).anchorSweepFraction;});
+   await page.evaluate(async()=>{window.__railSweep=(await import('./src/Systems/full-port/FullPortAnchorSweep.js')).anchorSweepFraction;
+    const {magneticEligible,magneticCandidates,MAGNETIC_TUNING}=await import('./src/Systems/full-port/FullPortMagnetic.js'),s=window.__acceptance.scene();
+    window.__railInventory=s.crateSprites.filter(b=>magneticEligible(s,b)).map(b=>({id:b.id,texture:b.sprite.texture.key,w:b.w,h:b.h,supported:s.magneticPresentation.effects.supported(b)}));
+    window.__railHomeCandidates=[];s.events.on('magnetic-magnetize',p=>{const origin=s.player.body.center,t=MAGNETIC_TUNING.magnetize;
+     window.__railHomeCandidates.push({at:s.encounter.clock,castId:p.castId,origin:{...origin},selected:p.crateIds,candidates:magneticCandidates(s,origin,t.radius).map(b=>({id:b.id,distance:Math.hypot(b.x+b.w/2-origin.x,b.y+b.h/2-origin.y)}))});});
+   });
    await page.locator('[data-combat]').click();await page.evaluate(()=>{window.__acceptance.scene().panel.style.display='none';});await frames(6);
   }
   const state=()=>page.evaluate(()=>{const s=window.__acceptance.scene(),e=s.encounter,m=e.pressure.magnetic;return {clock:e.clock,hp:e.hp,boss:{...s.boss.body.center},bossVisible:s.boss.visible,mechActive:!!s.magneticPresentation?.effects?.mech?.cast?.actor.active,player:{...s.player.body.center},readyAt:m.readyAt,view:e.canBossAttack(),presentation:m.presentationState(),events:window.__railEvents,crossings:window.__railCrossings,logs:e.audit.filter(o=>['player-hurt','environment-energy-hit','magnetic-player-hit','magnetic-boss-hit'].includes(o.kind)),samples:window.__railSamples};});
@@ -116,6 +133,115 @@ window.__acceptance = {
   async function blink(){const pos=await page.evaluate(()=>{const s=window.__acceptance.scene(),p=s.player.body.center,c=s.cameras.main;return {x:(p.x+650-c.scrollX)*c.zoom,y:(p.y-300-c.scrollY)*c.zoom};});await page.mouse.move(pos.x,pos.y);await tap('q');}
   const mag=()=>wait(()=>!!window.__acceptance.scene().encounter.pressure.magnetic.magnetized);
   function stationary(s,boss){for(const sample of s.samples.filter(s=>s.stage))assert(Math.hypot(sample.boss.x-boss.x,sample.boss.y-boss.y)<2,'Boss remains stationary/exposed through cast');}
+  async function observeRenderedFrames(){
+   await page.evaluate(()=>{
+    const s=window.__acceptance.scene(),game=window.__acceptance.game,seen=new Set(),arrived=new Map(),sourcePixels=new Map();
+    const sprite=o=>o?{active:o.active,visible:o.visible,alpha:o.alpha,x:o.x,y:o.y,frame:o.frame?.name,texture:o.texture?.key,depth:o.depth,blendMode:o.blendMode,scaleX:o.scaleX,scaleY:o.scaleY,originX:o.originX,originY:o.originY,tint:o.tintTopLeft,crop:o.isCropped?{x:o._crop.x,y:o._crop.y,width:o._crop.width,height:o._crop.height}:null,bounds:o.getBounds?.()}:null;
+    const purple=(r,g,b)=>r>=70&&b>=100&&r-g>=24&&b-g>=35;
+    function mask(o,camera){
+     if(!o?.active||!o.visible||o.alpha<=0)return new Set();
+     const frame=o.frame,image=frame.source.image,key=frame.texture.key;
+     if(!sourcePixels.has(key)){const canvas=document.createElement('canvas');canvas.width=image.width;canvas.height=image.height;const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(image,0,0);sourcePixels.set(key,{width:image.width,pixels:ctx.getImageData(0,0,image.width,image.height).data});}
+     const source=sourcePixels.get(key),crop=o.isCropped?o._crop:{x:0,y:0,width:frame.cutWidth,height:frame.cutHeight},result=new Set();
+     for(let py=Math.max(0,crop.y);py<Math.min(frame.cutHeight,crop.y+crop.height);py++)for(let px=Math.max(0,crop.x);px<Math.min(frame.cutWidth,crop.x+crop.width);px++){
+      if(source.pixels[((frame.cutY+py)*source.width+frame.cutX+px)*4+3]<128)continue;
+      const lx=(px+.5-frame.realWidth*o.originX)*o.scaleX*(o.flipX?-1:1),ly=(py+.5-frame.realHeight*o.originY)*o.scaleY*(o.flipY?-1:1),projected=camera.matrix.transformPoint(o.x+lx-camera.scrollX,o.y+ly-camera.scrollY),sx=Math.round(projected.x),sy=Math.round(projected.y);
+      for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const x=sx+dx,y=sy+dy;if(x>=0&&x<game.canvas.width&&y>=0&&y<game.canvas.height)result.add(y*game.canvas.width+x);}
+     }
+     return result;
+    }
+    game.events.on('postrender',()=>{
+     if(!window.__railRendering)return;
+     const e=s.encounter,m=e.pressure.magnetic,now=e.clock,flights=m.flights,camera=s.cameras.main,effects=s.magneticPresentation.effects,tags=[];
+     for(const f of flights){
+      const phase=f.phase,key=f.id+':'+f.b.id+':'+phase;if(!arrived.has(key))arrived.set(key,now);
+      if(phase==='home-windup')for(const mark of [0,.5,1]){const chargeKey=f.id+':'+f.b.id+':charge:'+mark;if((now-f.at)/400>=mark&&!seen.has(chargeKey))tags.push(chargeKey);}
+      if(['gather','array','lock','shot','home-windup','home'].includes(phase)&&now-arrived.get(key)>=80&&!seen.has(key))tags.push(key);
+      const hit=window.__railEvents.find(v=>v.type==='hit'&&v.target==='player'&&v.castId===f.id&&v.crateId===f.b.id),fire=window.__railEvents.find(v=>v.type==='fire'&&v.castId===f.id&&v.crateId===f.b.id),hitKey=f.id+':'+f.b.id+':after-player-hit';
+      if(hit&&fire&&f.playerHit&&phase==='shot'&&(f.b.x+f.b.w/2-hit.x)*fire.dx+(f.b.y+f.b.h/2-hit.y)*fire.dy>=200&&!seen.has(hitKey))tags.push(hitKey);
+     }
+     for(const event of window.__railEvents.filter(v=>v.type==='hit'&&v.target==='range-end')){const key=event.castId+':'+event.crateId+':range-end';if(!seen.has(key))tags.push(key);}
+     for(const [id,field]of effects.fields){const age=now-field.at;for(const mark of [100,350,650]){const key=id+':field:'+mark;if(field.sprite?.active&&age>=mark&&!seen.has(key))tags.push(key);}}
+     if(!tags.length)return;for(const key of tags)seen.add(key);
+     const canvas=document.createElement('canvas');canvas.width=game.canvas.width;canvas.height=game.canvas.height;const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(game.canvas,0,0);const pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+     const rows=flights.map(f=>{const entry=effects.cargo.get(f.id)?.get(f.b.id),parts=entry?.wrapParts??(entry?.wrap?[entry.wrap]:[]);return {f,entry,parts,masks:parts.map(o=>mask(o,camera))};});
+     const owner=new Map();for(const row of rows)for(const part of row.masks)for(const point of part){if(!owner.has(point))owner.set(point,new Set());owner.get(point).add(row.f.b.id);}
+     const visuals=rows.map(({f,entry,parts,masks})=>({castId:f.id,crateId:f.b.id,mode:f.phase,playerHit:!!f.playerHit,x:f.b.x+f.b.w/2,y:f.b.y+f.b.h/2,w:f.b.w,h:f.b.h,supported:effects.supported(f.b),sprite:sprite(f.b.sprite),body:sprite(entry?.body),wrapParts:parts.map((o,i)=>{let count=0,maskPixels=0,shared=0;for(const point of masks[i]){if(owner.get(point).size>1){shared++;continue;}maskPixels++;const p=point*4;if(purple(pixels[p],pixels[p+1],pixels[p+2]))count++;}return {...sprite(o),purplePixels:count,maskPixels,sharedMaskPixels:shared};})}));
+     const fields=[...effects.fields].map(([castId,f])=>{let count=0,gray=0;for(const point of mask(f.sprite,camera)){if(owner.has(point))continue;const p=point*4,r=pixels[p],g=pixels[p+1],b=pixels[p+2];if(purple(r,g,b))count++;if(Math.max(r,g,b)-Math.min(r,g,b)<20&&r>50)gray++;}return {castId,age:now-f.at,...sprite(f.sprite),purplePixels:count,grayPixels:gray};});
+     const departures=[...effects.departures.values()].flat().map(d=>({animation:d.animation,age:now-d.at,...sprite(d.sprite)}));
+     const arcSprites=s.children.list.filter(o=>o.active&&o.visible&&o.alpha>0&&/magnetic|departure|dust|spark|shock|field|arc/i.test(o.texture?.key||'')).map(sprite);
+     window.__railRenderCaptures.push({tags,at:now,frame:game.loop.frame,camera:{scrollX:camera.scrollX,scrollY:camera.scrollY,zoom:camera.zoom,x:camera.x,y:camera.y},boss:{...s.boss.body.center},player:{...s.player.body.center},stage:m.action?.stage,visuals,fields,departures,arcSprites,events:window.__railEvents.slice(),png:canvas.toDataURL('image/png')});
+    });
+    window.__railRendering=true;
+   });
+  }
+  async function saveRenderedFrames(label){
+   const captures=await page.evaluate(()=>window.__railRenderCaptures),records=[];
+   for(let i=0;i<captures.length;i++){const capture=captures[i],file=`${label}-${String(i+1).padStart(2,'0')}-${capture.tags[0].replace(/[^a-zA-Z0-9-]/g,'_')}.png`;fs.writeFileSync(path.join(out,file),Buffer.from(capture.png.split(',')[1],'base64'));delete capture.png;records.push({...capture,file});}
+   fs.writeFileSync(path.join(out,label+'-rendered-frames.json'),JSON.stringify(records,null,2));return records;
+  }
+  async function visualScenario(label,fixture){
+   await fresh(fixture);await observeRenderedFrames();const start=await cast();
+   await wait(()=>window.__railRenderCaptures.some(c=>c.tags.some(t=>t.endsWith(':field:650'))));
+   report[label+'Gather']=await saveRenderedFrames(label+'-gather');console.log('Captured '+label+' real gather field and each crate');
+   if(visualDiagnosis){report[label]={cast:start,captures:report[label+'Gather'],diagnostic:true};return;}
+   await ended();await frames(2);report[label]={cast:start,captures:await saveRenderedFrames(label),state:await state()};
+   const captures=report[label].captures;
+   const purpleModes=new Set(['gather','array','lock','shot','home-windup','home']);
+   for(const capture of captures)for(const row of capture.visuals.filter(v=>purpleModes.has(v.mode))){
+    assert(row.supported&&row.wrapParts.length,`${label} crate ${row.crateId}: every actual magnetic crate has an adapted purple layer`);
+    for(const part of row.wrapParts){assert(part.active&&part.visible&&part.alpha>0,`${label} crate ${row.crateId}: all purple parts persist through ${row.mode}`);assert(part.depth>=454,`${label} crate ${row.crateId}: purple parts use the foreground depth`);assert.equal(part.scaleX,25/12);assert.equal(part.scaleY,25/12);assert(Math.hypot(part.x-row.x,part.y-row.y)<.1,`${label} crate ${row.crateId}: every purple part follows its physical centre`);}
+   }
+   for(const id of start.crates)for(const phase of ['gather','lock','shot']){
+    const rows=captures.flatMap(c=>c.visuals.filter(v=>v.crateId===id&&v.mode===phase));
+    assert(rows.length,`${label} crate ${id}: actual ${phase} render observed`);
+    // A native four-pixel repeat can contain fewer than64 opaque pixels in total.
+    // Require visible purple from each piece relative to its actual rendered ink.
+    assert(rows.some(v=>v.supported&&v.wrapParts.length&&v.wrapParts.every(p=>p.active&&p.visible&&p.alpha>0&&p.maskPixels>0&&p.purplePixels>=Math.min(64,Math.ceil(p.maskPixels*.25)))&&v.wrapParts.reduce((n,p)=>n+p.purplePixels,0)>=128),`${label} crate ${id}: all ${phase} wrap parts produce purple screen pixels`);
+   }
+   assert(captures.some(c=>c.fields.some(f=>f.purplePixels>=128)),label+' actual gather field is purple');
+   const events=report[label].state.events;
+   for(const id of start.crates){
+    assert(events.some(e=>e.type==='fire'&&e.crateId===id),`${label} crate ${id}: actual release occurred`);
+    assert(events.some(e=>e.type==='hit'&&e.target==='range-end'&&e.crateId===id),`${label} crate ${id}: flight reaches its actual range endpoint`);
+    const terminal=captures.find(c=>c.tags.some(t=>t.endsWith(':'+id+':range-end'))),row=terminal?.visuals.find(v=>v.crateId===id);
+    assert(terminal&&(!row||row.mode==='drop'&&!row.wrapParts.length),`${label} crate ${id}: purple is cleared at range-end`);
+    const hits=events.filter(e=>e.type==='hit'&&e.target==='player'&&e.crateId===id);
+    assert(hits.length<=1,`${label} crate ${id}: pierces player only once`);
+    if(hits.length){const after=captures.find(c=>c.tags.some(t=>t.endsWith(':'+id+':after-player-hit'))),f=after?.visuals.find(v=>v.crateId===id);assert(f?.mode==='shot'&&f.playerHit&&f.wrapParts.length&&f.wrapParts.every(p=>p.maskPixels>0&&p.purplePixels>=Math.min(64,Math.ceil(p.maskPixels*.25)))&&f.wrapParts.reduce((n,p)=>n+p.purplePixels,0)>=128,`${label} crate ${id}: after crossing the player by 200, every purple part is still visibly rendered`);}
+   }
+   assert(events.some(e=>e.type==='hit'&&e.target==='player'),label+' includes natural player collision, not a damage fixture');
+   assert(report[label].state.logs.filter(e=>e.kind==='magnetic-player-hit').reduce((n,e)=>n+e.amount,0)<=480,label+' retains the shared damage budget');
+   stationary(report[label].state,start.boss);
+  }
+  await step('rendered-east-Cargo-123-and-mixed-flight',()=>visualScenario('east',{playerX:9350,feet:4224,bossX:8250,bossFeet:5162.5}));
+  await step('rendered-west-Cargo-84-and-mixed-flight',()=>visualScenario('west',{playerX:4800,feet:6016,bossX:5400,bossFeet:5980}));
+  await step('rendered-real-hit-protection-until-last-array-release',async()=>{
+   await fresh({playerX:9350,feet:4224,bossX:8250,bossFeet:5162.5});
+   report.inventory=await page.evaluate(()=>window.__railInventory);
+   assert(report.inventory.length>0&&report.inventory.every(b=>b.supported),'Every currently eligible Cargo crate has a supported purple layer');
+   report.inventoryTypes=new Set(report.inventory.map(b=>b.texture+':'+b.w+'x'+b.h)).size;
+   await observeRenderedFrames();const start=await cast();await mag();
+   const selection=await page.evaluate(()=>window.__railHomeCandidates[0]);assert(selection&&selection.selected.length,'A real array hit selects distant tracking crates');
+   assert.deepEqual(selection.selected,selection.candidates.filter(b=>b.distance>=300).reverse().slice(0,4).map(b=>b.id),'Real tracking selection uses the farthest eligible crates in the 300–900 range');
+   await wait(()=>{const m=window.__acceptance.scene().encounter.pressure.magnetic;return m.flights.some(f=>f.phase==='home');});
+   const started=await page.evaluate(()=>{const m=window.__acceptance.scene().encounter.pressure.magnetic;return {until:m.magnetized.until,launchedAt:m.magnetized.launchedAt};});
+   assert(Math.abs(started.until-started.launchedAt-3000)<1e-6,'Protection warning does not consume the tracking lifetime');
+   await page.screenshot({path:path.join(out,'protected-pursuit-launched.png')});await ended();
+   const finished=await state(),fires=finished.events.filter(e=>e.type==='fire'),last=Math.max(...fires.map(e=>e.at));assert.equal(fires.length,start.count);
+   assert(started.launchedAt>=last,'Tracking launches only after the final real array release');
+   for(const sample of finished.samples.filter(s=>s.at<last))assert(!sample.flights.some(f=>f.mode==='home'),'No tracking flight can overlap the unfinished array volley');
+   assert(!finished.logs.some(e=>e.kind==='magnetic-player-hit'&&e.home&&e.at<last),'No tracking damage during protected volley');
+   const captures=await saveRenderedFrames('protected-pursuit');
+   for(const id of selection.selected){
+    const warnings=finished.samples.flatMap(s=>s.flights.filter(f=>f.crateId===id&&f.mode==='home-windup').map(f=>({...f,at:s.at})));assert(warnings.length>=2,'Tracking crate has observable shaking warning');
+    assert(warnings.some(f=>f.windupProgress<.5)&&warnings.some(f=>f.windupProgress===1),'Warning progresses from small to full before release');
+    const event=finished.events.find(e=>e.type==='home'&&e.crateId===id),offsets=warnings.map(f=>Math.hypot(f.x-event.x,f.y-event.y));assert(Math.max(...offsets)>7,'Late warning visibly shakes more than the initial small amplitude');
+    const images=captures.filter(c=>c.tags.some(t=>t.includes(':'+id+':charge:'))),alphas=images.flatMap(c=>c.visuals.filter(v=>v.crateId===id).flatMap(v=>v.wrapParts.map(p=>p.alpha)));
+    assert(alphas.some(a=>a<.4)&&alphas.some(a=>a>.8),'Real rendered purple layer visibly fades in rather than popping on');
+   }
+   report.protection={selection,started,lastArrayFire:last,state:finished,captures};stationary(finished,start.boss);
+  });
   await step('gather-array-full-cast-and-real-hit-home',async()=>{
    await fresh({playerX:9350,feet:4224,bossX:8250,bossFeet:5162.5});report.fullClip={start:(Date.now()-videoStart)/1000};report.cast=await cast();assert.equal(report.cast.count,5);await wait(()=>window.__railEvents.some(e=>e.type==='lock'));
    await page.screenshot({path:path.join(out,'array-lock.png')});await mag();
@@ -212,6 +338,6 @@ window.__acceptance = {
     execFileSync(encoder,['-hide_banner','-loglevel','error','-y','-itsscale','4','-i',report.fullVideo,'-an','-c:v','copy',report.slowVideo],{stdio:'pipe'});
    }catch(error){report.videoError=String(error);report.status='FAIL';report.failedStep??='record-full-and-quarter-speed';process.exitCode=1;console.error('FAIL video export: '+error.message);}
   }
-  report.finished=new Date().toISOString();write();console.log(report.status+' Boss magnetic v2 acceptance'+(report.selection.only||report.selection.skip?' (diagnostic selection)':'')+(report.failedStep?': '+report.failedStep:''));console.log('Evidence: '+out);
+  report.finished=new Date().toISOString();write();console.log(report.status+' '+report.testKind+(report.selection.only||report.selection.skip||visualDiagnosis?' (diagnostic selection)':'')+(report.failedStep?': '+report.failedStep:''));console.log('Evidence: '+out);
  }
 })();
