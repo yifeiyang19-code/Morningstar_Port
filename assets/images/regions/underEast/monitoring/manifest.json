@@ -1,6 +1,6 @@
 {
   "region": "underEast",
-  "status": "live-greybox-preview",
+  "status": "abandoned-monitor-live-preview",
   "scale": {
     "numerator": 25,
     "denominator": 12
@@ -19,44 +19,121 @@
       "source": "Built-in imagegen reference edit of the local control-room greybox; offline native-grid resize and palette quantization."
     },
     {
-      "id": "underEast-monitor-leak",
-      "file": "assets/vfx/skills/scavenger/surface-bottom-loop.png",
-      "reuse": true,
-      "frameWidth": 168,
-      "frameHeight": 72,
+      "id": "underEast-monitor-shells",
+      "file": "monitor-shells.png",
+      "frameWidth": 180,
+      "frameHeight": 108,
       "columns": 2,
-      "rows": 4,
-      "frameCount": 8,
-      "durationsMs": [
-        100,
-        80,
-        60,
-        60,
-        100,
-        80,
-        60,
-        100
+      "rows": 2,
+      "frameCount": 4,
+      "states": [
+        "powered-shell",
+        "broken",
+        "tilted-cw",
+        "tilted-ccw"
       ],
-      "burstPeriodMs": 5600,
-      "burstLengthMs": 640,
-      "source": "Existing shared Scavenger surface-current bitmap; original unchanged."
+      "source": "Built-in imagegen reference edit of room screenshot and existing industrial kit; native grid and regional palette cleanup."
+    },
+    {
+      "id": "underEast-monitor-contact-sparks",
+      "file": "contact-sparks.png",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 3,
+      "rows": 2,
+      "frameCount": 6,
+      "durationsMs": [
+        25,
+        25,
+        35,
+        40,
+        40,
+        35
+      ],
+      "burstLengthMs": 200,
+      "frameBounds": [
+        [
+          16,
+          16,
+          5,
+          6
+        ],
+        [
+          10,
+          12,
+          12,
+          14
+        ],
+        [
+          8,
+          9,
+          17,
+          19
+        ],
+        [
+          10,
+          10,
+          14,
+          15
+        ],
+        [
+          12,
+          12,
+          9,
+          7
+        ],
+        null
+      ],
+      "source": "Built-in imagegen edit using existing contact sparks and damaged monitor reference; rejected block-particle variant unused."
     }
   ],
   "collision": false,
   "damage": false,
   "paletteColors": [
+    "#0d171f",
     "#1b2c38",
+    "#263a47",
     "#2e404e",
+    "#344854",
     "#425765",
+    "#46565f",
     "#607986",
     "#829da8",
     "#b3c7cb",
-    "#101d3a",
-    "#17385b",
-    "#185c80",
-    "#219bc0",
-    "#54d3ec",
-    "#a1edfa",
-    "#edfaff"
-  ]
+    "#806b49",
+    "#edfaff",
+    "#fffef2",
+    "#fff3ca",
+    "#ffd86b",
+    "#ffb84f",
+    "#e17635",
+    "#8a4931"
+  ],
+  "poweredPanels": [
+    "underEast-screen-2",
+    "underEast-screen-7"
+  ],
+  "leakSchedule": {
+    "cycleMs": 11300,
+    "events": [
+      {
+        "atMs": 1800,
+        "panelIndex": 1
+      },
+      {
+        "atMs": 4380,
+        "panelIndex": 6
+      },
+      {
+        "atMs": 6710,
+        "panelIndex": 1
+      },
+      {
+        "atMs": 10110,
+        "panelIndex": 6
+      }
+    ],
+    "burstMs": 200,
+    "maxConcurrent": 1
+  }
 }
