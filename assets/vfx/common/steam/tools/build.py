@@ -193,6 +193,9 @@ def main():
         definition, data = describe(name, frames, 6 if name == "smoke" else 4,
             pivot, role, "palettes/steam.png" if name in ("front", "body", "base", "core") else None,
             "add" if name == "core" else "normal")
+        if name in ("front", "base"):
+            for frame in data:
+                frame["sockets"]["bodyJoin"] = {"x": 48, "y": 68}
         sheets.append(definition)
         frame_data[definition["id"]] = data
         duration = 1000 / 12 if name == "smoke" else 100 if name == "warning" else 80

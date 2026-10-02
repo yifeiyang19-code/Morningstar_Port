@@ -1,5 +1,5 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{createRequire}=require('node:module');
-const root=path.resolve(__dirname,'..'),out=path.join(root,'artifacts/vfx/shaft-jet');fs.mkdirSync(out,{recursive:true});
+const root=path.resolve(__dirname,'..'),out=path.join(root,'artifacts/vfx/shaft-jet-seams');fs.mkdirSync(out,{recursive:true});
 const {chromium}=createRequire(path.join(process.env.USERPROFILE,'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/package.json'))('playwright');
 const base='http://127.0.0.1:8004',report={scope:'Visual fixture in real FullPortScene, actual D/M/R inputs. Core gameplay is NOT replaced or verified; explicit frontY fixture only drives the proposed presentation.',checks:[],errors:[]};
 (async()=>{const browser=await chromium.launch({channel:'msedge',headless:true});const page=await browser.newPage({viewport:{width:1920,height:1080},deviceScaleFactor:1});try{

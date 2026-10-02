@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
+import { inflateSync } from 'node:zlib';
 import { existsSync, readFileSync } from 'node:fs';
-import ShaftJetPresentation, { shaftJetGeometry } from '../src/Systems/vfx/ShaftJetPresentation.js';
-import VfxAssetPackage, { packageKey, sheetKey, validatePackage } from '../src/Systems/vfx/VfxAssetPackage.js';
+import ShaftJetPresentation, { shaftJetGeometry, shaftJetSections } from '../src/Systems/vfx/ShaftJetPresentation.js';
+import VfxAssetPackage, { animationSample, packageKey, sheetKey, validatePackage } from '../src/Systems/vfx/VfxAssetPackage.js';
 
 const ID = 'common.steam', SCALE = 25 / 12;
 const ids = ['steam-front', 'steam-body', 'steam-base', 'steam-core', 'steam-smoke', 'steam-warning'];
@@ -17,7 +18,7 @@ const synthetic = {
   animations: ids.map((id, i) => ({ id, sheet: id, frames: Array.from({ length: sizes[i][2] }, (_, frame) => frame),
     durationsMs: Array(sizes[i][2]).fill(65), loop: true, holdLast: false })),
   frameData: Object.fromEntries(ids.map((id, i) => [id, Array.from({ length: sizes[i][2] }, (_, frame) => ({
-    frame, bounds: { x: 0, y: 0, width: sizes[i][0], height: sizes[i][1] }, sockets: {}, contacts: []
+    frame, bounds: { x: 0, y: 0, width: sizes[i][0], height: sizes[i][1] }, sockets: ['steam-front', 'steam-base'].includes(id) ? { bodyJoin: { x: 48, y: 68 } } : {}, contacts: []
   }))])), audio: [], sources: []
 };
 const file = new URL('../assets/vfx/common/steam/manifest.json', import.meta.url);
@@ -82,6 +83,43 @@ function check(name, fn) {
   catch (error) { failures.push(name); console.error('FAIL: ' + name + '\n' + error.stack); }
   finally { f?.cleanup(); }
 }
+function readRgbaPng(file) {
+  const bytes = readFileSync(file), chunks = []; let header;
+  assert(bytes.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10])), 'PNG signature');
+  for (let offset = 8; offset + 12 <= bytes.length;) {
+    const length = bytes.readUInt32BE(offset), type = bytes.toString('ascii', offset + 4, offset + 8);
+    assert(offset + length + 12 <= bytes.length, 'PNG chunk is complete');
+    const data = bytes.subarray(offset + 8, offset + 8 + length);
+    if (type === 'IHDR') header = data;
+    if (type === 'IDAT') chunks.push(data);
+    offset += length + 12;
+    if (type === 'IEND') break;
+  }
+  assert(header && chunks.length, 'PNG has header and pixels');
+  assert.equal(header[8], 8, 'Steam PNG is eight bits per channel');
+  assert.equal(header[9], 6, 'Steam PNG stores actual RGBA transparency');
+  assert.equal(header[10], 0); assert.equal(header[11], 0); assert.equal(header[12], 0, 'Steam PNG is noninterlaced');
+  const width = header.readUInt32BE(0), height = header.readUInt32BE(4), stride = width * 4;
+  const raw = inflateSync(Buffer.concat(chunks)), rgba = new Uint8Array(stride * height);
+  assert.equal(raw.length, (stride + 1) * height, 'PNG decompression contains every scanline');
+  const paeth = (left, up, upperLeft) => {
+    const p = left + up - upperLeft, a = Math.abs(p - left), b = Math.abs(p - up), c = Math.abs(p - upperLeft);
+    return a <= b && a <= c ? left : b <= c ? up : upperLeft;
+  };
+  for (let y = 0; y < height; y++) {
+    const source = y * (stride + 1), filter = raw[source]; assert(filter <= 4, 'Supported PNG scanline filter');
+    for (let byte = 0; byte < stride; byte++) {
+      const at = y * stride + byte, left = byte >= 4 ? rgba[at - 4] : 0;
+      const up = y ? rgba[at - stride] : 0, upperLeft = y && byte >= 4 ? rgba[at - stride - 4] : 0;
+      const predictor = filter === 0 ? 0 : filter === 1 ? left : filter === 2 ? up : filter === 3 ? Math.floor((left + up) / 2) : paeth(left, up, upperLeft);
+      rgba[at] = (raw[source + 1 + byte] + predictor) & 255;
+    }
+  }
+  return { width, height, alpha(x, y) {
+    assert(Number.isInteger(x) && Number.isInteger(y) && x >= 0 && y >= 0 && x < width && y < height, 'Alpha sample is inside the true PNG');
+    return rgba[(y * width + x) * 4 + 3];
+  } };
+}
 function snapshot(f) {
   return f.driver.ownedSprites.map(s => ({ key: s.key, x: s.x, y: s.y, frame: s.frame, visible: s.visible,
     alpha: s.alpha, crop: { ...s.crop }, scaleX: s.scaleX, scaleY: s.scaleY, depth: s.depth }));
@@ -95,23 +133,88 @@ function bounds(f, sprite) {
   const left = sprite.x + (crop.x - sheet.pivot.x) * SCALE, top = sprite.y + (crop.y - sheet.pivot.y) * SCALE;
   return { left, top, right: left + crop.width * SCALE, bottom: top + crop.height * SCALE };
 }
-function coverage(f, id, g) {
-  const sprites = f.sprites(id); assert(sprites.length > 0);
+function connectionSpans(f, g) {
+  const record = [...f.driver.records.values()].find(record => record.geometry === g);
+  assert(record, 'Geometry belongs to a real current presentation record');
+  const age = Math.max(0, f.scene.encounter.clock - record.releasedAt);
+  const joinY = id => {
+    const sprite = f.sprites(id)[0], frame = sprite?.frame ?? animationSample(f.assets.animations.get(id), age).frame;
+    const data = f.assets.manifest.frameData[id].find(data => data.frame === frame), join = data?.sockets?.bodyJoin;
+    assert(join && Number.isFinite(join.x) && Number.isFinite(join.y), id + ': actual selected frame supplies its bodyJoin');
+    return join.y;
+  };
+  const front = f.assets.sheets.get('steam-front'), base = f.assets.sheets.get('steam-base');
+  const frontJoinY = joinY('steam-front'), baseJoinY = joinY('steam-base');
+  const headSpan = (frontJoinY - front.pivot.y) * front.scale.numerator / front.scale.denominator;
+  const baseSpan = (base.pivot.y - baseJoinY) * base.scale.numerator / base.scale.denominator;
+  assert(headSpan > 0 && baseSpan > 0, 'Both metadata-based native end spans are positive');
+  return { frontJoinY, baseJoinY, headSpan, baseSpan, totalSpan: headSpan + baseSpan };
+}
+function sections(f, g) {
+  return shaftJetSections(g, f.assets.sheets.get('steam-front'), f.assets.sheets.get('steam-base'), connectionSpans(f, g));
+}
+function regionCoverage(f, id, rect) {
+  assert(rect && [rect.left, rect.right, rect.top, rect.bottom].every(Number.isFinite), id + ': explicit finite section');
+  assert(rect.right > rect.left && rect.bottom >= rect.top, id + ': nonnegative section');
+  const sprites = f.sprites(id);
+  if (rect.top === rect.bottom) { assert.equal(sprites.length, 0, id + ': empty section owns no objects'); return []; }
+  assert(sprites.length > 0, id + ': nonempty section owns artwork');
   const boxes = sprites.map(sprite => bounds(f, sprite));
-  near(Math.min(...boxes.map(b => b.top)), g.frontY, 'column reaches only actual front');
-  near(Math.max(...boxes.map(b => b.bottom)), g.bottom, 'column begins at core bottom');
-  near(Math.min(...boxes.map(b => b.left)), g.left, 'actual width left');
-  near(Math.max(...boxes.map(b => b.right)), g.right, 'actual width right');
+  near(Math.min(...boxes.map(b => b.top)), rect.top, id + ': first native crop starts at its own section');
+  near(Math.max(...boxes.map(b => b.bottom)), rect.bottom, id + ': last native crop ends at its own section');
+  near(Math.min(...boxes.map(b => b.left)), rect.left, id + ': actual width left');
+  near(Math.max(...boxes.map(b => b.right)), rect.right, id + ': actual width right');
   let area = 0;
   for (let i = 0; i < boxes.length; i++) {
-    const b = boxes[i]; assert(b.left >= g.left - 1e-7 && b.right <= g.right + 1e-7 && b.top >= g.frontY - 1e-7 && b.bottom <= g.bottom + 1e-7);
+    const b = boxes[i];
+    assert(b.left >= rect.left - 1e-7 && b.right <= rect.right + 1e-7 && b.top >= rect.top - 1e-7 && b.bottom <= rect.bottom + 1e-7,
+      id + ': no crop crosses its independent section');
     area += (b.right - b.left) * (b.bottom - b.top);
     for (let j = 0; j < i; j++) {
       const a = boxes[j], overlapX = Math.min(a.right, b.right) - Math.max(a.left, b.left), overlapY = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
-      assert(overlapX < 1e-7 || overlapY < 1e-7, 'Native repeated body tiles do not overlap');
+      assert(overlapX < 1e-7 || overlapY < 1e-7, id + ': native repeated tiles do not overlap');
     }
   }
-  near(area, g.width * (g.bottom - g.frontY), 'No gap from bottom to actual front');
+  near(area, (rect.right - rect.left) * (rect.bottom - rect.top), id + ': no missing segment inside section');
+  return boxes;
+}
+function coverage(f, id, g) {
+  // Body no longer sits underneath either opaque cap. The complete column is checked as a union below.
+  return regionCoverage(f, id, sections(f, g).body);
+}
+function partitionCoverage(f, g) {
+  const part = sections(f, g);
+  for (const rect of Object.values(part)) {
+    assert(rect && [rect.left, rect.right, rect.top, rect.bottom].every(Number.isFinite));
+    assert(rect.bottom >= rect.top, 'All cap/body intervals are nonnegative');
+    near(rect.left, g.left); near(rect.right, g.right);
+  }
+  near(part.front.top, g.frontY, 'No part extends ahead of the authoritative front');
+  near(part.front.bottom, part.body.top, 'Upper cap and body meet');
+  near(part.body.bottom, part.base.top, 'Body and lower cap meet');
+  near(part.base.bottom, g.bottom, 'Lower cap remains registered to the actual source');
+  const members = [];
+  for (const [id, rect] of [['steam-front', part.front], ['steam-body', part.body], ['steam-base', part.base], ['steam-core', part.body]]) {
+    const boxes = regionCoverage(f, id, rect), sprites = f.sprites(id);
+    for (let i = 0; i < boxes.length; i++) members.push({ id, box: boxes[i], sprite: sprites[i] });
+  }
+  let columnArea = 0;
+  for (let i = 0; i < members.length; i++) {
+    const a = members[i];
+    if (a.id !== 'steam-core') columnArea += (a.box.right - a.box.left) * (a.box.bottom - a.box.top);
+    for (let j = 0; j < i; j++) {
+      const b = members[j], overlapX = Math.min(a.box.right, b.box.right) - Math.max(a.box.left, b.box.left),
+        overlapY = Math.min(a.box.bottom, b.box.bottom) - Math.max(a.box.top, b.box.top);
+      if (overlapX <= 1e-7 || overlapY <= 1e-7) continue;
+      const pairedCore = new Set([a.id, b.id]).size === 2 && [a.id, b.id].every(id => ['steam-body', 'steam-core'].includes(id));
+      assert(pairedCore, `${a.id}/${b.id}: opaque cap/body/core sections must never overlap`);
+      for (const key of ['left', 'right', 'top', 'bottom']) near(a.box[key], b.box[key], 'Only exactly paired body/core tiles may overlap');
+      assert.equal(a.sprite.frame, b.sprite.frame, 'Paired body/core frames remain aligned');
+      assert([a.sprite.blend, b.sprite.blend].includes('add') && [a.sprite.blend, b.sprite.blend].includes('normal'));
+    }
+  }
+  near(columnArea, g.width * (g.bottom - g.frontY), 'Front + body + base jointly cover the original complete column without gaps or duplicated area');
+  return part;
 }
 
 check('geometry is pure and missing fronts are explicit; invalid bounds cannot render', () => {
@@ -133,7 +236,7 @@ check('two heights and narrow/wide columns repeat and crop native 200-world segm
   for (const height of [750, 1500]) for (const width of [120, 200, 270]) {
     f.driver.clear(); f.jet({ top: 4000 - height, frontY: 4000 - height, width });
     const g = f.driver.records.get('jet-a').geometry;
-    coverage(f, 'steam-body', g); coverage(f, 'steam-core', g);
+    coverage(f, 'steam-body', g); coverage(f, 'steam-core', g); partitionCoverage(f, g);
     assert(f.driver.ownedSprites.every(s => s.scaleX === SCALE && s.scaleY === SCALE));
   }
 });
@@ -143,6 +246,82 @@ check('only the authoritative front reveals steam, regardless of how much time h
   f.at(9000); coverage(f, 'steam-body', g);
   f.jet({ frontY: 2800 }); g = f.driver.records.get('jet-a').geometry; coverage(f, 'steam-body', g);
   assert(f.sprites('steam-front').every(s => bounds(f, s).top >= 2800 - 1e-7));
+});
+check('eight animation phases across two heights and three widths have disjoint cap/body/core sections', f => {
+  const animation = f.assets.animations.get('steam-body');
+  assert.equal(animation.frames.length, 8, 'All eight phases are required');
+  for (const height of [750, 1500]) for (const width of [120, 200, 270]) {
+    let age = 0;
+    for (let phase = 0; phase < 8; phase++) {
+      f.driver.clear(); f.at(1800 + age + animation.durationsMs[phase] / 2);
+      f.jet({ top: 4000 - height, frontY: 4000 - height, width });
+      const g = f.driver.records.get('jet-a').geometry, part = partitionCoverage(f, g);
+      const joins = connectionSpans(f, g);
+      near(part.front.bottom - part.front.top, joins.headSpan, 'Upper native span ends at the selected frame bodyJoin');
+      near(part.base.bottom - part.base.top, joins.baseSpan, 'Lower native span begins at the selected frame bodyJoin');
+      for (const id of ['steam-front', 'steam-body', 'steam-base', 'steam-core'])
+        assert(f.sprites(id).every(sprite => sprite.frame === f.assets.animations.get(id).frames[phase]), id + ': each actual animation phase is exercised');
+      age += animation.durationsMs[phase];
+    }
+  }
+});
+check('short rising fronts keep a source cap, nonnegative disjoint intervals and no premature middle body', f => {
+  const animation = f.assets.animations.get('steam-body');
+  for (const height of [750, 1500]) for (const distance of [20, 50, 100, 149, 150, 151, 200, 349, 350, 351]) {
+    let age = 0;
+    for (let phase = 0; phase < 8; phase++) {
+      f.driver.clear(); f.at(1800 + age + animation.durationsMs[phase] / 2);
+      f.jet({ top: 4000 - height, frontY: 4000 - distance, width: 200 });
+      const g = f.driver.records.get('jet-a').geometry, part = partitionCoverage(f, g);
+      assert(f.sprites('steam-base').length > 0, 'A native cropped lower cap is present even at the start');
+      const joins = connectionSpans(f, g);
+      if (distance <= joins.totalSpan + 1e-7) {
+        near(part.body.top, part.body.bottom, 'Insufficient separation allocates no middle body');
+        assert.equal(f.sprites('steam-body').length, 0); assert.equal(f.sprites('steam-core').length, 0);
+        near((part.front.bottom - part.front.top) / (part.base.bottom - part.base.top), joins.headSpan / joins.baseSpan,
+          'Short native crops preserve the actual metadata span ratio');
+        near(part.front.bottom - part.front.top + part.base.bottom - part.base.top, distance, 'Short cap crops jointly cover actual travel');
+      } else {
+        near(part.body.bottom - part.body.top, distance - joins.totalSpan, 'Middle body begins only after both metadata spans fit');
+        assert(f.sprites('steam-body').length > 0 && f.sprites('steam-core').length > 0);
+      }
+      assert(f.driver.ownedSprites.every(sprite => sprite.crop.width > 0 && sprite.crop.height > 0));
+      age += animation.durationsMs[phase];
+    }
+  }
+});
+check('all eight real PNG phases have a visible head/base connection and continuous central body alpha', f => {
+  const base = new URL('../assets/vfx/common/steam/', import.meta.url);
+  for (const id of ['steam-front', 'steam-base', 'steam-body']) {
+    const sheet = f.assets.sheets.get(id), png = readRgbaPng(new URL(sheet.file, base));
+    near(png.width, sheet.frameWidth * sheet.columns); near(png.height, sheet.frameHeight * sheet.rows);
+    const animation = f.assets.animations.get(id); assert.equal(animation.frames.length, 8);
+    for (const frame of animation.frames) {
+      const frameX = (frame % sheet.columns) * sheet.frameWidth, frameY = Math.floor(frame / sheet.columns) * sheet.frameHeight;
+      const metadata = f.assets.manifest.frameData[id].find(data => data.frame === frame), join = metadata.sockets.bodyJoin;
+      if (id === 'steam-body') {
+        for (let y = 0; y < sheet.frameHeight; y++) for (let x = 44; x <= 51; x++)
+          assert(png.alpha(frameX + x, frameY + y) >= 128, `${id} frame ${frame} row ${y} x ${x}: central body has no transparent cut`);
+      } else {
+        assert(join && Number.isInteger(join.y), id + ': actual frame has integral source-pixel connection');
+        const row = join.y - (id === 'steam-front' ? 1 : 0);
+        for (let x = 44; x <= 51; x++)
+          assert(png.alpha(frameX + x, frameY + row) >= 128, `${id} frame ${frame} bodyJoin row ${row} x ${x}: connection actually contains steam`);
+      }
+    }
+  }
+});
+check('a missing bodyJoin in any selected cap frame disables rendering instead of guessing a connection', f => {
+  for (const id of ['steam-front', 'steam-base']) for (const data of f.assets.manifest.frameData[id]) {
+    const assets = Object.create(f.assets); assets.manifest = structuredClone(f.assets.manifest);
+    delete assets.manifest.frameData[id].find(frame => frame.frame === data.frame).sockets.bodyJoin;
+    const driver = new ShaftJetPresentation(f.scene, { assets });
+    try {
+      assert.equal(driver.ready, false, `${id} frame ${data.frame}: no invisible assumed socket fallback`);
+      driver.play('shaft-jet.state', { castId: 'missing-socket', x: 5000, width: 200, top: 2500, bottom: 4000, frontY: 3250 });
+      assert.equal(driver.records.size, 0); assert.equal(driver.ownedSprites.length, 0);
+    } finally { driver.destroy(); }
+  }
 });
 check('missing frontY retains available warnings and cannot manufacture an instant full column', f => {
   f.warning(); f.events.emit('shaft-jet-fired', { castId: 'jet-a', x: 5000, width: 200 }); f.at(20000);

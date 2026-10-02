@@ -1,4 +1,4 @@
-import VfxAssetPackage from './VfxAssetPackage.js';
+import VfxAssetPackage, { animationSample } from './VfxAssetPackage.js';
 
 const ID = 'common.steam', BASE = 'assets/vfx/common/steam';
 const SCALE = 25 / 12, MAX_OBJECTS = 180, DISSIPATE_MS = 750;
@@ -14,6 +14,23 @@ export function shaftJetGeometry(data) {
     top: data.top, bottom: data.bottom, frontY };
 }
 
+/** Disjoint native cap/body areas. Short travel clips both caps at one shared seam. */
+export function shaftJetSections(geometry, frontSheet, baseSheet, { frontJoinY = frontSheet.frameHeight, baseJoinY = 0 } = {}) {
+  const g = geometry;
+  if (!g || !Number.isFinite(g.frontY) || g.frontY >= g.bottom) return null;
+  const frontScale = frontSheet.scale.numerator / frontSheet.scale.denominator;
+  const baseScale = baseSheet.scale.numerator / baseSheet.scale.denominator;
+  const headLength = (frontJoinY - frontSheet.pivot.y) * frontScale;
+  const baseLength = (baseSheet.pivot.y - baseJoinY) * baseScale;
+  const length = g.bottom - g.frontY;
+  const short = length < headLength + baseLength;
+  const sharedSeam = g.frontY + length * headLength / (headLength + baseLength);
+  const headEnd = short ? sharedSeam : g.frontY + headLength;
+  const baseStart = short ? sharedSeam : g.bottom - baseLength;
+  const rect = (top, bottom) => ({ left: g.left, right: g.right, top, bottom });
+  return { front: rect(g.frontY, headEnd), body: rect(headEnd, baseStart), base: rect(baseStart, g.bottom) };
+}
+
 /** Delivered sprite artwork only. This adapter never owns collision, damage, lift motion or a projectile clock. */
 export default class ShaftJetPresentation {
   static preload(scene) { VfxAssetPackage.preload(scene, ID, BASE); }
@@ -21,7 +38,12 @@ export default class ShaftJetPresentation {
   constructor(scene, { assets, review = false } = {}) {
     this.s = scene;
     this.assets = assets || new VfxAssetPackage(scene, ID);
-    this.ready = IDS.every(id => this.assets.sheets.has(id) && this.assets.animations.has(id));
+    this.ready = IDS.every(id => this.assets.sheets.has(id) && this.assets.animations.has(id)) &&
+      ['steam-front', 'steam-base'].every(id => this.assets.manifest.frameData[id].every(frame => {
+        const join = frame.sockets.bodyJoin, sheet = this.assets.sheets.get(id);
+        return finite(join?.x, join?.y) && join.x === sheet.pivot.x &&
+          (id === 'steam-front' ? join.y > sheet.pivot.y && join.y <= sheet.frameHeight : join.y >= 0 && join.y < sheet.pivot.y);
+      }));
     this.records = new Map();
     this.review = review === true;
     this.dead = false;
@@ -137,12 +159,17 @@ export default class ShaftJetPresentation {
       }
     }
     if (record.phase === 'warning' || g.frontY === null || g.frontY >= g.bottom || alpha <= 0) return specs;
-    const rect = { left: g.left, right: g.right, top: g.frontY, bottom: g.bottom };
-    this.stamp(specs, 'steam-front', g.x, g.frontY, rect, age, alpha, 466, view);
-    this.stamp(specs, 'steam-base', g.x, g.bottom, rect, age, alpha, 465, view);
-    // Core and body are sampled with one age so their eight-frame structure remains aligned.
-    this.tiles(specs, 'steam-body', rect, age, alpha, 460, view);
-    this.tiles(specs, 'steam-core', rect, age, .48 * alpha, 462, view);
+    const join = id => {
+      const frame = animationSample(this.assets.animations.get(id), age).frame;
+      return this.assets.manifest.frameData[id].find(data => data.frame === frame).sockets.bodyJoin;
+    };
+    const sections = shaftJetSections(g, this.assets.sheets.get('steam-front'), this.assets.sheets.get('steam-base'),
+      { frontJoinY: join('steam-front').y, baseJoinY: join('steam-base').y });
+    this.stamp(specs, 'steam-front', g.x, g.frontY, sections.front, age, alpha, 466, view);
+    this.stamp(specs, 'steam-base', g.x, g.bottom, sections.base, age, alpha, 465, view);
+    // Body/core stay registered together but neither is drawn beneath either cap.
+    this.tiles(specs, 'steam-body', sections.body, age, alpha, 460, view);
+    this.tiles(specs, 'steam-core', sections.body, age, .48 * alpha, 462, view);
     const smokeY = g.frontY + 70 - fade * 80, smokeRect = { left: g.left - 50, right: g.right + 50,
       top: g.frontY - fade * 100, bottom: g.bottom };
     this.stamp(specs, 'steam-smoke', g.x, smokeY, smokeRect, age, .65 * alpha, 464, view);
