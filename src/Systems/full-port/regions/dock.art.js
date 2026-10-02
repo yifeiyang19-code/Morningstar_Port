@@ -42,6 +42,76 @@ function validTarget(t){
  const y=x=>b.y1+(b.y2-b.y1)*(x-b.x1)/(b.x2-b.x1);
  return Math.min(b.x1,b.x2)<=Math.min(a.x1,a.x2)+EPS&&Math.max(b.x1,b.x2)>=Math.max(a.x1,a.x2)-EPS&&Math.abs(y(a.x1)-a.y1)<EPS&&Math.abs(y(a.x2)-a.y2)<EPS;
 }
+// Keep scene sprites and textures alive while repairing a front-layer fragment.
+function refreshDockTargetArt(s,art,target,image){
+ const a=art.bounds({...image,...target.initial}),b=art.bounds({...image,...target.repaired});
+ const dirty={x:Math.floor(Math.min(a.x,b.x)),y:Math.floor(Math.min(a.y,b.y))};
+ dirty.w=Math.ceil(Math.max(a.x+a.w,b.x+b.w))-dirty.x;
+ dirty.h=Math.ceil(Math.max(a.y+a.h,b.y+b.h))-dirty.y;
+ const intersects=(p,q)=>p.x+p.w>q.x&&p.x<q.x+q.w&&p.y+p.h>q.y&&p.y<q.y+q.h;
+ const before=[...art.chunks].map(([key,entry])=>({key,entry,sprite:entry.sprite,texture:s.textures.get(entry.key)}));
+ const overviewKey=art.overviewTexture;
+ const overviewBefore=s.textures.exists(overviewKey)?s.textures.get(overviewKey):null;
+ const consumers=[s.miniMap,...(s.overview?.list||[]).filter(o=>o.type==='Image'&&o.texture?.key===overviewKey)].filter(Boolean);
+ let frontChunks=0;
+ // Platforms and stair fragments are front-layer geometry. Repaint existing
+ // CanvasTextures without removing any sprite or creating camera consumers.
+ for(const {key,entry,texture} of before){
+  if(!key.endsWith('-front'))continue;
+  const view={x:entry.sprite.x,y:entry.sprite.y,w:art.chunkSize,h:art.chunkSize};
+  if(!intersects(dirty,view))continue;
+  const c=texture.context;
+  c.save();
+  try{
+   c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';
+   c.clearRect(0,0,art.chunkSize,art.chunkSize);
+   c.translate(-view.x,-view.y);art.render(c,view,'front');
+  }finally{c.restore();}
+  texture.refresh();frontChunks++;
+ }
+ let overviewUpdated=false;
+ if(overviewBefore?.context){
+  const t=overviewBefore,c=t.context,canvas=t.getSourceImage(),k=canvas.width/s.layout.width;
+  const px=Math.floor(dirty.x*k)-1,py=Math.floor(dirty.y*k)-1;
+  const pw=Math.ceil((dirty.x+dirty.w)*k)+1-px,ph=Math.ceil((dirty.y+dirty.h)*k)+1-py;
+  // Cover every world object which can contribute inside the rounded pixel mask.
+  const view={x:px/k,y:py/k,w:pw/k,h:ph/k};
+  const oldOverviewRendering=art.overviewRendering;
+  c.save();
+  try{
+   c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';
+   c.beginPath();c.rect(px,py,pw,ph);c.clip();c.clearRect(px,py,pw,ph);
+   c.fillStyle='#092a40';c.fillRect(px,py,pw,ph);c.scale(k,k);
+   art.overviewRendering=true;art.render(c,view,'back');
+   // Preserve makeOverview(true)'s established draw order and material bindings.
+   for(const box of art.d.crates){
+    if(!intersects(box,view))continue;
+    if(box.graybox){c.fillStyle='#a28d67';c.fillRect(box.x,box.y,box.w,box.h);}
+    else art.part(c,['boxBlue','boxRed','boxYellow'][box.color%3],box.x,box.y,box.h/275);
+   }
+   for(const object of s.children.list){
+    const key=object.texture?.key;
+    if(!object.active||!object.visible||!key||!(key.startsWith('port-part-')||key.startsWith('full-turret-')||key.startsWith('cargo-c3-')))continue;
+    c.save();
+    try{
+     c.translate(object.x,object.y);c.rotate(object.rotation);c.scale(object.scaleX,object.scaleY);
+     c.globalAlpha=object.alpha;c.drawImage(object.texture.getSourceImage(),-object.displayOriginX,-object.displayOriginY);
+    }finally{c.restore();}
+   }
+   art.render(c,view,'front');
+  }finally{art.overviewRendering=oldOverviewRendering;c.restore();}
+  t.refresh();overviewUpdated=true;
+ }
+ const check={target:target.id,frontChunks,chunkCountBefore:before.length,chunkCountAfter:art.chunks.size,
+  chunkEntriesStable:before.every(q=>art.chunks.get(q.key)===q.entry),
+  chunkSpritesStable:before.every(q=>art.chunks.get(q.key)?.sprite===q.sprite&&q.sprite.active!==false),
+  chunkTexturesStable:before.every(q=>s.textures.exists(q.key)&&s.textures.get(q.key)===q.texture),
+  overviewTextureStable:!!overviewBefore&&s.textures.get(overviewKey)===overviewBefore,
+  overviewConsumersStable:consumers.every(o=>o.texture===overviewBefore),overviewUpdated};
+ if(s.dockRuntime)s.dockRuntime.lastRepairRender=check;
+ return check;
+}
+
 function applyTarget(s,art,target){
  const arena=s.arena,rows=target.kind==='platform'?s.layout.platforms:s.layout.stairs;
  const row=rows.find(r=>r.id===target.id),image=s.layout.art.find(r=>r.id===target.id);
@@ -57,11 +127,9 @@ function applyTarget(s,art,target){
  }else{
   Object.assign(row,target.repaired);Object.assign(image,target.repaired);
  }
- arena.sync();art.invalidate();
- // makeOverview replaces its texture; rebind consumers before the next render.
- const maps=[s.miniMap,...(s.overview?.list||[]).filter(o=>o.type==='Image'&&o.texture?.key===art.overviewTexture)].filter(Boolean).map(o=>({o,w:o.displayWidth,h:o.displayHeight}));
- art.overviewTexture=art.makeOverview(true);
- for(const {o,w,h} of maps)o.setTexture(art.overviewTexture).setDisplaySize(w,h);
+ arena.sync();
+ const check=refreshDockTargetArt(s,art,target,image);
+ s.dockRuntime.renderChecks.push(check);
  return true;
 }
 function installDockWalkReview(s,panel,onKey,repair){
@@ -106,10 +174,12 @@ function installDockWalkReview(s,panel,onKey,repair){
    if(a.hop.airborne&&grounded)a.hop=null;
   }
   if((step.stairs||step.platform)&&grounded&&dir&&!a.hop){
-   const spans=(step.stairs?s.layout.stairs.filter(r=>r.name.startsWith(step.stairs+' ')):s.layout.platforms.filter(r=>r.name.startsWith(step.platform+' ')).map(r=>({x1:r.x,x2:r.x+r.w}))).sort((x,y)=>Math.min(x.x1,x.x2)-Math.min(y.x1,y.x2));
+   const spans=(step.stairs?s.layout.stairs.filter(r=>r.name.startsWith(step.stairs+' ')):s.layout.platforms.filter(r=>r.name.startsWith(step.platform+' ')).map(r=>({x1:r.x,x2:r.x+r.w,y1:r.y,y2:r.y}))).sort((x,y)=>Math.min(x.x1,x.x2)-Math.min(y.x1,y.x2));
    for(let i=0;i<spans.length-1;i++){
     const left=Math.max(spans[i].x1,spans[i].x2),right=Math.min(spans[i+1].x1,spans[i+1].x2);
-    if(right-left<=b.width+12&&(step.platform||step.y>b.bottom+10))continue;
+    const surface=(p,x)=>p.y1+(p.y2-p.y1)*(x-p.x1)/(p.x2-p.x1);
+    const rise=dir>0?surface(spans[i],left)-surface(spans[i+1],right):surface(spans[i+1],right)-surface(spans[i],left);
+    if(right-left<=b.width+12&&rise<=18&&(step.platform||step.y>b.bottom+10))continue;
     const edge=dir>0?left:right,remaining=(edge-b.center.x)*dir,id=a.index+':'+i;
     if((step.x-edge)*dir<1)continue;
     if(remaining>=-6&&remaining<=36&&!a.jumps.has(id)){
@@ -154,7 +224,7 @@ function installDockRuntime(art,s,data){
  const terminal=f.node('dockRepair','T · 修复小队',spec.terminal.x,spec.terminal.y,'engineStartUp',.2);
  terminal.down=f.renderer.sprite('engineStartDown',spec.terminal.x-45,spec.terminal.y-90,.2,15).setVisible(false);
  f.interactables=f.interactables.filter(n=>n!==terminal);
- const runtime={active:false,index:0,elapsed:0,lastClock:s.encounter.clock,completed:[],bridgeState:'待桥梁恢复接口',waiting:null};
+ const runtime={active:false,index:0,elapsed:0,lastClock:s.encounter.clock,completed:[],bridgeState:'待桥梁恢复接口',waiting:null,renderChecks:[]};
  s.dockRuntime=runtime;
  repair.state='idle';repair.completed=runtime.completed;repair.bridgeState=runtime.bridgeState;
  const objects=[terminal.up,terminal.down,terminal.lamp,terminal.label];
@@ -225,7 +295,7 @@ function installDockRuntime(art,s,data){
      runtime.elapsed+=dt;
      if(runtime.elapsed>=REPAIR_STEP_MS){
       if(!applyTarget(s,art,target)){runtime.active=false;repair.state='unavailable';s.encounter.say('该段暂时无法施工，已完成部分保留。');s.encounter.log('dock-repair-unavailable',{id:target.id});}
-      else{runtime.completed.push(target.id);runtime.index++;runtime.elapsed=0;s.encounter.log('dock-repair-segment',{id:target.id,phase:target.phase});s.encounter.say('该段加固完成。');}
+      else{runtime.completed.push(target.id);runtime.index++;runtime.elapsed=0;s.encounter.log('dock-repair-segment',{id:target.id,phase:target.phase});}
      }
     }
    }else{runtime.active=false;repair.state='complete';runtime.waiting=null;s.encounter.log('dock-repair-complete',{completed:runtime.completed.length});s.encounter.say('船舱与断梯加固完成；已毁桥段等待恢复接口。');}
@@ -233,7 +303,7 @@ function installDockRuntime(art,s,data){
   const state={idle:'未启动',A:'加固中层与下梯',B:'加固甲板与上梯',waiting:'等待净空',paused:'狂暴暂停',complete:'本局加固完成',unavailable:'暂未就绪'}[repair.state]||'未启动';
   terminal.label.setText('T · 修复小队 · '+state);
   output.textContent='码头修复：'+state+'（'+runtime.completed.length+'/'+targets.length+'）\n主机：'+Math.round(f.heat.temperature*100)+'% · 桥梁：'+runtime.bridgeState;
-  output.dataset.dock=JSON.stringify({repair:repair.state,completed:[...runtime.completed],pending:targets[runtime.index]?.id??null,waiting:runtime.waiting,engine:{start:f.heat.startPressed,safety:f.heat.safetyPressed,temperature:f.heat.temperature},bridge:runtime.bridgeState});
+  output.dataset.dock=JSON.stringify({repair:repair.state,completed:[...runtime.completed],pending:targets[runtime.index]?.id??null,waiting:runtime.waiting,engine:{start:f.heat.startPressed,safety:f.heat.safetyPressed,temperature:f.heat.temperature},bridge:runtime.bridgeState,renderChecks:runtime.renderChecks});
  }
  s.events.on('postupdate',update);
  s.events.once('shutdown',()=>{
