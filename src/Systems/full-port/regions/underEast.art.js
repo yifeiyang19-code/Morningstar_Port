@@ -24,7 +24,7 @@ function validateManifest(m){
   assets.set(a.id,a);
  }
  const requireAsset=id=>{if(!assets.has(id))throw new Error('Missing UnderEast monitor-wall asset '+id);};
- for(const item of [...(m.static||[]),...(m.feeds||[]),...(m.ambientLights||[])]){
+ for(const item of [...(m.static||[]),...(m.feeds||[]),...(m.ambientLights||[]),...(m.landingIndicators||[])]){
   requireAsset(item.assetId);
   if(!Number.isFinite(item.x)||!Number.isFinite(item.y))throw new Error('Invalid UnderEast monitor-wall position.');
  }
@@ -32,6 +32,12 @@ function validateManifest(m){
   if(!['working','snow'].includes(feed.type))throw new Error('Invalid UnderEast monitor-wall feed type.');
   for(const id of [feed.normalAssetId,feed.scanAssetId,feed.lightAssetId])if(id)requireAsset(id);
  }
+ for(const item of m.landingIndicators||[]){
+  requireAsset(item.offAssetId);
+  if(!item.liftId||!Number.isFinite(item.floorY))throw new Error('Invalid UnderEast landing indicator.');
+ }
+ for(const item of m.ambientLights||[])if(item.role==='lift-floor'&&(!item.liftId||!Number.isFinite(item.floorY)))
+  throw new Error('Invalid UnderEast lift floor light.');
  if(m.sparks){
   requireAsset(m.sparks.flashAssetId);requireAsset(m.sparks.particleAssetId);
   if(m.sparks.glowAssetId)requireAsset(m.sparks.glowAssetId);
@@ -64,9 +70,13 @@ function preloadMonitorWall(s){
 // timers, tweens or autonomous Sprite animations can run during M or capture.
 function makeMonitorWall(art,s,room,manifest){
  const m=validateManifest(manifest),assets=new Map(m.assets.map(a=>[a.id,a]));
- const objects=new Set(),statics=[],feeds=[],lights=[],sources=[],particles=[];
+ const objects=new Set(),statics=[],feeds=[],lights=[],landingIndicators=[],sources=[],particles=[];
  let destroyed=false,now=worldNow(s),lastWorldNow=now,time=0;
  const startWorldNow=now,interval=m.sparks?.intervalMs||[4000,15000];
+ const liftAtLanding=item=>{
+  const lift=s.facilities?.lifts?.find(l=>l.id===item.liftId);
+  return lift&&!lift.moving&&Math.abs(lift.y-item.floorY)<=1?lift:null;
+ };
  const frameNames=id=>{
   const a=assets.get(id),texture=s.textures.get(textureKey(id));
   return a.type==='spritesheet'?texture.getFrameNames().filter(name=>name!=='__BASE'):['__BASE'];
@@ -113,6 +123,10 @@ function makeMonitorWall(art,s,room,manifest){
   feeds.push(feed);
  });
  for(const item of m.ambientLights||[])makeLight(item,item.role||'ambient');
+ for(const item of m.landingIndicators||[]){
+  const image=makeSprite(item.offAssetId,item.x,item.y,item.depth??25);
+  landingIndicators.push({item,image,arrived:false,mode:'off',frame:frames.get(item.offAssetId)[0]});
+ }
  const sparkConfig=m.sparks;
  if(sparkConfig){
   for(const source of sparkConfig.sources||room.screens.cutCableEnds||[]){
@@ -172,6 +186,17 @@ function makeMonitorWall(art,s,room,manifest){
   }
   for(const light of lights.filter(light=>light.role==='central'||light.role==='ambient'))
    light.image.setAlpha(light.baseAlpha*(.96+.04*Math.sin(time/3700)));
+  for(const light of lights.filter(light=>light.role==='lift-floor')){
+   const lift=liftAtLanding(light.item);
+   light.doorAlpha=lift&&Number.isFinite(lift.door)?clamp(lift.door):0;
+   light.image.setAlpha(light.baseAlpha*light.doorAlpha);
+  }
+  landingIndicators.forEach((indicator,i)=>{
+   indicator.arrived=!!liftAtLanding(indicator.item);
+   indicator.mode=indicator.arrived?'lit':'off';
+   indicator.frame=sample(indicator.image,indicator.arrived?indicator.item.assetId:indicator.item.offAssetId);
+   indicator.image.setAlpha(indicator.arrived ? .96+.04*Math.sin(time/2300+i*.317) : 1);
+  });
  };
  const drawFlashes=()=>{
   for(const source of sources){
@@ -217,14 +242,18 @@ function makeMonitorWall(art,s,room,manifest){
    feeds:feeds.map(f=>({panelId:f.item.panelId,type:f.item.type,mode:f.mode,frame:f.frame,alpha:f.image.alpha,
     x:f.image.x,y:f.image.y,scanY:f.scan?.image.y??null,scanAlpha:f.scan?.image.alpha??null,
     nextRestoreAt:startWorldNow+f.nextRestoreAt,restoreUntil:startWorldNow+f.restoreUntil})),
-   lights:lights.map(l=>({assetId:l.item.assetId,role:l.role,x:l.image.x,y:l.image.y,alpha:l.image.alpha})),
+   lights:lights.map(l=>({assetId:l.item.assetId,role:l.role,x:l.image.x,y:l.image.y,alpha:l.image.alpha,
+    liftId:l.item.liftId??null,floorY:l.item.floorY??null,doorAlpha:l.doorAlpha??null})),
+   landingIndicators:landingIndicators.map(i=>({assetId:i.item.assetId,offAssetId:i.item.offAssetId,
+    liftId:i.item.liftId,floorY:i.item.floorY,x:i.image.x,y:i.image.y,
+    arrived:i.arrived,mode:i.mode,textureKey:i.image.texture.key,frame:i.frame,alpha:i.image.alpha})),
    sparkSources:sources.map(p=>({id:p.id,x:p.x,y:p.y,nextAt:startWorldNow+p.nextAt,phase:p.phase,
     startedAt:Number.isFinite(p.startedAt)?startWorldNow+p.startedAt:null,frame:p.frame,
     alpha:p.flash.visible?p.flash.alpha:0,glowAlpha:p.glow?.visible?p.glow.alpha:0,bursts:p.bursts})),
    sparks:particles.map(p=>({sourceId:p.sourceId,x:p.x,y:p.y,vx:p.vx,vy:p.vy,
     bounceCount:p.bounceCount,age:time-p.bornAt,frame:p.frame,alpha:p.image.alpha})),
    objects:{static:statics.length,feeds:feeds.length,scans:feeds.filter(f=>f.scan).length,
-    lights:lights.length,flashes:sources.length,sparkGlows:sources.filter(p=>p.glow).length,particles:particles.length,total:objects.size},
+    lights:lights.length,landingIndicators:landingIndicators.length,flashes:sources.length,sparkGlows:sources.filter(p=>p.glow).length,particles:particles.length,total:objects.size},
    listenerCount:destroyed?0:s.events.listeners('postupdate').filter(listener=>listener===update).length,
    textureKeys:m.assets.map(a=>textureKey(a.id)),replacedVisualIds:[...replacedIds],
   };},
