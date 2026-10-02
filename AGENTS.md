@@ -224,9 +224,11 @@ A/D 移动｜仅空格 跳跃（可二段跳，W 不跳跃）｜W 向上输入�
 ## 5. 当前任务
 > 每项一行；详细过程和证据见链接或 `docs/changelog.md`。用户已通过的项目移到 changelog。
 
+- [ ] **码头损毁与修复复验**（已实现待验收）：大断口、不可攀墙及施工闪烁已修，待实玩确认。`docs/changelog.md`
+
 - [ ] **右塔悬浮平台充能**（已实现待验收）：一次高跳/耗散已接，待体验及完整EMP。`docs/Right-tower-console-clock-plan.md`
 - [ ] **总控室与双时钟**（已批准待实现）：方案通过，待远控/音效接入。`docs/Right-tower-console-clock-plan.md`
-- [ ] **东地下总控室灰盒**（已实现待验收）：接口已通过，设施与Boss空间复验完成，待用户确认。`docs/map-rework/east-greybox-plan.md`
+- [ ] **东地下总控室灰盒**（已实现待验收）：仅台+8屏，待截图/动画确认。`docs/map-rework/east-greybox-plan.md`
 - [ ] **音频核心第一阶段**（已实现待验收）：混音/事件/音乐引擎已接，待环境素材与听感。`docs/audio/README.md`
 - [ ] **磁轨牵引v2**（已实现待验收）：规则与9项实机通过，待专属机体/特效联调。`docs/Boss-magnetic-integration.md`
 - [ ] **Boss 能源与玩家炮台**（已实现待验收）：完整生存流程通过，待视觉/平衡验收。`docs/acceptance.md`

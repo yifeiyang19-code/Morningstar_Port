@@ -1,0 +1,62 @@
+{
+  "region": "underEast",
+  "status": "live-greybox-preview",
+  "scale": {
+    "numerator": 25,
+    "denominator": 12
+  },
+  "palette": "assets/palettes/underEast.png",
+  "sheets": [
+    {
+      "id": "underEast-monitor-static",
+      "file": "monitor-static.png",
+      "frameWidth": 180,
+      "frameHeight": 108,
+      "columns": 2,
+      "rows": 2,
+      "frameCount": 4,
+      "frameMs": 90,
+      "source": "Built-in imagegen reference edit of the local control-room greybox; offline native-grid resize and palette quantization."
+    },
+    {
+      "id": "underEast-monitor-leak",
+      "file": "assets/vfx/skills/scavenger/surface-bottom-loop.png",
+      "reuse": true,
+      "frameWidth": 168,
+      "frameHeight": 72,
+      "columns": 2,
+      "rows": 4,
+      "frameCount": 8,
+      "durationsMs": [
+        100,
+        80,
+        60,
+        60,
+        100,
+        80,
+        60,
+        100
+      ],
+      "burstPeriodMs": 5600,
+      "burstLengthMs": 640,
+      "source": "Existing shared Scavenger surface-current bitmap; original unchanged."
+    }
+  ],
+  "collision": false,
+  "damage": false,
+  "paletteColors": [
+    "#1b2c38",
+    "#2e404e",
+    "#425765",
+    "#607986",
+    "#829da8",
+    "#b3c7cb",
+    "#101d3a",
+    "#17385b",
+    "#185c80",
+    "#219bc0",
+    "#54d3ec",
+    "#a1edfa",
+    "#edfaff"
+  ]
+}
