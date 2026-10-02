@@ -34,7 +34,7 @@ export function buildWest(ctx){
  // Each storey has usable side landings and distinct cut-away partitions.
  for(let i=1;i<floors.length;i++){
   const f=floors[i],y=FLOORS[f];
-  block(`West ${f} left bay`,880,y,f==='5F'?100:520,48);
+  block(`West ${f} left bay`,880,y,520,48);
   block(`West ${f} right bay`,2184,y,586,48);
   const x=i%2?1040:2510;
   block(`West ${f} partition upper`,x,y+180,48,510,'#727d85',{partition:true});
@@ -56,18 +56,21 @@ export function buildWest(ctx){
  block('West A2 threshold',3104,4096,128,72,'#c7bca2',{interface:'A2'});
  block('West 2F wind exit approach',2720,FLOORS['2F'],64,48);
  // Closed lift envelopes. Only formal stop door apertures are cut out.
- d.liftShafts=[{liftId:'west',x:400,y:832,w:480,h:5464,doorSide:'right'},{liftId:'crown',x:1080,y:0,w:300,h:1176,doorSide:'right'}];
+ d.liftShafts=[{liftId:'west',x:400,y:832,w:480,h:5464,doorSide:'right'},{liftId:'crown',x:580,y:0,w:300,h:856,doorSide:'right'}];
  d.lifts.push({id:'west',x:400,w:480,stops:['G','5F'],ys:[FLOORS.G,FLOORS['5F']],initial:'5F',rule:'west',callX:960});
- d.lifts.push({id:'crown',x:1080,w:300,stops:['5F','T'],ys:[FLOORS['5F'],FLOORS.T],initial:'5F',rule:'crown',requiresG:true,callX:1500});
- for(const y of [FLOORS['5F'],FLOORS.T])block('West crown door landing',1420,y,172,48);
- block('West 5F closed-shaft bypass',960,FLOORS['5F']+128,1108,48,'#909ba3',{bypass:true});
- note('5F货梯出口 · 井底绕行',970,FLOORS['5F']+240,28);
+ // Approved 2026-10-02: the crown lower door is a local raised 5F landing,
+ // not a new storey. The two cars stack above one another and share x880.
+ d.lifts.push({id:'crown',x:580,w:300,stops:['5F','T'],ys:[832,FLOORS.T],initial:'5F',rule:'crown',requiresG:true,callX:960});
+ block('West crown 5F raised landing',880,832,520,48);
+ block('West crown T door landing',880,FLOORS.T,712,48);
+ west.transfer={lower:1152,middle:952,upper:832,steps:[21],route:[{x:1360,y:1152},{x:1472,y:952,jump:'single',rise:200},{x:1360,y:832,jump:'single',rise:120},{x:960,y:832}]};
+ note('5F换乘 · 单跳200 / 120',960,750,28);
  for(const sh of d.liftShafts){
   const lift=d.lifts.find(l=>l.id===sh.liftId),doorH=lift.w===480?229.1666666667:143.75;
   art({kind:'westBlock',name:'Closed lift interior',x:sh.x,y:sh.y,w:sh.w,h:sh.h,fill:'#171d23',layer:7});
   block(sh.liftId+' shaft back side',sh.doorSide==='right'?sh.x-40:sh.x+sh.w,sh.y,40,sh.h,'#76818a',{shaftWall:true});
   const doorX=sh.doorSide==='right'?sh.x+sh.w:sh.x-40,stops=[...lift.ys].sort((a,b)=>a-b);let cursor=sh.y;
-  for(const y of stops){const top=Math.max(sh.y,y-doorH);if(top>cursor)block(sh.liftId+' shaft sealed wall',doorX,cursor,40,top-cursor,'#76818a',{shaftWall:true});cursor=y;note(lift.id+' '+lift.stops[lift.ys.indexOf(y)]+' 门',lift.id==='west'?930:1435,y-250,28);}
+  for(const y of stops){const top=Math.max(sh.y,y-doorH);if(top>cursor)block(sh.liftId+' shaft sealed wall',doorX,cursor,40,top-cursor,'#76818a',{shaftWall:true});cursor=y;note(lift.id+' '+lift.stops[lift.ys.indexOf(y)]+' 门',930,y-250,28);}
   if(cursor<sh.y+sh.h)block(sh.liftId+' shaft bottom seal',doorX,cursor,40,sh.y+sh.h-cursor,'#76818a',{shaftWall:true});
   block(sh.liftId+' shaft cap',sh.x-40,sh.y,sh.w+80,24,'#76818a',{shaftWall:true});
  }

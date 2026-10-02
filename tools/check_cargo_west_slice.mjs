@@ -37,7 +37,7 @@ if(d.westGreybox){
  assert(fallen.every(r=>r.rail===false),'The tower has no indoor railings');
  const west=d.lifts.find(l=>l.id==='west'),crown=d.lifts.find(l=>l.id==='crown');
  assert.deepEqual(west.stops,['G','5F']);assert.deepEqual(west.ys,[FLOORS.G,FLOORS['5F']]);
- assert.deepEqual(crown.stops,['5F','T']);assert.deepEqual(crown.ys,[FLOORS['5F'],FLOORS.T]);assert(crown.requiresG,'The faster crown lift still requires G power');
+ assert.deepEqual(crown.stops,['5F','T']);assert.deepEqual(crown.ys,[832,FLOORS.T],'Approved raised 5F crown landing');assert.equal(crown.x,580);assert.equal(crown.w,300);assert.equal(west.x+west.w,crown.x+crown.w,'The two lifts share their right facade');assert.deepEqual(g.transfer.route.map(p=>[p.x,p.y]),[[1360,1152],[1472,952],[1360,832],[960,832]],'Approved two single-jump exchange route');assert.deepEqual(g.transfer.route.filter(p=>p.jump).map(p=>p.rise),[200,120]);assert(!d.solids.some(r=>r.bypass),'The superseded 1280 bypass is absent');assert(d.solids.some(r=>r.name==='West crown 5F raised landing'&&r.x===880&&r.y===832&&r.w===520&&r.h===48));assert(crown.requiresG,'The faster crown lift still requires G power');
  assert(d.liftShafts?.length>=2,'Both west elevators have explicit sealed shaft data');
  const clearDrop=g.drop;assert(clearDrop.w>=34+64,'The fall channel has margin around the real player body');
  for(const r of g.plates)assert(Math.max(r.x1,r.x2)<=clearDrop.x||Math.min(r.x1,r.x2)>=clearDrop.x+clearDrop.w,'Fallen plates leave the fall channel clear');

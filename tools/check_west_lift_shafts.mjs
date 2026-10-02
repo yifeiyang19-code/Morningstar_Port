@@ -50,6 +50,18 @@ for(const shaft of shafts){
 }
 {
  assert.equal(layout.liftShafts.length,2);
+ const west=layout.lifts.find(l=>l.id==='west'),crown=layout.lifts.find(l=>l.id==='crown'),ws=shafts.find(s=>s.liftId==='west'),cs=shafts.find(s=>s.liftId==='crown');
+ assert.deepEqual([west.x,west.w,...west.ys,west.callX],[400,480,6272,1152,960],'Approved lower lift envelope');
+ assert.deepEqual([crown.x,crown.w,...crown.ys,crown.callX],[580,300,832,128,960],'The stacked crown low stop is 832, not the 1152 storey line');
+ assert.equal(west.x+west.w,crown.x+crown.w,'The stacked front facades share x880');assert.equal(ws.y,832);assert.equal(cs.y,0);assert.equal(cs.h,856);assert.equal(Math.min(ws.y+ws.h,cs.y+cs.h)-Math.max(ws.y,cs.y),24,'Only the 24-height divider overlaps');
+ assert(layout.solids.some(r=>r.name==='west shaft cap'&&r.x===360&&r.y===832&&r.w===560&&r.h===24),'Real solid divider caps the lower shaft');
+ assert(layout.solids.some(r=>r.name==='crown shaft bottom seal'&&r.x===880&&r.y===832&&r.w===40&&r.h===24),'The shared side seam has a real bottom seal');
+ for(const openWest of [false,true])for(const openCrown of [false,true]){
+  const model=(l,open)=>({...l,y:l.id==='west'?Math.min(...l.ys):Math.max(...l.ys),phase:open?'open':'idle',door:open?1:0,passenger:false,moving:false,view:{g:native[l.w]}});
+  const blocked=[...blockedShaftRects(ws,model(west,openWest)),...blockedShaftRects(cs,model(crown,openCrown))];
+  for(let x=590;x<880;x+=12)assert(point(blocked,x,844),'The adjacent divider stays forbidden even with both formal doors open');
+ }
+
  assert.deepEqual(layout.lifts.find(l=>l.id==='west').stops,['G','5F']);
  for(const shaft of layout.liftShafts)assert(layout.lifts.some(l=>l.id===shaft.liftId),'Every shaft resolves to its live lift');
 }

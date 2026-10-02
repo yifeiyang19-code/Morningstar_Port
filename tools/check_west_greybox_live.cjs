@@ -14,7 +14,7 @@ function playwright(){try{return require('playwright');}catch{const p=path.join(
 const read=()=>page.evaluate(()=>window.__westAudit.read());
 const wait=(f,arg,timeout=15000)=>page.waitForFunction(f,arg,{timeout,polling:'raf'});
 async function frames(n=2){const frame=(await read()).frame;await wait(n=>window.__westAudit.read().frame>=n,frame+n);}
-async function keyDown(key){if(/^(atrium|plates)-/.test(current)&&['a','d'].includes(key))await wait(key=>{const s=window.__westAudit.scene(),d=s.playerController.directionalDash;return !d.isDashing&&s.time.now-d.lastTap[key.toUpperCase()]>d.config.dashDoubleTapWindow+25;},key);report.inputs.push({step:current,kind:'keydown',key,state:await read()});await page.keyboard.down(key);}
+async function keyDown(key){if(/^(atrium|plates|transfer|journey)-/.test(current)&&['a','d'].includes(key))await wait(key=>{const s=window.__westAudit.scene(),d=s.playerController.directionalDash;return !d.isDashing&&s.time.now-d.lastTap[key.toUpperCase()]>d.config.dashDoubleTapWindow+25;},key);report.inputs.push({step:current,kind:'keydown',key,state:await read()});await page.keyboard.down(key);}
 async function keyUp(key){await page.keyboard.up(key);report.inputs.push({step:current,kind:'keyup',key,state:await read()});}
 async function tap(key){await keyDown(key);await frames(3);await keyUp(key);await frames(2);}
 async function screenshot(name){await page.screenshot({path:path.join(out,name+'.png')});}
@@ -95,10 +95,10 @@ async function closedTest(id,feet,expectDash=true){
   const samples=await proof();assert(samples.samples.every(p=>!p.guardOverlap),'No captured physics step enters forbidden shaft');if(expectDash)assert(samples.samples.some(p=>p.dash),'A genuine Dash starts from the farther local approach');else{assert(samples.samples.every(p=>!p.dash),'Narrow 5F approach rejects Dash before movement');const q=await page.evaluate(()=>{const s=window.__westAudit.scene(),d=s.playerController.directionalDash,p=d.findSafeDashTarget(-1,0,d.getDashDistance('horizontal'));return {distance:Math.hypot(p.x-s.player.x,p.y-s.player.y),minimum:d.config.dashMinimumMoveDistance};});assert(q.distance<q.minimum,'Narrow doorway rejection agrees with the production safe target and minimum distance');}
  });
 }
-async function carCycle(id,from,to,exitX){
+async function carCycle(id,from,to,exitX,prefix=id){
  const get=()=>read().then(s=>s.lifts.find(l=>l.id===id));
- await step(id+'-open-board-'+from,async()=>{await tap('e');await wait(({id,from})=>{const l=window.__westAudit.read().lifts.find(l=>l.id===id);return l.y===from&&l.door===1&&['open','unloading'].includes(l.phase);},{id,from},15000);const l=await get();await walkToX(l.x+l.w/2);const s=await read();assert.equal(s.guardOverlap,false);assert(s.choice,'Real A/D boarding reaches the direction-choice pocket');});
- await step(id+'-travel-'+from+'-'+to,async()=>{
+ await step(prefix+'-open-board-'+from,async()=>{await tap('e');await wait(({id,from})=>{const l=window.__westAudit.read().lifts.find(l=>l.id===id);return l.y===from&&l.door===1&&['open','unloading'].includes(l.phase);},{id,from},15000);const l=await get();await walkToX(l.x+l.w/2);const s=await read();assert.equal(s.guardOverlap,false);assert(s.choice,'Real A/D boarding reaches the direction-choice pocket');});
+ await step(prefix+'-travel-'+from+'-'+to,async()=>{
   await tap(to<from?'w':'s');
   await wait(id=>window.__westAudit.read().lifts.find(l=>l.id===id).passenger,id);
   await wait(({id,to})=>{const s=window.__westAudit.read(),l=s.lifts.find(l=>l.id===id);return l.y===to&&l.door===1&&!l.passenger&&['open','unloading'].includes(l.phase);},{id,to},15000);
@@ -107,13 +107,13 @@ async function carCycle(id,from,to,exitX){
   assert(moving.some(s=>s.lifts.find(l=>l.id===id).door===0),'Doors close fully before normal travel');
   assert.equal((await read()).guardOverlap,false);
  });
- await step(id+'-exit-close-'+to,async()=>{await walkToX(exitX);await wait(id=>{const l=window.__westAudit.read().lifts.find(l=>l.id===id);return l.phase==='idle'&&l.door===0;},id);await frames(30);const l=await get();assert.equal(l.door,0,'Exited car remains closed without a new bell');});
+ await step(prefix+'-exit-close-'+to,async()=>{await walkToX(exitX);await wait(id=>{const l=window.__westAudit.read().lifts.find(l=>l.id===id);return l.phase==='idle'&&l.door===0;},id);await frames(30);const l=await get();assert.equal(l.door,0,'Exited car remains closed without a new bell');});
 }
 async function shafts(){
  if(!(await read()).g)await step('G-power-real-input',async()=>{const s=await read();assert(Math.abs(s.x-2210)<20&&Math.abs(s.y-6272)<10,'G power starts at normal returned spawn');await tap('e');assert((await read()).g);});
  const data=(await read()).lifts,west=data.find(l=>l.id==='west'),crown=data.find(l=>l.id==='crown');const westLow=Math.max(...west.ys),westHigh=Math.min(...west.ys),crownLow=Math.max(...crown.ys),crownHigh=Math.min(...crown.ys);
  await fixture('west-G-start',west.callX+220,westLow);await closedTest('west',westLow);await walkToX(west.callX);await carCycle('west',westLow,westHigh,west.callX);await carCycle('west',westHigh,westLow,west.callX);
- await fixture('west-5F-start',west.callX,westHigh);await closedTest('west',westHigh,false);
+ await fixture('west-5F-start',west.callX+220,westHigh);await closedTest('west',westHigh);
  await fixture('crown-5F-start',crown.callX+220,crownLow);await closedTest('crown',crownLow);await walkToX(crown.callX);assert((await read()).g,'G power is still active for crown fixture');await carCycle('crown',crownLow,crownHigh,crown.callX);await carCycle('crown',crownHigh,crownLow,crown.callX);
  await fixture('crown-T-start',crown.callX+220,crownHigh);await closedTest('crown',crownHigh);
 }
@@ -122,15 +122,40 @@ async function jumpTo(x,feet){
  await walkToX(x);await wait(({x,feet})=>{const s=window.__westAudit.read();return Math.abs(s.x-x)<18&&Math.abs(s.y-feet)<9&&s.grounded;},{x,feet},5000);
  const p=await proof();assert(p.samples.some(s=>s.jumps===1&&s.vy<0),'A real single jump launches');assert(p.samples.every(s=>s.jumps<=1),'Bypass needs no double jump');assert(p.samples.every(s=>!s.dash&&!s.blink),'Bypass uses only A/D and Space');assert.equal((await read()).fixturePlacements,start.fixturePlacements,'No fixture placement during the bypass');
 }
-async function bypass(){
+async function resetNormal(){
  await releaseMovement();await tap('r');await wait(()=>{const r=window.__westAudit.read();return r.ready&&Math.abs(r.x-2210)<5&&Math.abs(r.y-6272)<5&&!r.g;},null,60000);await frames(5);
- const west=(await read()).lifts.find(l=>l.id==='west');await fixture('west-5F-no-G-bypass-local-start',west.callX,Math.min(...west.ys));const start=await read();
- await step('west-5F-bypass-down-right',async()=>{await walkToX(2050);await wait(()=>{const s=window.__westAudit.read();return Math.abs(s.y-1280)<9&&s.grounded;});assert(!(await read()).g);});
- await step('west-5F-bypass-up-atrium',async()=>{await jumpTo(1952,1152);assert(!(await read()).g);});
- await step('west-5F-bypass-return-lower',async()=>{await walkToX(2050);await wait(()=>{const s=window.__westAudit.read();return Math.abs(s.y-1280)<9&&s.grounded;});await walkToX(1010);await wait(()=>{const s=window.__westAudit.read();return Math.abs(s.y-1280)<9&&s.grounded;});assert(!(await read()).g);});
- await step('west-5F-bypass-return-lift',async()=>{await jumpTo(west.callX,1152);assert(!(await read()).g);});
- const steps=report.steps.filter(p=>p.name.startsWith('west-5F-bypass-'));assert(steps.every(p=>p.samples.samples.every(s=>!s.dash&&!s.blink&&!s.guardOverlap&&!s.g)));assert.equal((await read()).fixturePlacements,start.fixturePlacements);
- report.bypass={status:'PASS',scope:'Explicit west 5F local starting fixture; A/D and one Space per 128-height ascent, G power off, no elevator or Blink/Dash.',start,finish:await read(),seconds:((await read()).clock-start.clock)/1000};
+}
+async function jumpAcrossTo(x,feet){
+ const start=await read();assert(start.grounded,'Single transfer jump begins on a real supported surface');const direction=x>start.x?'d':'a';
+ await keyDown(direction);try{await tap('Space');await wait(x=>Math.abs(window.__westAudit.read().x-x)<18,x,6000);}finally{await keyUp(direction);}
+ await wait(({x,feet})=>{const r=window.__westAudit.read();return Math.abs(r.x-x)<18&&Math.abs(r.y-feet)<9&&r.grounded;},{x,feet},6000);
+ const p=await proof();assert(p.samples.some(r=>r.jumps===1&&r.vy<0),'A real transfer single jump launches');assert(p.samples.every(r=>r.jumps<=1),'The approved 200/120 rises use only single jumps');assert(p.samples.every(r=>!r.dash&&!r.blink&&!r.guardOverlap),'Transfer never uses Dash/Blink or enters a shaft');assert.equal((await read()).fixturePlacements,start.fixturePlacements,'No placement during a transfer jump');
+}
+async function transferUp(prefix){
+ const start=await read();
+ await step(prefix+'-lower-to-step21',async()=>{await walkToX(1360);await wait(()=>Math.abs(window.__westAudit.read().y-1152)<9&&window.__westAudit.read().grounded);await jumpAcrossTo(1472,952);});
+ await step(prefix+'-step21-to-raised-crown',async()=>{await jumpAcrossTo(1360,832);await walkToX(960);const r=await read();assert(Math.abs(r.y-832)<9&&r.grounded,'Raised crown landing is reached with real inputs');});
+ assert.equal((await read()).fixturePlacements,start.fixturePlacements);
+}
+async function transferDown(prefix){
+ const start=await read();
+ await step(prefix+'-raised-crown-to-step21',async()=>{await walkToX(1360);await walkToX(1472);await wait(()=>{const r=window.__westAudit.read();return Math.abs(r.y-952)<9&&r.grounded;});});
+ await step(prefix+'-step21-to-lower-west',async()=>{await walkToX(1360);await wait(()=>{const r=window.__westAudit.read();return Math.abs(r.y-1152)<9&&r.grounded;});await walkToX(960);assert(Math.abs((await read()).y-1152)<9);});
+ const steps=report.steps.filter(p=>p.name.startsWith(prefix));assert(steps.every(p=>p.samples.samples.every(r=>!r.dash&&!r.blink&&!r.guardOverlap)));assert.equal((await read()).fixturePlacements,start.fixturePlacements);
+}
+async function transferNoPower(){
+ await resetNormal();await fixture('stacked-5F-no-G-transfer-local-start',960,1152);const start=await read();assert(!start.g);await transferUp('transfer-no-G-up');await transferDown('transfer-no-G-down');
+ const steps=report.steps.filter(p=>p.name.startsWith('transfer-no-G-'));assert(steps.every(p=>p.samples.samples.every(r=>!r.dash&&!r.blink&&!r.guardOverlap&&!r.g)));assert.equal((await read()).fixturePlacements,start.fixturePlacements);
+ report.transfer={status:'PASS',scope:'One explicit local starting fixture; approved single-jump 200/120 transfer up and walking drops down, G power off.',start,finish:await read(),seconds:((await read()).clock-start.clock)/1000};
+}
+async function liftJourney(){
+ await resetNormal();const start=await read();
+ await step('journey-G-power-and-approach',async()=>{await tap('e');assert((await read()).g);await walkToX(960);assert(Math.abs((await read()).y-6272)<9);});
+ await carCycle('west',6272,1152,960,'journey-west-up');await transferUp('journey-transfer-up');
+ await carCycle('crown',832,128,960,'journey-crown-up');await carCycle('crown',128,832,960,'journey-crown-down');await transferDown('journey-transfer-down');await carCycle('west',1152,6272,960,'journey-west-down');
+ const finish=await read();assert.equal(finish.fixturePlacements,start.fixturePlacements,'The complete G-to-T lift journey has zero mid-journey fixtures');assert(Math.abs(finish.y-6272)<9&&finish.grounded);
+ const steps=report.steps.filter(p=>p.name.startsWith('journey-'));assert(steps.every(p=>p.samples.samples.every(r=>!r.dash&&!r.blink&&(!r.guardOverlap||r.passenger))));
+ report.liftJourney={status:'PASS',scope:'Normal G spawn, real E/A/D/Space/W/S; G-west5F-raised5F-T-raised5F-west5F-G with no fixture placement.',start,finish,fixturePlacements:finish.fixturePlacements-start.fixturePlacements,seconds:(finish.clock-start.clock)/1000};
 }
 async function a2(){
  await fixture('A2-west-2F-local-start',2400,4224);
@@ -146,6 +171,15 @@ async function capture(){
   const files=await page.locator('[data-capture-file]').evaluateAll(links=>links.map(a=>({name:a.dataset.captureFile,data:a.dataset.localArtifact,metadata:a.dataset.capture?JSON.parse(a.dataset.capture):null})));
   assert(files.some(f=>f.name==='WestTower-greybox-live-2104x3072.png'));
   for(const f of files){assert(f.data?.startsWith('data:'));fs.writeFileSync(path.join(out,f.name),Buffer.from(f.data.split(',')[1],'base64'));if(f.metadata){assert.equal(f.metadata.generated,false);assert.equal(f.metadata.source,'Phaser renderer.snapshotArea');report.capture=f.metadata;}}
+ });
+}
+async function transferCapture(){
+ await resetNormal();await fixture('stacked-transfer-photo-only-player-scale',960,1152);report.transferPhotoFixture={x:960,feet:1152,reason:'Screenshot-only player scale reference; never counted as traversal.'};
+ await step('stacked-transfer-live-capture',async()=>{
+  await page.evaluate(async()=>{const s=window.__westAudit.scene(),capture=(await import('/src/Systems/full-port/FullPortCapture.js')).default,{COMBAT_ZOOM}=await import('/src/Systems/CombatView.js');await capture(s,{bounds:[96,-12,4000,2250],zoom:COMBAT_ZOOM,filename:'West-stacked-lift-transfer-live-1920x1080.png'});});
+  const files=await page.locator('[data-capture-file]').evaluateAll(links=>links.map(a=>({name:a.dataset.captureFile,data:a.dataset.localArtifact,metadata:a.dataset.capture?JSON.parse(a.dataset.capture):null})));
+  assert(files.some(f=>f.name==='West-stacked-lift-transfer-live-1920x1080.png'));
+  for(const f of files){assert(f.data?.startsWith('data:'));const bytes=Buffer.from(f.data.split(',')[1],'base64');fs.writeFileSync(path.join(out,f.name),bytes);if(f.metadata){assert.equal(f.metadata.generated,false);assert.equal(f.metadata.source,'Phaser renderer.snapshotArea');assert.equal(f.metadata.uiHidden,true);assert.deepEqual(f.metadata.bounds,[96,-12,4000,2250]);assert.equal(f.metadata.width,1920);assert.equal(f.metadata.height,1080);assert.equal(bytes.readUInt32BE(16),1920);assert.equal(bytes.readUInt32BE(20),1080);report.transferCapture=f.metadata;}}
  });
 }
 (async()=>{
@@ -180,11 +214,12 @@ window.__westAudit={
   });
   await page.goto(`http://127.0.0.1:${server.address().port}/?scene=rework&map=full&area=west&combatLog=1`);await wait(()=>window.__westAudit?.read().ready,null,60000);await frames(5);
   await page.addStyleTag({content:'aside{pointer-events:none !important}'});report.debugPanelPointerEvents='disabled for real canvas mouse targeting; keyboard mechanisms remain unchanged';const boot=await read();assert(boot.westGreybox);assert.deepEqual(boot.canvas,[1920,1080]);assert.equal(boot.zoom,.48);assert(Math.abs(boot.x-2210)<5);report.boot=boot;
-  if(!process.argv.includes('--shafts-only')&&!process.argv.includes('--capture-only')&&!process.argv.includes('--a2-only')&&!process.argv.includes('--bypass-only'))for(const mode of ['atrium','plates'])await runRoute(mode);
-  if(!process.argv.includes('--routes-only')&&!process.argv.includes('--capture-only')&&!process.argv.includes('--a2-only')&&!process.argv.includes('--bypass-only'))await shafts();
-  if(!process.argv.includes('--capture-only')&&!process.argv.includes('--routes-only')&&!process.argv.includes('--a2-only'))await bypass();
-  if(!process.argv.includes('--capture-only')&&!process.argv.includes('--routes-only')&&!process.argv.includes('--shafts-only')&&!process.argv.includes('--bypass-only'))await a2();
-  await capture();assert.deepEqual(report.errors,[]);
+  if(!process.argv.includes('--shafts-only')&&!process.argv.includes('--capture-only')&&!process.argv.includes('--a2-only')&&!process.argv.includes('--transfer-only'))for(const mode of ['atrium','plates'])await runRoute(mode);
+  if(!process.argv.includes('--routes-only')&&!process.argv.includes('--capture-only')&&!process.argv.includes('--a2-only')&&!process.argv.includes('--transfer-only'))await shafts();
+  if(!process.argv.includes('--capture-only')&&!process.argv.includes('--routes-only')&&!process.argv.includes('--a2-only'))await transferNoPower();
+  if(!process.argv.includes('--capture-only')&&!process.argv.includes('--routes-only')&&!process.argv.includes('--shafts-only')&&!process.argv.includes('--transfer-only'))await a2();
+  if(!process.argv.includes('--capture-only')&&!process.argv.includes('--routes-only')&&!process.argv.includes('--a2-only')&&!process.argv.includes('--transfer-only'))await liftJourney();
+  await capture();await transferCapture();assert.deepEqual(report.errors,[]);
   report.status='PASS_AVAILABLE';report.pending=['Vent uplift / third timing: skill core implementation required.'];console.log('PASS available west greybox checks; vent UNAVAILABLE');
  }catch(error){
   report.status='FAIL';report.failedStep=current;report.failure=error.stack||String(error);process.exitCode=1;console.error('FAIL '+current+': '+error.message);
