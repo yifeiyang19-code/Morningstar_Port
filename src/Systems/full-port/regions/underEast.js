@@ -78,11 +78,11 @@ export function buildUnderEast(ctx){
   contentBounds:{x:30220,y:7036,w:664,h:166},mapWorldBounds:{x:0,y:0,w:d.width,h:d.height},
   mapAspect:4,collision:false,presentationOwner:'boss-core',integrationPending:true};
  const screens={bounds:{x:29540,y:6876,w:2264,h:932},panels,frame,mainScreen,
-  collision:false,compositionGreybox:true,monitoringEquipment:true,abandoned:true,
+  collision:false,compositionGreybox:false,monitoringEquipment:true,abandoned:true,
   record:{screenId:panels[1].id,gate:4,status:'LOCK CONFIRMED',heatSignals:2,frozen:true},
   cutCableEnds:[{id:'A',x:31288,y:7312},{id:'B',x:31748,y:7240},{id:'C',x:31160,y:7544}],
   fragments:[{x:31264,y:7804,w:34,h:4},{x:31520,y:7800,w:24,h:8},{x:31560,y:7804,w:18,h:4}],
-  animationPlan:{implemented:false,clock:'world',working:'slow-scan-and-flicker',
+  animationPlan:{implemented:true,clock:'world',working:'slow-scan-and-flicker',
    snow:{unsynchronized:true,verticalRoll:true,normalFeedMs:500},
    light:{method:'texture-overlay',working:'cyan',snow:'flickering-grey'},
    sparks:{source:'cut-cable-ends',randomIntervalMs:[4000,15000],gravity:true,groundBounces:1,damage:false}},
@@ -95,7 +95,7 @@ export function buildUnderEast(ctx){
  regionProposal.pending=!sameCoordinates(actualRegion?.bounds,regionProposal.bounds)||!sameCoordinates(actualRegion?.entry,regionProposal.entry);
  // Positions only: boss-core owns console rules, batteries, pulses and learning.
  d.underEastControlRoom={
-  graybox:true,bounds:{x:left,y:ceilingY,w:right-left,h:floorY+80-ceilingY},interior,
+  graybox:false,bounds:{x:left,y:ceilingY,w:right-left,h:floorY+80-ceilingY},interior,
   floor,ceiling:{y:ceilingY,bottom:ceilingBottom,thickness:64,segments:ceilings},clearHeight:interior.h,
   sideWalls,roofBacking,floorBacking,exteriorSeal,console,screens,sceneryDoor,equipment,
   bossSpace:{bounds:{...interior},frameHeight:400,minimumBodyClearance:400,cover:false},
