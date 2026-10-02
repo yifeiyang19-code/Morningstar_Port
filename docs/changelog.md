@@ -13,6 +13,13 @@
 - 日常坡道专项49条/294双向模拟PASS；26目标扩宽-only、CABIN/地下封板不变、图形与碰撞对应、船内无箱以及局部刷新边界专项PASS。实机图及输入记录仅留当前任务本地目录，图为1920×1080、COMBAT_ZOOM尺度，非生成图。
 - 修正核对输入后，修复态C3错层甲板10点与C1上下断梯8点往返均PASS；初始/加固后同取景截图为任务本地 `dock-fractured-current-live.png` / `dock-fractured-repaired-current-live.png`。修复绘制26次身份连续记录 `dock-fractured-repair-state.json`、实际贴墙A输入状态 `dock-wall-held-A-state.txt` 同目录保存。首遍短缝漏跳FAIL记录保留，未用定位、速度覆盖或改平地形替代路线。
 - 合并前正式 `node tools/acceptance.cjs` 退出0，41项/32段真实键盘路线PASS、浏览器错误0；证据 `artifacts/acceptance/2026-10-02T02-23-30-503Z/result.json`，169份源码SHA256与最终源码一致。8007改为本地无缓存预览，避免刷新时仍显示旧码头脚本；运行时只改dock两个文件，共享模块与断言保持。
+### map-east：总控室陈设减法与漏电监视墙（已实现待验收）
+
+- 按用户最新陈设要求删除通信柜、记录服务器、备用电池柜、信号机架、检修面板与装饰加固门，只保留总控台和八屏监视墙。总控台仍使用underEast-console锚点(30480,7808)，本轮推荐灰盒宽280/高48，低于玩家70体高，台体无碰撞；室内结构、400/325 Boss尺度、最右B2梯/井左按钮及全部共享接口原样保持。
+- 八屏雪花四帧使用内置imagegen参考本地灰盒生成，离线降到180×108原生网格并量化六色；青白漏电复用现有Scavenger八帧表面电流原图，七色并入underEast色板。运行均为精确25/12，不拉伸；雪花90世界ms换帧，电弧每屏5600世界ms周期/640ms一轮，错相播放。这里只实现视觉，没有新增伤害或E/远控玩法；其逻辑仍归boss-core。
+- 实机15步/浏览器错误0：A/D到左按钮E呼梯、D进舱S下B2、A到总控台与西墙、D到东边界、实际Q不能进入墙外空带、E/D/W回G后再下行。Boss从明确标注的起始夹具实际追踪进入并命中暴露玩家；碰撞体216.6667×325可攻击。动画实帧观察到全部四种雪花和六种电弧帧，M冻结/恢复、Phaser导出9帧一致、R重试16个新sprites且旧sprites/listener销毁通过。
+- node tools/check_east_lift_interface.mjs PASS；同步main c0f9a39后最终acceptance.cjs退出0，41项/32段路线PASS、浏览器错误0、169份源码SHA256与工作树一致；证据artifacts/acceptance/2026-10-02T02-16-19-728Z/result.json。1920×1080/.48实机PNG与Rec.709灰度图及输入记录仅本地artifacts/map-east/control-room/monitoring/，不提交。整室仍是灰盒，截图/动画待用户验收，之后才做同机位整室概念；台面/屏幕外壳最终美术、总控台远控及双时钟未完成。
+
 
 ### boss-core：右塔单次强化跳与满能耗散修正（已实现待验收）
 
