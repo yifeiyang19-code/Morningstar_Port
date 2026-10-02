@@ -1,0 +1,822 @@
+{
+  "schemaVersion": 1,
+  "packageId": "common.steam",
+  "kind": "common",
+  "status": "implemented-awaiting-review",
+  "sheets": [
+    {
+      "id": "steam-front",
+      "file": "steam-front.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 48,
+        "y": 12
+      },
+      "mirrorX": false,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/steam.png"
+    },
+    {
+      "id": "steam-body",
+      "file": "steam-body.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 48,
+        "y": 48
+      },
+      "mirrorX": false,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/steam.png"
+    },
+    {
+      "id": "steam-base",
+      "file": "steam-base.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 48,
+        "y": 84
+      },
+      "mirrorX": false,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/steam.png"
+    },
+    {
+      "id": "steam-core",
+      "file": "steam-core.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 48,
+        "y": 48
+      },
+      "mirrorX": false,
+      "alphaMode": "binary",
+      "blendMode": "add",
+      "layerRole": "core",
+      "stretch": "none",
+      "palette": "palettes/steam.png"
+    },
+    {
+      "id": "steam-smoke",
+      "file": "steam-smoke.png",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "columns": 6,
+      "rows": 1,
+      "frameCount": 6,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 24,
+        "y": 24
+      },
+      "mirrorX": false,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "smoke",
+      "stretch": "none",
+      "palette": null
+    },
+    {
+      "id": "steam-warning",
+      "file": "steam-warning.png",
+      "frameWidth": 24,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 1,
+      "frameCount": 4,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 12,
+        "y": 48
+      },
+      "mirrorX": false,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "warning",
+      "stretch": "none",
+      "palette": null
+    }
+  ],
+  "animations": [
+    {
+      "id": "steam-front",
+      "sheet": "steam-front",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "steam-body",
+      "sheet": "steam-body",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "steam-base",
+      "sheet": "steam-base",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "steam-core",
+      "sheet": "steam-core",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "steam-smoke",
+      "sheet": "steam-smoke",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        83.33333333333333,
+        83.33333333333333,
+        83.33333333333333,
+        83.33333333333333,
+        83.33333333333333,
+        83.33333333333333
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "steam-warning",
+      "sheet": "steam-warning",
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "durationsMs": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    }
+  ],
+  "frameData": {
+    "steam-front": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 31,
+          "y": 33,
+          "width": 29,
+          "height": 59
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 27,
+          "y": 28,
+          "width": 39,
+          "height": 64
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 16,
+          "y": 21,
+          "width": 55,
+          "height": 71
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 18,
+          "y": 14,
+          "width": 62,
+          "height": 78
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 17,
+          "y": 15,
+          "width": 58,
+          "height": 78
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 16,
+          "y": 13,
+          "width": 62,
+          "height": 80
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 19,
+          "y": 18,
+          "width": 58,
+          "height": 75
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 19,
+          "y": 20,
+          "width": 57,
+          "height": 73
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "steam-body": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 27,
+          "y": 0,
+          "width": 39,
+          "height": 96
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 25,
+          "y": 0,
+          "width": 45,
+          "height": 96
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 26,
+          "y": 0,
+          "width": 44,
+          "height": 96
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 24,
+          "y": 0,
+          "width": 50,
+          "height": 96
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 27,
+          "y": 0,
+          "width": 43,
+          "height": 96
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 22,
+          "y": 0,
+          "width": 51,
+          "height": 96
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 21,
+          "y": 0,
+          "width": 49,
+          "height": 96
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 26,
+          "y": 0,
+          "width": 45,
+          "height": 96
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "steam-base": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 30,
+          "y": 39,
+          "width": 34,
+          "height": 43
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 21,
+          "y": 29,
+          "width": 58,
+          "height": 53
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 15,
+          "y": 19,
+          "width": 68,
+          "height": 63
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 13,
+          "y": 6,
+          "width": 74,
+          "height": 76
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 8,
+          "y": 7,
+          "width": 79,
+          "height": 76
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 13,
+          "y": 3,
+          "width": 71,
+          "height": 80
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 15,
+          "y": 4,
+          "width": 67,
+          "height": 79
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 18,
+          "y": 12,
+          "width": 65,
+          "height": 71
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "steam-core": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 30,
+          "y": 0,
+          "width": 34,
+          "height": 96
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 27,
+          "y": 0,
+          "width": 41,
+          "height": 96
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 29,
+          "y": 0,
+          "width": 37,
+          "height": 96
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 29,
+          "y": 0,
+          "width": 43,
+          "height": 96
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 34,
+          "y": 0,
+          "width": 33,
+          "height": 96
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 25,
+          "y": 0,
+          "width": 44,
+          "height": 96
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 24,
+          "y": 0,
+          "width": 41,
+          "height": 96
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 29,
+          "y": 0,
+          "width": 38,
+          "height": 96
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "steam-smoke": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 6,
+          "y": 1,
+          "width": 27,
+          "height": 44
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 7,
+          "y": 1,
+          "width": 23,
+          "height": 43
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 9,
+          "y": 0,
+          "width": 20,
+          "height": 46
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 13,
+          "y": 2,
+          "width": 13,
+          "height": 44
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 11,
+          "y": 1,
+          "width": 15,
+          "height": 47
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 7,
+          "y": 0,
+          "width": 23,
+          "height": 47
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "steam-warning": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 7,
+          "y": 0,
+          "width": 10,
+          "height": 96
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 7,
+          "y": 0,
+          "width": 10,
+          "height": 96
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 7,
+          "y": 0,
+          "width": 10,
+          "height": 96
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 7,
+          "y": 0,
+          "width": 10,
+          "height": 96
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ]
+  },
+  "audio": [],
+  "sources": [
+    {
+      "files": [
+        "steam-front.png",
+        "steam-body.png",
+        "steam-base.png",
+        "steam-core.png"
+      ],
+      "classification": "new",
+      "origin": "source/steam-source.png",
+      "license": "AI output using existing project/owned CraftPix references",
+      "reference": "assets/images/rework/full-port/steam-smoke.png (byte-identical owned CraftPix Basement Smoke)",
+      "tool": "built-in imagegen reference editing",
+      "changes": "24 equal source cells; category-shared crop/nearest downsample/registration; locked seven-color palette; alpha 0/64/128/192/255; body seams copied from original center rows; white center pixels extracted into independent additive core"
+    },
+    {
+      "files": [
+        "steam-smoke.png"
+      ],
+      "classification": "direct",
+      "origin": "assets/images/rework/full-port/steam-smoke.png (byte-identical CraftPix Basement / 4 Animated objects/Smoke.png)",
+      "license": "owned CraftPix bundle; original License.txt points to https://craftpix.net/file-licenses/",
+      "changes": "Byte-identical copy, six 48x48 authored frames; purchased source"
+    },
+    {
+      "files": [
+        "steam-warning.png"
+      ],
+      "classification": "modified",
+      "origin": "assets/vfx/common/targeting/beam.png",
+      "license": "existing project reference and generated derivative; targeting manifest",
+      "changes": "Approved orange-red warning; each 24x240 frame center y72..168 cropped to24x96; no stretched pixels or recoloring"
+    }
+  ],
+  "approvals": []
+}
