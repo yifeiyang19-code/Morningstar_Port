@@ -230,7 +230,7 @@ A/D 移动｜仅空格 跳跃（可二段跳，W 不跳跃）｜W 向上输入�
 - [ ] **右塔悬浮平台充能**（已实现待验收）：高跳与弹速已通过，完整EMP/狂暴待实测。`docs/Right-tower-console-clock-plan.md`
 - [ ] **码头损毁与修复复验**（已实现待验收）：大断口、不可攀墙及施工闪烁已修，待实玩确认。`docs/changelog.md`
 - [ ] **总控室与双时钟**（已批准待实现）：方案通过，待远控/音效接入。`docs/Right-tower-console-clock-plan.md`
-- [ ] **监控墙美术**（已批准待实现）：灰盒已锁定，待概念与动态。[方案](docs/map-rework/east-greybox-plan.md)
+- [ ] **监控墙美术**（已批准待实现）：灰盒已锁定，镜头概念待确认，正式素材/动态未制作。[方案](docs/map-rework/east-greybox-plan.md)
 - [ ] **音频核心第一阶段**（已实现待验收）：混音/事件/音乐引擎已接，待环境素材与听感。`docs/audio/README.md`
 - [ ] **磁轨牵引v2**（已实现待验收）：全箱紫光/齐射后追踪已修，灰弧未复现，待体验。`docs/Boss-magnetic-integration.md`
 - [ ] **Boss 能源与玩家炮台**（已实现待验收）：完整生存流程通过，待视觉/平衡验收。`docs/acceptance.md`
