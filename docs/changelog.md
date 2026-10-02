@@ -11,7 +11,18 @@
 - 新接口专项check_east_lift_interface通过。8008正式场景真实键盘12项PASS/错误0：D到井左E呼梯→D进舱/S到B2→A到控制台/西墙→D到右边界→A回左按钮→实际Q拒绝外带→E/D进舱/W回G→A离舱→第二次下行到控制台。路线未传送玩家；Q世界目标32560/7773、实际落点32559.6674/7773.0001被拒绝，玩家位置不变。
 - Boss仅初始机位29200/7808为明确fixture，后续生产追击越过西墙，到30000/7808完全可见并可出招，实际Rush命中控制台前玩家250伤害，hp2000→1750；碰撞体216.6667×325，整帧400保持。未把Boss初始定位当玩家通行证据。
 - Phaser renderer导出1920×1080、zoom=.48、中心30480/7773的空室及Boss同镜头实机图，冻结物理/动画、隐藏UI；本地artifacts/map-east/control-room/right-edge-rework/含PNG、capture JSON和input-route。预览中止及鼠标坐标校准失败记录分别保留preview-stopped、wrong-pointer、pointer-grid文件；最终按画布整数像素对齐并先检查实际world aim，未删弱地图规则断言或改游戏来迁就测试。过程证据不提交，原素材不删除。
-- 同步接口9b7be33后的acceptance.cjs退出0、41项/32段路线PASS、错误0，166份源码哈希与受测文件一致，证据artifacts/acceptance/2026-10-02T01-07-54-514Z/（UTC）；随后发现main新增技能核心平台运动/充能与西地下蒸汽限制，需继续同步复测；本次仅灰盒返工，仍待用户确认，不进入概念或控制台机制制作。蒸汽喷口新位置、五台/六格循环和狂暴期退路仍归boss-core。
+- 同步接口9b7be33后的acceptance.cjs退出0、41项/32段路线PASS、错误0，166份源码哈希与受测文件一致，证据artifacts/acceptance/2026-10-02T01-07-54-514Z/（UTC）；随后发现main新增技能核心平台运动/充能与西地下蒸汽限制，需继续同步复测；本次仅灰盒返工，仍待用户确认，不进入概念或控制台机制制作。最新技能规则已删除东地下管网超压、仅西地下保留；五台基础充能已接入，上方扩建补足六格来源和狂暴期退路另验。
+### boss-core：右塔充能基础切片与西地下管网超压
+
+- 2026-10-01用户批准总控室/双时钟方案，并明确删除东地下管网超压、仅西地下可用。区域选择与21项规则检查同步，不新增东地下替代招式；旧素材保留。右塔不重复贡献凑六格，等上方平台扩建。
+- 新TowerChargeState / FullPortTowerCharge复用五台600×50灰盒和同一碰撞/导航位置，12秒选2台、4秒满能、每台一格、高跳首跳速度乘sqrt(1.5)、随脉冲台进度60→220/s、S下穿、载人、M冻结和R清理。FullPortGlobalEMP接三波传播、一次环境命中、4秒/狂暴2秒击晕、墙内完整机体移出、召唤物清除、炮台断电与控制台10秒断电接口；干扰只提供世界期限，专属特效待核心接入。所有推荐参数集中TOWER_TUNING；事件及双时钟待实现协议见Right-tower-console-clock-plan.md。
+- 新规则检查：充能10组、EMP10组PASS；既有管网21项、能源8项、伤害9项、追击10组PASS。六/八台夹具不替代自然六格实机或狂暴验收。
+- 初次五台实机使用area=east普通巡览入口作为明确起点，A/D、Space、S、M、R真实输入，无状态/位置/时钟/生命赋值。6步/7段路线PASS、错误0、169份源码哈希一致：普通跳高251.25→378.42（1.506倍），无输入两秒平台/玩家同移−228.56；一次贡献、再踩不加格和高跳保留通过。证据仅本地artifacts/acceptance/tower/2026-10-02T00-55-41-912Z/。原脚本短间隔D误触Dash的FAIL保留，改等待实际双击窗口，不改玩法。
+- 同步新地图前基础验收41项/32段真实键盘路线PASS、错误0，证据artifacts/acceptance/2026-10-02T00-56-27-105Z/。此时P1因旧梯位置暂静止；main随后完成右梯外移，合并后须重测五台动态，不以本组替代。
+- 最终合并main 9b7be33（最右梯/左按钮、总控室井口及东外侧封填）为b1b531b，两处规格/任务冲突按最新地图与技能规则合并。五台均自动启用完整横移，未改地图坐标。新版真实A/D对齐移动P1后Space登台，S/S逐层返回G、再登P1不重复加格；6步/7段路线PASS、错误0、169份源码哈希一致，载人同移−226.67。证据artifacts/acceptance/tower/2026-10-02T01-03-51-461Z/；原单S必到G的旧脚本假设FAIL保留。最终基础acceptance 41项/32路线PASS、错误0、169份哈希一致（artifacts/acceptance/2026-10-02T01-02-16-634Z/）。东梯接口专项PASS。
+- 西地下实机脚本移除已取消的东地下固定坐标，使用西B2真实退路及西B1现有箱(6470,6864)、374.4×176；8项PASS/错误0/169份源码哈希一致。A退避、D+两次Space越箱、可见绕流先到再20/跳DOT、累计300≤480、封锁互斥/M暂停及R清理通过；明确定位东总控室时Boss可见但inRegion/choose/start皆false。证据artifacts/acceptance/boss-overpressure/2026-10-02T01-06-05-223Z/。初始位置和专招冷却是隔离夹具，非全图走路或自由战斗证明；西区真实地形/箱子未注入。旧夹具位置、selector收招wasBusy及浮点600ms修正仅测试，FAIL保留。
+- 本轮代码文件：PlayerController、PlayerMovement、FullPortScene、FullPortArena、FullPortEncounter、FullPortOverpressure；新增TowerChargeState、FullPortTowerCharge、FullPortGlobalEMP，以及check_tower_charge、check_global_emp、acceptance_tower；更新管网检查及验收说明。截图/输入日志/trace仅留artifacts/，不提交。
+
 
 ### map-east：总控室结构变更（已实现待验收）
 

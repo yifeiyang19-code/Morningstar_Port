@@ -13,6 +13,7 @@ import CargoCraneC2Art from '../Systems/full-port/CargoCraneC2Art.js';
 import FullPortEncounter from '../Systems/full-port/FullPortEncounter.js';
 import FullPortPursuit from '../Systems/full-port/FullPortPursuit.js';
 import FullPortFacilities from '../Systems/full-port/FullPortFacilities.js';
+import FullPortTowerCharge from '../Systems/full-port/FullPortTowerCharge.js';
 import FullPortPlayerTurret from '../Systems/full-port/FullPortPlayerTurret.js';
 import captureFullPort from '../Systems/full-port/FullPortCapture.js';
 import RampTraversal from '../Systems/full-port/RampTraversal.js';
@@ -60,6 +61,7 @@ export default class FullPortScene extends Phaser.Scene {
    this.anchorPresentation=new AnchorPresentation(this,new AnchorSkillEffects(this));
    this.art=new FullPortArt(this,this.layout);this.player.setDepth(20);this.crateSprites=[];this.createCrates();this.facilities=new FullPortFacilities(this);
    this.ramps=new RampTraversal(this);
+   this.towerCharge=new FullPortTowerCharge(this);
    if(this.art.reviewGrey)for(const o of this.children.list)if(o.type==='Text'||o.texture?.key?.startsWith('port-part-')||o.texture?.key?.startsWith('lift-'))o.setVisible(false);
    this.hud=this.add.text(18,18,'',{fontFamily:'Microsoft YaHei,sans-serif',fontSize:'17px',color:'#d6e7ec',backgroundColor:'#0b2230e8',padding:{x:12,y:10}}).setScrollFactor(0).setDepth(8000);
    this.cameras.main.removeBounds().setZoom(COMBAT_ZOOM).startFollow(this.player.body.center,false,1,1);this.cameras.main.shake=()=>this.cameras.main;
@@ -135,12 +137,14 @@ export default class FullPortScene extends Phaser.Scene {
    // RampTraversal resolves ordinary A/D movement during the physics step.
  }
  update(time,delta){
-   if(!this.ready||this.overviewOpen||this.exporting)return;this.walkReview?.update();this.playerController.update(time,delta);this.encounter.update(delta);this.facilities?.update(delta);this.art.update(time);
+   if(!this.ready||this.overviewOpen||this.exporting)return;this.walkReview?.update();this.playerController.update(time,delta);this.encounter.update(delta);this.facilities?.update(delta);this.towerCharge.update();this.art.update(time);
    const p=this.player.body,region=REGIONS.find(r=>p.center.x>=r.bounds[0]&&p.center.x<=r.bounds[0]+r.bounds[2]&&p.center.y>=r.bounds[1]&&p.center.y<=r.bounds[1]+r.bounds[3]);
    this.hud.setText([`MORNINGSTAR PORT · ${region?.name||'港口'} · ${this.inspection?'巡览 / Boss 待机':'战斗'}`,`生命 ${Math.ceil(this.encounter.hp)}/${this.encounter.maxHp}`,'A/D 移动 · 空格二段跳 · 双击方向 Dash · Q 闪现','A/D 自然上下坡 · S 下穿 · E 互动 · F 格挡 · M 全图 · R 重试',this.encounter.clock<this.encounter.messageUntil?this.encounter.message:this.facilities?.prompt||'']);
-   this.panel.querySelector('output').textContent=`玩家 ${Math.round(p.center.x)}, ${Math.round(p.bottom)} · ${this.currentArea||region?.name||''} · 货箱 ${this.crateSprites.filter(b=>b.hp>0).length} · 风机 ${this.art.fans.length}\n${this.facilities?.status||'新版全图结构 / 设施接入中'}`;
+   const tower=this.towerCharge.snapshot();
+   this.panel.querySelector('output').textContent=`玩家 ${Math.round(p.center.x)}, ${Math.round(p.bottom)} · ${this.currentArea||region?.name||''} · 货箱 ${this.crateSprites.filter(b=>b.hp>0).length} · 风机 ${this.art.fans.length}\n${this.facilities?.status||'新版全图结构 / 设施接入中'}\n右塔 EMP ${tower.progress}/${tower.capacity} · 平台 ${Math.round(tower.speed)}/s · ${tower.platforms.map(q=>q.key+':'+({uncharged:'未充能',charging:'充能中',charged:'满能'}[q.phase])+(q.contributed?'✓':'')).join(' / ')}`;
    const m=this.screenLayout.mini,k=m.width/WORLD.width,v=centeredCombatView(p.center.x,p.center.y,this.scale.width,this.scale.height,this.cameras.main.zoom);
    const x=Math.max(0,v.x),y=Math.max(0,v.y),right=Math.min(WORLD.width,v.x+v.width),bottom=Math.min(WORLD.height,v.y+v.height);
    this.miniMarker.clear().lineStyle(1,0x99dadd).strokeRect(m.x+x*k,m.y+y*k,Math.max(0,right-x)*k,Math.max(0,bottom-y)*k).fillStyle(0xffffff).fillCircle(m.x+p.center.x*k,m.y+p.center.y*k,3);
+   for(const q of tower.platforms)this.miniMarker.fillStyle(q.phase==='charged'?0x57e6c8:q.phase==='charging'?0xa18ae8:0xa6bac4).fillRect(m.x+q.x*k,m.y+q.y*k,q.width*k,Math.max(1,q.height*k));
  }
 }

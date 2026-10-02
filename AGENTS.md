@@ -224,6 +224,8 @@ A/D 移动｜仅空格 跳跃（可二段跳，W 不跳跃）｜W 向上输入�
 ## 5. 当前任务
 > 每项一行；详细过程和证据见链接或 `docs/changelog.md`。用户已通过的项目移到 changelog。
 
+- [ ] **右塔悬浮平台充能**（已实现待验收）：五台切片已接，完整EMP等扩建。`docs/Right-tower-console-clock-plan.md`
+- [ ] **总控室与双时钟**（已批准待实现）：方案通过，待远控/音效接入。`docs/Right-tower-console-clock-plan.md`
 - [ ] **右塔电梯跨区接口**（已实现待验收）：最右井道与左按钮已接，待用户确认。`docs/map-rework/region-boundaries.md`
 - [ ] **东地下总控室灰盒**（已实现待验收）：最右梯、左按钮与设施已整合，待用户确认。`docs/map-rework/east-greybox-plan.md`
 - [ ] **音频核心第一阶段**（已实现待验收）：混音/事件/音乐引擎已接，待环境素材与听感。`docs/audio/README.md`

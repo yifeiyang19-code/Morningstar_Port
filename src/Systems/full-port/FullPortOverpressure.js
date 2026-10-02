@@ -17,7 +17,7 @@ export function overpressurePlacement(s){
 export default class FullPortOverpressure {
  constructor(owner){this.owner=owner;this.e=owner.e;this.s=owner.scene;this.action=null;this.cast=null;this.readyAt=20000;this.serial=0;if(this.s.anims&&!this.s.anims.exists('fullport_steam_anim'))this.s.anims.create({key:'fullport_steam_anim',frames:this.s.anims.generateFrameNumbers('fullport_steam',{start:0,end:5}),frameRate:10,repeat:-1});this.fx=this.s.add.graphics().setDepth(450);this.s.events.once('shutdown',()=>this.cancel('shutdown'));}
  occupied(){return !!this.cast;}
- inRegion(){const p=this.s.player.body;return REGIONS.filter(r=>r.id==='underWest'||r.id==='underEast').some(r=>{const[x,y,w,h]=r.bounds;return p.center.x>=x&&p.center.x<x+w&&p.bottom>=y&&p.bottom<=y+h;});}
+ inRegion(){const p=this.s.player.body;return REGIONS.filter(r=>r.id==='underWest').some(r=>{const[x,y,w,h]=r.bounds;return p.center.x>=x&&p.center.x<x+w&&p.bottom>=y&&p.bottom<=y+h;});}
  blocked(){const o=this.owner;return !!(o.skills?.fields?.length||o.skills?.action?.kind==='scavenger'||o.action?.kind==='gravity'||o.barrier?.action||o.barrier?.barrier||o.airspace?.occupied());}
  choose(){return !this.occupied()&&!this.blocked()&&this.e.clock>=this.readyAt&&this.inRegion()&&this.e.canBossAttack()&&!!overpressurePlacement(this.s);}
  start(){if(!this.choose())return false;const proof=overpressurePlacement(this.s),t=OVERPRESSURE_TUNING,now=this.e.clock,id=`overpressure-${++this.serial}`;
