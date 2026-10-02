@@ -53,12 +53,17 @@ export function buildUnderEast(ctx){
   bounds:{x:30340,y:floorY-48,w:280,h:48},collision:false};
  block('UnderEast control room console pedestal',console.bounds.x+32,console.bounds.y+16,216,32,'#8d967d',7,{controlRoomEquipment:true,anchorId:console.id});
  block('UnderEast control room console top',console.bounds.x,console.bounds.y,280,16,'#bbc6a7',7,{controlRoomEquipment:true,anchorId:console.id});
- const screens={bounds:{x:29600,y:6940,w:1600,h:500},panels:[],collision:false,monitoringEquipment:true,static:true,leak:true};
+ const screens={bounds:{x:29600,y:6940,w:1600,h:500},panels:[],collision:false,monitoringEquipment:true,static:true,leak:true,
+  abandoned:true,leakPresentation:'local-burst-sparks'};
+ const monitorStates=['broken','powered','tilted-cw','broken','tilted-ccw','broken','powered','tilted-cw'];
  block('UnderEast control room monitor wall',screens.bounds.x,screens.bounds.y,screens.bounds.w,screens.bounds.h,'#46565f',7,{controlRoomEquipment:true});
  for(let row=0;row<2;row++)for(let column=0;column<4;column++){
-  const panel={id:'underEast-screen-'+(row*4+column+1),x:29616+column*396,y:6956+row*242,w:380,h:226};
+  const index=row*4+column,state=monitorStates[index];
+  const panel={id:'underEast-screen-'+(index+1),x:29616+column*396,y:6956+row*242,w:380,h:226,state,
+   damage:{broken:state==='broken',mountLoose:state.startsWith('tilted-'),connected:state==='powered'}};
   screens.panels.push(panel);
-  block('UnderEast control room monitor placeholder',panel.x,panel.y,panel.w,panel.h,'#607986',7,{controlRoomEquipment:true,anchorId:panel.id});
+  block('UnderEast control room monitor placeholder',panel.x,panel.y,panel.w,panel.h,state==='powered'?'#607986':'#1b2c38',7,
+   {controlRoomEquipment:true,anchorId:panel.id,monitorState:state});
  }
  // Retain empty compatibility fields for consumers of the removed furniture.
  const sceneryDoor=null,equipment=[];
