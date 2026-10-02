@@ -1,0 +1,2 @@
+draft/lock-line-real.gif filter=lfs diff=lfs merge=lfs -text
+draft/lock-line-real-quarter-speed.gif filter=lfs diff=lfs merge=lfs -text
