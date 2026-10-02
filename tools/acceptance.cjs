@@ -69,15 +69,16 @@ window.__acceptance = {
  scene: () => acceptanceGame.scene.getScene('FullPortScene'),
  read() {
   const s=this.scene(), b=s?.player?.body, f=s?.facilities, e=s?.encounter;
-  return {ready:!!s?.ready,frame:acceptanceGame.loop.frame,clock:e?.clock,x:b?.center.x,y:b?.bottom,grounded:!!(b?.blocked.down||b?.touching.down),vy:b?.velocity.y,jumps:s?.jumpCount,westGreybox:!!s?.layout?.westGreybox,routeMinY:this.routeProbe?.minY,overview:s?.overviewOpen,paused:s?.physics?.world?.isPaused,inspection:s?.inspection,hp:e?.hp,parryStart:e?.parryStart,g:f?.gDone,gRemaining:f?.gRemaining,a:f?.aDone,b:f?.bDone,qte:f?.qte?{index:f.qte.index,cycle:f.qte.cycle,key:f.qte.sequence[f.qte.index]}:null,zoom:s?.cameras?.main?.zoom,canvas:[acceptanceGame.canvas.width,acceptanceGame.canvas.height],logs:e?.audit?.slice(-30)};
+  return {ready:!!s?.ready,frame:acceptanceGame.loop.frame,clock:e?.clock,physicsStep:this.physicsStep||0,x:b?.center.x,left:b?.left,right:b?.right,vx:b?.velocity.x,statuses:{burns:e?.statuses?.burns?.size||0,slows:e?.statuses?.slows?.size||0,movementMultiplier:e?.statuses?.movementMultiplier??1},y:b?.bottom,grounded:!!(b?.blocked.down||b?.touching.down),vy:b?.velocity.y,jumps:s?.jumpCount,westGreybox:!!s?.layout?.westGreybox,routeMinY:this.routeProbe?.minY,overview:s?.overviewOpen,paused:s?.physics?.world?.isPaused,inspection:s?.inspection,hp:e?.hp,parryStart:e?.parryStart,g:f?.gDone,gRemaining:f?.gRemaining,a:f?.aDone,b:f?.bDone,qte:f?.qte?{index:f.qte.index,cycle:f.qte.cycle,key:f.qte.sequence[f.qte.index]}:null,zoom:s?.cameras?.main?.zoom,canvas:[acceptanceGame.canvas.width,acceptanceGame.canvas.height],logs:e?.audit?.slice(-30)};
  },
  recordRoute(name) {
   this.routeProbe={name,samples:[],minY:this.scene().player.body.bottom};
   if(this.probeAttached)return;this.probeAttached=true;
   const s=this.scene();s.physics.world.on('worldstep',()=>{
+   this.physicsStep=(this.physicsStep||0)+1;
    if(!this.routeProbe)return;const b=s.player.body,m=s.playerController.movement,r=s.ramps;
    this.routeProbe.minY=Math.min(this.routeProbe.minY,b.bottom);
-   this.routeProbe.samples.push({clock:s.encounter.clock,x:b.center.x,y:b.bottom,vy:b.velocity.y,gravity:b.gravity.y,blocked:{...b.blocked},touching:{...b.touching},ramp:r.contact,previous:r.previous?{...r.previous}:null,excluded:[...r.excluded],jumpBurst:m.jumpBurst?{...m.jumpBurst}:null,dash:s.playerController.directionalDash.isDashing,blink:s.playerController.blinkAbility.isBlinking,jumps:s.jumpCount,keys:{A:s.keyA.isDown,D:s.keyD.isDown,S:s.keyS.isDown,Space:s.cursors.space.isDown}});
+   this.routeProbe.samples.push({clock:s.encounter.clock,physicsStep:this.physicsStep,vx:b.velocity.x,left:b.left,right:b.right,x:b.center.x,y:b.bottom,vy:b.velocity.y,gravity:b.gravity.y,blocked:{...b.blocked},touching:{...b.touching},ramp:r.contact,previous:r.previous?{...r.previous}:null,excluded:[...r.excluded],jumpBurst:m.jumpBurst?{...m.jumpBurst}:null,dash:s.playerController.directionalDash.isDashing,blink:s.playerController.blinkAbility.isBlinking,jumps:s.jumpCount,keys:{A:s.keyA.isDown,D:s.keyD.isDown,S:s.keyS.isDown,Space:s.cursors.space.isDown}});
    if(this.routeProbe.samples.length>1800)this.routeProbe.samples.shift();
   });
  }
@@ -125,6 +126,42 @@ window.__acceptance = {
    await frames(2); // Observe the previous key release before starting a new route.
    const target=route[i], deadline=Date.now()+20000;let jumped=null,second=false,clearedEdge=false,held='',minY=(await read()).y,startY=minY;
    await page.evaluate(name=>window.__acceptance.recordRoute(name),target.name);
+   const rack=target.jump==='around'?await page.evaluate(target=>{
+    const beams=window.__acceptance.scene().layout.cargoMass?.beams||[];
+    const matches=beams.filter(b=>Math.abs(b.y-target.y)<1).sort((a,b)=>Math.min(Math.abs(target.edge-a.x),Math.abs(target.edge-a.x-a.w))-Math.min(Math.abs(target.edge-b.x),Math.abs(target.edge-b.x-b.w)));
+    const b=matches[0];return b?{left:b.x,right:b.x+b.w,side:Math.abs(target.edge-b.x)<Math.abs(target.edge-b.x-b.w)?'left':'right'}:null;
+   },target):null;
+   const remaining=()=>Math.max(1,deadline-Date.now());
+   const stopOnPhysics=async()=>{
+    await page.keyboard.up('a');await page.keyboard.up('d');held='';const before=await read();
+    await wait(step=>{const a=window.__acceptance,s=a.read();return s.physicsStep>step&&s.vx===0&&!a.scene().playerController.directionalDash.isDashing;},before.physicsStep,remaining());
+    return read();
+   };
+   const prepareAround=async()=>{
+    assert(rack,'Around route has an actual Cargo beam boundary');
+    let s=await read();
+    assert(!(s.grounded&&s.y>startY+90),'Around route lost its takeoff support; ground-level retries cannot reach this rack');
+    const left=rack.side==='left',outside=state=>left?state.right<=rack.left-4:state.left>=rack.right+4;
+    // Stop early when approaching the rack; when escaping from underneath it,
+    // continue outward and accept overshoot instead of reversing toward its lip.
+    const stopX=target.edge+(left?-24:24),key=stopX>s.x?'d':'a';
+    if(Math.abs(s.x-stopX)>8||!outside(s)){
+     await wait(key=>{const s=window.__acceptance.scene(),d=s.playerController.directionalDash;return !d.isDashing&&s.time.now-d.lastTap[key.toUpperCase()]>d.config.dashDoubleTapWindow+20;},key,remaining());
+     await page.keyboard.down(key);held=key;
+     await wait(({x,key})=>{const s=window.__acceptance.read();return key==='a'?s.x<=x:s.x>=x;},{x:stopX,key},remaining());
+    }
+    s=await stopOnPhysics();
+    if(!outside(s)){
+     const away=left?'a':'d';await wait(key=>{const s=window.__acceptance.scene(),d=s.playerController.directionalDash;return s.time.now-d.lastTap[key.toUpperCase()]>d.config.dashDoubleTapWindow+20;},away,remaining());
+     await page.keyboard.down(away);held=away;
+     await wait(rack=>{const s=window.__acceptance.read();return rack.side==='left'?s.right<=rack.left-16:s.left>=rack.right+16;},rack,remaining());
+     s=await stopOnPhysics();
+    }
+    assert(outside(s),'Whole player body is outside the actual rack before jumping');
+    assert(!(s.grounded&&s.y>startY+90),'Around takeoff must retain its supported starting height');
+    jumped=s.clock;await tap('Space');
+    await wait(()=>window.__acceptance.read().vy<0,null,remaining());
+   };
    if(target.drop)await tap('s');
    if(target.jump==='single'&&target.inPlace){
     // This checkpoint is an in-place jump. Airborne A/D correction would
@@ -163,6 +200,7 @@ window.__acceptance = {
      // A missed double jump must retry the same real inputs, not wait forever below R2.
      // Keep the original target, grounded/rise assertions and 20-second deadline.
      if(target.jump==='around'&&jumped!==null&&s.grounded&&Math.abs(s.y-target.y)>=9&&s.clock-jumped>1500){jumped=null;second=false;clearedEdge=false;}
+     if(target.jump==='around'&&jumped===null){await prepareAround();continue;}
      if(target.jump==='around'&&jumped!==null&&s.y<=target.y-4)clearedEdge=true;
      const verticalOutsideRack=target.jump==='around'&&jumped!==null&&!clearedEdge;
      const longLipApproach=target.secondFallSpeed!=null&&jumped===null;

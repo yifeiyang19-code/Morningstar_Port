@@ -1,6 +1,7 @@
 import CargoEncounter from '../CargoEncounter.js';
 import FullPortPressure from './FullPortPressure.js';
 import FullPortDamage from './FullPortDamage.js';
+import FullPortStatusEffects from './FullPortStatusEffects.js';
 import FullPortLearning from './FullPortLearning.js';
 import FullPortEnergy from './FullPortEnergy.js';
 import FullPortEnergyView from './FullPortEnergyView.js';
@@ -18,6 +19,7 @@ export default class FullPortEncounter {
    this.parryFx=scene.add.graphics().setDepth(5500);this.parryLabel=scene.add.text(0,0,'PARRY',{fontSize:'34px',color:'#ffffff'}).setDepth(5501).setVisible(false);
    this.banner=scene.add.text(scene.scale.width/2,scene.scale.height/2,'',{fontSize:'30px',color:'#ffffff',backgroundColor:'#102332',padding:{x:18,y:12}}).setOrigin(.5).setScrollFactor(0).setDepth(7000).setVisible(false);
    this.keyE=scene.input.keyboard.addKey('E');this.keyF=scene.input.keyboard.addKey('F');this.message='按 M 查看完整地图；靠近设备时按 E。';this.messageUntil=6000;
+   this.statuses=new FullPortStatusEffects(this);
    this.learning=new FullPortLearning(this);
    CargoEncounter.prototype.createActions.call(this);this.pressure=new FullPortPressure(this);
    this.energyView=new FullPortEnergyView(this);
@@ -93,6 +95,7 @@ export default class FullPortEncounter {
  }
  finish(result){
    if(this.result||result==='victory'&&this.energy.phase!=='victory')return;
+   this.statuses?.destroy(result==='defeat'?'death':'encounter ended');
    this.scene.bossTraversal.cancelApproach('encounter ended');
    this.pressure.cancel('encounter ended');this.scene.facilities?.playerTurret?.stop('encounter ended');
    this.scene.facilities?.playerTurret?.clearProjectiles();
@@ -102,7 +105,8 @@ export default class FullPortEncounter {
  }
  update(delta){
    if(this.result)return;const dt=Math.min(delta,50);this.clock+=dt;
-   if(!this.scene.inspection){this.damage.update(dt);this.handleEnergyEvents(this.energy.update(dt));}
+   const regenBlocked=this.statuses?.regenBlocked;this.statuses?.update(dt,this.clock);if(this.result)return;
+   if(!this.scene.inspection){if(!regenBlocked&&!this.statuses?.regenBlocked)this.damage.update(dt);this.handleEnergyEvents(this.energy.update(dt));}
    this.energyView.update(dt);this.scene.bossTraversal.tickPresentation();
    if(this.result)return;
    if(this.parryPending&&this.clock>this.parryUntil){this.parryPending=false;this.parryReady=this.clock+300;}

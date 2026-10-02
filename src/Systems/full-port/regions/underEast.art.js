@@ -1,100 +1,275 @@
 import {WALL_PARTS,RAMP_PARTS,SHARED_ASSETS} from '../FullPortArtShared.js';
 
 const PIXEL_SCALE=25/12;
-const COMPOSITION_KEY='underEast-monitor-composition-greybox';
-const LABELS={working:'正常',snow:'雪花',off:'黑屏',cracked:'碎裂',empty:'空架',hanging:'单角吊挂',fallen:'落地靠墙'};
+const PACKAGE_PATH='assets/images/regions/underEast/monitor-wall';
+const MANIFEST_KEY='underEast-monitor-wall-manifest';
+const textureKey=id=>'underEast-monitor-wall:'+id;
+const clamp=(value,min=0,max=1)=>Math.max(min,Math.min(max,value));
+const randomBetween=(min,max)=>min+Math.random()*(max-min);
+const worldNow=s=>Number.isFinite(s.clocks?.worldNow)?s.clocks.worldNow:
+ Number.isFinite(s.encounter?.clock)?s.encounter.clock:0;
+const frozen=s=>!s.ready||s.exporting||s.overviewOpen||s.clocks?.worldPaused||
+ s.time?.paused||s.anims?.paused||s.physics?.world?.isPaused||s.sys?.isPaused?.();
 
-// Explicit review diagrams, not production artwork. The approved composition will
-// later be replaced by native raster modules and world-clock animation.
-function makeCompositionGreybox(s,room,data){
- const bounds={x:29520,y:6832,w:2464,h:976};
- const texture=s.textures.createCanvas(COMPOSITION_KEY,Math.ceil(bounds.w/PIXEL_SCALE),Math.ceil(bounds.h/PIXEL_SCALE));
- const c=texture.context;
- c.scale(1/PIXEL_SCALE,1/PIXEL_SCALE);c.translate(-bounds.x,-bounds.y);
- c.textBaseline='top';c.lineJoin='miter';
- const box=(r,fill,stroke=null)=>{if(fill){c.fillStyle=fill;c.fillRect(r.x,r.y,r.w,r.h);}if(stroke){c.strokeStyle=stroke;c.lineWidth=6;c.strokeRect(r.x,r.y,r.w,r.h);}};
- const line=(points,color='#829da8',width=4)=>{c.strokeStyle=color;c.lineWidth=width;c.beginPath();points.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke();};
- const text=(t,x,y,size=12,color='#b3c7cb')=>{c.font=`${size*PIXEL_SCALE}px "Microsoft YaHei", sans-serif`;c.fillStyle=color;c.fillText(t,x,y);};
- text('监控墙灰盒 · 15 屏位 · 共用钢架 / 顶部线槽',29540,6836,13);
- const frame=room.screens.frame;
- frame.uprights.concat(frame.rails).forEach(r=>box(r,'#607986'));
- box(frame.cableTray,'#829da8');
- // Broken leads originate at the same tray/frame, never at an isolated arm.
- room.screens.cutCableEnds.forEach((p,i)=>{
-  line([[p.x-20,6900],[p.x-12,p.y-72],[p.x,p.y]],'#806b49',5);
-  text('断线 '+p.id,p.x-72,p.y+12,10,'#ffd86b');
+function validateManifest(m){
+ if(m?.schemaVersion!==1||m.scale?.numerator!==25||m.scale?.denominator!==12)
+  throw new Error('UnderEast monitor-wall requires schema 1 and native 25/12 scale.');
+ const assets=new Map();
+ for(const a of m.assets||[]){
+  if(!a.id||assets.has(a.id)||!['image','spritesheet'].includes(a.type)||
+   typeof a.file!=='string'||!a.file||a.file.includes('\\')||a.file.includes(':')||
+   a.file.split('/').some(p=>!p||p==='.'||p==='..'))throw new Error('Invalid UnderEast monitor-wall asset.');
+  if(a.type==='spritesheet'&&(!Number.isInteger(a.frameWidth)||a.frameWidth<1||
+   !Number.isInteger(a.frameHeight)||a.frameHeight<1))throw new Error('Invalid UnderEast monitor-wall frame size.');
+  assets.set(a.id,a);
+ }
+ const requireAsset=id=>{if(!assets.has(id))throw new Error('Missing UnderEast monitor-wall asset '+id);};
+ for(const item of [...(m.static||[]),...(m.feeds||[]),...(m.ambientLights||[]),...(m.landingIndicators||[])]){
+  requireAsset(item.assetId);
+  if(!Number.isFinite(item.x)||!Number.isFinite(item.y))throw new Error('Invalid UnderEast monitor-wall position.');
+ }
+ for(const feed of m.feeds||[]){
+  if(!['working','snow'].includes(feed.type))throw new Error('Invalid UnderEast monitor-wall feed type.');
+  for(const id of [feed.normalAssetId,feed.scanAssetId,feed.lightAssetId])if(id)requireAsset(id);
+ }
+ for(const item of m.landingIndicators||[]){
+  requireAsset(item.offAssetId);
+  if(!item.liftId||!Number.isFinite(item.floorY))throw new Error('Invalid UnderEast landing indicator.');
+ }
+ for(const item of m.ambientLights||[])if(item.role==='lift-floor'&&(!item.liftId||!Number.isFinite(item.floorY)))
+  throw new Error('Invalid UnderEast lift floor light.');
+ if(m.sparks){
+  requireAsset(m.sparks.flashAssetId);requireAsset(m.sparks.particleAssetId);
+  if(m.sparks.glowAssetId)requireAsset(m.sparks.glowAssetId);
+  if(!Array.isArray(m.sparks.flashDurationsMs)||!m.sparks.flashDurationsMs.length||
+   m.sparks.flashDurationsMs.some(ms=>!Number.isFinite(ms)||ms<=0))throw new Error('Invalid UnderEast spark durations.');
+  if(!Array.isArray(m.sparks.intervalMs)||m.sparks.intervalMs.length!==2||
+   m.sparks.intervalMs.some(ms=>!Number.isFinite(ms)||ms<=0)||m.sparks.intervalMs[1]<m.sparks.intervalMs[0])
+   throw new Error('Invalid UnderEast spark interval.');
+ }
+ return m;
+}
+
+function preloadMonitorWall(s){
+ const enqueue=raw=>{
+  const m=validateManifest(raw);
+  for(const a of m.assets){
+   const key=textureKey(a.id);if(s.textures.exists(key))continue;
+   if(a.type==='spritesheet')s.load.spritesheet(key,PACKAGE_PATH+'/'+a.file,{frameWidth:a.frameWidth,frameHeight:a.frameHeight});
+   else s.load.image(key,PACKAGE_PATH+'/'+a.file);
+  }
+ };
+ if(s.cache.json.exists(MANIFEST_KEY))enqueue(s.cache.json.get(MANIFEST_KEY));
+ else{
+  s.load.once('filecomplete-json-'+MANIFEST_KEY,(_key,_type,data)=>enqueue(data));
+  s.load.json(MANIFEST_KEY,PACKAGE_PATH+'/manifest.json');
+ }
+}
+
+// All motion is sampled after the scene has advanced its world clock. No Phaser
+// timers, tweens or autonomous Sprite animations can run during M or capture.
+function makeMonitorWall(art,s,room,manifest){
+ const m=validateManifest(manifest),assets=new Map(m.assets.map(a=>[a.id,a]));
+ const objects=new Set(),statics=[],feeds=[],lights=[],landingIndicators=[],sources=[],particles=[];
+ let destroyed=false,now=worldNow(s),lastWorldNow=now,time=0;
+ const startWorldNow=now,interval=m.sparks?.intervalMs||[4000,15000];
+ const liftAtLanding=item=>{
+  const lift=s.facilities?.lifts?.find(l=>l.id===item.liftId);
+  return lift&&!lift.moving&&Math.abs(lift.y-item.floorY)<=1?lift:null;
+ };
+ const frameNames=id=>{
+  const a=assets.get(id),texture=s.textures.get(textureKey(id));
+  return a.type==='spritesheet'?texture.getFrameNames().filter(name=>name!=='__BASE'):['__BASE'];
+ };
+ const frames=new Map(m.assets.map(a=>[a.id,frameNames(a.id)]));
+ const makeSprite=(id,x,y,depth,center=false)=>{
+  const key=textureKey(id),a=assets.get(id);
+  if(!a||!s.textures.exists(key))throw new Error('UnderEast monitor-wall texture not loaded: '+id);
+  const image=s.add.sprite(x,y,key,frames.get(id)[0]).setOrigin(center ? .5 : 0)
+   .setScale(PIXEL_SCALE).setDepth(depth).setName('underEast-monitor-wall:'+id).setData('region','underEast');
+  if(a.pivot){const f=image.frame;image.setOrigin(a.pivot.x/f.realWidth,a.pivot.y/f.realHeight);}
+  s.uiCamera?.ignore(image);objects.add(image);return image;
+ };
+ const sample=(image,id,index=0)=>{
+  const names=frames.get(id),name=names[((Math.floor(index)%names.length)+names.length)%names.length];
+  if(image.texture.key!==textureKey(id))image.setTexture(textureKey(id),name);
+  else if(image.frame.name!==name)image.setFrame(name);
+  return name;
+ };
+ for(const item of m.static||[]){
+  const image=makeSprite(item.assetId,item.x,item.y,item.depth??-75);
+  if(Number.isFinite(item.alpha))image.setAlpha(clamp(item.alpha));
+  statics.push({item,image});
+ }
+ const makeLight=(item,role)=>{
+  const image=makeSprite(item.assetId,item.x,item.y,item.depth??-65);
+  const light={item,image,role,baseAlpha:clamp(item.alpha??1)};lights.push(light);return light;
+ };
+ (m.feeds||[]).forEach((item,i)=>{
+  const image=makeSprite(item.assetId,item.x,item.y,item.depth??-69);
+  const feed={item,image,index:i,phase:i*317+randomBetween(0,211),period:Math.max(1,item.frameMs??90),
+   mode:item.type,frame:frames.get(item.assetId)[0],nextRestoreAt:randomBetween(7000,17000),restoreUntil:-1,
+   scanPeriod:5200+i*431,scan:null,light:null};
+  if(item.scanAssetId){
+   const scan=makeSprite(item.scanAssetId,item.x,item.y,item.scanDepth??-68);
+   const height=image.frame.realHeight*PIXEL_SCALE,stripHeight=scan.frame.realHeight*PIXEL_SCALE;
+   let range=item.scanRangeWorld;
+   if(Array.isArray(range))range=[range[0],range[1]];
+   else range=[0,Number.isFinite(range)?range:Math.max(0,height-stripHeight)];
+   feed.scan={image:scan,range};
+  }
+  if(item.lightAssetId)feed.light=makeLight({assetId:item.lightAssetId,x:item.lightX??item.x,
+   y:item.lightY??item.y,depth:item.lightDepth??-65,alpha:item.lightAlpha??1},item.type==='snow'?'snow':'cyan');
+  feeds.push(feed);
  });
- const drawBody=(p,local=false)=>{
-  const r=local?{x:0,y:0,w:p.w,h:p.h}:p;
-  const tint=p.state==='working'?'#263a47':p.state==='snow'?'#46565f':'#0d171f';
-  box(r,p.state==='empty'?null:tint,p.state==='working'?'#829da8':'#607986');
-  if(p.state==='empty')line([[r.x,r.y],[r.x+r.w,r.y+r.h]],'#607986',4),line([[r.x+r.w,r.y],[r.x,r.y+r.h]],'#607986',4);
-  if(p.state==='cracked'||p.state==='fallen'){
-   const x=r.x+r.w*.55,y=r.y+r.h*.52;
-   line([[r.x+16,r.y+20],[x,y],[r.x+r.w-12,r.y+r.h-12]],'#829da8',3);
-   line([[x,y],[r.x+r.w*.28,r.y+r.h-8]],'#829da8',3);
-   line([[x,y],[r.x+r.w-15,r.y+16]],'#829da8',3);
+ for(const item of m.ambientLights||[])makeLight(item,item.role||'ambient');
+ for(const item of m.landingIndicators||[]){
+  const image=makeSprite(item.offAssetId,item.x,item.y,item.depth??25);
+  landingIndicators.push({item,image,arrived:false,mode:'off',frame:frames.get(item.offAssetId)[0]});
+ }
+ const sparkConfig=m.sparks;
+ if(sparkConfig){
+  for(const source of sparkConfig.sources||room.screens.cutCableEnds||[]){
+   const flash=makeSprite(sparkConfig.flashAssetId,source.x,source.y,-55,true).setVisible(false);
+   const glow=sparkConfig.glowAssetId?makeSprite(sparkConfig.glowAssetId,source.x,source.y,-56,true).setVisible(false):null;
+   sources.push({id:source.id,x:source.x,y:source.y,flash,glow,nextAt:randomBetween(...interval),
+    startedAt:-Infinity,phase:'idle',frame:null,bursts:0});
   }
-  if(p.state==='snow'){
-   // Only the signal placeholder is shown here; no animated noise is fabricated.
-   for(let n=0;n<4;n++)line([[r.x+18,r.y+64+n*18],[r.x+r.w-18,r.y+64+n*18]],'#829da8',3);
+ }
+ const flashDuration=sparkConfig?.flashDurationsMs.reduce((sum,ms)=>sum+ms,0)||0;
+ const removeParticle=particle=>{objects.delete(particle.image);particle.image.destroy();};
+ const burst=source=>{
+  source.startedAt=time;source.nextAt=time+randomBetween(...interval);source.phase='flash';source.bursts++;
+  for(let i=0;i<4&&particles.length<24;i++){
+   const image=makeSprite(sparkConfig.particleAssetId,source.x,source.y,-54,true);
+   const radius=image.frame.realHeight*PIXEL_SCALE*.5;
+   particles.push({sourceId:source.id,image,x:source.x,y:source.y,vx:randomBetween(-150,150),
+    vy:randomBetween(-190,-70),bornAt:time,bounceCount:0,groundY:(sparkConfig.floorY??room.floor.y)-radius,
+    maxAge:2800,frame:frames.get(sparkConfig.particleAssetId)[0]});
   }
  };
- for(const p of room.screens.panels){
-  if(p.state==='hanging'||p.state==='fallen'){
-   if(p.cable){line([[p.cable.anchor.x,p.cable.anchor.y],[p.cable.elbow.x,p.cable.elbow.y],[p.pivot.x,p.pivot.y]],'#b3c7cb',5);}
-   c.save();c.translate(p.pivot.x,p.pivot.y);c.rotate(p.angle*Math.PI/180);
-   if(p.pivotCorner==='bottom-left')c.translate(0,-p.h);
-   drawBody(p,true);c.restore();
-   const label=p.state==='hanging'?{x:31548,y:7650}:{x:31288,y:7448};
-   text(`${String(p.number).padStart(2,'0')} ${LABELS[p.state]} ${p.angle}°`,label.x,label.y,11);
-   continue;
+ const updateParticles=dt=>{
+  for(let i=particles.length-1;i>=0;i--){
+   const p=particles[i],age=time-p.bornAt;
+   let remaining=dt/1000,dead=age>=p.maxAge;
+   while(!dead&&remaining>0){
+    const step=Math.min(remaining,.025);remaining-=step;
+    p.x+=p.vx*step;p.y+=p.vy*step+.5*(sparkConfig.gravity??900)*step*step;p.vy+=(sparkConfig.gravity??900)*step;
+    if(p.y>=p.groundY){
+     p.y=p.groundY;
+     if(p.bounceCount<(sparkConfig.bounce??1)){p.vy=-Math.abs(p.vy)*.22;p.vx*=.58;p.bounceCount++;}
+     else dead=true;
+    }
+   }
+   if(dead){removeParticle(p);particles.splice(i,1);continue;}
+   p.frame=sample(p.image,sparkConfig.particleAssetId,Math.floor(age/70));
+   p.image.setPosition(p.x,p.y).setAlpha(clamp((p.maxAge-age)/400));
   }
-  drawBody(p);
-  const number=String(p.number).padStart(2,'0');
-  const role=p.role==='main'?'主屏':p.role==='record'?'记录':'';
-  text(`${number} ${role}${LABELS[p.state]}`,p.x+14,p.y+12,p.role==='main'?16:12,p.state==='working'?'#b3c7cb':'#829da8');
- }
- const main=room.screens.mainScreen,m=main.contentBounds;
- box(m,'#1b2c38','#607986');
- const mapRect=r=>({x:m.x+r.x/data.width*m.w,y:m.y+r.y/data.height*m.h,w:r.w/data.width*m.w,h:Math.max(2,r.h/data.height*m.h)});
- c.save();c.beginPath();c.rect(m.x,m.y,m.w,m.h);c.clip();
- // Region silhouettes keep the tiny port feed legible at actual camera scale.
- for(const region of data.regions.filter(r=>r.id!=='bridge')){
-  const r=mapRect({x:region.bounds[0],y:region.bounds[1],w:region.bounds[2],h:region.bounds[3]});
-  box(r,'#263a47','#607986');
-  const labels={west:'西塔',cargo:'货区',dock:'码头',defense:'防区',east:'右塔'};
-  if(labels[region.id])text(labels[region.id],r.x+8,r.y+r.h*.42,8,'#b3c7cb');
- }
- const bridge=data.regions.find(r=>r.id==='bridge');
- if(bridge)line([[m.x+bridge.bounds[0]/data.width*m.w,m.y+128/data.height*m.h],
-  [m.x+(bridge.bounds[0]+bridge.bounds[2])/data.width*m.w,m.y+128/data.height*m.h]],'#829da8',3);
- const here=mapRect(room.bounds);box(here,null,'#b3c7cb');c.restore();
- text('港口全图 · 地图展开源',main.bounds.x+28,main.bounds.y+52,12);
- text('4:1 显示区 / 核心接入待对齐',main.bounds.x+28,main.bounds.y+278,11);
- const record=room.screens.panels.find(p=>p.role==='record');
- text('当晚记录 / 闸门 4',record.x+16,record.y+52,11);
- text('LOCK CONFIRMED',record.x+16,record.y+90,11);
- box({x:record.x+30,y:record.y+134,w:10,h:10},'#ffd86b');
- box({x:record.x+60,y:record.y+134,w:10,h:10},'#ffd86b');
- text('2 个小热源',record.x+88,record.y+128,9);
- room.screens.fragments.forEach(r=>box(r,'#829da8'));
- const desk=room.console,b=desk.bounds;
- c.fillStyle='#607986';c.beginPath();c.moveTo(b.x+32,b.y);c.lineTo(b.x+b.w-32,b.y);c.lineTo(b.x+b.w,b.y+b.h);c.lineTo(b.x,b.y+b.h);c.closePath();c.fill();
- line([[b.x+32,b.y],[b.x+b.w-32,b.y]],'#b3c7cb',6);
- desk.miniScreens.forEach((r,i)=>box(r,i?'#0d171f':'#263a47','#829da8'));
- text('总控台 · 台面高 52 / 玩家高 70',30172,7668,12);
- text('互动点保持 (30480,7808)',30172,7702,10);
- text('灰盒阶段：照明 / 动画待构图确认',29576,7556,11);
- text('断线火花：随机 4–15 秒 / 落地弹一次',29576,7594,11);
- text('全部设备无碰撞 · 中央保留 Boss 攻击空间',29576,7632,11);
- texture.refresh();
- const image=s.add.image(bounds.x,bounds.y,COMPOSITION_KEY).setOrigin(0).setScale(PIXEL_SCALE).setDepth(-70)
-  .setName('underEast-monitor-composition-greybox').setData('region','underEast');
- return {image,panels:room.screens.panels,mainScreen:main,damage:false,
-  snapshot(){return {greybox:true,animated:false,damage:false,panels:room.screens.panels.map(p=>({id:p.id,state:p.state,role:p.role||null,collision:p.collision})),mainScreen:main};},
-  destroy(){image.destroy();s.textures.remove(COMPOSITION_KEY);},
  };
+ const drawSignals=()=>{
+  for(const feed of feeds){
+   const {item,image}=feed;
+   if(item.type==='snow'&&item.normalAssetId&&time>=feed.nextRestoreAt){
+    feed.restoreUntil=time+500;feed.nextRestoreAt=feed.restoreUntil+randomBetween(7000,17000);
+   }
+   feed.mode=item.type==='snow'&&time<feed.restoreUntil?'recovering':item.type;
+   const id=feed.mode==='recovering'?item.normalAssetId:item.assetId;
+   const tick=Math.floor((time+feed.phase)/feed.period),phase=(time+feed.phase)/1000;
+   feed.frame=sample(image,id,feed.mode==='recovering'?0:tick);
+   const alpha=feed.mode==='snow'?.66+.27*((Math.sin(tick*2.399+feed.index)+1)/2):.95+.035*Math.sin(phase*1.6);
+   image.setAlpha(clamp(alpha));
+   if(feed.scan){
+    const [min,max]=feed.scan.range,cycle=((time+feed.phase)%feed.scanPeriod)/feed.scanPeriod;
+    feed.scan.image.setPosition(item.x,item.y+min+(max-min)*cycle).setAlpha(.14+.05*Math.sin(phase)).setVisible(feed.mode!=='snow');
+   }
+   if(feed.light)feed.light.image.setAlpha(feed.light.baseAlpha*(feed.mode==='snow'?.22+.49*(alpha-.66)/.27:.94+.06*Math.sin(phase*.7)));
+  }
+  for(const light of lights.filter(light=>light.role==='central'||light.role==='ambient'))
+   light.image.setAlpha(light.baseAlpha*(.96+.04*Math.sin(time/3700)));
+  for(const light of lights.filter(light=>light.role==='lift-floor')){
+   const lift=liftAtLanding(light.item);
+   light.doorAlpha=lift&&Number.isFinite(lift.door)?clamp(lift.door):0;
+   light.image.setAlpha(light.baseAlpha*light.doorAlpha);
+  }
+  landingIndicators.forEach((indicator,i)=>{
+   indicator.arrived=!!liftAtLanding(indicator.item);
+   indicator.mode=indicator.arrived?'lit':'off';
+   indicator.frame=sample(indicator.image,indicator.arrived?indicator.item.assetId:indicator.item.offAssetId);
+   indicator.image.setAlpha(indicator.arrived ? .96+.04*Math.sin(time/2300+i*.317) : 1);
+  });
+ };
+ const drawFlashes=()=>{
+  for(const source of sources){
+   const age=time-source.startedAt;
+   source.phase=age<flashDuration?'flash':particles.some(p=>p.sourceId===source.id)?'falling':'idle';
+   if(source.phase!=='flash'){source.flash.setVisible(false);source.glow?.setVisible(false).setAlpha(0);source.frame=null;continue;}
+   source.glow?.setVisible(true).setAlpha(clamp(sparkConfig.glowAlpha??.6)*Math.pow(clamp(1-age/flashDuration),1.5));
+   let remaining=age,index=0;
+   while(index<sparkConfig.flashDurationsMs.length-1&&remaining>=sparkConfig.flashDurationsMs[index])
+    remaining-=sparkConfig.flashDurationsMs[index++];
+   source.frame=sample(source.flash,sparkConfig.flashAssetId,index);source.flash.setVisible(true).setAlpha(1);
+  }
+ };
+ drawSignals();drawFlashes();
+ const replacedIds=new Set([room.floor?.id,...(room.ceiling?.segments||[]).map(o=>o.id),
+  ...(room.sideWalls||[]).map(o=>o.id),...art.d.art.filter(o=>o.region==='underEast'&&o.controlRoomBackdrop).map(o=>o.id)]);
+ replacedIds.delete(undefined);
+ const previousObject=art.object;
+ function objectWithMonitorWall(c,o,view){
+  if(!this.overviewRendering&&replacedIds.has(o.id))return;
+  return previousObject.call(this,c,o,view);
+ }
+ art.object=objectWithMonitorWall;
+ const update=()=>{
+  if(destroyed)return;
+  const inputNow=worldNow(s);
+  if(frozen(s)){lastWorldNow=inputNow;return;}
+  const dt=Math.max(0,inputNow-lastWorldNow);lastWorldNow=inputNow;now=inputNow;
+  if(!dt)return;time+=dt;
+  // Integrate existing particles first; this frame's new burst is born at its
+  // current world instant and must not inherit the preceding frame's delta.
+  if(sparkConfig)updateParticles(dt);
+  for(const source of sources)if(time>=source.nextAt)burst(source);
+  drawSignals();drawFlashes();
+ };
+ const wall={panels:room.screens.panels,mainScreen:room.screens.mainScreen,damage:false,
+  snapshot(){return {
+   greybox:false,animated:true,clock:'world',collision:false,damage:false,destroyed,
+   worldNow:now,inputWorldNow:worldNow(s),startWorldNow,time,worldMs:time,
+   clockSource:Number.isFinite(s.clocks?.worldNow)?'clocks.worldNow':'encounter.clock',frozen:!!frozen(s),
+   panels:room.screens.panels.map(p=>({id:p.id,state:p.state,role:p.role||null,collision:p.collision})),
+   mainScreen:room.screens.mainScreen,
+   feeds:feeds.map(f=>({panelId:f.item.panelId,type:f.item.type,mode:f.mode,frame:f.frame,alpha:f.image.alpha,
+    x:f.image.x,y:f.image.y,scanY:f.scan?.image.y??null,scanAlpha:f.scan?.image.alpha??null,
+    nextRestoreAt:startWorldNow+f.nextRestoreAt,restoreUntil:startWorldNow+f.restoreUntil})),
+   lights:lights.map(l=>({assetId:l.item.assetId,role:l.role,x:l.image.x,y:l.image.y,alpha:l.image.alpha,
+    liftId:l.item.liftId??null,floorY:l.item.floorY??null,doorAlpha:l.doorAlpha??null})),
+   landingIndicators:landingIndicators.map(i=>({assetId:i.item.assetId,offAssetId:i.item.offAssetId,
+    liftId:i.item.liftId,floorY:i.item.floorY,x:i.image.x,y:i.image.y,
+    arrived:i.arrived,mode:i.mode,textureKey:i.image.texture.key,frame:i.frame,alpha:i.image.alpha})),
+   sparkSources:sources.map(p=>({id:p.id,x:p.x,y:p.y,nextAt:startWorldNow+p.nextAt,phase:p.phase,
+    startedAt:Number.isFinite(p.startedAt)?startWorldNow+p.startedAt:null,frame:p.frame,
+    alpha:p.flash.visible?p.flash.alpha:0,glowAlpha:p.glow?.visible?p.glow.alpha:0,bursts:p.bursts})),
+   sparks:particles.map(p=>({sourceId:p.sourceId,x:p.x,y:p.y,vx:p.vx,vy:p.vy,
+    bounceCount:p.bounceCount,age:time-p.bornAt,frame:p.frame,alpha:p.image.alpha})),
+   objects:{static:statics.length,feeds:feeds.length,scans:feeds.filter(f=>f.scan).length,
+    lights:lights.length,landingIndicators:landingIndicators.length,flashes:sources.length,sparkGlows:sources.filter(p=>p.glow).length,particles:particles.length,total:objects.size},
+   listenerCount:destroyed?0:s.events.listeners('postupdate').filter(listener=>listener===update).length,
+   textureKeys:m.assets.map(a=>textureKey(a.id)),replacedVisualIds:[...replacedIds],
+  };},
+  destroy(){
+   if(destroyed)return;destroyed=true;s.events.off('postupdate',update);s.events.off('shutdown',shutdown);
+   if(art.object===objectWithMonitorWall)art.object=previousObject;
+   for(const image of objects)image.destroy();objects.clear();particles.length=0;
+   for(const a of m.assets)if(s.textures.exists(textureKey(a.id)))s.textures.remove(textureKey(a.id));
+   s.cache.json.remove(MANIFEST_KEY);
+   if(art.underEastMonitoring===wall)art.underEastMonitoring=null;
+   if(art.underEastComposition===wall)art.underEastComposition=null;
+  },
+ };
+ const shutdown=()=>wall.destroy();
+ s.events.on('postupdate',update);s.events.once('shutdown',shutdown);
+ return wall;
 }
 
 export default {
@@ -105,16 +280,12 @@ export default {
  fanGrille:{atlas:'fan',rect:[1557,74,562,561],pivot:[281,280]},
  },
  assets:[SHARED_ASSETS.steel,SHARED_ASSETS.interior,SHARED_ASSETS.ramp,
-  {order:13,type:'image',key:'production-fan',url:'assets/images/rework/full-port/fan-parts-v1.png'}],
+  {order:13,type:'image',key:'production-fan',url:'assets/images/rework/full-port/fan-parts-v1.png'},
+  {order:18,load:preloadMonitorWall}],
  initialize(art,s,data){
-  const room=data.underEastControlRoom;
-  if(!room?.graybox||!room.screens.compositionGreybox)return;
-  // Preserve structural chunks, but render the labelled device diagram behind actors.
-  const backgrounds=data.art.filter(o=>o.controlRoomBackdrop&&o.region==='underEast');
-  data.art=data.art.filter(o=>!backgrounds.includes(o)).concat(backgrounds);
-  const composition=art.underEastComposition=makeCompositionGreybox(s,room,data);
-  s.events.once('shutdown',()=>{
-   composition.destroy();if(art.underEastComposition===composition)art.underEastComposition=null;
-  });
+  const room=data.underEastControlRoom,manifest=s.cache.json.get(MANIFEST_KEY);
+  if(!room?.screens?.monitoringEquipment||!manifest)return;
+  const wall=makeMonitorWall(art,s,room,manifest);
+  art.underEastMonitoring=wall;art.underEastComposition=wall;
  },
 };
