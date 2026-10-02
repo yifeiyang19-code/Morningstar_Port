@@ -117,6 +117,19 @@ window.__acceptance = {
    const target=route[i], deadline=Date.now()+20000;let jumped=null,second=false,clearedEdge=false,held='',minY=(await read()).y,startY=minY;
    await page.evaluate(name=>window.__acceptance.recordRoute(name),target.name);
    if(target.drop)await tap('s');
+   if(target.jump==='single'&&target.minRise){
+    // This checkpoint is an in-place jump. Airborne A/D correction would
+    // double-tap Dash and cease to test the single jump it claims to measure.
+    await page.keyboard.up('a');await page.keyboard.up('d');await frames(2);
+    const start=await read();
+    assert(start.grounded&&Math.abs(start.x-target.x)<18&&Math.abs(start.y-target.y)<9,'Single jump starts at the original supported checkpoint');
+    await tap('Space');
+    await wait(()=>{const a=window.__acceptance;return a.routeProbe.samples.some(s=>s.vy<-100)&&a.read().grounded;},null,6000);
+    const finish=await read();
+    assert(start.y-finish.routeMinY>=target.minRise,'Single jump keeps the original minimum height assertion');
+    assert(Math.abs(finish.x-target.x)<18&&Math.abs(finish.y-target.y)<9&&finish.grounded,'Single jump returns to the original supported checkpoint');
+    return;
+   }
    try {
     while(true){
      const s=await read();
