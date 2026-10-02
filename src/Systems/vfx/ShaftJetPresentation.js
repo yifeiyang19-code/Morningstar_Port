@@ -31,6 +31,33 @@ export function shaftJetSections(geometry, frontSheet, baseSheet, { frontJoinY =
   return { front: rect(g.frontY, headEnd), body: rect(headEnd, baseStart), base: rect(baseStart, g.bottom) };
 }
 
+
+/** Choose native cross-sections by their real trunk and silhouette; no resampling. */
+export function shaftJetConnections(g, frontSheet, baseSheet, bodySheet, sockets) {
+  const { front, base, body } = sockets, scale = bodySheet.scale.numerator / bodySheet.scale.denominator;
+  const profile = (points, row) => [points['flow-' + row].x, points['left-' + row].x, points['right-' + row].x];
+  const score = (a, b) => Math.abs(a[1] - a[0] - b[1] + b[0]) + Math.abs(a[2] - a[0] - b[2] + b[0]);
+  const frontJoinY = front.bodyJoin.y;
+  const headLength = (frontJoinY - frontSheet.pivot.y) * scale;
+  let baseJoinY = base.bodyJoin.y, best = Infinity;
+  if (g.bottom - g.frontY > headLength + (baseSheet.pivot.y - 56) * scale) {
+    for (let row = 56; row <= 76; row++) {
+      const pixels = (g.bottom - g.frontY - headLength) / scale - (baseSheet.pivot.y - row);
+      const last = (Math.ceil(pixels - 1e-7) - 1) % bodySheet.frameHeight;
+      const cost = score(profile(base, row), profile(body, last)) + .05 * Math.abs(row - base.bodyJoin.y);
+      if (cost < best) { best = cost; baseJoinY = row; }
+    }
+  }
+  const sections = shaftJetSections(g, frontSheet, baseSheet, { frontJoinY, baseJoinY });
+  const headRow = clamp(Math.ceil(frontSheet.pivot.y + (sections.front.bottom - g.frontY) / scale - 1e-7) - 1, 0, frontSheet.frameHeight - 1);
+  const baseRow = clamp(Math.floor(baseSheet.pivot.y + (sections.base.top - g.bottom) / scale + 1e-7), 0, baseSheet.frameHeight - 1);
+  const pixels = (sections.body.bottom - sections.body.top) / scale;
+  const endRow = clamp((Math.ceil(pixels - 1e-7) - 1) % bodySheet.frameHeight, 0, bodySheet.frameHeight - 1);
+  return { sections, frontJoinY, baseJoinY, headRow, baseRow, endRow,
+    headOffsetX: ((pixels > 0 ? body['flow-0'].x : 48) - front['flow-' + headRow].x) * scale,
+    baseOffsetX: ((pixels > 0 ? body['flow-' + endRow].x : 48) - base['flow-' + baseRow].x) * scale };
+}
+
 /** Delivered sprite artwork only. This adapter never owns collision, damage, lift motion or a projectile clock. */
 export default class ShaftJetPresentation {
   static preload(scene) { VfxAssetPackage.preload(scene, ID, BASE); }
@@ -39,10 +66,14 @@ export default class ShaftJetPresentation {
     this.s = scene;
     this.assets = assets || new VfxAssetPackage(scene, ID);
     this.ready = IDS.every(id => this.assets.sheets.has(id) && this.assets.animations.has(id)) &&
-      ['steam-front', 'steam-base'].every(id => this.assets.manifest.frameData[id].every(frame => {
-        const join = frame.sockets.bodyJoin, sheet = this.assets.sheets.get(id);
-        return finite(join?.x, join?.y) && join.x === sheet.pivot.x &&
-          (id === 'steam-front' ? join.y > sheet.pivot.y && join.y <= sheet.frameHeight : join.y >= 0 && join.y < sheet.pivot.y);
+      ['steam-front', 'steam-body', 'steam-base'].every(id => this.assets.manifest.frameData[id].every(frame => {
+        const sheet = this.assets.sheets.get(id), join = frame.sockets.bodyJoin;
+        const validRows = ['flow-', 'left-', 'right-'].every(prefix =>
+          Array.from({ length: sheet.frameHeight }, (_, row) => frame.sockets[prefix + row])
+            .every((p, row) => finite(p?.x, p?.y) && p.x >= 0 && p.x <= sheet.frameWidth && p.y === row + .5));
+        return validRows &&
+          (id === 'steam-body' || finite(join?.x, join?.y) && join.x >= 0 && join.x <= sheet.frameWidth &&
+            (id === 'steam-front' ? join.y > sheet.pivot.y && join.y <= sheet.frameHeight : join.y >= 0 && join.y < sheet.pivot.y));
       }));
     this.records = new Map();
     this.review = review === true;
@@ -105,17 +136,18 @@ export default class ShaftJetPresentation {
   intersects(rect, view) { return !view || rect.right > view.left && rect.left < view.right && rect.bottom > view.top && rect.top < view.bottom; }
 
   // Native tiles are intersected with the actual rectangle. End segments change crop, never scale.
-  tiles(specs, id, rect, age, alpha, depth, view, prefix = id) {
+  tiles(specs, id, rect, age, alpha, depth, view, prefix = id, fromTop = false) {
     const sheet = this.assets.sheets.get(id), scale = sheet.scale.numerator / sheet.scale.denominator;
     const width = sheet.frameWidth * scale, height = sheet.frameHeight * scale;
     const columns = Math.ceil((rect.right - rect.left) / width), gridLeft = (rect.left + rect.right - columns * width) / 2;
     const rows = Math.ceil((rect.bottom - rect.top) / height);
     const firstColumn = view ? clamp(Math.floor((view.left - gridLeft) / width), 0, columns) : 0;
     const lastColumn = view ? clamp(Math.ceil((view.right - gridLeft) / width), 0, columns) : columns;
-    const firstRow = view ? clamp(Math.floor((rect.bottom - view.bottom) / height), 0, rows) : 0;
-    const lastRow = view ? clamp(Math.ceil((rect.bottom - view.top) / height), 0, rows) : rows;
+    const firstRow = view ? clamp(Math.floor(fromTop ? (view.top - rect.top) / height : (rect.bottom - view.bottom) / height), 0, rows) : 0;
+    const lastRow = view ? clamp(Math.ceil(fromTop ? (view.bottom - rect.top) / height : (rect.bottom - view.top) / height), 0, rows) : rows;
     for (let row = firstRow; row < lastRow && specs.length < MAX_OBJECTS; row++) {
-      const y = rect.bottom - (row + 1) * height, top = Math.max(rect.top, y), bottom = Math.min(rect.bottom, y + height);
+      const y = fromTop ? rect.top + row * height : rect.bottom - (row + 1) * height;
+      const top = Math.max(rect.top, y), bottom = Math.min(rect.bottom, y + height);
       for (let col = firstColumn; col < lastColumn && specs.length < MAX_OBJECTS; col++) {
         const x = gridLeft + col * width, left = Math.max(rect.left, x), right = Math.min(rect.right, x + width);
         if (right <= left || bottom <= top) continue;
@@ -128,9 +160,11 @@ export default class ShaftJetPresentation {
   stamp(specs, id, x, y, rect, age, alpha, depth, view, prefix = id) {
     const sheet = this.assets.sheets.get(id), scale = sheet.scale.numerator / sheet.scale.denominator;
     const span = sheet.frameWidth * scale, columns = Math.ceil((rect.right - rect.left) / span);
-    const left = (rect.left + rect.right - columns * span) / 2;
-    const first = view ? clamp(Math.floor((view.left - left) / span), 0, columns) : 0;
-    const last = view ? clamp(Math.ceil((view.right - left) / span), 0, columns) : columns;
+    // x is the registered cap location, including the measured flow-axis offset.
+    const left = x - columns * span / 2;
+    const minColumn = Math.floor((rect.left - left) / span), maxColumn = Math.ceil((rect.right - left) / span);
+    const first = view ? clamp(Math.floor((view.left - left) / span), minColumn, maxColumn) : minColumn;
+    const last = view ? clamp(Math.ceil((view.right - left) / span), minColumn, maxColumn) : maxColumn;
     for (let col = first; col < last && specs.length < MAX_OBJECTS; col++) {
       const fullLeft = left + col * span, fullTop = y - sheet.pivot.y * scale;
       const box = { left: Math.max(rect.left, fullLeft), right: Math.min(rect.right, fullLeft + span),
@@ -159,17 +193,19 @@ export default class ShaftJetPresentation {
       }
     }
     if (record.phase === 'warning' || g.frontY === null || g.frontY >= g.bottom || alpha <= 0) return specs;
-    const join = id => {
+    const sockets = id => {
       const frame = animationSample(this.assets.animations.get(id), age).frame;
-      return this.assets.manifest.frameData[id].find(data => data.frame === frame).sockets.bodyJoin;
+      return this.assets.manifest.frameData[id].find(data => data.frame === frame).sockets;
     };
-    const sections = shaftJetSections(g, this.assets.sheets.get('steam-front'), this.assets.sheets.get('steam-base'),
-      { frontJoinY: join('steam-front').y, baseJoinY: join('steam-base').y });
-    this.stamp(specs, 'steam-front', g.x, g.frontY, sections.front, age, alpha, 466, view);
-    this.stamp(specs, 'steam-base', g.x, g.bottom, sections.base, age, alpha, 465, view);
-    // Body/core stay registered together but neither is drawn beneath either cap.
-    this.tiles(specs, 'steam-body', sections.body, age, alpha, 460, view);
-    this.tiles(specs, 'steam-core', sections.body, age, .48 * alpha, 462, view);
+    const frontSheet = this.assets.sheets.get('steam-front'), baseSheet = this.assets.sheets.get('steam-base');
+    const front = sockets('steam-front'), base = sockets('steam-base'), body = sockets('steam-body');
+    const connection = shaftJetConnections(g, frontSheet, baseSheet, this.assets.sheets.get('steam-body'), { front, base, body });
+    const { sections, headOffsetX, baseOffsetX } = connection;
+    this.stamp(specs, 'steam-front', g.x + headOffsetX, g.frontY, sections.front, age, alpha, 466, view);
+    this.stamp(specs, 'steam-base', g.x + baseOffsetX, g.bottom, sections.base, age, alpha, 465, view);
+    // Start body source row 0 at the head join for every height; crop only its final segment.
+    this.tiles(specs, 'steam-body', sections.body, age, alpha, 460, view, 'steam-body', true);
+    this.tiles(specs, 'steam-core', sections.body, age, .48 * alpha, 462, view, 'steam-core', true);
     const smokeY = g.frontY + 70 - fade * 80, smokeRect = { left: g.left - 50, right: g.right + 50,
       top: g.frontY - fade * 100, bottom: g.bottom };
     this.stamp(specs, 'steam-smoke', g.x, smokeY, smokeRect, age, .65 * alpha, 464, view);

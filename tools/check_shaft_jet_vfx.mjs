@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
 import { inflateSync } from 'node:zlib';
 import { existsSync, readFileSync } from 'node:fs';
-import ShaftJetPresentation, { shaftJetGeometry, shaftJetSections } from '../src/Systems/vfx/ShaftJetPresentation.js';
+import ShaftJetPresentation, { shaftJetGeometry, shaftJetSections, shaftJetConnections } from '../src/Systems/vfx/ShaftJetPresentation.js';
 import VfxAssetPackage, { animationSample, packageKey, sheetKey, validatePackage } from '../src/Systems/vfx/VfxAssetPackage.js';
 
 const ID = 'common.steam', SCALE = 25 / 12;
@@ -115,7 +115,7 @@ function readRgbaPng(file) {
       rgba[at] = (raw[source + 1 + byte] + predictor) & 255;
     }
   }
-  return { width, height, alpha(x, y) {
+  return { width, height, pixel(x, y) { return [...rgba.subarray((y * width + x) * 4, (y * width + x + 1) * 4)]; }, alpha(x, y) {
     assert(Number.isInteger(x) && Number.isInteger(y) && x >= 0 && y >= 0 && x < width && y < height, 'Alpha sample is inside the true PNG');
     return rgba[(y * width + x) * 4 + 3];
   } };
@@ -143,16 +143,20 @@ function connectionSpans(f, g) {
     assert(join && Number.isFinite(join.x) && Number.isFinite(join.y), id + ': actual selected frame supplies its bodyJoin');
     return join.y;
   };
+  const current = id => {
+    const frame = animationSample(f.assets.animations.get(id), age).frame;
+    return f.assets.manifest.frameData[id].find(data => data.frame === frame).sockets;
+  };
   const front = f.assets.sheets.get('steam-front'), base = f.assets.sheets.get('steam-base');
-  const frontJoinY = joinY('steam-front'), baseJoinY = joinY('steam-base');
-  const headSpan = (frontJoinY - front.pivot.y) * front.scale.numerator / front.scale.denominator;
-  const baseSpan = (base.pivot.y - baseJoinY) * base.scale.numerator / base.scale.denominator;
+  const connection = shaftJetConnections(g, front, base, f.assets.sheets.get('steam-body'),
+    { front: current('steam-front'), base: current('steam-base'), body: current('steam-body') });
+  const headSpan = (connection.frontJoinY - front.pivot.y) * SCALE;
+  const baseSpan = (base.pivot.y - connection.baseJoinY) * SCALE;
   assert(headSpan > 0 && baseSpan > 0, 'Both metadata-based native end spans are positive');
-  return { frontJoinY, baseJoinY, headSpan, baseSpan, totalSpan: headSpan + baseSpan };
+  return { ...connection, headSpan, baseSpan, totalSpan: headSpan + baseSpan };
 }
-function sections(f, g) {
-  return shaftJetSections(g, f.assets.sheets.get('steam-front'), f.assets.sheets.get('steam-base'), connectionSpans(f, g));
-}
+function sections(f, g) { return connectionSpans(f, g).sections; }
+
 function regionCoverage(f, id, rect) {
   assert(rect && [rect.left, rect.right, rect.top, rect.bottom].every(Number.isFinite), id + ': explicit finite section');
   assert(rect.right > rect.left && rect.bottom >= rect.top, id + ': nonnegative section');
@@ -311,6 +315,44 @@ check('all eight real PNG phases have a visible head/base connection and continu
     }
   }
 });
+check('every real cap trunk is registered to the actual body row for both heights and all eight phases', f => {
+  for (const height of [750, 1500]) for (let frame = 0; frame < 8; frame++) {
+    f.driver.clear(); f.at(1800 + frame * 80 + 40); f.jet({ top: 4000 - height, frontY: 4000 - height });
+    const g = f.driver.records.get('jet-a').geometry, joins = connectionSpans(f, g);
+    const points = id => f.assets.manifest.frameData[id].find(p => p.frame === frame).sockets;
+    const body = f.sprites('steam-body').sort((a, b) => bounds(f, a).top - bounds(f, b).top);
+    near(body[0].crop.y, 0, 'Every height starts at original body source row zero');
+    const axisWorld = (sprite, sourceX) => sprite.x + (sourceX - 48) * SCALE;
+    const headAxis = axisWorld(f.sprites('steam-front').find(p => p.crop.width > 70), points('steam-front')['flow-' + joins.headRow].x);
+    const bodyTopAxis = axisWorld(body[0], points('steam-body')['flow-0'].x);
+    near(headAxis, bodyTopAxis, 'Real bright trunk connects at the upper seam');
+    const last = body.at(-1), actualLastRow = Math.ceil(last.crop.y + last.crop.height - 1e-7) - 1;
+    assert.equal(actualLastRow, joins.endRow, 'Bottom alignment samples the real final cropped body row');
+    const baseAxis = axisWorld(f.sprites('steam-base').find(p => p.crop.width > 70), points('steam-base')['flow-' + joins.baseRow].x);
+    near(baseAxis, axisWorld(last, points('steam-body')['flow-' + actualLastRow].x), 'Real bright trunk connects at the lower seam');
+  }
+});
+check('connection metadata comes from the nearest real luminous trunk rather than the transparent frame center', f => {
+  const base = new URL('../assets/vfx/common/steam/', import.meta.url);
+  for (const id of ['steam-front', 'steam-body', 'steam-base']) {
+    const sheet = f.assets.sheets.get(id), png = readRgbaPng(new URL(sheet.file, base));
+    for (let frame = 0; frame < 8; frame++) for (let row = 0; row < 96; row++) {
+      const points = f.assets.manifest.frameData[id].find(data => data.frame === frame).sockets;
+      const runs = []; let last;
+      for (let x = 36; x < 60; x++) {
+        const [r, g, b, a] = png.pixel(frame % 4 * 96 + x, Math.floor(frame / 4) * 96 + row);
+        if (r >= 216 && g >= 220 && a >= 192) {
+          if (last === undefined || x > last + 1) runs.push([x]); else runs.at(-1).push(x);
+          last = x;
+        }
+      }
+      if (!runs.length) continue;
+      runs.sort((a, b) => Math.abs((a[0] + a.at(-1) + 1) / 2 - 48) - Math.abs((b[0] + b.at(-1) + 1) / 2 - 48) || b.length - a.length);
+      near(points['flow-' + row].x, (runs[0][0] + runs[0].at(-1) + 1) / 2, 'Socket matches actual bright core in PNG');
+    }
+  }
+});
+
 check('a missing bodyJoin in any selected cap frame disables rendering instead of guessing a connection', f => {
   for (const id of ['steam-front', 'steam-base']) for (const data of f.assets.manifest.frameData[id]) {
     const assets = Object.create(f.assets); assets.manifest = structuredClone(f.assets.manifest);

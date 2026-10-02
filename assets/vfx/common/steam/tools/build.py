@@ -112,6 +112,34 @@ def extract_core(frame):
     return result
 
 
+
+def flow_profile(frame, row):
+    """Center the nearest bright trunk, excluding detached cloud branches."""
+    lit = []
+    for x in range(36, 60):
+        r, g, b, a = frame.getpixel((x, row))
+        if r >= 216 and g >= 220 and a >= 192:
+            lit.append(x)
+    runs = []
+    for x in lit:
+        if not runs or x > runs[-1][-1] + 1:
+            runs.append([x])
+        else:
+            runs[-1].append(x)
+    if runs:
+        trunk = min(runs, key=lambda run: (abs((run[0] + run[-1] + 1) / 2 - 48), -len(run)))
+        axis = (trunk[0] + trunk[-1] + 1) / 2
+    else:
+        visible = [(x + .5, frame.getpixel((x, row))[3]) for x in range(96) if frame.getpixel((x, row))[3] > 0]
+        axis = sum(x * a for x, a in visible) / sum(a for x, a in visible) if visible else 48
+    solid = [x for x in range(96) if frame.getpixel((x, row))[3] >= 128]
+    return round(axis, 6), min(solid) if solid else axis, max(solid) + 1 if solid else axis
+
+
+def seam_score(a, b):
+    return abs(a[1] - a[0] - b[1] + b[0]) + abs(a[2] - a[0] - b[2] + b[0])
+
+
 def write_sheet(name, frames, columns):
     width, height = frames[0].size
     rows = (len(frames) + columns - 1) // columns
@@ -193,9 +221,19 @@ def main():
         definition, data = describe(name, frames, 6 if name == "smoke" else 4,
             pivot, role, "palettes/steam.png" if name in ("front", "body", "base", "core") else None,
             "add" if name == "core" else "normal")
-        if name in ("front", "base"):
-            for frame in data:
-                frame["sockets"]["bodyJoin"] = {"x": 48, "y": 68}
+        if name in ("front", "body", "base"):
+            for descriptor, image in zip(data, frames):
+                for row in range(image.height):
+                    axis, left, right = flow_profile(image, row)
+                    descriptor["sockets"][f"flow-{row}"] = {"x": axis, "y": row + .5}
+                    descriptor["sockets"][f"left-{row}"] = {"x": left, "y": row + .5}
+                    descriptor["sockets"][f"right-{row}"] = {"x": right, "y": row + .5}
+                if name == "front":
+                    body_edge = flow_profile(groups["body"][descriptor["frame"]], 0)
+                    row = min(range(52, 71), key=lambda y: seam_score(flow_profile(image, y), body_edge) + .15 * abs(y - 67))
+                    descriptor["sockets"]["bodyJoin"] = {"x": flow_profile(image, row)[0], "y": row + 1}
+                elif name == "base":
+                    descriptor["sockets"]["bodyJoin"] = {"x": flow_profile(image, 68)[0], "y": 68}
         sheets.append(definition)
         frame_data[definition["id"]] = data
         duration = 1000 / 12 if name == "smoke" else 100 if name == "warning" else 80
