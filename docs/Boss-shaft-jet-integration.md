@@ -68,6 +68,6 @@ node tools/acceptance_shaft_jet.cjs
 
 实机脚本自启私有源码快照服务器，不占用8003；明确初始定位/单技能/持有其他Boss攻击，后续真实A/D、双击方向、E、M、R操作。输出PASS/FAIL、失败步骤、PNG、状态/伤害/电梯日志、源码SHA256及trace到本地 `artifacts/acceptance/boss-shaft-jet/<UTC时间>/`，不提交。是单技能验收，不是全图连续通行或自然AI平衡。
 
-**2026-10-02 用户已通过：正式压力预警与成组喷发柱实机**。ShaftJetWarningEffects与ShaftJetRuntimePresentation分别播放已批准预警及common.steam头、身、喷口、白芯、外围汽；逐柱erupt清预警，front/presentationState是唯一前沿来源，约90ms到顶、实际持续后按400ms无伤阶段消散，结束/取消/R立即清空，M冻结。素材固定25/12重复裁切，楼板实体碰撞保持。旧代码黄框/箭头与借用pathbreaker_energy停用；文字倒计时和生命条“恢复被禁用”暂保留。灼烧火星/减速拖尾、80ms命中顿帧、电梯底汽及专属音效仍待制作接入，推荐数值及整招平衡未因本次美术通过而确认。旧原始素材保留。
+**2026-10-02最新状态：正式压力预警已通过，旧成组喷发柱实机通过已撤回。** ShaftJetWarningEffects保留现有批准预警；旧ShaftJetRuntimePresentation/common.steam只留8004历史实现，不合main。核心先与技能特效素材agent的新版根部格栅、快白芯/慢外汽、穿层雾、顶雾动画对接；新版当前仅静态通过、动画制作中，未获正式接入授权。保持真实front/presentationState、90ms上冲、1200ms持续及400ms衰减，不改判定、伤害或楼板碰撞。动画交付确认后再做正式联调。
 
-运行时专项：`node tools/check_shaft_jet_runtime.mjs`；正式实机：`node tools/check_shaft_jet_runtime_real.cjs`（8004）。本次批准证据：[原速](../artifacts/vfx/shaft-jet-runtime/shaft-jet-runtime-real.webm)、[0.25倍慢放](../artifacts/vfx/shaft-jet-runtime/shaft-jet-runtime-quarter.webm)。
+已通过的压力预警以及原文字倒计时与“恢复被禁用”保持；玩家状态、命中顿帧、电梯底汽、专属音效与整招平衡仍待完成。旧原始素材保留。

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "packageId": "common.steam",
   "kind": "common",
-  "status": "user-approved",
+  "status": "implemented-awaiting-review",
   "sheets": [
     {
       "id": "steam-front",
@@ -28554,11 +28554,5 @@
       "changes": "Approved orange-red warning; each 24x240 frame center y72..168 cropped to24x96; no stretched pixels or recoloring"
     }
   ],
-  "approvals": [
-    {
-      "date": "2026-10-02",
-      "scope": "当前FullPortScene正式成组喷发柱的头、身、喷口、白芯、外围汽及上下接缝；真实前沿90ms上冲、持续/400ms消散、M冻结、结束/取消/R清空。旧steam-warning不在范围且不用于生产；不包含玩家状态、音效、推荐数值或整招平衡。",
-      "status": "user-approved"
-    }
-  ]
+  "approvals": []
 }

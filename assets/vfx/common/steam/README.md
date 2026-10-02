@@ -1,6 +1,6 @@
 # 通用高温蒸汽素材
 
-状态：用户已通过（2026-10-02，当前正式成组喷发柱实机）。锁定8004正式镜头中的蒸汽头、柱身、喷口、白芯、外围汽与上下接缝，读取技能真实前沿完成90ms上冲、持续和400ms消散。旧steam-warning不在此批准范围、不用于生产播放；玩家状态、音效、技能数值及整招平衡另验收。
+状态：未通过（2026-10-02 最新确认）。用户撤回旧common.steam成组柱体实机通过，先与技能特效素材agent的新版根部、快白芯/慢外汽、穿层与顶雾动画对接；本包仅历史播放实现保留，未合main。已通过正式压力预警及90ms节奏保持；新版目前仅静态通过，动画接入另验收。
 
 ## 本轮制作范围
 
@@ -37,17 +37,17 @@
 
 构建检查包括4×6等大源格、透明角、非空帧、逐帧实际bounds、PNG不超2048、稳定注册、front/base不裁边、body/core侧边不裁、body首尾行相同和独立核心非空。程序无法替代肉眼检查棋盘底、轮廓与画风；须实际查看PNG及正式地图同镜头截图后由用户确认。
 
-## 正式事件接入与成组柱体实机已通过（2026-10-02）
+## 正式事件适配已实现，旧柱体通过已撤回（2026-10-02）
 
-main的井道v2已提供warning（整组columns）、erupt/front/sustain（逐柱）、hit/burn/lift及end事件，以及只读presentationState()。其中columns[].id/topY/bottomY可映射为旧视觉夹具columnId/top/bottom；真实frontY已经提供，不再作为接口缺项。已批准的skill.shaft-jet压力预警由独立ShaftJetWarningEffects在正式场景播放，逐柱erupt当帧清预警。common.steam喷发柱本轮已由ShaftJetRuntimePresentation接入正式场景并获用户通过；玩家状态材质仍待制作确认。喷发层drawWarning=false，旧steam-warning不会再叠加到已通过的压力预警上。
+main的井道v2已提供warning（整组columns）、erupt/front/sustain（逐柱）、hit/burn/lift及end事件，以及只读presentationState()。其中columns[].id/topY/bottomY可映射为旧视觉夹具columnId/top/bottom；真实frontY已经提供，不再作为接口缺项。已批准的skill.shaft-jet压力预警由独立ShaftJetWarningEffects在正式场景播放，逐柱erupt当帧清预警。common.steam喷发柱本轮已由ShaftJetRuntimePresentation接入8004正式场景，但用户已撤回柱体通过；正式版本改为等待fx新版动画，玩家状态材质仍待制作确认。喷发层drawWarning=false，旧steam-warning不会再叠加到已通过的压力预警上。
 
 正式接入应使用统一战斗时钟，M冻结，R/退出/取消清空；绘制穿层柱不删除楼板、不改碰撞体，不修改电梯或地图。循环时长与终止完全来自技能事件，manifest循环只表达视觉，不设技能持续时间。
 
-## 上下接缝修正（2026-10-02 当前正式柱体用户已通过）
+## 历史上下接缝修正（柱体通过已撤回）
 
 此前固定(48,68)与从底部反推平铺只检查了矩形区间，不能保证真实像素对齐，已替换。每帧的flow-0..flow-95连接点根据pivot±12范围内最近的高亮连续主干测量，排除侧面云枝；没有高亮段的行使用原图已有半透明蒸汽的中心，不补画像素。left/right同名行连接点记录alpha≥128的实际左右轮廓。所有坐标为源像素，不是判定数据。喷头bodyJoin按该帧柱身首行选择最接近的原生截面，运行时从头接缝向下铺柱身，首行始终为源行0，不再随柱高变化。
 
-喷口在源行56..76选择与柱身实际末段截面最接近的位置；头、柱、底的白热主干X按实际连接点对齐。三部分始终分区裁切，不叠盖、不拉伸、不重绘PNG，不改变真实前沿、高度、时间或楼板碰撞。短起喷阶段只裁切上下盖到同一接缝，暂不铺柱身。当前修正已随正式成组喷发柱实机获用户确认。
+喷口在源行56..76选择与柱身实际末段截面最接近的位置；头、柱、底的白热主干X按实际连接点对齐。三部分始终分区裁切，不叠盖、不拉伸、不重绘PNG，不改变真实前沿、高度、时间或楼板碰撞。短起喷阶段只裁切上下盖到同一接缝，暂不铺柱身。此前整柱确认已撤回，当前接缝算法不作为fx新版素材的既定拼接方案。
 
 用户要求的演示视频录自FullPortScene原生1920×1080画布，读取正式镜头配置；包括短750及长1500的预警、90ms突然上升（ease-out cubic）、1200ms到顶保持和750ms消散。90ms起喷节奏已获确认，其余预警/持续/消散数值仅为视觉演示夹具，也没有替代boss-core判定；视频画面明确标注未联调判定。`node tools/check_shaft_jet_vfx_real.cjs --video`可复录；不新增HTML或独立场景。
 
@@ -63,6 +63,6 @@ main的井道v2已提供warning（整组columns）、erupt/front/sustain（逐�
 
 事件逐柱传同一castId及不同columnId（非空字符串或有限数字），加上该柱x/width/top/bottom与真实frontY；warning/fired/ended仍订阅既有同名场景事件；实时state通过`vfx.play('shaft-jet.state', 数据)`更新，尚未约定或订阅state事件。ended带columnId只结束该柱，不带columnId结束同一次施放整组。前沿和组释放时刻由技能侧提供，特效模块不另建生产弹道时钟。旧不带columnId的单柱事件兼容保留。取消、战斗时钟回退、R重开/场景退出清整组；M及导出暂停全部冻结。
 
-正式地图组演示：`node tools/check_shaft_jet_vfx_real.cjs --group --video`，输出artifacts/vfx/shaft-jet-group/；沿用正式镜头配置，录像画面标明视觉演示、技能判定未联调。此处为历史夹具，正式v2接入与成组柱体已按本文件首段范围通过。
+正式地图组演示：`node tools/check_shaft_jet_vfx_real.cjs --group --video`，输出artifacts/vfx/shaft-jet-group/；沿用正式镜头配置，录像画面标明视觉演示、技能判定未联调。此处仅为历史夹具，旧正式柱体通过已撤回；新版联调另验收。
 
 正式v2已由boss-core在main 7019bd0将权威前沿统一为riseMs=90、risePower=3；不同高度均按同一90ms到顶，特效逐柱直接读取frontY，不另建弹道时钟。Runtime适配器订阅warning/erupt/front/sustain/end，用只读presentationState获取真实fade/done；按核心1200ms持续与400ms无伤衰减播放，不在end之后追加旧750ms尾巴。正常结束、取消、R、退出均清整组。已通过的压力预警读取原warningMs，erupt当帧清该柱，PNG及播放参数保持。
