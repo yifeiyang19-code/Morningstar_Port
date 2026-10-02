@@ -33,21 +33,19 @@ async function step(name,action){
  const state=await read();await page.screenshot({path:path.join(out,`${String(report.steps.length+1).padStart(2,'0')}-${name}.png`)});
  report.steps.push({name,status:'PASS',ms:Date.now()-start,state});write();console.log('PASS '+name);
 }
-async function walk(x){
+async function walkToPlatformBase(key){
  const start=await read(),deadline=Date.now()+10000;let held='';
- try{while(true){const s=await read();if(Math.abs(s.x-x)<10&&s.grounded)break;assert(Date.now()<deadline,`A/D walk stalled at ${s.x},${s.y}; target ${x}`);const key=x>s.x?'d':'a';if(key!==held){if(held)await page.keyboard.up(held);await page.keyboard.down(key);held=key;}await frames(1);}}
+ try{while(true){const s=await read(),p=platform(s,key),x=p.x+p.width/2;if(Math.abs(s.x-x)<30&&s.grounded)break;assert(Date.now()<deadline,`A/D walk stalled at ${s.x},${s.y}; moving ${key} center ${x}`);const input=x>s.x?'d':'a';if(input!==held){if(held)await page.keyboard.up(held);await page.keyboard.down(input);held=input;}await frames(1);}}
  finally{if(held)await page.keyboard.up(held);}
- report.routes.push({name:'Ground A/D walk',inputs:'A/D',start,finish:await read(),targetX:x});
+ report.routes.push({name:'Ground A/D walk below moving '+key,inputs:'A/D; observed platform center',start,finish:await read()});
 }
 async function jumpToP1(){
- // Separate the preceding walk from this D press using the actual double-tap
- // window. Otherwise a short return walk can accidentally trigger a Dash.
- await wait(()=>{const s=window.__towerAcceptance.scene(),c=s.playerController;return !c.directionalDash.isDashing&&s.time.now-c.directionalDash.lastTap.D>c.config.dashDoubleTapWindow+20;});
- const start=await read(),deadline=Date.now()+6000;await page.keyboard.down('d');await tap('Space');
- try{while(true){const s=await read();if(s.x>=31125){await page.keyboard.up('d');break;}assert(Date.now()<deadline,`P1 approach stalled at ${s.x},${s.y}`);await frames(1);}}
- finally{await page.keyboard.up('d');}
+ // Approach the current center with actual ground movement. A single normal
+ // jump tolerates P1's travel during its flight without fixed coordinates.
+ await walkToPlatformBase('P1');
+ const start=await read();assert(start.grounded&&Math.abs(start.y-6272)<3,'P1 boarding starts on the real G floor');await tap('Space');
  await wait(()=>{const s=window.__towerAcceptance.read(),p=s.platforms.find(p=>p.key==='P1');return s.grounded&&Math.abs(s.y-p.y)<3&&s.x>p.x+20&&s.x<p.x+p.width-20;});
- report.routes.push({name:'G to P1',inputs:'D + one Space',start,finish:await read()});
+ report.routes.push({name:'G to moving P1',inputs:'A/D below observed center + one Space',start,finish:await read()});
 }
 async function measureJump(name){
  const start=await read();assert(start.grounded,'Jump begins from a real supported landing');
@@ -82,11 +80,11 @@ window.__towerAcceptance={
  });
  await page.goto(`http://127.0.0.1:${server.address().port}/?scene=rework&area=east&combatLog=1`);await wait(()=>window.__towerAcceptance?.read().ready,null,60000);await frames(4);await page.evaluate(()=>window.__towerAcceptance.attach());
  await step('east-start-fixture-and-normal-jump',async()=>{
-  const s=await read();assert.deepEqual(s.canvas,[1920,1080]);assert.equal(s.zoom,.48);assert(s.inspection);assert(Math.abs(s.x-30400)<8&&Math.abs(s.y-6272)<3);assert.equal(s.platforms.length,5);assert.equal(s.progress,0);assert.equal(platform(s,'P1').motionEnabled,false,'P1 awaits map-art lift relocation');assert(s.platforms.filter(p=>p.key!=='P1').every(p=>p.motionEnabled));
+  const s=await read();assert.deepEqual(s.canvas,[1920,1080]);assert.equal(s.zoom,.48);assert(s.inspection);assert(Math.abs(s.x-30400)<8&&Math.abs(s.y-6272)<3);assert.equal(s.platforms.length,5);assert.equal(s.progress,0);assert(s.platforms.every(p=>p.motionEnabled),'All five platforms move after the authored east lift relocation');
   report.entryFixture={kind:'area=east normal inspection start',state:s};const jump=await measureJump('ordinaryJump');assert(Math.abs(jump.minVy+680)<35,'Ordinary first jump keeps -680/s');assert(jump.rise>235&&jump.rise<275,'Ordinary jump is about 257 world units');
  });
  await step('real-G-to-P1-and-natural-first-charge',async()=>{
-  await walk(30950);await jumpToP1();const before=await read();report.precharge=before;
+  await jumpToP1();const before=await read();report.precharge=before;
   await wait(()=>window.__towerAcceptance.read().platforms.find(p=>p.key==='P1').phase==='charged',null,25000);await frames(3);const charged=await read(),p=platform(charged,'P1');
   assert(charged.grounded&&Math.abs(charged.y-p.y)<3,'Player stands on P1 throughout natural charge');assert(p.contributed);assert.equal(charged.progress,1,'P1 contributes exactly one cell');assert(Math.abs(charged.speed-(60+160/6))<.1,'One cell accelerates every moving platform');
   const events=await page.evaluate(()=>window.__towerAcceptance.observer.events);report.chargeEvents=events;
@@ -103,8 +101,18 @@ window.__towerAcceptance={
   await tap('m');const paused=await read();assert(paused.overview&&paused.paused);await frames(15);const frozen=await read();assert.equal(frozen.clock,paused.clock);assert.deepEqual(frozen.platforms,paused.platforms);assert.equal(frozen.progress,paused.progress);assert.equal(frozen.x,paused.x);await tap('m');await frames(3);assert.equal((await read()).overview,false);report.rider={before,after,paused,frozen};
  });
  await step('real-S-drop-return-G-and-repeat-P1',async()=>{
-  const before=await read();await tap('s');await wait(()=>{const s=window.__towerAcceptance.read();return s.grounded&&Math.abs(s.y-6272)<3;},null,6000);const ground=await read();assert(Math.abs(ground.x-before.x)<40,'Single S descends without a fixture reposition');report.routes.push({name:'P2 through one-way platforms to G',inputs:'One S',start:before,finish:ground});
-  await walk(30950);await jumpToP1();const repeated=await read();assert.equal(repeated.progress,2,'Returning to already-contributed P1 does not add another cell');assert(platform(repeated,'P1').contributed);assert.equal(platform(repeated,'P1').phase,'charged','High jump remains available until EMP');report.routes.push({name:'G to contributed P1 again',inputs:'A/D + one Space',finish:repeated});
+  const before=await read(),drops=[];
+  while(Math.abs((await read()).y-6272)>=3){
+   assert(drops.length<2,'At most the actual P2 and P1 layers are crossed');
+   // A moving lower platform may catch the player. Drop one layer at a time;
+   // separate real S presses using the production double-tap window.
+   await wait(()=>{const s=window.__towerAcceptance.scene(),c=s.playerController;return !c.directionalDash.isDashing&&s.time.now-c.directionalDash.lastTap.S>c.config.dashDoubleTapWindow+20;});
+   const start=await read();assert(start.grounded,'Each S starts on a real supported platform');await tap('s');
+   await wait(y=>{const s=window.__towerAcceptance.read();return s.grounded&&s.y>y+100;},start.y,6000);
+   const finish=await read();assert(Math.abs(finish.x-start.x)<40,'Each single S descends without a fixture reposition');drops.push({inputs:'One S',start,finish});
+  }
+  const ground=await read();report.routes.push({name:'P2 through actual one-way layers to G',inputs:drops.map(d=>'S').join(', '),drops,start:before,finish:ground});
+  await jumpToP1();const repeated=await read();assert.equal(repeated.progress,2,'Returning to already-contributed P1 does not add another cell');assert(platform(repeated,'P1').contributed);assert.equal(platform(repeated,'P1').phase,'charged','High jump remains available until EMP');report.routes.push({name:'G to contributed P1 again',inputs:'A/D + one Space',finish:repeated});
  });
  await step('real-R-clears-old-platforms-and-charge',async()=>{
   await page.evaluate(()=>{const old=window.__towerAcceptance.scene().towerCharge;window.__towerOld={system:old,objects:old.platforms.map(p=>p.obj),sprites:old.platforms.map(p=>p.sprite)};});await page.keyboard.press('r');await wait(()=>window.__towerAcceptance.read().ready&&window.__towerAcceptance.read().inspection);await frames(4);
