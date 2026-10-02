@@ -4,6 +4,16 @@
 
 ## 2026-10-01
 
+### boss-core：右塔充能基础切片与西地下管网超压
+
+- 2026-10-01用户批准总控室/双时钟方案，并明确删除东地下管网超压、仅西地下可用。区域选择与21项规则检查同步，不新增东地下替代招式；旧素材保留。右塔不重复贡献凑六格，等上方平台扩建。
+- 新TowerChargeState / FullPortTowerCharge复用五台600×50灰盒和同一碰撞/导航位置，12秒选2台、4秒满能、每台一格、高跳首跳速度乘sqrt(1.5)、随脉冲台进度60→220/s、S下穿、载人、M冻结和R清理。FullPortGlobalEMP接三波传播、一次环境命中、4秒/狂暴2秒击晕、墙内完整机体移出、召唤物清除、炮台断电与控制台10秒断电接口；干扰只提供世界期限，专属特效待核心接入。所有推荐参数集中TOWER_TUNING；事件及双时钟待实现协议见Right-tower-console-clock-plan.md。
+- 新规则检查：充能10组、EMP10组PASS；既有管网21项、能源8项、伤害9项、追击10组PASS。六/八台夹具不替代自然六格实机或狂暴验收。
+- 初次五台实机使用area=east普通巡览入口作为明确起点，A/D、Space、S、M、R真实输入，无状态/位置/时钟/生命赋值。6步/7段路线PASS、错误0、169份源码哈希一致：普通跳高251.25→378.42（1.506倍），无输入两秒平台/玩家同移−228.56；一次贡献、再踩不加格和高跳保留通过。证据仅本地artifacts/acceptance/tower/2026-10-02T00-55-41-912Z/。原脚本短间隔D误触Dash的FAIL保留，改等待实际双击窗口，不改玩法。
+- 同步新地图前基础验收41项/32段真实键盘路线PASS、错误0，证据artifacts/acceptance/2026-10-02T00-56-27-105Z/。此时P1因旧梯位置暂静止；main随后完成右梯外移，合并后须重测五台动态，不以本组替代。
+- 本轮代码文件：PlayerController、PlayerMovement、FullPortScene、FullPortArena、FullPortEncounter、FullPortOverpressure；新增TowerChargeState、FullPortTowerCharge、FullPortGlobalEMP，以及check_tower_charge、check_global_emp、acceptance_tower；更新管网检查及验收说明。截图/输入日志/trace仅留artifacts/，不提交。
+
+
 ### map-east：总控室结构变更（已实现待验收）
 
 - 用户明确确认v2：东地下由货运隧道改为右塔下方总控室，仅B2梯进出；取消隧道/列车、检修道、两站两杆、六个固定喷口与格挡充能。右塔03五台方案保持，Defense仍只读。已整份读取主目录tmp/handoff/right-tower-underground-brief.md，worktree内该临时文件不存在；未把推荐数值当成结构验收通过。

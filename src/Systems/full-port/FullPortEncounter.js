@@ -51,11 +51,16 @@ export default class FullPortEncounter {
  damageBoss(amount,source,context={}){
    if(source==='turret-hit')return this.turretHit(context);
    if(!this.environmentHit(source,context))return;
-   this.scene.bossTraversal.cancelApproach('environment hit');
-   this.learning.recordWeaponHit(source,{amount,...context});this.scene.facilities?.cancelLink('environment hit');this.pressure.cancel('environment hit');
-   this.action=null;this.demolition=null;this.stunUntil=this.clock+(source==='易爆货箱'?2500:2300);this.nextAttack=this.stunUntil+400;
-   this.scene.boss.setVelocity(0,0).play('boss_hurt_anim',false);this.sound('boss_landing_impact_clean');
+   this.interruptBoss(source,source==='易爆货箱'?2500:2300,{amount,...context});
    this.log('environment-damage',{amount,source,...context});
+ }
+ interruptBoss(source,stunMs=2300,context={}){
+   if(this.result||this.scene.inspection||!this.energy.canAttack)return false;
+   this.scene.bossTraversal.cancelApproach('environment hit');
+   this.learning.recordWeaponHit(source,context);this.scene.facilities?.cancelLink('environment hit');this.pressure.cancel('environment hit');
+   this.action=null;this.demolition=null;this.stunUntil=this.clock+stunMs;this.nextAttack=this.stunUntil+400;
+   this.scene.boss.setVelocity(0,0).play('boss_hurt_anim',false);this.sound('boss_landing_impact_clean');
+   this.log('boss-interrupted',{source,stunMs,...context});return true;
  }
  turretHit(context={}){
    if(this.result||this.scene.inspection)return 0;
