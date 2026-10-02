@@ -60,4 +60,7 @@ check('barrier proof uses unchanged jump height during active burst and permits 
 check('world pause leaves the profile frozen and shutdown releases gravity and the step subscription',()=>{
  const f=fixture();launch(f);const before=f.body.gravity.y;assert(f.movement.jumpBurst);close(f.body.gravity.y,before);assert.equal(f.world.listenerCount('worldstep'),1);delete f.scene.physics.world;f.scene.events.emit('shutdown');close(f.body.gravity.y,0);assert.equal(f.world.listenerCount('worldstep'),0);
 });
+check('barrier refuses an obstacle met only by the reverse approach of the faster asymmetric arc',()=>{
+ const f=fixture();f.scene.layout={stairs:[],lifts:[]};f.scene.arena={allRects:[[0,1000,3000,80],[1558,792,8,12]]};assert.equal(barrierPlacement(f.scene,{x:1400,y:1000}),null);
+});
 console.log(`PASS jump burst: ${groups} rule groups`);

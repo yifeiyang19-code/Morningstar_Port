@@ -24,12 +24,15 @@ export function barrierPlacement(scene,candidate,ignore=null){
  const obstacles=scene.arena.allRects.filter(r=>r!==floor&&r!==ignore);
  if(obstacles.some(r=>overlap(rect,r)))return null;
  // Swept sample bounds include 1/120 s motion and extra clearance so no thin
- // ceiling/wall can hide between samples. Reverse direction uses the same arc.
+ // ceiling/wall can hide between samples. Faster ascent makes the arc
+ // asymmetric, so prove both approaches independently.
  for(let i=0;i<=180;i++){
   const time=t*i/180,feet=y-jumpRiseAt(profile,time);
-  const body=[x-half+speed*time-w/2-4,feet-h-4,w+8,h+8];
-  if(obstacles.some(r=>overlap(body,r)))return null;
-  if(time>0&&time<t&&overlap(body,rect))return null;
+  for(const direction of [-1,1]){
+   const body=[x-direction*half+direction*speed*time-w/2-4,feet-h-4,w+8,h+8];
+   if(obstacles.some(r=>overlap(body,r)))return null;
+   if(time>0&&time<t&&overlap(body,rect))return null;
+  }
  }
  return {x,y,rect,floor,left:x-half,right:x+half,key:candidate.key,score:candidate.score};
 }
