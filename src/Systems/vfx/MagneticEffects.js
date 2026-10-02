@@ -25,21 +25,50 @@ export function selectApprovedMagneticAssets(m,d) {
 }
 const selected=selectApprovedMagneticAssets(manifest,delivery);
 const NATIVE_SCALE=25/12;
-// Existing approved pixels are cropped at their native scale, never stretched.
+export const MAGNETIC_CARGO_DEPTH=Object.freeze({body:453,wrap:454});
+const NATIVE_WRAPS={
+ 84:{id:'magnetic-cargo-wrap-176',body:[180,84],frame:[240,156],pivot:[119.5,77.5]},
+ 108:{id:'magnetic-cargo-wrap-224',body:[229,108],frame:[300,192],pivot:[150,95.5]},
+ 123:{id:WRAP,body:[262,123],frame:[336,216],pivot:[168,108]}
+};
+// Preserve both native edges; shorten by cropping the middle, lengthen by repeating it.
+function cropAxis(source,target,pivot) {
+ const delta=pivot-source/2,segments=[];
+ let destination=-target/2-delta;
+ const add=(start,size)=>{segments.push({start,size,origin:(start-destination)/source});destination+=size;};
+ if(target<=source){const left=Math.ceil(target/2);add(0,left);add(source-(target-left),target-left);}
+ else{
+  const left=Math.ceil(source/2),extra=target-source;add(0,left);
+  for(let remaining=extra;remaining>0;remaining-=24)add(Math.floor(source/2)-12,Math.min(24,remaining));
+  add(left,source-left);
+ }
+ return segments;
+}
+// Only current native Cargo families are adapted; the real crate remains untouched.
 export function nativeMagneticCrateVariant(b) {
- const sprite=b?.sprite,match=/^cargo-east-built-crate-(blue|red|yellow)-(\d+)-123$/.exec(sprite?.texture?.key||'');
- if(!match)return;
- const width=Number(match[2]),height=123;
- if(width<1||width>262||![b.w,b.h,sprite.displayWidth,sprite.displayHeight,sprite.scaleX,sprite.scaleY,sprite.originX,sprite.originY].every(Number.isFinite)||
-    Math.abs(b.w-width*NATIVE_SCALE)>1||Math.abs(b.h-height*NATIVE_SCALE)>1||
-    Math.abs(sprite.displayWidth-b.w)>1||Math.abs(sprite.displayHeight-b.h)>1||
+ const sprite=b?.sprite,key=sprite?.texture?.key||'';
+ const match=/^cargo-east-built-crate-(blue|red|yellow|damaged)(-tall)?-(\d+)-(\d+)$/.exec(key)||
+  /^cargo-final-built-crate-(blue|red|yellow|damaged)(-tall)?-(\d+)-(\d+)-frame$/.exec(key);
+ const upper=/^cargo-final-built-upper-yellow-large-(\d+)-(\d+)-frame$/.exec(key);
+ const gap=/^cargo-east-gap-crate-(F10|F51|F52|F53)(?:-damaged)?$/.exec(key);
+ if(!match&&!upper&&!gap)return;
+ const width=match?Number(match[3]):upper?Number(upper[1]):sprite.frame?.cutWidth;
+ const height=match?Number(match[4]):upper?Number(upper[2]):sprite.frame?.cutHeight;
+ if(width<1||width>262||![84,108,123,184,246].includes(height)||(match?.[2]&&height<=123)||
+    ![b.w,b.h,sprite.displayWidth,sprite.displayHeight,sprite.scaleX,sprite.scaleY,sprite.originX,sprite.originY].every(Number.isFinite)||
+    Math.abs(b.w-width*NATIVE_SCALE)>1+1e-8||Math.abs(b.h-height*NATIVE_SCALE)>1+1e-8||
+    Math.abs(sprite.displayWidth-b.w)>1+1e-8||Math.abs(sprite.displayHeight-b.h)>1+1e-8||
     Math.abs(sprite.scaleX-NATIVE_SCALE)>1e-9||Math.abs(sprite.scaleY-NATIVE_SCALE)>1e-9||
     sprite.frame?.cutWidth!==width||sprite.frame?.cutHeight!==height)return;
- const padded=width+74,left=Math.ceil(padded/2),right=padded-left;
- return {colour:match[1],nativeFootprint:[width,height],wrap:WRAP,cloneTerrain:true,
+ const tier=NATIVE_WRAPS[height]||NATIVE_WRAPS[123];
+ const padded=[width+tier.frame[0]-tier.body[0],height+tier.frame[1]-tier.body[1]];
+ const xs=cropAxis(tier.frame[0],padded[0],tier.pivot[0]),ys=cropAxis(tier.frame[1],padded[1],tier.pivot[1]);
+ // An unchanged axis needs one full frame, rather than two identical half sprites.
+ if(padded[1]===tier.frame[1])ys.splice(0,ys.length,{start:0,size:tier.frame[1],origin:tier.pivot[1]/tier.frame[1]});
+ return {colour:match?.[1]|| (upper?'yellow':null),nativeFootprint:[width,height],wrap:tier.id,cloneTerrain:true,
+  wrapFrame:tier.frame,paddedFootprint:padded,
   status:'runtime-adaptation-awaiting-review',
-  parts:[{crop:[0,0,left,216],origin:[padded/2/336,.5]},
-   {crop:[336-right,0,right,216],origin:[(336-padded/2)/336,.5]}]};
+  parts:ys.flatMap(y=>xs.map(x=>({crop:[x.start,y.start,x.size,y.size],origin:[x.origin,y.origin]})))};
 }
 
 /** Artwork follows authoritative crate centres; no motion, selection or damage is simulated here. */
@@ -58,7 +87,8 @@ export default class MagneticEffects {
    (!Number.isFinite(b.sprite.displayWidth)||Math.abs(b.sprite.displayWidth*COMBAT_ZOOM-v.bodyVisibleBounds[2])<=1)&&
    (!Number.isFinite(b.sprite.displayHeight)||Math.abs(b.sprite.displayHeight*COMBAT_ZOOM-v.bodyVisibleBounds[3])<=1)&&
    this.assets.sheets.has(v.wrap)&&this.assets.sheets.has(v.terrainBody));
-  return approved??(this.assets.sheets.has(WRAP)&&this.assets.animations.has(WRAP)?nativeMagneticCrateVariant(b):undefined);
+  const native=approved?null:nativeMagneticCrateVariant(b);
+  return approved??(native&&this.assets.sheets.has(native.wrap)&&this.assets.animations.has(native.wrap)?native:undefined);
  }
  supported(b){return !!this.variant(b);}
  own(c,id,x,y,depth){const sprite=this.assets.create(id,x,y,depth);c.objects.push(sprite);this.assets.sample(sprite,id,0);return sprite;}
@@ -68,6 +98,12 @@ export default class MagneticEffects {
   if(!records.has(crate.crateId))records.set(crate.crateId,{context:c,crateId:crate.crateId,at:this.s.encounter.clock,wrap:null,body:null,reflected:false,departed:false});
   return records.get(crate.crateId);
  }
+ setCargoAlpha(entry,crate) {
+  const progress=Number.isFinite(crate.windupProgress)?Math.min(1,Math.max(0,crate.windupProgress)):0;
+  const alpha=crate.mode==='home-windup'?0.1+0.9*progress:1;
+  for(const wrap of entry.wrapParts??[entry.wrap])if(wrap?.active)wrap.setAlpha(alpha);
+  if(entry.body?.active)entry.body.setAlpha(alpha);
+ }
  onCrateMode(crate,previous,c) {
   if(this.dead)return;this.lockWarnings.onCrateMode(crate,c);
   const entry=this.entry(crate,c);
@@ -75,17 +111,18 @@ export default class MagneticEffects {
   if(!PURPLE.has(crate.mode)||entry.reflected){this.removePurple(entry);return;}
   const b=this.actual(crate.crateId);if(!b)return;
   const variant=this.variant(b);if(!variant){this.missingCrateTypes.add(`${b.sprite?.texture?.key}:${b.w}x${b.h}`);return;}
-  const depth=b.sprite.depth??452;entry.wrapAnimation=variant.wrap;entry.bodyAnimation=variant.terrainBody;
+  const depth=Math.max(b.sprite.depth??452,MAGNETIC_CARGO_DEPTH.body-1);entry.wrapAnimation=variant.wrap;entry.bodyAnimation=variant.terrainBody;
   if(variant.cloneTerrain) {
    entry.adaptation=variant;
-   if(!entry.wrap){entry.wrapParts=variant.parts.map(part=>this.own(c,WRAP,crate.x,crate.y,depth+2).setCrop(...part.crop).setOrigin(...part.origin));entry.wrap=entry.wrapParts[0];}
+   if(!entry.wrap){entry.wrapParts=variant.parts.map(part=>this.own(c,variant.wrap,crate.x,crate.y,depth+2).setCrop(...part.crop).setOrigin(...part.origin));entry.wrap=entry.wrapParts[0];}
    if(!entry.body){const sprite=b.sprite;entry.body=this.s.add.sprite(sprite.x,sprite.y,sprite.texture.key,sprite.frame.name)
     .setScale(sprite.scaleX,sprite.scaleY).setOrigin(sprite.originX,sprite.originY).setDepth(depth+1)
     .setTint(0xc781ff).setFlipX(sprite.flipX).setFlipY(sprite.flipY).setVisible(false);c.objects.push(entry.body);this.s.uiCamera?.ignore(entry.body);}
-   return;
+   this.setCargoAlpha(entry,crate);return;
   }
   if(!entry.wrap&&this.assets.sheets.has(variant.wrap))entry.wrap=this.own(c,variant.wrap,crate.x,crate.y,depth+2);
   if(!entry.body&&this.assets.sheets.has(variant.terrainBody))entry.body=this.own(c,variant.terrainBody,crate.x,crate.y,depth+1).setVisible(false);
+  this.setCargoAlpha(entry,crate);
  }
  play(type,p,c) {
   if(this.dead)return;this.lockWarnings.play(type,p,c);this.mech.play(type,p,c);
@@ -129,12 +166,17 @@ export default class MagneticEffects {
   for(const entry of this.cargo.get(c.id)?.values()||[]) {
    const crate=c.crates.get(entry.crateId),b=this.actual(entry.crateId);
    if(!crate||!b||!PURPLE.has(crate.mode)||entry.reflected){this.removePurple(entry);continue;}
-   for(const wrap of entry.wrapParts??[entry.wrap])if(wrap?.active){wrap.setPosition(crate.x,crate.y);this.assets.sample(wrap,entry.wrapAnimation,now-entry.at);}
+   // The core already shakes its real centre and sprite; never add a second offset.
+   const depth=Math.max(b.sprite.depth??452,MAGNETIC_CARGO_DEPTH.body-1);
+   for(const wrap of entry.wrapParts??[entry.wrap])if(wrap?.active){wrap.setPosition(crate.x,crate.y).setDepth(depth+2);this.assets.sample(wrap,entry.wrapAnimation,now-entry.at);}
    if(entry.body?.active){
-    if(entry.adaptation){const sprite=b.sprite;entry.body.setPosition(sprite.x,sprite.y).setOrigin(sprite.originX,sprite.originY).setFrame(sprite.frame.name).setFlipX(sprite.flipX).setFlipY(sprite.flipY);}
+    if(entry.adaptation){const sprite=b.sprite;
+     if(entry.body.texture?.key!==sprite.texture.key)entry.body.setTexture(sprite.texture.key,sprite.frame.name);
+     entry.body.setPosition(sprite.x,sprite.y).setScale(sprite.scaleX,sprite.scaleY).setOrigin(sprite.originX,sprite.originY).setFrame(sprite.frame.name).setFlipX(sprite.flipX).setFlipY(sprite.flipY);}
     else{entry.body.setPosition(crate.x,crate.y);this.assets.sample(entry.body,entry.bodyAnimation,now-entry.at);}
-    entry.body.setVisible(this.obstructed(b,crate));
+    entry.body.setDepth(depth+1).setVisible(this.obstructed(b,crate));
    }
+   this.setCargoAlpha(entry,crate);
   }
   this.lockWarnings.update(c,now);
   const departures=this.departures.get(c.id)||[];

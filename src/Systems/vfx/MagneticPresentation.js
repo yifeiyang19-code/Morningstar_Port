@@ -110,7 +110,7 @@ export default class MagneticPresentation {
    }
    if(m?.castId===c.id) {
     const player=s.player?.body?.center;
-    c.magnetized={...c.magnetized,until:m.until,...(point(player)?{x:player.x,y:player.y}:{})};
+    c.magnetized={...c.magnetized,until:m.until,waitingVolley:!!m.waitingVolley,launchedAt:m.launchedAt??null,...(point(player)?{x:player.x,y:player.y}:{})};
    }else c.magnetized=null;
    this.effects?.update?.(c,now);
    if(c.ended&&!c.crates.size&&!c.magnetized&&!this.effects?.hasActive?.(c))this.clearCast(c);
