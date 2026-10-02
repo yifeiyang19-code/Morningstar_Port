@@ -25,7 +25,7 @@ export function buildEast(ctx){
   const surface=deck('East floating '+p.key,p.centerX-300,p.y,600,50,false,
    {graybox:true,rail:false,region:'east',platformKey:p.key,fill:'#a6bac4'});
   return {...p,surfaceId:surface.id,width:600,thickness:50,phase:'static-greybox',
-   motionReady:false,pending:['boss-core-motion','map-art-east-lift-relocation']};
+   motionReady:false,pending:['boss-core-motion']};
  });
  // User-approved map-art interface: shaft meets the east boundary; calls stay on its left.
  d.lifts.push({id:'east',x:32008,w:440,callX:31918,callSide:'left',stops:['G','B2'],ys:[6272,7808],initial:'B2',rule:'east'});

@@ -7,7 +7,9 @@ export function buildWorldInterfaces(ctx){
  deck('west ground',160,6272,1600,104,true);d.gate=deck('B1 return hatch',1760,6272,450,104,true);
  deck('west ground east',2210,6272,8734,104,true);
  deck('east ground west',22016,6272,9992,104,true);
- solid('west boundary',96,128,64,8000);solid('east boundary',32448,128,64,8000);
+ solid('west boundary',96,128,64,8000);
+ // Seal the exterior void too: Blink must not bypass the unchanged inner boundary.
+ solid('east boundary',32448,128,320,8064);
 }
 
 export function buildWestReturnInterface(ctx){

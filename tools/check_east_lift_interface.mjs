@@ -1,9 +1,16 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {buildFullPort,REGIONS} from '../src/Systems/full-port/FullPortLayout.js';
+import BlinkAbility from '../src/PlayerAbilities/BlinkAbility.js';
 import FullPortFacilities from '../src/Systems/full-port/FullPortFacilities.js';
 const d=buildFullPort(),lift=d.lifts.find(l=>l.id==='east');
 assert.equal(lift.x,32008);assert.equal(lift.w,440);assert.equal(lift.x+lift.w,32448);
+const boundary=d.solids.find(r=>r.name==='east boundary');
+assert.equal(boundary.x,32448);assert.equal(boundary.x+boundary.w,d.width);assert.equal(boundary.y+boundary.h,d.height);
+const blink=new BlinkAbility({map:{widthInPixels:d.width,heightInPixels:d.height},isSolidAtWorld:(x,y)=>d.solids.some(r=>x>=r.x&&x<=r.x+r.w&&y>=r.y&&y<=r.y+r.h)},null,null,null);
+globalThis.Phaser={Math:{Clamp:(n,a,b)=>Math.max(a,Math.min(b,n))}};
+assert.equal(blink.findSafeBlinkPoint(32560,7773),null,'Blink cannot strand the player behind the world boundary');
+assert(blink.isPlayerAreaEmpty(31918,7773),'Left call point remains a valid standing area');
 assert.equal(lift.callX,31918);assert.equal(lift.callSide,'left');
 assert.deepEqual(lift.stops,['G','B2']);assert.deepEqual(lift.ys,[6272,7808]);assert.equal(lift.initial,'B2');
 assert.deepEqual(REGIONS.find(r=>r.id==='underEast').bounds,[29376,6376,3072,1816]);
