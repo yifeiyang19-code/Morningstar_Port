@@ -64,4 +64,4 @@ Boss 主动出招专项：`node tools/acceptance_aggression.cjs`。默认12分�
 
 轮廓专项：`node tools/check_scavenger_contour.mjs`、`node tools/check_scavenger_contour_vfx.mjs`，以及 `node tools/acceptance_scavenger.cjs` 的Cargo真箱/入口斜坡真实D+Space步骤。初始定位和单招隔离明确为fixture；移动箱及移除目前是逻辑验证，凸角/端帽精修和坡面裁片接缝待视觉审阅。
 
-右塔五台切片：`node tools/acceptance_tower.cjs` 以真实A/D、Space、S、M、R输入，等待自然12秒选台/4秒充满，检查一次贡献、高跳、移动承载、重复踩台、暂停及重试清理；输出明确PASS/FAIL与失败步骤。截图、输入状态、源码哈希和trace保存在本地 `artifacts/acceptance/tower/<UTC时间>/`，不提交。`node tools/check_tower_charge.mjs` 和 `node tools/check_global_emp.mjs` 检查调参、事件、冷却、EMP效果与清理；六/八台夹具仅规则验证，当前五台不能自然触发六格EMP。五台完整行程已随最右梯启用，整塔攀登/专属表现/总控室和子弹时间另验收。
+右塔五台切片（2026-10-01体验修正）：`node tools/acceptance_tower.cjs` 以真实A/D、Space、S、M、R输入，等待自然12秒选台/4秒充满，检查踩台立即耗散并存一次2倍跳高、离台后使用/只强化一次、未踩台满能3秒后800ms清空、真正重新充满可再贡献、开局不同方向、载人/暂停/重试。输出PASS/FAIL、失败步骤；截图、apex跳高证据、源码哈希和trace保存在本地 `artifacts/acceptance/tower/<UTC时间>/`，不提交。规则入口：`node tools/check_tower_charge.mjs`、`node tools/check_tower_adapter.mjs`、`node tools/check_global_emp.mjs`；规则夹具不能替代自然六格EMP/狂暴实机。五台完整行程已随最右梯启用，整塔攀登/专属表现/总控室和子弹时间另验收。

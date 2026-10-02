@@ -5,13 +5,16 @@ export const TOWER_TUNING = Object.freeze({
     chargeIntervalMs: 12000, // Recommended interval.
     chargeBatchSize: 2,
     chargeDurationMs: 4000, // Recommended time to fill.
+    chargeHoldMs: 3000, // Recommended pickup window once full.
+    chargeDecayMs: 800, // Recommended fast discharge, also after a pickup.
     capacity: 6,
     windupMs: 500,
     chargeCooldownMs: 60000, // Recommended charging freeze after EMP.
     speedMin: 60, // Recommended world units/s.
     speedMax: 220,
-    jumpHeightMultiplier: 1.5, // Recommended height, not a velocity multiplier.
-    jumpVelocityMultiplier: Math.sqrt(1.5),
+    jumpHeightMultiplier: 2, // Recommended clearer boost; height, not velocity.
+    jumpVelocityMultiplier: Math.sqrt(2),
+    initialDirectionClearanceFraction: 0.25, // Prefer alternating starts with a usable runway.
     dropThroughMs: 900, // Match the existing S drop-through window.
     footTolerance: 8, // World-unit tolerance for actual platform contact.
     waveCount: 3, // Recommended full-map EMP values.
@@ -40,7 +43,7 @@ export default class TowerChargeState {
             origin: { ...TOWER_TUNING.origin, ...tuning.origin } };
         // Height and launch speed must stay consistent when tuning the boost.
         this.tuning.jumpVelocityMultiplier = Math.sqrt(this.tuning.jumpHeightMultiplier);
-        for (const key of ['chargeIntervalMs', 'chargeDurationMs', 'capacity', 'chargeBatchSize',
+        for (const key of ['chargeIntervalMs', 'chargeDurationMs', 'chargeHoldMs', 'chargeDecayMs', 'capacity', 'chargeBatchSize',
             'windupMs', 'chargeCooldownMs', 'speedMin', 'speedMax', 'jumpHeightMultiplier']) {
             if (!Number.isFinite(this.tuning[key]) || this.tuning[key] <= 0)
                 throw new TypeError(`${key} must be positive and finite`);
@@ -60,6 +63,7 @@ export default class TowerChargeState {
         this.cursor = 0;
         this.platforms = new Map(platformIds.map(id => [id, {
             id, state: 'uncharged', charge: 0, chargeElapsed: 0,
+            chargedElapsed: 0, decayElapsed: 0, chargeSerial: 0,
             contributed: false, boostAvailable: false,
         }]));
     }
@@ -84,14 +88,17 @@ export default class TowerChargeState {
         }, this.clock);
     }
 
-    /** Repeated contact may still use the charged platform's high jump,
-     * but only the first contact contributes one EMP cell in this cycle.
+    /** Consume this full charge once. The caller stores the player's single
+     * jump pickup; this platform no longer grants jumps during its discharge.
      */
     touch(platformId) {
         const platform = this.platforms.get(platformId);
         if (!platform || platform.state !== 'charged' || platform.contributed
             || this.progress >= this.tuning.capacity) return false;
         platform.contributed = true;
+        platform.boostAvailable = false;
+        platform.state = 'decaying';
+        platform.decayElapsed = 0;
         const previous = this.progress++;
         this.platformEvent(platform, 'charged');
         this.progressEvent(previous);
@@ -115,6 +122,12 @@ export default class TowerChargeState {
             const platform = platforms[index];
             if (platform.state !== 'uncharged') continue;
             platform.state = 'charging';
+            platform.chargeElapsed = 0;
+            platform.chargedElapsed = 0;
+            platform.decayElapsed = 0;
+            platform.charge = 0;
+            platform.contributed = false;
+            platform.boostAvailable = false;
             this.platformEvent(platform, 'uncharged');
             selected++;
             lastIndex = index;
@@ -137,25 +150,33 @@ export default class TowerChargeState {
         this.cooldownUntil = this.clock + this.tuning.chargeCooldownMs;
         this.nextChargeAt += this.tuning.chargeCooldownMs;
         for (const platform of this.platforms.values()) {
-            if (platform.state !== 'charged') continue;
-            platform.state = 'uncharged';
-            platform.charge = 0;
-            platform.chargeElapsed = 0;
-            platform.contributed = false;
-            platform.boostAvailable = false;
-            changed.push(platform);
+            if (platform.state !== 'charged' && platform.state !== 'decaying') continue;
+            const from = platform.state;
+            this.clear(platform);
+            changed.push({ platform, from });
         }
         // Subscribers see an already-reset tower when the wave is launched.
         this.emit('tower-emp-fired', {
             castId, ...this.tuning.origin, waveCount: this.tuning.waveCount,
             waveSpeed: this.tuning.waveSpeed, waveIntervalMs: this.tuning.waveIntervalMs,
         }, this.clock);
-        for (const platform of changed) this.platformEvent(platform, 'charged');
+        for (const { platform, from } of changed) this.platformEvent(platform, from);
         this.progressEvent(previous);
     }
 
+    clear(platform) {
+        platform.state = 'uncharged';
+        platform.charge = 0;
+        platform.chargeElapsed = 0;
+        platform.chargedElapsed = 0;
+        platform.decayElapsed = 0;
+        platform.contributed = false;
+        platform.boostAvailable = false;
+    }
+
     /** Process exact scheduled boundaries, including large-delta overshoot.
-     * A cooldown freezes both charging ages and time until the next selection.
+     * A cooldown freezes charging, full-charge and discharge ages, as well as
+     * time until the next selection. No real-time reads belong in this model.
      */
     advance(worldMs) {
         if (!Number.isFinite(worldMs) || worldMs < 0)
@@ -170,19 +191,41 @@ export default class TowerChargeState {
             for (const platform of this.platforms.values()) {
                 if (platform.state === 'charging')
                     next = Math.min(next, this.clock + this.tuning.chargeDurationMs - platform.chargeElapsed);
+                else if (platform.state === 'charged')
+                    next = Math.min(next, this.clock + this.tuning.chargeHoldMs - platform.chargedElapsed);
+                else if (platform.state === 'decaying')
+                    next = Math.min(next, this.clock + this.tuning.chargeDecayMs - platform.decayElapsed);
             }
             const spent = Math.max(0, next - this.clock);
             this.clock = next;
             for (const platform of this.platforms.values()) {
-                if (platform.state !== 'charging') continue;
-                platform.chargeElapsed = Math.min(this.tuning.chargeDurationMs, platform.chargeElapsed + spent);
-                platform.charge = platform.chargeElapsed / this.tuning.chargeDurationMs;
-                if (this.tuning.chargeDurationMs - platform.chargeElapsed <= EPSILON) {
-                    platform.chargeElapsed = this.tuning.chargeDurationMs;
-                    platform.charge = 1;
-                    platform.state = 'charged';
-                    platform.boostAvailable = true;
-                    this.platformEvent(platform, 'charging');
+                if (platform.state === 'charging') {
+                    platform.chargeElapsed = Math.min(this.tuning.chargeDurationMs, platform.chargeElapsed + spent);
+                    platform.charge = platform.chargeElapsed / this.tuning.chargeDurationMs;
+                    if (this.tuning.chargeDurationMs - platform.chargeElapsed <= EPSILON) {
+                        platform.chargeElapsed = this.tuning.chargeDurationMs;
+                        platform.charge = 1;
+                        platform.state = 'charged';
+                        platform.chargedElapsed = 0;
+                        platform.chargeSerial++;
+                        platform.boostAvailable = true;
+                        this.platformEvent(platform, 'charging');
+                    }
+                } else if (platform.state === 'charged') {
+                    platform.chargedElapsed = Math.min(this.tuning.chargeHoldMs, platform.chargedElapsed + spent);
+                    if (this.tuning.chargeHoldMs - platform.chargedElapsed <= EPSILON) {
+                        platform.state = 'decaying';
+                        platform.decayElapsed = 0;
+                        platform.boostAvailable = false;
+                        this.platformEvent(platform, 'charged');
+                    }
+                } else if (platform.state === 'decaying') {
+                    platform.decayElapsed = Math.min(this.tuning.chargeDecayMs, platform.decayElapsed + spent);
+                    platform.charge = 1 - platform.decayElapsed / this.tuning.chargeDecayMs;
+                    if (this.tuning.chargeDecayMs - platform.decayElapsed <= EPSILON) {
+                        this.clear(platform);
+                        this.platformEvent(platform, 'decaying');
+                    }
                 }
             }
             if (this.readyAt !== null && this.clock + EPSILON >= this.readyAt) this.fire();
