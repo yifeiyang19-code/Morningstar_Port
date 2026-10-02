@@ -50,7 +50,7 @@
 
 ### 原生模块与世界钟动画（已实现待验收）
 
-[模块清单与摆放数据](../../assets/images/regions/underEast/monitor-wall/manifest.json)包含26张运行PNG、18色underEast色板、固定25/12、来源分类及各帧规格。蓝钢共架/屏壳/斜面台/房间结构从已确认概念的现有位图裁切或重复段改造，中央投光以概念为参考补画并离线缩图/量化；原8屏素材保留。电梯本体、门、井左按钮及所有碰撞/路线保持，不因美术改几何。
+[模块清单与摆放数据](../../assets/images/regions/underEast/monitor-wall/manifest.json)中监控墙本体使用26张运行PNG，本轮房间侧电梯饰面另增11张，共37张；18色underEast色板、固定25/12、来源分类及各帧规格保持。蓝钢共架/屏壳/斜面台/房间结构从已确认概念的现有位图裁切或重复段改造，中央投光以概念为参考补画并离线缩图/量化；原8屏素材保留。电梯本体、门、井左按钮及所有碰撞/路线保持，不因美术改几何。
 
 - 两块墙上工作屏保留全港4:1轮廓与当晚记录；两块台面小屏独立于15墙屏位。工作屏慢扫描、轻闪，四块雪花使用两档原生八帧素材，画面上下滚动/闪屏，各自随机恢复正常约500ms再回雪花，不同步轮换。
 - 青色屏光与中央墙面/台面/地面投光、雪花灰光、爆电瞬闪全部用原生纹理叠加并随世界时间改变亮度，不使用代码画光形状。统一蓝钢房间材质，地板在B2井口连续收口。最终同机位截图Rec.709取样：左/右安静墙面中位数21.57%，中央控制台上方局部投光44.71%；后者是光池而非整层背景亮度。
@@ -58,7 +58,7 @@
 - 全部信号/扫描/投光/火花/粒子在世界钟推进后采样。优先读取核心`clocks.worldNow`，当前主线回退读取`encounter.clock`；M、Capture及场景暂停冻结，恢复不补播暂停时间，R清理旧对象/监听/本区纹理后只建一份新实例。
 - 8008真实E/D/S下B2、A到台前、两墙/Q越界拒绝、E/D/W返G、二次下行、Boss追击与真实命中、R共17项通过；320帧连续动态采样验证四屏异步、4–15秒随机爆电及同粒子一次反弹。20%权威世界钟夹具1000ms真实时间仅推进200ms，重复同钟不二次推进；此夹具只验本区消费世界钟，不能替代尚未接入的总控台全局双时钟。
 
-正式实机/灰度与输入/动画采样仅留本地`artifacts/map-east/control-room/monitor-room-runtime/full-input-retry-r/`；预览`http://127.0.0.1:8008/?scene=rework&area=underEast`。仍待用户判断材质、中央投光及正式动态；总控台E/主屏展开和全局20%双时钟由boss-core接入，`console.implemented=false`与`mainScreen.integrationPending=true`保留。
+正式实机/灰度与输入/动画采样仅留本地`artifacts/map-east/control-room/monitor-room-runtime/full-input-retry-r/`；预览`http://127.0.0.1:8008/?scene=rework&area=underEast`。当前总控室本体基本通过，新增房间侧电梯衔接仍待用户判断；总控台E/主屏展开和全局20%双时钟由boss-core接入，`console.implemented=false`与`mainScreen.integrationPending=true`保留。
 
 核心接口：`console.mainScreenId`关联`screens.mainScreen`的`bounds/contentBounds/mapWorldBounds/mapAspect/consoleId`。核心应投影`contentBounds`为展开起点，目标读`portScreenLayout`，面板动画用界面钟；本区域不复制UI尺寸常量、不改普通M全图功能。
 
