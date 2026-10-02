@@ -109,7 +109,7 @@ function installDockWalkReview(s,panel,onKey,repair){
    const spans=(step.stairs?s.layout.stairs.filter(r=>r.name.startsWith(step.stairs+' ')):s.layout.platforms.filter(r=>r.name.startsWith(step.platform+' ')).map(r=>({x1:r.x,x2:r.x+r.w}))).sort((x,y)=>Math.min(x.x1,x.x2)-Math.min(y.x1,y.x2));
    for(let i=0;i<spans.length-1;i++){
     const left=Math.max(spans[i].x1,spans[i].x2),right=Math.min(spans[i+1].x1,spans[i+1].x2);
-    if(step.stairs&&right-left<=b.width&&step.y>b.bottom+10)continue;
+    if(right-left<=b.width+12&&(step.platform||step.y>b.bottom+10))continue;
     const edge=dir>0?left:right,remaining=(edge-b.center.x)*dir,id=a.index+':'+i;
     if((step.x-edge)*dir<1)continue;
     if(remaining>=-6&&remaining<=36&&!a.jumps.has(id)){
