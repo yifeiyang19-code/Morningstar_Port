@@ -45,17 +45,20 @@ export function buildDock(ctx){
  for(const [x,y,w] of [[12920,6464,200],[13220,6656,220],[20300,6656,240]])deck('dock stair landing',x,y,w,55);
  for(const a of [[12614,6272,13000,6464],[13000,6464,13300,6656],[13300,6656,13600,6848],[20000,6848,20400,6656],[20400,6656,21020,6272]])stair('Drydock stair',...a);
  wall(13460,5408,7210,1056,0,SHIP_HULL);
- // Thin collision strips follow the actual irregular cabin walls, not its AABB.
- for(let y=5408;y<6464;y+=32){const scan=y+16,xs=[];for(let i=0,j=SHIP_HULL.length-1;i<SHIP_HULL.length;j=i++){const a=SHIP_HULL[i],b=SHIP_HULL[j];if((a[1]>scan)!==(b[1]>scan))xs.push(a[0]+(b[0]-a[0])*(scan-a[1])/(b[1]-a[1]));}if(xs.length){const l=Math.min(...xs),r=Math.max(...xs);closedWall('Ship bow wall',l-70,y,70,32);closedWall('Ship stern wall',r,y,70,32);}}
- deck('Ship inner keel',14200,6464,5720,56,true,grey);
+ // Continuous visible inner walls have no stepping lips; the curved shell is background only.
+ closedWall('Ship bow wall',13390,5408,70,1024);
+ // The inaccessible aft void is sealed visibly, so a Blink cannot strand a unit in it.
+ closedWall('Ship stern wall',19680,5408,1060,1066);
+ deck('Ship inner keel',13460,6464,7280,56,true,grey);
  deck('Cold shore roof',13320,5408,260,42,false,grey);
- const middle=[[[13680,13810],[13680,13840]],[[13900,14030],[13880,14060]],[[14120,14250],[14100,14260]],[[14300,14500],[14290,14500]],[[14680,15050],[14680,15090]],[[15160,15320],[15120,15350]],[[15400,15580],[15380,15610]],[[15680,15810],[15640,15860]],[[15920,16230],[15890,16270]],[[16350,16480],[16310,16520]],[[16610,17000],[16560,17000]]];
- middle.forEach((p,i)=>fragment('Cold middle fragment '+(i+1),p[0],p[1],5888,'A'));
- const roof=[[[14640,15160],[14640,15200]],[[15280,15440],[15240,15490]],[[15580,15800],[15530,15900]],[[16120,16360],[16120,16400]],[[16480,16700],[16440,16740]],[[16840,16980],[16780,17000]]];
- roof.forEach((p,i)=>fragment('Cold roof fragment '+(i+1),p[0],p[1],5408,'B'));
- deck('Cold lower floor',13960,6432,3120,42,false,grey);
+ // Fallen plates remain at their damaged elevation after repair. Only their landing area grows.
+ const middle=[[[13680,13780],[13680,13850],5888],[[13950,14050],[13910,14090],6000],[[14170,14250],[14130,14260],5968],[[14300,14500],[14290,14500],5888],[[14680,14940],[14680,15000],6048],[[15120,15220],[15060,15280],5984],[[15400,15520],[15340,15580],5888],[[15720,15820],[15660,15880],6032],[[16020,16180],[15940,16260],5968],[[16400,16490],[16320,16580],6048],[[16710,17000],[16640,17000],5888]];
+ middle.forEach((p,i)=>fragment('Cold middle fragment '+(i+1),p[0],p[1],p[2],'A'));
+ const roof=[[[14640,14960],[14600,15020],5408],[[15180,15400],[15080,15450],5536],[[15640,15820],[15510,15900],5440],[[16120,16260],[16120,16320],5408],[[16480,16640],[16360,16740],5568],[[16860,17000],[16780,17000],5408]];
+ roof.forEach((p,i)=>fragment('Cold roof fragment '+(i+1),p[0],p[1],p[2],'B'));
+ deck('Cold lower floor',13460,6432,3620,42,true,grey);
  deck('Engine lower floor',17080,6432,2520,42,true,grey);
- deck('Aft lower floor',19600,6432,500,42,false,grey);
+ deck('Aft lower floor',19600,6432,1070,42,true,grey);
  deck('Engine sealed roof',17040,5408,2560,42,true,grey);
  deck('Aft roof',19600,5408,1070,42,false,grey);
  closedWall('Engine left upper wall',17000,5408,80,240);
