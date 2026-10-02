@@ -36,7 +36,8 @@ function advance(q,ms,{skill=true,step=25}={}){
  while(q.e.clock<end){const dt=Math.min(step,end-q.e.clock);q.e.clock+=dt;q.e.statuses.update(dt,q.e.clock);if(skill&&q.skill.action&&!q.e.result)q.skill.update();}
 }
 function fire(q){advance(q,q.skill.action.warningMs);assert.equal(q.skill.action.stage,'active');}
-function reach(q,b=q.s.player.body){const a=q.skill.action,c=a.columns[0],arrival=a.releasedAt+(c.bottomY-b.bottom)/T.riseSpeed*1000+1;advance(q,Math.max(0,arrival-q.e.clock));}
+function frontArrival(c,y){const progress=Math.max(0,Math.min(1,(c.bottomY-y)/(c.bottomY-c.topY)));return T.riseMs*(1-(1-progress)**(1/T.risePower));}
+function reach(q,b=q.s.player.body){const a=q.skill.action,c=a.columns[0],arrival=a.releasedAt+frontArrival(c,b.bottom)+1;advance(q,Math.max(0,arrival-q.e.clock));}
 const named=(q,name)=>q.events.filter(e=>e.name===name);
 const keys=(data,expected)=>assert.deepEqual(Object.keys(data).sort(),[...expected].sort());
 function emptyGap(q){const [a,b]=[...q.skill.action.columns].sort((a,b)=>a.x-b.x);return body((a.x+b.x)/2-17,q.s.player.body.top);}
@@ -57,7 +58,7 @@ check('piercing also refuses selection and direct start while jet exists',()=>{
  assert.equal(FullPortSkills.prototype.choose.call(skill),null);assert.equal(FullPortSkills.prototype.start.call(skill,'piercing'),false);
 });
 check('recommended v2 values retain1800 base warning,700 recovery and30s cooldown',()=>{
- assert(Object.isFrozen(T));assert.deepEqual({...T},{warning:1800,minWarning:1000,recover:700,cooldown:30000,initialDelay:14000,rest:1200,width:180,count:3,minCount:2,maxCount:4,spacing:375,minLayers:1.5,maxLayers:4,bottomOffset:40,riseSpeed:3000,sustain:1200,fade:400,firstDamage:100,cap:300,burnDps:50,burnDuration:4000,burnInterval:250,slowAmount:.5,slowDuration:2000,learningSamples:8,responseSamples:6});
+ assert(Object.isFrozen(T));assert.deepEqual({...T},{warning:1800,minWarning:1000,recover:700,cooldown:30000,initialDelay:14000,rest:1200,width:180,count:3,minCount:2,maxCount:4,spacing:375,minLayers:1.5,maxLayers:4,bottomOffset:40,riseMs:90,risePower:3,sustain:1200,fade:400,firstDamage:100,cap:300,burnDps:50,burnDuration:4000,burnInterval:250,slowAmount:.5,slowDuration:2000,learningSamples:8,responseSamples:6});
 });
 check('warning exposes three independent differently tall columns without code lines or borrowed arc art',()=>{
  const q=setup();assert(q.skill.start());const a=q.skill.action;
@@ -95,6 +96,10 @@ check('heights use live sharedFLOORS and respond to a future1024-per-storey left
   const q=setup();q.skill.start();const c=q.skill.action.columns;
   assert(c.every(c=>c.bottomY===FLOORS.G+T.bottomOffset));assert.equal(c[0].bottomY-c[0].topY,4*1024);
   assert(c.every(c=>c.bottomY-c.topY>=1.5*1024&&c.bottomY-c.topY<=4*1024));assert.equal(new Set(c.map(c=>c.topY)).size,3);
+  q.s.player.body=emptyGap(q);fire(q);advance(q,33);
+  for(const column of c){const height=column.bottomY-column.topY;close((column.bottomY-column.frontY)/height,1-(1-33/90)**3);assert.equal(column.topAt,q.skill.action.releasedAt+90);}
+  advance(q,57);assert(c.every(c=>c.frontY===c.topY&&c.stage==='sustain'));
+  for(const event of named(q,'erupt')){const column=c.find(c=>c.id===event.data.columnId);close(event.data.riseSpeed,(column.bottomY-column.topY)*1000/90);}
  }finally{Object.assign(FLOORS,saved);}
 });
 check('warning and presentation snapshots copy geometry and cannot mutate authoritative columns',()=>{
@@ -110,24 +115,48 @@ check('standing and airborne lock use the same next-floor origin at G and1F',()=
   assert(q.skill.action.columns.every(c=>c.bottomY===FLOORS[next]+T.bottomOffset),'Airborne origin must follow the nearest floor below the feet');
  }
 });
-check('the3000-per-second front advances continuously and a higher player is not hit before arrival',()=>{
+check('the fast eased front advances continuously and a higher player is not hit before arrival',()=>{
  const q=setup();q.skill.start();fire(q);const a=q.skill.action,c=a.columns[0];q.s.player.body=body(c.x-17,FLOORS['3F']-70);
- const distance=c.bottomY-q.s.player.body.bottom,travel=distance/T.riseSpeed*1000;
- advance(q,travel-1);close(c.frontY,c.bottomY-(q.e.clock-a.releasedAt)*3);assert.equal(q.e.damage.hp,2000);assert.equal(named(q,'hit').length,0);
+ const travel=frontArrival(c,q.s.player.body.bottom),height=c.bottomY-c.topY;
+ advance(q,travel-1);close(c.frontY,c.bottomY-height*(1-(1-(q.e.clock-a.releasedAt)/90)**3));assert.equal(q.e.damage.hp,2000);assert.equal(named(q,'hit').length,0);
  advance(q,2);assert.equal(q.e.damage.hp,1900);assert.equal(named(q,'hit').length,1);assert(c.frontY<q.s.player.body.bottom);
+});
+check('short and long columns start at their bottoms, reach about75percent at33ms and both reach the top at90ms',()=>{
+ const q=setup();q.skill.start();q.s.player.body=emptyGap(q);fire(q);const a=q.skill.action,columns=[...a.columns].sort((a,b)=>(a.bottomY-a.topY)-(b.bottomY-b.topY)),short=columns[0],long=columns.at(-1);
+ assert(long.bottomY-long.topY>short.bottomY-short.topY);assert(a.columns.every(c=>c.frontY===c.bottomY&&c.stage==='rise'&&c.topAt===a.releasedAt+90));
+ advance(q,16,{step:16});
+ for(const c of [short,long]){const progress=(c.bottomY-c.frontY)/(c.bottomY-c.topY);close(progress,1-(1-16/90)**3);assert(progress>0&&progress<1,'First rendered frame must rise without teleporting to the top');assert.equal(c.stage,'rise');}
+ advance(q,17,{step:17});
+ for(const c of [short,long]){const progress=(c.bottomY-c.frontY)/(c.bottomY-c.topY);close(progress,1-(1-33/90)**3);assert(progress>.74&&progress<.76);assert.equal(c.stage,'rise');}
+ advance(q,56);assert(a.columns.every(c=>c.frontY>c.topY&&c.stage==='rise'));advance(q,1);assert(a.columns.every(c=>c.frontY===c.topY&&c.stage==='sustain'));
+ assert.equal(named(q,'sustain').length,3);const snapshot=q.skill.presentationState();assert.deepEqual(snapshot.columns,a.columns);assert(snapshot.columns.every(c=>c.riseMs===90&&c.risePower===3));snapshot.columns[0].frontY=Infinity;snapshot.columns[0].riseMs=999;assert.equal(a.columns[0].frontY,a.columns[0].topY);assert.equal(a.columns[0].riseMs,90);
+ for(const event of named(q,'erupt')){const c=a.columns.find(c=>c.id===event.data.columnId);close(event.data.riseSpeed,(c.bottomY-c.topY)*1000/90);}
 });
 check('solid floors never block an arrived column or mutate player, floor and other-object collision data',()=>{
  const q=setup();q.skill.start();const rects=[...q.s.arena.allRects],before=JSON.stringify(rects);q.s.player.body=body(700,FLOORS['3F']-70);const player={...q.s.player.body};
  fire(q);reach(q);assert.equal(q.e.damage.hp,1900);assert.equal(JSON.stringify(q.s.arena.allRects),before);assert(q.s.arena.allRects.every((r,i)=>r===rects[i]));assert.deepEqual(q.s.player.body,player);
 });
-check('each column independently reaches its top and sustains for1200ms before a400ms non-damaging fade',()=>{
+check('every differently tall column reaches its top at90ms and sustains for1200ms before a400ms non-damaging fade',()=>{
  const q=setup();q.skill.start();fire(q);q.s.player.body=emptyGap(q);const a=q.skill.action;
- const sorted=[...a.columns].sort((a,b)=>a.topAt-b.topAt),short=sorted[0],long=sorted.at(-1);
- advance(q,short.topAt-q.e.clock);assert.equal(short.stage,'sustain');assert.equal(short.frontY,short.topY);assert.equal(long.stage,'rise');
+ const sorted=[...a.columns].sort((a,b)=>(a.bottomY-a.topY)-(b.bottomY-b.topY)),short=sorted[0],long=sorted.at(-1);
+ assert.equal(short.topAt,long.topAt);advance(q,short.topAt-q.e.clock);assert.equal(short.stage,'sustain');assert.equal(short.frontY,short.topY);assert.equal(long.stage,'sustain');assert.equal(long.frontY,long.topY);
  assert.equal(named(q,'sustain').filter(e=>e.data.columnId===short.id).length,1);
  advance(q,T.sustain-1);assert.equal(short.stage,'sustain');q.s.player.body=body(short.x-17,FLOORS['1F']-70);advance(q,1);
  assert.equal(short.stage,'fade');assert.equal(q.e.damage.hp,2000);assert.equal(named(q,'hit').length,0);
  advance(q,T.fade-1);assert.equal(short.stage,'fade');advance(q,1);assert.equal(short.stage,'done');
+});
+check('a frame that crosses the90ms top still enters sustain and retains contact through the final active millisecond',()=>{
+ const q=setup();q.skill.start();q.s.player.body=emptyGap(q);fire(q);const a=q.skill.action,c=a.columns[0];
+ advance(q,120,{step:120});assert(a.columns.every(c=>c.stage==='sustain'&&c.frontY===c.topY));assert.equal(named(q,'sustain').length,3);assert.equal(q.e.damage.hp,2000);
+ assert.equal(c.topAt,a.releasedAt+90);advance(q,c.topAt+T.sustain-1-q.e.clock);assert(a.columns.every(c=>c.stage==='sustain'));
+ q.s.player.body=body(c.x-17,c.topY+5);q.skill.update();assert.equal(q.e.damage.hp,1900);assert.equal(named(q,'hit').length,1);assert(q.e.statuses.regenBlocked);
+ advance(q,1);assert(a.columns.every(c=>c.stage==='fade'));const damage=q.hits.length;q.e.statuses.destroy('test-isolate-contact');q.skill.update();assert.equal(q.hits.length,damage,'Fade must never add contact damage');
+});
+check('coarse frame updates cannot shorten the1200ms sustain or turn its last frame into harmless fade',()=>{
+ const q=setup();q.skill.start();q.s.player.body=emptyGap(q);fire(q);const a=q.skill.action,c=a.columns[0];
+ advance(q,T.riseMs+T.sustain-1,{step:T.riseMs+T.sustain-1});assert.equal(c.stage,'sustain');assert.equal(c.frontY,c.topY);assert.equal(named(q,'sustain').length,3);
+ q.s.player.body=body(c.x-17,c.topY+5);q.skill.update();assert.equal(q.e.damage.hp,1900);assert.equal(named(q,'hit').length,1);
+ advance(q,1);assert.equal(c.stage,'fade');assert.equal(named(q,'sustain').length,3);
 });
 check('late entry during sustain applies first100 damage once and refreshes burn and slow on reentry',()=>{
  const q=setup();q.skill.start();fire(q);const a=q.skill.action,c=a.columns[0];q.s.player.body=emptyGap(q);advance(q,c.topAt-q.e.clock+10);
@@ -191,6 +220,16 @@ check('only reached intersecting lifts are pushed once and highest destinations 
  for(let i=0;i<180;i++)advanceLift(west,.05);assert.equal(west.y,FLOORS['5F']);assert.equal(west.moving,false);
  const r=setup();r.s.player.body=body(2790,FLOORS['3F']-70);const l=lift('crown',2770);r.s.facilities.lifts.push(l);r.skill.start();fire(r);reach(r);assert.equal(l.stops[l.target],'T');assert.equal(l.ys[l.target],FLOORS.T);
  assert.equal(named(q,'lift').length,1);assert.equal(named(r,'lift').length,1);
+});
+check('future tower floor coordinates and reordered lift stops preserve90ms fronts and the actual highest destination',()=>{
+ const saved={...FLOORS};try{
+  for(const [i,key]of ['G','1F','2F','3F','4F','5F'].entries())FLOORS[key]=saved.G-i*1024;
+  FLOORS.T=saved.G-6*1024;FLOORS.B1=saved.G+1024;FLOORS.B2=saved.G+2048;
+  for(const id of ['west','crown']){const q=setup(),l=lift(id,400);l.stops.reverse();l.ys.reverse();l.at=l.stops.findIndex(k=>FLOORS[k]===l.y);q.s.player.body=body(700,FLOORS[id==='crown'?'3F':'1F']-70);q.s.facilities.lifts.push(l);q.skill.start();fire(q);const initial=l.y;
+   assert.equal(l.pushes,undefined);advance(q,90);const highest=Math.min(...l.ys),stop=l.stops[l.ys.indexOf(highest)];assert.equal(l.ys[l.target],highest);assert.equal(l.stops[l.target],stop);assert.equal(named(q,'lift')[0].data.targetStop,stop);assert.equal(l.y,initial,'The jet must not teleport a lift');assert.equal(l.pushes,1);
+   for(let i=0;i<180;i++)advanceLift(l,.05);assert.equal(l.y,highest);assert.equal(l.moving,false);assert.equal(stop,id==='crown'?'T':'5F');
+  }
+ }finally{Object.assign(FLOORS,saved);}
 });
 check('one lift intersecting multiple columns is pushed once per cast',()=>{
  const q=setup(),l=lift('west',160);l.w=1100;l.scale=l.w/591;q.s.facilities.lifts.push(l);q.skill.start();fire(q);reach(q);advance(q,600);

@@ -289,6 +289,105 @@
       "height": 25,
       "provenance": "现有素材改造",
       "source": "approved camera cable raster; native cropped/repeated lead and transparent cleanup"
+    },
+    {
+      "id": "lift-shaft-wall",
+      "file": "lift-shaft-wall.png",
+      "type": "image",
+      "width": 212,
+      "height": 688,
+      "provenance": "现有素材改造",
+      "source": "approved room wall raster, repeated native panel joins, one palette shade darker; behind original rails/car"
+    },
+    {
+      "id": "lift-ceiling-extension",
+      "file": "lift-ceiling-extension.png",
+      "type": "image",
+      "width": 154,
+      "height": 31,
+      "provenance": "现有素材改造",
+      "source": "approved ceiling repeated/cropped at native density, outside shared shaft"
+    },
+    {
+      "id": "lift-shaft-collar",
+      "file": "lift-shaft-collar.png",
+      "type": "image",
+      "width": 212,
+      "height": 31,
+      "provenance": "现有素材改造",
+      "source": "approved ceiling native segments with rail aperture; rear trim, preserves full shared collision opening"
+    },
+    {
+      "id": "lift-exterior-wall",
+      "file": "lift-exterior-wall.png",
+      "type": "image",
+      "width": 154,
+      "height": 872,
+      "provenance": "现有素材改造",
+      "source": "approved thick room wall metal face and edge, native repeats on existing world boundary"
+    },
+    {
+      "id": "lift-floor-extension",
+      "file": "lift-floor-extension.png",
+      "type": "image",
+      "width": 154,
+      "height": 38,
+      "provenance": "现有素材改造",
+      "source": "approved native floor repeated across existing outer boundary base"
+    },
+    {
+      "id": "lift-door-surround",
+      "file": "lift-door-surround.png",
+      "type": "image",
+      "width": 247,
+      "height": 148,
+      "provenance": "现有素材改造",
+      "source": "approved room steel lintel and jamb raster; existing entire 211x132 cabin/frame bbox cut out"
+    },
+    {
+      "id": "lift-threshold",
+      "file": "lift-threshold.png",
+      "type": "image",
+      "width": 211,
+      "height": 12,
+      "provenance": "现有素材改造",
+      "source": "approved steel floor raster, native plate begins at existing feet y7808"
+    },
+    {
+      "id": "lift-call-wallplate",
+      "file": "lift-call-wallplate.png",
+      "type": "image",
+      "width": 58,
+      "height": 74,
+      "provenance": "现有素材改造",
+      "source": "approved wall panel raster and native seam bezel, behind unchanged call button/lamp"
+    },
+    {
+      "id": "lift-floor-indicator-lit",
+      "file": "lift-floor-indicator-lit.png",
+      "type": "image",
+      "width": 35,
+      "height": 14,
+      "provenance": "现有素材改造",
+      "source": "approved small console screen housing; B2 text uses existing project UI font, palette cleanup"
+    },
+    {
+      "id": "lift-floor-indicator-off",
+      "file": "lift-floor-indicator-off.png",
+      "type": "image",
+      "width": 35,
+      "height": 14,
+      "provenance": "现有素材改造",
+      "source": "same native B2 indicator dim state, world-clock sampled from actual east car landing"
+    },
+    {
+      "id": "lift-floor-light",
+      "file": "lift-floor-light.png",
+      "type": "image",
+      "width": 302,
+      "height": 38,
+      "provenance": "现有素材改造",
+      "source": "approved cyan floor projection texture, native crop only; no generated geometry or stretch"
     }
   ],
   "static": [
@@ -339,6 +438,54 @@
       "x": 31149.583333333332,
       "y": 7494,
       "depth": -67
+    },
+    {
+      "assetId": "lift-shaft-wall",
+      "x": 32008,
+      "y": 6376,
+      "depth": -30
+    },
+    {
+      "assetId": "lift-ceiling-extension",
+      "x": 32448,
+      "y": 6744,
+      "depth": 25
+    },
+    {
+      "assetId": "lift-shaft-collar",
+      "x": 32008,
+      "y": 6744,
+      "depth": -21
+    },
+    {
+      "assetId": "lift-floor-extension",
+      "x": 32448,
+      "y": 7808,
+      "depth": 24
+    },
+    {
+      "assetId": "lift-exterior-wall",
+      "x": 32448,
+      "y": 6376,
+      "depth": 24.5
+    },
+    {
+      "assetId": "lift-door-surround",
+      "x": 31970.708333333332,
+      "y": 7524.666666666667,
+      "depth": 25
+    },
+    {
+      "assetId": "lift-threshold",
+      "x": 32008.208333333332,
+      "y": 7808,
+      "depth": 25
+    },
+    {
+      "assetId": "lift-call-wallplate",
+      "x": 31860,
+      "y": 7640,
+      "depth": 10
     }
   ],
   "feeds": [
@@ -447,6 +594,16 @@
       "role": "central",
       "depth": 25,
       "alpha": 0.6
+    },
+    {
+      "assetId": "lift-floor-light",
+      "x": 31818,
+      "y": 7808,
+      "role": "lift-floor",
+      "liftId": "east",
+      "floorY": 7808,
+      "depth": 25,
+      "alpha": 0.7
     }
   ],
   "sparks": {
@@ -488,5 +645,52 @@
     "floorY": 7808
   },
   "geometryLocked": true,
-  "elevatorMaterialReference": "assets/images/rework/full-port/lift-doors/440-frame.png"
+  "elevatorMaterialReference": "assets/images/rework/full-port/lift-doors/440-frame.png",
+  "landingIndicators": [
+    {
+      "assetId": "lift-floor-indicator-lit",
+      "offAssetId": "lift-floor-indicator-off",
+      "x": 32191.541666666668,
+      "y": 7527,
+      "depth": 25,
+      "liftId": "east",
+      "floorY": 7808
+    }
+  ],
+  "liftRoomIntegration": {
+    "collision": false,
+    "liftAssetChanged": false,
+    "shaft": [
+      32008,
+      6376,
+      440,
+      1432
+    ],
+    "outerWall": [
+      32448,
+      6376,
+      320,
+      1816
+    ],
+    "roomFloorY": 7808,
+    "originalCarFrame": [
+      32008.208333333332,
+      7558,
+      439.58333333333337,
+      275
+    ],
+    "surroundAperture": [
+      18,
+      16,
+      211,
+      132
+    ],
+    "buttonAnchor": [
+      31918,
+      7808
+    ],
+    "lightSource": "actual east car at B2 and actual door fraction",
+    "backWallPaletteShade": "#1b2c38",
+    "worldClock": true
+  }
 }

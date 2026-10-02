@@ -4,7 +4,7 @@ import { REGIONS, FLOORS } from './regions/shared.js';
 export const SHAFT_JET_TUNING = Object.freeze({
  warning:1800, minWarning:1000, recover:700, cooldown:30000, initialDelay:14000, rest:1200, width:180,
  count:3, minCount:2, maxCount:4, spacing:375, minLayers:1.5, maxLayers:4,
- bottomOffset:40, riseSpeed:3000, sustain:1200, fade:400,
+ bottomOffset:40, riseMs:90, risePower:3, sustain:1200, fade:400,
  firstDamage:100, cap:300, burnDps:50, burnDuration:4000, burnInterval:250,
  slowAmount:.5, slowDuration:2000, learningSamples:8, responseSamples:6,
 });
@@ -12,6 +12,12 @@ export const SHAFT_JET_TUNING = Object.freeze({
 export function shaftJetHits(column, body) {
  return body.right>column.x-column.width/2 && body.left<column.x+column.width/2 &&
   body.bottom>(column.frontY??column.topY) && body.top<column.bottomY;
+}
+// One authoritative ballistic front for both collision and presentation. The
+// accepted burst covers about 75% at 33ms, but never reaches the top at release.
+export function shaftJetFront(column, elapsed, tuning=SHAFT_JET_TUNING) {
+ const progress=Math.max(0,Math.min(1,elapsed/tuning.riseMs));
+ return column.bottomY-(column.bottomY-column.topY)*(1-(1-progress)**tuning.risePower);
 }
 export default class FullPortShaftJet {
  constructor(owner) {
@@ -47,7 +53,7 @@ export default class FullPortShaftJet {
    const layers=i===0?t.maxLayers:t.minLayers+(i-1)*(t.maxLayers-t.minLayers)/Math.max(1,count-1);
    // Do not clamp the off-screen top to T: different heights must remain different.
    const topY=bottomY-layers*storey;
-   return {id:`${id}-column-${i+1}`,x:v,width:t.width,bottomY,topY,frontY:bottomY,stage:'warning'};
+   return {id:`${id}-column-${i+1}`,x:v,width:t.width,bottomY,topY,frontY:bottomY,stage:'warning',riseMs:t.riseMs,risePower:t.risePower};
   });
  }
  start(){
@@ -70,12 +76,12 @@ export default class FullPortShaftJet {
   s.boss.body.setVelocity(0,0);s.bossTraversal.fx.clear();s.bossTraversal.cue?.setText('井道喷流 · 实体暴露');
   if(a.stage==='warning'&&now-a.at>=a.warningMs){
    a.stage='active';a.releasedAt=now;
-   for(const c of a.columns){c.stage='rise';c.topAt=now+(c.bottomY-c.topY)/t.riseSpeed*1000;this.emit('erupt',{castId:a.id,columnId:c.id,riseSpeed:t.riseSpeed});}
+   for(const c of a.columns){c.stage='rise';c.topAt=now+t.riseMs;this.emit('erupt',{castId:a.id,columnId:c.id,riseSpeed:(c.bottomY-c.topY)*1000/t.riseMs});}
    e.log('shaft-jet-fired',{castId:a.id,columns:a.columns.length});e.sound('destruction_fire_clean');
   }
   if(a.stage==='active'){
    for(const c of a.columns){
-    c.frontY=Math.max(c.topY,c.bottomY-(now-a.releasedAt)*t.riseSpeed/1000);
+    c.frontY=shaftJetFront(c,now-a.releasedAt);
     if(c.stage==='rise')this.emit('front',{castId:a.id,columnId:c.id,frontY:c.frontY});
     if(c.stage==='rise'&&now>=c.topAt){c.stage='sustain';this.emit('sustain',{castId:a.id,columnId:c.id,durationMs:t.sustain});}
     if(now>=c.topAt+t.sustain)c.stage=now<c.topAt+t.sustain+t.fade?'fade':'done';
