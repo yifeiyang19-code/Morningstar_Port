@@ -37,9 +37,9 @@
 
 构建检查包括4×6等大源格、透明角、非空帧、逐帧实际bounds、PNG不超2048、稳定注册、front/base不裁边、body/core侧边不裁、body首尾行相同和独立核心非空。程序无法替代肉眼检查棋盘底、轮廓与画风；须实际查看PNG及正式地图同镜头截图后由用户确认。
 
-## 核心接口待对齐
+## 核心事件已提供，喷发素材仍待接入验收（2026-10-02）
 
-需要boss-core提供castId及柱id、世界原点x/bottomY、终点topY、高度/宽度、预警实际起止、上升实际前沿frontY或可靠时间/速度、到顶及结束/取消事件。命中和状态特效应由真实命中、状态更新/解除事件驱动。待接口确认再接到vfx.play；素材不另建伤害、碰撞、预测、减速或灼烧时钟。
+main的井道v2已提供warning（整组columns）、erupt/front/sustain（逐柱）、hit/burn/lift及end事件，以及只读presentationState()。其中columns[].id/topY/bottomY可映射为旧视觉夹具columnId/top/bottom；真实frontY已经提供，不再作为接口缺项。已批准的skill.shaft-jet压力预警由独立ShaftJetWarningEffects在正式场景播放，逐柱erupt当帧清预警。common.steam喷发柱与玩家状态材质仍未获整套接入批准，不在本轮生产接入中播放。
 
 正式接入应使用统一战斗时钟，M冻结，R/退出/取消清空；绘制穿层柱不删除楼板、不改碰撞体，不修改电梯或地图。循环时长与终止完全来自技能事件，manifest循环只表达视觉，不设技能持续时间。
 
@@ -64,3 +64,5 @@
 事件逐柱传同一castId及不同columnId（非空字符串或有限数字），加上该柱x/width/top/bottom与真实frontY；warning/fired/ended仍订阅既有同名场景事件；实时state通过`vfx.play('shaft-jet.state', 数据)`更新，尚未约定或订阅state事件。ended带columnId只结束该柱，不带columnId结束同一次施放整组。前沿和组释放时刻由技能侧提供，特效模块不另建生产弹道时钟。旧不带columnId的单柱事件兼容保留。取消、战斗时钟回退、R重开/场景退出清整组；M及导出暂停全部冻结。
 
 正式地图组演示：`node tools/check_shaft_jet_vfx_real.cjs --group --video`，输出artifacts/vfx/shaft-jet-group/；沿用正式镜头配置，录像画面标明视觉演示、技能判定未联调。新组表现仍待用户确认。
+
+正式v2当前riseSpeed=3000世界单位/秒，约1.5–4层的到顶时间仍约384–1024ms，与用户已确认的约90ms突然起喷节奏不一致。未更改技能判定或调参；需要boss-core按确认节奏统一真实前沿，再做已批准喷发素材的实机联调。压力预警仍读取当前实际warningMs，绝不延迟真实erupt。

@@ -231,7 +231,7 @@ A/D 移动｜仅空格 跳跃（可二段跳，W 不跳跃）｜W 向上输入�
 ## 5. 当前任务
 > 每项一行；详细过程和证据见链接或 `docs/changelog.md`。用户已通过的项目移到 changelog。
 
-- [ ] **井道喷流v2**（已实现待验收）：多柱/状态/事件已接，新蒸汽待联调。`docs/Boss-shaft-jet-integration.md`
+- [ ] **井道喷流v2**（已实现待验收）：多柱/状态已接，批准预警接入待验；喷发美术待联调。`docs/Boss-shaft-jet-integration.md`
 
 - [ ] **右塔悬浮平台充能**（已实现待验收）：高跳与弹速已通过，完整EMP/狂暴待实测。`docs/Right-tower-console-clock-plan.md`
 - [ ] **码头损毁与修复复验**（已实现待验收）：大断口、不可攀墙及施工闪烁已修，待实玩确认。`docs/changelog.md`
