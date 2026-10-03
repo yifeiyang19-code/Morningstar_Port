@@ -1,0 +1,172 @@
+{
+  "date": "2026-10-03",
+  "status": "implemented-awaiting-review",
+  "authorizedForCoreIntegration": false,
+  "reviewImage": "draft/generated-nozzle-composite.png",
+  "grayImage": "draft/generated-nozzle-gray.png",
+  "stage": "static-first",
+  "canvas": [
+    1920,
+    1080
+  ],
+  "combatZoom": 0.48,
+  "scale": {
+    "numerator": 25,
+    "denominator": 12
+  },
+  "nozzleRule": "One temporary VFX nozzle at each column starting floor only; no map grate or upper-floor source nozzle",
+  "startingFloorPivot": [
+    1162,
+    925
+  ],
+  "upperFloorPivot": [
+    1162,
+    565
+  ],
+  "mainColumnNozzleCount": 1,
+  "upperFloorNozzleCount": 0,
+  "nozzleCell": [
+    96,
+    48
+  ],
+  "nozzlePivot": [
+    48,
+    32
+  ],
+  "nominalColumnWidthWorld": 180,
+  "netNozzleWidthCanvasPx": 86,
+  "netNozzleWidthWorld": 179.16666666666666,
+  "rootCell": [
+    336,
+    144
+  ],
+  "rootPivot": [
+    168,
+    120
+  ],
+  "coolingAfterFadeMs": [
+    1000,
+    2000
+  ],
+  "collisionOrDamageModified": false,
+  "actualClocks": "Core supplies all real phases and floor positions; this is a key-state material board, not a runtime timing implementation",
+  "source": {
+    "backgroundSha256": "3ae48c7a1fd69831be6cfdf1f3979d4f7c604bc651540d1f6d433ce5100338d2",
+    "acceptedSteamBodyUnchanged": true,
+    "newNozzle": "reference-edited single-frame molten floor opening; see generated-nozzle-static.json",
+    "assembly": "Nozzle first, accepted root vapor second; upper floor only accepted vapor texture, no nozzle layer"
+  },
+  "parts": [
+    {
+      "file": "draft/generated-nozzle-warning-static.png",
+      "classification": "modified",
+      "frames": 1,
+      "pivot": [
+        48,
+        32
+      ]
+    },
+    {
+      "file": "draft/generated-nozzle-static.png",
+      "classification": "new",
+      "frames": 1,
+      "pivot": [
+        48,
+        32
+      ]
+    },
+    {
+      "file": "draft/generated-nozzle-root-static.png",
+      "classification": "modified",
+      "frames": 1,
+      "pivot": [
+        168,
+        120
+      ]
+    },
+    {
+      "file": "draft/generated-nozzle-cool-static.png",
+      "classification": "modified",
+      "frames": 1,
+      "pivot": [
+        48,
+        32
+      ]
+    }
+  ],
+  "lifecycleKeyStates": [
+    {
+      "phase": "warning",
+      "position": [
+        70,
+        695
+      ],
+      "size": [
+        336,
+        144
+      ],
+      "floorPivot": [
+        238,
+        815
+      ],
+      "nozzleCount": 1
+    },
+    {
+      "phase": "eruption",
+      "position": [
+        470,
+        695
+      ],
+      "size": [
+        336,
+        144
+      ],
+      "floorPivot": [
+        638,
+        815
+      ],
+      "nozzleCount": 1
+    },
+    {
+      "phase": "cooling",
+      "position": [
+        70,
+        900
+      ],
+      "size": [
+        336,
+        144
+      ],
+      "floorPivot": [
+        238,
+        1020
+      ],
+      "nozzleCount": 1
+    },
+    {
+      "phase": "absent",
+      "position": [
+        470,
+        900
+      ],
+      "size": [
+        336,
+        144
+      ],
+      "floorPivot": [
+        638,
+        1020
+      ],
+      "nozzleCount": 0
+    }
+  ],
+  "existingApprovedManifestAndRuntimePngUnchanged": true,
+  "sheetsMaxDimension": 336,
+  "particleEmitters": 0,
+  "missing": [
+    "User static nozzle visual confirmation",
+    "Generate/heat/sustain/cool/disappear animation",
+    "New nozzle formal manifest and integration authorization"
+  ],
+  "notRuntimeAcceptance": true
+}
