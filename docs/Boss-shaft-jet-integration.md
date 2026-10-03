@@ -68,13 +68,13 @@ node tools/acceptance_shaft_jet.cjs
 
 实机脚本自启私有源码快照服务器，不占用8003；明确初始定位/单技能/持有其他Boss攻击，后续真实A/D、双击方向、E、M、R操作。输出PASS/FAIL、失败步骤、PNG、状态/伤害/电梯日志、源码SHA256及trace到本地 `artifacts/acceptance/boss-shaft-jet/<UTC时间>/`，不提交。是单技能验收，不是全图连续通行或自然AI平衡。
 
-**2026-10-02最新状态：正式压力预警已通过，旧成组喷发柱实机通过已撤回。** ShaftJetWarningEffects保留现有批准预警；旧ShaftJetRuntimePresentation/common.steam只留8004历史实现，不合main。核心先与技能特效素材agent的新版根部格栅、快白芯/慢外汽、穿层雾、顶雾动画对接；新版当前仅静态通过、动画制作中，未获正式接入授权。保持真实front/presentationState、90ms上冲、1200ms持续及400ms衰减，不改判定、伤害或楼板碰撞。动画交付确认后再做正式联调。
+**2026-10-02最新状态：正式压力预警已通过，旧成组喷发柱实机通过已撤回。** ShaftJetWarningEffects保留现有批准预警；旧ShaftJetRuntimePresentation/common.steam只留8004历史实现，不合main。核心先与技能特效素材agent的新版根部格栅、快白芯/慢外汽、穿层雾、顶雾动画对接；新版当前仅静态通过；fx动画b251037的9表80帧已于2026-10-03获用户素材确认，fx正在正式打包；须取得完成且标明接入授权的独立提交后再导入。保持真实front/presentationState、90ms上冲、1200ms持续及400ms衰减，不改判定、伤害或楼板碰撞。动画交付确认后再做正式联调。
 
 已通过的压力预警以及原文字倒计时与“恢复被禁用”保持；玩家状态、命中顿帧、电梯底汽、专属音效与整招平衡仍待完成。旧原始素材保留。
 
-## fx新版播放交接准备（2026-10-03，静态已通过、动画未授权）
+## fx新版播放交接准备（2026-10-03，动画素材已通过、正式包制作中）
 
-已按用户要求与技能特效素材agent对接。当前仅静态合成方向通过，动画制作中；不导入候选图、不以旧common.steam冒充新版。最终尺寸与注册点以动画manifest为准，目前静态：根336×144/pivot(168,120)、穿层336×144/(168,72)、头180×96/(90,6)、内外柱各120×384/(60,192)，均固定25/12、normal混合。
+已按用户要求与技能特效素材agent对接。已直接核对素材agent聊天中用户“技能特效素材允许井道喷流通过。”，本次9表80帧素材及正式尺度预览获确认，允许正式打包并交核心。b251037为此前候选提交，其旧metadata授权false仍作历史；等fx完成独立正式包提交，暂不导入尚未完成工作区、不以旧common.steam冒充新版。最终尺寸与注册点以动画manifest为准，目前静态：根336×144/pivot(168,120)、穿层336×144/(168,72)、头180×96/(90,6)、内外柱各120×384/(60,192)，均固定25/12、normal混合。
 
 - 柱身改为两层连续UV：快白热硬核、慢半透外汽，共用整柱宽度档/脉动相位，重复周期为384源px；不沿用旧96px独立段块，不横纵分别缩放。滚动只读战斗时钟，素材包需明确源px/s、循环相位、预绘宽度帧及动态接缝方法。
 - 根格栅为真实楼板出口，不能直接对齐core.bottomY（下一楼板下40世界单位）。只读实际arena.allRects，在前沿抵达出口/每个楼板交点时启动根或穿层件；碰撞保持。素材需交接根/身/头连接行、揭示裁切界限及格栅掀起、保持打开、落回标签。
@@ -82,3 +82,17 @@ node tools/acceptance_shaft_jet.cjs
 - 正式逐帧bounds统一{x,y,width,height}；静态PIL的[left,top,right,bottom]需转换。包需给满载4柱预算、各帧注册点和用户动画确认/“已授权交给核心接入”标记。
 
 收齐动画交接后再建立新版适配层并做8004正式实机、0.25倍慢放及根/穿层/中段放大检查。旧版复测第二次施放拒绝的夹具问题会在新版联调中修验，不通过更改判定或删除断言绕过。
+
+### 历史候选交接（2026-10-03，b251037提交当时未授权）
+
+fx提交b251037，候选位于其分支assets/vfx/skills/shaft-jet/draft/；交接数据为eruption-root-animation.json、eruption-floor-animation.json、eruption-column-animation.json、eruption-animation-preview.json。9张表、80帧及完整播放标签已交，生产manifest仍仅含批准压力预警，authorizedForCoreIntegration=false。本轮仅核对与记录，不checkout素材、接入代码或合main。
+
+- 连续场仍为384源px周期；白芯向上1550源px/s、外汽410源px/s，对应循环约247.742/936.585ms。两层共用绝对Y原点，采样F(absoluteY-originY+speed×worldClockAge)，不按裁切段重置相位；全部素材固定25/12。差速后内外汽边缘少量叠盖按外汽→硬核绘制，静态互斥不作为动态零叠盖要求。
+- root-grate掀盖/保持/落回、root-vapor-loop、floor-grate/floor-vapor-loop、head-roll、inner/outer pulse及fade标签由这四份数据给出；实际frontY、90ms cubic rise、1200ms hold、400ms fade仍由核心提供。根pivot取真实floor，不以bottomY或bottomY+40代替实际出口查找。
+- fx预览eruption-animation.webm为1920×1080、2.8秒；quarter-speed为11.2秒、同168码流帧，另有eruption-closeup-root/floor/middle.png。均为素材候选预览，不是核心正式实机验收。用户只授权通知进度，不授权接入/合并。
+
+另已收a4d5c7c的slaughter幻影与scare威吓静态候选进度；两包待审、无正式manifest、授权false，不属于本次喷流接入，不修改现有已通过机体、刀光或预警。
+
+### 后续素材确认（2026-10-03）
+
+本轮更新只确认上述井道喷流9表80帧素材：根格栅/侧汽、双层连续上流与同相脉动、穿层格栅/侧汽、顶雾及衰减。fx将把正式PNG放包根并更新manifest，保留已批准压力预警，标“已授权交给核心接入”后交独立提交。核心仍未导入本轮候选；正式包提交号待补。幻影/威吓两个静态候选仍未确认、不得接入。整招实机与未制作的其他素材范围仍待验收。
