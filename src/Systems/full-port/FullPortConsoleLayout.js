@@ -3,8 +3,8 @@ import {CONSOLE_FRAMES} from './FullPortConsoleFrames.js';
 export {CONSOLE_FRAMES} from './FullPortConsoleFrames.js';
 
 const ORDER=[['west','WEST TOWER'],['underWest','UNDER WEST'],['cargo','CARGO'],['dock','CENTRAL DOCK'],['defense','DEFENSE'],['east','EAST TOWER'],['bridge','BRIDGE']];
-export const CONSOLE_REGIONS=Object.freeze(ORDER.map(([id,name])=>{const r=REGIONS.find(r=>r.id===id),f=CONSOLE_FRAMES[id];return Object.freeze({id,name,bounds:[...r.bounds],entry:[...r.entry],frame:[...f.bounds],defaultFocus:{...f.focus},fitAxis:f.fitAxis});}));
-export const CONSOLE_UI=Object.freeze({switchMs:150,zoomStep:1.12,maxZoomFactor:4,interactionRange:220});
+export const CONSOLE_REGIONS=Object.freeze(ORDER.map(([id,name])=>{const r=REGIONS.find(r=>r.id===id),f=CONSOLE_FRAMES[id];return Object.freeze({id,name,bounds:[...r.bounds],entry:[...r.entry],frame:[...f.bounds],defaultFocus:{...f.focus},facilityFocus:{...f.facilityFocus},facilityViewBounds:[...f.facilityViewBounds],fitAxis:f.fitAxis});}));
+export const CONSOLE_UI=Object.freeze({switchMs:150,zoomStep:1.12,maxZoomFactor:4,interactionRange:220,feedRefreshMs:50});
 export const CONSOLE_KEYS=Object.freeze([
  {key:1,name:'TURRET',cost:20,costLabel:'20 POWER'},
  {key:2,name:'EMP PULSE',cost:70,costLabel:'70 POWER'},
@@ -16,7 +16,7 @@ export const CONSOLE_KEYS=Object.freeze([
 export function consolePanelLayout(width,height){
  const rect=(x,y,w,h)=>({x:x*width,y:y*height,width:w*width,height:h*height});
  return {width,height,unit:Math.min(width/100,height/56.25),
-  main:rect(.175,.095,.65,.445),room:rect(.335,.66,.33,.265),
+  main:rect(.175,.095,.65,.445),thumbnail:rect(.175,.55,.65,.055),room:rect(.335,.66,.33,.265),
   left:rect(.03,.105,.13,.425),right:rect(.84,.105,.13,.425),
   guardian:rect(.175,.66,.15,.265),log:rect(.675,.66,.15,.265),
   keys:CONSOLE_KEYS.map((k,i)=>({...k,...rect(i<3?.025:.845,.59+(i%3)*.115,.13,.1)})),
@@ -35,17 +35,28 @@ export function consoleRegionAtPoint(x,y){
 }
 export function consoleFrameFor(region){
  const r=typeof region==='string'?CONSOLE_REGIONS.find(r=>r.id===region):region;
- return {bounds:[...(r.frame||r.bounds)],focus:{...(r.defaultFocus||{x:r.entry[0],y:r.entry[1]})},fitAxis:r.fitAxis||'cover'};
+ return {bounds:[...(r.frame||r.bounds)],focus:{...(r.defaultFocus||{x:r.entry[0],y:r.entry[1]})},facilityFocus:{...(r.facilityFocus||r.defaultFocus)},facilityViewBounds:[...(r.facilityViewBounds||r.frame||r.bounds)],fitAxis:r.fitAxis||'cover'};
 }
 export function consoleDefaultView(region,viewport,boss){
  const frame=consoleFrameFor(region),[x,y,w,h]=frame.bounds;
  const hasBoss=Number.isFinite(boss?.x)&&Number.isFinite(boss?.y)&&consoleRegionAtPoint(boss.x,boss.y).id===region.id&&boss.x>=x&&boss.x<=x+w&&boss.y>=y&&boss.y<=y+h;
- const focus=hasBoss?{x:boss.x,y:boss.y}:frame.focus;
- return {...clampConsoleView(region,viewport,{centerX:focus.x,centerY:focus.y}),focusSource:hasBoss?'boss':'facility',defaultFocus:{...focus}};
+ const focus=hasBoss?{x:boss.x,y:boss.y}:frame.facilityFocus,[,,fw,fh]=frame.facilityViewBounds;
+ const zoom=hasBoss?undefined:Math.max(viewport.width/fw,viewport.height/fh);
+ return {...clampConsoleView(region,viewport,{centerX:focus.x,centerY:focus.y,zoom}),focusSource:hasBoss?'boss':'facility',defaultFocus:{...focus},facilityViewBounds:[...frame.facilityViewBounds]};
+}
+export function consoleThumbnailStripRect(viewport){
+ return {x:viewport.x,y:viewport.y+viewport.height+viewport.height*.0225,width:viewport.width,height:viewport.height*.1236};
 }
 export function consoleThumbnailRect(region,viewport){
- const [,,w,h]=consoleFrameFor(region).bounds,maxWidth=viewport.width*.22,maxHeight=viewport.height*.24,scale=Math.min(maxWidth/w,maxHeight/h),margin=Math.min(viewport.width,viewport.height)*.03;
- return {x:viewport.x+viewport.width-w*scale-margin,y:viewport.y+viewport.height-h*scale-margin,width:w*scale,height:h*scale};
+ const [,,w,h]=consoleFrameFor(region).bounds,strip=consoleThumbnailStripRect(viewport),scale=Math.min(strip.width/w,strip.height/h);
+ return {x:strip.x+(strip.width-w*scale)/2,y:strip.y+(strip.height-h*scale)/2,width:w*scale,height:h*scale};
+}
+export function consoleNavigator(region,strip,view,player,boss){
+ const [x,y,w,h]=consoleFrameFor(region).bounds,axis=['underWest','bridge'].includes(region.id)?'x':'y',range=axis==='x'?[x,x+w]:[y,y+h];
+ const map=value=>strip.x+(value-range[0])/(range[1]-range[0])*strip.width;
+ const point=p=>{const value=p?.[axis];return {x:map(value),value,visible:Number.isFinite(value)&&Number.isFinite(p?.x)&&Number.isFinite(p?.y)&&p.x>=x&&p.x<=x+w&&p.y>=y&&p.y<=y+h};};
+ const start=Math.max(range[0],view[axis]),end=Math.min(range[1],view[axis]+view[axis==='x'?'width':'height']);
+ return {axis,range,rect:{...strip},viewport:{x:map(start),width:map(end)-map(start),start,end},player:point(player),boss:point(boss),endpoints:axis==='x'?['WEST','EAST']:['TOP','BOTTOM']};
 }
 export function consoleWorldToThumbnail(region,rect,point){
  const [x,y,w,h]=consoleFrameFor(region).bounds;
@@ -66,7 +77,7 @@ export function clampConsoleView(region,viewport,view={}){
  const cx=Number.isFinite(view.centerX)?view.centerX:x+w/2,cy=Number.isFinite(view.centerY)?view.centerY:y+h/2;
  const centerX=Math.max(x+worldWidth/2,Math.min(x+w-worldWidth/2,cx));
  const centerY=Math.max(y+worldHeight/2,Math.min(y+h-worldHeight/2,cy));
- return {x:centerX-worldWidth/2,y:centerY-worldHeight/2,width:worldWidth,height:worldHeight,zoom,minZoom,maxZoom:minZoom*CONSOLE_UI.maxZoomFactor,centerX,centerY,worldBounds:{x,y,width:w,height:h},fitAxis:frame.fitAxis,...(view.focusSource?{focusSource:view.focusSource,defaultFocus:{...view.defaultFocus}}:{})};
+ return {x:centerX-worldWidth/2,y:centerY-worldHeight/2,width:worldWidth,height:worldHeight,zoom,minZoom,maxZoom:minZoom*CONSOLE_UI.maxZoomFactor,centerX,centerY,worldBounds:{x,y,width:w,height:h},fitAxis:frame.fitAxis,...(view.focusSource?{focusSource:view.focusSource,defaultFocus:{...view.defaultFocus},...(view.facilityViewBounds?{facilityViewBounds:[...view.facilityViewBounds]}:{})}:{})};
 }
 export function zoomConsoleView(region,viewport,view,direction,anchor={x:viewport.x+viewport.width/2,y:viewport.y+viewport.height/2}){
  const before=clampConsoleView(region,viewport,view),zoom=before.zoom*(direction<0?CONSOLE_UI.zoomStep:1/CONSOLE_UI.zoomStep);

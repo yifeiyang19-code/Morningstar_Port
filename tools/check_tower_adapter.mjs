@@ -36,7 +36,7 @@ check('action lock retains pickup; actual ground or double jump consumes it and 
  const legacy=fixture();legacy.q.s.towerCharge=undefined;const m=movement(legacy.q);legacy.q.s.towerCharge=undefined;m.update(16000,16);close(legacy.body.velocity.y,-680);
 });
 check('initial directions split the authored platforms and avoid almost-immediate endpoint reversal',()=>{
- const platforms=buildFullPort().eastFloatingPlatforms,dirs=platforms.map(initialTowerDirection);assert.deepEqual(dirs,[-1,-1,1,-1,1]);
+ const platforms=buildFullPort().eastFloatingPlatforms,dirs=platforms.map(initialTowerDirection);assert.deepEqual(dirs.slice(0,5),[-1,-1,1,-1,1]);assert.equal(platforms.length,15);
  platforms.forEach((p,i)=>assert((dirs[i]>0?p.maxCenterX-p.centerX:p.centerX-p.minCenterX)>=(p.maxCenterX-p.minCenterX)*T.initialDirectionClearanceFraction));
  assert.equal(towerPlatformColor('decaying',1),towerPlatformColor('charged',1));assert.equal(towerPlatformColor('decaying',0),towerPlatformColor('uncharged',0));assert.notEqual(towerPlatformColor('decaying',.5),towerPlatformColor('charged',1));
 });

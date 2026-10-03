@@ -20,7 +20,7 @@ export default class FullPortConsole {
   this.onPointerUp=()=>{this.drag=null;};
   this.onContextMenu=event=>{if(this.open)event.preventDefault();};
   this.onPostUpdate=()=>this.updateUI(this.uiNow(),0);
-  this.onPreRender=()=>{if(this.open&&!this.s.exporting&&!this.s.overviewOpen){this.view.flushTerrain();this.view.refreshThumbnailTerrain(this.region);}};
+  this.onPreRender=()=>{if(this.open&&!this.s.exporting&&!this.s.overviewOpen){this.view.maintainCoveredViews();const changed=this.view.flushTerrain();this.view.refreshThumbnailTerrain(this.region);this.view.refreshFeeds(changed);}};
   this.onResize=()=>{this.view.resize();this.mainView=clampConsoleView(this.region,this.view.layout.main,this.mainView);};
   this.onShutdown=()=>this.destroy();
   scene.input.keyboard.on('keydown-A',this.onA);scene.input.keyboard.on('keydown-D',this.onD);
@@ -94,8 +94,8 @@ export default class FullPortConsole {
  updateUI(time,delta){
   if(this.disposed)return;const uiNow=this.uiNow();
   this.view.route();
-  if(this.s.exporting||this.s.overviewOpen){for(const c of this.view.cameras)c.setVisible(false);return;}
-  if(this.open)for(const c of this.view.cameras)c.setVisible(true);
+  if(this.s.exporting||this.s.overviewOpen){for(const c of this.view.cameras)c.setVisible(false);this.view.releaseCoveredCameras(!!this.s.exporting);return;}
+  if(this.open)this.view.showCameras();
   if(uiNow===this.lastUiNow&&!this.view.terrainDirty)return;this.lastUiNow=uiNow;this.readProvider();
   if(!this.open)return;
   const boss=this.s.boss?.body?.center||this.s.boss||{x:0,y:0};
@@ -105,7 +105,7 @@ export default class FullPortConsole {
  snapshot(){
   if(this.disposed)return {destroyed:true,open:false,isOpen:false,stage:'A_UI_PREVIEW',previewData:this.state.previewData,listenerCount:0,objects:{total:0,previewChunks:0,fanCopies:0,uiTexts:0}};
   const now=this.uiNow(),view=this.view.snapshot();
-  return {open:this.open,isOpen:this.open,stage:'A_UI_PREVIEW',previewData:this.state.previewData,previewPower:this.state.power,previewWorldScale:this.state.worldScale,displayedPower:this.state.power,displayedWorldScale:this.state.worldScale,state:{...this.state},uiNow:now,worldNow:this.worldNow(),regionId:this.region.id,regionIndex:this.regionIndex,regions:CONSOLE_REGIONS.map(r=>({id:r.id,name:r.name,bounds:[...r.bounds],frame:[...r.frame],defaultFocus:{...r.defaultFocus},fitAxis:r.fitAxis})),mainView:{...this.mainView},roomView:{...view.cameras.room.worldView,zoom:view.cameras.room.zoom,centerX:view.cameras.room.worldView.x+view.cameras.room.worldView.width/2,centerY:view.cameras.room.worldView.y+view.cameras.room.worldView.height/2},transitionUiMs:CONSOLE_UI.switchMs,transitionProgress:Math.max(0,Math.min(1,(now-this.transitionStartedAt)/CONSOLE_UI.switchMs)),keys:CONSOLE_KEYS.map(k=>({...k,enabled:false})),logs:this.logs.map(x=>({...x})),listenerCount:this.disposed?0:11,...view};
+  return {open:this.open,isOpen:this.open,stage:'A_UI_PREVIEW',previewData:this.state.previewData,previewPower:this.state.power,previewWorldScale:this.state.worldScale,displayedPower:this.state.power,displayedWorldScale:this.state.worldScale,state:{...this.state},uiNow:now,worldNow:this.worldNow(),regionId:this.region.id,regionIndex:this.regionIndex,regions:CONSOLE_REGIONS.map(r=>({id:r.id,name:r.name,bounds:[...r.bounds],frame:[...r.frame],defaultFocus:{...r.defaultFocus},facilityFocus:{...r.facilityFocus},facilityViewBounds:[...r.facilityViewBounds],fitAxis:r.fitAxis})),mainView:{...this.mainView},roomView:{...view.cameras.room.worldView,zoom:view.cameras.room.zoom,centerX:view.cameras.room.worldView.x+view.cameras.room.worldView.width/2,centerY:view.cameras.room.worldView.y+view.cameras.room.worldView.height/2},transitionUiMs:CONSOLE_UI.switchMs,transitionProgress:Math.max(0,Math.min(1,(now-this.transitionStartedAt)/CONSOLE_UI.switchMs)),keys:CONSOLE_KEYS.map(k=>({...k,enabled:false})),logs:this.logs.map(x=>({...x})),listenerCount:this.disposed?0:11,...view};
  }
  destroy(){
   if(this.disposed)return;this.close('manual');this.disposed=true;
