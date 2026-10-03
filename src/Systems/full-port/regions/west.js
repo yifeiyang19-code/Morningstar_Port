@@ -10,7 +10,7 @@ export function buildWest(ctx){
  const floors=['G','1F','2F','3F','4F','5F','T'];
  const west=d.westGreybox={floors,platforms:[],mezzanines:[],pipes:[],grates:[],routes:{},plates:[],atrium:{x:1000,y:1152,w:1720,h:5120},drop:{x:2068,y:128,w:112,h:6144},vent:{x:2784,y:4224,w:360,h:2048,from:'G',to:'2F',corePending:true},interfaces:{A1:[3232,128],A2:[3232,4096],A3:[3232,6272]}};
  art({kind:'westBlock',name:'West grey interior',x:160,y:128,w:3072,h:6144,fill:'#27323c',layer:6});
- for(const x of [160,920,1432,1580,1768,2720,3176])art({kind:'westBlock',name:'West frame',x,y:128,w:x===160?160:56,h:6144,fill:'#485159',layer:8});
+ for(const x of [160,920,1432,1580,1768,2720,3176])art({kind:'westBlock',name:'West frame',x,y:128,w:x===160?160:56,h:6144,fill:'#303b45',layer:7});
  const bays={L:[960,440],M:[1592,400],R:[2184,536]};
  const riseSets=[[200,312,200,312],[224,280,200,320],[200,320,224,280],[192,320,200,312],[224,288,200,312],[200,312,224,288]];
  let previous={x:2210,y:FLOORS.G,w:0,side:'G'},step=0;
@@ -36,8 +36,9 @@ export function buildWest(ctx){
   const f=floors[i],y=FLOORS[f];
   block(`West ${f} left bay`,880,y,520,48);
   block(`West ${f} right bay`,2184,y,586,48);
-  const x=i%2?1040:2510;
-  block(`West ${f} partition upper`,x,y+180,48,510,'#727d85',{partition:true});
+  // 2026-10-03 user approved: remove all six 48x510 cross-shaped
+  // partition rods (visual and solid); keep every following object ID stable.
+  id();
   const [mx,mw]=[[920,340],[2350,420],[920,376],[2350,370],[920,320],[2220,380]][i-1];
   const mezz=block(`West ${f} mezzanine bay`,mx,y+512,mw,48,'#909ba3',{mezzanine:true});west.mezzanines.push(mezz);
   note('夹层 '+floors[i-1]+'—'+f,mx,y+462,25);
@@ -85,6 +86,6 @@ export function buildWest(ctx){
  // Environmental plumbing only; no fixed attack origin or nozzle coordinates.
  for(const r of [...west.platforms,...d.solids.filter(r=>r.name.includes(' bay'))]){
   const pipe=art({kind:'westBlock',name:'West slab underside pipe',x:r.x+24,y:r.y+r.h+18,w:r.w-48,h:24,fill:'#67717a',layer:8,westFloorPipe:true});west.pipes.push(pipe);
-  for(let x=r.x+24;x<r.x+r.w-32;x+=64){const grate=art({kind:'westBlock',name:'West floor grate',x,y:r.y,w:36,h:8,fill:'#777f84',layer:12,westFloorGrate:true});west.grates.push(grate);}
+  for(let x=r.x+24;x<r.x+r.w-32;x+=64)id(); // 2026-10-03: no fixed jet grates; preserve later IDs.
  }
 }
