@@ -29,7 +29,7 @@ import AnchorGuardBreakVfx from '../Systems/vfx/AnchorGuardBreakVfx.js';
 import AnchorWarningPresentation from '../Systems/vfx/AnchorWarningPresentation.js';
 import ScavengerPresentation from '../Systems/vfx/ScavengerPresentation.js';
 import ShaftJetWarningEffects from '../Systems/vfx/ShaftJetWarningEffects.js';
-import ShaftJetRuntimePresentation from '../Systems/vfx/ShaftJetRuntimePresentation.js';
+import ShaftJetSteamPresentation from '../Systems/vfx/ShaftJetSteamPresentation.js';
 
 export default class FullPortScene extends Phaser.Scene {
  constructor(){super('FullPortScene');}
@@ -42,7 +42,7 @@ export default class FullPortScene extends Phaser.Scene {
    AnchorSkillEffects.preload(this);
    ScavengerPresentation.preload(this);
    ShaftJetWarningEffects.preload(this);
-   ShaftJetRuntimePresentation.preload(this);
+   ShaftJetSteamPresentation.preload(this);
    FullPortPlayerTurret.preload(this);
    FullPortArt.preload(this);BossVfx.preload(this);
    this.load.spritesheet('fullport_steam','assets/images/rework/full-port/steam-smoke.png',{frameWidth:48,frameHeight:48});
@@ -80,7 +80,7 @@ export default class FullPortScene extends Phaser.Scene {
    this.events.once('shutdown',()=>{this.skillAudio?.destroy();this.audioCues?.stop();this.panel?.remove();this.events.off('postupdate',this.routeCameras);});
    this.vfx=new BossVfx(this);
    this.shaftJetWarningVfx=new ShaftJetWarningEffects(this);
-   this.shaftJetPresentation=new ShaftJetRuntimePresentation(this);
+   this.shaftJetPresentation=new ShaftJetSteamPresentation(this);
    this.ready=true;this.art.update(0);this.gotoRegion(new URLSearchParams(location.search).get('area')||'west');
  }
  place(actor,x,feet){

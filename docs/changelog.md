@@ -1024,3 +1024,10 @@
 
 - 灰盒通过后的规定合并回归：map-art已同步main7019bd0，冲突仅喷流规则与验收采样字段；完整保留最新喷流v2以及westGreybox/blink/jumps字段。3f96b4b运行正式验收38项/29真实按键路线PASS、浏览器错误0，证据artifacts/acceptance/2026-10-02T21-48-03-800Z/；井道防入、Cargo/西塔契约、三梯行为及喷流v2的41模型场景均通过。喷流模型检查不作为自然Boss施放或动态美术通过。
 - 技能核心交接：正式天台梯为x580..880，下站832、上站128，货梯x400..880/1152与6272；喷流运行时按实际ys读取最高层，无固定立管。现有acceptance_shaft_jet.cjs仍含旧x2770天台梯实机夹具，需核心维护者同步；T128位于原west区域判定y224之外，是否应属断桥技能区需核心核对，不由美术改共享范围。
+
+### 2026-10-03 — 新版井道蒸汽接入8004（已实现待用户验收）
+
+- 导入fx独立正式包4cb2472的shaft-jet目录，新9表80帧/11动画，原压力10表33帧/13动画全部定义与PNG字节保持；原common蒸汽只留历史。FullPortScene切换ShaftJetSteamPresentation，双连续UV原生像素、实际front与建筑楼板出口/越层一次注册；判定、技能数值、地图/碰撞与规则文件未改。
+- 首轮实机脚本虽9项通过，视觉审阅发现root下多露40世界单位白芯；按批准预览的真实出口平面修正body/head裁切，保留原生上下侧汽。旧证据已留本地before-root-clip，不作为最终接入验收。
+- 最终31项新版播放/实际PNG检查、原预警27项、技能41模型场景通过；最终实际FullPortScene浏览器9项通过、错误0，A/D脱离三柱间隙、M冻结、R/complete/cancel纹理和对象清理、3/4柱真实阶段与UV通过。蒸汽峰值37/50≤68；初始定位/隔离其它AI/显式数量为fixture，其余时钟、冷却、HP、前沿和碰撞原样，不代表自然AI平衡。
+- 最终1920×1080实机录像artifacts/vfx/shaft-jet-steam/shaft-jet-steam-real.webm（6.15秒）与shaft-jet-steam-quarter.webm（24.59秒）约4.05MB/份、同码流PTS四倍，LFS；PNG/灰度/根口、楼板、中段3倍crop与checks.json只留本地。五项源码hash一致；整招实机仍待用户确认，不合main或推送。

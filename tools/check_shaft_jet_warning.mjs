@@ -96,8 +96,10 @@ function nativeBounds(s) {
 check('the formal package is approved/authorized and excludes rejected rectangle sheets', () => {
   assert.equal(manifest.status, 'user-approved'); assert.equal(manifest.authorizedForCoreIntegration, true);
   assert.equal(manifest.authorization, '已授权交给核心接入');
-  assert.equal(manifest.sheets.length, 10); assert.equal(manifest.sheets.reduce((n, s) => n + s.frameCount, 0), 33);
-  for (const s of manifest.sheets) {
+  assert.equal(manifest.sheets.length, 19); assert.equal(manifest.sheets.reduce((n, s) => n + s.frameCount, 0), 113);
+  const pressureSheets = manifest.sheets.filter(s => s.id.startsWith('pressure-'));
+  assert.equal(pressureSheets.length, 10); assert.equal(pressureSheets.reduce((n, s) => n + s.frameCount, 0), 33);
+  for (const s of pressureSheets) {
     assert.match(s.id, /^pressure-/); assert.equal(s.stretch, 'none');
     assert.deepEqual(s.scale, { numerator: 25, denominator: 12 }); assert.equal(s.blendMode, 'normal');
     assert(!/draft|source|flat|rectangle|solid|steam-warning/.test(s.file), 'No historical rejected or unapproved source loaded');
@@ -106,10 +108,10 @@ check('the formal package is approved/authorized and excludes rejected rectangle
     assert.equal(png.readUInt32BE(16), s.frameWidth * s.columns); assert.equal(png.readUInt32BE(20), s.frameHeight * s.rows);
   }
 });
-check('preload queues only the ten approved runtime sheets', f => {
+check('preload queues the ten approved warning sheets and nine authorized steam sheets', f => {
   f.scene.textures.exists = () => false;
   ShaftJetWarningEffects.preload(f.scene);
-  assert.equal(f.log.loads.length, 10);
+  assert.equal(f.log.loads.length, 19);
   assert.deepEqual(new Set(f.log.loads.map(v => v.key)), new Set(sheets.keys()));
   for (const entry of f.log.loads) assert.equal(entry.file, ROOT + '/' + sheets.get(entry.key).file);
 });
