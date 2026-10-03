@@ -8,6 +8,7 @@ const ROOT = 'eruption-root-grate', ROOT_VAPOR = 'eruption-root-vapor-loop';
 const FLOOR = 'eruption-floor-grate', FLOOR_VAPOR = 'eruption-floor-vapor-loop';
 const HEAD = 'eruption-head-loop', OUTER = 'eruption-outer-pulse', CORE = 'eruption-core-pulse';
 const OUTER_FADE = 'eruption-outer-fade', CORE_FADE = 'eruption-core-fade';
+const NOZZLE = 'generated-nozzle-static', COOL_NOZZLE = 'generated-nozzle-cool-static', COOL_MS = 1500;
 const SHEETS = [ROOT, ROOT_VAPOR, FLOOR, FLOOR_VAPOR, HEAD, OUTER, CORE, OUTER_FADE, CORE_FADE];
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 const mod = (n, d) => ((n % d) + d) % d;
@@ -17,7 +18,7 @@ const ALPHA = [0, 32, 64, 96, 128, 160, 192, 224, 240, 255];
 const FADE_FACTORS = [1, .45, .82, .36, .62, .24, .10, 0];
 
 export const SHAFT_JET_STEAM_SPEC = Object.freeze({ scale: SCALE, period: PERIOD, coreSpeed: 1550,
-  outerSpeed: 410, pulseMs: 70, maxColumns: MAX_COLUMNS, maxFloors: MAX_FLOORS, maxObjects: 44,
+  outerSpeed: 410, pulseMs: 70, maxColumns: MAX_COLUMNS, maxFloors: MAX_FLOORS, maxObjects: 44, maxCooling: 4, coolingMs: COOL_MS,
   riseMs: SHAFT_JET_TUNING.riseMs, sustainMs: SHAFT_JET_TUNING.sustain, fadeMs: SHAFT_JET_TUNING.fade });
 
 export function shaftSteamGeometry(column) {
@@ -60,7 +61,7 @@ export default class ShaftJetSteamPresentation {
   constructor(scene, { assets, review = false, stateReader, floorReader, pixelFrames, canvasFactory } = {}) {
     this.s = scene; this.assets = assets || new VfxAssetPackage(scene, ID);
     this.review = review === true; this.dead = false; this.serial = 0;
-    this.records = new Map(); this.groups = new Map(); this.endedCasts = new Set();
+    this.records = new Map(); this.groups = new Map(); this.endedCasts = new Set(); this.cooling = new Map();
     this.pixelFrames = pixelFrames || new Map(); this.fadeTextures = new Map();
     this.canvasFactory = canvasFactory || ((width, height) => {
       const canvas = document.createElement('canvas'); canvas.width = width; canvas.height = height; return canvas;
@@ -70,7 +71,7 @@ export default class ShaftJetSteamPresentation {
     this.stateReader = stateReader === false ? null : typeof stateReader === 'function' ? stateReader
       : () => scene.encounter?.pressure?.shaftJet?.presentationState?.();
     this.lastClock = this.now();
-    this.ready = this.assets.manifest.authorizedForCoreIntegration === true && SHEETS.every(id => this.assets.sheets.has(id));
+    this.ready = this.assets.manifest.authorizedForCoreIntegration === true && [...SHEETS, NOZZLE, COOL_NOZZLE].every(id => this.assets.sheets.has(id));
     if (this.ready) this.ready = this.readApprovedPixels();
     this.listeners = [
       ['shaft-jet-warning', data => this.play('shaft-jet.warning', data)],
@@ -107,7 +108,7 @@ export default class ShaftJetSteamPresentation {
   now() { return Number.isFinite(this.s.encounter?.clock) ? this.s.encounter.clock : 0; }
   paused() { return this.s.overviewOpen || this.s.exporting || this.s.sys?.isPaused?.(); }
   syncClock(now) { if (now < this.lastClock) { this.clear(); this.endedCasts.clear(); } this.lastClock = now; }
-  get ownedSprites() { return [...this.records.values()].flatMap(r => [...r.sprites.values()]); }
+  get ownedSprites() { return [...this.records.values(), ...this.cooling.values()].flatMap(r => [...r.sprites.values()]); }
   findRecord(castId, columnId) { return [...this.records.values()].find(r => r.castId === castId && r.columnId === columnId); }
 
   warning(data, now) {
@@ -138,7 +139,7 @@ export default class ShaftJetSteamPresentation {
   applyColumn(group, column, now) {
     const record = this.findRecord(group.castId, column.id);
     if (!record) return;
-    if (column.stage === 'done') { this.remove(record); return; }
+    if (column.stage === 'done') { this.beginCooling(group, column, record, now); this.remove(record); return; }
     const geometry = shaftSteamGeometry(column); if (!geometry) return;
     for (const floor of record.floors.values()) {
       if (floor.triggerCount === 0 && record.previousFrontY > floor.y && geometry.frontY <= floor.y) {
@@ -152,7 +153,18 @@ export default class ShaftJetSteamPresentation {
   play(name, data = {}) {
     if (this.dead || !this.ready || !validId(data.castId)) return;
     const now = this.now(); this.syncClock(now);
-    if (name === 'shaft-jet.end') { this.endedCasts.add(data.castId); this.clearCast(data.castId); return; }
+    if (name === 'shaft-jet.end') {
+      const complete = data.reason === 'complete';
+      if (complete && !this.endedCasts.has(data.castId) && !this.s.inspection && !this.s.encounter?.result) {
+        const group = this.groups.get(data.castId);
+        for (const record of [...this.records.values()]) if (record.castId === data.castId && group)
+          this.beginCooling(group, record.column, record, now);
+        this.clearActiveCast(data.castId);
+      } else if (!complete || this.s.inspection || this.s.encounter?.result) this.clearCast(data.castId);
+      this.endedCasts.add(data.castId);
+      if (!this.paused()) this.renderCooling(now);
+      return;
+    }
     if (this.paused() || !this.review && !data.review && (this.s.inspection || this.s.encounter?.result)) return;
     if (name === 'shaft-jet.warning') { this.warning(data, now); this.render(now); return; }
     const group = this.groups.get(data.castId), column = group?.columns.get(data.columnId);
@@ -170,7 +182,9 @@ export default class ShaftJetSteamPresentation {
     if (!this.stateReader) return;
     const state = this.stateReader();
     if (state === undefined) return;
-    if (state === null) { this.clear(); return; }
+    if (state === null) { this.clearActive(); return; }
+    // A rollback cannot revive a stale cast that began or released in the old future.
+    if (Number.isFinite(state.at) && state.at > now || Number.isFinite(state.releasedAt) && state.releasedAt > now) return;
     if (!validId(state.castId) || !Array.isArray(state.columns) || this.endedCasts.has(state.castId)) return;
     let group = this.groups.get(state.castId);
     if (!group) { this.warning(state, now); group = this.groups.get(state.castId); if (!group) return; }
@@ -185,7 +199,7 @@ export default class ShaftJetSteamPresentation {
       this.applyColumn(group, column, now);
     }
     for (const record of [...this.records.values()]) if (record.castId === state.castId && !seen.has(record.columnId)) this.remove(record);
-    for (const castId of [...this.groups.keys()]) if (castId !== state.castId) this.clearCast(castId);
+    for (const castId of [...this.groups.keys()]) if (castId !== state.castId) this.clearActiveCast(castId);
   }
 
   sample(name, age) { const animation = this.assets.animations.get(name); return animation ? animationSample(animation, Math.max(0, age)).frame : 0; }
@@ -290,8 +304,8 @@ export default class ShaftJetSteamPresentation {
         const root = record.rootFloor;
         this.stamp(record, desired, ROOT_VAPOR, 'root-vapor', root.x, root.y, loop, 564,
           { clip: { top: g.frontY, bottom: g.bottomY }, fadeFrame }, view);
-        const rootFrame = fadeFrame >= 0 ? this.sample('eruption-root-close', fadeAge) : this.sample('eruption-root-open', ageMs);
-        this.stamp(record, desired, ROOT, 'root-grate', root.x, root.y, rootFrame, 566, {}, view);
+        // The user-approved generated outlet is independent of the animated root vapor.
+        this.stamp(record, desired, NOZZLE, 'root-nozzle', root.x, root.y, 0, 563, {}, view);
       }
       for (const floor of record.floors.values()) {
         const crossed = floor.triggerCount > 0;
@@ -306,10 +320,42 @@ export default class ShaftJetSteamPresentation {
     }
   }
 
+  /** A normal column finish fixes this deadline once; the core's700ms recovery cannot extend it. */
+  beginCooling(group, column, record, now) {
+    if (!record.rootFloor || !Number.isFinite(group?.releasedAt) || column.stage === 'warning') return;
+    if ([...this.cooling.values()].some(r => r.castId === record.castId && r.columnId === record.columnId)) return;
+    const coolAt = Number.isFinite(column.topAt)
+      ? Math.min(now, column.topAt + column.sustainMs + SHAFT_JET_TUNING.fade) : now;
+    const deadline = coolAt + COOL_MS;
+    if (now >= deadline) return;
+    // Separate old casts can never accumulate more than four harmless cooling outlets.
+    while (this.cooling.size >= MAX_COLUMNS) this.removeCooling(this.cooling.values().next().value);
+    const origin = Object.freeze({ ...record.rootFloor });
+    this.cooling.set(record.key, { key: record.key, castId: record.castId, columnId: record.columnId,
+      origin, rootFloor: origin, x: origin.x, y: origin.y, coolAt, deadline, expiresAt: deadline,
+      review: group.review, sprites: new Map(), sprite: null });
+  }
+
+  renderCooling(now) {
+    const view = this.view();
+    for (const record of [...this.cooling.values()]) {
+      if (now >= record.deadline) { this.removeCooling(record); continue; }
+      const desired = new Set();
+      this.stamp(record, desired, COOL_NOZZLE, 'cool-nozzle', record.x, record.y, 0, 566, {}, view);
+      this.prune(record, desired);
+      record.sprite = record.sprites.get('cool-nozzle') || null;
+      if (record.sprite) record.sprite.setAlpha(clamp((record.deadline - now) / COOL_MS, 0, 1));
+    }
+  }
+  removeCooling(record) {
+    for (const sprite of record.sprites.values()) sprite.destroy();
+    record.sprites.clear(); record.sprite = null; this.cooling.delete(record.key);
+  }
+
   prune(record, desired) {
     for (const [key, sprite] of record.sprites) if (!desired.has(key)) {
       sprite.destroy(); record.sprites.delete(key);
-      const field = record.fields.get(key);
+      const field = record.fields?.get(key);
       if (field) { this.s.textures.remove(field.textureKey); record.fields.delete(key); }
     }
   }
@@ -318,17 +364,29 @@ export default class ShaftJetSteamPresentation {
     const now = this.now(); this.syncClock(now);
     if (this.paused()) return;
     if (!this.review && (this.s.inspection || this.s.encounter?.result)) { this.clear(); return; }
-    this.syncState(now); this.render(now);
+    this.syncState(now); this.render(now); this.renderCooling(now);
   }
   releaseFadeTextures() {
     for (const key of this.fadeTextures.values()) if (this.s.textures.exists(key)) this.s.textures.remove(key);
     this.fadeTextures.clear();
   }
   remove(record) { this.prune(record, new Set()); this.records.delete(record.key); if (!this.records.size) this.releaseFadeTextures(); }
-  clearCast(castId) { for (const record of [...this.records.values()]) if (record.castId === castId) this.remove(record); this.groups.delete(castId); }
-  clear() { for (const record of [...this.records.values()]) this.remove(record); this.groups.clear(); this.releaseFadeTextures(); }
+  clearActiveCast(castId) {
+    for (const record of [...this.records.values()]) if (record.castId === castId) this.remove(record);
+    this.groups.delete(castId);
+  }
+  clearCast(castId) {
+    this.clearActiveCast(castId);
+    for (const record of [...this.cooling.values()]) if (record.castId === castId) this.removeCooling(record);
+  }
+  clearActive() { for (const record of [...this.records.values()]) this.remove(record); this.groups.clear(); this.releaseFadeTextures(); }
+  clear() { this.clearActive(); for (const record of [...this.cooling.values()]) this.removeCooling(record); }
   presentationState() {
-    return { ready: this.ready, dead: this.dead, objectCount: this.ownedSprites.length, groups: this.groups.size,
+    return { ready: this.ready, dead: this.dead, objectCount: this.ownedSprites.length, groups: this.groups.size, activeObjectCount: [...this.records.values()].reduce((n,r) => n + r.sprites.size, 0),
+      cooling: [...this.cooling.values()].map(r => ({ castId: r.castId, columnId: r.columnId, origin: { ...r.origin }, rootFloor: { ...r.rootFloor },
+        x: r.x, y: r.y, coolAt: r.coolAt, deadline: r.deadline, expiresAt: r.expiresAt,
+        sprites: [...r.sprites].map(([key,sprite]) => ({ key, ...sprite.steamSource, x: sprite.x, y: sprite.y, alpha: sprite.alpha,
+          scaleX: sprite.scaleX, scaleY: sprite.scaleY, depth: sprite.depth })) })),
       columns: [...this.records.values()].map(r => ({ castId: r.castId, columnId: r.columnId, stage: r.stage,
         geometry: { ...r.geometry }, rootFloor: r.rootFloor ? { ...r.rootFloor } : null,
         floors: [...r.floors.values()].map(f => ({ ...f })), visual: r.visual ? JSON.parse(JSON.stringify(r.visual)) : null,

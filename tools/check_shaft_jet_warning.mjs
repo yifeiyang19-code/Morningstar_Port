@@ -7,7 +7,7 @@ import VfxAssetPackage, { packageKey, sheetKey, validatePackage } from '../src/S
 
 // This is a presentation fixture. Formal-map player input and screenshots are
 // checked separately; passing these assertions is not gameplay/art approval.
-const ID = 'skill.shaft-jet', SCALE = 25 / 12, ROOT = 'assets/vfx/skills/shaft-jet';
+const ID = 'skill.shaft-jet', SCALE = 25 / 12, ROOT = 'assets/vfx/skills/shaft-jet', NOZZLE = 'generated-nozzle-warning-static';
 const manifest = validatePackage(JSON.parse(readFileSync(new URL('../' + ROOT + '/manifest.json', import.meta.url), 'utf8')));
 const sheets = new Map(manifest.sheets.map(s => [sheetKey(ID, s.id), s]));
 const variants = new Map(Object.keys(SHAFT_JET_WARNING_VARIANTS).map(id => [id, packageKey(ID) + ':variant:' + id]));
@@ -96,7 +96,7 @@ function nativeBounds(s) {
 check('the formal package is approved/authorized and excludes rejected rectangle sheets', () => {
   assert.equal(manifest.status, 'user-approved'); assert.equal(manifest.authorizedForCoreIntegration, true);
   assert.equal(manifest.authorization, '已授权交给核心接入');
-  assert.equal(manifest.sheets.length, 19); assert.equal(manifest.sheets.reduce((n, s) => n + s.frameCount, 0), 113);
+  assert.equal(manifest.sheets.length, 22); assert.equal(manifest.sheets.reduce((n, s) => n + s.frameCount, 0), 116);
   const pressureSheets = manifest.sheets.filter(s => s.id.startsWith('pressure-'));
   assert.equal(pressureSheets.length, 10); assert.equal(pressureSheets.reduce((n, s) => n + s.frameCount, 0), 33);
   for (const s of pressureSheets) {
@@ -108,10 +108,10 @@ check('the formal package is approved/authorized and excludes rejected rectangle
     assert.equal(png.readUInt32BE(16), s.frameWidth * s.columns); assert.equal(png.readUInt32BE(20), s.frameHeight * s.rows);
   }
 });
-check('preload queues the ten approved warning sheets and nine authorized steam sheets', f => {
+check('preload queues the ten preserved warning sheets,nine steam sheets and three authorized nozzle states', f => {
   f.scene.textures.exists = () => false;
   ShaftJetWarningEffects.preload(f.scene);
-  assert.equal(f.log.loads.length, 19);
+  assert.equal(f.log.loads.length, 22);
   assert.deepEqual(new Set(f.log.loads.map(v => v.key)), new Set(sheets.keys()));
   for (const entry of f.log.loads) assert.equal(entry.file, ROOT + '/' + sheets.get(entry.key).file);
 });
@@ -144,10 +144,12 @@ function spec(f, name, id = 'a', cast = 'cast-a') {
 }
 check('real warning duration drives the rise, heat stages, exact final top and bounded inset', f => {
   f.warning();
-  const c = record(f).column;
+  const c = record(f).column;let previousAlpha=-1,previousHeat=-1;
   for (const [age, expectedHeat] of [[0, 0], [400, 1], [800, 2], [1200, 3], [1600, 3]]) {
     f.at(1000 + age);
-    assert.equal(spec(f, 'grate-0')[0].frame, expectedHeat, 'Base heat samples actual warning progress');
+    const nozzle=spec(f,'grate-0')[0];assert.equal(nozzle.frame,0,'Static nozzle uses authored single frame');
+    assert(nozzle.alpha>=previousAlpha,'Nozzle brightness grows with real warning progress');if(expectedHeat>previousHeat)assert(nozzle.alpha>previousAlpha);
+    previousAlpha=nozzle.alpha;previousHeat=expectedHeat;
     const front = spec(f, 'front-0')[0];
     if (age === 0) near(front.rect.top, c.bottomY, 'Entry front begins at bottom');
     if (age === 1600) near(front.rect.top, c.topY, 'Reached top at the start of the final 200ms');
@@ -165,8 +167,8 @@ check('shorter actual countdown changes pressure phase without adding warning ti
   f.warning([column('slow', { x: 4500 })]);
   f.warning([column('fast', { x: 5500 })], { castId: 'cast-b', warningMs: 1000 });
   f.at(1500);
-  assert.equal(spec(f, 'grate-0', 'slow')[0].frame, 1);
-  assert.equal(spec(f, 'grate-0', 'fast', 'cast-b')[0].frame, 2);
+  const slow=spec(f,'grate-0','slow')[0],fast=spec(f,'grate-0','fast','cast-b')[0];assert.equal(slow.frame,0);assert.equal(fast.frame,0);
+  assert(fast.alpha>slow.alpha,'Shorter true countdown heats its same static nozzle faster');
   f.at(1800); near(spec(f, 'front-0', 'fast', 'cast-b')[0].rect.top, 2500);
   assert(spec(f, 'front-0', 'slow')[0].rect.top > 2500, 'The longer warning continues its own real ramp');
 });
@@ -212,7 +214,7 @@ check('weak leakage only appears after the pressure front reaches an actual floo
   assert.equal(leaks.length, 1, 'Only the reached intermediate floor emits weak leakage');
   near(leaks[0].y, 3300);
   const grate = spec(f, 'grate-0')[0];
-  assert.equal(f.sprites('pressure-base-grate').length,1,'Only the starting lid; reached floors emit fog without metal');
+  assert.equal(f.sprites(NOZZLE).length,1,'Only the starting lid; reached floors emit fog without metal');
   near(grate.x,5000,'Starting metal stays locked; only crossing vapor may animate');
   assert(f.solids.every(Object.isFrozen)); assert(f.solids.every(row => [2750, 3300, 4000].includes(row[1])));
 });
@@ -280,7 +282,7 @@ check('view culling removes offscreen art and restores it at the same authoritat
   f.scene.cameras.main.worldView = { x: 100000, y: 100000, width: 4000, height: 2000 }; f.at(2100);
   assert.equal(f.driver.ownedSprites.length, 0); assert(old.every(s => !s.active)); assert.equal(f.driver.records.size, 1);
   f.scene.cameras.main.worldView = { x: 3500, y: 1500, width: 4000, height: 3000 }; f.at(2200);
-  assert(f.driver.ownedSprites.length > 0); assert.equal(spec(f, 'grate-0')[0].frame, 3);
+  assert(f.driver.ownedSprites.length > 0); assert.equal(spec(f, 'grate-0')[0].frame, 0);
 });
 check('M overview, exporting and scene pause freeze every owned visual transform/frame', f => {
   f.warning(); f.at(2000);
@@ -312,8 +314,8 @@ check('inspection and encounter result clear production warnings without spawnin
 check('actual one-way and solid top faces are included through arena.allRects, without collider writes', f => {
   f.scene.arena.allRects = freeze([...f.scene.arena.solidRects, ...f.scene.arena.platformRects]);
   f.warning(); f.at(2500);
-  assert.equal(f.sprites('pressure-base-grate').length,1,'Only the initial lid is metal');
-  assert(f.sprites('pressure-base-grate').every(s=>s.y===4000),'Traversed one-way platform receives vapor and never a second lid');
+  assert.equal(f.sprites(NOZZLE).length,1,'Only the initial lid is metal');
+  assert(f.sprites(NOZZLE).every(s=>s.y===4000),'Traversed one-way platform receives vapor and never a second lid');
   assert(f.sprites('pressure-steam-leak').some(s => s.y === 3100));
   assert(Object.isFrozen(f.scene.arena.platformRects));
   assert.deepEqual(f.scene.arena.platformRects, [[4400, 3100, 1200, 40]]);
@@ -321,7 +323,7 @@ check('actual one-way and solid top faces are included through arena.allRects, w
 check('terrain-free columns have no floating starting lid or invented weak-leak source', f => {
   f.scene.arena.allRects = []; f.scene.arena.solidRects = [];
   f.warning(); f.at(2700);
-  assert.equal(f.sprites('pressure-base-grate').length,0);
+  assert.equal(f.sprites(NOZZLE).length,0);
   assert.equal(f.sprites('pressure-base-ripple').length,0);
   assert.equal(f.sprites('pressure-steam-leak').length, 0);
   assert(f.sprites('pressure-graphic-edge-left').length > 0);
@@ -434,7 +436,7 @@ check('multiple floors,platforms and crate tops never create metal beyond one lo
     [4800,3700,200,176],[4900,3200,200,224],[4400,3100,1200,40]]);
   f.warning([column('a',{x:5000}),column('b',{x:5500})]);
   for(const now of [1000,1800,2500,2700]) {
-    f.at(now);const grates=f.sprites('pressure-base-grate');assert.equal(grates.length,2);
+    f.at(now);const grates=f.sprites(NOZZLE);assert.equal(grates.length,2);
     assert(grates.every(s=>s.y===4000));for(const r of f.driver.records.values())assert.equal([...r.sprites.keys()].filter(k=>k.startsWith('grate-')).length,1);
     assert(f.sprites('pressure-steam-leak').every(s=>s.y!==4000),'Crossing fog is separate from the initial lid');
   }
@@ -442,12 +444,12 @@ check('multiple floors,platforms and crate tops never create metal beyond one lo
 check('repeated casts,view round trips,end/cancel/R/inspection/shutdown leave no extra starting lids',f=>{
   for(const reason of ['complete','cancel']) {
     f.warning([column('a'),column('b',{x:5500})]);f.at(f.scene.encounter.clock+10);
-    const old=[...f.driver.ownedSprites];f.warning([column('a'),column('b',{x:5500})]);assert(old.every(s=>!s.active));assert.equal(f.sprites('pressure-base-grate').length,2);
+    const old=[...f.driver.ownedSprites];f.warning([column('a'),column('b',{x:5500})]);assert(old.every(s=>!s.active));assert.equal(f.sprites(NOZZLE).length,2);
     f.scene.cameras.main.worldView={x:100000,y:100000,width:4000,height:2000};f.at(f.scene.encounter.clock+10);assert.equal(f.driver.ownedSprites.length,0);
-    f.scene.cameras.main.worldView={x:3500,y:1500,width:4000,height:3000};f.at(f.scene.encounter.clock+10);assert.equal(f.sprites('pressure-base-grate').length,2);
+    f.scene.cameras.main.worldView={x:3500,y:1500,width:4000,height:3000};f.at(f.scene.encounter.clock+10);assert.equal(f.sprites(NOZZLE).length,2);
     const live=[...f.driver.ownedSprites];f.events.emit('shaft-jet-end',{castId:'cast-a',reason});assert.equal(f.driver.ownedSprites.length,0);assert(live.every(s=>!s.active&&s.destroyCalls===1));
   }
-  f.warning();f.at(f.scene.encounter.clock+10);f.at(0);assert.equal(f.sprites('pressure-base-grate').length,0);assert.equal(f.driver.records.size,0);
+  f.warning();f.at(f.scene.encounter.clock+10);f.at(0);assert.equal(f.sprites(NOZZLE).length,0);assert.equal(f.driver.records.size,0);
   f.warning();f.scene.inspection=true;f.at(10);assert.equal(f.driver.ownedSprites.length,0);
   f.scene.inspection=false;f.warning();const live=[...f.driver.ownedSprites];f.events.emit('shutdown');assert.equal(f.driver.ownedSprites.length,0);assert(live.every(s=>!s.active&&s.destroyCalls===1));assert(f.log.sprites.every(s=>!s.active));
 });
@@ -463,22 +465,31 @@ check('origin uses only real initial floor within40 plus1 tolerance,and cannot r
 });
 check('warning locks its one starting lid even when origin floor moves or only a middle platform is present',f=>{
   f.scene.arena.allRects=freeze([[4500,4000,1000,60],[4500,3300,1000,60]]);
-  f.warning([column('a',{bottomY:4040})]);f.at(1720);assert.equal(f.sprites('pressure-base-grate').length,1);near(f.sprites('pressure-base-grate')[0].y,4000);
+  f.warning([column('a',{bottomY:4040})]);f.at(1720);assert.equal(f.sprites(NOZZLE).length,1);near(f.sprites(NOZZLE)[0].y,4000);
   f.scene.arena.allRects=freeze([[4500,4010,1000,60],[4500,3300,1000,60]]);f.at(2300);
-  near(f.sprites('pressure-base-grate')[0].y,4000,'Existing cast cannot move its lid to refreshed terrain');
+  near(f.sprites(NOZZLE)[0].y,4000,'Existing cast cannot move its lid to refreshed terrain');
   f.scene.arena.allRects=freeze([[4500,3300,1000,60]]);f.warning([column('a',{bottomY:4040})]);f.at(3800);
-  assert.equal(f.sprites('pressure-base-grate').length,0,'New cast with only a middle platform cannot invent a source lid');
+  assert.equal(f.sprites(NOZZLE).length,0,'New cast with only a middle platform cannot invent a source lid');
   assert(f.sprites('pressure-steam-leak').some(v=>v.y===3300),'Middle platform still receives crossing vapor');
 });
 
 
 check('actual warning deadline cleans every starting lid without erupt/end delivery and cannot revive it',f=>{
   f.warning([column('a'),column('b',{x:5500})]);f.at(2799);
-  const owned=[...f.driver.ownedSprites];assert.equal(f.sprites('pressure-base-grate').length,2);
+  const owned=[...f.driver.ownedSprites];assert.equal(f.sprites(NOZZLE).length,2);
   f.at(2800);assert.equal(f.driver.records.size,0);assert.equal(f.driver.ownedSprites.length,0);assert(owned.every(v=>!v.active&&v.destroyCalls===1));
   f.at(3200);assert.equal(f.driver.ownedSprites.length,0,'Missed end cannot revive expired origin metal');
-  f.warning([column('a'),column('b',{x:5500})]);assert.equal(f.sprites('pressure-base-grate').length,2,'A genuine new warning still acquires exactly its two lids');
+  f.warning([column('a'),column('b',{x:5500})]);assert.equal(f.sprites(NOZZLE).length,2,'A genuine new warning still acquires exactly its two lids');
   f.at(5000);assert.equal(f.driver.records.size,0);assert(f.log.sprites.every(v=>!v.active&&v.destroyCalls===1));
+});
+
+
+check('new warning mouth is native96x48,pivot48x32,and replaces all old visible metal textures',f=>{
+  const sheet=manifest.sheets.find(v=>v.id===NOZZLE);assert(sheet);assert.equal(sheet.frameCount,1);assert.equal(sheet.frameWidth,96);assert.equal(sheet.frameHeight,48);
+  assert.deepEqual(sheet.pivot,{x:48,y:32});assert.deepEqual(sheet.scale,{numerator:25,denominator:12});
+  f.warning();f.at(2100);assert.equal(f.sprites(NOZZLE).length,1);
+  assert.equal(f.sprites('pressure-base-grate').length,0);assert.equal(f.sprites('eruption-root-grate').length,0);assert.equal(f.sprites('eruption-floor-grate').length,0);
+  const mouth=f.sprites(NOZZLE)[0];near(mouth.x,5000);near(mouth.y,4000);assert.equal(mouth.frame,0);nativeBounds(mouth);
 });
 
 console.log(`\n${passed} PASS, ${failed.length} FAIL`);

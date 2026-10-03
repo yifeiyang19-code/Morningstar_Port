@@ -114,3 +114,15 @@ ShaftJetWarningEffects与ShaftJetSteamPresentation共用shaftJetWarningOrigin；
 本次相关脚本：预警32项、新蒸汽34项、技能模型41项均通过。正式1920×1080/COMBAT_ZOOM实机8项通过、浏览器错误0；A/D进入安全间隙，M冻结，结束、取消和R重开无残留。三柱/四柱逐柱预警井盖最多1，喷发根口恰好1，中段金属井盖0；蒸汽对象峰值26/34，低于44预算。五项运行源码SHA256在实机期间保持不变，未修改时钟、冷却、HP、碰撞或技能判定。实机使用明确初始位置、单技能隔离与3/4数量夹具，不代表全图战斗验收。
 
 本轮截图与灰度：artifacts/vfx/shaft-jet-single-grate/three-column-warning.png、three-column-sustain.png、对应-gray.png和four-column-sustain.png；检查记录checks.json与根口/楼板/柱中段裁切仅留本地，不提交新媒体。旧录像保持历史。整招仍待用户实机确认，本次只在boss-vfx提交，不合main或推送。规则文件分工保持，建议文档负责方同步：每柱仅在事件起始楼板生成一个特效喷口，沿途只留蒸汽，不对齐地图格栅。
+
+## 已批准临时喷口正式接入（2026-10-03）
+
+用户在素材聊天确认generated-nozzle-composite.png并明确要求特效核心接入；此确认仅涵盖临时喷口三态及已有喷流，整招实机仍待验收。取fx独立包bc258751c73952a5099fbd6a55c1ba0359af8a19的shaft-jet资源，22表116帧27动画；原19表定义/帧数据/动画/PNG保持，新warning/hot/cool三张96×48单帧、pivot(48,32)与批准draft逐字节相同，来源为1新做+2改造，源图LFS。静态根组合仅作参考，不加载。
+
+ShaftJetWarningEffects用新橙红口按真实heat档逐渐亮起，停播pressure-base-grate。ShaftJetSteamPresentation把白热口作为独立层563放在原根汽循环564下方，旧eruption-root-grate/floor-grate停播；同一锁定事件x与起始楼板顶面，每柱仅1口，上方仅侧汽。双连续UV、整柱脉动、顶雾、90/1200/400真实前沿与判定均保持，不改地图实体。
+
+真实喷发fade结束后切暗口冷却1500ms，按同一战斗时钟与M冻结。冷却期限只建立一次，不被核心700ms recover或重复complete延长；complete当帧清柱体/侧汽/动态纹理，仅允许已有冷口到期。cancel、R、巡览、战斗结束、shutdown立即清空。无起始地面/仅warning取消不生成冷口；冷口无伤害无碰撞。接入已实现待实机验收；速度候选不在本轮资源与代码范围。
+
+专项最终：预警33项、蒸汽/三态喷口43项、技能模型41项、交付包22表116帧27动画均通过。正式1920×1080/COMBAT_ZOOM浏览器12项通过、错误0：A/D走入间隙，M冻结活跃与冷却，R/取消覆盖活跃与冷却，真实巡览按钮立即清，正常1500ms冷却到期全清；三/四柱每柱预警口与白热口1，旧pressure/root/floor金属口0。蒸汽峰值25/34≤44，冷却3/4≤4；原7蒸汽表+新3态真实播放，连续UV逐像素12/16次通过。8项源码/PNG hash在开头、结束和最终提交前一致；只读561条实际记录核对新口563在根汽564下，预警605、冷口566。实际fade结束定期限，不被700msrecover/normalend延长。
+
+本轮本地证据artifacts/vfx/shaft-jet-generated-nozzle/：three-column-warning/sustain/cooling/restored-floor及对应灰度、root/floor/middle裁切、four-column-sustain、checks.json。无新录像，旧证据未覆盖；截图/日志不提交。素材确认不扩大为整招实机通过，用户实机确认前不合main/推送；规则文件仍按原分工只读，新临时喷口确认范围已写包README与本接入说明。速度参数及腿/脚制动socket差异另记待后续联调，不混入本招。

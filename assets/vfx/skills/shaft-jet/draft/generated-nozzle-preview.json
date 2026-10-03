@@ -1,0 +1,192 @@
+{
+  "date": "2026-10-03",
+  "status": "user-approved",
+  "authorizedForCoreIntegration": true,
+  "reviewImage": "draft/generated-nozzle-composite.png",
+  "grayImage": "draft/generated-nozzle-gray.png",
+  "stage": "static-first",
+  "canvas": [
+    1920,
+    1080
+  ],
+  "combatZoom": 0.48,
+  "scale": {
+    "numerator": 25,
+    "denominator": 12
+  },
+  "nozzleRule": "One temporary VFX nozzle at each column starting floor only; no map grate or upper-floor source nozzle",
+  "startingFloorPivot": [
+    1162,
+    925
+  ],
+  "upperFloorPivot": [
+    1162,
+    565
+  ],
+  "mainColumnNozzleCount": 1,
+  "upperFloorNozzleCount": 0,
+  "nozzleCell": [
+    96,
+    48
+  ],
+  "nozzlePivot": [
+    48,
+    32
+  ],
+  "nominalColumnWidthWorld": 180,
+  "netNozzleWidthCanvasPx": 86,
+  "netNozzleWidthWorld": 179.16666666666666,
+  "rootCell": [
+    336,
+    144
+  ],
+  "rootPivot": [
+    168,
+    120
+  ],
+  "coolingAfterFadeMs": [
+    1000,
+    2000
+  ],
+  "collisionOrDamageModified": false,
+  "actualClocks": "Core supplies all real phases and floor positions; this is a key-state material board, not a runtime timing implementation",
+  "source": {
+    "backgroundSha256": "3ae48c7a1fd69831be6cfdf1f3979d4f7c604bc651540d1f6d433ce5100338d2",
+    "acceptedSteamBodyUnchanged": true,
+    "newNozzle": "reference-edited single-frame molten floor opening; see generated-nozzle-static.json",
+    "assembly": "Nozzle first, accepted root vapor second; upper floor only accepted vapor texture, no nozzle layer"
+  },
+  "parts": [
+    {
+      "file": "draft/generated-nozzle-warning-static.png",
+      "classification": "modified",
+      "frames": 1,
+      "pivot": [
+        48,
+        32
+      ]
+    },
+    {
+      "file": "draft/generated-nozzle-static.png",
+      "classification": "new",
+      "frames": 1,
+      "pivot": [
+        48,
+        32
+      ]
+    },
+    {
+      "file": "draft/generated-nozzle-root-static.png",
+      "classification": "modified",
+      "frames": 1,
+      "pivot": [
+        168,
+        120
+      ]
+    },
+    {
+      "file": "draft/generated-nozzle-cool-static.png",
+      "classification": "modified",
+      "frames": 1,
+      "pivot": [
+        48,
+        32
+      ]
+    }
+  ],
+  "lifecycleKeyStates": [
+    {
+      "phase": "warning",
+      "position": [
+        70,
+        695
+      ],
+      "size": [
+        336,
+        144
+      ],
+      "floorPivot": [
+        238,
+        815
+      ],
+      "nozzleCount": 1
+    },
+    {
+      "phase": "eruption",
+      "position": [
+        470,
+        695
+      ],
+      "size": [
+        336,
+        144
+      ],
+      "floorPivot": [
+        638,
+        815
+      ],
+      "nozzleCount": 1
+    },
+    {
+      "phase": "cooling",
+      "position": [
+        70,
+        900
+      ],
+      "size": [
+        336,
+        144
+      ],
+      "floorPivot": [
+        238,
+        1020
+      ],
+      "nozzleCount": 1
+    },
+    {
+      "phase": "absent",
+      "position": [
+        470,
+        900
+      ],
+      "size": [
+        336,
+        144
+      ],
+      "floorPivot": [
+        638,
+        1020
+      ],
+      "nozzleCount": 0
+    }
+  ],
+  "sheetsMaxDimension": 336,
+  "particleEmitters": 0,
+  "missing": [
+    "Generate/heat/sustain/cool/disappear multi-frame animation",
+    "Formal-scene runtime integration/player-operation acceptance"
+  ],
+  "notRuntimeAcceptance": true,
+  "authorization": "已授权交给核心接入",
+  "approval": {
+    "date": "2026-10-03",
+    "scope": "2026-10-03 用户确认 generated-nozzle-composite.png 临时喷口：每柱仅起始楼板一口，橙红预警、白热喷发与根汽一体、冷却暗口、消失后恢复地板；已授权交给核心接入当前三种单帧口态及已有喷流。根部组合仅为静态拼接参考；不含新增生成/冷却逐帧动画、未展示状态特效或整招实机验收。",
+    "authorization": "已授权交给核心接入",
+    "runtimeAcceptance": "pending"
+  },
+  "existingApprovedRuntimeSheetsUnchanged": true,
+  "runtimeSheets": [
+    "generated-nozzle-warning-static.png",
+    "generated-nozzle-static.png",
+    "generated-nozzle-cool-static.png"
+  ],
+  "staticAssemblyReferenceOnly": "draft/generated-nozzle-root-static.png; do not replace root vapor animation with this static image",
+  "lockedStaticHashes": {
+    "generated-nozzle-static.png": "ecc26aacec73429d244b9f4bc633196b57cf89f60e9a2238f5ed98798c0b45c2",
+    "generated-nozzle-warning-static.png": "6b3c37903328c5ab88c57f0d41bd794911369ac45f92dda399b520538831c6c8",
+    "generated-nozzle-cool-static.png": "e2e02da568947056c0452ebe9bc364825f518d714e2d6c1ccc807678d40dc1d7",
+    "generated-nozzle-root-static.png": "5419efb47f1d5e1109d49b80f26974526e00f21fb2e8cacc82c58c91fd86a9e1",
+    "generated-nozzle-composite.png": "c17775646191adb759bc2ce786498316968e2071c36baa4b79985edb38082116",
+    "generated-nozzle-gray.png": "bd820ada891e7a247e74754718252d6c76e4ca00d4c50a521d34cfa53dd7a8a0"
+  }
+}

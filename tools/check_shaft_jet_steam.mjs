@@ -16,11 +16,14 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DIR = resolve(ROOT, 'assets/vfx/skills/shaft-jet');
 const ID = 'skill.shaft-jet', SCALE = 25 / 12, WARNING_BASELINE = 'a92adf8';
 const RELEASE = '4cb2472e479e4f57493396e53127d123c9288884';
+const NOZZLE_RELEASE = 'bc258751c73952a5099fbd6a55c1ba0359af8a19';
+const HOT='generated-nozzle-static',WARN='generated-nozzle-warning-static',COOL='generated-nozzle-cool-static';
 const manifest = validatePackage(JSON.parse(readFileSync(resolve(DIR, 'manifest.json'), 'utf8')));
 const sheets = new Map(manifest.sheets.map(s => [s.id, s]));
 const animations = new Map(manifest.animations.map(a => [a.id, a]));
 const gitFile = (ref, path) => execFileSync('git', ['show', ref + ':' + path], { cwd: ROOT, maxBuffer: 32 * 1024 * 1024 });
 const previous = JSON.parse(gitFile(WARNING_BASELINE, 'assets/vfx/skills/shaft-jet/manifest.json'));
+const originalSteamRelease=JSON.parse(gitFile(RELEASE,'assets/vfx/skills/shaft-jet/manifest.json'));
 const near = (a, b, label = '') => assert(Math.abs(a - b) < 1e-6, label + ': ' + a + ' != ' + b);
 const frozen = value => { if (value && typeof value === 'object') { Object.values(value).forEach(frozen); Object.freeze(value); } return value; };
 let passed = 0;
@@ -66,10 +69,12 @@ for (const s of manifest.sheets) {
   }
   pixelFrames.set(s.id, frames);
 }
-check('formal authorized package contains exactly19 sheets,113 frames and24 animations', () => {
+check('formal authorized package contains22 sheets116 frames,with original24 animations plus formal nozzle definitions', () => {
   assert.equal(manifest.packageId,ID); assert.equal(manifest.status,'user-approved');
   assert.equal(manifest.authorizedForCoreIntegration,true); assert.equal(manifest.authorization,'已授权交给核心接入');
-  assert.equal(manifest.sheets.length,19); assert.equal(manifest.sheets.reduce((n,s)=>n+s.frameCount,0),113); assert.equal(manifest.animations.length,24);
+  assert.equal(manifest.sheets.length,22); assert.equal(manifest.sheets.reduce((n,s)=>n+s.frameCount,0),116);
+  assert.match(NOZZLE_RELEASE,/^[0-9a-f]{40}$/,'Formal nozzle delivery must be pinned before this test can pass');
+  const formal=JSON.parse(gitFile(NOZZLE_RELEASE,'assets/vfx/skills/shaft-jet/manifest.json'));assert.equal(manifest.animations.length,formal.animations.length);
   const newSheets=manifest.sheets.filter(s=>s.id.startsWith('eruption-'));
   assert.equal(newSheets.length,9); assert.equal(newSheets.reduce((n,s)=>n+s.frameCount,0),80);
   assert(manifest.approvals.some(a=>a.date==='2026-10-03'&&a.status==='user-approved'));
@@ -84,10 +89,13 @@ check('approved pressure definitions,frameData,sources,approval and all10 PNGs a
   for(const old of previous.sources) assert(manifest.sources.some(s=>JSON.stringify(s)===JSON.stringify(old)));
   for(const old of previous.approvals) assert(manifest.approvals.some(s=>JSON.stringify(s)===JSON.stringify(old)));
 });
-check('all formal sheet bytes match the delivered independent4cb2472 release', () => {
-  for(const s of manifest.sheets) assert(readFileSync(resolve(DIR,s.file)).equals(gitFile(RELEASE,'assets/vfx/skills/shaft-jet/'+s.file)),s.id+' release byte identity');
+check('original19 sheets retain4cb2472 bytes and definitions,new mouths match their independent formal release', () => {
+  for(const s of originalSteamRelease.sheets){assert.deepEqual(sheets.get(s.id),s);assert.deepEqual(manifest.frameData[s.id],originalSteamRelease.frameData[s.id]);assert(readFileSync(resolve(DIR,s.file)).equals(gitFile(RELEASE,'assets/vfx/skills/shaft-jet/'+s.file)),s.id+' original release byte identity');}
+  for(const a of originalSteamRelease.animations)assert.deepEqual(animations.get(a.id),a);
+  assert.match(NOZZLE_RELEASE,/^[0-9a-f]{40}$/);const formal=JSON.parse(gitFile(NOZZLE_RELEASE,'assets/vfx/skills/shaft-jet/manifest.json'));
+  for(const id of [HOT,WARN,COOL]){const sheet=sheets.get(id);assert(sheet);assert.deepEqual(sheet,formal.sheets.find(s=>s.id===id));assert.deepEqual(manifest.frameData[id],formal.frameData[id]);assert(readFileSync(resolve(DIR,sheet.file)).equals(gitFile(NOZZLE_RELEASE,'assets/vfx/skills/shaft-jet/'+sheet.file)),id+' approved exact source');}
 });
-check('real PNG dimensions,nonempty alpha bounds and native sockets match all113 frame records', () => {
+check('real PNG dimensions,nonempty alpha bounds and native sockets match all116 frame records', () => {
   const empty=[];
   for(const s of manifest.sheets) {
     const image=pixels.get(s.id); assert.equal(image.width,s.frameWidth*s.columns); assert.equal(image.height,s.frameHeight*s.rows);
@@ -260,19 +268,29 @@ runtime('missed events reconcile immutable actual snapshots and keep sustained e
 runtime('root texture sits on actual floor4000,not the skill bottom4040 offset',f=>{
   allHold(f);
   for(const c of f.state.columns){const r=f.record(c.id);near(r.rootFloor.y,4000);near(r.visual.rootY,4000);assert.notEqual(r.visual.rootY,c.bottomY);}
-  for(const s of f.sprites('eruption-root-grate'))near(s.y,4000);
+  for(const s of f.sprites(HOT))near(s.y,4000);
 });
-runtime('root opens for90ms,holds approved7,then follows real400ms fade close8 through15',f=>{
+
+runtime('single hot mouth stays frame0 with independent looping root vapor,then becomes only cold mouth at actual done',f=>{
   f.group(2);f.active();f.front('column-0',3500);f.front('column-1',3300);
-  for(const [elapsed,frame] of [[0,0],[9,0],[10,1],[60,6],[75,7],[90,7],[1200,7]]) {
-    f.at(2800+elapsed);assert(f.sprites('eruption-root-grate').every(s=>s.frame===frame),'root frame at '+elapsed);
+  for(const elapsed of [0,9,10,60,75,90,1200]) {
+    f.at(2800+elapsed);assert.equal(f.sprites(HOT).length,2);assert(f.sprites(HOT).every(v=>v.frame===0&&v.alpha===1));
+    assert.equal(f.sprites('eruption-root-grate').length,0);assert.equal(f.sprites('pressure-base-grate').length,0);
+    assert.equal(f.sprites('eruption-root-vapor-loop').length,2);assert(f.sprites('eruption-root-vapor-loop').every(v=>v.frame===Math.floor(elapsed/80)%8));
   }
   f.hold();const next=structuredClone(f.state);for(const c of next.columns)c.stage='fade';f.setState(next);
-  for(const [elapsed,frame] of [[0,8],[49,8],[50,9],[200,12],[350,15],[399,15]]) {
-    f.at(4090+elapsed);assert(f.sprites('eruption-root-grate').every(s=>s.frame===frame),'close frame at '+elapsed);
+  for(const elapsed of [0,49,50,200,350,399]) {
+    f.at(4090+elapsed);assert.equal(f.sprites(HOT).length,2);assert(f.sprites(HOT).every(v=>v.frame===0&&v.alpha===1));
+    assert.equal(f.sprites('eruption-floor-grate').length,0);
   }
-  const done=structuredClone(f.state);for(const c of done.columns)c.stage='done';f.setState(done);f.at(4490);assert.equal(f.driver.ownedSprites.length,0,'Real done at90+1200+400ms has no leftover legacy tail');assert.deepEqual([...f.textures.keys()].sort(),manifest.sheets.map(s=>sheetKey(ID,s.id)).sort(),'Done deletes every owned dynamic texture');
+  const done=structuredClone(f.state);for(const c of done.columns)c.stage='done';f.setState(done);f.at(4490);
+  assert.equal(f.driver.records.size,0);assert.equal(f.driver.ownedSprites.length,2);assert.equal(f.sprites(COOL).length,2);
+  assert.equal(f.sprites('eruption-root-vapor-loop').length,0);assert.equal(f.sprites('eruption-core-fade').length,0);assert.equal(f.sprites('eruption-outer-fade').length,0);
+  assert.deepEqual([...f.textures.keys()].sort(),manifest.sheets.map(v=>sheetKey(ID,v.id)).sort(),'Done retains no dynamic texture besides native cold mouth');
+  for(const c of f.driver.cooling.values()){near(c.coolAt,4490);near(c.deadline,5990);near(c.expiresAt,c.deadline);}
+  f.setState(null);f.at(5989);assert.equal(f.sprites(COOL).length,2);f.at(5990);assert.equal(f.driver.ownedSprites.length,0);assert.equal(f.driver.cooling.size,0);
 });
+
 runtime('crossed floors trigger once per column and use actual floor coordinates',f=>{
   f.group(2);f.active();f.front('column-0',3300);f.front('column-1',2700);f.at(2830);
   const r=f.record('column-0'),floor=[...r.floors.values()].find(v=>v.y===3400);
@@ -320,17 +338,25 @@ runtime('M/export/scene pause freeze pixels,frames,registration and authoritativ
     f.at(f.scene.encounter.clock);near(f.record('column-0').geometry.frontY,next.columns[0].frontY);
   }
 });
-runtime('complete/cancel destroy all owned sprites and dynamic textures and reject stale snapshots',f=>{
+
+runtime('complete retains only finite cold mouths,cancel deletes everything,and stale snapshots cannot replay active steam',f=>{
   for(const reason of ['complete','cancel']) {
-    f.scene.encounter.clock=1000;allHold(f,4);const stale=structuredClone(f.state),owned=[...f.driver.ownedSprites];
-    assert(owned.length>0);f.events.emit('shaft-jet-end',{castId:'cast-a',reason});assert.equal(f.driver.records.size,0);assert.equal(f.driver.groups.size,0);assert.equal(f.driver.ownedSprites.length,0);
-    assert(owned.every(s=>!s.active&&s.destroyCalls===1));assert.deepEqual([...f.textures.keys()].sort(),manifest.sheets.map(s=>sheetKey(ID,s.id)).sort(),'All own dynamic textures removed');
-    f.setState(stale);f.at(3000);assert.equal(f.driver.ownedSprites.length,0,'Ended cast cannot revive');
+    f.scene.encounter.clock=1000;allHold(f,4);const stale=structuredClone(f.state),owned=[...f.driver.ownedSprites];assert(owned.length>0);
+    f.at(5190);f.events.emit('shaft-jet-end',{castId:'cast-a',reason});assert.equal(f.driver.records.size,0);assert.equal(f.driver.groups.size,0);
+    assert(owned.every(v=>!v.active&&v.destroyCalls===1));assert.deepEqual([...f.textures.keys()].sort(),manifest.sheets.map(v=>sheetKey(ID,v.id)).sort(),'End deletes all fields and quantized fades');
+    f.setState(stale);f.at(5191);assert.equal(f.driver.records.size,0);assert.equal(f.sprites(HOT).length,0);
+    if(reason==='complete') {
+      assert.equal(f.sprites(COOL).length,4);assert.equal(f.driver.cooling.size,4);
+      const deadlines=[...f.driver.cooling.values()].map(c=>c.deadline);
+      for(const c of f.driver.cooling.values())near(c.deadline-c.coolAt,1500);
+      f.setState(null);f.at(Math.max(...deadlines));assert.equal(f.driver.ownedSprites.length,0);assert.equal(f.driver.cooling.size,0);
+    } else {assert.equal(f.driver.ownedSprites.length,0);assert.equal(f.driver.cooling.size,0);}
   }
 });
+
 runtime('one done column clears only itself while active siblings continue using actual front',f=>{
-  allHold(f);const owned=[...f.record('column-0').sprites.values()];const next=structuredClone(f.state);next.columns[0].stage='done';f.setState(next);f.at(2900);
-  assert(!f.record('column-0'));assert(owned.every(s=>!s.active));assert(f.record('column-1')&&f.record('column-2'));
+  allHold(f);const owned=[...f.record('column-0').sprites.values()];const next=structuredClone(f.state);next.columns[0].stage='done';f.setState(next);f.at(4490);
+  assert(!f.record('column-0'));assert(owned.every(s=>!s.active));assert(f.record('column-1')&&f.record('column-2'));assert.equal(f.driver.cooling.size,1);assert.equal(f.sprites(COOL).length,1);
 });
 runtime('R clock rollback allows fresh serial reuse and shutdown leaves external listeners intact',f=>{
   allHold(f,4);const owned=[...f.driver.ownedSprites];f.events.emit('shaft-jet-end',{castId:'cast-a',reason:'cancel'});f.setState(null);f.at(0);
@@ -343,9 +369,9 @@ runtime('R clock rollback allows fresh serial reuse and shutdown leaves external
 runtime('maximum4 columns and6 fog-only crossings use at most44 visuals with no lost root/head/field',f=>{
   f.group(4,'cast-a',{topY:100});f.active();const next=structuredClone(f.state);
   for(const c of next.columns){c.topY=100;c.frontY=100;c.stage='sustain';c.topAt=2890;}f.setState(next);f.at(2900);
-  assert.equal(f.driver.records.size,4);assert(f.driver.ownedSprites.length<=68);assert(f.driver.ownedSprites.length<=44);assert.equal(SHAFT_JET_STEAM_SPEC.maxObjects,44);assert.equal(f.driver.ownedSprites.length,44,'Four source lids plus six fog-only crossings per column');
-  for(const r of f.driver.records.values()){assert.equal(r.floors.size,6);assert(r.visual.fields.core&&r.visual.fields.outer);assert(r.sprites.has('head')&&r.sprites.has('root-grate'));}
-  assert.equal(f.sprites('eruption-root-grate').length,4);assert.equal(f.sprites('eruption-floor-grate').length,0);assert.equal(f.sprites('eruption-floor-vapor-loop').length,24);
+  assert.equal(f.driver.records.size,4);assert(f.driver.ownedSprites.length<=68);assert(f.driver.ownedSprites.length<=44);assert.equal(SHAFT_JET_STEAM_SPEC.maxObjects,44);assert.equal(f.driver.ownedSprites.length,44,'Four generated nozzles plus six fog-only crossings per column');
+  for(const r of f.driver.records.values()){assert.equal(r.floors.size,6);assert(r.visual.fields.core&&r.visual.fields.outer);assert(r.sprites.has('head')&&r.sprites.has('root-nozzle'));}
+  assert.equal(f.sprites(HOT).length,4);assert.equal(f.sprites('eruption-floor-grate').length,0);assert.equal(f.sprites('eruption-floor-vapor-loop').length,24);
 });
 runtime('unrelated/malformed events allocate nothing and cannot replace locked valid geometry',f=>{
   for(const data of [{},{castId:'bad',columns:[],warningMs:1800},{castId:'bad',columns:[{id:'x',x:NaN,width:180,topY:0,bottomY:4000}],warningMs:1800}])f.events.emit('shaft-jet-warning',data);
@@ -428,10 +454,10 @@ runtime('body and head stop at true root-floor outlet while collision bottom/fro
 
 runtime('each repeated cast and view round trip has one initial root lid and no metal on crossing floors',f=>{
   allHold(f,4);const before=[...f.driver.ownedSprites];f.group(4);f.active(3000);for(const c of f.state.columns)f.front(c.id,c.topY);f.hold();f.at(3090);
-  assert(before.every(s=>!s.active&&s.destroyCalls===1));assert.equal(f.sprites('eruption-root-grate').length,4);assert.equal(f.sprites('eruption-floor-grate').length,0);
+  assert(before.every(s=>!s.active&&s.destroyCalls===1));assert.equal(f.sprites(HOT).length,4);assert.equal(f.sprites('eruption-floor-grate').length,0);
   f.scene.cameras.main.worldView={x:100000,y:100000,width:4000,height:2250};f.at(3120);assert.equal(f.driver.ownedSprites.length,0);
-  f.scene.cameras.main.worldView=null;f.at(3160);assert.equal(f.sprites('eruption-root-grate').length,4);assert.equal(f.sprites('eruption-floor-grate').length,0);
-  assert(f.log.sprites.filter(s=>s.active&&s.steamSource?.sheetId==='eruption-root-grate').length===4,'Only the four current lids survive restored view');
+  f.scene.cameras.main.worldView=null;f.at(3160);assert.equal(f.sprites(HOT).length,4);assert.equal(f.sprites('eruption-floor-grate').length,0);
+  assert(f.log.sprites.filter(s=>s.active&&s.steamSource?.sheetId===HOT).length===4,'Only the four current lids survive restored view');
   for(const r of f.driver.records.values())assert([...r.sprites.keys()].every(k=>!k.startsWith('floor-grate:')));
 });
 runtime('inspection/end/cancel/R/shutdown clean the single root lid and cannot leave detached metal',f=>{
@@ -439,6 +465,7 @@ runtime('inspection/end/cancel/R/shutdown clean the single root lid and cannot l
   f.scene.inspection=false;f.setState(null);f.at(0);
   for(const reason of ['complete','cancel']) {
     allHold(f,4);const owned=[...f.driver.ownedSprites];f.events.emit('shaft-jet-end',{castId:'cast-a',reason});f.setState(null);
+    if(reason==='complete'){assert.equal(f.sprites(COOL).length,4);f.events.emit('shaft-jet-end',{castId:'cast-a',reason:'cancel'});}
     assert.equal(f.driver.ownedSprites.length,0);assert.equal(f.driver.groups.size,0);assert(owned.every(s=>!s.active&&s.destroyCalls===1));
     f.at(0);
   }
@@ -452,9 +479,101 @@ runtime('only middle platforms cannot become an origin or produce floating sourc
   try {
     f.group(2);f.active();for(const c of f.state.columns)f.front(c.id,c.topY);f.hold();f.at(2890);
     for(const r of f.driver.records.values()){assert.equal(r.rootFloor,null);assert.equal(r.visual.rootY,null);near(r.visual.fields.core.bottom,4040);}
-    assert.equal(f.sprites('eruption-root-grate').length,0);
+    assert.equal(f.sprites(HOT).length,0);
     assert.equal(f.sprites('eruption-floor-grate').length,0);assert(f.sprites('eruption-floor-vapor-loop').length>0);
   }finally{f.cleanup();}
+});
+
+
+check('all three approved nozzle states are standalone native96x48 single frames registered at48x32',()=>{
+  for(const id of [HOT,WARN,COOL]){const s=sheets.get(id);assert(s);assert.equal(s.frameCount,1);assert.equal(s.frameWidth,96);assert.equal(s.frameHeight,48);assert.deepEqual(s.pivot,{x:48,y:32});assert.deepEqual(s.scale,{numerator:25,denominator:12});assert.equal(s.stretch,'none');}
+  assert(!sheets.has('generated-nozzle-root-static'),'Combined root preview is not a second runtime steam/root layer');
+});
+
+
+function finishActualSteam(f,n=4) {
+  allHold(f,n);const next=structuredClone(f.state);next.stage='recover';for(const c of next.columns)c.stage='done';f.setState(next);f.at(4490);
+}
+runtime('cooling starts at actual fade end,survives null state and ends1500ms later without complete deadline resets',f=>{
+  finishActualSteam(f);assert.equal(f.driver.cooling.size,4);assert.equal(f.driver.records.size,0);
+  const entries=[...f.driver.cooling.values()],keys=entries.map(v=>v.key),deadlines=entries.map(v=>v.deadline);
+  for(const c of entries){near(c.coolAt,4490);near(c.deadline,5990);near(c.origin.x,c.x);near(c.origin.y,c.y);near(c.y,4000);}
+  f.setState(null);f.at(5000);assert.equal(f.sprites(COOL).length,4);
+  f.events.emit('shaft-jet-end',{castId:'cast-a',reason:'complete'});f.at(5190);
+  assert.deepEqual([...f.driver.cooling.keys()],keys);assert.deepEqual([...f.driver.cooling.values()].map(v=>v.deadline),deadlines);
+  const before=f.driver.ownedSprites.map(v=>v);
+  f.events.emit('shaft-jet-end',{castId:'cast-a',reason:'complete'});f.at(5200);
+  assert.deepEqual([...f.driver.cooling.values()].map(v=>v.deadline),deadlines);assert.deepEqual(f.driver.ownedSprites,before,'Repeated complete does not replace cold objects');
+  f.at(5989);assert.equal(f.sprites(COOL).length,4);f.at(5990);assert.equal(f.driver.ownedSprites.length,0);assert.equal(f.driver.cooling.size,0);
+  f.events.emit('shaft-jet-end',{castId:'cast-a',reason:'complete'});f.at(6100);assert.equal(f.driver.ownedSprites.length,0,'Expired cold mouths cannot revive');
+});
+runtime('M/export/scene pause freeze cold-mouth pixels and opacity without changing the absolute cold deadline',f=>{
+  finishActualSteam(f);f.setState(null);
+  for(const flag of ['overviewOpen','exporting','scenePaused']) {
+    const before=visualSnapshot(f),deadlines=[...f.driver.cooling.values()].map(v=>v.deadline);
+    if(flag==='scenePaused')f.scene.sys.isPaused=()=>true;else f.scene[flag]=true;
+    f.at(f.scene.encounter.clock+100);assert.deepEqual(visualSnapshot(f),before);assert.deepEqual([...f.driver.cooling.values()].map(v=>v.deadline),deadlines);
+    if(flag==='scenePaused')f.scene.sys.isPaused=()=>false;else f.scene[flag]=false;
+    f.at(f.scene.encounter.clock);assert.equal(f.sprites(COOL).length,4);
+  }
+});
+runtime('cold mouths immediately clear on cancel,R,inspection,result and shutdown rather than waiting for their deadline',f=>{
+  for(const mode of ['cancel','retry','inspection','result','shutdown']) {
+    f.setState(null);f.at(0);f.scene.inspection=false;f.scene.encounter.result=null;finishActualSteam(f,2);
+    const cold=[...f.driver.ownedSprites];assert.equal(cold.length,2);
+    if(mode==='cancel')f.events.emit('shaft-jet-end',{castId:'cast-a',reason:'cancel'});
+    if(mode==='retry'){f.setState(null);f.at(0);}
+    if(mode==='inspection'){f.scene.inspection=true;f.at(4491);}
+    if(mode==='result'){f.scene.encounter.result='victory';f.at(4491);}
+    if(mode==='shutdown')f.events.emit('shutdown');
+    assert.equal(f.driver.ownedSprites.length,0,mode+' clears every cold sprite');assert.equal(f.driver.cooling.size,0,mode+' clears every cold record');assert(cold.every(v=>!v.active&&v.destroyCalls===1));
+    assert.deepEqual([...f.textures.keys()].sort(),manifest.sheets.map(v=>sheetKey(ID,v.id)).sort());
+  }
+});
+runtime('warning-only complete and unexpected null-state abort cannot fabricate cold mouths',f=>{
+  f.group(2);f.events.emit('shaft-jet-end',{castId:'cast-a',reason:'complete'});f.setState(null);f.at(1200);
+  assert.equal(f.driver.cooling.size,0);assert.equal(f.driver.ownedSprites.length,0);
+  f.setState(null);f.at(0);allHold(f,2);f.setState(null);f.at(3000);assert.equal(f.driver.cooling.size,0);assert.equal(f.driver.ownedSprites.length,0);
+});
+runtime('new same-cast warning replaces finite cold mouths once and cannot double the number of visible sources',f=>{
+  finishActualSteam(f);const cold=[...f.driver.ownedSprites];f.group(4);f.active(4600);for(const c of f.state.columns)f.front(c.id,c.topY);f.at(4690);
+  assert(cold.every(v=>!v.active&&v.destroyCalls===1));assert.equal(f.driver.cooling.size,0);assert.equal(f.sprites(HOT).length,4);
+  assert.equal(f.sprites(COOL).length,0);assert.equal(f.sprites('pressure-base-grate').length,0);assert.equal(f.sprites('eruption-root-grate').length,0);
+});
+
+runtime('new hot mouth is above head/body and below independent authored root-vapor without composite duplicates',f=>{
+  allHold(f,2);
+  for(const r of f.driver.records.values()) {
+    const mouth=r.sprites.get('root-nozzle'),vapor=r.sprites.get('root-vapor'),head=r.sprites.get('head'),core=r.sprites.get('core'),outer=r.sprites.get('outer');
+    assert(mouth&&vapor&&head&&core&&outer);assert.equal(mouth.steamSource.sheetId,HOT);
+    assert.equal(mouth.frame,0);assert.equal(mouth.alpha,1);assert.equal(vapor.steamSource.sheetId,'eruption-root-vapor-loop');
+    assert(mouth.depth>head.depth&&mouth.depth>core.depth&&mouth.depth>outer.depth,'Native outlet covers the approved body/head base');
+    assert(vapor.depth>mouth.depth,'Independent original animated side-vapor remains above the mouth');
+  }
+  assert(f.driver.ownedSprites.every(v=>v.steamSource?.sheetId!=='generated-nozzle-root-static'),'Preview composite never doubles native root vapor');
+});
+runtime('unexpected complete cannot defer cooling beyond event time using a future topAt',f=>{
+  f.group(2);f.active(2800);const next=structuredClone(f.state);
+  for(const c of next.columns){c.topAt=10000;c.stage='rise';}
+  f.setState(next);f.at(2830);f.events.emit('shaft-jet-end',{castId:'cast-a',reason:'complete'});
+  assert.equal(f.driver.records.size,0);assert.equal(f.driver.cooling.size,2);
+  for(const c of f.driver.cooling.values()){near(c.coolAt,2830);near(c.deadline,4330);assert.equal(c.sprite.steamSource.sheetId,COOL);}
+  f.setState(null);f.at(4329);assert.equal(f.sprites(COOL).length,2);f.at(4330);assert.equal(f.driver.ownedSprites.length,0);
+});
+
+runtime('R rejects stale future warning/released snapshots without cold-mouth revival,then accepts a genuine new cast',f=>{
+  finishActualSteam(f,2);const stale=structuredClone(f.state),cold=[...f.driver.ownedSprites];
+  f.at(0);assert.equal(f.driver.records.size,0);assert.equal(f.driver.groups.size,0);assert.equal(f.driver.cooling.size,0);assert.equal(f.driver.ownedSprites.length,0);
+  assert(cold.every(v=>!v.active&&v.destroyCalls===1));
+  f.at(500);assert.equal(f.driver.ownedSprites.length,0,'Future at/released snapshot cannot restore an old outlet after retry');
+  const oldWarning=structuredClone(stale);oldWarning.stage='warning';delete oldWarning.releasedAt;for(const c of oldWarning.columns)c.stage='warning';
+  f.setState(oldWarning);f.at(550);assert.equal(f.driver.records.size,0,'Future warning origin is also stale');
+  const oldRelease=structuredClone(stale);oldRelease.at=0;f.setState(oldRelease);f.at(600);
+  assert.equal(f.driver.records.size,0);assert.equal(f.driver.cooling.size,0,'Future release must be rejected even when warningAt fits the new clock');
+  assert.deepEqual([...f.textures.keys()].sort(),manifest.sheets.map(v=>sheetKey(ID,v.id)).sort());
+  f.group(2);f.active(2400);for(const c of f.state.columns)f.front(c.id,c.topY);f.hold();f.at(2490);
+  assert.equal(f.driver.records.size,2);assert.equal(f.sprites(HOT).length,2,'Fresh real warning can reuse IDs after the retry reset');
+  assert.equal(f.sprites(COOL).length,0);assert.deepEqual(stale.columns.map(v=>v.stage),['done','done'],'Snapshot ownership remains read-only');
 });
 
 console.log('\n'+passed+' PASS, '+failures.length+' FAIL');

@@ -480,6 +480,81 @@
       "layerRole": "core",
       "stretch": "none",
       "palette": "palettes/steam-and-metal.png"
+    },
+    {
+      "id": "generated-nozzle-warning-static",
+      "file": "generated-nozzle-warning-static.png",
+      "frameWidth": 96,
+      "frameHeight": 48,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 48,
+        "y": 32
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "actor",
+      "stretch": "none",
+      "palette": "palettes/steam-and-metal.png"
+    },
+    {
+      "id": "generated-nozzle-static",
+      "file": "generated-nozzle-static.png",
+      "frameWidth": 96,
+      "frameHeight": 48,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 48,
+        "y": 32
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "actor",
+      "stretch": "none",
+      "palette": "palettes/steam-and-metal.png"
+    },
+    {
+      "id": "generated-nozzle-cool-static",
+      "file": "generated-nozzle-cool-static.png",
+      "frameWidth": 96,
+      "frameHeight": 48,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 48,
+        "y": 32
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "actor",
+      "stretch": "none",
+      "palette": "palettes/steam-and-metal.png"
     }
   ],
   "animations": [
@@ -971,6 +1046,45 @@
       ],
       "loop": false,
       "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "generated-nozzle-warning-static",
+      "sheet": "generated-nozzle-warning-static",
+      "frames": [
+        0
+      ],
+      "durationsMs": [
+        100
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "generated-nozzle-static",
+      "sheet": "generated-nozzle-static",
+      "frames": [
+        0
+      ],
+      "durationsMs": [
+        100
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "generated-nozzle-cool-static",
+      "sheet": "generated-nozzle-cool-static",
+      "frames": [
+        0
+      ],
+      "durationsMs": [
+        100
+      ],
+      "loop": false,
+      "holdLast": true,
       "markers": []
     }
   ],
@@ -2815,6 +2929,60 @@
         },
         "contacts": []
       }
+    ],
+    "generated-nozzle-warning-static": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 0,
+          "y": 21,
+          "width": 96,
+          "height": 17
+        },
+        "sockets": {
+          "outlet": {
+            "x": 48,
+            "y": 32
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "generated-nozzle-static": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 0,
+          "y": 21,
+          "width": 96,
+          "height": 17
+        },
+        "sockets": {
+          "outlet": {
+            "x": 48,
+            "y": 32
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "generated-nozzle-cool-static": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 0,
+          "y": 21,
+          "width": 96,
+          "height": 17
+        },
+        "sockets": {
+          "outlet": {
+            "x": 48,
+            "y": 32
+          }
+        },
+        "contacts": []
+      }
     ]
   },
   "audio": [],
@@ -2989,6 +3157,36 @@
       "origin": "draft/steam-column-static-core.png",
       "license": "existing-project-asset; builtin-imagegen-reference-edit",
       "changes": "Existing raster crop and discrete alpha for three weakening pulses; final frame intentionally empty; approved draft bytes copied exactly, no repixelation during packaging"
+    },
+    {
+      "files": [
+        "generated-nozzle-warning-static.png"
+      ],
+      "classification": "modified",
+      "origin": "draft/generated-nozzle-warning-static.png; source/generated-nozzle-source.png; see draft/generated-nozzle-static.json",
+      "license": "existing-project-asset; builtin-imagegen-reference-edit",
+      "changes": "Existing approved hot nozzle pixels mapped to locked orange-red tiers and discrete alpha; approved candidate bytes copied exactly; one-frame state held by real phase, no independent clock",
+      "sha256": "6b3c37903328c5ab88c57f0d41bd794911369ac45f92dda399b520538831c6c8"
+    },
+    {
+      "files": [
+        "generated-nozzle-static.png"
+      ],
+      "classification": "new",
+      "origin": "draft/generated-nozzle-static.png; source/generated-nozzle-source.png; see draft/generated-nozzle-static.json",
+      "license": "existing-project-asset; builtin-imagegen-reference-edit",
+      "changes": "Builtin imagegen reference edit of approved pressure grate and root; uniform offline resize, native86px opening, west/steam-heat quantization and discrete alpha; approved candidate bytes copied exactly; one-frame state held by real phase, no independent clock",
+      "sha256": "ecc26aacec73429d244b9f4bc633196b57cf89f60e9a2238f5ed98798c0b45c2"
+    },
+    {
+      "files": [
+        "generated-nozzle-cool-static.png"
+      ],
+      "classification": "modified",
+      "origin": "draft/generated-nozzle-cool-static.png; source/generated-nozzle-source.png; see draft/generated-nozzle-static.json",
+      "license": "existing-project-asset; builtin-imagegen-reference-edit",
+      "changes": "Existing approved nozzle geometry mapped to cold west steel palette and discrete alpha; approved candidate bytes copied exactly; one-frame state held by real phase, no independent clock",
+      "sha256": "e2e02da568947056c0452ebe9bc364825f518d714e2d6c1ccc807678d40dc1d7"
     }
   ],
   "approvals": [
@@ -3000,6 +3198,11 @@
     {
       "date": "2026-10-03",
       "scope": "Current eruption-animation.webm and quarter-speed material preview: root grate open/hold/close and hot-mouth lateral vapor, seamless two-layer upward UV flow and shared pulse, floor grate/vapor crossings, rolling steam head, narrow intermittent fade;9 sheets80 frames. Authorized for core integration; excludes remaining ring/lift/player statuses and whole-skill runtime/balance.",
+      "status": "user-approved"
+    },
+    {
+      "date": "2026-10-03",
+      "scope": "2026-10-03 用户确认 generated-nozzle-composite.png 临时喷口：每柱仅起始楼板一口，橙红预警、白热喷发与根汽一体、冷却暗口、消失后恢复地板；已授权交给核心接入当前三种单帧口态及已有喷流。根部组合仅为静态拼接参考；不含新增生成/冷却逐帧动画、未展示状态特效或整招实机验收。",
       "status": "user-approved"
     }
   ]

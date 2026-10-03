@@ -3,7 +3,7 @@ import { SHAFT_JET_TUNING } from '../full-port/FullPortShaftJet.js';
 
 const ID = 'skill.shaft-jet', BASE = 'assets/vfx/skills/shaft-jet';
 const SCALE = 25 / 12, MAX_OBJECTS = 512, MAX_COLUMNS = 4, MAX_FLOORS = 6;
-const GRATE = 'pressure-base-grate', RIPPLE = 'pressure-base-ripple';
+const GRATE = 'generated-nozzle-warning-static', RIPPLE = 'pressure-base-ripple';
 const EDGE = 'pressure-graphic-edge-left', DASH = 'pressure-graphic-edge-dashed';
 const CORNER = 'pressure-graphic-corner-top-left', ARROW = 'pressure-graphic-arrow-up';
 const LINE = 'pressure-front-line', CLOUD = 'pressure-steam-front';
@@ -235,11 +235,11 @@ export default class ShaftJetWarningEffects {
       this.vertical(specs, EDGE, 'edge-' + side, x + (flip ? -inset : inset), front, c.bottomY,
         { flip, alpha: p.flash ? .62 : .46, depth: 602, priority: 0 }, view, heatVariant);
     }
-    // One effect-owned grate at the locked start slab. Crossed levels only emit weak steam.
+    // One generated outlet at the locked start slab. Crossed levels only emit weak steam.
     const origin = record.origin;
     if (origin) {
       this.stamp(specs, GRATE, 'grate-0', origin.x, origin.y,
-        { frame: p.heat, depth: 605, priority: 1 }, view);
+        { frame: 0, alpha: .55 + .15 * p.heat, depth: 605, priority: 1 }, view);
       this.stamp(specs, RIPPLE, 'ripple', origin.x, origin.y,
         { frame: (Math.floor(p.age / (90 - 30 * p.progress)) + record.index) % 6,
           alpha: .28 + .20 * p.heat / 3, depth: 604, priority: 2 }, view);
