@@ -1,7 +1,32 @@
 {
   "date": "2026-10-03",
-  "status": "pixel-checks-passed-user-review-pending",
-  "scope": "Only newly drawn blue A0/B/D; excludes rejected previous poses",
+  "status": "rigid-pixel-checks-passed-user-review-pending",
+  "scope": "Blue A0/B/D hover keys only",
+  "neutralDifferencePixels": 0,
+  "sourcePartSha256": {
+    "weapon": "87891126354252f63fb7bcd1b3a56de3d2f69a961c1f6198782d3058482e7ccf",
+    "right_upper_arm": "c6ce17ac86b7d17b20215f9b627938eaf0b6b8a72d5c53adb5c15700120e6266",
+    "left_foot": "6ef0f4e5fc756038fa46d40cd052ffb91c91b722750f0c532b9daa9c7e036b38",
+    "right_foot": "d73df58c4357a45cd7682894a6d20ccc982be9a1fd674eb027ff65aadb68d4b0",
+    "left_shin": "64424911d20e15833822370e421b99c1ef0522076cd0a732931046796a9acc05",
+    "right_shin": "6b147a13689753f5ea59726f9de5f5029510b39285ed3f9b4dd363f491d3899d",
+    "left_thigh": "7a3191f22e09cb33bb7547f25bf2977274a721f2d5e54fa6cb167842212ed437",
+    "right_thigh": "4306c37909477c99b5dc18feef1741bfa4912cdc229c220b57fbbe4e9d67edce",
+    "head": "e71242d9892391cd371aa79d35edd77d25ef4155a41a273e268734b8ee72a91d",
+    "thruster": "cd05acd4b7b7af0dc958d4543f987100be4af5a59ae2134c3928341a65e64e75",
+    "left_arm": "acfcd8add68cbee4b3a45ffaf5304693183b4a12aa922a5005f9286000856255",
+    "torso": "bdb37b62b3fb4a4a4b5b954ef483ee99d4bf1907f7f5dcbb15098c551f0d147b",
+    "torso-occlusion": "8b9d763c3aff0c1b9852d8f0f36988ba54e1cedbbf0d26d5f0fb07a508867f4c",
+    "joint-underpaint": "0ea1d45e6157aae3c2475979e62b08736f29ed55ef14d3cf8fb6ac6bc5b6deff",
+    "upper-arm": "aae9f9b5b271b33fedb1e4bb8849a81a0450d4f147b9cde357588ced367b292b"
+  },
+  "sourcePartsUnmodified": true,
+  "lockedPaletteOnly": true,
+  "maxRigidJointLengthResidual": 1.4210854715202004e-14,
+  "bodyShapeRedrawn": false,
+  "wholeBodyRotated": false,
+  "wholeBodyStretched": false,
+  "flamesOrAfterimagesBakedInBody": false,
   "frameSize": [
     192,
     192
@@ -14,96 +39,178 @@
     "numerator": 25,
     "denominator": 6
   },
-  "cameraResolution": [
+  "reviewResolution": [
     1920,
     1080
   ],
   "combatZoom": 0.48,
   "gameSourcePixelScale": 2,
-  "enlargedSourcePixelScale": 4,
-  "sourcePaletteColorCount": 10,
-  "sourceNeutralBounds": [
-    5,
-    29,
-    70,
-    96
-  ],
-  "allFacing": "right",
-  "sourceBitmapTransformsUsed": false,
-  "wholeBodyStretchUsed": false,
-  "imageGenerationUsed": false,
+  "enlargedSourcePixelScale": 3,
+  "groundSourceY": 128,
+  "contactsEmpty": true,
   "frames": {
     "a0": {
-      "frameSize": [
-        192,
-        192
-      ],
       "bounds": {
-        "x": 53,
-        "y": 76,
-        "width": 73,
-        "height": 52
-      },
-      "paletteColorCount": 9,
-      "lockedPaletteOnly": true,
-      "binaryAlpha": true,
-      "groundY": 128,
-      "soleContactsChecked": 2,
-      "connectedComponents4Neighbor": 1,
-      "silhouetteAlphaMatches": true,
-      "silhouettePureBlack": true,
-      "sheetFrameMatches": true,
-      "socketsOnVisiblePixels": true,
-      "sha256": "48ec3a76ca61e3a41d8bf4cdb1bdacd346e26e6afd96e7ec3860b7947fecd1e5"
-    },
-    "dash": {
-      "frameSize": [
-        192,
-        192
-      ],
-      "bounds": {
-        "x": 51,
-        "y": 65,
-        "width": 94,
-        "height": 63
-      },
-      "paletteColorCount": 9,
-      "lockedPaletteOnly": true,
-      "binaryAlpha": true,
-      "groundY": 128,
-      "soleContactsChecked": 1,
-      "connectedComponents4Neighbor": 1,
-      "silhouetteAlphaMatches": true,
-      "silhouettePureBlack": true,
-      "sheetFrameMatches": true,
-      "socketsOnVisiblePixels": true,
-      "sha256": "0022d0d52bcc2a2f9b93fd5ce9b49ed80cce3164e5154715d0fae06b51651363"
-    },
-    "brake": {
-      "frameSize": [
-        192,
-        192
-      ],
-      "bounds": {
-        "x": 54,
-        "y": 61,
-        "width": 81,
+        "x": 50,
+        "y": 52,
+        "width": 64,
         "height": 67
       },
-      "paletteColorCount": 9,
-      "lockedPaletteOnly": true,
+      "hoverClearanceSourcePixels": 9,
+      "sourcePaletteOnly": true,
       "binaryAlpha": true,
-      "groundY": 128,
-      "soleContactsChecked": 2,
+      "silhouetteMatches": true,
+      "pureBlackSilhouette": true,
       "connectedComponents4Neighbor": 1,
-      "silhouetteAlphaMatches": true,
-      "silhouettePureBlack": true,
-      "sheetFrameMatches": true,
-      "socketsOnVisiblePixels": true,
-      "sha256": "e77c492743ac39fe6a0fc1b1bf816c5d279bd43fa5dd49d822fb4cd4954a4218"
+      "sheetMatchesIndividual": true,
+      "sha256": "a780dd10b7b932a62ab00cb226bc381548d0fe59843719b344c1c5dc4d040fa1"
+    },
+    "dash": {
+      "bounds": {
+        "x": 53,
+        "y": 44,
+        "width": 58,
+        "height": 64
+      },
+      "hoverClearanceSourcePixels": 20,
+      "sourcePaletteOnly": true,
+      "binaryAlpha": true,
+      "silhouetteMatches": true,
+      "pureBlackSilhouette": true,
+      "connectedComponents4Neighbor": 1,
+      "sheetMatchesIndividual": true,
+      "sha256": "3331aa42a2672017f739a14169025597822e07bd764c1c49ef282a65c3a26376"
+    },
+    "brake": {
+      "bounds": {
+        "x": 48,
+        "y": 47,
+        "width": 63,
+        "height": 65
+      },
+      "hoverClearanceSourcePixels": 16,
+      "sourcePaletteOnly": true,
+      "binaryAlpha": true,
+      "silhouetteMatches": true,
+      "pureBlackSilhouette": true,
+      "connectedComponents4Neighbor": 1,
+      "sheetMatchesIndividual": true,
+      "sha256": "bd5c39f3e02d09ec88e726175b19acc22cece8392f533aea15836c6588dbe380"
     }
   },
-  "rigidJointLengthValidation": "Not claimed: these are newly drawn pixel cels, not transformed rig parts. Visual proportions remain pending user review.",
+  "manualSeamCleanup": {
+    "a0": [
+      [
+        52,
+        83
+      ],
+      [
+        48,
+        71
+      ],
+      [
+        48,
+        72
+      ],
+      [
+        48,
+        73
+      ],
+      [
+        75,
+        95
+      ],
+      [
+        76,
+        95
+      ],
+      [
+        76,
+        96
+      ],
+      [
+        77,
+        96
+      ]
+    ],
+    "dash": [
+      [
+        62,
+        63
+      ],
+      [
+        62,
+        64
+      ],
+      [
+        85,
+        46
+      ],
+      [
+        84,
+        46
+      ],
+      [
+        59,
+        84
+      ],
+      [
+        61,
+        65
+      ],
+      [
+        61,
+        66
+      ]
+    ],
+    "brake": [
+      [
+        52,
+        54
+      ],
+      [
+        53,
+        54
+      ],
+      [
+        54,
+        54
+      ],
+      [
+        55,
+        53
+      ],
+      [
+        56,
+        53
+      ],
+      [
+        57,
+        53
+      ],
+      [
+        58,
+        53
+      ],
+      [
+        46,
+        71
+      ],
+      [
+        46,
+        72
+      ],
+      [
+        46,
+        73
+      ],
+      [
+        46,
+        74
+      ]
+    ]
+  },
+  "visualProportions": "Pending user comparison against exact original idle",
   "fullAnimationProduced": false,
   "gameCodeChanged": false,
   "mainMergedFromThisBranch": false

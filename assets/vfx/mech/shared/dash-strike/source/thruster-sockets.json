@@ -1,0 +1,51 @@
+{
+  "units": "source pixels; degrees clockwise; zero right",
+  "mirrorRule": "x=192-x; direction=(180-direction)%360; vectors x sign reverses",
+  "frames": [
+    {
+      "frame": 0,
+      "pose": "a0",
+      "socket": "thruster-main",
+      "position": {
+        "x": 53.66259792078257,
+        "y": 74.4808481200002
+      },
+      "exhaustDirectionDegrees": 125.63353933657018,
+      "unitVector": [
+        -0.5825988366933468,
+        0.8127598633566738
+      ],
+      "fxIntent": "开始点火 / 低悬浮"
+    },
+    {
+      "frame": 1,
+      "pose": "dash",
+      "socket": "thruster-main",
+      "position": {
+        "x": 66.15842787329538,
+        "y": 54.67452822444131
+      },
+      "exhaustDirectionDegrees": 176.63353933657018,
+      "unitVector": [
+        -0.9982743731749959,
+        0.05872202195147055
+      ],
+      "fxIntent": "长喷焰向后 / 身体不变形"
+    },
+    {
+      "frame": 2,
+      "pose": "brake",
+      "socket": "thruster-main",
+      "position": {
+        "x": 65.14986684791214,
+        "y": 72.06598599910998
+      },
+      "exhaustDirectionDegrees": 46.63353933657018,
+      "unitVector": [
+        0.6866620767491187,
+        0.7269767481526402
+      ],
+      "fxIntent": "短反喷 / 后续落地屈膝"
+    }
+  ]
+}

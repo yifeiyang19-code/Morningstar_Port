@@ -36,97 +36,62 @@
       {
         "frame": 0,
         "bounds": {
-          "x": 53,
-          "y": 76,
-          "width": 73,
-          "height": 52
+          "x": 50,
+          "y": 52,
+          "width": 64,
+          "height": 67
         },
         "sockets": {
-          "grip": {
-            "x": 120,
-            "y": 105
+          "thruster-main": {
+            "x": 53.66259792078257,
+            "y": 74.4808481200002
           },
-          "chest": {
-            "x": 94,
-            "y": 98
-          },
-          "thruster": {
-            "x": 69,
-            "y": 90
+          "muzzle": {
+            "x": 108.8663100354262,
+            "y": 99.6979746970805
           }
         },
-        "contacts": [
-          {
-            "x": 66,
-            "y": 128
-          },
-          {
-            "x": 116,
-            "y": 128
-          }
-        ]
+        "contacts": []
       },
       {
         "frame": 1,
         "bounds": {
-          "x": 51,
-          "y": 65,
-          "width": 94,
-          "height": 63
+          "x": 53,
+          "y": 44,
+          "width": 58,
+          "height": 64
         },
         "sockets": {
-          "grip": {
-            "x": 138,
-            "y": 99
+          "thruster-main": {
+            "x": 66.15842787329538,
+            "y": 54.67452822444131
           },
-          "chest": {
-            "x": 105,
-            "y": 93
-          },
-          "thruster": {
-            "x": 68,
-            "y": 81
+          "muzzle": {
+            "x": 60.86990396807728,
+            "y": 69.6907144049962
           }
         },
-        "contacts": [
-          {
-            "x": 64,
-            "y": 128
-          }
-        ]
+        "contacts": []
       },
       {
         "frame": 2,
         "bounds": {
-          "x": 54,
-          "y": 61,
-          "width": 81,
-          "height": 67
+          "x": 48,
+          "y": 47,
+          "width": 63,
+          "height": 65
         },
         "sockets": {
-          "grip": {
-            "x": 102,
-            "y": 99
+          "thruster-main": {
+            "x": 65.14986684791214,
+            "y": 72.06598599910998
           },
-          "chest": {
-            "x": 95,
-            "y": 93
-          },
-          "thruster": {
-            "x": 66,
-            "y": 78
+          "muzzle": {
+            "x": 100.83247559358688,
+            "y": 96.89783704805774
           }
         },
-        "contacts": [
-          {
-            "x": 68,
-            "y": 128
-          },
-          {
-            "x": 125,
-            "y": 128
-          }
-        ]
+        "contacts": []
       }
     ]
   },
@@ -140,9 +105,18 @@
         "blue-brake.png"
       ],
       "classification": "modified",
-      "origin": "assets/images/boss/blue_idle.png frame 0 as design/proportion reference; original 10-color palette",
+      "origin": "Approved assets/vfx/mech/blue/kit and rail-tether rigid component source; original blue_idle frame 0",
       "license": "existing-project-asset",
-      "changes": "Three newly drawn native-grid pixel poses. Old pose bitmaps and rigid part bitmaps are not pasted, rotated, tilted, sheared or stretched. No image-generation service used. Source raster commands stored in source/blue-keypose-pixels.json."
+      "changes": "Original-size original-color components articulated at joints; Scale2x x3 RotSprite; manually removed detached black occlusion debris only. No redraw, whole actor rotation, body stretch or baked motion FX."
+    },
+    {
+      "files": [
+        "blue-idle-reference.png"
+      ],
+      "classification": "direct",
+      "origin": "assets/images/boss/blue_idle.png frame 0, integer registration offset (48,32)",
+      "license": "existing-project-asset",
+      "changes": "No changes to visible pixels"
     }
   ],
   "approvals": [],
@@ -159,24 +133,26 @@
       "brake"
     ],
     "unit": "blue",
-    "enlargedSourcePixelScale": 4,
+    "enlargedSourcePixelScale": 3,
     "gameSourcePixelScale": 2,
+    "reference": "blue-idle-reference.png",
+    "allFacing": "right",
+    "groundSourceY": 128,
     "silhouettes": [
       "source/blue-a0-silhouette.png",
       "source/blue-dash-silhouette.png",
       "source/blue-brake-silhouette.png"
     ],
-    "allFacing": "right",
-    "groundSourceY": 128,
+    "checks": "source/keypose-checks.json",
+    "rig": "source/keypose-rig.json",
+    "thrusterAlignment": "source/thruster-sockets.json",
     "inbetweensProduced": false,
-    "scope": "Blue A0/B/D only. User must approve before purple/green or full animation.",
-    "reviewDate": "2026-10-03",
-    "checks": "source/keypose-checks.json"
+    "scope": "Blue A0/B/D only, exact original idle beside each. All poses await user confirmation."
   },
   "handoff": {
     "readyForFinalIntegration": false,
-    "productionGate": "蓝色本体A0、B、D三个重绘姿势等待用户确认，未授权接入",
-    "notes": "After blue approval draw purple/green, new single start smear with streaked rear half, C draw/strike with visible sword and separate slash layer, A half-overlap/full-separated A0. Actual cadence and movement remain core-owned."
+    "productionGate": "蓝色悬浮 A0、B、D 三姿势待用户确认，未授权接入",
+    "notes": "All flames, speed lines, smears and afterimages are independent FX. Thruster position/direction provided in review.thrusterAlignment. D is the airborne counter-thrust peak; landing knee flexion belongs to later recovery cels."
   },
   "directionMethod": {
     "status": "planned-after-blue-key-approval",
@@ -184,21 +160,21 @@
       -90,
       90
     ],
-    "stepDegrees": 5,
     "zero": "right",
     "positive": "down/clockwise",
-    "rear": "mirror image and sockets",
+    "rear": "Mirror body and sockets together",
     "bodyAimRotation": false,
     "wholeBodyStretch": false,
-    "rule": "Newly draw direction cels using a fixed phase torso; never rotate the entire machine. Rear-half start smear is independently redrawn for one acceleration frame only."
+    "rule": "Use phase-specific articulated direction cels; never rotate the whole actor. Body deformation is withdrawn; speed cues are FX-owned."
   },
   "rejectedReview": {
     "date": "2026-10-03",
     "status": "rejected-by-user",
-    "userQuote": "这套关键姿势不通过，重做。",
-    "supersededCommit": "7225b0f",
-    "scope": "All previous a/b/c/d poses and whole-body stretch",
-    "archive": "Old purple/green files and original rig are retained as rejected history, excluded from active manifest.",
-    "legacyGeneratorDisabled": true
+    "supersededCommits": [
+      "7225b0f",
+      "2a54b54"
+    ],
+    "scope": "Previous whole body stretch and fully redrawn anatomy; full redraw instruction withdrawn by user",
+    "archive": "Old purple/green and raster redraw data remain historical and excluded from active manifest; both old generators disabled"
   }
 }
