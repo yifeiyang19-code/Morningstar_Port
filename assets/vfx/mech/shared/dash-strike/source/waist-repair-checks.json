@@ -1,0 +1,50 @@
+{
+  "date": "2026-10-03",
+  "status": "implemented-awaiting-review",
+  "review": "source/waist-closeup-review.png",
+  "cropSourceRect": [
+    60,
+    74,
+    103,
+    102
+  ],
+  "sourcePixelScale": 6,
+  "reference": "blue-hover-reference.png",
+  "fullBodyBoardRegenerated": false,
+  "frames": {
+    "a0": {
+      "changedPixels": 8,
+      "onlyListedDarkRepairsAndStrayCleanup": true,
+      "outsideRepairDifferencePixels": 0,
+      "upperTransformUnchanged": true,
+      "socketsUnchanged": true,
+      "horizontalBarrelTranslationUnchanged": true,
+      "normalThighNegativeSpacePreserved": true,
+      "beforeSha256": "7f42cf4ce434bb9ed8b0c8a1bfea4f6261fe9f54429462fd2e3dbcb536ae2c7e",
+      "afterSha256": "2328238e98ad95d37770ff565777fdc215332f3f232498b09bd1d1b19606f111"
+    },
+    "dash": {
+      "changedPixels": 9,
+      "onlyListedDarkRepairsAndStrayCleanup": true,
+      "outsideRepairDifferencePixels": 0,
+      "upperTransformUnchanged": true,
+      "socketsUnchanged": true,
+      "horizontalBarrelTranslationUnchanged": true,
+      "normalThighNegativeSpacePreserved": true,
+      "beforeSha256": "124ab9c88aafca75f797b0e8edbaf4d3868282e98fd92a4118d4387d4ce712ee",
+      "afterSha256": "abc2a51a7c071edb1eeea7ed1b13ac0cd9f45f39583618094e892f2f98d62e40"
+    },
+    "brake": {
+      "changedPixels": 13,
+      "onlyListedDarkRepairsAndStrayCleanup": true,
+      "outsideRepairDifferencePixels": 0,
+      "upperTransformUnchanged": true,
+      "socketsUnchanged": true,
+      "horizontalBarrelTranslationUnchanged": true,
+      "normalThighNegativeSpacePreserved": true,
+      "beforeSha256": "f1ee362c274473d4578ef6b8e75a4ed6616bb9f6f28516cbbb98bb832d663337",
+      "afterSha256": "2e3f459a2050555fa552f813682809de3e5b9e934078ba6c254dc13482de8437"
+    }
+  },
+  "approvalScope": "Minimal accepted hover basis and horizontal barrel approved; waist closeup pending."
+}

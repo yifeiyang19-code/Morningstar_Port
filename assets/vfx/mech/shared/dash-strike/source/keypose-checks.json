@@ -28,11 +28,11 @@
     1080
   ],
   "combatZoom": 0.48,
-  "enlargedSourcePixelScale": 3,
+  "enlargedSourcePixelScale": 6,
   "gameSourcePixelScale": 2,
   "barrelDirectionDegrees": 0,
   "lowerBodyRotationDegrees": 0,
-  "seamRepair": "Manually moved the split below the original far hand/waist boundary; retained all source pixels and removed the new split-caused disconnected clusters by correct ownership. D uses 7 explicitly listed original waist overlap pixels to close the 1px forward hip seam. Approved base detail remains unchanged.",
+  "seamRepair": "Listed dark waist/hip pixel edits close all belt pinholes, join the D lower waist edge, clear stray light and isolated pixels; original separation between the thighs remains. See source/waist-repair.json.",
   "frames": {
     "a0": {
       "bounds": {
@@ -48,11 +48,15 @@
       "pureBlackSilhouette": true,
       "sheetMatchesIndividual": true,
       "newDetachedPixelClusters": 0,
-      "approvedDetachedDetailPreserved": true,
+      "isolatedJoinDetailCleared": true,
+      "waistRepairChangedPixels": 8,
+      "outsideListedWaistEditsDifferencePixels": 0,
+      "beltPinholesClosed": true,
+      "waistOutlineJoined": true,
       "horizontalFrontEndPixelPatternUnchanged": true,
       "upperAngleDeltaDegrees": 0,
-      "legGeometry": "Only an integer translation of exact approved lower-body pixels",
-      "sha256": "7f42cf4ce434bb9ed8b0c8a1bfea4f6261fe9f54429462fd2e3dbcb536ae2c7e"
+      "legGeometry": "Integer translation of exact approved lower-body pixels; only the listed four-pixel inner-leg fragment is cleared",
+      "sha256": "2328238e98ad95d37770ff565777fdc215332f3f232498b09bd1d1b19606f111"
     },
     "dash": {
       "bounds": {
@@ -68,11 +72,15 @@
       "pureBlackSilhouette": true,
       "sheetMatchesIndividual": true,
       "newDetachedPixelClusters": 0,
-      "approvedDetachedDetailPreserved": true,
+      "isolatedJoinDetailCleared": true,
+      "waistRepairChangedPixels": 9,
+      "outsideListedWaistEditsDifferencePixels": 0,
+      "beltPinholesClosed": true,
+      "waistOutlineJoined": true,
       "horizontalFrontEndPixelPatternUnchanged": true,
       "upperAngleDeltaDegrees": 6,
-      "legGeometry": "Only an integer translation of exact approved lower-body pixels",
-      "sha256": "124ab9c88aafca75f797b0e8edbaf4d3868282e98fd92a4118d4387d4ce712ee"
+      "legGeometry": "Integer translation of exact approved lower-body pixels; only the listed four-pixel inner-leg fragment is cleared",
+      "sha256": "abc2a51a7c071edb1eeea7ed1b13ac0cd9f45f39583618094e892f2f98d62e40"
     },
     "brake": {
       "bounds": {
@@ -88,11 +96,15 @@
       "pureBlackSilhouette": true,
       "sheetMatchesIndividual": true,
       "newDetachedPixelClusters": 0,
-      "approvedDetachedDetailPreserved": true,
+      "isolatedJoinDetailCleared": true,
+      "waistRepairChangedPixels": 13,
+      "outsideListedWaistEditsDifferencePixels": 0,
+      "beltPinholesClosed": true,
+      "waistOutlineJoined": true,
       "horizontalFrontEndPixelPatternUnchanged": true,
       "upperAngleDeltaDegrees": -6,
-      "legGeometry": "Only an integer translation of exact approved lower-body pixels",
-      "sha256": "f1ee362c274473d4578ef6b8e75a4ed6616bb9f6f28516cbbb98bb832d663337"
+      "legGeometry": "Integer translation of exact approved lower-body pixels; only the listed four-pixel inner-leg fragment is cleared",
+      "sha256": "2e3f459a2050555fa552f813682809de3e5b9e934078ba6c254dc13482de8437"
     }
   },
   "inbetweensProduced": false,

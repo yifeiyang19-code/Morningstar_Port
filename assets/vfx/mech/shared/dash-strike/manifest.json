@@ -119,9 +119,16 @@
       "changes": "Exact file copy; no changed pixels."
     }
   ],
-  "approvals": [],
+  "approvals": [
+    {
+      "date": "2026-10-03",
+      "scope": "Blue A0/B/D direction: direct accepted hover cel, minimal transforms and horizontal barrel. Waist repair still pending.",
+      "status": "user-approved"
+    }
+  ],
   "review": {
-    "image": "source/keyposes-review.png",
+    "image": "source/waist-closeup-review.png",
+    "previousDirectionReview": "source/keyposes-review.png",
     "cameraResolution": [
       1920,
       1080
@@ -137,7 +144,7 @@
     "referenceApproval": "2026-09-30 rail-tether lock key and full motion",
     "allFacing": "right",
     "groundSourceY": 128,
-    "enlargedSourcePixelScale": 3,
+    "enlargedSourcePixelScale": 6,
     "gameSourcePixelScale": 2,
     "silhouettes": [
       "source/blue-a0-silhouette.png",
@@ -148,16 +155,24 @@
     "rig": "rig/blue/minimal-rig.json",
     "thrusterAlignment": "source/thruster-sockets.json",
     "inbetweensProduced": false,
-    "scope": "Blue A0/B/D minimal modification only; exact accepted hover frame beside every pose."
+    "scope": "Blue A0/B/D waist repair only; x6 original reference, before/after and before/after black silhouettes.",
+    "waistRepair": "source/waist-repair.json",
+    "waistChecks": "source/waist-repair-checks.json",
+    "cropSourceRect": [
+      60,
+      74,
+      103,
+      102
+    ]
   },
   "handoff": {
     "readyForFinalIntegration": false,
-    "productionGate": "此轮蓝色A0/B/D等待用户确认",
+    "productionGate": "方向和水平炮管已通过；仅腰部x6特写等待用户确认",
     "afterApproval": "User2026-10-03 explicitly authorizes proceeding directly to purple/green after this blue review passes; no separate purple/green confirmation gate.",
     "notes": "FX owns flames, trails, streaks and translucency. Socket positions and physical nozzle directions provided in review.thrusterAlignment. No gameplay clock, path or damage logic."
   },
   "directionMethod": {
-    "status": "planned-after-blue-key-approval",
+    "status": "method-approved-waist-closeup-pending",
     "zero": "right",
     "positive": "down/clockwise",
     "rear": "Mirror image, sockets and nozzle vectors together",
