@@ -1,0 +1,88 @@
+{
+  "date": "2026-10-03",
+  "status": "已实现待验收",
+  "nativeGap": "BR-G02",
+  "cause": "C3横臂扫过撕断",
+  "sweepWorldDirection": [
+    1,
+    0.12
+  ],
+  "collisionChanges": false,
+  "repairable": false,
+  "cargoProtectedX": [
+    3232,
+    7700
+  ],
+  "appearanceBounds": {
+    "west": [
+      7700,
+      220,
+      770,
+      450
+    ],
+    "east": [
+      12960,
+      380,
+      750,
+      450
+    ]
+  },
+  "modules": [
+    {
+      "side": "west",
+      "sourceCrop": [
+        0,
+        461,
+        1295,
+        977
+      ],
+      "uniformResizeWidth": 360,
+      "sourceDeckRow": 10,
+      "alignedDeckY": 48,
+      "frontPixels": [
+        372,
+        168
+      ],
+      "rearPixels": [
+        372,
+        48
+      ],
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "mirrored": false,
+      "nativeStarterPixels": 12,
+      "rasterWorldWidth": 775,
+      "scopeWorldWidth": 770
+    },
+    {
+      "side": "east",
+      "sourceCrop": [
+        358,
+        454,
+        1323,
+        870
+      ],
+      "uniformResizeWidth": 360,
+      "sourceDeckRow": 32,
+      "alignedDeckY": 48,
+      "frontPixels": [
+        360,
+        168
+      ],
+      "rearPixels": [
+        360,
+        48
+      ],
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "mirrored": false
+    }
+  ],
+  "palette": "../cargo-hover/bridge-cargo-palette.png",
+  "source": "imagegen edits of existing cargo bridge modules; offline uniform resize, binary alpha, exact palette quantization",
+  "note": "front/attached scraps clipped to live original bridge; rear uses only 8px peeled plate strip inside 48px frame. West adds a 12px native repeated starter strip, 775-world raster cropped to 770-world scope; no stretch or mirror."
+}

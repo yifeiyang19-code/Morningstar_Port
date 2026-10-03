@@ -7,6 +7,11 @@ export const BRIDGE_CARGO_SCOPE=Object.freeze({x:3700,y:0,w:4000,h:1500});
 const A1_JOIN_X=BRIDGE_CARGO_SCOPE.x;
 export const BRIDGE_ART_SCOPE=Object.freeze({x:3232,y:0,w:4468,h:1500});
 const A1_FILES=['armor-head','rear-head'];
+const G02_FILES=['west-front','west-rear','east-front','east-rear'];
+export const BRIDGE_G02_SCOPES=Object.freeze({
+ west:Object.freeze({x:7700,y:220,w:770,h:450,root:Object.freeze([5510,320,2960,80]),start:Object.freeze([7900,320]),center:Object.freeze([8350,285])}),
+ east:Object.freeze({x:12960,y:380,w:750,h:450,root:Object.freeze([12960,480,4180,80]),start:Object.freeze([13500,480]),center:Object.freeze([13210,445])}),
+});
 const FILES=['armor-west','armor-east','rear-parapet','original-end-left','original-end-right',
  'eroded-edge-left-front','eroded-edge-right-front','eroded-edge-left-rear','eroded-edge-right-rear',
  'hover-shell','hover-core','hover-glow','damaged-hover-shell','damaged-hover-core','damaged-hover-glow',
@@ -38,7 +43,7 @@ export function removedBridgeIntervals(before,after){
 function clipped(c,left,right,fn){
  if(right-left<=EPS)return;c.save();c.beginPath();c.rect(left,BRIDGE_ART_SCOPE.y,right-left,BRIDGE_ART_SCOPE.h);c.clip();fn();c.restore();
 }
-function install(art,s,data){
+function installCargo(art,s,data){
  if(art.reviewGrey||art.bridgeCargo)return;
  const original={object:art.object,bounds:art.bounds,invalidate:art.invalidate,update:art.update};
  const roots=new Map();
@@ -232,10 +237,91 @@ function install(art,s,data){
   for(const [name,fn] of Object.entries(original))art[name]=fn;delete art.bridgeCargo;
  });
 }
+// G02 is a local replacement over existing bridge rows, never a new surface.
+export function g02RetainedIntervals(data,arena,rootId,scope){
+ return mergeBridgeIntervals(data.platforms.filter(r=>r.breakable&&(r.fractureRoot??r.id)===rootId&&arena.bindings.has(r.id)&&arena.bindings.get(r.id)?.body?.enable!==false)
+  .map(r=>[Math.max(r.x,scope.x),Math.min(r.x+r.w,scope.x+scope.w)]));
+}
+function installG02(art,s,data){
+ if(art.reviewGrey||art.bridgeG02)return;
+ const original={object:art.object,bounds:art.bounds};
+ const legacy=new URLSearchParams(location.search).get('g02Legacy')==='1',roots=new Map();
+ for(const [name,scope] of Object.entries(BRIDGE_G02_SCOPES)){
+  const [x,y,w,h]=scope.root,row=data.platforms.find(r=>r.breakable&&r.x===x&&r.y===y&&r.w===w&&r.h===h);
+  if(!row)continue;
+  const truss=data.art.find(o=>o.kind==='trussRun'&&o.x===x&&o.y===y+86&&o.w===w);
+  roots.set(name,{name,scope,rootId:row.fractureRoot??row.id,trussId:truss?.id});
+ }
+ const state={legacy,roots,scopes:BRIDGE_G02_SCOPES};art.bridgeG02=state;
+ function owner(o){
+  if(o.kind!=='deck'&&o.kind!=='trussRun')return null;
+  for(const root of roots.values()){
+   if((o.kind==='deck'&&o.id===root.rootId)||(o.kind==='trussRun'&&root.trussId!==undefined&&o.id===root.trussId))return root;
+   if(data.platforms.some(r=>(r.fractureRoot??r.id)===root.rootId&&(o.kind==='deck'?r.id===o.id:`${r.id}-truss`===o.id)))return root;
+  }
+  return null;
+ }
+ function bounds(o){
+  const before=original.bounds.call(this,o),root=!legacy&&owner(o);
+  if(!root)return before;
+  const scope=root.scope,left=Math.max(o.x,scope.x),right=Math.min(o.x+o.w,scope.x+scope.w);
+  if(right-left<=EPS)return before;
+  const x=Math.min(before.x,left),y=Math.min(before.y,scope.y);
+  return {x,y,w:Math.max(before.x+before.w,right)-x,h:Math.max(before.y+before.h,scope.y+scope.h)-y};
+ }
+ function object(c,o,view){
+  const root=!legacy&&owner(o);
+  if(!root)return original.object.call(this,c,o,view);
+  const scope=root.scope;
+  // Only this root's old deck, rail and truss are suppressed inside its scope.
+  c.save();c.beginPath();c.rect(view.x-1,view.y-1,view.w+2,view.h+2);c.rect(scope.x,scope.y,scope.w,scope.h);c.clip('evenodd');
+  original.object.call(this,c,o,view);c.restore();
+  if(scope.x+scope.w<=view.x||scope.x>=view.x+view.w||scope.y+scope.h<=view.y||scope.y>=view.y+view.h)return;
+  const rear=o.kind==='trussRun',image=s.textures.get(`g02-tear-${root.name}-${rear?'rear':'front'}`).getSourceImage();
+  for(const [start,end] of g02RetainedIntervals(data,s.arena,root.rootId,scope)){
+   const left=Math.max(start,o.x),right=Math.min(end,o.x+o.w);
+   if(right-left<=EPS)continue;
+   c.save();c.beginPath();c.rect(left,scope.y,right-left,scope.h);c.clip();c.imageSmoothingEnabled=false;
+   // Both sides use their authored directions and fixed original texture origin.
+   c.drawImage(image,scope.x,scope.y+(rear?0:48*S),image.width*S,image.height*S);c.restore();
+  }
+ }
+ art.bounds=bounds;art.object=object;
+ let panel;
+ const ready=()=>{
+  if(!s.ready||!s.panel)return;s.events.off('postupdate',ready);
+  panel=document.createElement('div');panel.dataset.bridgeG02='';
+  for(const [name,scope] of Object.entries(BRIDGE_G02_SCOPES)){
+   const side=name==='west'?'西端':'东端',locate=document.createElement('button'),capture=document.createElement('button');
+   locate.textContent=`巡览：G02${side}（仅定位）`;
+   locate.onclick=()=>{
+    if(!s.inspection||s.exporting)return;if(s.overviewOpen)s.toggleOverview();s.clearHeldKeys();
+    s.playerController.directionalDash.interrupt();s.playerController.blinkAbility.interrupt();s.playerController.movement.stopClimbing?.(true);
+    s.player.body.allowGravity=true;s.place(s.player,...scope.start);art.nextChunks=0;s.currentArea=`G02${side}（仅定位）`;
+   };
+   capture.textContent=`导出G02${side}实机`;
+   capture.onclick=()=>{
+    const w=s.scale.width/COMBAT_ZOOM,h=s.scale.height/COMBAT_ZOOM,[x,y]=scope.center;
+    return captureFullPort(s,{bounds:[x-w/2,y-h/2,w,h],zoom:COMBAT_ZOOM,filename:`MorningstarPort-bridge-g02-${name}-${legacy?'before':'live'}-${s.scale.width}x${s.scale.height}.png`})
+     .catch(error=>console.error('G02 bridge capture',error));
+   };
+   panel.append(locate,capture);
+  }
+  s.panel.append(panel);
+ };
+ s.events.on('postupdate',ready);
+ s.events.once('shutdown',()=>{
+  s.events.off('postupdate',ready);panel?.remove();
+  if(art.object===object)art.object=original.object;if(art.bounds===bounds)art.bounds=original.bounds;
+  delete art.bridgeG02;
+ });
+}
+function install(art,s,data){installCargo(art,s,data);installG02(art,s,data);}
 export default {
  id:'bridge',parts:{safetyRail:WALL_PARTS.safetyRail,...RAMP_PARTS},
  assets:[SHARED_ASSETS.steel,SHARED_ASSETS.ramp,...FILES.map(name=>({order:18,type:'image',key:key(name),url:'assets/images/regions/bridge/cargo-hover/modules/'+name+'.png'})),
-  ...A1_FILES.map(name=>({order:18,type:'image',key:key(name),url:'assets/images/regions/bridge/a1-head/'+name+'.png'}))],
+  ...A1_FILES.map(name=>({order:18,type:'image',key:key(name),url:'assets/images/regions/bridge/a1-head/'+name+'.png'})),
+  ...G02_FILES.map(name=>({order:18,type:'image',key:'g02-tear-'+name,url:'assets/images/regions/bridge/g02-tear/'+name+'.png?g02=20261003-tear'}))],
  initialize:install,
 };
 
