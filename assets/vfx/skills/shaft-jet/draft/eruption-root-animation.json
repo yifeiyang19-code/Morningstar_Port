@@ -1,0 +1,397 @@
+{
+  "status": "implemented-awaiting-review",
+  "authorizedForCoreIntegration": false,
+  "scope": "root and grate animation preview",
+  "date": "2026-10-03",
+  "sourceClassification": "modified",
+  "source": [
+    "draft/steam-root-static.png",
+    "draft/steam-column-static-outer.png",
+    "draft/steam-column-static-core.png",
+    "pressure-base-grate.png frame0"
+  ],
+  "frameSize": [
+    336,
+    144
+  ],
+  "pivot": [
+    168,
+    120
+  ],
+  "scale": {
+    "numerator": 25,
+    "denominator": 12
+  },
+  "grate": {
+    "file": "draft/eruption-root-grate.png",
+    "columns": 4,
+    "rows": 4,
+    "frameCount": 16,
+    "openFrames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "openDurationsMs": [
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      15,
+      15
+    ],
+    "holdFrame": 7,
+    "closedSource": "pressure-base-grate.png frame0; hot pixels remapped to existing cold west colors",
+    "closeFrames": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "closeDurationsMs": [
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50
+    ],
+    "leftHinge": [
+      137,
+      118
+    ],
+    "rightHinge": [
+      199,
+      118
+    ],
+    "rotation": "8x nearest enlargement, pixel rotation, nearest reduction; source palette retained",
+    "frames": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 105,
+          "y": 110,
+          "width": 127,
+          "height": 20
+        },
+        "leftAngleDeg": -135,
+        "rightAngleDeg": 135
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 105,
+          "y": 92,
+          "width": 127,
+          "height": 37
+        },
+        "leftAngleDeg": -118,
+        "rightAngleDeg": 118
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 105,
+          "y": 86,
+          "width": 127,
+          "height": 43
+        },
+        "leftAngleDeg": -96,
+        "rightAngleDeg": 96
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 105,
+          "y": 78,
+          "width": 127,
+          "height": 51
+        },
+        "leftAngleDeg": -70,
+        "rightAngleDeg": 70
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 105,
+          "y": 74,
+          "width": 127,
+          "height": 55
+        },
+        "leftAngleDeg": -44,
+        "rightAngleDeg": 44
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 105,
+          "y": 78,
+          "width": 127,
+          "height": 51
+        },
+        "leftAngleDeg": -22,
+        "rightAngleDeg": 22
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 105,
+          "y": 84,
+          "width": 127,
+          "height": 45
+        },
+        "leftAngleDeg": -8,
+        "rightAngleDeg": 8
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 105,
+          "y": 88,
+          "width": 127,
+          "height": 41
+        },
+        "leftAngleDeg": 0,
+        "rightAngleDeg": 0
+      },
+      {
+        "frame": 8,
+        "bounds": {
+          "x": 105,
+          "y": 88,
+          "width": 127,
+          "height": 41
+        },
+        "leftAngleDeg": 0,
+        "rightAngleDeg": 0
+      },
+      {
+        "frame": 9,
+        "bounds": {
+          "x": 105,
+          "y": 84,
+          "width": 127,
+          "height": 45
+        },
+        "leftAngleDeg": -8,
+        "rightAngleDeg": 8
+      },
+      {
+        "frame": 10,
+        "bounds": {
+          "x": 105,
+          "y": 78,
+          "width": 127,
+          "height": 51
+        },
+        "leftAngleDeg": -22,
+        "rightAngleDeg": 22
+      },
+      {
+        "frame": 11,
+        "bounds": {
+          "x": 105,
+          "y": 74,
+          "width": 127,
+          "height": 55
+        },
+        "leftAngleDeg": -44,
+        "rightAngleDeg": 44
+      },
+      {
+        "frame": 12,
+        "bounds": {
+          "x": 105,
+          "y": 78,
+          "width": 127,
+          "height": 51
+        },
+        "leftAngleDeg": -70,
+        "rightAngleDeg": 70
+      },
+      {
+        "frame": 13,
+        "bounds": {
+          "x": 105,
+          "y": 86,
+          "width": 127,
+          "height": 43
+        },
+        "leftAngleDeg": -96,
+        "rightAngleDeg": 96
+      },
+      {
+        "frame": 14,
+        "bounds": {
+          "x": 105,
+          "y": 92,
+          "width": 127,
+          "height": 37
+        },
+        "leftAngleDeg": -118,
+        "rightAngleDeg": 118
+      },
+      {
+        "frame": 15,
+        "bounds": {
+          "x": 105,
+          "y": 110,
+          "width": 127,
+          "height": 20
+        },
+        "leftAngleDeg": -135,
+        "rightAngleDeg": 135
+      }
+    ]
+  },
+  "vapor": {
+    "file": "draft/eruption-root-vapor-loop.png",
+    "columns": 4,
+    "rows": 2,
+    "frameCount": 8,
+    "durationsMs": [
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80
+    ],
+    "loop": true,
+    "containsMetal": false,
+    "upperTransitionRows": 24,
+    "upperAlphaCaps": [
+      64,
+      128,
+      160
+    ],
+    "leftOutwardStep": 14,
+    "rightOutwardStep": 14,
+    "upwardStep": 48,
+    "cycleDisplacement": {
+      "sidePx": 112,
+      "upwardPx": 384
+    },
+    "frames": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 5,
+          "y": 0,
+          "width": 326,
+          "height": 129
+        },
+        "upwardSourceOffset": 0,
+        "leftSourceOffset": 0,
+        "rightSourceOffset": 0
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 5,
+          "y": 0,
+          "width": 326,
+          "height": 129
+        },
+        "upwardSourceOffset": 48,
+        "leftSourceOffset": -14,
+        "rightSourceOffset": 14
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 5,
+          "y": 0,
+          "width": 326,
+          "height": 129
+        },
+        "upwardSourceOffset": 96,
+        "leftSourceOffset": -28,
+        "rightSourceOffset": 28
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 5,
+          "y": 0,
+          "width": 326,
+          "height": 129
+        },
+        "upwardSourceOffset": 144,
+        "leftSourceOffset": -42,
+        "rightSourceOffset": 42
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 5,
+          "y": 0,
+          "width": 326,
+          "height": 129
+        },
+        "upwardSourceOffset": 192,
+        "leftSourceOffset": -56,
+        "rightSourceOffset": 56
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 5,
+          "y": 0,
+          "width": 326,
+          "height": 129
+        },
+        "upwardSourceOffset": 240,
+        "leftSourceOffset": -70,
+        "rightSourceOffset": 70
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 5,
+          "y": 0,
+          "width": 326,
+          "height": 129
+        },
+        "upwardSourceOffset": 288,
+        "leftSourceOffset": -84,
+        "rightSourceOffset": 84
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 5,
+          "y": 0,
+          "width": 326,
+          "height": 129
+        },
+        "upwardSourceOffset": 336,
+        "leftSourceOffset": -98,
+        "rightSourceOffset": 98
+      }
+    ]
+  },
+  "integration": "Metal fixed at real floor; clip/fade only vapor by actual frontY and exposure. Open90ms / hold actual phase / close400ms. Cancel clears immediately.",
+  "checks": {
+    "staticHashesUnchanged": true,
+    "vaporMetalOverlapPixels": 0,
+    "paletteLocked": true,
+    "rootMouthPositionAndBrightnessFixed": true
+  },
+  "staticSourceSha256": "eb849350dcaf94723c441d8ff106c964803d47ba334c3d8c26825f2825e1d580"
+}

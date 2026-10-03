@@ -1,0 +1,375 @@
+{
+  "date": "2026-10-03",
+  "status": "implemented-awaiting-review",
+  "authorizedForCoreIntegration": false,
+  "head": {
+    "file": "draft/eruption-head-loop.png",
+    "frameSize": [
+      180,
+      96
+    ],
+    "columns": 4,
+    "rows": 2,
+    "frames": 8,
+    "bounds": [
+      {
+        "x": 34,
+        "y": 7,
+        "width": 110,
+        "height": 85
+      },
+      {
+        "x": 34,
+        "y": 4,
+        "width": 110,
+        "height": 88
+      },
+      {
+        "x": 34,
+        "y": 1,
+        "width": 110,
+        "height": 91
+      },
+      {
+        "x": 34,
+        "y": 0,
+        "width": 110,
+        "height": 92
+      },
+      {
+        "x": 34,
+        "y": 0,
+        "width": 110,
+        "height": 92
+      },
+      {
+        "x": 34,
+        "y": 4,
+        "width": 110,
+        "height": 88
+      },
+      {
+        "x": 34,
+        "y": 4,
+        "width": 110,
+        "height": 88
+      },
+      {
+        "x": 34,
+        "y": 4,
+        "width": 110,
+        "height": 88
+      }
+    ],
+    "pivot": [
+      90,
+      6
+    ],
+    "source": "modified",
+    "frameMs": 70
+  },
+  "outer": {
+    "file": "draft/eruption-outer-pulse.png",
+    "frameSize": [
+      120,
+      384
+    ],
+    "columns": 4,
+    "rows": 2,
+    "frames": 8,
+    "bounds": [
+      {
+        "x": 10,
+        "y": 0,
+        "width": 101,
+        "height": 384
+      },
+      {
+        "x": 10,
+        "y": 0,
+        "width": 101,
+        "height": 384
+      },
+      {
+        "x": 10,
+        "y": 0,
+        "width": 101,
+        "height": 384
+      },
+      {
+        "x": 10,
+        "y": 0,
+        "width": 101,
+        "height": 384
+      },
+      {
+        "x": 10,
+        "y": 0,
+        "width": 101,
+        "height": 384
+      },
+      {
+        "x": 10,
+        "y": 0,
+        "width": 101,
+        "height": 384
+      },
+      {
+        "x": 10,
+        "y": 0,
+        "width": 101,
+        "height": 384
+      },
+      {
+        "x": 10,
+        "y": 0,
+        "width": 101,
+        "height": 384
+      }
+    ],
+    "pivot": [
+      60,
+      192
+    ],
+    "source": "modified",
+    "frameMs": 70,
+    "uvPeriodPx": 384,
+    "pulse": "8 native opacity/contour phases shared by the entire column; no axis scale"
+  },
+  "core": {
+    "file": "draft/eruption-core-pulse.png",
+    "frameSize": [
+      120,
+      384
+    ],
+    "columns": 4,
+    "rows": 2,
+    "frames": 8,
+    "bounds": [
+      {
+        "x": 45,
+        "y": 0,
+        "width": 30,
+        "height": 384
+      },
+      {
+        "x": 45,
+        "y": 0,
+        "width": 30,
+        "height": 384
+      },
+      {
+        "x": 45,
+        "y": 0,
+        "width": 30,
+        "height": 384
+      },
+      {
+        "x": 45,
+        "y": 0,
+        "width": 30,
+        "height": 384
+      },
+      {
+        "x": 45,
+        "y": 0,
+        "width": 30,
+        "height": 384
+      },
+      {
+        "x": 45,
+        "y": 0,
+        "width": 30,
+        "height": 384
+      },
+      {
+        "x": 45,
+        "y": 0,
+        "width": 30,
+        "height": 384
+      },
+      {
+        "x": 45,
+        "y": 0,
+        "width": 30,
+        "height": 384
+      }
+    ],
+    "pivot": [
+      60,
+      192
+    ],
+    "source": "modified",
+    "frameMs": 70,
+    "uvPeriodPx": 384,
+    "pulse": "8 native opacity/contour phases shared by the entire column; no axis scale"
+  },
+  "scrollCanvasPxPerSec": {
+    "core": 1550,
+    "outer": 410
+  },
+  "scrollWorldUnitsPerSec": {
+    "core": 3229.1666666666665,
+    "outer": 854.1666666666666
+  },
+  "texturePeriodPx": 384,
+  "headBodyJoin": {
+    "headTopAtFrontMinus": 6,
+    "bodyBeginsAtHeadRow": 60,
+    "overlapRows": [
+      60,
+      96
+    ],
+    "headFadeRows": [
+      80,
+      96
+    ],
+    "bodyRevealRows": [
+      60,
+      80
+    ],
+    "uvReference": "absolute canvasY minus source floor; add positive speed*time for upward motion"
+  },
+  "pulseFrameMs": 70,
+  "particleEmitters": 0,
+  "checks": [
+    "static pixel hashes unchanged",
+    "core/outer first and last rows equal each pulse frame",
+    "all UV sampling uses one continuous field per layer",
+    "no draw geometry/lines or runtime axis stretch"
+  ],
+  "outerFade": {
+    "file": "draft/eruption-outer-fade.png",
+    "frameSize": [
+      120,
+      384
+    ],
+    "columns": 4,
+    "rows": 2,
+    "frames": 8,
+    "bounds": [
+      {
+        "x": 10,
+        "y": 0,
+        "width": 100,
+        "height": 384
+      },
+      {
+        "x": 16,
+        "y": 0,
+        "width": 88,
+        "height": 384
+      },
+      {
+        "x": 14,
+        "y": 0,
+        "width": 92,
+        "height": 384
+      },
+      {
+        "x": 22,
+        "y": 0,
+        "width": 76,
+        "height": 384
+      },
+      {
+        "x": 24,
+        "y": 0,
+        "width": 72,
+        "height": 384
+      },
+      {
+        "x": 28,
+        "y": 0,
+        "width": 64,
+        "height": 384
+      },
+      {
+        "x": 34,
+        "y": 0,
+        "width": 52,
+        "height": 384
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    ],
+    "pivot": [
+      60,
+      192
+    ],
+    "source": "modified",
+    "frameMs": 50,
+    "notes": "Existing source pixels cropped narrower and stepped alpha during400ms; no axis stretch"
+  },
+  "coreFade": {
+    "file": "draft/eruption-core-fade.png",
+    "frameSize": [
+      120,
+      384
+    ],
+    "columns": 4,
+    "rows": 2,
+    "frames": 8,
+    "bounds": [
+      {
+        "x": 45,
+        "y": 0,
+        "width": 30,
+        "height": 384
+      },
+      {
+        "x": 48,
+        "y": 0,
+        "width": 24,
+        "height": 384
+      },
+      {
+        "x": 47,
+        "y": 0,
+        "width": 26,
+        "height": 384
+      },
+      {
+        "x": 50,
+        "y": 0,
+        "width": 20,
+        "height": 384
+      },
+      {
+        "x": 49,
+        "y": 0,
+        "width": 22,
+        "height": 384
+      },
+      {
+        "x": 52,
+        "y": 0,
+        "width": 16,
+        "height": 384
+      },
+      {
+        "x": 54,
+        "y": 0,
+        "width": 12,
+        "height": 384
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    ],
+    "pivot": [
+      60,
+      192
+    ],
+    "source": "modified",
+    "frameMs": 50,
+    "notes": "Existing source pixels cropped narrower and stepped alpha during400ms; no axis stretch"
+  }
+}
