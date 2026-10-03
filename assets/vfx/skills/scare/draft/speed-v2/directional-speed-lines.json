@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "packageId": "skills.scare",
+  "id": "directional-speed-lines",
+  "date": "2026-10-03",
+  "status": "implemented-awaiting-review",
+  "reviewState": "pending",
+  "authorizedForCoreIntegration": false,
+  "directionApproved": true,
+  "animationVisualApprovalPending": true,
+  "socketsPending": true,
+  "file": "draft/speed-v2/directional-speed-lines.png",
+  "frameWidth": 384,
+  "frameHeight": 120,
+  "columns": 4,
+  "rows": 2,
+  "frameCount": 8,
+  "margin": 0,
+  "spacing": 0,
+  "pivot": {
+    "x": 360,
+    "y": 60
+  },
+  "scale": {
+    "numerator": 25,
+    "denominator": 12
+  },
+  "mirrorX": true,
+  "stretch": "none",
+  "alphaMode": "blended",
+  "alphaLevels": [
+    0,
+    64,
+    128,
+    192,
+    255
+  ],
+  "blendMode": "normal",
+  "layerRole": "body",
+  "palette": "palettes/blue-energy.png",
+  "paletteSources": [
+    {
+      "file": "palettes/blue-energy.png",
+      "sha256": "33c920638860b1f2facddccd28e37d473c4d5f122a9d1bc34aef677b383920eb",
+      "classification": "direct"
+    }
+  ],
+  "frameData": [
+    {
+      "frame": 0,
+      "bounds": {
+        "x": 36,
+        "y": 0,
+        "width": 324,
+        "height": 93
+      },
+      "sockets": {
+        "attachment": {
+          "x": 360,
+          "y": 60
+        }
+      },
+      "contacts": []
+    },
+    {
+      "frame": 1,
+      "bounds": {
+        "x": 34,
+        "y": 0,
+        "width": 326,
+        "height": 93
+      },
+      "sockets": {
+        "attachment": {
+          "x": 360,
+          "y": 60
+        }
+      },
+      "contacts": []
+    },
+    {
+      "frame": 2,
+      "bounds": {
+        "x": 33,
+        "y": 0,
+        "width": 327,
+        "height": 93
+      },
+      "sockets": {
+        "attachment": {
+          "x": 360,
+          "y": 60
+        }
+      },
+      "contacts": []
+    },
+    {
+      "frame": 3,
+      "bounds": {
+        "x": 34,
+        "y": 0,
+        "width": 326,
+        "height": 93
+      },
+      "sockets": {
+        "attachment": {
+          "x": 360,
+          "y": 60
+        }
+      },
+      "contacts": []
+    },
+    {
+      "frame": 4,
+      "bounds": {
+        "x": 36,
+        "y": 0,
+        "width": 324,
+        "height": 93
+      },
+      "sockets": {
+        "attachment": {
+          "x": 360,
+          "y": 60
+        }
+      },
+      "contacts": []
+    },
+    {
+      "frame": 5,
+      "bounds": {
+        "x": 38,
+        "y": 0,
+        "width": 322,
+        "height": 93
+      },
+      "sockets": {
+        "attachment": {
+          "x": 360,
+          "y": 60
+        }
+      },
+      "contacts": []
+    },
+    {
+      "frame": 6,
+      "bounds": {
+        "x": 39,
+        "y": 0,
+        "width": 321,
+        "height": 93
+      },
+      "sockets": {
+        "attachment": {
+          "x": 360,
+          "y": 60
+        }
+      },
+      "contacts": []
+    },
+    {
+      "frame": 7,
+      "bounds": {
+        "x": 38,
+        "y": 0,
+        "width": 322,
+        "height": 93
+      },
+      "sockets": {
+        "attachment": {
+          "x": 360,
+          "y": 60
+        }
+      },
+      "contacts": []
+    }
+  ],
+  "animations": [
+    {
+      "id": "directional-speed-lines-loop",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40
+      ],
+      "loop": true,
+      "holdLast": false
+    }
+  ],
+  "source": {
+    "file": "draft/propulsion/directional-speed-lines.png",
+    "sha256": "77f3f96b9258a05ec5af6d861aeaeacaa0ef1804b8fe1f540206b3c55673ac1f",
+    "classification": "modified"
+  },
+  "derivation": {
+    "internalTextureSourceCrop": {
+      "x": 240,
+      "y": 0,
+      "width": 64,
+      "height": 120
+    },
+    "internalTextureStepPixelsPerFrame": 8,
+    "internalTextureCyclePixels": 64,
+    "fixedAttachmentFromX": 344,
+    "independentOriginalRasterFragments": 14,
+    "method": "Source-raster internal colour/alpha advection inside original silhouette; source-only fragments flutter with separate opacity. No whole-frame translation, new line drawing, resampling or stretch."
+  },
+  "direction": "canonical right-facing; mirror bitmap and registration for left-facing",
+  "runtimeIntegrationProduced": false,
+  "gameCodeModified": false,
+  "formalManifestProduced": false,
+  "frameRgbaSha256": [
+    "d2dc143d72effb454ec5c3b6c74b912345979bef65e00d806030b47292d37464",
+    "c18d79ef7ee89a6be3cc52bbb51a3684f4dbcfae7582e684d23dc39495e64e6c",
+    "cde70a572386a14aae87b62197a003ed8e1b1503740274e5105f7ffdbe071d89",
+    "d2e28d503f1c12f199f5bbb3367b54852a9269f72270a23b55a73205524cc6ca",
+    "c9b8cdabe03abb19894ea2860f7d0f836f36645601792a6b7207f355d6271d06",
+    "46068c237fa27e5e8dd05c1bb9c0c634181d3f21786d469f3e61cf07a374606e",
+    "ca068a07f6e587bb1a0f0da1f13f492c706bd9698af009fb3631fb996efbd395",
+    "2a6f0c4bc7afffd27783a14d456e0bb334172c2bad007afa9a63912e8bee1548"
+  ],
+  "checks": {
+    "allFramesUnique": true,
+    "palettePixelsOutside": 0,
+    "alphaOutsidePolicy": [],
+    "noAxisStretch": true,
+    "noWholeFrameTranslation": true,
+    "nativeSheetMaximum2048": true,
+    "allFrameBoundsAndSockets": true
+  },
+  "lifecycle": "Attach to actual actor motion; stop new samples at actual stop/cancel. These are energy textures, not300ms machine afterimages.",
+  "socketNote": "Texture attachment registration only; actual thruster socket comes from mech metadata.",
+  "pngSha256": "597d8fb8f14c0fa0dff7866e55a7ef909cb738cbf089d6d884a3d00fb187cc84"
+}

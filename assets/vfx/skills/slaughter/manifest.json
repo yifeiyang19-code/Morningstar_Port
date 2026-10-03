@@ -1,0 +1,5094 @@
+{
+  "schemaVersion": 1,
+  "packageId": "skills.slaughter",
+  "kind": "skill",
+  "deliveryStage": "animation-candidate",
+  "candidateBuildTool": "tools/package_speed_candidates.py",
+  "date": "2026-10-03",
+  "status": "implemented-awaiting-review",
+  "authorization": "尚待动态视觉确认与正式接入授权；仅核心自有分支临时接入录像已获授权，不合main",
+  "authorizedForCoreIntegration": false,
+  "sheets": [
+    {
+      "id": "thruster-dash-purple",
+      "file": "thruster-dash-purple.png",
+      "frameWidth": 384,
+      "frameHeight": 384,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 348,
+        "y": 60
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "alphaLevels": [
+        0,
+        64,
+        128,
+        192,
+        240,
+        255
+      ],
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/speed-thruster-dash-purple.png",
+      "classification": "modified",
+      "pngSha256": "74d1a68a368fe07722788daf46c18f0e81937c7e8598830eadbc69f0a948fb29",
+      "frameRgbaSha256": [
+        "c281a8fd9fa45bbdff14280c4865522b82b8b6cf9f93d11e9769f7ec8aac7d98",
+        "a1bee6de4c329f81462fc33432d1ba4836b53c748bd32f85d983cf4c77b00826",
+        "4fa2377ab9d71e20584cbd1338aa94253d88fb431fc6ac1c81c218fd64590d75",
+        "5af25f9b43a8332f5a3d13f829fb63be98d559a674c7d6494be9c0b48fabc32d",
+        "28c981e4bf819c94e37b447890aff4d27928b28355e9c02f8578905efe1bf090",
+        "c674c755482ee5c87d6114de1dbda0e99974454efec8eeaf7f11e48e76be5116",
+        "0220a137cbc0fa3d2b541ed90c682b4b6005de3747ec5692de2ef24a928358c9",
+        "e9a74658cfec52342e1d580b0a24b74e1067df93f4a1c85add34d8a75d9776fe"
+      ],
+      "socketsPending": false,
+      "sourceSocketCoordinatesComplete": true,
+      "runtimeSocketBindingVerified": false,
+      "source": {
+        "file": "source/speed-package/candidate-thruster-dash-purple.png",
+        "sha256": "74d1a68a368fe07722788daf46c18f0e81937c7e8598830eadbc69f0a948fb29",
+        "descriptor": "source/speed-package/descriptor-thruster-dash-purple.json",
+        "originalChain": [
+          {
+            "file": "source/speed-package/candidate-thruster-dash-purple.png",
+            "sha256": "74d1a68a368fe07722788daf46c18f0e81937c7e8598830eadbc69f0a948fb29",
+            "role": "exact-animation-candidate",
+            "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/thruster-dash-purple.png"
+          },
+          {
+            "file": "source/speed-package/descriptor-thruster-dash-purple.json",
+            "sha256": "4a6f1a2ff91808cc096c83e3c7bb94376d65e62bcb76620cff157586111327b7",
+            "role": "original-animation-descriptor",
+            "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/thruster-dash-purple.json"
+          },
+          {
+            "file": "source/speed-package/socket-mech-thruster-sockets.json",
+            "sha256": "cdad4eac3e54aacc8b7e2493adf566cbb689f712ef3729155858da9e4e3cab00",
+            "role": "mech-socket-source",
+            "originalRepositoryFile": "assets/vfx/skills/scare/source/speed/mech-thruster-sockets.json"
+          },
+          {
+            "file": "source/speed-package/origin-thruster-dash-source.png",
+            "sha256": "2a61e1d600b88fa7840237bfa2aba37e9b529ea556dcb28b4fe4fec91c40e5e2",
+            "role": "original-source-chain",
+            "originalRepositoryFile": "assets/vfx/skills/scare/source/speed/thruster-dash-source.png"
+          },
+          {
+            "file": "source/speed-package/origin-thruster-dash.png",
+            "sha256": "9673c23c53f8a7ad0380c9582ba0db15edcea5764c8cac8b6f86711bc61c142c",
+            "role": "original-source-chain",
+            "originalRepositoryFile": "assets/vfx/skills/scare/draft/propulsion/thruster-dash.png"
+          },
+          {
+            "file": "source/speed-package/palette-speed-purple.png",
+            "sha256": "a6179fa2db29b9421076cb9574a6ef6837fa30c9a56a08ff2079f95914cfab76",
+            "role": "original-palette",
+            "originalRepositoryFile": "assets/vfx/skills/scare/palettes/speed-purple.png"
+          }
+        ]
+      },
+      "renderedDirectionDeg": 186.0,
+      "attachment": "mech thruster-main dash socket; coordinates supplied separately by mech, never use shoulder origin",
+      "mechSocket": {
+        "file": "source/speed-package/socket-mech-thruster-sockets.json",
+        "sha256": "cdad4eac3e54aacc8b7e2493adf566cbb689f712ef3729155858da9e4e3cab00",
+        "unit": "purple",
+        "pose": "dash",
+        "socket": "thruster-main",
+        "position": {
+          "x": 70.27179119346489,
+          "y": 69.65164171151912
+        },
+        "directionDeg": 186,
+        "mirroredDirectionDeg": 354,
+        "sourceFrameSize": {
+          "width": 192,
+          "height": 192
+        },
+        "sourcePivot": {
+          "x": 96,
+          "y": 128
+        },
+        "sourceScale": {
+          "numerator": 25,
+          "denominator": 6
+        },
+        "classification": "existing-nozzle",
+        "existingNozzleShape": true
+      }
+    },
+    {
+      "id": "thruster-brake-purple",
+      "file": "thruster-brake-purple.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 12,
+        "y": 24
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "alphaLevels": [
+        0,
+        64,
+        128,
+        192,
+        240,
+        255
+      ],
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/speed-thruster-brake-purple.png",
+      "classification": "modified",
+      "pngSha256": "fbc03aa2c0af1ee4b8f6fbf305c2628c4cad5670b6dd54942993df90c5d9c46a",
+      "frameRgbaSha256": [
+        "0b07b634a09fd6ea0cbd9c4d0f444c93cbf87a83d234a571e5f33aff94113a7d",
+        "6dd7b2b20508054296ffa07cf75aa6b853d5031cb8abd4d58a5386254162e0eb",
+        "eba9c54fcd1eddfe3cc910ff418d11665e5793d45a83260a9639f4e0bea010ee",
+        "74ee730a5572bc0f17b55026d9086183846d5d4a9690f4f78d36faf717bd6dcd",
+        "f772472507e8b53d88adcd2070a80f4dcdbcba81acef31b3025850a393db3ef2",
+        "6f5769d722f94577c4c1bd24f490a43b662967fd5b145775d6f36352b07216e0",
+        "4a85d7375a1eae95e2e1eb9cff95bf724dd25a0d21c8aeccc55fc707e93d251b",
+        "7af736145df2c050998ae0192dd06ddce36143481c7c547bdc9d730103ba7691"
+      ],
+      "socketsPending": false,
+      "sourceSocketCoordinatesComplete": true,
+      "runtimeSocketBindingVerified": false,
+      "source": {
+        "file": "source/speed-package/candidate-thruster-brake-purple.png",
+        "sha256": "fbc03aa2c0af1ee4b8f6fbf305c2628c4cad5670b6dd54942993df90c5d9c46a",
+        "descriptor": "source/speed-package/descriptor-thruster-brake-purple.json",
+        "originalChain": [
+          {
+            "file": "source/speed-package/candidate-thruster-brake-purple.png",
+            "sha256": "fbc03aa2c0af1ee4b8f6fbf305c2628c4cad5670b6dd54942993df90c5d9c46a",
+            "role": "exact-animation-candidate",
+            "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/thruster-brake-purple.png"
+          },
+          {
+            "file": "source/speed-package/descriptor-thruster-brake-purple.json",
+            "sha256": "0f7feb99c9031d8bd1e69a4d325659cd6078a45a942c53e7f16042a9da03ba44",
+            "role": "original-animation-descriptor",
+            "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/thruster-brake-purple.json"
+          },
+          {
+            "file": "source/speed-package/socket-mech-brake-sockets.json",
+            "sha256": "19b12351ac7370baf7ebbc3b1acc1a8cac1996d9bcc50f857734b7896826989e",
+            "role": "mech-socket-source",
+            "originalRepositoryFile": "assets/vfx/skills/scare/source/speed/mech-brake-sockets.json"
+          },
+          {
+            "file": "source/speed-package/origin-thruster-brake-source.png",
+            "sha256": "5df3e7784fc3011c843ee1c286c45399680ea8642ad307b36fc98a457e25d259",
+            "role": "original-source-chain",
+            "originalRepositoryFile": "assets/vfx/skills/scare/source/speed/thruster-brake-source.png"
+          },
+          {
+            "file": "source/speed-package/origin-thruster-brake.png",
+            "sha256": "9fdea5d54e3d5749c23bdc4c632bdf3baa7189b78e6a1b07ef1cee9bc4a03dab",
+            "role": "original-source-chain",
+            "originalRepositoryFile": "assets/vfx/skills/scare/draft/propulsion/thruster-brake.png"
+          },
+          {
+            "file": "source/speed-package/palette-speed-purple.png",
+            "sha256": "a6179fa2db29b9421076cb9574a6ef6837fa30c9a56a08ff2079f95914cfab76",
+            "role": "original-palette",
+            "originalRepositoryFile": "assets/vfx/skills/scare/palettes/speed-purple.png"
+          }
+        ]
+      },
+      "renderedDirectionDeg": 45.0,
+      "maxLengthCanvasPx": 56.14712815451918,
+      "attachment": "D brake-jet-front foot/ankle designated emission point; mech PNG and rear data unchanged",
+      "mechSocket": {
+        "file": "source/speed-package/socket-mech-brake-sockets.json",
+        "sha256": "19b12351ac7370baf7ebbc3b1acc1a8cac1996d9bcc50f857734b7896826989e",
+        "unit": "purple",
+        "pose": "brake",
+        "socket": "brake-jet-front",
+        "position": {
+          "x": 103.0,
+          "y": 111.5
+        },
+        "directionDeg": 45.0,
+        "mirroredDirectionDeg": 135.0,
+        "sourceFrameSize": {
+          "width": 192,
+          "height": 192
+        },
+        "sourcePivot": {
+          "x": 96,
+          "y": 128
+        },
+        "sourceScale": {
+          "numerator": 25,
+          "denominator": 6
+        },
+        "classification": "designated-emission-point",
+        "existingNozzleShape": false
+      },
+      "finalSocketPending": false
+    },
+    {
+      "id": "startup-ring-purple",
+      "file": "startup-ring-purple.png",
+      "frameWidth": 192,
+      "frameHeight": 192,
+      "columns": 3,
+      "rows": 2,
+      "frameCount": 6,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 96,
+        "y": 96
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "alphaLevels": [
+        0,
+        64,
+        128,
+        192,
+        240,
+        255
+      ],
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/speed-startup-ring-purple.png",
+      "classification": "modified",
+      "pngSha256": "4dbf88a559291e6bb9331ab64ee22956f0dc4ce57e2e42a2caea2d91fb91365f",
+      "frameRgbaSha256": [
+        "a73845da0fab507bd53f441f039d518938a4c0ee5eff22c5b889939d24ddc3ca",
+        "354664d8baaef69172e27007c7e7feb90528e912bf5bf681bc4233f8c0578da6",
+        "60fffdfde62d79c99bc12e61ef3a75255408931a1d309441cb7f3269d3b313bd",
+        "ffc19e083364a11f9e6dca32794caa35ebb8bb909a2dbf970429252f28928f67",
+        "9eede00bb5b560a44a8a43e96712ceed58ac11140f6b6cbe98e366354f3d3694",
+        "94a18f5fe051f84e861f9948bcacf464899ff28455f6a447bc7e055b29d2e649"
+      ],
+      "socketsPending": false,
+      "sourceSocketCoordinatesComplete": true,
+      "runtimeSocketBindingVerified": false,
+      "source": {
+        "file": "source/speed-package/candidate-startup-ring-purple.png",
+        "sha256": "4dbf88a559291e6bb9331ab64ee22956f0dc4ce57e2e42a2caea2d91fb91365f",
+        "descriptor": "source/speed-package/descriptor-startup-ring-purple.json",
+        "originalChain": [
+          {
+            "file": "source/speed-package/candidate-startup-ring-purple.png",
+            "sha256": "4dbf88a559291e6bb9331ab64ee22956f0dc4ce57e2e42a2caea2d91fb91365f",
+            "role": "exact-animation-candidate",
+            "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/startup-ring-purple.png"
+          },
+          {
+            "file": "source/speed-package/descriptor-startup-ring-purple.json",
+            "sha256": "c55ca883e0534a73ba92adf0d33d90dddd8cffe94e9345855bb14d3df8b2a798",
+            "role": "original-animation-descriptor",
+            "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/startup-ring-purple.json"
+          },
+          {
+            "file": "source/speed-package/origin-startup-ring-source.png",
+            "sha256": "61934dded2b84e67a5cf167166abf209ff2a6dbc43a9c99112ad58feca4e745d",
+            "role": "original-source-chain",
+            "originalRepositoryFile": "assets/vfx/skills/scare/source/speed/startup-ring-source.png"
+          },
+          {
+            "file": "source/speed-package/origin-startup-ring.png",
+            "sha256": "25e10ee00fa62b974b91d9cbac1f63d53c13b93f9e7271ff1e9945aa0d577ed9",
+            "role": "original-source-chain",
+            "originalRepositoryFile": "assets/vfx/skills/scare/draft/propulsion/startup-ring.png"
+          },
+          {
+            "file": "source/speed-package/palette-speed-purple.png",
+            "sha256": "a6179fa2db29b9421076cb9574a6ef6837fa30c9a56a08ff2079f95914cfab76",
+            "role": "original-palette",
+            "originalRepositoryFile": "assets/vfx/skills/scare/palettes/speed-purple.png"
+          }
+        ]
+      },
+      "renderedDirectionDeg": null,
+      "attachment": "Stay at dash departure point, not moving with actor; normal transient150ms"
+    },
+    {
+      "id": "afterimage-purple",
+      "file": "afterimage-purple.png",
+      "frameWidth": 384,
+      "frameHeight": 384,
+      "columns": 3,
+      "rows": 2,
+      "frameCount": 6,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 192,
+        "y": 256
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "alphaLevels": [
+        0,
+        32,
+        48,
+        64,
+        96,
+        128
+      ],
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/speed-afterimage-purple.png",
+      "classification": "modified",
+      "pngSha256": "311178c6706af87cd036a6e912926f51f1eecef7074c08c001a5e5711bb940f5",
+      "frameRgbaSha256": [
+        "4e4ef23185c28c4aaccd0953338d4118c33246f05dd2c619e43e291329d11fe0",
+        "cd5894aefbb2ec65807b7afdaa7c74bfeaa46d0e042d840e38a0c8304ee3e6d8",
+        "a26ea1cd68477c697b99ba9d541c3bc1251ab1b8110fa9168e084ecbcfc21614",
+        "91c86e3dcadbd113420602002b5ff7aed566f41e2e6331edb299646d1fc58cd8",
+        "ae95f096d57e8dfd0d782234e5b70a275c6ce83be74d583a7fad7004f3f23472",
+        "250480ecefa3655c774b6a4e5d4eb16675ee4f181c2285c25020fac6e3aaf3b5"
+      ],
+      "socketsPending": false,
+      "sourceSocketCoordinatesComplete": true,
+      "runtimeSocketBindingVerified": false,
+      "source": {
+        "file": "source/speed-package/candidate-afterimage-purple.png",
+        "sha256": "311178c6706af87cd036a6e912926f51f1eecef7074c08c001a5e5711bb940f5",
+        "descriptor": "source/speed-package/descriptor-afterimage-purple.json",
+        "originalChain": [
+          {
+            "file": "source/speed-package/candidate-afterimage-purple.png",
+            "sha256": "311178c6706af87cd036a6e912926f51f1eecef7074c08c001a5e5711bb940f5",
+            "role": "exact-animation-candidate",
+            "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/afterimage-purple.png"
+          },
+          {
+            "file": "source/speed-package/descriptor-afterimage-purple.json",
+            "sha256": "c03c393dd6961cea1775c81b4f109b622863c75609581bea9628a139d734e035",
+            "role": "original-animation-descriptor",
+            "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/afterimage-purple.json"
+          },
+          {
+            "file": "source/speed-package/origin-purple-dash-reference.png",
+            "sha256": "4b98981564b3d05285dc85bdfb8b14b3e17e6110d73b4b9bdb3858a16f281da3",
+            "role": "original-source-chain",
+            "originalRepositoryFile": "assets/vfx/skills/scare/source/speed/purple-dash-reference.png"
+          }
+        ]
+      },
+      "fullyTransparentFromMs": 260,
+      "nominalLifetimeMs": 300,
+      "alphaPolicy": "Original binary source alpha replaced by discrete frame alpha; zero-alpha RGB cleared. Do not multiply by the old static ghost opacity again."
+    },
+    {
+      "id": "dash-smear-purple",
+      "file": "dash-smear-purple.png",
+      "frameWidth": 600,
+      "frameHeight": 120,
+      "columns": 3,
+      "rows": 3,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 576,
+        "y": 60
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "alphaLevels": [
+        0,
+        64,
+        128,
+        192,
+        255
+      ],
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/phantom-purple.png",
+      "classification": "modified",
+      "pngSha256": "bacbf8eb208ff044a04b3d09c69fa8ad6cabaa14c768869ab8ad1b85feb2e172",
+      "frameRgbaSha256": [
+        "99bdae30d00529fc72bf02f521ce0465c56062fd9f06849310c0b0f150e515bb",
+        "67e9d48c422c1e3cdb28cd624be15e26ac9dee53898c8f87fcbcdea885242c4c",
+        "d177d2adc54ccdce6cf07efc31028e92e7639265b52b129ab7ec479099f6ea5e",
+        "0d7a27ddf143431f71a467db667a2d77047773b5f74ff1bad73e2d9c8583ab38",
+        "ce1f1dbef21a11e0c4be7e30e92d0e524e346f1e5f62d027ae1efaaec393332b",
+        "5a948a2acc4318e1d54c7a0509a767562d4f1d8452aa3bc8f30794108b06f610",
+        "429f6fa78e221c0d4729da4e0b012c6b2c2dae1141dcf46b4c7e983cddba7059",
+        "b37e2f60fbe65700ecbbe28b3003f3e1a60b097beaad2f454c9ad37796ab689e"
+      ],
+      "socketsPending": false,
+      "sourceSocketCoordinatesComplete": true,
+      "runtimeSocketBindingVerified": false,
+      "source": {
+        "file": "source/speed-package/candidate-dash-smear.png",
+        "sha256": "f26b6ace06e502a95cdd4496ebbd142c5910115a7fbe1f673bb95bfbafe00c3a",
+        "descriptor": "source/speed-package/descriptor-dash-smear.json",
+        "originalChain": [
+          {
+            "file": "source/speed-package/candidate-dash-smear.png",
+            "sha256": "f26b6ace06e502a95cdd4496ebbd142c5910115a7fbe1f673bb95bfbafe00c3a",
+            "role": "exact-animation-candidate",
+            "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/dash-smear.png"
+          },
+          {
+            "file": "source/speed-package/descriptor-dash-smear.json",
+            "sha256": "1108f3c54f00f1d8252aad3e5c041011ac91503d51413b2bb8c3b2822081bc79",
+            "role": "original-animation-descriptor",
+            "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/dash-smear.json"
+          },
+          {
+            "file": "source/speed-package/origin-dash-smear-strip.png",
+            "sha256": "aeac01c6c50b2c840c5e2570601e5351f1d1025d088927c3e6c3b891653ba4eb",
+            "role": "original-source-chain",
+            "originalRepositoryFile": "assets/vfx/skills/scare/draft/propulsion/dash-smear-strip.png"
+          },
+          {
+            "file": "source/speed-package/origin-smear-static.json",
+            "sha256": "e0b94daf7bc524f30a8b9e9eed12e97724e801cca7493b6a232254bcd91f14dc",
+            "role": "original-source-chain",
+            "originalRepositoryFile": "assets/vfx/skills/scare/draft/propulsion/smear-static.json"
+          },
+          {
+            "file": "source/speed-package/origin-dash-smear-generated.png",
+            "sha256": "03aa9d5dad991a76c9417f4b3b662061ace0b9e0dc08e193f23261205ae5c7e1",
+            "role": "original-source-chain",
+            "originalRepositoryFile": "assets/vfx/skills/scare/source/propulsion/dash-smear-generated.png"
+          },
+          {
+            "file": "source/speed-package/origin-blue-trail-light.png",
+            "sha256": "3b4cf18ea9b4de0f40af210e64060429d55f0ec7a11c848270391518e5f0276b",
+            "role": "original-source-chain",
+            "originalRepositoryFile": "assets/vfx/skills/scare/layers/blue-trail-light.png"
+          },
+          {
+            "file": "source/speed-package/mapping-source-blue-energy.png",
+            "sha256": "33c920638860b1f2facddccd28e37d473c4d5f122a9d1bc34aef677b383920eb",
+            "role": "mapping-source-palette",
+            "originalRepositoryFile": "assets/vfx/skills/scare/palettes/blue-energy.png"
+          },
+          {
+            "file": "source/speed-package/mapping-target-phantom-purple.png",
+            "sha256": "a6179fa2db29b9421076cb9574a6ef6837fa30c9a56a08ff2079f95914cfab76",
+            "role": "mapping-target-palette",
+            "originalRepositoryFile": "assets/vfx/skills/slaughter/palettes/phantom-purple.png"
+          }
+        ]
+      },
+      "lifecycle": "Attach to actual actor motion; stop new samples at actual stop/cancel. These are energy textures, not300ms machine afterimages.",
+      "colourMapping": [
+        {
+          "sourceRGB": [
+            19,
+            34,
+            74
+          ],
+          "targetRGB": [
+            75,
+            37,
+            110
+          ]
+        },
+        {
+          "sourceRGB": [
+            34,
+            65,
+            136
+          ],
+          "targetRGB": [
+            120,
+            53,
+            182
+          ]
+        },
+        {
+          "sourceRGB": [
+            51,
+            104,
+            220
+          ],
+          "targetRGB": [
+            120,
+            53,
+            182
+          ]
+        },
+        {
+          "sourceRGB": [
+            61,
+            171,
+            234
+          ],
+          "targetRGB": [
+            177,
+            105,
+            238
+          ]
+        },
+        {
+          "sourceRGB": [
+            125,
+            249,
+            255
+          ],
+          "targetRGB": [
+            214,
+            181,
+            255
+          ]
+        },
+        {
+          "sourceRGB": [
+            217,
+            250,
+            255
+          ],
+          "targetRGB": [
+            255,
+            244,
+            255
+          ]
+        },
+        {
+          "sourceRGB": [
+            255,
+            255,
+            245
+          ],
+          "targetRGB": [
+            255,
+            244,
+            255
+          ]
+        }
+      ],
+      "geometryAndAlphaMatchBlueSource": true
+    },
+    {
+      "id": "directional-speed-lines-purple",
+      "file": "directional-speed-lines-purple.png",
+      "frameWidth": 384,
+      "frameHeight": 120,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 360,
+        "y": 60
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "alphaLevels": [
+        0,
+        64,
+        128,
+        192,
+        255
+      ],
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/phantom-purple.png",
+      "classification": "modified",
+      "pngSha256": "e1fa9ad7c76966f67fc579410f66a555baf9a0acef83dccf24cb73b409e0e19e",
+      "frameRgbaSha256": [
+        "501e27dbc5f661f08e216ce55e62b090b021842d9a7525430aa52a430e7e83e7",
+        "eb3d720892d3d88d6d57e357662a88fee98af341fa31a6dbcd13c382ff1b0a77",
+        "95e98bf46482390ef183c854c951189a7148fe7aab7f295835cb7bb6cdf7ad09",
+        "a8b4b430db0610e0296fc976b91857309ff810bc551cea0437a0b1e139a4bb02",
+        "daf5e731337973bb943d3bc3f015f3d8a816c827c0d0eaabbbfa554e9a401beb",
+        "b73cfccb3589752064f327d717d60ef64cd7798adf607e675be83c16caebcffc",
+        "aa92e4c59ddf8b59255b45c211a19641cccac18f5ff1acb68121adfab2aea3a1",
+        "fcc343f1091e4f99fa1f28eb1df859dac30dd817b29aaba6fdb0c2f38aca620f"
+      ],
+      "socketsPending": false,
+      "sourceSocketCoordinatesComplete": true,
+      "runtimeSocketBindingVerified": false,
+      "source": {
+        "file": "source/speed-package/candidate-directional-speed-lines.png",
+        "sha256": "597d8fb8f14c0fa0dff7866e55a7ef909cb738cbf089d6d884a3d00fb187cc84",
+        "descriptor": "source/speed-package/descriptor-directional-speed-lines.json",
+        "originalChain": [
+          {
+            "file": "source/speed-package/candidate-directional-speed-lines.png",
+            "sha256": "597d8fb8f14c0fa0dff7866e55a7ef909cb738cbf089d6d884a3d00fb187cc84",
+            "role": "exact-animation-candidate",
+            "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/directional-speed-lines.png"
+          },
+          {
+            "file": "source/speed-package/descriptor-directional-speed-lines.json",
+            "sha256": "a5eb6f4e207b18f9f44c5df5dbee79bada8f731be74caa3da73806a7aebca252",
+            "role": "original-animation-descriptor",
+            "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/directional-speed-lines.json"
+          },
+          {
+            "file": "source/speed-package/origin-directional-speed-lines.png",
+            "sha256": "77f3f96b9258a05ec5af6d861aeaeacaa0ef1804b8fe1f540206b3c55673ac1f",
+            "role": "original-source-chain",
+            "originalRepositoryFile": "assets/vfx/skills/scare/draft/propulsion/directional-speed-lines.png"
+          },
+          {
+            "file": "source/speed-package/origin-directional-speed-lines-derivation.json",
+            "sha256": "bb69f4ffafa7877beefff0b752cd82145bc6e6b48727898610138b5c5df4aba7",
+            "role": "original-source-chain",
+            "originalRepositoryFile": "assets/vfx/skills/scare/draft/propulsion/directional-speed-lines-derivation.json"
+          },
+          {
+            "file": "source/speed-package/origin-speed-lines-purple.png",
+            "sha256": "629b1b7fbdf03e906b58c5b39437012fe4d912a2b74fd53da7ebd305cc016fac",
+            "role": "original-source-chain",
+            "originalRepositoryFile": "assets/vfx/skills/slaughter/draft/speed-lines-purple.png"
+          },
+          {
+            "file": "source/speed-package/origin-support-static-assets.json",
+            "sha256": "c99b7ba4f16ab4d5a8d6e3113381341a961df1d7e87bf1af5a1e063948861e56",
+            "role": "original-source-chain",
+            "originalRepositoryFile": "assets/vfx/skills/slaughter/draft/support-static-assets.json"
+          },
+          {
+            "file": "source/speed-package/origin-phantom-purple.png",
+            "sha256": "a6179fa2db29b9421076cb9574a6ef6837fa30c9a56a08ff2079f95914cfab76",
+            "role": "original-source-chain",
+            "originalRepositoryFile": "assets/vfx/skills/slaughter/palettes/phantom-purple.png"
+          },
+          {
+            "file": "source/speed-package/mapping-source-blue-energy.png",
+            "sha256": "33c920638860b1f2facddccd28e37d473c4d5f122a9d1bc34aef677b383920eb",
+            "role": "mapping-source-palette",
+            "originalRepositoryFile": "assets/vfx/skills/scare/palettes/blue-energy.png"
+          },
+          {
+            "file": "source/speed-package/mapping-target-phantom-purple.png",
+            "sha256": "a6179fa2db29b9421076cb9574a6ef6837fa30c9a56a08ff2079f95914cfab76",
+            "role": "mapping-target-palette",
+            "originalRepositoryFile": "assets/vfx/skills/slaughter/palettes/phantom-purple.png"
+          }
+        ]
+      },
+      "lifecycle": "Attach to actual actor motion; stop new samples at actual stop/cancel. These are energy textures, not300ms machine afterimages.",
+      "colourMapping": [
+        {
+          "sourceRGB": [
+            19,
+            34,
+            74
+          ],
+          "targetRGB": [
+            75,
+            37,
+            110
+          ]
+        },
+        {
+          "sourceRGB": [
+            34,
+            65,
+            136
+          ],
+          "targetRGB": [
+            120,
+            53,
+            182
+          ]
+        },
+        {
+          "sourceRGB": [
+            51,
+            104,
+            220
+          ],
+          "targetRGB": [
+            120,
+            53,
+            182
+          ]
+        },
+        {
+          "sourceRGB": [
+            61,
+            171,
+            234
+          ],
+          "targetRGB": [
+            177,
+            105,
+            238
+          ]
+        },
+        {
+          "sourceRGB": [
+            125,
+            249,
+            255
+          ],
+          "targetRGB": [
+            214,
+            181,
+            255
+          ]
+        },
+        {
+          "sourceRGB": [
+            217,
+            250,
+            255
+          ],
+          "targetRGB": [
+            255,
+            244,
+            255
+          ]
+        },
+        {
+          "sourceRGB": [
+            255,
+            255,
+            245
+          ],
+          "targetRGB": [
+            255,
+            244,
+            255
+          ]
+        }
+      ],
+      "geometryAndAlphaMatchBlueSource": true
+    },
+    {
+      "id": "thruster-dash-green",
+      "file": "thruster-dash-green.png",
+      "frameWidth": 384,
+      "frameHeight": 384,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 348,
+        "y": 60
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "alphaLevels": [
+        0,
+        64,
+        128,
+        192,
+        240,
+        255
+      ],
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/speed-thruster-dash-green.png",
+      "classification": "modified",
+      "pngSha256": "57599300a5957266c809ed4e18788e0161ac2fbe600b50acb7cd6073d631b7cc",
+      "frameRgbaSha256": [
+        "05bca7741c9049640da11aa19363c6acd27e65866f22322dd7fe88c17f404e0d",
+        "3c9583052dac670a3c3aed661b5cc6a38d27147fd520cb0347408807277b5c98",
+        "1e68ea2e2f469fd7dcafdda937efea28adbaf4f374e27d127fad6d1ffe0948dd",
+        "393acd78d958a5c7bd4f15cb46f02018cf64383dac12f5e3df18f36e75eaf70e",
+        "fda56b3c4405b63af959881231cc69d8da98b653ecdb970205929b72f2787068",
+        "1c048a30d2599aea174f3cf2c32ceef15de1bf58be64549616c04b17de0a6c31",
+        "ccb9ad69c8594486007c39489169e778b3ffbc0f8967917a45f3ffa203a7cf7a",
+        "756397f77eb491ef8dfcf582bdfb11a9542df7730ada4909a69698efb677baf1"
+      ],
+      "socketsPending": false,
+      "sourceSocketCoordinatesComplete": true,
+      "runtimeSocketBindingVerified": false,
+      "source": {
+        "file": "source/speed-package/candidate-thruster-dash-green.png",
+        "sha256": "57599300a5957266c809ed4e18788e0161ac2fbe600b50acb7cd6073d631b7cc",
+        "descriptor": "source/speed-package/descriptor-thruster-dash-green.json",
+        "originalChain": [
+          {
+            "file": "source/speed-package/candidate-thruster-dash-green.png",
+            "sha256": "57599300a5957266c809ed4e18788e0161ac2fbe600b50acb7cd6073d631b7cc",
+            "role": "exact-animation-candidate",
+            "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/thruster-dash-green.png"
+          },
+          {
+            "file": "source/speed-package/descriptor-thruster-dash-green.json",
+            "sha256": "899d58d561b46083abb206d0dc4a4a208ff62ffb76e15cb6d17b376d4fb0e79e",
+            "role": "original-animation-descriptor",
+            "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/thruster-dash-green.json"
+          },
+          {
+            "file": "source/speed-package/socket-mech-thruster-sockets.json",
+            "sha256": "cdad4eac3e54aacc8b7e2493adf566cbb689f712ef3729155858da9e4e3cab00",
+            "role": "mech-socket-source",
+            "originalRepositoryFile": "assets/vfx/skills/scare/source/speed/mech-thruster-sockets.json"
+          },
+          {
+            "file": "source/speed-package/origin-thruster-dash-source.png",
+            "sha256": "2a61e1d600b88fa7840237bfa2aba37e9b529ea556dcb28b4fe4fec91c40e5e2",
+            "role": "original-source-chain",
+            "originalRepositoryFile": "assets/vfx/skills/scare/source/speed/thruster-dash-source.png"
+          },
+          {
+            "file": "source/speed-package/origin-thruster-dash.png",
+            "sha256": "9673c23c53f8a7ad0380c9582ba0db15edcea5764c8cac8b6f86711bc61c142c",
+            "role": "original-source-chain",
+            "originalRepositoryFile": "assets/vfx/skills/scare/draft/propulsion/thruster-dash.png"
+          },
+          {
+            "file": "source/speed-package/palette-speed-green.png",
+            "sha256": "3bcdc7ab61b560fe4aa5fda260cc694173b2d2e56375bf5d7c7fe7e96f43a0e3",
+            "role": "original-palette",
+            "originalRepositoryFile": "assets/vfx/skills/scare/palettes/speed-green.png"
+          }
+        ]
+      },
+      "renderedDirectionDeg": 134.66,
+      "attachment": "mech thruster-main dash socket; coordinates supplied separately by mech, never use shoulder origin",
+      "mechSocket": {
+        "file": "source/speed-package/socket-mech-thruster-sockets.json",
+        "sha256": "cdad4eac3e54aacc8b7e2493adf566cbb689f712ef3729155858da9e4e3cab00",
+        "unit": "green",
+        "pose": "dash",
+        "socket": "thruster-main",
+        "position": {
+          "x": 59.32109413515044,
+          "y": 64.71088554211023
+        },
+        "directionDeg": 134.6598082540901,
+        "mirroredDirectionDeg": 45.34019174590989,
+        "sourceFrameSize": {
+          "width": 192,
+          "height": 192
+        },
+        "sourcePivot": {
+          "x": 96,
+          "y": 128
+        },
+        "sourceScale": {
+          "numerator": 25,
+          "denominator": 6
+        },
+        "classification": "existing-nozzle",
+        "existingNozzleShape": true
+      }
+    },
+    {
+      "id": "thruster-brake-green",
+      "file": "thruster-brake-green.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 12,
+        "y": 24
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "alphaLevels": [
+        0,
+        64,
+        128,
+        192,
+        240,
+        255
+      ],
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/speed-thruster-brake-green.png",
+      "classification": "modified",
+      "pngSha256": "df4585c06901b80d52c70a2b4fa5ed4ea076016c5a5ddf230ad3461586d8af54",
+      "frameRgbaSha256": [
+        "8c923349c2eddb4d18639303a081aa13575ac61d369cb7d9c2947982ec2673a1",
+        "fbb770a19bf06e0a6ce1baeb4b49e36b4356efdfd04f41d325efbb29b3f4e58e",
+        "7b61f9799c76d75da50594c3a22e2b221913373aeed9f8ed305c1326e5bad4e4",
+        "20b2b04252c3a6d7666db7d6de685e9e7d9cdc10b5917f47b9726bb953f92831",
+        "a8d66079bf5953250625a39bff4e6ea4df92d8754a2f48833b02ae3fb9c01d21",
+        "7cb647091f42831cc1ee769e168bf7a6ec472d8d43c7911e68f52731d6b81aac",
+        "e55baedd74df4b00b1b546549372d1bd47f932da8ed6802ebcf733e64546ee8f",
+        "62d1b6dfd6d57c31361ae00a614902a3f9d4ed49728463974c646a04d4b27e8b"
+      ],
+      "socketsPending": false,
+      "sourceSocketCoordinatesComplete": true,
+      "runtimeSocketBindingVerified": false,
+      "source": {
+        "file": "source/speed-package/candidate-thruster-brake-green.png",
+        "sha256": "df4585c06901b80d52c70a2b4fa5ed4ea076016c5a5ddf230ad3461586d8af54",
+        "descriptor": "source/speed-package/descriptor-thruster-brake-green.json",
+        "originalChain": [
+          {
+            "file": "source/speed-package/candidate-thruster-brake-green.png",
+            "sha256": "df4585c06901b80d52c70a2b4fa5ed4ea076016c5a5ddf230ad3461586d8af54",
+            "role": "exact-animation-candidate",
+            "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/thruster-brake-green.png"
+          },
+          {
+            "file": "source/speed-package/descriptor-thruster-brake-green.json",
+            "sha256": "894f55908cdc3e47a74d2915dcc14f930ac591449878e65c781893289ab8a83f",
+            "role": "original-animation-descriptor",
+            "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/thruster-brake-green.json"
+          },
+          {
+            "file": "source/speed-package/socket-mech-brake-sockets.json",
+            "sha256": "19b12351ac7370baf7ebbc3b1acc1a8cac1996d9bcc50f857734b7896826989e",
+            "role": "mech-socket-source",
+            "originalRepositoryFile": "assets/vfx/skills/scare/source/speed/mech-brake-sockets.json"
+          },
+          {
+            "file": "source/speed-package/origin-thruster-brake-source.png",
+            "sha256": "5df3e7784fc3011c843ee1c286c45399680ea8642ad307b36fc98a457e25d259",
+            "role": "original-source-chain",
+            "originalRepositoryFile": "assets/vfx/skills/scare/source/speed/thruster-brake-source.png"
+          },
+          {
+            "file": "source/speed-package/origin-thruster-brake.png",
+            "sha256": "9fdea5d54e3d5749c23bdc4c632bdf3baa7189b78e6a1b07ef1cee9bc4a03dab",
+            "role": "original-source-chain",
+            "originalRepositoryFile": "assets/vfx/skills/scare/draft/propulsion/thruster-brake.png"
+          },
+          {
+            "file": "source/speed-package/palette-speed-green.png",
+            "sha256": "3bcdc7ab61b560fe4aa5fda260cc694173b2d2e56375bf5d7c7fe7e96f43a0e3",
+            "role": "original-palette",
+            "originalRepositoryFile": "assets/vfx/skills/scare/palettes/speed-green.png"
+          }
+        ]
+      },
+      "renderedDirectionDeg": 45.0,
+      "maxLengthCanvasPx": 56.14712815451918,
+      "attachment": "D brake-jet-front foot/ankle designated emission point; mech PNG and rear data unchanged",
+      "mechSocket": {
+        "file": "source/speed-package/socket-mech-brake-sockets.json",
+        "sha256": "19b12351ac7370baf7ebbc3b1acc1a8cac1996d9bcc50f857734b7896826989e",
+        "unit": "green",
+        "pose": "brake",
+        "socket": "brake-jet-front",
+        "position": {
+          "x": 105.0,
+          "y": 113.5
+        },
+        "directionDeg": 45.0,
+        "mirroredDirectionDeg": 135.0,
+        "sourceFrameSize": {
+          "width": 192,
+          "height": 192
+        },
+        "sourcePivot": {
+          "x": 96,
+          "y": 128
+        },
+        "sourceScale": {
+          "numerator": 25,
+          "denominator": 6
+        },
+        "classification": "designated-emission-point",
+        "existingNozzleShape": false
+      },
+      "finalSocketPending": false
+    },
+    {
+      "id": "startup-ring-green",
+      "file": "startup-ring-green.png",
+      "frameWidth": 192,
+      "frameHeight": 192,
+      "columns": 3,
+      "rows": 2,
+      "frameCount": 6,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 96,
+        "y": 96
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "alphaLevels": [
+        0,
+        64,
+        128,
+        192,
+        240,
+        255
+      ],
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/speed-startup-ring-green.png",
+      "classification": "modified",
+      "pngSha256": "9487e4c81715d7193b31abdf95e70a426fd1d4101568374d94e280dfe69d6826",
+      "frameRgbaSha256": [
+        "1a3b2b06c1a1d477de6ed3cab31a35ccc16b6a3fe590d1c28c0f4890d018e5d3",
+        "c3458d435773a784b3fcd094da81eb511aaa5b7e3143d5c1f44387e5ec990ee3",
+        "5ff01954f9c4daf687bdbd792b8aaef2fea3b476fd765793d740645aeef068d7",
+        "94db41f57fa41c3a95cc3ef4d8a0baa7fd710a8d6fc4e0b67f8e2a55585fe872",
+        "ca36c97d844913a56bdda137f344125c40a4103fea1293f5e699f90fc852cb6e",
+        "a5730f71d4b7fb941d1448de46109d1c81c3c66089960c1816324d87d11cde0b"
+      ],
+      "socketsPending": false,
+      "sourceSocketCoordinatesComplete": true,
+      "runtimeSocketBindingVerified": false,
+      "source": {
+        "file": "source/speed-package/candidate-startup-ring-green.png",
+        "sha256": "9487e4c81715d7193b31abdf95e70a426fd1d4101568374d94e280dfe69d6826",
+        "descriptor": "source/speed-package/descriptor-startup-ring-green.json",
+        "originalChain": [
+          {
+            "file": "source/speed-package/candidate-startup-ring-green.png",
+            "sha256": "9487e4c81715d7193b31abdf95e70a426fd1d4101568374d94e280dfe69d6826",
+            "role": "exact-animation-candidate",
+            "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/startup-ring-green.png"
+          },
+          {
+            "file": "source/speed-package/descriptor-startup-ring-green.json",
+            "sha256": "483d3c6f2fb0f936a5d261f461abab1ed263c8c6705ef06551c22cccba9d0b62",
+            "role": "original-animation-descriptor",
+            "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/startup-ring-green.json"
+          },
+          {
+            "file": "source/speed-package/origin-startup-ring-source.png",
+            "sha256": "61934dded2b84e67a5cf167166abf209ff2a6dbc43a9c99112ad58feca4e745d",
+            "role": "original-source-chain",
+            "originalRepositoryFile": "assets/vfx/skills/scare/source/speed/startup-ring-source.png"
+          },
+          {
+            "file": "source/speed-package/origin-startup-ring.png",
+            "sha256": "25e10ee00fa62b974b91d9cbac1f63d53c13b93f9e7271ff1e9945aa0d577ed9",
+            "role": "original-source-chain",
+            "originalRepositoryFile": "assets/vfx/skills/scare/draft/propulsion/startup-ring.png"
+          },
+          {
+            "file": "source/speed-package/palette-speed-green.png",
+            "sha256": "3bcdc7ab61b560fe4aa5fda260cc694173b2d2e56375bf5d7c7fe7e96f43a0e3",
+            "role": "original-palette",
+            "originalRepositoryFile": "assets/vfx/skills/scare/palettes/speed-green.png"
+          }
+        ]
+      },
+      "renderedDirectionDeg": null,
+      "attachment": "Stay at dash departure point, not moving with actor; normal transient150ms"
+    },
+    {
+      "id": "afterimage-green",
+      "file": "afterimage-green.png",
+      "frameWidth": 384,
+      "frameHeight": 384,
+      "columns": 3,
+      "rows": 2,
+      "frameCount": 6,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 192,
+        "y": 256
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "alphaLevels": [
+        0,
+        32,
+        56,
+        80,
+        112,
+        144
+      ],
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/speed-afterimage-green.png",
+      "classification": "modified",
+      "pngSha256": "7852e2752c1784306d48d29e2a1e6a9ee9b4849c7256458fb808b896bb4da337",
+      "frameRgbaSha256": [
+        "8f1ef7d1d877c85ed5564bfd3469d16e480b21273e5da505491a92d503d873bd",
+        "87e5048e2ceb60346dae00ef5a7df53cd3822ea917a1b7e8e64348fd82081b22",
+        "ad81ffdc20715f7565b59c5358806889e13751300e7f1d04df229015dbdc33c8",
+        "c60c859c850f0c3c4a79a8ce74be21c3d16893d11e8e066457b0ccfc935a7d29",
+        "21afaec30fbfd8adfe7954fe2898f66b116e550e046498f9433d4c84e4c68579",
+        "250480ecefa3655c774b6a4e5d4eb16675ee4f181c2285c25020fac6e3aaf3b5"
+      ],
+      "socketsPending": false,
+      "sourceSocketCoordinatesComplete": true,
+      "runtimeSocketBindingVerified": false,
+      "source": {
+        "file": "source/speed-package/candidate-afterimage-green.png",
+        "sha256": "7852e2752c1784306d48d29e2a1e6a9ee9b4849c7256458fb808b896bb4da337",
+        "descriptor": "source/speed-package/descriptor-afterimage-green.json",
+        "originalChain": [
+          {
+            "file": "source/speed-package/candidate-afterimage-green.png",
+            "sha256": "7852e2752c1784306d48d29e2a1e6a9ee9b4849c7256458fb808b896bb4da337",
+            "role": "exact-animation-candidate",
+            "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/afterimage-green.png"
+          },
+          {
+            "file": "source/speed-package/descriptor-afterimage-green.json",
+            "sha256": "a6e8969af9f01c9e7722614e233d0d3ae52dc22e58b2e16eb94740bdcf71eecd",
+            "role": "original-animation-descriptor",
+            "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/afterimage-green.json"
+          },
+          {
+            "file": "source/speed-package/origin-green-dash-reference.png",
+            "sha256": "cc0efd27329bb16a3fdb3a3e367ead05ea600e581539a72231ec7b33f3fa6a73",
+            "role": "original-source-chain",
+            "originalRepositoryFile": "assets/vfx/skills/scare/source/speed/green-dash-reference.png"
+          }
+        ]
+      },
+      "fullyTransparentFromMs": 260,
+      "nominalLifetimeMs": 300,
+      "alphaPolicy": "Original binary source alpha replaced by discrete frame alpha; zero-alpha RGB cleared. Do not multiply by the old static ghost opacity again."
+    },
+    {
+      "id": "dash-smear-green",
+      "file": "dash-smear-green.png",
+      "frameWidth": 600,
+      "frameHeight": 120,
+      "columns": 3,
+      "rows": 3,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 576,
+        "y": 60
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "alphaLevels": [
+        0,
+        64,
+        128,
+        192,
+        255
+      ],
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/phantom-green.png",
+      "classification": "modified",
+      "pngSha256": "5da94d6d875c406e24ee45574c394884f4822e1feff6b1d22dbe53d3e485ca92",
+      "frameRgbaSha256": [
+        "654ac556b7d05d0646a4a13aba061287eb1b8386f443623e64f48746eb6b0fee",
+        "1f0dc5bc01562c77c9e47ae39393e08d823032ee253897b2dc0c671cfe49d67f",
+        "de2606ab0b15a8aa8941a4cfbde4d1ee19db8db6ba9e34d7bc686c824f09eb2b",
+        "1fd126556f5605371a72f2c221bd2375286bba44a9ea82ac69aa13363c5fcf14",
+        "4ef5fa71548b6b859d97c88675145e5d47f53d808e74dea167ae0ac2d5ad17cf",
+        "1e3f9d83b3fe4597d02a07342daae8e1f23c8c754023dc787bcd4b3a6085031e",
+        "f65cd794e4bda0757b95d584ace6af8fb2eba40e983d790d87d73893afebfdca",
+        "4b4c91556a7bdbfa38becdda74bcb72a633c1a83346b0c60ae77cbfeeaea9696"
+      ],
+      "socketsPending": false,
+      "sourceSocketCoordinatesComplete": true,
+      "runtimeSocketBindingVerified": false,
+      "source": {
+        "file": "source/speed-package/candidate-dash-smear.png",
+        "sha256": "f26b6ace06e502a95cdd4496ebbd142c5910115a7fbe1f673bb95bfbafe00c3a",
+        "descriptor": "source/speed-package/descriptor-dash-smear.json",
+        "originalChain": [
+          {
+            "file": "source/speed-package/candidate-dash-smear.png",
+            "sha256": "f26b6ace06e502a95cdd4496ebbd142c5910115a7fbe1f673bb95bfbafe00c3a",
+            "role": "exact-animation-candidate",
+            "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/dash-smear.png"
+          },
+          {
+            "file": "source/speed-package/descriptor-dash-smear.json",
+            "sha256": "1108f3c54f00f1d8252aad3e5c041011ac91503d51413b2bb8c3b2822081bc79",
+            "role": "original-animation-descriptor",
+            "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/dash-smear.json"
+          },
+          {
+            "file": "source/speed-package/origin-dash-smear-strip.png",
+            "sha256": "aeac01c6c50b2c840c5e2570601e5351f1d1025d088927c3e6c3b891653ba4eb",
+            "role": "original-source-chain",
+            "originalRepositoryFile": "assets/vfx/skills/scare/draft/propulsion/dash-smear-strip.png"
+          },
+          {
+            "file": "source/speed-package/origin-smear-static.json",
+            "sha256": "e0b94daf7bc524f30a8b9e9eed12e97724e801cca7493b6a232254bcd91f14dc",
+            "role": "original-source-chain",
+            "originalRepositoryFile": "assets/vfx/skills/scare/draft/propulsion/smear-static.json"
+          },
+          {
+            "file": "source/speed-package/origin-dash-smear-generated.png",
+            "sha256": "03aa9d5dad991a76c9417f4b3b662061ace0b9e0dc08e193f23261205ae5c7e1",
+            "role": "original-source-chain",
+            "originalRepositoryFile": "assets/vfx/skills/scare/source/propulsion/dash-smear-generated.png"
+          },
+          {
+            "file": "source/speed-package/origin-blue-trail-light.png",
+            "sha256": "3b4cf18ea9b4de0f40af210e64060429d55f0ec7a11c848270391518e5f0276b",
+            "role": "original-source-chain",
+            "originalRepositoryFile": "assets/vfx/skills/scare/layers/blue-trail-light.png"
+          },
+          {
+            "file": "source/speed-package/mapping-source-blue-energy.png",
+            "sha256": "33c920638860b1f2facddccd28e37d473c4d5f122a9d1bc34aef677b383920eb",
+            "role": "mapping-source-palette",
+            "originalRepositoryFile": "assets/vfx/skills/scare/palettes/blue-energy.png"
+          },
+          {
+            "file": "source/speed-package/mapping-target-phantom-green.png",
+            "sha256": "3bcdc7ab61b560fe4aa5fda260cc694173b2d2e56375bf5d7c7fe7e96f43a0e3",
+            "role": "mapping-target-palette",
+            "originalRepositoryFile": "assets/vfx/skills/slaughter/palettes/phantom-green.png"
+          }
+        ]
+      },
+      "lifecycle": "Attach to actual actor motion; stop new samples at actual stop/cancel. These are energy textures, not300ms machine afterimages.",
+      "colourMapping": [
+        {
+          "sourceRGB": [
+            19,
+            34,
+            74
+          ],
+          "targetRGB": [
+            31,
+            73,
+            40
+          ]
+        },
+        {
+          "sourceRGB": [
+            34,
+            65,
+            136
+          ],
+          "targetRGB": [
+            45,
+            125,
+            62
+          ]
+        },
+        {
+          "sourceRGB": [
+            51,
+            104,
+            220
+          ],
+          "targetRGB": [
+            45,
+            125,
+            62
+          ]
+        },
+        {
+          "sourceRGB": [
+            61,
+            171,
+            234
+          ],
+          "targetRGB": [
+            82,
+            188,
+            99
+          ]
+        },
+        {
+          "sourceRGB": [
+            125,
+            249,
+            255
+          ],
+          "targetRGB": [
+            165,
+            240,
+            164
+          ]
+        },
+        {
+          "sourceRGB": [
+            217,
+            250,
+            255
+          ],
+          "targetRGB": [
+            244,
+            255,
+            238
+          ]
+        },
+        {
+          "sourceRGB": [
+            255,
+            255,
+            245
+          ],
+          "targetRGB": [
+            244,
+            255,
+            238
+          ]
+        }
+      ],
+      "geometryAndAlphaMatchBlueSource": true
+    },
+    {
+      "id": "directional-speed-lines-green",
+      "file": "directional-speed-lines-green.png",
+      "frameWidth": 384,
+      "frameHeight": 120,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 360,
+        "y": 60
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "alphaLevels": [
+        0,
+        64,
+        128,
+        192,
+        255
+      ],
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/phantom-green.png",
+      "classification": "modified",
+      "pngSha256": "3794f986e0a6e6d1e61ccdfc886e8d033dcd7e1a7c2e13e97d20336ba8c77be8",
+      "frameRgbaSha256": [
+        "bb5ec26598857ee5880c663cf663955e4097e3dc48c6bb0a3ed663d5b7ec5ae2",
+        "0cbf408606848c25c96192c7e6076df8bc156f8e6972831d76c1ce7fb8155d3d",
+        "c91887e4386675716f82c20fe693daa039e6e8f91ac8eda08303bb2784ab49cb",
+        "43a5260f5f01eb72e50a8269b377b6f5711c1c5d90f365db2d0824eaebc150a0",
+        "f27acba16f8847efdba1c5e70479740808418c9fce009c98ffd9d19d01f40fae",
+        "374fae89bcd32744c59991fca9857a59367c915d3b0e3a07139a636d6d145ae3",
+        "df8f71ccb9824bbd708cc797b5606dacc4786c164f27737afc1809485d586e05",
+        "cda08dde12ae56480a095ed49307838ff5fe5e34abed22aa53c9a061a1029dbf"
+      ],
+      "socketsPending": false,
+      "sourceSocketCoordinatesComplete": true,
+      "runtimeSocketBindingVerified": false,
+      "source": {
+        "file": "source/speed-package/candidate-directional-speed-lines.png",
+        "sha256": "597d8fb8f14c0fa0dff7866e55a7ef909cb738cbf089d6d884a3d00fb187cc84",
+        "descriptor": "source/speed-package/descriptor-directional-speed-lines.json",
+        "originalChain": [
+          {
+            "file": "source/speed-package/candidate-directional-speed-lines.png",
+            "sha256": "597d8fb8f14c0fa0dff7866e55a7ef909cb738cbf089d6d884a3d00fb187cc84",
+            "role": "exact-animation-candidate",
+            "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/directional-speed-lines.png"
+          },
+          {
+            "file": "source/speed-package/descriptor-directional-speed-lines.json",
+            "sha256": "a5eb6f4e207b18f9f44c5df5dbee79bada8f731be74caa3da73806a7aebca252",
+            "role": "original-animation-descriptor",
+            "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/directional-speed-lines.json"
+          },
+          {
+            "file": "source/speed-package/origin-directional-speed-lines.png",
+            "sha256": "77f3f96b9258a05ec5af6d861aeaeacaa0ef1804b8fe1f540206b3c55673ac1f",
+            "role": "original-source-chain",
+            "originalRepositoryFile": "assets/vfx/skills/scare/draft/propulsion/directional-speed-lines.png"
+          },
+          {
+            "file": "source/speed-package/origin-directional-speed-lines-derivation.json",
+            "sha256": "bb69f4ffafa7877beefff0b752cd82145bc6e6b48727898610138b5c5df4aba7",
+            "role": "original-source-chain",
+            "originalRepositoryFile": "assets/vfx/skills/scare/draft/propulsion/directional-speed-lines-derivation.json"
+          },
+          {
+            "file": "source/speed-package/origin-speed-lines-purple.png",
+            "sha256": "629b1b7fbdf03e906b58c5b39437012fe4d912a2b74fd53da7ebd305cc016fac",
+            "role": "original-source-chain",
+            "originalRepositoryFile": "assets/vfx/skills/slaughter/draft/speed-lines-purple.png"
+          },
+          {
+            "file": "source/speed-package/origin-support-static-assets.json",
+            "sha256": "c99b7ba4f16ab4d5a8d6e3113381341a961df1d7e87bf1af5a1e063948861e56",
+            "role": "original-source-chain",
+            "originalRepositoryFile": "assets/vfx/skills/slaughter/draft/support-static-assets.json"
+          },
+          {
+            "file": "source/speed-package/origin-phantom-purple.png",
+            "sha256": "a6179fa2db29b9421076cb9574a6ef6837fa30c9a56a08ff2079f95914cfab76",
+            "role": "original-source-chain",
+            "originalRepositoryFile": "assets/vfx/skills/slaughter/palettes/phantom-purple.png"
+          },
+          {
+            "file": "source/speed-package/mapping-source-blue-energy.png",
+            "sha256": "33c920638860b1f2facddccd28e37d473c4d5f122a9d1bc34aef677b383920eb",
+            "role": "mapping-source-palette",
+            "originalRepositoryFile": "assets/vfx/skills/scare/palettes/blue-energy.png"
+          },
+          {
+            "file": "source/speed-package/mapping-target-phantom-green.png",
+            "sha256": "3bcdc7ab61b560fe4aa5fda260cc694173b2d2e56375bf5d7c7fe7e96f43a0e3",
+            "role": "mapping-target-palette",
+            "originalRepositoryFile": "assets/vfx/skills/slaughter/palettes/phantom-green.png"
+          }
+        ]
+      },
+      "lifecycle": "Attach to actual actor motion; stop new samples at actual stop/cancel. These are energy textures, not300ms machine afterimages.",
+      "colourMapping": [
+        {
+          "sourceRGB": [
+            19,
+            34,
+            74
+          ],
+          "targetRGB": [
+            31,
+            73,
+            40
+          ]
+        },
+        {
+          "sourceRGB": [
+            34,
+            65,
+            136
+          ],
+          "targetRGB": [
+            45,
+            125,
+            62
+          ]
+        },
+        {
+          "sourceRGB": [
+            51,
+            104,
+            220
+          ],
+          "targetRGB": [
+            45,
+            125,
+            62
+          ]
+        },
+        {
+          "sourceRGB": [
+            61,
+            171,
+            234
+          ],
+          "targetRGB": [
+            82,
+            188,
+            99
+          ]
+        },
+        {
+          "sourceRGB": [
+            125,
+            249,
+            255
+          ],
+          "targetRGB": [
+            165,
+            240,
+            164
+          ]
+        },
+        {
+          "sourceRGB": [
+            217,
+            250,
+            255
+          ],
+          "targetRGB": [
+            244,
+            255,
+            238
+          ]
+        },
+        {
+          "sourceRGB": [
+            255,
+            255,
+            245
+          ],
+          "targetRGB": [
+            244,
+            255,
+            238
+          ]
+        }
+      ],
+      "geometryAndAlphaMatchBlueSource": true
+    },
+    {
+      "id": "ground-skid-sparks",
+      "file": "ground-skid-sparks.png",
+      "frameWidth": 288,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 264,
+        "y": 72
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "alphaLevels": [
+        0,
+        64,
+        128,
+        192,
+        255
+      ],
+      "blendMode": "normal",
+      "layerRole": "debris",
+      "stretch": "none",
+      "palette": "palettes/speed-ground-skid-sparks.png",
+      "classification": "direct",
+      "pngSha256": "461fc0409298b65d37baba3d3bea64973061b4ef0f85b9588237a882a459d8f4",
+      "frameRgbaSha256": [
+        "ce164a52ddb91e11a96e7ee18e373b336d62466917eae4576ed38dad3f862311",
+        "e15b61aa6607cbf2a271056fb71639dbda6e38485a7959b51aa0f7e863a8af5f",
+        "acb840e52b7a979e26c7337d41c8f310238b9ccd46c95fee7c9acdbc73d565a0",
+        "26724508aa50a13cd14a579ea1c38ad61a4e334659400af25e231cc8b2d09b8d",
+        "953d8dd248858fd89b95c167aee8c0ec3284221a364f087f2a09f11e735e949e",
+        "e213a20930ec95728276654b45fdf2770affa7a17ab203b65999fd5436682886",
+        "3f4d1b9b70ce7a07a760d14840b1d4724a38898c9a23f48d38984636887f7024",
+        "fe7a36a9c428912f01a9b0a163634169b2952449452abcd4dd419bef835f12e1"
+      ],
+      "socketsPending": false,
+      "sourceSocketCoordinatesComplete": true,
+      "runtimeSocketBindingVerified": false,
+      "source": {
+        "file": "source/speed-package/candidate-ground-skid-sparks.png",
+        "sha256": "461fc0409298b65d37baba3d3bea64973061b4ef0f85b9588237a882a459d8f4",
+        "descriptor": "source/speed-package/descriptor-ground-skid-sparks.json",
+        "originalChain": [
+          {
+            "file": "source/speed-package/candidate-ground-skid-sparks.png",
+            "sha256": "461fc0409298b65d37baba3d3bea64973061b4ef0f85b9588237a882a459d8f4",
+            "role": "exact-animation-candidate",
+            "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/ground-skid-sparks.png"
+          },
+          {
+            "file": "source/speed-package/descriptor-ground-skid-sparks.json",
+            "sha256": "c2b462277903e6b4ad1577649dd9595a60295df357da32ca3d0f50d97113c21a",
+            "role": "original-animation-descriptor",
+            "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/ground-skid-sparks.json"
+          },
+          {
+            "file": "source/speed-package/origin-ground-skid-sparks.png",
+            "sha256": "4428d828d2d78ba01771e12b1938f0c248d82b3df80671e85a2f23dd214261b5",
+            "role": "original-source-chain",
+            "originalRepositoryFile": "assets/vfx/skills/scare/layers/ground-skid-sparks.png"
+          },
+          {
+            "file": "source/speed-package/origin-ground-skid-generated.png",
+            "sha256": "644b146033d1d76224cce1fae1de01fd927d2b8742e09ecfe63a4606190664c1",
+            "role": "original-source-chain",
+            "originalRepositoryFile": "assets/vfx/skills/scare/source/ground-skid-generated.png"
+          },
+          {
+            "file": "source/speed-package/origin-friction-sparks-reference.png",
+            "sha256": "17f97aff1c5e32dd70c0e6cdb32c949f596e6749e2b1add5fb279a936582931c",
+            "role": "original-source-chain",
+            "originalRepositoryFile": "assets/vfx/skills/scare/source/friction-sparks-reference.png"
+          },
+          {
+            "file": "source/speed-package/palette-room-metal.png",
+            "sha256": "f657f883460ed26d68758d396c052f1cf8c3955200934779876cc757191bf45b",
+            "role": "original-palette",
+            "originalRepositoryFile": "assets/vfx/skills/scare/palettes/room-metal.png"
+          },
+          {
+            "file": "source/speed-package/palette-friction-sparks.png",
+            "sha256": "f62cc636f904507145087d0947be55823d64a07361953335b45c526c785ad106",
+            "role": "original-palette",
+            "originalRepositoryFile": "assets/vfx/skills/scare/palettes/friction-sparks.png"
+          }
+        ],
+        "upstreamClassification": "modified"
+      },
+      "trigger": "Actual foot-ground braking contact only; no hover or airborne phase may trigger this effect",
+      "lifecycle": "Single400ms visual burst; real stop does not delay player/Boss rules."
+    },
+    {
+      "id": "ground-dust",
+      "file": "ground-dust.png",
+      "frameWidth": 288,
+      "frameHeight": 96,
+      "columns": 2,
+      "rows": 4,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 264,
+        "y": 72
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "alphaLevels": [
+        0,
+        64,
+        128
+      ],
+      "blendMode": "normal",
+      "layerRole": "debris",
+      "stretch": "none",
+      "palette": "palettes/dust.png",
+      "classification": "direct",
+      "pngSha256": "fc9ee7343f814700ee177109a6da3ca2180d7e6ee251df2b9547d613c37c6a49",
+      "frameRgbaSha256": [
+        "aac61d5bff6acd708f3eecbe9faece561dca9226cbfc4d0e3bf19644e4577a7b",
+        "f151347a4f80b2e98ad6f7d220df755cc57cc210fe5a7c2670b196c93d866a8b",
+        "98f475ece1c45abd6e0e30e9b6b10efae99b4e6df76a2ffb4b845bf2a4d254d0",
+        "431f4bccc43de31cab55cdf80e176a02e99f8484b88216dacae985514ebcac62",
+        "d76fdee0d5689af1dd04b9ba48f98a58fb445b7f548675e47755a50442d3acc4",
+        "04f7a5405c7023ce0d6ab3825e19ee1be338514946507d392b6c22c69deb4174",
+        "ec860097247e9bd9c804ff214f260a61be05ef10494965d2c9550878053856be",
+        "a4ae2e177d9824df04e6377fb2946296d79cd6ed556b239afe4db969e7508072"
+      ],
+      "socketsPending": false,
+      "sourceSocketCoordinatesComplete": true,
+      "runtimeSocketBindingVerified": false,
+      "source": {
+        "file": "source/speed-package/candidate-ground-dust.png",
+        "sha256": "fc9ee7343f814700ee177109a6da3ca2180d7e6ee251df2b9547d613c37c6a49",
+        "descriptor": "source/speed-package/descriptor-ground-interaction.json",
+        "originalChain": [
+          {
+            "file": "source/speed-package/candidate-ground-dust.png",
+            "sha256": "fc9ee7343f814700ee177109a6da3ca2180d7e6ee251df2b9547d613c37c6a49",
+            "role": "exact-animation-candidate",
+            "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/ground-dust.png"
+          },
+          {
+            "file": "source/speed-package/descriptor-ground-interaction.json",
+            "sha256": "d784f9ea69c5ce0882ae6bbc9a5d03b67d3f66aa0393322870659c111c25ac78",
+            "role": "original-animation-descriptor",
+            "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/ground-interaction.json"
+          },
+          {
+            "file": "source/speed-package/origin-ground-dust-generated.png",
+            "sha256": "8776a50ff991c210d9cfffc35c2849795ed415fb1a25a34726d6f1b06f8d7e37",
+            "role": "original-source-chain",
+            "originalRepositoryFile": "assets/vfx/skills/scare/source/speed/ground-dust-generated.png"
+          },
+          {
+            "file": "source/speed-package/origin-ground-dust-reference.png",
+            "sha256": "114f95b66331af2a9af02450d1e20dd5d0c34c598d9673e633f52294f8feaf55",
+            "role": "original-source-chain",
+            "originalRepositoryFile": "assets/vfx/skills/scare/source/speed/ground-dust-reference.png"
+          },
+          {
+            "file": "source/speed-package/origin-ground-dust.png",
+            "sha256": "114f95b66331af2a9af02450d1e20dd5d0c34c598d9673e633f52294f8feaf55",
+            "role": "original-source-chain",
+            "originalRepositoryFile": "assets/vfx/skills/slaughter/draft/ground-dust.png"
+          }
+        ],
+        "upstreamClassification": "new"
+      }
+    },
+    {
+      "id": "ground-rain",
+      "file": "ground-rain.png",
+      "frameWidth": 288,
+      "frameHeight": 96,
+      "columns": 2,
+      "rows": 4,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 264,
+        "y": 72
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "alphaLevels": [
+        0,
+        64,
+        128,
+        192
+      ],
+      "blendMode": "normal",
+      "layerRole": "debris",
+      "stretch": "none",
+      "palette": "palettes/rain.png",
+      "classification": "direct",
+      "pngSha256": "1c4717c687ce28b2b9808a59bf459f583ba8290c58c5288596074f77bfcf76ea",
+      "frameRgbaSha256": [
+        "8338eab31c030fd4afd549ffa3ad35a5df233711cbeb5e6cea81c1478f0c633b",
+        "07a8f8e539670ce0e513796432b9ea598d0b792bfcbf4d128ebaceb6a5f327a5",
+        "dc2edb4b9771f988ada9415a6c9b3a5c746949018c7cf4679ae6756bf650c85d",
+        "c2ca714618a090ac352cb415101d5789398436ae8e042d94eea23ccd72c9ce2d",
+        "ee5231165bd69796ce68fbd11c0a46b6c0b42c579a4e35cf4ce42fb5d8daeee5",
+        "07f8e25138971b7ca00621f044fc7146a348d8890472ecfb9164dccfb6321b95",
+        "bad51ec355731a74073f2e803e59043d0541718bf9737fb0fd21c02dd61da8c7",
+        "a79fa5bac1153a3478a2066ee815396d73dc46da3d137aa826eca8586d1debc2"
+      ],
+      "socketsPending": false,
+      "sourceSocketCoordinatesComplete": true,
+      "runtimeSocketBindingVerified": false,
+      "source": {
+        "file": "source/speed-package/candidate-ground-rain.png",
+        "sha256": "1c4717c687ce28b2b9808a59bf459f583ba8290c58c5288596074f77bfcf76ea",
+        "descriptor": "source/speed-package/descriptor-ground-interaction.json",
+        "originalChain": [
+          {
+            "file": "source/speed-package/candidate-ground-rain.png",
+            "sha256": "1c4717c687ce28b2b9808a59bf459f583ba8290c58c5288596074f77bfcf76ea",
+            "role": "exact-animation-candidate",
+            "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/ground-rain.png"
+          },
+          {
+            "file": "source/speed-package/descriptor-ground-interaction.json",
+            "sha256": "d784f9ea69c5ce0882ae6bbc9a5d03b67d3f66aa0393322870659c111c25ac78",
+            "role": "original-animation-descriptor",
+            "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/ground-interaction.json"
+          },
+          {
+            "file": "source/speed-package/origin-ground-rain-generated.png",
+            "sha256": "1cd202dfa622d6df9ee5c3c9562a5d5ef138becac855b6793af0a19842e2ea30",
+            "role": "original-source-chain",
+            "originalRepositoryFile": "assets/vfx/skills/scare/source/speed/ground-rain-generated.png"
+          },
+          {
+            "file": "source/speed-package/origin-ground-rain-reference.png",
+            "sha256": "8b33a89502694fa51893623fd1d7cf0e27760c9e9a0da99767af0eda3a3ab32f",
+            "role": "original-source-chain",
+            "originalRepositoryFile": "assets/vfx/skills/scare/source/speed/ground-rain-reference.png"
+          },
+          {
+            "file": "source/speed-package/origin-ground-rain.png",
+            "sha256": "8b33a89502694fa51893623fd1d7cf0e27760c9e9a0da99767af0eda3a3ab32f",
+            "role": "original-source-chain",
+            "originalRepositoryFile": "assets/vfx/skills/slaughter/draft/ground-rain.png"
+          }
+        ],
+        "upstreamClassification": "new"
+      }
+    }
+  ],
+  "animations": [
+    {
+      "id": "thruster-dash-purple-loop",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        45,
+        45,
+        45,
+        45,
+        45,
+        45,
+        45,
+        45
+      ],
+      "loop": true,
+      "holdLast": false,
+      "sheet": "thruster-dash-purple",
+      "markers": []
+    },
+    {
+      "id": "thruster-brake-purple-stop",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25
+      ],
+      "loop": false,
+      "holdLast": false,
+      "sheet": "thruster-brake-purple",
+      "markers": []
+    },
+    {
+      "id": "startup-ring-purple-burst",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        25,
+        25,
+        25,
+        25,
+        25,
+        25
+      ],
+      "loop": false,
+      "holdLast": false,
+      "sheet": "startup-ring-purple",
+      "markers": []
+    },
+    {
+      "id": "afterimage-purple-fade",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        100,
+        40,
+        40,
+        40,
+        40,
+        40
+      ],
+      "loop": false,
+      "holdLast": false,
+      "sheet": "afterimage-purple",
+      "markers": []
+    },
+    {
+      "id": "dash-smear-purple-loop",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40
+      ],
+      "loop": true,
+      "holdLast": false,
+      "sheet": "dash-smear-purple",
+      "markers": []
+    },
+    {
+      "id": "directional-speed-lines-purple-loop",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40
+      ],
+      "loop": true,
+      "holdLast": false,
+      "sheet": "directional-speed-lines-purple",
+      "markers": []
+    },
+    {
+      "id": "thruster-dash-green-loop",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        45,
+        45,
+        45,
+        45,
+        45,
+        45,
+        45,
+        45
+      ],
+      "loop": true,
+      "holdLast": false,
+      "sheet": "thruster-dash-green",
+      "markers": []
+    },
+    {
+      "id": "thruster-brake-green-stop",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25
+      ],
+      "loop": false,
+      "holdLast": false,
+      "sheet": "thruster-brake-green",
+      "markers": []
+    },
+    {
+      "id": "startup-ring-green-burst",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        25,
+        25,
+        25,
+        25,
+        25,
+        25
+      ],
+      "loop": false,
+      "holdLast": false,
+      "sheet": "startup-ring-green",
+      "markers": []
+    },
+    {
+      "id": "afterimage-green-fade",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        100,
+        40,
+        40,
+        40,
+        40,
+        40
+      ],
+      "loop": false,
+      "holdLast": false,
+      "sheet": "afterimage-green",
+      "markers": []
+    },
+    {
+      "id": "dash-smear-green-loop",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40
+      ],
+      "loop": true,
+      "holdLast": false,
+      "sheet": "dash-smear-green",
+      "markers": []
+    },
+    {
+      "id": "directional-speed-lines-green-loop",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40
+      ],
+      "loop": true,
+      "holdLast": false,
+      "sheet": "directional-speed-lines-green",
+      "markers": []
+    },
+    {
+      "id": "ground-skid-sparks-burst",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "loop": false,
+      "holdLast": false,
+      "sheet": "ground-skid-sparks",
+      "markers": []
+    },
+    {
+      "id": "ground-dust-burst",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40
+      ],
+      "loop": false,
+      "holdLast": false,
+      "sheet": "ground-dust",
+      "markers": []
+    },
+    {
+      "id": "ground-rain-burst",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40
+      ],
+      "loop": false,
+      "holdLast": false,
+      "sheet": "ground-rain",
+      "markers": []
+    }
+  ],
+  "frameData": {
+    "thruster-dash-purple": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 19,
+          "y": 17,
+          "width": 339,
+          "height": 58
+        },
+        "sockets": {
+          "outlet": {
+            "x": 348,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 21,
+          "y": 15,
+          "width": 334,
+          "height": 59
+        },
+        "sockets": {
+          "outlet": {
+            "x": 348,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 26,
+          "y": 12,
+          "width": 332,
+          "height": 61
+        },
+        "sockets": {
+          "outlet": {
+            "x": 348,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 23,
+          "y": 16,
+          "width": 335,
+          "height": 61
+        },
+        "sockets": {
+          "outlet": {
+            "x": 348,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 26,
+          "y": 15,
+          "width": 333,
+          "height": 59
+        },
+        "sockets": {
+          "outlet": {
+            "x": 348,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 24,
+          "y": 15,
+          "width": 334,
+          "height": 59
+        },
+        "sockets": {
+          "outlet": {
+            "x": 348,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 25,
+          "y": 15,
+          "width": 332,
+          "height": 61
+        },
+        "sockets": {
+          "outlet": {
+            "x": 348,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 25,
+          "y": 15,
+          "width": 333,
+          "height": 60
+        },
+        "sockets": {
+          "outlet": {
+            "x": 348,
+            "y": 60
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "thruster-brake-purple": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 5,
+          "y": 18,
+          "width": 47,
+          "height": 50
+        },
+        "sockets": {
+          "outlet": {
+            "x": 12,
+            "y": 24
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 7,
+          "y": 19,
+          "width": 46,
+          "height": 50
+        },
+        "sockets": {
+          "outlet": {
+            "x": 12,
+            "y": 24
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 6,
+          "y": 19,
+          "width": 44,
+          "height": 47
+        },
+        "sockets": {
+          "outlet": {
+            "x": 12,
+            "y": 24
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 7,
+          "y": 19,
+          "width": 40,
+          "height": 43
+        },
+        "sockets": {
+          "outlet": {
+            "x": 12,
+            "y": 24
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 6,
+          "y": 19,
+          "width": 37,
+          "height": 39
+        },
+        "sockets": {
+          "outlet": {
+            "x": 12,
+            "y": 24
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 5,
+          "y": 19,
+          "width": 40,
+          "height": 40
+        },
+        "sockets": {
+          "outlet": {
+            "x": 12,
+            "y": 24
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 5,
+          "y": 18,
+          "width": 39,
+          "height": 38
+        },
+        "sockets": {
+          "outlet": {
+            "x": 12,
+            "y": 24
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 6,
+          "y": 19,
+          "width": 35,
+          "height": 37
+        },
+        "sockets": {
+          "outlet": {
+            "x": 12,
+            "y": 24
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "startup-ring-purple": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 36,
+          "y": 25,
+          "width": 120,
+          "height": 148
+        },
+        "sockets": {
+          "outlet": {
+            "x": 96,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 16,
+          "y": 11,
+          "width": 160,
+          "height": 176
+        },
+        "sockets": {
+          "outlet": {
+            "x": 96,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 24,
+          "y": 18,
+          "width": 145,
+          "height": 165
+        },
+        "sockets": {
+          "outlet": {
+            "x": 96,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 27,
+          "y": 16,
+          "width": 144,
+          "height": 162
+        },
+        "sockets": {
+          "outlet": {
+            "x": 96,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 25,
+          "y": 16,
+          "width": 140,
+          "height": 161
+        },
+        "sockets": {
+          "outlet": {
+            "x": 96,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 29,
+          "y": 17,
+          "width": 130,
+          "height": 161
+        },
+        "sockets": {
+          "outlet": {
+            "x": 96,
+            "y": 96
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "afterimage-purple": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 112,
+          "y": 74,
+          "width": 140,
+          "height": 156
+        },
+        "sockets": {
+          "actorOrigin": {
+            "x": 192,
+            "y": 256
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 112,
+          "y": 74,
+          "width": 140,
+          "height": 156
+        },
+        "sockets": {
+          "actorOrigin": {
+            "x": 192,
+            "y": 256
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 112,
+          "y": 74,
+          "width": 140,
+          "height": 156
+        },
+        "sockets": {
+          "actorOrigin": {
+            "x": 192,
+            "y": 256
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 112,
+          "y": 74,
+          "width": 140,
+          "height": 156
+        },
+        "sockets": {
+          "actorOrigin": {
+            "x": 192,
+            "y": 256
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 112,
+          "y": 74,
+          "width": 140,
+          "height": 156
+        },
+        "sockets": {
+          "actorOrigin": {
+            "x": 192,
+            "y": 256
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {
+          "actorOrigin": {
+            "x": 192,
+            "y": 256
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "dash-smear-purple": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 12,
+          "y": 17,
+          "width": 576,
+          "height": 87
+        },
+        "sockets": {
+          "attachment": {
+            "x": 576,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 12,
+          "y": 17,
+          "width": 576,
+          "height": 87
+        },
+        "sockets": {
+          "attachment": {
+            "x": 576,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 12,
+          "y": 17,
+          "width": 576,
+          "height": 87
+        },
+        "sockets": {
+          "attachment": {
+            "x": 576,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 12,
+          "y": 17,
+          "width": 576,
+          "height": 87
+        },
+        "sockets": {
+          "attachment": {
+            "x": 576,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 12,
+          "y": 17,
+          "width": 576,
+          "height": 87
+        },
+        "sockets": {
+          "attachment": {
+            "x": 576,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 12,
+          "y": 17,
+          "width": 576,
+          "height": 87
+        },
+        "sockets": {
+          "attachment": {
+            "x": 576,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 12,
+          "y": 17,
+          "width": 576,
+          "height": 87
+        },
+        "sockets": {
+          "attachment": {
+            "x": 576,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 12,
+          "y": 17,
+          "width": 576,
+          "height": 87
+        },
+        "sockets": {
+          "attachment": {
+            "x": 576,
+            "y": 60
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "directional-speed-lines-purple": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 36,
+          "y": 0,
+          "width": 324,
+          "height": 93
+        },
+        "sockets": {
+          "attachment": {
+            "x": 360,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 34,
+          "y": 0,
+          "width": 326,
+          "height": 93
+        },
+        "sockets": {
+          "attachment": {
+            "x": 360,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 33,
+          "y": 0,
+          "width": 327,
+          "height": 93
+        },
+        "sockets": {
+          "attachment": {
+            "x": 360,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 34,
+          "y": 0,
+          "width": 326,
+          "height": 93
+        },
+        "sockets": {
+          "attachment": {
+            "x": 360,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 36,
+          "y": 0,
+          "width": 324,
+          "height": 93
+        },
+        "sockets": {
+          "attachment": {
+            "x": 360,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 38,
+          "y": 0,
+          "width": 322,
+          "height": 93
+        },
+        "sockets": {
+          "attachment": {
+            "x": 360,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 39,
+          "y": 0,
+          "width": 321,
+          "height": 93
+        },
+        "sockets": {
+          "attachment": {
+            "x": 360,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 38,
+          "y": 0,
+          "width": 322,
+          "height": 93
+        },
+        "sockets": {
+          "attachment": {
+            "x": 360,
+            "y": 60
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "thruster-dash-green": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 116,
+          "y": 52,
+          "width": 242,
+          "height": 245
+        },
+        "sockets": {
+          "outlet": {
+            "x": 348,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 112,
+          "y": 52,
+          "width": 244,
+          "height": 238
+        },
+        "sockets": {
+          "outlet": {
+            "x": 348,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 117,
+          "y": 49,
+          "width": 240,
+          "height": 243
+        },
+        "sockets": {
+          "outlet": {
+            "x": 348,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 117,
+          "y": 52,
+          "width": 243,
+          "height": 240
+        },
+        "sockets": {
+          "outlet": {
+            "x": 348,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 117,
+          "y": 51,
+          "width": 242,
+          "height": 242
+        },
+        "sockets": {
+          "outlet": {
+            "x": 348,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 116,
+          "y": 51,
+          "width": 243,
+          "height": 242
+        },
+        "sockets": {
+          "outlet": {
+            "x": 348,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 118,
+          "y": 52,
+          "width": 239,
+          "height": 240
+        },
+        "sockets": {
+          "outlet": {
+            "x": 348,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 113,
+          "y": 51,
+          "width": 246,
+          "height": 242
+        },
+        "sockets": {
+          "outlet": {
+            "x": 348,
+            "y": 60
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "thruster-brake-green": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 5,
+          "y": 18,
+          "width": 47,
+          "height": 50
+        },
+        "sockets": {
+          "outlet": {
+            "x": 12,
+            "y": 24
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 7,
+          "y": 19,
+          "width": 46,
+          "height": 50
+        },
+        "sockets": {
+          "outlet": {
+            "x": 12,
+            "y": 24
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 6,
+          "y": 19,
+          "width": 44,
+          "height": 47
+        },
+        "sockets": {
+          "outlet": {
+            "x": 12,
+            "y": 24
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 7,
+          "y": 19,
+          "width": 40,
+          "height": 43
+        },
+        "sockets": {
+          "outlet": {
+            "x": 12,
+            "y": 24
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 6,
+          "y": 19,
+          "width": 37,
+          "height": 39
+        },
+        "sockets": {
+          "outlet": {
+            "x": 12,
+            "y": 24
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 5,
+          "y": 19,
+          "width": 40,
+          "height": 40
+        },
+        "sockets": {
+          "outlet": {
+            "x": 12,
+            "y": 24
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 5,
+          "y": 18,
+          "width": 39,
+          "height": 38
+        },
+        "sockets": {
+          "outlet": {
+            "x": 12,
+            "y": 24
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 6,
+          "y": 19,
+          "width": 35,
+          "height": 37
+        },
+        "sockets": {
+          "outlet": {
+            "x": 12,
+            "y": 24
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "startup-ring-green": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 36,
+          "y": 25,
+          "width": 120,
+          "height": 148
+        },
+        "sockets": {
+          "outlet": {
+            "x": 96,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 16,
+          "y": 11,
+          "width": 160,
+          "height": 176
+        },
+        "sockets": {
+          "outlet": {
+            "x": 96,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 24,
+          "y": 18,
+          "width": 145,
+          "height": 165
+        },
+        "sockets": {
+          "outlet": {
+            "x": 96,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 27,
+          "y": 16,
+          "width": 144,
+          "height": 162
+        },
+        "sockets": {
+          "outlet": {
+            "x": 96,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 25,
+          "y": 16,
+          "width": 140,
+          "height": 161
+        },
+        "sockets": {
+          "outlet": {
+            "x": 96,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 29,
+          "y": 17,
+          "width": 130,
+          "height": 161
+        },
+        "sockets": {
+          "outlet": {
+            "x": 96,
+            "y": 96
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "afterimage-green": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 108,
+          "y": 60,
+          "width": 152,
+          "height": 170
+        },
+        "sockets": {
+          "actorOrigin": {
+            "x": 192,
+            "y": 256
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 108,
+          "y": 60,
+          "width": 152,
+          "height": 170
+        },
+        "sockets": {
+          "actorOrigin": {
+            "x": 192,
+            "y": 256
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 108,
+          "y": 60,
+          "width": 152,
+          "height": 170
+        },
+        "sockets": {
+          "actorOrigin": {
+            "x": 192,
+            "y": 256
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 108,
+          "y": 60,
+          "width": 152,
+          "height": 170
+        },
+        "sockets": {
+          "actorOrigin": {
+            "x": 192,
+            "y": 256
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 108,
+          "y": 60,
+          "width": 152,
+          "height": 170
+        },
+        "sockets": {
+          "actorOrigin": {
+            "x": 192,
+            "y": 256
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {
+          "actorOrigin": {
+            "x": 192,
+            "y": 256
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "dash-smear-green": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 12,
+          "y": 17,
+          "width": 576,
+          "height": 87
+        },
+        "sockets": {
+          "attachment": {
+            "x": 576,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 12,
+          "y": 17,
+          "width": 576,
+          "height": 87
+        },
+        "sockets": {
+          "attachment": {
+            "x": 576,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 12,
+          "y": 17,
+          "width": 576,
+          "height": 87
+        },
+        "sockets": {
+          "attachment": {
+            "x": 576,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 12,
+          "y": 17,
+          "width": 576,
+          "height": 87
+        },
+        "sockets": {
+          "attachment": {
+            "x": 576,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 12,
+          "y": 17,
+          "width": 576,
+          "height": 87
+        },
+        "sockets": {
+          "attachment": {
+            "x": 576,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 12,
+          "y": 17,
+          "width": 576,
+          "height": 87
+        },
+        "sockets": {
+          "attachment": {
+            "x": 576,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 12,
+          "y": 17,
+          "width": 576,
+          "height": 87
+        },
+        "sockets": {
+          "attachment": {
+            "x": 576,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 12,
+          "y": 17,
+          "width": 576,
+          "height": 87
+        },
+        "sockets": {
+          "attachment": {
+            "x": 576,
+            "y": 60
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "directional-speed-lines-green": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 36,
+          "y": 0,
+          "width": 324,
+          "height": 93
+        },
+        "sockets": {
+          "attachment": {
+            "x": 360,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 34,
+          "y": 0,
+          "width": 326,
+          "height": 93
+        },
+        "sockets": {
+          "attachment": {
+            "x": 360,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 33,
+          "y": 0,
+          "width": 327,
+          "height": 93
+        },
+        "sockets": {
+          "attachment": {
+            "x": 360,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 34,
+          "y": 0,
+          "width": 326,
+          "height": 93
+        },
+        "sockets": {
+          "attachment": {
+            "x": 360,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 36,
+          "y": 0,
+          "width": 324,
+          "height": 93
+        },
+        "sockets": {
+          "attachment": {
+            "x": 360,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 38,
+          "y": 0,
+          "width": 322,
+          "height": 93
+        },
+        "sockets": {
+          "attachment": {
+            "x": 360,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 39,
+          "y": 0,
+          "width": 321,
+          "height": 93
+        },
+        "sockets": {
+          "attachment": {
+            "x": 360,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 38,
+          "y": 0,
+          "width": 322,
+          "height": 93
+        },
+        "sockets": {
+          "attachment": {
+            "x": 360,
+            "y": 60
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "ground-skid-sparks": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 5,
+          "y": 55,
+          "width": 276,
+          "height": 23
+        },
+        "sockets": {
+          "contact": {
+            "x": 264,
+            "y": 72
+          }
+        },
+        "contacts": [
+          {
+            "x": 264,
+            "y": 72
+          }
+        ]
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 4,
+          "y": 54,
+          "width": 277,
+          "height": 24
+        },
+        "sockets": {
+          "contact": {
+            "x": 264,
+            "y": 72
+          }
+        },
+        "contacts": [
+          {
+            "x": 264,
+            "y": 72
+          }
+        ]
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 3,
+          "y": 53,
+          "width": 278,
+          "height": 25
+        },
+        "sockets": {
+          "contact": {
+            "x": 264,
+            "y": 72
+          }
+        },
+        "contacts": [
+          {
+            "x": 264,
+            "y": 72
+          }
+        ]
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 2,
+          "y": 53,
+          "width": 279,
+          "height": 25
+        },
+        "sockets": {
+          "contact": {
+            "x": 264,
+            "y": 72
+          }
+        },
+        "contacts": [
+          {
+            "x": 264,
+            "y": 72
+          }
+        ]
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 1,
+          "y": 53,
+          "width": 280,
+          "height": 25
+        },
+        "sockets": {
+          "contact": {
+            "x": 264,
+            "y": 72
+          }
+        },
+        "contacts": [
+          {
+            "x": 264,
+            "y": 72
+          }
+        ]
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 2,
+          "y": 53,
+          "width": 279,
+          "height": 25
+        },
+        "sockets": {
+          "contact": {
+            "x": 264,
+            "y": 72
+          }
+        },
+        "contacts": [
+          {
+            "x": 264,
+            "y": 72
+          }
+        ]
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 0,
+          "y": 54,
+          "width": 281,
+          "height": 24
+        },
+        "sockets": {
+          "contact": {
+            "x": 264,
+            "y": 72
+          }
+        },
+        "contacts": [
+          {
+            "x": 264,
+            "y": 72
+          }
+        ]
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 17,
+          "y": 61,
+          "width": 263,
+          "height": 17
+        },
+        "sockets": {
+          "contact": {
+            "x": 264,
+            "y": 72
+          }
+        },
+        "contacts": [
+          {
+            "x": 264,
+            "y": 72
+          }
+        ]
+      }
+    ],
+    "ground-dust": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 206,
+          "y": 49,
+          "width": 58,
+          "height": 23
+        },
+        "sockets": {
+          "groundContact": {
+            "x": 264,
+            "y": 72
+          }
+        },
+        "contacts": [
+          {
+            "x": 264,
+            "y": 72
+          }
+        ],
+        "nontransparentPixels": 272,
+        "bakedClusterCount": 6,
+        "readableClusterCountAtLeast4Pixels": 5
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 171,
+          "y": 48,
+          "width": 93,
+          "height": 24
+        },
+        "sockets": {
+          "groundContact": {
+            "x": 264,
+            "y": 72
+          }
+        },
+        "contacts": [
+          {
+            "x": 264,
+            "y": 72
+          }
+        ],
+        "nontransparentPixels": 521,
+        "bakedClusterCount": 7,
+        "readableClusterCountAtLeast4Pixels": 6
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 130,
+          "y": 43,
+          "width": 134,
+          "height": 29
+        },
+        "sockets": {
+          "groundContact": {
+            "x": 264,
+            "y": 72
+          }
+        },
+        "contacts": [
+          {
+            "x": 264,
+            "y": 72
+          }
+        ],
+        "nontransparentPixels": 1280,
+        "bakedClusterCount": 6,
+        "readableClusterCountAtLeast4Pixels": 6
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 25,
+          "y": 36,
+          "width": 239,
+          "height": 36
+        },
+        "sockets": {
+          "groundContact": {
+            "x": 264,
+            "y": 72
+          }
+        },
+        "contacts": [
+          {
+            "x": 264,
+            "y": 72
+          }
+        ],
+        "nontransparentPixels": 2842,
+        "bakedClusterCount": 9,
+        "readableClusterCountAtLeast4Pixels": 9
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 49,
+          "y": 30,
+          "width": 215,
+          "height": 42
+        },
+        "sockets": {
+          "groundContact": {
+            "x": 264,
+            "y": 72
+          }
+        },
+        "contacts": [
+          {
+            "x": 264,
+            "y": 72
+          }
+        ],
+        "nontransparentPixels": 2079,
+        "bakedClusterCount": 14,
+        "readableClusterCountAtLeast4Pixels": 13
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 74,
+          "y": 46,
+          "width": 190,
+          "height": 26
+        },
+        "sockets": {
+          "groundContact": {
+            "x": 264,
+            "y": 72
+          }
+        },
+        "contacts": [
+          {
+            "x": 264,
+            "y": 72
+          }
+        ],
+        "nontransparentPixels": 765,
+        "bakedClusterCount": 12,
+        "readableClusterCountAtLeast4Pixels": 12
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 98,
+          "y": 50,
+          "width": 166,
+          "height": 22
+        },
+        "sockets": {
+          "groundContact": {
+            "x": 264,
+            "y": 72
+          }
+        },
+        "contacts": [
+          {
+            "x": 264,
+            "y": 72
+          }
+        ],
+        "nontransparentPixels": 342,
+        "bakedClusterCount": 6,
+        "readableClusterCountAtLeast4Pixels": 5
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 181,
+          "y": 60,
+          "width": 83,
+          "height": 12
+        },
+        "sockets": {
+          "groundContact": {
+            "x": 264,
+            "y": 72
+          }
+        },
+        "contacts": [
+          {
+            "x": 264,
+            "y": 72
+          }
+        ],
+        "nontransparentPixels": 119,
+        "bakedClusterCount": 4,
+        "readableClusterCountAtLeast4Pixels": 4
+      }
+    ],
+    "ground-rain": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 214,
+          "y": 46,
+          "width": 50,
+          "height": 26
+        },
+        "sockets": {
+          "groundContact": {
+            "x": 264,
+            "y": 72
+          }
+        },
+        "contacts": [
+          {
+            "x": 264,
+            "y": 72
+          }
+        ],
+        "nontransparentPixels": 160,
+        "bakedClusterCount": 6,
+        "readableClusterCountAtLeast4Pixels": 5
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 187,
+          "y": 51,
+          "width": 77,
+          "height": 21
+        },
+        "sockets": {
+          "groundContact": {
+            "x": 264,
+            "y": 72
+          }
+        },
+        "contacts": [
+          {
+            "x": 264,
+            "y": 72
+          }
+        ],
+        "nontransparentPixels": 300,
+        "bakedClusterCount": 6,
+        "readableClusterCountAtLeast4Pixels": 6
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 121,
+          "y": 32,
+          "width": 143,
+          "height": 40
+        },
+        "sockets": {
+          "groundContact": {
+            "x": 264,
+            "y": 72
+          }
+        },
+        "contacts": [
+          {
+            "x": 264,
+            "y": 72
+          }
+        ],
+        "nontransparentPixels": 754,
+        "bakedClusterCount": 12,
+        "readableClusterCountAtLeast4Pixels": 11
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 30,
+          "y": 19,
+          "width": 234,
+          "height": 53
+        },
+        "sockets": {
+          "groundContact": {
+            "x": 264,
+            "y": 72
+          }
+        },
+        "contacts": [
+          {
+            "x": 264,
+            "y": 72
+          }
+        ],
+        "nontransparentPixels": 2050,
+        "bakedClusterCount": 21,
+        "readableClusterCountAtLeast4Pixels": 20
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 49,
+          "y": 18,
+          "width": 215,
+          "height": 54
+        },
+        "sockets": {
+          "groundContact": {
+            "x": 264,
+            "y": 72
+          }
+        },
+        "contacts": [
+          {
+            "x": 264,
+            "y": 72
+          }
+        ],
+        "nontransparentPixels": 972,
+        "bakedClusterCount": 24,
+        "readableClusterCountAtLeast4Pixels": 24
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 36,
+          "y": 41,
+          "width": 228,
+          "height": 31
+        },
+        "sockets": {
+          "groundContact": {
+            "x": 264,
+            "y": 72
+          }
+        },
+        "contacts": [
+          {
+            "x": 264,
+            "y": 72
+          }
+        ],
+        "nontransparentPixels": 389,
+        "bakedClusterCount": 28,
+        "readableClusterCountAtLeast4Pixels": 25
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 47,
+          "y": 30,
+          "width": 217,
+          "height": 42
+        },
+        "sockets": {
+          "groundContact": {
+            "x": 264,
+            "y": 72
+          }
+        },
+        "contacts": [
+          {
+            "x": 264,
+            "y": 72
+          }
+        ],
+        "nontransparentPixels": 232,
+        "bakedClusterCount": 20,
+        "readableClusterCountAtLeast4Pixels": 17
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 67,
+          "y": 44,
+          "width": 197,
+          "height": 28
+        },
+        "sockets": {
+          "groundContact": {
+            "x": 264,
+            "y": 72
+          }
+        },
+        "contacts": [
+          {
+            "x": 264,
+            "y": 72
+          }
+        ],
+        "nontransparentPixels": 83,
+        "bakedClusterCount": 14,
+        "readableClusterCountAtLeast4Pixels": 10
+      }
+    ]
+  },
+  "audio": [],
+  "sources": [
+    {
+      "files": [
+        "thruster-dash-purple.png"
+      ],
+      "classification": "modified",
+      "origin": "assets/vfx/skills/scare/source/speed/thruster-dash-source.png; assets/vfx/skills/scare/draft/propulsion/thruster-dash.png",
+      "license": "existing-project-asset and builtin-imagegen-output where declared by source",
+      "changes": "Exact current candidate byte copy; upstream creation/modification remains in the archived source descriptor; this copy does not claim artwork approval",
+      "sheet": "thruster-dash-purple",
+      "file": "source/speed-package/candidate-thruster-dash-purple.png",
+      "sha256": "74d1a68a368fe07722788daf46c18f0e81937c7e8598830eadbc69f0a948fb29",
+      "descriptor": "source/speed-package/descriptor-thruster-dash-purple.json",
+      "originalChain": [
+        {
+          "file": "source/speed-package/candidate-thruster-dash-purple.png",
+          "sha256": "74d1a68a368fe07722788daf46c18f0e81937c7e8598830eadbc69f0a948fb29",
+          "role": "exact-animation-candidate",
+          "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/thruster-dash-purple.png"
+        },
+        {
+          "file": "source/speed-package/descriptor-thruster-dash-purple.json",
+          "sha256": "4a6f1a2ff91808cc096c83e3c7bb94376d65e62bcb76620cff157586111327b7",
+          "role": "original-animation-descriptor",
+          "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/thruster-dash-purple.json"
+        },
+        {
+          "file": "source/speed-package/socket-mech-thruster-sockets.json",
+          "sha256": "cdad4eac3e54aacc8b7e2493adf566cbb689f712ef3729155858da9e4e3cab00",
+          "role": "mech-socket-source",
+          "originalRepositoryFile": "assets/vfx/skills/scare/source/speed/mech-thruster-sockets.json"
+        },
+        {
+          "file": "source/speed-package/origin-thruster-dash-source.png",
+          "sha256": "2a61e1d600b88fa7840237bfa2aba37e9b529ea556dcb28b4fe4fec91c40e5e2",
+          "role": "original-source-chain",
+          "originalRepositoryFile": "assets/vfx/skills/scare/source/speed/thruster-dash-source.png"
+        },
+        {
+          "file": "source/speed-package/origin-thruster-dash.png",
+          "sha256": "9673c23c53f8a7ad0380c9582ba0db15edcea5764c8cac8b6f86711bc61c142c",
+          "role": "original-source-chain",
+          "originalRepositoryFile": "assets/vfx/skills/scare/draft/propulsion/thruster-dash.png"
+        },
+        {
+          "file": "source/speed-package/palette-speed-purple.png",
+          "sha256": "a6179fa2db29b9421076cb9574a6ef6837fa30c9a56a08ff2079f95914cfab76",
+          "role": "original-palette",
+          "originalRepositoryFile": "assets/vfx/skills/scare/palettes/speed-purple.png"
+        }
+      ]
+    },
+    {
+      "files": [
+        "thruster-brake-purple.png"
+      ],
+      "classification": "modified",
+      "origin": "assets/vfx/skills/scare/source/speed/thruster-brake-source.png; assets/vfx/skills/scare/draft/propulsion/thruster-brake.png",
+      "license": "existing-project-asset and builtin-imagegen-output where declared by source",
+      "changes": "Exact current candidate byte copy; upstream creation/modification remains in the archived source descriptor; this copy does not claim artwork approval",
+      "sheet": "thruster-brake-purple",
+      "file": "source/speed-package/candidate-thruster-brake-purple.png",
+      "sha256": "fbc03aa2c0af1ee4b8f6fbf305c2628c4cad5670b6dd54942993df90c5d9c46a",
+      "descriptor": "source/speed-package/descriptor-thruster-brake-purple.json",
+      "originalChain": [
+        {
+          "file": "source/speed-package/candidate-thruster-brake-purple.png",
+          "sha256": "fbc03aa2c0af1ee4b8f6fbf305c2628c4cad5670b6dd54942993df90c5d9c46a",
+          "role": "exact-animation-candidate",
+          "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/thruster-brake-purple.png"
+        },
+        {
+          "file": "source/speed-package/descriptor-thruster-brake-purple.json",
+          "sha256": "0f7feb99c9031d8bd1e69a4d325659cd6078a45a942c53e7f16042a9da03ba44",
+          "role": "original-animation-descriptor",
+          "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/thruster-brake-purple.json"
+        },
+        {
+          "file": "source/speed-package/socket-mech-brake-sockets.json",
+          "sha256": "19b12351ac7370baf7ebbc3b1acc1a8cac1996d9bcc50f857734b7896826989e",
+          "role": "mech-socket-source",
+          "originalRepositoryFile": "assets/vfx/skills/scare/source/speed/mech-brake-sockets.json"
+        },
+        {
+          "file": "source/speed-package/origin-thruster-brake-source.png",
+          "sha256": "5df3e7784fc3011c843ee1c286c45399680ea8642ad307b36fc98a457e25d259",
+          "role": "original-source-chain",
+          "originalRepositoryFile": "assets/vfx/skills/scare/source/speed/thruster-brake-source.png"
+        },
+        {
+          "file": "source/speed-package/origin-thruster-brake.png",
+          "sha256": "9fdea5d54e3d5749c23bdc4c632bdf3baa7189b78e6a1b07ef1cee9bc4a03dab",
+          "role": "original-source-chain",
+          "originalRepositoryFile": "assets/vfx/skills/scare/draft/propulsion/thruster-brake.png"
+        },
+        {
+          "file": "source/speed-package/palette-speed-purple.png",
+          "sha256": "a6179fa2db29b9421076cb9574a6ef6837fa30c9a56a08ff2079f95914cfab76",
+          "role": "original-palette",
+          "originalRepositoryFile": "assets/vfx/skills/scare/palettes/speed-purple.png"
+        }
+      ]
+    },
+    {
+      "files": [
+        "startup-ring-purple.png"
+      ],
+      "classification": "modified",
+      "origin": "assets/vfx/skills/scare/source/speed/startup-ring-source.png; assets/vfx/skills/scare/draft/propulsion/startup-ring.png",
+      "license": "existing-project-asset and builtin-imagegen-output where declared by source",
+      "changes": "Exact current candidate byte copy; upstream creation/modification remains in the archived source descriptor; this copy does not claim artwork approval",
+      "sheet": "startup-ring-purple",
+      "file": "source/speed-package/candidate-startup-ring-purple.png",
+      "sha256": "4dbf88a559291e6bb9331ab64ee22956f0dc4ce57e2e42a2caea2d91fb91365f",
+      "descriptor": "source/speed-package/descriptor-startup-ring-purple.json",
+      "originalChain": [
+        {
+          "file": "source/speed-package/candidate-startup-ring-purple.png",
+          "sha256": "4dbf88a559291e6bb9331ab64ee22956f0dc4ce57e2e42a2caea2d91fb91365f",
+          "role": "exact-animation-candidate",
+          "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/startup-ring-purple.png"
+        },
+        {
+          "file": "source/speed-package/descriptor-startup-ring-purple.json",
+          "sha256": "c55ca883e0534a73ba92adf0d33d90dddd8cffe94e9345855bb14d3df8b2a798",
+          "role": "original-animation-descriptor",
+          "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/startup-ring-purple.json"
+        },
+        {
+          "file": "source/speed-package/origin-startup-ring-source.png",
+          "sha256": "61934dded2b84e67a5cf167166abf209ff2a6dbc43a9c99112ad58feca4e745d",
+          "role": "original-source-chain",
+          "originalRepositoryFile": "assets/vfx/skills/scare/source/speed/startup-ring-source.png"
+        },
+        {
+          "file": "source/speed-package/origin-startup-ring.png",
+          "sha256": "25e10ee00fa62b974b91d9cbac1f63d53c13b93f9e7271ff1e9945aa0d577ed9",
+          "role": "original-source-chain",
+          "originalRepositoryFile": "assets/vfx/skills/scare/draft/propulsion/startup-ring.png"
+        },
+        {
+          "file": "source/speed-package/palette-speed-purple.png",
+          "sha256": "a6179fa2db29b9421076cb9574a6ef6837fa30c9a56a08ff2079f95914cfab76",
+          "role": "original-palette",
+          "originalRepositoryFile": "assets/vfx/skills/scare/palettes/speed-purple.png"
+        }
+      ]
+    },
+    {
+      "files": [
+        "afterimage-purple.png"
+      ],
+      "classification": "modified",
+      "origin": "assets/vfx/skills/scare/source/speed/purple-dash-reference.png",
+      "license": "existing-project-asset and builtin-imagegen-output where declared by source",
+      "changes": "Exact current candidate byte copy; upstream creation/modification remains in the archived source descriptor; this copy does not claim artwork approval",
+      "sheet": "afterimage-purple",
+      "file": "source/speed-package/candidate-afterimage-purple.png",
+      "sha256": "311178c6706af87cd036a6e912926f51f1eecef7074c08c001a5e5711bb940f5",
+      "descriptor": "source/speed-package/descriptor-afterimage-purple.json",
+      "originalChain": [
+        {
+          "file": "source/speed-package/candidate-afterimage-purple.png",
+          "sha256": "311178c6706af87cd036a6e912926f51f1eecef7074c08c001a5e5711bb940f5",
+          "role": "exact-animation-candidate",
+          "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/afterimage-purple.png"
+        },
+        {
+          "file": "source/speed-package/descriptor-afterimage-purple.json",
+          "sha256": "c03c393dd6961cea1775c81b4f109b622863c75609581bea9628a139d734e035",
+          "role": "original-animation-descriptor",
+          "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/afterimage-purple.json"
+        },
+        {
+          "file": "source/speed-package/origin-purple-dash-reference.png",
+          "sha256": "4b98981564b3d05285dc85bdfb8b14b3e17e6110d73b4b9bdb3858a16f281da3",
+          "role": "original-source-chain",
+          "originalRepositoryFile": "assets/vfx/skills/scare/source/speed/purple-dash-reference.png"
+        }
+      ]
+    },
+    {
+      "files": [
+        "dash-smear-purple.png"
+      ],
+      "classification": "modified",
+      "origin": "assets/vfx/skills/scare/draft/propulsion/dash-smear-strip.png; assets/vfx/skills/scare/draft/propulsion/smear-static.json; assets/vfx/skills/scare/source/propulsion/dash-smear-generated.png; assets/vfx/skills/scare/layers/blue-trail-light.png",
+      "license": "existing-project-asset and builtin-imagegen-output where declared by source",
+      "changes": "Fixed seven-blue to five-target palette remapping only; geometry/alpha unchanged",
+      "sheet": "dash-smear-purple",
+      "file": "source/speed-package/candidate-dash-smear.png",
+      "sha256": "f26b6ace06e502a95cdd4496ebbd142c5910115a7fbe1f673bb95bfbafe00c3a",
+      "descriptor": "source/speed-package/descriptor-dash-smear.json",
+      "originalChain": [
+        {
+          "file": "source/speed-package/candidate-dash-smear.png",
+          "sha256": "f26b6ace06e502a95cdd4496ebbd142c5910115a7fbe1f673bb95bfbafe00c3a",
+          "role": "exact-animation-candidate",
+          "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/dash-smear.png"
+        },
+        {
+          "file": "source/speed-package/descriptor-dash-smear.json",
+          "sha256": "1108f3c54f00f1d8252aad3e5c041011ac91503d51413b2bb8c3b2822081bc79",
+          "role": "original-animation-descriptor",
+          "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/dash-smear.json"
+        },
+        {
+          "file": "source/speed-package/origin-dash-smear-strip.png",
+          "sha256": "aeac01c6c50b2c840c5e2570601e5351f1d1025d088927c3e6c3b891653ba4eb",
+          "role": "original-source-chain",
+          "originalRepositoryFile": "assets/vfx/skills/scare/draft/propulsion/dash-smear-strip.png"
+        },
+        {
+          "file": "source/speed-package/origin-smear-static.json",
+          "sha256": "e0b94daf7bc524f30a8b9e9eed12e97724e801cca7493b6a232254bcd91f14dc",
+          "role": "original-source-chain",
+          "originalRepositoryFile": "assets/vfx/skills/scare/draft/propulsion/smear-static.json"
+        },
+        {
+          "file": "source/speed-package/origin-dash-smear-generated.png",
+          "sha256": "03aa9d5dad991a76c9417f4b3b662061ace0b9e0dc08e193f23261205ae5c7e1",
+          "role": "original-source-chain",
+          "originalRepositoryFile": "assets/vfx/skills/scare/source/propulsion/dash-smear-generated.png"
+        },
+        {
+          "file": "source/speed-package/origin-blue-trail-light.png",
+          "sha256": "3b4cf18ea9b4de0f40af210e64060429d55f0ec7a11c848270391518e5f0276b",
+          "role": "original-source-chain",
+          "originalRepositoryFile": "assets/vfx/skills/scare/layers/blue-trail-light.png"
+        },
+        {
+          "file": "source/speed-package/mapping-source-blue-energy.png",
+          "sha256": "33c920638860b1f2facddccd28e37d473c4d5f122a9d1bc34aef677b383920eb",
+          "role": "mapping-source-palette",
+          "originalRepositoryFile": "assets/vfx/skills/scare/palettes/blue-energy.png"
+        },
+        {
+          "file": "source/speed-package/mapping-target-phantom-purple.png",
+          "sha256": "a6179fa2db29b9421076cb9574a6ef6837fa30c9a56a08ff2079f95914cfab76",
+          "role": "mapping-target-palette",
+          "originalRepositoryFile": "assets/vfx/skills/slaughter/palettes/phantom-purple.png"
+        }
+      ]
+    },
+    {
+      "files": [
+        "directional-speed-lines-purple.png"
+      ],
+      "classification": "modified",
+      "origin": "assets/vfx/skills/scare/draft/propulsion/directional-speed-lines.png; assets/vfx/skills/scare/draft/propulsion/directional-speed-lines-derivation.json; assets/vfx/skills/slaughter/draft/speed-lines-purple.png; assets/vfx/skills/slaughter/draft/support-static-assets.json; assets/vfx/skills/slaughter/palettes/phantom-purple.png",
+      "license": "existing-project-asset and builtin-imagegen-output where declared by source",
+      "changes": "Fixed seven-blue to five-target palette remapping only; geometry/alpha unchanged",
+      "sheet": "directional-speed-lines-purple",
+      "file": "source/speed-package/candidate-directional-speed-lines.png",
+      "sha256": "597d8fb8f14c0fa0dff7866e55a7ef909cb738cbf089d6d884a3d00fb187cc84",
+      "descriptor": "source/speed-package/descriptor-directional-speed-lines.json",
+      "originalChain": [
+        {
+          "file": "source/speed-package/candidate-directional-speed-lines.png",
+          "sha256": "597d8fb8f14c0fa0dff7866e55a7ef909cb738cbf089d6d884a3d00fb187cc84",
+          "role": "exact-animation-candidate",
+          "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/directional-speed-lines.png"
+        },
+        {
+          "file": "source/speed-package/descriptor-directional-speed-lines.json",
+          "sha256": "a5eb6f4e207b18f9f44c5df5dbee79bada8f731be74caa3da73806a7aebca252",
+          "role": "original-animation-descriptor",
+          "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/directional-speed-lines.json"
+        },
+        {
+          "file": "source/speed-package/origin-directional-speed-lines.png",
+          "sha256": "77f3f96b9258a05ec5af6d861aeaeacaa0ef1804b8fe1f540206b3c55673ac1f",
+          "role": "original-source-chain",
+          "originalRepositoryFile": "assets/vfx/skills/scare/draft/propulsion/directional-speed-lines.png"
+        },
+        {
+          "file": "source/speed-package/origin-directional-speed-lines-derivation.json",
+          "sha256": "bb69f4ffafa7877beefff0b752cd82145bc6e6b48727898610138b5c5df4aba7",
+          "role": "original-source-chain",
+          "originalRepositoryFile": "assets/vfx/skills/scare/draft/propulsion/directional-speed-lines-derivation.json"
+        },
+        {
+          "file": "source/speed-package/origin-speed-lines-purple.png",
+          "sha256": "629b1b7fbdf03e906b58c5b39437012fe4d912a2b74fd53da7ebd305cc016fac",
+          "role": "original-source-chain",
+          "originalRepositoryFile": "assets/vfx/skills/slaughter/draft/speed-lines-purple.png"
+        },
+        {
+          "file": "source/speed-package/origin-support-static-assets.json",
+          "sha256": "c99b7ba4f16ab4d5a8d6e3113381341a961df1d7e87bf1af5a1e063948861e56",
+          "role": "original-source-chain",
+          "originalRepositoryFile": "assets/vfx/skills/slaughter/draft/support-static-assets.json"
+        },
+        {
+          "file": "source/speed-package/origin-phantom-purple.png",
+          "sha256": "a6179fa2db29b9421076cb9574a6ef6837fa30c9a56a08ff2079f95914cfab76",
+          "role": "original-source-chain",
+          "originalRepositoryFile": "assets/vfx/skills/slaughter/palettes/phantom-purple.png"
+        },
+        {
+          "file": "source/speed-package/mapping-source-blue-energy.png",
+          "sha256": "33c920638860b1f2facddccd28e37d473c4d5f122a9d1bc34aef677b383920eb",
+          "role": "mapping-source-palette",
+          "originalRepositoryFile": "assets/vfx/skills/scare/palettes/blue-energy.png"
+        },
+        {
+          "file": "source/speed-package/mapping-target-phantom-purple.png",
+          "sha256": "a6179fa2db29b9421076cb9574a6ef6837fa30c9a56a08ff2079f95914cfab76",
+          "role": "mapping-target-palette",
+          "originalRepositoryFile": "assets/vfx/skills/slaughter/palettes/phantom-purple.png"
+        }
+      ]
+    },
+    {
+      "files": [
+        "thruster-dash-green.png"
+      ],
+      "classification": "modified",
+      "origin": "assets/vfx/skills/scare/source/speed/thruster-dash-source.png; assets/vfx/skills/scare/draft/propulsion/thruster-dash.png",
+      "license": "existing-project-asset and builtin-imagegen-output where declared by source",
+      "changes": "Exact current candidate byte copy; upstream creation/modification remains in the archived source descriptor; this copy does not claim artwork approval",
+      "sheet": "thruster-dash-green",
+      "file": "source/speed-package/candidate-thruster-dash-green.png",
+      "sha256": "57599300a5957266c809ed4e18788e0161ac2fbe600b50acb7cd6073d631b7cc",
+      "descriptor": "source/speed-package/descriptor-thruster-dash-green.json",
+      "originalChain": [
+        {
+          "file": "source/speed-package/candidate-thruster-dash-green.png",
+          "sha256": "57599300a5957266c809ed4e18788e0161ac2fbe600b50acb7cd6073d631b7cc",
+          "role": "exact-animation-candidate",
+          "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/thruster-dash-green.png"
+        },
+        {
+          "file": "source/speed-package/descriptor-thruster-dash-green.json",
+          "sha256": "899d58d561b46083abb206d0dc4a4a208ff62ffb76e15cb6d17b376d4fb0e79e",
+          "role": "original-animation-descriptor",
+          "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/thruster-dash-green.json"
+        },
+        {
+          "file": "source/speed-package/socket-mech-thruster-sockets.json",
+          "sha256": "cdad4eac3e54aacc8b7e2493adf566cbb689f712ef3729155858da9e4e3cab00",
+          "role": "mech-socket-source",
+          "originalRepositoryFile": "assets/vfx/skills/scare/source/speed/mech-thruster-sockets.json"
+        },
+        {
+          "file": "source/speed-package/origin-thruster-dash-source.png",
+          "sha256": "2a61e1d600b88fa7840237bfa2aba37e9b529ea556dcb28b4fe4fec91c40e5e2",
+          "role": "original-source-chain",
+          "originalRepositoryFile": "assets/vfx/skills/scare/source/speed/thruster-dash-source.png"
+        },
+        {
+          "file": "source/speed-package/origin-thruster-dash.png",
+          "sha256": "9673c23c53f8a7ad0380c9582ba0db15edcea5764c8cac8b6f86711bc61c142c",
+          "role": "original-source-chain",
+          "originalRepositoryFile": "assets/vfx/skills/scare/draft/propulsion/thruster-dash.png"
+        },
+        {
+          "file": "source/speed-package/palette-speed-green.png",
+          "sha256": "3bcdc7ab61b560fe4aa5fda260cc694173b2d2e56375bf5d7c7fe7e96f43a0e3",
+          "role": "original-palette",
+          "originalRepositoryFile": "assets/vfx/skills/scare/palettes/speed-green.png"
+        }
+      ]
+    },
+    {
+      "files": [
+        "thruster-brake-green.png"
+      ],
+      "classification": "modified",
+      "origin": "assets/vfx/skills/scare/source/speed/thruster-brake-source.png; assets/vfx/skills/scare/draft/propulsion/thruster-brake.png",
+      "license": "existing-project-asset and builtin-imagegen-output where declared by source",
+      "changes": "Exact current candidate byte copy; upstream creation/modification remains in the archived source descriptor; this copy does not claim artwork approval",
+      "sheet": "thruster-brake-green",
+      "file": "source/speed-package/candidate-thruster-brake-green.png",
+      "sha256": "df4585c06901b80d52c70a2b4fa5ed4ea076016c5a5ddf230ad3461586d8af54",
+      "descriptor": "source/speed-package/descriptor-thruster-brake-green.json",
+      "originalChain": [
+        {
+          "file": "source/speed-package/candidate-thruster-brake-green.png",
+          "sha256": "df4585c06901b80d52c70a2b4fa5ed4ea076016c5a5ddf230ad3461586d8af54",
+          "role": "exact-animation-candidate",
+          "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/thruster-brake-green.png"
+        },
+        {
+          "file": "source/speed-package/descriptor-thruster-brake-green.json",
+          "sha256": "894f55908cdc3e47a74d2915dcc14f930ac591449878e65c781893289ab8a83f",
+          "role": "original-animation-descriptor",
+          "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/thruster-brake-green.json"
+        },
+        {
+          "file": "source/speed-package/socket-mech-brake-sockets.json",
+          "sha256": "19b12351ac7370baf7ebbc3b1acc1a8cac1996d9bcc50f857734b7896826989e",
+          "role": "mech-socket-source",
+          "originalRepositoryFile": "assets/vfx/skills/scare/source/speed/mech-brake-sockets.json"
+        },
+        {
+          "file": "source/speed-package/origin-thruster-brake-source.png",
+          "sha256": "5df3e7784fc3011c843ee1c286c45399680ea8642ad307b36fc98a457e25d259",
+          "role": "original-source-chain",
+          "originalRepositoryFile": "assets/vfx/skills/scare/source/speed/thruster-brake-source.png"
+        },
+        {
+          "file": "source/speed-package/origin-thruster-brake.png",
+          "sha256": "9fdea5d54e3d5749c23bdc4c632bdf3baa7189b78e6a1b07ef1cee9bc4a03dab",
+          "role": "original-source-chain",
+          "originalRepositoryFile": "assets/vfx/skills/scare/draft/propulsion/thruster-brake.png"
+        },
+        {
+          "file": "source/speed-package/palette-speed-green.png",
+          "sha256": "3bcdc7ab61b560fe4aa5fda260cc694173b2d2e56375bf5d7c7fe7e96f43a0e3",
+          "role": "original-palette",
+          "originalRepositoryFile": "assets/vfx/skills/scare/palettes/speed-green.png"
+        }
+      ]
+    },
+    {
+      "files": [
+        "startup-ring-green.png"
+      ],
+      "classification": "modified",
+      "origin": "assets/vfx/skills/scare/source/speed/startup-ring-source.png; assets/vfx/skills/scare/draft/propulsion/startup-ring.png",
+      "license": "existing-project-asset and builtin-imagegen-output where declared by source",
+      "changes": "Exact current candidate byte copy; upstream creation/modification remains in the archived source descriptor; this copy does not claim artwork approval",
+      "sheet": "startup-ring-green",
+      "file": "source/speed-package/candidate-startup-ring-green.png",
+      "sha256": "9487e4c81715d7193b31abdf95e70a426fd1d4101568374d94e280dfe69d6826",
+      "descriptor": "source/speed-package/descriptor-startup-ring-green.json",
+      "originalChain": [
+        {
+          "file": "source/speed-package/candidate-startup-ring-green.png",
+          "sha256": "9487e4c81715d7193b31abdf95e70a426fd1d4101568374d94e280dfe69d6826",
+          "role": "exact-animation-candidate",
+          "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/startup-ring-green.png"
+        },
+        {
+          "file": "source/speed-package/descriptor-startup-ring-green.json",
+          "sha256": "483d3c6f2fb0f936a5d261f461abab1ed263c8c6705ef06551c22cccba9d0b62",
+          "role": "original-animation-descriptor",
+          "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/startup-ring-green.json"
+        },
+        {
+          "file": "source/speed-package/origin-startup-ring-source.png",
+          "sha256": "61934dded2b84e67a5cf167166abf209ff2a6dbc43a9c99112ad58feca4e745d",
+          "role": "original-source-chain",
+          "originalRepositoryFile": "assets/vfx/skills/scare/source/speed/startup-ring-source.png"
+        },
+        {
+          "file": "source/speed-package/origin-startup-ring.png",
+          "sha256": "25e10ee00fa62b974b91d9cbac1f63d53c13b93f9e7271ff1e9945aa0d577ed9",
+          "role": "original-source-chain",
+          "originalRepositoryFile": "assets/vfx/skills/scare/draft/propulsion/startup-ring.png"
+        },
+        {
+          "file": "source/speed-package/palette-speed-green.png",
+          "sha256": "3bcdc7ab61b560fe4aa5fda260cc694173b2d2e56375bf5d7c7fe7e96f43a0e3",
+          "role": "original-palette",
+          "originalRepositoryFile": "assets/vfx/skills/scare/palettes/speed-green.png"
+        }
+      ]
+    },
+    {
+      "files": [
+        "afterimage-green.png"
+      ],
+      "classification": "modified",
+      "origin": "assets/vfx/skills/scare/source/speed/green-dash-reference.png",
+      "license": "existing-project-asset and builtin-imagegen-output where declared by source",
+      "changes": "Exact current candidate byte copy; upstream creation/modification remains in the archived source descriptor; this copy does not claim artwork approval",
+      "sheet": "afterimage-green",
+      "file": "source/speed-package/candidate-afterimage-green.png",
+      "sha256": "7852e2752c1784306d48d29e2a1e6a9ee9b4849c7256458fb808b896bb4da337",
+      "descriptor": "source/speed-package/descriptor-afterimage-green.json",
+      "originalChain": [
+        {
+          "file": "source/speed-package/candidate-afterimage-green.png",
+          "sha256": "7852e2752c1784306d48d29e2a1e6a9ee9b4849c7256458fb808b896bb4da337",
+          "role": "exact-animation-candidate",
+          "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/afterimage-green.png"
+        },
+        {
+          "file": "source/speed-package/descriptor-afterimage-green.json",
+          "sha256": "a6e8969af9f01c9e7722614e233d0d3ae52dc22e58b2e16eb94740bdcf71eecd",
+          "role": "original-animation-descriptor",
+          "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/afterimage-green.json"
+        },
+        {
+          "file": "source/speed-package/origin-green-dash-reference.png",
+          "sha256": "cc0efd27329bb16a3fdb3a3e367ead05ea600e581539a72231ec7b33f3fa6a73",
+          "role": "original-source-chain",
+          "originalRepositoryFile": "assets/vfx/skills/scare/source/speed/green-dash-reference.png"
+        }
+      ]
+    },
+    {
+      "files": [
+        "dash-smear-green.png"
+      ],
+      "classification": "modified",
+      "origin": "assets/vfx/skills/scare/draft/propulsion/dash-smear-strip.png; assets/vfx/skills/scare/draft/propulsion/smear-static.json; assets/vfx/skills/scare/source/propulsion/dash-smear-generated.png; assets/vfx/skills/scare/layers/blue-trail-light.png",
+      "license": "existing-project-asset and builtin-imagegen-output where declared by source",
+      "changes": "Fixed seven-blue to five-target palette remapping only; geometry/alpha unchanged",
+      "sheet": "dash-smear-green",
+      "file": "source/speed-package/candidate-dash-smear.png",
+      "sha256": "f26b6ace06e502a95cdd4496ebbd142c5910115a7fbe1f673bb95bfbafe00c3a",
+      "descriptor": "source/speed-package/descriptor-dash-smear.json",
+      "originalChain": [
+        {
+          "file": "source/speed-package/candidate-dash-smear.png",
+          "sha256": "f26b6ace06e502a95cdd4496ebbd142c5910115a7fbe1f673bb95bfbafe00c3a",
+          "role": "exact-animation-candidate",
+          "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/dash-smear.png"
+        },
+        {
+          "file": "source/speed-package/descriptor-dash-smear.json",
+          "sha256": "1108f3c54f00f1d8252aad3e5c041011ac91503d51413b2bb8c3b2822081bc79",
+          "role": "original-animation-descriptor",
+          "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/dash-smear.json"
+        },
+        {
+          "file": "source/speed-package/origin-dash-smear-strip.png",
+          "sha256": "aeac01c6c50b2c840c5e2570601e5351f1d1025d088927c3e6c3b891653ba4eb",
+          "role": "original-source-chain",
+          "originalRepositoryFile": "assets/vfx/skills/scare/draft/propulsion/dash-smear-strip.png"
+        },
+        {
+          "file": "source/speed-package/origin-smear-static.json",
+          "sha256": "e0b94daf7bc524f30a8b9e9eed12e97724e801cca7493b6a232254bcd91f14dc",
+          "role": "original-source-chain",
+          "originalRepositoryFile": "assets/vfx/skills/scare/draft/propulsion/smear-static.json"
+        },
+        {
+          "file": "source/speed-package/origin-dash-smear-generated.png",
+          "sha256": "03aa9d5dad991a76c9417f4b3b662061ace0b9e0dc08e193f23261205ae5c7e1",
+          "role": "original-source-chain",
+          "originalRepositoryFile": "assets/vfx/skills/scare/source/propulsion/dash-smear-generated.png"
+        },
+        {
+          "file": "source/speed-package/origin-blue-trail-light.png",
+          "sha256": "3b4cf18ea9b4de0f40af210e64060429d55f0ec7a11c848270391518e5f0276b",
+          "role": "original-source-chain",
+          "originalRepositoryFile": "assets/vfx/skills/scare/layers/blue-trail-light.png"
+        },
+        {
+          "file": "source/speed-package/mapping-source-blue-energy.png",
+          "sha256": "33c920638860b1f2facddccd28e37d473c4d5f122a9d1bc34aef677b383920eb",
+          "role": "mapping-source-palette",
+          "originalRepositoryFile": "assets/vfx/skills/scare/palettes/blue-energy.png"
+        },
+        {
+          "file": "source/speed-package/mapping-target-phantom-green.png",
+          "sha256": "3bcdc7ab61b560fe4aa5fda260cc694173b2d2e56375bf5d7c7fe7e96f43a0e3",
+          "role": "mapping-target-palette",
+          "originalRepositoryFile": "assets/vfx/skills/slaughter/palettes/phantom-green.png"
+        }
+      ]
+    },
+    {
+      "files": [
+        "directional-speed-lines-green.png"
+      ],
+      "classification": "modified",
+      "origin": "assets/vfx/skills/scare/draft/propulsion/directional-speed-lines.png; assets/vfx/skills/scare/draft/propulsion/directional-speed-lines-derivation.json; assets/vfx/skills/slaughter/draft/speed-lines-purple.png; assets/vfx/skills/slaughter/draft/support-static-assets.json; assets/vfx/skills/slaughter/palettes/phantom-purple.png",
+      "license": "existing-project-asset and builtin-imagegen-output where declared by source",
+      "changes": "Fixed seven-blue to five-target palette remapping only; geometry/alpha unchanged",
+      "sheet": "directional-speed-lines-green",
+      "file": "source/speed-package/candidate-directional-speed-lines.png",
+      "sha256": "597d8fb8f14c0fa0dff7866e55a7ef909cb738cbf089d6d884a3d00fb187cc84",
+      "descriptor": "source/speed-package/descriptor-directional-speed-lines.json",
+      "originalChain": [
+        {
+          "file": "source/speed-package/candidate-directional-speed-lines.png",
+          "sha256": "597d8fb8f14c0fa0dff7866e55a7ef909cb738cbf089d6d884a3d00fb187cc84",
+          "role": "exact-animation-candidate",
+          "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/directional-speed-lines.png"
+        },
+        {
+          "file": "source/speed-package/descriptor-directional-speed-lines.json",
+          "sha256": "a5eb6f4e207b18f9f44c5df5dbee79bada8f731be74caa3da73806a7aebca252",
+          "role": "original-animation-descriptor",
+          "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/directional-speed-lines.json"
+        },
+        {
+          "file": "source/speed-package/origin-directional-speed-lines.png",
+          "sha256": "77f3f96b9258a05ec5af6d861aeaeacaa0ef1804b8fe1f540206b3c55673ac1f",
+          "role": "original-source-chain",
+          "originalRepositoryFile": "assets/vfx/skills/scare/draft/propulsion/directional-speed-lines.png"
+        },
+        {
+          "file": "source/speed-package/origin-directional-speed-lines-derivation.json",
+          "sha256": "bb69f4ffafa7877beefff0b752cd82145bc6e6b48727898610138b5c5df4aba7",
+          "role": "original-source-chain",
+          "originalRepositoryFile": "assets/vfx/skills/scare/draft/propulsion/directional-speed-lines-derivation.json"
+        },
+        {
+          "file": "source/speed-package/origin-speed-lines-purple.png",
+          "sha256": "629b1b7fbdf03e906b58c5b39437012fe4d912a2b74fd53da7ebd305cc016fac",
+          "role": "original-source-chain",
+          "originalRepositoryFile": "assets/vfx/skills/slaughter/draft/speed-lines-purple.png"
+        },
+        {
+          "file": "source/speed-package/origin-support-static-assets.json",
+          "sha256": "c99b7ba4f16ab4d5a8d6e3113381341a961df1d7e87bf1af5a1e063948861e56",
+          "role": "original-source-chain",
+          "originalRepositoryFile": "assets/vfx/skills/slaughter/draft/support-static-assets.json"
+        },
+        {
+          "file": "source/speed-package/origin-phantom-purple.png",
+          "sha256": "a6179fa2db29b9421076cb9574a6ef6837fa30c9a56a08ff2079f95914cfab76",
+          "role": "original-source-chain",
+          "originalRepositoryFile": "assets/vfx/skills/slaughter/palettes/phantom-purple.png"
+        },
+        {
+          "file": "source/speed-package/mapping-source-blue-energy.png",
+          "sha256": "33c920638860b1f2facddccd28e37d473c4d5f122a9d1bc34aef677b383920eb",
+          "role": "mapping-source-palette",
+          "originalRepositoryFile": "assets/vfx/skills/scare/palettes/blue-energy.png"
+        },
+        {
+          "file": "source/speed-package/mapping-target-phantom-green.png",
+          "sha256": "3bcdc7ab61b560fe4aa5fda260cc694173b2d2e56375bf5d7c7fe7e96f43a0e3",
+          "role": "mapping-target-palette",
+          "originalRepositoryFile": "assets/vfx/skills/slaughter/palettes/phantom-green.png"
+        }
+      ]
+    },
+    {
+      "files": [
+        "ground-skid-sparks.png"
+      ],
+      "classification": "direct",
+      "origin": "assets/vfx/skills/scare/layers/ground-skid-sparks.png; assets/vfx/skills/scare/source/ground-skid-generated.png; assets/vfx/skills/scare/source/friction-sparks-reference.png",
+      "license": "existing-project-asset and builtin-imagegen-output where declared by source",
+      "changes": "Exact current candidate byte copy; upstream creation/modification remains in the archived source descriptor; this copy does not claim artwork approval",
+      "sheet": "ground-skid-sparks",
+      "file": "source/speed-package/candidate-ground-skid-sparks.png",
+      "sha256": "461fc0409298b65d37baba3d3bea64973061b4ef0f85b9588237a882a459d8f4",
+      "descriptor": "source/speed-package/descriptor-ground-skid-sparks.json",
+      "originalChain": [
+        {
+          "file": "source/speed-package/candidate-ground-skid-sparks.png",
+          "sha256": "461fc0409298b65d37baba3d3bea64973061b4ef0f85b9588237a882a459d8f4",
+          "role": "exact-animation-candidate",
+          "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/ground-skid-sparks.png"
+        },
+        {
+          "file": "source/speed-package/descriptor-ground-skid-sparks.json",
+          "sha256": "c2b462277903e6b4ad1577649dd9595a60295df357da32ca3d0f50d97113c21a",
+          "role": "original-animation-descriptor",
+          "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/ground-skid-sparks.json"
+        },
+        {
+          "file": "source/speed-package/origin-ground-skid-sparks.png",
+          "sha256": "4428d828d2d78ba01771e12b1938f0c248d82b3df80671e85a2f23dd214261b5",
+          "role": "original-source-chain",
+          "originalRepositoryFile": "assets/vfx/skills/scare/layers/ground-skid-sparks.png"
+        },
+        {
+          "file": "source/speed-package/origin-ground-skid-generated.png",
+          "sha256": "644b146033d1d76224cce1fae1de01fd927d2b8742e09ecfe63a4606190664c1",
+          "role": "original-source-chain",
+          "originalRepositoryFile": "assets/vfx/skills/scare/source/ground-skid-generated.png"
+        },
+        {
+          "file": "source/speed-package/origin-friction-sparks-reference.png",
+          "sha256": "17f97aff1c5e32dd70c0e6cdb32c949f596e6749e2b1add5fb279a936582931c",
+          "role": "original-source-chain",
+          "originalRepositoryFile": "assets/vfx/skills/scare/source/friction-sparks-reference.png"
+        },
+        {
+          "file": "source/speed-package/palette-room-metal.png",
+          "sha256": "f657f883460ed26d68758d396c052f1cf8c3955200934779876cc757191bf45b",
+          "role": "original-palette",
+          "originalRepositoryFile": "assets/vfx/skills/scare/palettes/room-metal.png"
+        },
+        {
+          "file": "source/speed-package/palette-friction-sparks.png",
+          "sha256": "f62cc636f904507145087d0947be55823d64a07361953335b45c526c785ad106",
+          "role": "original-palette",
+          "originalRepositoryFile": "assets/vfx/skills/scare/palettes/friction-sparks.png"
+        }
+      ],
+      "upstreamClassification": "modified"
+    },
+    {
+      "files": [
+        "ground-dust.png"
+      ],
+      "classification": "direct",
+      "origin": "assets/vfx/skills/scare/source/speed/ground-dust-generated.png; assets/vfx/skills/scare/source/speed/ground-dust-reference.png; assets/vfx/skills/slaughter/draft/ground-dust.png",
+      "license": "existing-project-asset and builtin-imagegen-output where declared by source",
+      "changes": "Exact current candidate byte copy; upstream creation/modification remains in the archived source descriptor; this copy does not claim artwork approval",
+      "sheet": "ground-dust",
+      "file": "source/speed-package/candidate-ground-dust.png",
+      "sha256": "fc9ee7343f814700ee177109a6da3ca2180d7e6ee251df2b9547d613c37c6a49",
+      "descriptor": "source/speed-package/descriptor-ground-interaction.json",
+      "originalChain": [
+        {
+          "file": "source/speed-package/candidate-ground-dust.png",
+          "sha256": "fc9ee7343f814700ee177109a6da3ca2180d7e6ee251df2b9547d613c37c6a49",
+          "role": "exact-animation-candidate",
+          "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/ground-dust.png"
+        },
+        {
+          "file": "source/speed-package/descriptor-ground-interaction.json",
+          "sha256": "d784f9ea69c5ce0882ae6bbc9a5d03b67d3f66aa0393322870659c111c25ac78",
+          "role": "original-animation-descriptor",
+          "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/ground-interaction.json"
+        },
+        {
+          "file": "source/speed-package/origin-ground-dust-generated.png",
+          "sha256": "8776a50ff991c210d9cfffc35c2849795ed415fb1a25a34726d6f1b06f8d7e37",
+          "role": "original-source-chain",
+          "originalRepositoryFile": "assets/vfx/skills/scare/source/speed/ground-dust-generated.png"
+        },
+        {
+          "file": "source/speed-package/origin-ground-dust-reference.png",
+          "sha256": "114f95b66331af2a9af02450d1e20dd5d0c34c598d9673e633f52294f8feaf55",
+          "role": "original-source-chain",
+          "originalRepositoryFile": "assets/vfx/skills/scare/source/speed/ground-dust-reference.png"
+        },
+        {
+          "file": "source/speed-package/origin-ground-dust.png",
+          "sha256": "114f95b66331af2a9af02450d1e20dd5d0c34c598d9673e633f52294f8feaf55",
+          "role": "original-source-chain",
+          "originalRepositoryFile": "assets/vfx/skills/slaughter/draft/ground-dust.png"
+        }
+      ],
+      "upstreamClassification": "new"
+    },
+    {
+      "files": [
+        "ground-rain.png"
+      ],
+      "classification": "direct",
+      "origin": "assets/vfx/skills/scare/source/speed/ground-rain-generated.png; assets/vfx/skills/scare/source/speed/ground-rain-reference.png; assets/vfx/skills/slaughter/draft/ground-rain.png",
+      "license": "existing-project-asset and builtin-imagegen-output where declared by source",
+      "changes": "Exact current candidate byte copy; upstream creation/modification remains in the archived source descriptor; this copy does not claim artwork approval",
+      "sheet": "ground-rain",
+      "file": "source/speed-package/candidate-ground-rain.png",
+      "sha256": "1c4717c687ce28b2b9808a59bf459f583ba8290c58c5288596074f77bfcf76ea",
+      "descriptor": "source/speed-package/descriptor-ground-interaction.json",
+      "originalChain": [
+        {
+          "file": "source/speed-package/candidate-ground-rain.png",
+          "sha256": "1c4717c687ce28b2b9808a59bf459f583ba8290c58c5288596074f77bfcf76ea",
+          "role": "exact-animation-candidate",
+          "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/ground-rain.png"
+        },
+        {
+          "file": "source/speed-package/descriptor-ground-interaction.json",
+          "sha256": "d784f9ea69c5ce0882ae6bbc9a5d03b67d3f66aa0393322870659c111c25ac78",
+          "role": "original-animation-descriptor",
+          "originalRepositoryFile": "assets/vfx/skills/scare/draft/speed-v2/ground-interaction.json"
+        },
+        {
+          "file": "source/speed-package/origin-ground-rain-generated.png",
+          "sha256": "1cd202dfa622d6df9ee5c3c9562a5d5ef138becac855b6793af0a19842e2ea30",
+          "role": "original-source-chain",
+          "originalRepositoryFile": "assets/vfx/skills/scare/source/speed/ground-rain-generated.png"
+        },
+        {
+          "file": "source/speed-package/origin-ground-rain-reference.png",
+          "sha256": "8b33a89502694fa51893623fd1d7cf0e27760c9e9a0da99767af0eda3a3ab32f",
+          "role": "original-source-chain",
+          "originalRepositoryFile": "assets/vfx/skills/scare/source/speed/ground-rain-reference.png"
+        },
+        {
+          "file": "source/speed-package/origin-ground-rain.png",
+          "sha256": "8b33a89502694fa51893623fd1d7cf0e27760c9e9a0da99767af0eda3a3ab32f",
+          "role": "original-source-chain",
+          "originalRepositoryFile": "assets/vfx/skills/slaughter/draft/ground-rain.png"
+        }
+      ],
+      "upstreamClassification": "new"
+    }
+  ],
+  "particleEmitters": 0,
+  "approvals": [
+    {
+      "date": "2026-10-03",
+      "scope": "用户仅确认不改原机体、由特效承担速度的方向，并授权按修正要求直接制作动画；不包含新动画动态通过、接入或实机预览授权。",
+      "status": "direction-approved",
+      "productionScope": "revision and animation production only",
+      "animationVisualApproved": false,
+      "runtimeIntegrationAuthorized": false
+    },
+    {
+      "date": "2026-10-03",
+      "status": "preview-only",
+      "scope": {
+        "date": "2026-10-03",
+        "type": "preview-only",
+        "branch": "core-owned feature branch only",
+        "purpose": "temporary integration and recording only",
+        "canvas": {
+          "width": 1920,
+          "height": 1080,
+          "zoom": 0.48
+        },
+        "playbackSpeeds": [
+          1,
+          0.25
+        ],
+        "mergeToMain": false,
+        "formalIntegrationAuthorized": false,
+        "dynamicVisualApproved": false
+      },
+      "evidence": "2026-10-03 human user explicitly allowed temporary integration and recording",
+      "authorizedForCoreIntegration": false,
+      "dynamicVisualApproved": false
+    }
+  ],
+  "review": {
+    "dynamicVisualApproved": false,
+    "runtimePreviewAuthorized": true,
+    "wholeSkillUserApproved": false,
+    "formalCamera": {
+      "width": 1920,
+      "height": 1080,
+      "zoom": 0.48
+    },
+    "normalAndQuarterSpeedRuntimeCapturePending": true,
+    "runtimePreviewScope": {
+      "date": "2026-10-03",
+      "type": "preview-only",
+      "branch": "core-owned feature branch only",
+      "purpose": "temporary integration and recording only",
+      "canvas": {
+        "width": 1920,
+        "height": 1080,
+        "zoom": 0.48
+      },
+      "playbackSpeeds": [
+        1,
+        0.25
+      ],
+      "mergeToMain": false,
+      "formalIntegrationAuthorized": false,
+      "dynamicVisualApproved": false
+    }
+  },
+  "integrationContract": {
+    "clock": "actual pausable combat clock; never Phaser wall timers",
+    "scale": {
+      "numerator": 25,
+      "denominator": 12
+    },
+    "stretch": "none",
+    "foregroundMechChanges": false,
+    "backNozzle": "Use supplied same-frame mech source socket plus pivot conversion; bitmap outlet is not actor origin",
+    "brake": "D leg/foot designated source outlet supplied;45deg right/135deg mirrored pre-rendered, maximum native length56.147px. Source coordinates complete, runtime binding/visual review pending",
+    "groundContact": "Actual ground/material contact required; airborne is not contact; dust/rain mutually exclusive",
+    "afterimage": "Nonuniform near-dense/far-sparse emission, original B-frame pixels,300ms independent fade; do not clear latest ghosts at old150ms recovery",
+    "pauseRestart": "Freeze animation/UV/fade with combat; clear every instance on restart/shutdown",
+    "warning": "Scare only: fixed3px native orange-red repeat/end; white flash at actual lock/rush edge without launch delay",
+    "runtimeParticles": 0
+  }
+}

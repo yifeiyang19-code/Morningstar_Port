@@ -1,0 +1,309 @@
+{
+  "schemaVersion": 1,
+  "packageId": "skills.scare",
+  "id": "ground-skid-sparks",
+  "date": "2026-10-03",
+  "status": "implemented-awaiting-review",
+  "reviewState": "pending",
+  "authorizedForCoreIntegration": false,
+  "directionApproved": true,
+  "animationVisualApprovalPending": true,
+  "socketsPending": true,
+  "file": "draft/speed-v2/ground-skid-sparks.png",
+  "frameWidth": 288,
+  "frameHeight": 96,
+  "columns": 4,
+  "rows": 2,
+  "frameCount": 8,
+  "margin": 0,
+  "spacing": 0,
+  "pivot": {
+    "x": 264,
+    "y": 72
+  },
+  "scale": {
+    "numerator": 25,
+    "denominator": 12
+  },
+  "mirrorX": true,
+  "stretch": "none",
+  "alphaMode": "blended",
+  "alphaLevels": [
+    0,
+    64,
+    128,
+    192,
+    255
+  ],
+  "blendMode": "normal",
+  "layerRole": "body",
+  "palette": [
+    "palettes/room-metal.png",
+    "palettes/friction-sparks.png"
+  ],
+  "paletteSources": [
+    {
+      "file": "palettes/room-metal.png",
+      "sha256": "f657f883460ed26d68758d396c052f1cf8c3955200934779876cc757191bf45b",
+      "classification": "direct"
+    },
+    {
+      "file": "palettes/friction-sparks.png",
+      "sha256": "f62cc636f904507145087d0947be55823d64a07361953335b45c526c785ad106",
+      "classification": "direct"
+    }
+  ],
+  "frameData": [
+    {
+      "frame": 0,
+      "bounds": {
+        "x": 5,
+        "y": 55,
+        "width": 276,
+        "height": 23
+      },
+      "sockets": {
+        "contact": {
+          "x": 264,
+          "y": 72
+        }
+      },
+      "contacts": [
+        {
+          "x": 264,
+          "y": 72
+        }
+      ]
+    },
+    {
+      "frame": 1,
+      "bounds": {
+        "x": 4,
+        "y": 54,
+        "width": 277,
+        "height": 24
+      },
+      "sockets": {
+        "contact": {
+          "x": 264,
+          "y": 72
+        }
+      },
+      "contacts": [
+        {
+          "x": 264,
+          "y": 72
+        }
+      ]
+    },
+    {
+      "frame": 2,
+      "bounds": {
+        "x": 3,
+        "y": 53,
+        "width": 278,
+        "height": 25
+      },
+      "sockets": {
+        "contact": {
+          "x": 264,
+          "y": 72
+        }
+      },
+      "contacts": [
+        {
+          "x": 264,
+          "y": 72
+        }
+      ]
+    },
+    {
+      "frame": 3,
+      "bounds": {
+        "x": 2,
+        "y": 53,
+        "width": 279,
+        "height": 25
+      },
+      "sockets": {
+        "contact": {
+          "x": 264,
+          "y": 72
+        }
+      },
+      "contacts": [
+        {
+          "x": 264,
+          "y": 72
+        }
+      ]
+    },
+    {
+      "frame": 4,
+      "bounds": {
+        "x": 1,
+        "y": 53,
+        "width": 280,
+        "height": 25
+      },
+      "sockets": {
+        "contact": {
+          "x": 264,
+          "y": 72
+        }
+      },
+      "contacts": [
+        {
+          "x": 264,
+          "y": 72
+        }
+      ]
+    },
+    {
+      "frame": 5,
+      "bounds": {
+        "x": 2,
+        "y": 53,
+        "width": 279,
+        "height": 25
+      },
+      "sockets": {
+        "contact": {
+          "x": 264,
+          "y": 72
+        }
+      },
+      "contacts": [
+        {
+          "x": 264,
+          "y": 72
+        }
+      ]
+    },
+    {
+      "frame": 6,
+      "bounds": {
+        "x": 0,
+        "y": 54,
+        "width": 281,
+        "height": 24
+      },
+      "sockets": {
+        "contact": {
+          "x": 264,
+          "y": 72
+        }
+      },
+      "contacts": [
+        {
+          "x": 264,
+          "y": 72
+        }
+      ]
+    },
+    {
+      "frame": 7,
+      "bounds": {
+        "x": 17,
+        "y": 61,
+        "width": 263,
+        "height": 17
+      },
+      "sockets": {
+        "contact": {
+          "x": 264,
+          "y": 72
+        }
+      },
+      "contacts": [
+        {
+          "x": 264,
+          "y": 72
+        }
+      ]
+    }
+  ],
+  "animations": [
+    {
+      "id": "ground-skid-sparks-burst",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "loop": false,
+      "holdLast": false
+    }
+  ],
+  "source": {
+    "file": "layers/ground-skid-sparks.png",
+    "sha256": "4428d828d2d78ba01771e12b1938f0c248d82b3df80671e85a2f23dd214261b5",
+    "classification": "modified"
+  },
+  "derivation": {
+    "sourceWarmSparkComponents": 24,
+    "contactAnchorFixed": true,
+    "metalScuffOpacityCurve": [
+      0.3,
+      0.65,
+      0.9,
+      1,
+      0.85,
+      0.6,
+      0.35,
+      0.15
+    ],
+    "warmSparkOpacityCurve": [
+      0.45,
+      0.75,
+      1,
+      0.95,
+      0.75,
+      0.5,
+      0.25,
+      0
+    ],
+    "method": "Existing warm spark connected components copied along separate short backward/upward/downward trajectories; original metal scuff pulses/fades. No drawn particle geometry, whole-frame shift or scaling."
+  },
+  "direction": "canonical right-facing; mirror bitmap and registration for left-facing",
+  "runtimeIntegrationProduced": false,
+  "gameCodeModified": false,
+  "formalManifestProduced": false,
+  "frameRgbaSha256": [
+    "ce164a52ddb91e11a96e7ee18e373b336d62466917eae4576ed38dad3f862311",
+    "e15b61aa6607cbf2a271056fb71639dbda6e38485a7959b51aa0f7e863a8af5f",
+    "acb840e52b7a979e26c7337d41c8f310238b9ccd46c95fee7c9acdbc73d565a0",
+    "26724508aa50a13cd14a579ea1c38ad61a4e334659400af25e231cc8b2d09b8d",
+    "953d8dd248858fd89b95c167aee8c0ec3284221a364f087f2a09f11e735e949e",
+    "e213a20930ec95728276654b45fdf2770affa7a17ab203b65999fd5436682886",
+    "3f4d1b9b70ce7a07a760d14840b1d4724a38898c9a23f48d38984636887f7024",
+    "fe7a36a9c428912f01a9b0a163634169b2952449452abcd4dd419bef835f12e1"
+  ],
+  "checks": {
+    "allFramesUnique": true,
+    "palettePixelsOutside": 0,
+    "alphaOutsidePolicy": [],
+    "noAxisStretch": true,
+    "noWholeFrameTranslation": true,
+    "nativeSheetMaximum2048": true,
+    "allFrameBoundsAndSockets": true
+  },
+  "trigger": "Actual foot-ground braking contact only; no hover or airborne phase may trigger this effect",
+  "lifecycle": "Single400ms visual burst; real stop does not delay player/Boss rules.",
+  "pngSha256": "461fc0409298b65d37baba3d3bea64973061b4ef0f85b9588237a882a459d8f4"
+}

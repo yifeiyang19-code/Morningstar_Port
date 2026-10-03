@@ -4,6 +4,8 @@ from PIL import Image, ImageDraw, ImageFont
 import numpy as np, json, hashlib, shutil
 S=Path(__file__).resolve().parents[1]
 P=S.parent/'slaughter'
+if (S/'draft/speed-hover-preview.json').exists() and json.loads((S/'draft/speed-hover-preview.json').read_text(encoding='utf-8')).get('directionApproval'):
+ raise SystemExit('Approved direction reference is locked; revised animation uses separate outputs.')
 PROJECT=S.parents[3]
 MECH=Path('C:/Users/yifei/.codex/worktrees/boss-vfx-mech/Morningstar_Port/assets/vfx/mech/blue/rail-tether')
 BLUE=np.array(Image.open(S/'palettes/blue-energy.png').convert('RGB')).reshape(-1,3)

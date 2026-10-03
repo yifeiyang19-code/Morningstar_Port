@@ -551,8 +551,29 @@
     }
   ],
   "missing": [
-    "User static composite visual approval",
-    "Final nozzle sockets/alignment from mech agent",
-    "Animations and formal authorized package/core integration"
-  ]
+    "Apply required nozzle/braking/spacing/contrast/downwash/warning revisions",
+    "Final nozzle sockets/alignment from mech data",
+    "Animations and formal real-game video plus quarter-speed; runtime approval pending"
+  ],
+  "directionApproval": {
+    "date": "2026-10-03",
+    "scope": "Existing hover frame unchanged; VFX can carry speed. Apply required revisions then make animation directly, no additional static review. This is not approval of current uncorrected material geometry or runtime.",
+    "status": "user-approved",
+    "authorizedForAnimationProduction": true
+  },
+  "requiredRevisions": [
+    "Thruster long flame uses mech-supplied nozzle position/direction, never shoulder/head origin",
+    "Reverse brake flame from leg/foot nozzle, short and small, front-down direction, length<=mech width, not projectile-like",
+    "Afterimage spacing dense near actor, sparser/fainter farther behind",
+    "Blue/green afterimage contrast matches purple clarity; check darkest and brightest backgrounds",
+    "Add contact-aware downwash dust and rainwater along dash; retain braking skid/sparks",
+    "Scare lock line orange-red thin raster with white flash at lock completion",
+    "Scare2600 world/s, max1800 world, duration<0.7s; afterimage lifetime about300ms; deliver real1920x1080/0.48 runtime video and quarter-speed"
+  ],
+  "requiredScareMotion": {
+    "speedWorldPerSecond": 2600,
+    "maxDistanceWorld": 1800,
+    "maxDurationMs": 692.3076923076923,
+    "afterimageLifetimeMs": 300
+  }
 }
