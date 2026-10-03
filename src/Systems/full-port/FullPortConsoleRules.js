@@ -150,7 +150,7 @@ export default class FullPortConsoleRules {
    online:this.online,offline:!this.online,offlineRemainingMs:Math.max(0,this.blockedUntil-worldNow(this.s)),
    worldScale:this.s.clocks?.worldScale??1,worldMs:worldNow(this.s),uiMs:uiNow(this.s),
    phase:String(this.s.encounter?.energy?.phase??'normal').toUpperCase(),rage:this.rage,previewData:false,
-   selectedRegion:this.selectedRegion,pending:this.pending?{...this.pending}:null,
+   selectedRegion:this.selectedRegion,pending:this.pending?{...this.pending}:null,terrainRevision:this.s.terrainRevision||0,
    keys:CONSOLE_KEYS.map(row=>({...row,...functionStates[row.key]})),functionStates};
  }
  destroy(){

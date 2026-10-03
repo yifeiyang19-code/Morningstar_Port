@@ -11,6 +11,7 @@ export function cutBridge(scene,target,left,right){
  for(const r of [...a.data.platforms]){
   if(!r.breakable||(r.fractureRoot??r.id)!==target.rootId||!a.bindings.has(r.id))continue;
   const lo=Math.max(r.x,left),hi=Math.min(r.x+r.w,right);if(hi<=lo)continue;
+  scene.bridgeRepair?.recordCut(target.rootId);
   const deck=a.data.art.find(o=>o.id===r.id);
   const truss=a.data.art.find(o=>o.kind==='trussRun'&&o.x===r.x&&o.y===r.y+86);
   const row=a.rectBindings?.get(r.id)??a.platformRects.find(v=>v[0]===r.x&&v[1]===r.y&&v[2]===r.w&&v[3]===r.h);
@@ -30,6 +31,9 @@ export function cutBridge(scene,target,left,right){
    if(truss)a.data.art.push({...truss,id:`${id}-truss`,x,w:part.w});
   }
  }
- if(removed){a.sync();scene.art?.invalidate();}
+ if(removed){a.sync();scene.art?.invalidate();
+  scene.terrainRevision=(scene.terrainRevision||0)+1;
+  scene.events?.emit?.('terrain-changed',{source:'core',worldMs:scene.encounter?.clock??0,version:scene.terrainRevision,region:'bridge',reason:'cut',rootId:target.rootId,bounds:[left,target.rect[1],right-left,target.rect[3]+300]});
+ }
  return removed;
 }

@@ -114,3 +114,26 @@ node tools/acceptance_boss.cjs
 验收入口：`node tools/check_full_port_rush.mjs` 与 `node tools/acceptance_rush.cjs`。阶段状态为已实现待用户体验；推荐数值不视为平衡已通过。
 
 27条专项断言PASS；实机9步PASS、0浏览器错误，证据在本地 `artifacts/acceptance/rush-v2/2026-10-03T19-50-43-889Z/`。真实D建立速度预判，F中断整套，M冻结预警/冲刺/残影，R清理；观测实体与精灵均为2600/s、首段1800距离、125×2共用250、350/250/900ms时间轴和现有西边界撞墙后继续下一段。实测发现的半宽舍入误取消已修：停止点留1世界单位间隙，并增加小数体宽回归。此前FAIL日志/截图保留在19-47-26-637Z目录；初始定位和指定起招是隔离夹具，不算通行或自由战斗验收。
+
+## 2026-10-03 常驻修复小队
+
+`scene.repairSquad`统一世界钟施工和事件；船舱终端一次E激活，与总控台无关，完成后仍待命。船舱优先；正在修的桥段不被新船舱任务抢占；桥缺口按到玩家的最近边界排序，一次只修一段。默认船舱15/桥20世界秒在`REPAIR_TUNING`，清单`seconds`可覆盖。Boss攻击真正到达施工区域时重新计时；狂暴禁通路期间及新增结构尚被角色占据时暂停且不补账。桥梁恢复只取真实原结构与已毁区间，连续切出的同一缺口扩大当前工单，仍按一整段计时；再次被切自动重排，原生缺口不补。
+
+数据模块为`src/Systems/full-port/regions/dock.repair.js`、`bridge.repair.js`，每段`{id,rect:[x,y,w,h],order,seconds,native}`，正式模块`export default [...]`。用户确认清单尚未交付，授权当前旧26船舱/8可毁桥根转为临时兼容数据；两模块显式`temporary=true`并使用现有数据生成，实机状态也标临时。正式模块交付后替换默认导出，省略temporary即正式；不把旧范围视为新批准范围。船舱id对应map-dock的既有repair.targets，恢复尺寸仍由目标initial/repaired数据决定；桥rect限定可恢复原桥区间，native=true一律跳过。默认临时施工区域包含结构上方120世界单位（推荐假设），碰撞几何不因此扩大；正式rect由地图agent指定。
+
+核心接口：`activate(source)`幂等常驻、`snapshot()`返回当前段/进度/待修队列/地形版本、`registerProvider(region,{jobs,apply,occupied})`让地图侧提供实际恢复、`bossHit({source:'boss',castId,attackId,geometry})`接真实攻击几何。几何支持rect/circle/line/polygon、锚链circle.halfPlane以及爆炸occlusion；仅通知施工，绝不借用破坏方法给其它技能增加地形伤害。全招通知回归覆盖未击中玩家仍能命中工地、预警/无伤尾段/反弹不打断、地形遮挡和零世界增量。
+
+| 事件 | 字段与时机 |
+|---|---|
+| `repair-activate` | `{activationSource}`，首次船舱终端激活一次 |
+| `repair-segment-start` | `{region,segmentId,durationMs,bounds}`，真实开始一段 |
+| `repair-segment-done` | 同start，恢复碰撞/导航/美术成功后一次 |
+| `repair-interrupted` | 同start＋`{reason:'boss-hit',attackSource,castId,attackId}`，实际攻击范围碰到当前施工区、该段进度清零 |
+| `repair-idle` | `{reason:'empty'|'unavailable'}`，仅进入待命/不可执行状态时；永久激活保持 |
+| `terrain-changed` | `{version,region,bounds,reason:'repair'|'cut'}`，完工另含segmentId，切桥另含rootId；只在实际地形变化后通知面板刷新，`consoleRules.snapshot().terrainRevision`提供补漏版本 |
+
+所有事件由`scene.events`发出，修复五类事件共同含`{source:'core',worldMs}`并进入战斗日志。`bounds`为世界坐标[x,y,w,h]。已通过的船舱局部重绘复用并抽出共用函数；桥恢复刷新前后层及总览，不销毁纹理/精灵，并立即同步既有断桥粉碎缓存以保留再次被切的表现。map-east只需监听terrain-changed并使相交的主屏复制块失效，面板与输入仍归map-east。
+
+检查入口：`node tools/check_full_port_repair_squad.mjs`、`node tools/check_full_port_bridge_repair.mjs`、`node tools/check_full_port_repair_terrain.mjs`、`node tools/check_boss_repair_attacks.mjs`；实机入口`node tools/acceptance_repair_squad.cjs`。当前是临时范围规则联调，不是正式清单、全图通行或用户体验通过。
+
+本轮规则41、桥恢复12、分层重绘5、攻击通知19条全部PASS；原断层16、桥切6、控制台33及其余技能回归也PASS。实机8/8 PASS、0浏览器错误，证据留本地`artifacts/acceptance/repair-squad/2026-10-03T20-04-05-548Z/`：真实E一次激活与重复E、M暂停、总控台真实E下世界/真实时间比0.200000、真实Rush打断后重新施工15014.87ms、真实Fracture两次切桥后分别施工20004.34ms/20016.08ms、3工单完成后常驻、原生缺口不补、纹理/碰撞同步及R清理。实机仅筛选一个现有船舱目标和一个桥根，保留原恢复逻辑/15与20秒；定位及自然AI隔离单独标明，不当作正式范围或全图通行。首轮测试AI隔离不足的FAIL证据保留于20-02-21-305Z；只修测试隔离后完整重跑。控制台B–D效果未实现或验收。

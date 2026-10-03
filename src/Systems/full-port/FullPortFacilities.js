@@ -171,6 +171,7 @@ export default class FullPortFacilities {
 
  updateShuttle(dt){const a=this.shuttle;if(!a.active)return;const old=a.x;a.x+=a.direction*240*dt;if(a.x>a.max||a.x<a.min){a.x=Math.max(a.min,Math.min(a.max,a.x));a.direction*=-1;}const p=this.s.player.body;if(p.center.x>=old&&p.center.x<=old+a.w&&Math.abs(p.bottom-a.y)<24){this.s.player.x+=a.x-old;p.updateFromGameObject();}a.sprite.x=a.x;a.values[0]=a.x;this.moveBody(a.body,a.x,a.y,a.w,24);a.body.body.enable=true;}
  damageTerrain(x,y,r=160){
+  this.s.repairSquad?.bossHit({source:'boss',attackId:'missile-terrain-impact',geometry:{type:'rect',rect:[x-r,y-r,2*r,2*r]}});
   for(const b of this.s.crateSprites)if(b.hp>0&&x+r>b.x&&x-r<b.x+b.w&&y+r>b.y&&y-r<b.y+b.h){b.hp=0;b.sprite.setTexture(b.artDamageKey||'port-part-boxDamaged').setAlpha(.5);b.obj.destroy();this.s.arena.solidRects=this.s.arena.solidRects.filter(v=>v!==b.values);if(b.explosive){this.e.impactEffect(b.x+b.w/2,b.y+b.h/2);if(Math.hypot(this.s.boss.x-b.x,this.s.boss.y-b.y)<600)this.e.damageBoss(8,'易爆货箱');if(Math.hypot(this.s.player.x-b.x,this.s.player.y-b.y)<300)this.e.hurt('货箱爆炸');}}
   const a=this.shuttle;if(a.body.body.enable&&Math.hypot(x-a.x-a.w/2,y-a.y)<r+150){a.active=false;a.body.body.enable=false;a.sprite.setAlpha(.3);this.s.arena.platformRects=this.s.arena.platformRects.filter(v=>v!==a.values);}
   this.s.arena.sync();

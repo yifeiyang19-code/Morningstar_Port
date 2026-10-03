@@ -44,6 +44,7 @@ export default class FullPortPrediction {
   // The prediction shot only resolves in its warned ghost footprint. Crossing
   // the projectile's travel line elsewhere must not punish a changed action.
   else if(shot.remaining<=0){
+   if(shot.canHit&&delta>0)this.s.repairSquad?.bossHit({source:'boss',castId:shot.id,attackId:'prediction-impact',geometry:{type:'rect',rect:[shot.target.x-21,shot.target.y-39,42,78]}});
    const hit=p.right>=shot.target.x-21&&p.left<=shot.target.x+21&&p.bottom>=shot.target.y-39&&p.top<=shot.target.y+39;
    this.e.log('prediction-impact',{castId:shot.id,target:{...shot.target},overlap:hit});
    if(hit){

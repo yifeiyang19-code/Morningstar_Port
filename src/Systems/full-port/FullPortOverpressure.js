@@ -37,6 +37,7 @@ export default class FullPortOverpressure {
    if(n.stage==='warning'&&now>=n.fireAt){n.stage='active';this.e.log('overpressure-fired',{castId:cast.id,index:n.index,x:n.x,y:n.y});this.e.sound('destruction_fire_clean');}
    if(n.stage==='active'){this.flow(n);if(now>=n.stopAt+t.range/t.speed*1000+100){this.remove(n);continue;}}
   }
+  if(this.s.clocks?.worldDelta!==0&&cast.repairAt!==now){cast.repairAt=now;for(const n of cast.nozzles)for(const cell of n.cells)if(cell.arrival<=now&&now<n.stopAt+cell.distance/t.speed*1000)this.s.repairSquad?.bossHit({source:'boss',castId:cast.id,attackId:`overpressure-${n.index}`,geometry:{type:'rect',rect:[cell.x,cell.y,cell.w,cell.h]}});}
   while(now>=cast.nextDamage){const damageAt=cast.nextDamage;cast.nextDamage+=t.tick;const p=this.s.player.body,hit=cast.nozzles.some(n=>n.cells.some(c=>c.arrival<=damageAt&&damageAt<n.stopAt+c.distance/t.speed*1000&&overlap([p.x,p.y,p.width,p.height],[c.x,c.y,c.w,c.h])));
    if(hit&&!this.s.playerController?.blinkAbility?.isBlinking)this.e.hurt('管网超压',{amount:20,cap:480,castId:cast.id,dot:true});if(this.cast!==cast)return;
   }

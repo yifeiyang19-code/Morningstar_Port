@@ -1,6 +1,7 @@
 import { grip } from '../vfx/AnchorGeometry.js';
 import { REGIONS } from './FullPortLayout.js';
 import { segmentRectFraction } from './FullPortArsenal.js';
+import { repairBoxSweep } from './RepairAttackGeometry.js';
 
 export const ANCHOR_TUNING=Object.freeze({warning:1600,minWarning:1600,active:180,endpoint:420,recover:850,cooldown:29000,radius:1428,arc:Math.PI,speed:850,lift:420,gravity:900,maxCollidingFlights:12,parryable:false,knockback:520,knockbackMs:250,guardBreakVx:650,guardBreakVy:420,guardBreakLock:400,guardBreakParryLock:600});
 const box=b=>[b.left,b.top,b.right-b.left,b.bottom-b.top];
@@ -67,6 +68,7 @@ export default class FullPortAnchorSweep {
    a.cargoPending=this.s.crateSprites.filter(b=>this.launchable(b,a));
   }
   if(a.stage==='active'){
+   if(this.e.clock-a.firedAt<t.active&&this.s.clocks?.worldDelta!==0&&a.repairAt!==this.e.clock){a.repairAt=this.e.clock;this.s.repairSquad?.bossHit({source:'boss',castId:a.id,attackId:'anchor-direct',geometry:{type:'circle',x:a.x,y:a.y,radius:t.radius,halfPlane:{x:a.x,y:a.y,nx:a.direction*Math.cos(a.aimAngle),ny:Math.sin(a.aimAngle)}}});}
    if(this.e.clock-a.firedAt<t.active&&!a.directHit&&anchorArcHits(a,box(this.s.player.body))&&!this.s.playerController.blinkAbility.isBlinking){a.directHit=true;this.hitPlayer(a);if(this.action!==a)return true;}
    if(a.cargoPending){for(const b of a.cargoPending)this.launch(b,a);a.cargoPending=null;}
    if(this.e.clock-a.firedAt>=t.active){a.stage='endpoint';a.endpointAt=this.e.clock;
@@ -110,6 +112,7 @@ export default class FullPortAnchorSweep {
     for(const r of this.s.arena.allRects){if(r===b.values||airborne.has(r))continue;const hit=anchorSweepFraction(b.values,dx,dy,r);if(hit!==null&&hit<first){first=hit;obstacle=r;}}
     const ph=f.visualOnly?null:anchorSweepFraction(b.values,dx,dy,box(this.s.player.body));if(!f.hit&&!f.harmless&&ph!==null&&ph<first&&!this.s.playerController.blinkAbility.isBlinking){f.hit=true;const dealt=this.e.hurt('锚链飞行货物',{amount:200,cap:400,castId:f.id});if(dealt>0){this.recoil={direction:f.direction,speed:ANCHOR_TUNING.knockback,until:this.e.clock+ANCHOR_TUNING.knockbackMs};this.s.player.body.setVelocityX(f.direction*ANCHOR_TUNING.knockback);this.s.player.body.setVelocityY(-220);}if(!this.flights.includes(f))break;}
     if(ph!==null&&ph<first&&!this.separatePlayer(f,dx*first,dy*first)){first=Math.max(0,ph-.001);f.blocked=true;f.harmless=true;f.vx=0;if(dy>0)f.vy=0;obstacle=null;}
+    if(!f.harmless&&!f.visualOnly)this.s.repairSquad?.bossHit({source:'boss',castId:f.id,attackId:`anchor-cargo-${b.id}`,geometry:repairBoxSweep(b.values,dx*Math.max(0,first-.0001),dy*Math.max(0,first-.0001))});
     this.move(f,b.x+dx*Math.max(0,first-.0001),b.y+dy*Math.max(0,first-.0001));
     if(obstacle){if(dy>0&&b.y+b.h<=obstacle[1]+.1){this.move(f,b.x,obstacle[1]-b.h);this.settle(f);}else{f.vx=0;if(dy<0)f.vy=0;}}
     if(b.y>8192){b.hp=0;b.obj.destroy();this.settle(f);}

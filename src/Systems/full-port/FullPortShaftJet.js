@@ -86,6 +86,7 @@ export default class FullPortShaftJet {
     if(c.stage==='rise'&&now>=c.topAt){c.stage='sustain';this.emit('sustain',{castId:a.id,columnId:c.id,durationMs:t.sustain});}
     if(now>=c.topAt+t.sustain)c.stage=now<c.topAt+t.sustain+t.fade?'fade':'done';
     if(!['rise','sustain'].includes(c.stage))continue;
+    if(c.bottomY>c.frontY&&s.clocks?.worldDelta!==0&&c.repairAt!==now){c.repairAt=now;s.repairSquad?.bossHit({source:'boss',castId:a.id,attackId:c.id,geometry:{type:'rect',rect:[c.x-c.width/2,c.frontY,c.width,c.bottomY-c.frontY]}});}
     for(const l of s.facilities.lifts||[]){
      const b={left:l.x,right:l.x+l.w,top:l.y-369*l.scale,bottom:l.y+22};
      if(!a.lifts.has(l)&&shaftJetHits(c,b)&&s.facilities.pushLiftByJet(l)!==false){

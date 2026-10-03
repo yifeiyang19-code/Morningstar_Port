@@ -48,6 +48,8 @@ scene.consoleRules.close('hit');
 
 以上事件都通过 `scene.events` 发出，统一增加 `{consoleId, source:'core', previewData:false, worldMs, uiMs}`；数字键的 `key` 保持数字。特效/音频根据 `source` 与 `consoleId` 订阅。双时钟倍率的专用事件保持 `world-time-scale`，由 `scene.clocks` 发出。重复打开/关闭不产生第二套事件。
 
+2026-10-03 地形接口：监听`terrain-changed {source:'core',worldMs,version,region,bounds:[x,y,w,h],reason:'repair'|'cut',segmentId?,rootId?}`使与世界脏矩形相交的主屏复制块重新取样；恢复物理、导航、美术成功后才发送repair，实际切割后发送cut。`snapshot().terrainRevision`与事件version同源，可检测未打开面板时漏掉的变化。修复小队独立于控制台，规则与五类事件见[接入协议](Boss-skills-integration.md)。
+
 验收入口：`node tools/check_full_port_console_rules.mjs`。断言覆盖开关及真实时间恢复、世界时间回电、开面板/断电停回电、断电跨越结算、受击关闭接口、控制锁保留、阶段 A 不发动、不扣电、狂暴限制、将来效果注册/忙碌与耗电、取消未完成操作、事件协议和重试/关闭清理。受击是否实际走到核心、正式 E/F 输入及第二镜头由场景联调与 map-east 验收，纯规则断言不代替实机验收。
 
 2026-10-03 自测：规则33 PASS；`node tools/acceptance_console_rules.cjs` 实机9 PASS、0错误，结果在本地 `artifacts/acceptance/console-rules/2026-10-03T19-41-27-958Z/`。使用实际控制台附近的定位夹具与真实 E/Esc/F/D/空格/R；没有用定位代替地图通行。世界/界面时间比实测0.20，正式火力压制弹体造成25实际伤害后当帧关闭，电池与断电按世界钟且无积压，重启监听数61→61。面板图形、七区/第二镜头及整套阶段A验收由map-east完成，本记录不宣称那些内容已通过。
