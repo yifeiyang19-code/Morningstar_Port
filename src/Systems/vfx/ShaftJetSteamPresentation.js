@@ -1,6 +1,6 @@
 import VfxAssetPackage, { animationSample, packageKey, sheetKey } from './VfxAssetPackage.js';
 import { SHAFT_JET_TUNING } from '../full-port/FullPortShaftJet.js';
-import { shaftJetWarningFloors } from './ShaftJetWarningEffects.js';
+import { shaftJetWarningFloors, shaftJetWarningFloorRows, shaftJetWarningOrigin } from './ShaftJetWarningEffects.js';
 
 const ID = 'skill.shaft-jet', BASE = 'assets/vfx/skills/shaft-jet';
 const SCALE = 25 / 12, PERIOD = 384, MAX_COLUMNS = 4, MAX_FLOORS = 6;
@@ -17,7 +17,7 @@ const ALPHA = [0, 32, 64, 96, 128, 160, 192, 224, 240, 255];
 const FADE_FACTORS = [1, .45, .82, .36, .62, .24, .10, 0];
 
 export const SHAFT_JET_STEAM_SPEC = Object.freeze({ scale: SCALE, period: PERIOD, coreSpeed: 1550,
-  outerSpeed: 410, pulseMs: 70, maxColumns: MAX_COLUMNS, maxFloors: MAX_FLOORS, maxObjects: 68,
+  outerSpeed: 410, pulseMs: 70, maxColumns: MAX_COLUMNS, maxFloors: MAX_FLOORS, maxObjects: 44,
   riseMs: SHAFT_JET_TUNING.riseMs, sustainMs: SHAFT_JET_TUNING.sustain, fadeMs: SHAFT_JET_TUNING.fade });
 
 export function shaftSteamGeometry(column) {
@@ -51,14 +51,7 @@ export function shaftSteamField({ source, width = 120, period = PERIOD, height, 
 
 /** Architectural slabs only; dynamic crates/lift floors and wall tops never get eruption grates. */
 export function shaftSteamFloorRows(arena) {
-  if (!arena?.data) return [];
-  const active = new Set(arena.allRects || []), rows = [];
-  for (const r of [...(arena.data.solids || []), ...(arena.data.platforms || [])]) {
-    if (!finite(r.x, r.y, r.w, r.h) || r.w <= r.h || r.partition || r.shaftWall) continue;
-    const row = arena.rectBindings?.get(r.id);
-    if (row && active.has(row)) rows.push(row);
-  }
-  return rows;
+  return arena?.data ? shaftJetWarningFloorRows(arena) : [];
 }
 /** Actual v2 fronts drive the approved continuous steam material. No independent ballistic simulation. */
 export default class ShaftJetSteamPresentation {
@@ -131,7 +124,7 @@ export default class ShaftJetSteamPresentation {
       const points = (this.floorReader(column, this.s) || []).filter(p => finite(p.x, p.y) && p.y >= geometry.topY && p.y <= geometry.bottomY)
         .sort((a, b) => b.y - a.y);
       const floors = []; for (const point of points) if (!floors.some(p => Math.abs(p.y - point.y) < 1)) floors.push({ x: point.x, y: point.y });
-      const rootFloor = floors[0] || null, crossings = floors.slice(1, MAX_FLOORS + 1);
+      const rootFloor = shaftJetWarningOrigin(column, floors), crossings = floors.filter(p => !rootFloor || Math.abs(p.y - rootFloor.y) >= 1).slice(0, MAX_FLOORS);
       const key = Object.freeze({ castId: data.castId, columnId: input.id });
       const record = { key, serial: ++this.serial, castId: data.castId, columnId: input.id, column, geometry,
         stage: column.stage, rootFloor, floors: new Map(crossings.map(p => [p.y, { ...p, triggeredAt: null, triggerCount: 0 }])),
@@ -303,9 +296,7 @@ export default class ShaftJetSteamPresentation {
       for (const floor of record.floors.values()) {
         const crossed = floor.triggerCount > 0;
         if (!crossed) continue;
-        const grateFrame = fadeAge >= 240 ? this.sample('eruption-floor-close', fadeAge - 240)
-          : this.sample('eruption-floor-open', now - floor.triggeredAt);
-        this.stamp(record, desired, FLOOR, 'floor-grate:' + floor.y, floor.x, floor.y, grateFrame, 566, {}, view);
+
         if (crossed) this.stamp(record, desired, FLOOR_VAPOR, 'floor-vapor:' + floor.y, floor.x, floor.y,
           this.sample('eruption-floor-vapor', ageMs), 565, { clip: { top: g.frontY, bottom: g.bottomY }, fadeFrame }, view);
       }

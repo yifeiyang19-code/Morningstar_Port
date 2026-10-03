@@ -106,3 +106,11 @@ fx提交b251037，候选位于其分支assets/vfx/skills/shaft-jet/draft/；交�
 - 实机为明确起点与单技能隔离、3/4数量夹具；未改HP、时钟、技能就绪/冷却、前沿、判定或碰撞。第二次施放等待真实30秒冷却与原收招间隔，不绕过拒绝条件；不代表自然AI或全图平衡验收。
 - 证据：artifacts/vfx/shaft-jet-steam/checks.json、three-column-sustain.png及灰度、三处原生3倍crop、four-column-sustain.png；PNG/日志与before-root-clip旧根部证据只留本地。最终真实录像shaft-jet-steam-real.webm为6.15秒，shaft-jet-steam-quarter.webm为24.59秒，4倍PTS慢放、同像素码流，两份约4.05MB，走LFS。录像五项源码SHA256与最终文件相同。
 - 只完成本轮已批准喷发素材接入；冲击环、电梯底喷、玩家灼烧/减速/禁疗专属表现、独立强漏气、残雾滴水余热和音效仍另验收。AGENTS当前任务行待文档负责方同步为已实现待验收；本轮遵守不改规则文件边界。用户实机通过前不合main/推送，不接其他候选技能。
+## 单起点喷口修正（2026-10-03，用户明确要求）
+
+每根柱子的喷口由特效在shaft-jet-warning的column.x和bottomY所在的起始楼板顶面生成，起手锁定后不跟随玩家/地形交点变化，不对齐地图环境格栅。只保留一个起点井盖；预警和喷发阶段均删除中段楼板井盖，跨层仍保留原侧汽。始点顶面来自当前建筑碰撞数据与事件bottomY，x保持事件值；不存在对应实际地面时不挪到后续平台、不生成悬浮井盖。未改地图格栅、floor实体碰撞、90ms前沿或技能数值。
+
+ShaftJetWarningEffects与ShaftJetSteamPresentation共用shaftJetWarningOrigin；起点在bottomOffset（当前40）+1世界单位以内校准，只按建筑slab/平台顶面，不拿货箱、电梯或装饰作喷口。原穿层金属表/标签保留但本招不创建其对象；运行预算变为11/柱、4柱44。预警到期新增自动清理，漏erupt/end也不留井盖；end/cancel/R/inspection/shutdown沿既有生命周期清理。
+本次相关脚本：预警32项、新蒸汽34项、技能模型41项均通过。正式1920×1080/COMBAT_ZOOM实机8项通过、浏览器错误0；A/D进入安全间隙，M冻结，结束、取消和R重开无残留。三柱/四柱逐柱预警井盖最多1，喷发根口恰好1，中段金属井盖0；蒸汽对象峰值26/34，低于44预算。五项运行源码SHA256在实机期间保持不变，未修改时钟、冷却、HP、碰撞或技能判定。实机使用明确初始位置、单技能隔离与3/4数量夹具，不代表全图战斗验收。
+
+本轮截图与灰度：artifacts/vfx/shaft-jet-single-grate/three-column-warning.png、three-column-sustain.png、对应-gray.png和four-column-sustain.png；检查记录checks.json与根口/楼板/柱中段裁切仅留本地，不提交新媒体。旧录像保持历史。整招仍待用户实机确认，本次只在boss-vfx提交，不合main或推送。规则文件分工保持，建议文档负责方同步：每柱仅在事件起始楼板生成一个特效喷口，沿途只留蒸汽，不对齐地图格栅。

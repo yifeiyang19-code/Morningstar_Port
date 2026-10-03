@@ -1,4 +1,5 @@
 import VfxAssetPackage, { packageKey, sheetKey } from './VfxAssetPackage.js';
+import { SHAFT_JET_TUNING } from '../full-port/FullPortShaftJet.js';
 
 const ID = 'skill.shaft-jet', BASE = 'assets/vfx/skills/shaft-jet';
 const SCALE = 25 / 12, MAX_OBJECTS = 512, MAX_COLUMNS = 4, MAX_FLOORS = 6;
@@ -82,6 +83,25 @@ export function shaftJetWarningFloors(column, rects, limit = MAX_FLOORS) {
   return points;
 }
 
+/** Only live building slabs locate the effect's outlet; map grate artwork is never consulted. */
+export function shaftJetWarningFloorRows(arena) {
+  if (!arena?.data) return arena?.allRects ?? arena?.solidRects ?? [];
+  const active = new Set(arena.allRects || []), rows = [];
+  for (const r of [...(arena.data.solids || []), ...(arena.data.platforms || [])]) {
+    if (!finite(r.x, r.y, r.w, r.h) || r.w <= r.h || r.partition || r.shaftWall) continue;
+    const row = arena.rectBindings?.get(r.id);
+    if (row && active.has(row)) rows.push(row);
+  }
+  return rows;
+}
+
+/** Lock one outlet at the event X and its starting slab top, never a later crossed platform. */
+export function shaftJetWarningOrigin(column, points = []) {
+  if (!column || !finite(column.x, column.bottomY)) return null;
+  const surface = points.find(p => finite(p.x, p.y) && Math.abs(p.x - column.x) <= 1e-6 &&
+    column.bottomY >= p.y && column.bottomY - p.y <= SHAFT_JET_TUNING.bottomOffset + 1);
+  return surface ? { x: column.x, y: surface.y } : null;
+}
 /** Approved pressure-warning textures; this object never controls the real front or damage. */
 export default class ShaftJetWarningEffects {
   static preload(scene) { VfxAssetPackage.preload(scene, ID, BASE); }
@@ -154,10 +174,11 @@ export default class ShaftJetWarningEffects {
     for (const column of data.columns.slice(0, MAX_COLUMNS)) {
       if (!validId(column?.id) || ids.has(column.id) || !finite(column.x, column.width, column.topY, column.bottomY) || column.width <= 0 || column.topY >= column.bottomY) continue;
       ids.add(column.id);
+      const origin = shaftJetWarningOrigin(column, shaftJetWarningFloors(column, shaftJetWarningFloorRows(this.s.arena)));
       const key = Object.freeze({ castId: data.castId, columnId: column.id });
       this.records.set(key, { key, castId: data.castId, columnId: column.id, index: ids.size - 1,
         column: { id: column.id, x: column.x, width: column.width, topY: column.topY, bottomY: column.bottomY },
-        warningAt: Number.isFinite(data.at) ? data.at : now, warningMs: data.warningMs, review, sprites: new Map() });
+        origin, warningAt: Number.isFinite(data.at) ? data.at : now, warningMs: data.warningMs, review, sprites: new Map() });
     }
     this.render(now);
   }
@@ -214,16 +235,18 @@ export default class ShaftJetWarningEffects {
       this.vertical(specs, EDGE, 'edge-' + side, x + (flip ? -inset : inset), front, c.bottomY,
         { flip, alpha: p.flash ? .62 : .46, depth: 602, priority: 0 }, view, heatVariant);
     }
-    // Each actual top face gets a visual grate. Missing terrain produces no floating substitute grate.
-    for (let i = 0; i < floors.length; i++) {
-      const floor = floors[i], passed = front <= floor.y, isBase = i === 0;
-      const shake = passed && !isBase ? [0, 1, 0, -1, 0, 0][Math.floor(p.age / 60) % 6] * SCALE : 0;
-      this.stamp(specs, GRATE, 'grate-' + i, floor.x + shake, floor.y,
-        { frame: isBase ? p.heat : passed ? Math.min(1, p.heat) : 0, depth: 605, priority: 1 }, view);
-      if (isBase) this.stamp(specs, RIPPLE, 'ripple', floor.x, floor.y,
+    // One effect-owned grate at the locked start slab. Crossed levels only emit weak steam.
+    const origin = record.origin;
+    if (origin) {
+      this.stamp(specs, GRATE, 'grate-0', origin.x, origin.y,
+        { frame: p.heat, depth: 605, priority: 1 }, view);
+      this.stamp(specs, RIPPLE, 'ripple', origin.x, origin.y,
         { frame: (Math.floor(p.age / (90 - 30 * p.progress)) + record.index) % 6,
           alpha: .28 + .20 * p.heat / 3, depth: 604, priority: 2 }, view);
-      else if (passed) this.stamp(specs, LEAK, 'leak-' + i, floor.x, floor.y,
+    }
+    for (let i = 0; i < floors.length; i++) {
+      const floor = floors[i];
+      if (front <= floor.y && (!origin || Math.abs(floor.y - origin.y) >= 1)) this.stamp(specs, LEAK, 'leak-' + i, floor.x, floor.y,
         { frame: (Math.floor(p.age / 80) + record.index) % 6, alpha: .55 + .10 * p.heat, depth: 607, priority: 3 }, view);
     }
     // Native arrows ascend at an accelerating speed, with a second sparse lane appearing in discrete alpha levels.
@@ -285,7 +308,7 @@ export default class ShaftJetWarningEffects {
     const now = this.now();
     this.syncClock(now);
     if (this.paused()) return;
-    for (const record of [...this.records.values()]) if (!record.review && (this.s.inspection || this.s.encounter?.result)) this.remove(record);
+    for (const record of [...this.records.values()]) if (now - record.warningAt >= record.warningMs || !record.review && (this.s.inspection || this.s.encounter?.result)) this.remove(record);
     this.render(now);
   }
   remove(record) {

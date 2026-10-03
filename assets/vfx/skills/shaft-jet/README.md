@@ -93,7 +93,7 @@ manifest中的预警部分保持10张表、33帧、13个动画，PNG最大宽864
 |---|---|---:|---|---|
 | eruption-root-grate | 改造：批准根部原像素拆件、8倍像素旋转及已有冷态格栅 | 16 | 336×144 / 168,120 | open0–7共90ms；hold7；close8–15各50ms |
 | eruption-root-vapor-loop | 改造：批准根部与384px柱纹理，保留固定白热口 | 8 | 336×144 / 168,120 | 各80ms、循环640ms |
-| eruption-floor-grate | 改造：批准穿层原生金属拆件与像素角度状态 | 8 | 336×144 / 168,72 | open0–3各20ms；hold3；close4–7各40ms |
+| eruption-floor-grate（本招停用，仅归档） | 改造：批准穿层原生金属拆件与像素角度状态 | 8 | 336×144 / 168,72 | open0–3各20ms；hold3；close4–7各40ms |
 | eruption-floor-vapor-loop | 新做：批准穿层灰雾参考编辑八个相位，统一离线缩图/色板 | 8 | 336×144 / 168,72 | 各80ms、循环640ms |
 | eruption-head-loop | 改造：批准顶雾参考编辑、混回原芯与接缝像素 | 8 | 180×96 / 90,6 | 各70ms、循环560ms |
 | eruption-outer-pulse / core-pulse | 改造：批准连续纹理的原生alpha/轮廓档，坐标不拉伸 | 各8 | 120×384 / 60,192 | 各70ms、整柱同相 |
@@ -104,14 +104,14 @@ manifest中的预警部分保持10张表、33帧、13个动画，PNG最大宽864
 ### 正式动态拼接契约（只负责表现）
 
 - 核心只读`presentationState()`/`shaft-jet-front.frontY`，不用平均riseSpeed积分。录像90ms cubic只是已确认实际节奏的素材比较fixture；当前新左塔几何与每柱实际高度由技能给出，本素材不改它们。
-- 根部pivot对应**真实楼板出口**。实际技能bottomY在楼板下40世界单位，根部不能直接放bottomY；从arena真实楼板交点对齐。柱纹理为连续UV场，视觉在楼板出口处由根口/地板遮接，保持真实判定范围不动。
+- （2026-10-03 用户最新要求）每根柱只在起始楼板生成一个特效喷口。起手从shaft-jet-warning的column.x与bottomY所在实际楼板顶面锁定位置，x不挪到附近格栅；不查地图格栅素材坐标。当前bottomY在真实起始顶面下40世界单位（读取核心bottomOffset），校准顶面仅允许40+1容差且中心x位于该面；没有起始楼板则不移到中段平台或生成悬浮井盖。预警与喷发共用锁定原点；柱身/头的下边界止于真实出口，判定与碰撞保持。
 - 柱身周期384源像素：外汽向上410源px/s，硬核向上1550源px/s（相应世界速度×25/12）；源像素采样为F((worldY-originWorldY)/(25/12)+sourceSpeed×worldClockAgeSeconds)。两层共用世界Y参考，不能每个裁切段重置UV。周期约936.585ms与247.742ms；局部纹理颜色上行，源周期和源alpha边缘首末行连续。原PNG同UV芯/外汽互斥；差速后芯边少量重叠正常，先外汽后硬核，不能宣称动态零重叠。
 - 所有pivot和拼接行数是**源像素**，与世界frontY运算须先乘25/12。上冲头pivot对齐frontY，worldSpriteTop=frontY-6×25/12；前6源像素按实际front裁切。柱场worldBodyStart=worldSpriteTop+60×25/12，head源行60–96重叠；场源行60–80以0/64/128/192/240逐档出现，头源行80–96逐档退出。无需独立连接杆。root上缘24源像素有低alpha过渡，热口源行111–122固定。
 - 脉动按整柱同一70ms相位选8个原生外轮廓/alpha档，芯alpha224/240；不分别缩放轴、不在分块上设置不同相位。纵向不同长度只裁切/连续UV采样，**不缩放纹理线宽**。
 - 根金属在释放时0–7掀起，时长[10,10,10,10,10,10,15,15]ms，持续保持7；400ms衰减按8–15落回。金属不受front裁切，雾汽受真实前沿与暴露区域裁切。
-- 每层以castId+columnId+floorY区分，仅previousFrontY>floorY且currentFrontY<=floorY触发一次格栅open80ms；实际floorY对应pivot168,72。上下侧汽覆盖交界，中央30px白芯通道保持，不能误把背景管道/装饰当楼板。持续用真实hold结束；fade的前240ms保持打开，末160ms播4–7落回。
+- 每层以castId+columnId+floorY区分，仅previousFrontY>floorY且currentFrontY<=floorY触发一次穿层侧汽；不生成穿层井盖，不播放eruption-floor-grate/open/close。侧汽的pivot168,72与真实楼板交点对齐，中央白芯通道保持，按原80ms全柱相位循环和真实400ms衰减播放。旧穿层金属素材和标签保留历史，不改PNG。
 - bodyfade与corefade在真实400ms衰减各50ms选8窄档，头、根部和穿层蒸汽同步衰减；断续减弱不改变伤害或技能阶段。end/cancel、R、退出/shutdown立即释放所有柱/格栅/UV状态，不附加新时钟。
-- 最多4柱，若每柱穿6层，2柱层+头+根雾+根金属+每层2件=17件/柱，满载最多68视觉件（替换fade表不再新增件）；粒子发射器0，蒸汽与火星均为贴图。实际屏幕占用、对象并批和性能由核心接入后检验，不能用预算代替实机验收。批准预警继续画在自己的蒸汽上方，按真实阶段退出。
+- 最多4柱，若每柱穿6层，2柱层+头+根雾+唯一根金属+每层1侧汽=11件/柱，满载最多44视觉件；fade只替换表，不新增件。粒子发射器0；预警到真实warningMs即清，即使漏erupt/end也不留井盖，正常结束/取消/R/shutdown清全部根、侧汽、连续场与UV。批准预警其余素材、原生线宽与倒计时保持。
 
 metadata见`draft/eruption-column-animation.json`、`eruption-root-animation.json`、`eruption-floor-animation.json`与`eruption-animation-preview.json`；bounds全为原生{x,y,width,height}。tools用于制作与核验，不运行时加载。视频高质量VP8导出有格式常规压缩，放大PNG保留原生像素；正常/慢放码流逐帧一致已核验，浏览器实际尺寸与时长核验通过。
 

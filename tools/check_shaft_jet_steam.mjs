@@ -279,17 +279,17 @@ runtime('crossed floors trigger once per column and use actual floor coordinates
   assert(floor);assert.equal(floor.triggerCount,1);const triggeredAt=floor.triggeredAt;
   for(const now of [2850,2880,3000,3200]){f.at(now);assert.equal(floor.triggerCount,1);assert.equal(floor.triggeredAt,triggeredAt);}
   assert([...r.floors.values()].every(v=>v.y!==4000),'Root is not duplicated as crossing floor');
-  assert(f.sprites('eruption-floor-grate').every(s=>[3400,2800].includes(s.y)));
+  assert.equal(f.sprites('eruption-floor-grate').length,0,'Real front crossings do not produce metal');assert(f.sprites('eruption-floor-vapor-loop').every(s=>[3400,2800].includes(s.y)));
 });
-runtime('crossing floor opens80ms,holds3 and closes only in the last160ms of real fade',f=>{
+runtime('crossing vapor keeps80ms authored loop and400ms fade without opening or closing extra metal',f=>{
   f.group(2,'cast-a',{topY:3300});f.active();f.front('column-0',3300);f.front('column-1',3300);f.at(2810);
   const floor=[...f.record('column-0').floors.values()].find(v=>v.y===3400),at=floor.triggeredAt;
-  for(const [elapsed,frame] of [[0,0],[19,0],[20,1],[40,2],[60,3],[80,3]]) {
-    f.at(at+elapsed);assert(f.sprites('eruption-floor-grate').filter(s=>s.y===3400).every(s=>s.frame===frame));
+  for(const [now,frame] of [[2810,0],[2879,0],[2880,1],[2959,1],[2960,2]]) {
+    f.at(now);assert.equal(f.sprites('eruption-floor-grate').length,0);assert.equal(f.sprites('eruption-floor-vapor-loop').length,2);assert(f.sprites('eruption-floor-vapor-loop').every(s=>s.frame===frame));
   }
   f.hold();const next=structuredClone(f.state);for(const c of next.columns)c.stage='fade';f.setState(next);
   for(const [elapsed,frame] of [[0,3],[239,3],[240,4],[279,4],[280,5],[320,6],[360,7],[399,7]]) {
-    f.at(4090+elapsed);assert(f.sprites('eruption-floor-grate').every(s=>s.frame===frame),'floor close at '+elapsed);
+    f.at(4090+elapsed);assert.equal(f.sprites('eruption-floor-grate').length,0,'No crossing metal during fade '+elapsed);assert.equal(f.sprites('eruption-floor-vapor-loop').length,2);assert(f.sprites('eruption-floor-vapor-loop').every(s=>s.frame===Math.floor((1290+elapsed)/80)%8),'Crossing vapor retains actual-clock animation');
   }
 });
 runtime('head and continuous body fields use the delivered join and one UV origin across heights and crops',f=>{
@@ -340,12 +340,12 @@ runtime('R clock rollback allows fresh serial reuse and shutdown leaves external
   for(const name of ['shaft-jet-warning','shaft-jet-erupt','shaft-jet-sustain','shaft-jet-end','postupdate'])assert.equal(f.events.listenerCount(name),0);
   assert.deepEqual(f.events.listeners('shaft-jet-front'),[external]);assert.equal(f.log.textures.length,f.log.removed.length);
 });
-runtime('maximum4 columns and6 crossing floors use at most68 visuals with no lost root/head/field',f=>{
+runtime('maximum4 columns and6 fog-only crossings use at most44 visuals with no lost root/head/field',f=>{
   f.group(4,'cast-a',{topY:100});f.active();const next=structuredClone(f.state);
   for(const c of next.columns){c.topY=100;c.frontY=100;c.stage='sustain';c.topAt=2890;}f.setState(next);f.at(2900);
-  assert.equal(f.driver.records.size,4);assert(f.driver.ownedSprites.length<=68);
+  assert.equal(f.driver.records.size,4);assert(f.driver.ownedSprites.length<=68);assert(f.driver.ownedSprites.length<=44);assert.equal(SHAFT_JET_STEAM_SPEC.maxObjects,44);assert.equal(f.driver.ownedSprites.length,44,'Four source lids plus six fog-only crossings per column');
   for(const r of f.driver.records.values()){assert.equal(r.floors.size,6);assert(r.visual.fields.core&&r.visual.fields.outer);assert(r.sprites.has('head')&&r.sprites.has('root-grate'));}
-  assert.equal(f.sprites('eruption-root-grate').length,4);assert.equal(f.sprites('eruption-floor-grate').length,24);
+  assert.equal(f.sprites('eruption-root-grate').length,4);assert.equal(f.sprites('eruption-floor-grate').length,0);assert.equal(f.sprites('eruption-floor-vapor-loop').length,24);
 });
 runtime('unrelated/malformed events allocate nothing and cannot replace locked valid geometry',f=>{
   for(const data of [{},{castId:'bad',columns:[],warningMs:1800},{castId:'bad',columns:[{id:'x',x:NaN,width:180,topY:0,bottomY:4000}],warningMs:1800}])f.events.emit('shaft-jet-warning',data);
@@ -381,8 +381,8 @@ runtime('floors not reached by the real front receive neither grate nor steam be
   f.group(2);f.active();f.front('column-0',3800);f.front('column-1',3800);f.at(2830);
   assert.equal(f.sprites('eruption-floor-grate').length,0);assert.equal(f.sprites('eruption-floor-vapor-loop').length,0);
   f.front('column-0',3300);f.front('column-1',3300);f.at(2850);
-  assert.equal(f.sprites('eruption-floor-grate').length,2);assert.equal(f.sprites('eruption-floor-vapor-loop').length,2);
-  assert(f.sprites('eruption-floor-grate').every(s=>s.y===3400));
+  assert.equal(f.sprites('eruption-floor-grate').length,0);assert.equal(f.sprites('eruption-floor-vapor-loop').length,2);
+  assert(f.sprites('eruption-floor-vapor-loop').every(s=>s.y===3400));
 });
 runtime('cancel during authored fade deletes all field textures and quantized-alpha cache textures',f=>{
   allHold(f,4);const next=structuredClone(f.state);for(const c of next.columns)c.stage='fade';f.setState(next);f.at(4290);
@@ -420,9 +420,41 @@ runtime('body and head stop at true root-floor outlet while collision bottom/fro
   try {
     allHold(fallback,2);
     for(const r of fallback.driver.records.values()) {
-      assert.equal(r.rootFloor,null);near(r.visual.fields.core.bottom,4040);near(r.visual.fields.outer.bottom,4040);
+      assert.equal(r.rootFloor,null,'No floating source lid without its actual initial floor');near(r.visual.fields.core.bottom,4040);near(r.visual.fields.outer.bottom,4040);
     }
   }finally{fallback.cleanup();}
+});
+
+
+runtime('each repeated cast and view round trip has one initial root lid and no metal on crossing floors',f=>{
+  allHold(f,4);const before=[...f.driver.ownedSprites];f.group(4);f.active(3000);for(const c of f.state.columns)f.front(c.id,c.topY);f.hold();f.at(3090);
+  assert(before.every(s=>!s.active&&s.destroyCalls===1));assert.equal(f.sprites('eruption-root-grate').length,4);assert.equal(f.sprites('eruption-floor-grate').length,0);
+  f.scene.cameras.main.worldView={x:100000,y:100000,width:4000,height:2250};f.at(3120);assert.equal(f.driver.ownedSprites.length,0);
+  f.scene.cameras.main.worldView=null;f.at(3160);assert.equal(f.sprites('eruption-root-grate').length,4);assert.equal(f.sprites('eruption-floor-grate').length,0);
+  assert(f.log.sprites.filter(s=>s.active&&s.steamSource?.sheetId==='eruption-root-grate').length===4,'Only the four current lids survive restored view');
+  for(const r of f.driver.records.values())assert([...r.sprites.keys()].every(k=>!k.startsWith('floor-grate:')));
+});
+runtime('inspection/end/cancel/R/shutdown clean the single root lid and cannot leave detached metal',f=>{
+  allHold(f,4);const first=[...f.driver.ownedSprites];f.scene.inspection=true;f.at(2920);assert.equal(f.driver.ownedSprites.length,0);assert(first.every(s=>!s.active));assert.equal(f.driver.records.size,0);
+  f.scene.inspection=false;f.setState(null);f.at(0);
+  for(const reason of ['complete','cancel']) {
+    allHold(f,4);const owned=[...f.driver.ownedSprites];f.events.emit('shaft-jet-end',{castId:'cast-a',reason});f.setState(null);
+    assert.equal(f.driver.ownedSprites.length,0);assert.equal(f.driver.groups.size,0);assert(owned.every(s=>!s.active&&s.destroyCalls===1));
+    f.at(0);
+  }
+  allHold(f,4);const live=[...f.driver.ownedSprites];f.setState(null);f.at(0);assert(live.every(s=>!s.active));assert.equal(f.driver.ownedSprites.length,0);
+  allHold(f,4);f.events.emit('shutdown');assert.equal(f.driver.ownedSprites.length,0);assert(f.log.sprites.every(s=>!s.active));assert.deepEqual([...f.textures.keys()].sort(),manifest.sheets.map(s=>sheetKey(ID,s.id)).sort());
+});
+
+
+runtime('only middle platforms cannot become an origin or produce floating source metal',()=>{
+  const f=fixture({floors:[{x:4200,y:3400},{x:4200,y:2800}]});
+  try {
+    f.group(2);f.active();for(const c of f.state.columns)f.front(c.id,c.topY);f.hold();f.at(2890);
+    for(const r of f.driver.records.values()){assert.equal(r.rootFloor,null);assert.equal(r.visual.rootY,null);near(r.visual.fields.core.bottom,4040);}
+    assert.equal(f.sprites('eruption-root-grate').length,0);
+    assert.equal(f.sprites('eruption-floor-grate').length,0);assert(f.sprites('eruption-floor-vapor-loop').length>0);
+  }finally{f.cleanup();}
 });
 
 console.log('\n'+passed+' PASS, '+failures.length+' FAIL');

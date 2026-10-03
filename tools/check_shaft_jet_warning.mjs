@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
 import { inflateSync } from 'node:zlib';
 import { readFileSync } from 'node:fs';
-import ShaftJetWarningEffects, { shaftJetWarningPhase, shaftJetWarningFloors, shaftJetWarningRecolor, SHAFT_JET_WARNING_VARIANTS } from '../src/Systems/vfx/ShaftJetWarningEffects.js';
+import ShaftJetWarningEffects, { shaftJetWarningPhase, shaftJetWarningFloors, shaftJetWarningOrigin, shaftJetWarningRecolor, SHAFT_JET_WARNING_VARIANTS } from '../src/Systems/vfx/ShaftJetWarningEffects.js';
 import VfxAssetPackage, { packageKey, sheetKey, validatePackage } from '../src/Systems/vfx/VfxAssetPackage.js';
 
 // This is a presentation fixture. Formal-map player input and screenshots are
@@ -158,7 +158,8 @@ check('real warning duration drives the rise, heat stages, exact final top and b
     assert.equal(phase.flash, age >= 1600 && age < 1680, 'Flash lasts only the first 80ms of the existing final window');
   }
   f.at(2800);
-  assert(f.driver.records.size > 0, 'Local effects never substitute a timer for the authoritative erupt event');
+  assert.equal(f.driver.records.size,0,'Real warning deadline removes visual metal even if erupt delivery was missed');
+  assert.equal(f.driver.ownedSprites.length,0,'Expired warning has no residual lid and never prolongs core timing');
 });
 check('shorter actual countdown changes pressure phase without adding warning time', f => {
   f.warning([column('slow', { x: 4500 })]);
@@ -210,8 +211,9 @@ check('weak leakage only appears after the pressure front reaches an actual floo
   const leaks = f.sprites('pressure-steam-leak');
   assert.equal(leaks.length, 1, 'Only the reached intermediate floor emits weak leakage');
   near(leaks[0].y, 3300);
-  const grate = spec(f, 'grate-1')[0];
-  assert(Math.abs(grate.x - 5000) <= SCALE, 'Microshake moves only the visual registration, by at most one source pixel');
+  const grate = spec(f, 'grate-0')[0];
+  assert.equal(f.sprites('pressure-base-grate').length,1,'Only the starting lid; reached floors emit fog without metal');
+  near(grate.x,5000,'Starting metal stays locked; only crossing vapor may animate');
   assert(f.solids.every(Object.isFrozen)); assert(f.solids.every(row => [2750, 3300, 4000].includes(row[1])));
 });
 check('current terrain changes refresh visual patches without editing collision or retaining removed-floor leakage', f => {
@@ -259,7 +261,7 @@ check('four columns stay within six fragment patches/column, 72 internal cluster
     assert(fragments.length * 3 <= 72, 'Each authored patch contains no more than three internal fragment clusters');
     assert(f.driver.ownedSprites.length <= 512);
     for (const r of f.driver.records.values()) {
-      assert([...r.sprites.keys()].filter(k => k.startsWith('grate-')).length <= 6);
+      assert([...r.sprites.keys()].filter(k => k.startsWith('grate-')).length <= 1);
       assert([...r.sprites.keys()].filter(k => k.startsWith('fragments-')).length <= 6);
     }
   }
@@ -310,16 +312,17 @@ check('inspection and encounter result clear production warnings without spawnin
 check('actual one-way and solid top faces are included through arena.allRects, without collider writes', f => {
   f.scene.arena.allRects = freeze([...f.scene.arena.solidRects, ...f.scene.arena.platformRects]);
   f.warning(); f.at(2500);
-  assert(f.sprites('pressure-base-grate').some(s => s.y === 3100), 'Current one-way platform receives the approved visual patch');
+  assert.equal(f.sprites('pressure-base-grate').length,1,'Only the initial lid is metal');
+  assert(f.sprites('pressure-base-grate').every(s=>s.y===4000),'Traversed one-way platform receives vapor and never a second lid');
   assert(f.sprites('pressure-steam-leak').some(s => s.y === 3100));
   assert(Object.isFrozen(f.scene.arena.platformRects));
   assert.deepEqual(f.scene.arena.platformRects, [[4400, 3100, 1200, 40]]);
 });
-check('terrain-free columns have no floating substitute base/grate or weak-leak source', f => {
+check('terrain-free columns have no floating starting lid or invented weak-leak source', f => {
   f.scene.arena.allRects = []; f.scene.arena.solidRects = [];
   f.warning(); f.at(2700);
-  assert.equal(f.sprites('pressure-base-grate').length, 0);
-  assert.equal(f.sprites('pressure-base-ripple').length, 0);
+  assert.equal(f.sprites('pressure-base-grate').length,0);
+  assert.equal(f.sprites('pressure-base-ripple').length,0);
   assert.equal(f.sprites('pressure-steam-leak').length, 0);
   assert(f.sprites('pressure-graphic-edge-left').length > 0);
 });
@@ -425,5 +428,58 @@ check('production creates and reuses nine original-alpha canvas variants without
     assert.equal(f.log.loads.length, 0, 'Derived palettes do not load alternative or unapproved material');
   } finally { if (savedDocument === undefined) delete globalThis.document; else globalThis.document = savedDocument; }
 });
+
+check('multiple floors,platforms and crate tops never create metal beyond one locked starting lid per column',f=>{
+  f.scene.arena.allRects=freeze([[4500,4000,2000,60],[4500,3400,2000,60],[4500,2800,2000,60],
+    [4800,3700,200,176],[4900,3200,200,224],[4400,3100,1200,40]]);
+  f.warning([column('a',{x:5000}),column('b',{x:5500})]);
+  for(const now of [1000,1800,2500,2700]) {
+    f.at(now);const grates=f.sprites('pressure-base-grate');assert.equal(grates.length,2);
+    assert(grates.every(s=>s.y===4000));for(const r of f.driver.records.values())assert.equal([...r.sprites.keys()].filter(k=>k.startsWith('grate-')).length,1);
+    assert(f.sprites('pressure-steam-leak').every(s=>s.y!==4000),'Crossing fog is separate from the initial lid');
+  }
+});
+check('repeated casts,view round trips,end/cancel/R/inspection/shutdown leave no extra starting lids',f=>{
+  for(const reason of ['complete','cancel']) {
+    f.warning([column('a'),column('b',{x:5500})]);f.at(f.scene.encounter.clock+10);
+    const old=[...f.driver.ownedSprites];f.warning([column('a'),column('b',{x:5500})]);assert(old.every(s=>!s.active));assert.equal(f.sprites('pressure-base-grate').length,2);
+    f.scene.cameras.main.worldView={x:100000,y:100000,width:4000,height:2000};f.at(f.scene.encounter.clock+10);assert.equal(f.driver.ownedSprites.length,0);
+    f.scene.cameras.main.worldView={x:3500,y:1500,width:4000,height:3000};f.at(f.scene.encounter.clock+10);assert.equal(f.sprites('pressure-base-grate').length,2);
+    const live=[...f.driver.ownedSprites];f.events.emit('shaft-jet-end',{castId:'cast-a',reason});assert.equal(f.driver.ownedSprites.length,0);assert(live.every(s=>!s.active&&s.destroyCalls===1));
+  }
+  f.warning();f.at(f.scene.encounter.clock+10);f.at(0);assert.equal(f.sprites('pressure-base-grate').length,0);assert.equal(f.driver.records.size,0);
+  f.warning();f.scene.inspection=true;f.at(10);assert.equal(f.driver.ownedSprites.length,0);
+  f.scene.inspection=false;f.warning();const live=[...f.driver.ownedSprites];f.events.emit('shutdown');assert.equal(f.driver.ownedSprites.length,0);assert(live.every(s=>!s.active&&s.destroyCalls===1));assert(f.log.sprites.every(s=>!s.active));
+});
+
+
+check('origin uses only real initial floor within40 plus1 tolerance,and cannot relocate to a middle platform',()=>{
+  const c=freeze(column('a',{bottomY:4040})),nearPoint=freeze([{x:5000,y:4000}]),midPoint=freeze([{x:5000,y:3400}]);
+  const saved=structuredClone(c);const snapped=shaftJetWarningOrigin(c,nearPoint);near(snapped.x,5000);near(snapped.y,4000);
+  const tolerance=shaftJetWarningOrigin(c,freeze([{x:5000,y:3999}]));near(tolerance.x,5000);near(tolerance.y,3999);
+  for(const points of [midPoint,freeze([{x:5000,y:3998}]),freeze([{x:5000,y:4050}]),freeze([{x:5050,y:4000}]),[]])
+    assert.equal(shaftJetWarningOrigin(c,points),null,'No floating lid when no genuine origin surface matches');
+  assert.deepEqual(c,saved);assert.deepEqual(nearPoint,[{x:5000,y:4000}]);
+});
+check('warning locks its one starting lid even when origin floor moves or only a middle platform is present',f=>{
+  f.scene.arena.allRects=freeze([[4500,4000,1000,60],[4500,3300,1000,60]]);
+  f.warning([column('a',{bottomY:4040})]);f.at(1720);assert.equal(f.sprites('pressure-base-grate').length,1);near(f.sprites('pressure-base-grate')[0].y,4000);
+  f.scene.arena.allRects=freeze([[4500,4010,1000,60],[4500,3300,1000,60]]);f.at(2300);
+  near(f.sprites('pressure-base-grate')[0].y,4000,'Existing cast cannot move its lid to refreshed terrain');
+  f.scene.arena.allRects=freeze([[4500,3300,1000,60]]);f.warning([column('a',{bottomY:4040})]);f.at(3800);
+  assert.equal(f.sprites('pressure-base-grate').length,0,'New cast with only a middle platform cannot invent a source lid');
+  assert(f.sprites('pressure-steam-leak').some(v=>v.y===3300),'Middle platform still receives crossing vapor');
+});
+
+
+check('actual warning deadline cleans every starting lid without erupt/end delivery and cannot revive it',f=>{
+  f.warning([column('a'),column('b',{x:5500})]);f.at(2799);
+  const owned=[...f.driver.ownedSprites];assert.equal(f.sprites('pressure-base-grate').length,2);
+  f.at(2800);assert.equal(f.driver.records.size,0);assert.equal(f.driver.ownedSprites.length,0);assert(owned.every(v=>!v.active&&v.destroyCalls===1));
+  f.at(3200);assert.equal(f.driver.ownedSprites.length,0,'Missed end cannot revive expired origin metal');
+  f.warning([column('a'),column('b',{x:5500})]);assert.equal(f.sprites('pressure-base-grate').length,2,'A genuine new warning still acquires exactly its two lids');
+  f.at(5000);assert.equal(f.driver.records.size,0);assert(f.log.sprites.every(v=>!v.active&&v.destroyCalls===1));
+});
+
 console.log(`\n${passed} PASS, ${failed.length} FAIL`);
 if (failed.length) process.exitCode = 1;
