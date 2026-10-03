@@ -1,0 +1,404 @@
+{
+  "source": "assets\\images\\rework\\green_melee_original_pixels_v1.png",
+  "sourceSha256": "5608c68e0806b075291fbb76b016c08578a61bd2a535d0130a8485cdece7752a",
+  "reference": "approved original melee frame0 at crop(16,16)-(112,112); exact original96px cel registered(48,20), twelve pixels higher than original idle registration",
+  "sourceCropDifferencePixels": 0,
+  "splitReassembledDifferencePixels": 0,
+  "frameSize": [
+    192,
+    192
+  ],
+  "pivot": {
+    "x": 96,
+    "y": 128
+  },
+  "scale": {
+    "numerator": 25,
+    "denominator": 6
+  },
+  "upperRotationPivot": [
+    80,
+    88
+  ],
+  "splitY": 89,
+  "barrelBox": [
+    91,
+    68,
+    130,
+    87
+  ],
+  "barrelWrist": [
+    91,
+    79
+  ],
+  "nozzleOriginalPixel": [
+    9,
+    47
+  ],
+  "nozzleOriginalSampleRGBA": [
+    70,
+    198,
+    87,
+    255
+  ],
+  "nozzleDirectionDegrees": 128.6598082540901,
+  "nozzleDescription": "Lower left outlet of the original slanted backpack propulsion housing; normal follows its (-8,+10) axis.",
+  "muzzleOriginalPixel": [
+    80,
+    55
+  ],
+  "bladeGripOriginalPixel": [
+    43,
+    59
+  ],
+  "partsSha256": {
+    "minimal-upper": "49e47dfb4c7b0fb2277ab2413ffa8f2cd4b1a85cb9617ced78649fb4228dd67a",
+    "minimal-legs": "546998e6ed88d1b02536cdd5729ec3fe40f03912ab01a5444e12e0aa8010a7aa",
+    "horizontal-barrel": "c0cc162a895c3ac823c0139b43aabd562009134b7e25ae7880b36f12f6ce285b"
+  },
+  "poseSpecs": [
+    {
+      "id": "a0",
+      "upperAngle": 0,
+      "upperShift": [
+        -3,
+        4
+      ],
+      "legsShift": [
+        0,
+        4
+      ]
+    },
+    {
+      "id": "dash",
+      "upperAngle": 6,
+      "upperShift": [
+        0,
+        0
+      ],
+      "legsShift": [
+        -3,
+        -1
+      ]
+    },
+    {
+      "id": "brake",
+      "upperAngle": -6,
+      "upperShift": [
+        0,
+        0
+      ],
+      "legsShift": [
+        3,
+        0
+      ]
+    }
+  ],
+  "pixelEdits": {
+    "a0": [],
+    "dash": [
+      {
+        "position": [
+          91,
+          83
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Close the one-pixel forearm compensation seam with the original dark waist and arm color."
+      },
+      {
+        "position": [
+          91,
+          84
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Close the one-pixel forearm compensation seam with the original dark waist and arm color."
+      },
+      {
+        "position": [
+          91,
+          85
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Close the one-pixel forearm compensation seam with the original dark waist and arm color."
+      },
+      {
+        "position": [
+          91,
+          86
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Close the one-pixel forearm compensation seam with the original dark waist and arm color."
+      },
+      {
+        "position": [
+          91,
+          87
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Close the one-pixel forearm compensation seam with the original dark waist and arm color."
+      }
+    ],
+    "brake": [
+      {
+        "position": [
+          89,
+          67
+        ],
+        "rgba": [
+          34,
+          42,
+          92,
+          255
+        ],
+        "reason": "Close the one-pixel forearm compensation seam with the original dark armor blue."
+      },
+      {
+        "position": [
+          89,
+          68
+        ],
+        "rgba": [
+          34,
+          42,
+          92,
+          255
+        ],
+        "reason": "Close the one-pixel forearm compensation seam with the original dark armor blue."
+      },
+      {
+        "position": [
+          89,
+          69
+        ],
+        "rgba": [
+          34,
+          42,
+          92,
+          255
+        ],
+        "reason": "Close the one-pixel forearm compensation seam with the original dark armor blue."
+      },
+      {
+        "position": [
+          89,
+          70
+        ],
+        "rgba": [
+          34,
+          42,
+          92,
+          255
+        ],
+        "reason": "Close the one-pixel forearm compensation seam with the original dark armor blue."
+      },
+      {
+        "position": [
+          89,
+          71
+        ],
+        "rgba": [
+          34,
+          42,
+          92,
+          255
+        ],
+        "reason": "Close the one-pixel forearm compensation seam with the original dark armor blue."
+      },
+      {
+        "position": [
+          89,
+          72
+        ],
+        "rgba": [
+          34,
+          42,
+          92,
+          255
+        ],
+        "reason": "Close the one-pixel forearm compensation seam with the original dark armor blue."
+      },
+      {
+        "position": [
+          89,
+          73
+        ],
+        "rgba": [
+          34,
+          42,
+          92,
+          255
+        ],
+        "reason": "Close the one-pixel forearm compensation seam with the original dark armor blue."
+      },
+      {
+        "position": [
+          84,
+          88
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Close the one-row hip gap between the small upper lean and translated lower group; keep original thigh and shin pixels."
+      },
+      {
+        "position": [
+          85,
+          88
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Close the one-row hip gap between the small upper lean and translated lower group; keep original thigh and shin pixels."
+      },
+      {
+        "position": [
+          86,
+          88
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Close the one-row hip gap between the small upper lean and translated lower group; keep original thigh and shin pixels."
+      },
+      {
+        "position": [
+          87,
+          88
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Close the one-row hip gap between the small upper lean and translated lower group; keep original thigh and shin pixels."
+      },
+      {
+        "position": [
+          88,
+          88
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Close the one-row hip gap between the small upper lean and translated lower group; keep original thigh and shin pixels."
+      },
+      {
+        "position": [
+          89,
+          88
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Close the one-row hip gap between the small upper lean and translated lower group; keep original thigh and shin pixels."
+      },
+      {
+        "position": [
+          90,
+          88
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Close the one-row hip gap between the small upper lean and translated lower group; keep original thigh and shin pixels."
+      },
+      {
+        "position": [
+          91,
+          88
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Close the one-row hip gap between the small upper lean and translated lower group; keep original thigh and shin pixels."
+      },
+      {
+        "position": [
+          92,
+          88
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Close the one-row hip gap between the small upper lean and translated lower group; keep original thigh and shin pixels."
+      },
+      {
+        "position": [
+          93,
+          88
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Close the one-row hip gap between the small upper lean and translated lower group; keep original thigh and shin pixels."
+      },
+      {
+        "position": [
+          94,
+          88
+        ],
+        "rgba": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "reason": "Continue the original rear hip edge across the repaired one-row collar."
+      }
+    ]
+  },
+  "method": "Direct original approved cel only, no IK reposing; upper group uses Scale2x8 RotSprite; original cannon bitmap is translated horizontally; lower group is integer translated. Listed seam edits use original colors."
+}

@@ -73,14 +73,14 @@
       "sheetMatchesIndividual": true,
       "newDetachedPixelClusters": 0,
       "isolatedJoinDetailCleared": true,
-      "waistRepairChangedPixels": 9,
+      "waistRepairChangedPixels": 12,
       "outsideListedWaistEditsDifferencePixels": 0,
       "beltPinholesClosed": true,
       "waistOutlineJoined": true,
       "horizontalFrontEndPixelPatternUnchanged": true,
       "upperAngleDeltaDegrees": 6,
       "legGeometry": "Integer translation of exact approved lower-body pixels; only the listed four-pixel inner-leg fragment is cleared",
-      "sha256": "abc2a51a7c071edb1eeea7ed1b13ac0cd9f45f39583618094e892f2f98d62e40"
+      "sha256": "48882baadfec8bc126dc9bf30d9eb98e0400a4dee54bb3386ad7335b80e6da8a"
     },
     "brake": {
       "bounds": {

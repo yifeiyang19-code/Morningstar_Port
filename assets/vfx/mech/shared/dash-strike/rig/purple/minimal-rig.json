@@ -1,0 +1,704 @@
+{
+  "source": "assets\\images\\rework\\purple_melee_original_pixels_v1.png",
+  "sourceSha256": "9c0317b8ccc9115c286b19ac45403dd397fb566428f7a838d20e992ee9ca2622",
+  "reference": "approved original melee frame0 at crop(16,16)-(112,112); exact original96px cel registered(48,20), twelve pixels higher than original idle registration",
+  "sourceCropDifferencePixels": 0,
+  "splitReassembledDifferencePixels": 0,
+  "frameSize": [
+    192,
+    192
+  ],
+  "pivot": {
+    "x": 96,
+    "y": 128
+  },
+  "scale": {
+    "numerator": 25,
+    "denominator": 6
+  },
+  "upperRotationPivot": [
+    82,
+    92
+  ],
+  "splitY": 94,
+  "barrelBox": [
+    94,
+    75,
+    129,
+    92
+  ],
+  "barrelWrist": [
+    100,
+    82
+  ],
+  "nozzleOriginalPixel": [
+    20,
+    51
+  ],
+  "nozzleOriginalSampleRGBA": [
+    139,
+    171,
+    191,
+    255
+  ],
+  "nozzleDirectionDegrees": 180,
+  "nozzleDescription": "Left edge of the original small round rear module, directly behind shoulder; circular mouth faces left.",
+  "muzzleOriginalPixel": [
+    77,
+    61
+  ],
+  "bladeGripOriginalPixel": [
+    52,
+    62
+  ],
+  "partsSha256": {
+    "minimal-upper": "4798d893f1024da8156a185045cc6797a6ff336df7a2de7c3a543614b1011972",
+    "minimal-legs": "267642d9bdc31728b8c07e95a051b6b8f07beec8efb70c20c5e61a0a1e69160a",
+    "horizontal-barrel": "ecfc2d4c21b194311c3c878f53f8aeb708754f08cc4312a010b1d65a9e435107"
+  },
+  "poseSpecs": [
+    {
+      "id": "a0",
+      "upperAngle": 0,
+      "upperShift": [
+        -3,
+        4
+      ],
+      "legsShift": [
+        0,
+        4
+      ]
+    },
+    {
+      "id": "dash",
+      "upperAngle": 6,
+      "upperShift": [
+        0,
+        0
+      ],
+      "legsShift": [
+        -3,
+        -1
+      ]
+    },
+    {
+      "id": "brake",
+      "upperAngle": -6,
+      "upperShift": [
+        0,
+        0
+      ],
+      "legsShift": [
+        3,
+        0
+      ]
+    }
+  ],
+  "pixelEdits": {
+    "a0": [
+      {
+        "position": [
+          80,
+          96
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Close only the new two-pixel hip lap opening; leave translated original tiny contour holes."
+      },
+      {
+        "position": [
+          80,
+          97
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Close only the new two-pixel hip lap opening; leave translated original tiny contour holes."
+      }
+    ],
+    "dash": [
+      {
+        "position": [
+          71,
+          92
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Close the new lap crescent around the original single-pixel opening without changing the thigh."
+      },
+      {
+        "position": [
+          72,
+          92
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Close the new lap crescent around the original single-pixel opening without changing the thigh."
+      },
+      {
+        "position": [
+          73,
+          91
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Close the new lap crescent around the original single-pixel opening without changing the thigh."
+      },
+      {
+        "position": [
+          73,
+          92
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Close the new lap crescent around the original single-pixel opening without changing the thigh."
+      },
+      {
+        "position": [
+          74,
+          90
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Close the new lap crescent around the original single-pixel opening without changing the thigh."
+      },
+      {
+        "position": [
+          74,
+          91
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Close the new lap crescent around the original single-pixel opening without changing the thigh."
+      },
+      {
+        "position": [
+          74,
+          92
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Close the new lap crescent around the original single-pixel opening without changing the thigh."
+      },
+      {
+        "position": [
+          75,
+          89
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Close the new lap crescent around the original single-pixel opening without changing the thigh."
+      },
+      {
+        "position": [
+          75,
+          90
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Close the new lap crescent around the original single-pixel opening without changing the thigh."
+      },
+      {
+        "position": [
+          75,
+          91
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Close the new lap crescent around the original single-pixel opening without changing the thigh."
+      },
+      {
+        "position": [
+          75,
+          92
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Close the new lap crescent around the original single-pixel opening without changing the thigh."
+      },
+      {
+        "position": [
+          76,
+          89
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Close the new lap crescent around the original single-pixel opening without changing the thigh."
+      },
+      {
+        "position": [
+          94,
+          87
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Join the original horizontal forearm to the six-degree upper group across its one-pixel compensation seam."
+      },
+      {
+        "position": [
+          94,
+          88
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Join the original horizontal forearm to the six-degree upper group across its one-pixel compensation seam."
+      },
+      {
+        "position": [
+          94,
+          89
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Join the original horizontal forearm to the six-degree upper group across its one-pixel compensation seam."
+      },
+      {
+        "position": [
+          94,
+          90
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Join the original horizontal forearm to the six-degree upper group across its one-pixel compensation seam."
+      },
+      {
+        "position": [
+          94,
+          91
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Join the original horizontal forearm to the six-degree upper group across its one-pixel compensation seam."
+      },
+      {
+        "position": [
+          94,
+          92
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Join the original horizontal forearm to the six-degree upper group across its one-pixel compensation seam."
+      }
+    ],
+    "brake": [
+      {
+        "position": [
+          92,
+          76
+        ],
+        "rgba": [
+          34,
+          42,
+          92,
+          255
+        ],
+        "reason": "Close the two-pixel horizontal forearm compensation gap using original dark blue."
+      },
+      {
+        "position": [
+          92,
+          77
+        ],
+        "rgba": [
+          34,
+          42,
+          92,
+          255
+        ],
+        "reason": "Close the two-pixel horizontal forearm compensation gap using original dark blue."
+      },
+      {
+        "position": [
+          83,
+          92
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Close new small hip lap holes."
+      },
+      {
+        "position": [
+          83,
+          93
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Close new small hip lap holes."
+      },
+      {
+        "position": [
+          84,
+          93
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Close new small hip lap holes."
+      },
+      {
+        "position": [
+          95,
+          90
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Close new small hip lap holes."
+      },
+      {
+        "position": [
+          94,
+          92
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Narrow two-row dark hip collar joins the shifted rear thigh; darken stray two steel pixels at the cut."
+      },
+      {
+        "position": [
+          95,
+          92
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Narrow two-row dark hip collar joins the shifted rear thigh; darken stray two steel pixels at the cut."
+      },
+      {
+        "position": [
+          96,
+          92
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Narrow two-row dark hip collar joins the shifted rear thigh; darken stray two steel pixels at the cut."
+      },
+      {
+        "position": [
+          97,
+          92
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Narrow two-row dark hip collar joins the shifted rear thigh; darken stray two steel pixels at the cut."
+      },
+      {
+        "position": [
+          98,
+          92
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Narrow two-row dark hip collar joins the shifted rear thigh; darken stray two steel pixels at the cut."
+      },
+      {
+        "position": [
+          99,
+          92
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Narrow two-row dark hip collar joins the shifted rear thigh; darken stray two steel pixels at the cut."
+      },
+      {
+        "position": [
+          100,
+          92
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Narrow two-row dark hip collar joins the shifted rear thigh; darken stray two steel pixels at the cut."
+      },
+      {
+        "position": [
+          101,
+          92
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Narrow two-row dark hip collar joins the shifted rear thigh; darken stray two steel pixels at the cut."
+      },
+      {
+        "position": [
+          95,
+          93
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Narrow two-row dark hip collar joins the shifted rear thigh; darken stray two steel pixels at the cut."
+      },
+      {
+        "position": [
+          96,
+          93
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Narrow two-row dark hip collar joins the shifted rear thigh; darken stray two steel pixels at the cut."
+      },
+      {
+        "position": [
+          97,
+          93
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Narrow two-row dark hip collar joins the shifted rear thigh; darken stray two steel pixels at the cut."
+      },
+      {
+        "position": [
+          98,
+          93
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Narrow two-row dark hip collar joins the shifted rear thigh; darken stray two steel pixels at the cut."
+      },
+      {
+        "position": [
+          99,
+          93
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Narrow two-row dark hip collar joins the shifted rear thigh; darken stray two steel pixels at the cut."
+      },
+      {
+        "position": [
+          100,
+          93
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Narrow two-row dark hip collar joins the shifted rear thigh; darken stray two steel pixels at the cut."
+      },
+      {
+        "position": [
+          101,
+          93
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Narrow two-row dark hip collar joins the shifted rear thigh; darken stray two steel pixels at the cut."
+      },
+      {
+        "position": [
+          102,
+          93
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Narrow two-row dark hip collar joins the shifted rear thigh; darken stray two steel pixels at the cut."
+      },
+      {
+        "position": [
+          93,
+          92
+        ],
+        "rgba": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "reason": "Continue the existing one-pixel outline along both edges of the repaired rear-hip collar."
+      },
+      {
+        "position": [
+          102,
+          92
+        ],
+        "rgba": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "reason": "Continue the existing one-pixel outline along both edges of the repaired rear-hip collar."
+      },
+      {
+        "position": [
+          94,
+          93
+        ],
+        "rgba": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "reason": "Continue the existing one-pixel outline along both edges of the repaired rear-hip collar."
+      },
+      {
+        "position": [
+          103,
+          93
+        ],
+        "rgba": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "reason": "Continue the existing one-pixel outline along both edges of the repaired rear-hip collar."
+      }
+    ]
+  },
+  "method": "Direct original approved cel only, no IK reposing; upper group uses Scale2x8 RotSprite; original cannon bitmap is translated horizontally; lower group is integer translated. Listed seam edits use original colors."
+}

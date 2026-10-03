@@ -1,0 +1,346 @@
+{
+  "date": "2026-10-03",
+  "units": "Source pixels; degrees clockwise with 0 right",
+  "mirrorRule": "x=192-x; direction=(180-direction)%360; vectors x sign reverses",
+  "poseOrder": [
+    "a0",
+    "dash",
+    "brake"
+  ],
+  "colors": {
+    "purple": [
+      {
+        "id": "a0",
+        "spec": {
+          "id": "a0",
+          "upperAngle": 0,
+          "upperShift": [
+            -3,
+            4
+          ],
+          "legsShift": [
+            0,
+            4
+          ]
+        },
+        "upperRotationPivot": [
+          82,
+          92
+        ],
+        "barrelShift": [
+          -3,
+          4
+        ],
+        "bounds": {
+          "x": 50,
+          "y": 43,
+          "width": 72,
+          "height": 77
+        },
+        "sockets": {
+          "thruster-main": {
+            "x": 65.0,
+            "y": 75.0
+          },
+          "muzzle": {
+            "x": 122.0,
+            "y": 85.0
+          },
+          "blade-grip": {
+            "x": 97.0,
+            "y": 86.0
+          }
+        },
+        "thrusterDirectionDegrees": 180,
+        "socketDirectionsDegrees": {
+          "thruster-main": 180,
+          "muzzle": 0,
+          "blade-grip": 0
+        },
+        "thrusterUnitVector": [
+          -1.0,
+          1.2246467991473532e-16
+        ],
+        "contacts": [],
+        "hoverClearanceSourcePixels": 8
+      },
+      {
+        "id": "dash",
+        "spec": {
+          "id": "dash",
+          "upperAngle": 6,
+          "upperShift": [
+            0,
+            0
+          ],
+          "legsShift": [
+            -3,
+            -1
+          ]
+        },
+        "upperRotationPivot": [
+          82,
+          92
+        ],
+        "barrelShift": [
+          1,
+          2
+        ],
+        "bounds": {
+          "x": 56,
+          "y": 37,
+          "width": 70,
+          "height": 78
+        },
+        "sockets": {
+          "thruster-main": {
+            "x": 70.27179119346489,
+            "y": 69.65164171151912
+          },
+          "muzzle": {
+            "x": 126.0,
+            "y": 83.0
+          },
+          "blade-grip": {
+            "x": 101.0,
+            "y": 84.0
+          }
+        },
+        "thrusterDirectionDegrees": 186,
+        "socketDirectionsDegrees": {
+          "thruster-main": 186,
+          "muzzle": 0,
+          "blade-grip": 0
+        },
+        "thrusterUnitVector": [
+          -0.9945218953682733,
+          -0.1045284632676535
+        ],
+        "contacts": [],
+        "hoverClearanceSourcePixels": 13
+      },
+      {
+        "id": "brake",
+        "spec": {
+          "id": "brake",
+          "upperAngle": -6,
+          "upperShift": [
+            0,
+            0
+          ],
+          "legsShift": [
+            3,
+            0
+          ]
+        },
+        "upperRotationPivot": [
+          82,
+          92
+        ],
+        "barrelShift": [
+          -1,
+          -2
+        ],
+        "bounds": {
+          "x": 48,
+          "y": 39,
+          "width": 76,
+          "height": 77
+        },
+        "sockets": {
+          "thruster-main": {
+            "x": 65.88159573622346,
+            "y": 72.57843868301342
+          },
+          "muzzle": {
+            "x": 124.0,
+            "y": 79.0
+          },
+          "blade-grip": {
+            "x": 99.0,
+            "y": 80.0
+          }
+        },
+        "thrusterDirectionDegrees": 174,
+        "socketDirectionsDegrees": {
+          "thruster-main": 174,
+          "muzzle": 0,
+          "blade-grip": 0
+        },
+        "thrusterUnitVector": [
+          -0.9945218953682733,
+          0.10452846326765373
+        ],
+        "contacts": [],
+        "hoverClearanceSourcePixels": 12
+      }
+    ],
+    "green": [
+      {
+        "id": "a0",
+        "spec": {
+          "id": "a0",
+          "upperAngle": 0,
+          "upperShift": [
+            -3,
+            4
+          ],
+          "legsShift": [
+            0,
+            4
+          ]
+        },
+        "upperRotationPivot": [
+          80,
+          88
+        ],
+        "barrelShift": [
+          -3,
+          4
+        ],
+        "bounds": {
+          "x": 50,
+          "y": 35,
+          "width": 76,
+          "height": 85
+        },
+        "sockets": {
+          "thruster-main": {
+            "x": 54.0,
+            "y": 71.0
+          },
+          "muzzle": {
+            "x": 125.0,
+            "y": 79.0
+          },
+          "blade-grip": {
+            "x": 88.0,
+            "y": 83.0
+          }
+        },
+        "thrusterDirectionDegrees": 128.6598082540901,
+        "socketDirectionsDegrees": {
+          "thruster-main": 128.6598082540901,
+          "muzzle": 0,
+          "blade-grip": 0
+        },
+        "thrusterUnitVector": [
+          -0.6246950475544244,
+          0.7808688094430303
+        ],
+        "contacts": [],
+        "hoverClearanceSourcePixels": 8
+      },
+      {
+        "id": "dash",
+        "spec": {
+          "id": "dash",
+          "upperAngle": 6,
+          "upperShift": [
+            0,
+            0
+          ],
+          "legsShift": [
+            -3,
+            -1
+          ]
+        },
+        "upperRotationPivot": [
+          80,
+          88
+        ],
+        "barrelShift": [
+          1,
+          1
+        ],
+        "bounds": {
+          "x": 54,
+          "y": 30,
+          "width": 76,
+          "height": 85
+        },
+        "sockets": {
+          "thruster-main": {
+            "x": 59.32109413515044,
+            "y": 64.71088554211023
+          },
+          "muzzle": {
+            "x": 129.0,
+            "y": 76.0
+          },
+          "blade-grip": {
+            "x": 92.0,
+            "y": 80.0
+          }
+        },
+        "thrusterDirectionDegrees": 134.6598082540901,
+        "socketDirectionsDegrees": {
+          "thruster-main": 134.6598082540901,
+          "muzzle": 0,
+          "blade-grip": 0
+        },
+        "thrusterUnitVector": [
+          -0.7028959193857219,
+          0.7112927150694718
+        ],
+        "contacts": [],
+        "hoverClearanceSourcePixels": 13
+      },
+      {
+        "id": "brake",
+        "spec": {
+          "id": "brake",
+          "upperAngle": -6,
+          "upperShift": [
+            0,
+            0
+          ],
+          "legsShift": [
+            3,
+            0
+          ]
+        },
+        "upperRotationPivot": [
+          80,
+          88
+        ],
+        "barrelShift": [
+          -1,
+          -1
+        ],
+        "bounds": {
+          "x": 51,
+          "y": 32,
+          "width": 77,
+          "height": 84
+        },
+        "sockets": {
+          "thruster-main": {
+            "x": 54.93089867790899,
+            "y": 69.51919485242229
+          },
+          "muzzle": {
+            "x": 127.0,
+            "y": 74.0
+          },
+          "blade-grip": {
+            "x": 90.0,
+            "y": 78.0
+          }
+        },
+        "thrusterDirectionDegrees": 122.65980825409011,
+        "socketDirectionsDegrees": {
+          "thruster-main": 122.65980825409011,
+          "muzzle": 0,
+          "blade-grip": 0
+        },
+        "thrusterUnitVector": [
+          -0.539649886056278,
+          0.841889541733027
+        ],
+        "contacts": [],
+        "hoverClearanceSourcePixels": 12
+      }
+    ]
+  }
+}

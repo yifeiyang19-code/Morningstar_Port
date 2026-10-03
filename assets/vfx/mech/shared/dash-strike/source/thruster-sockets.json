@@ -1,17 +1,18 @@
 {
-  "units": "source pixels; degrees clockwise; 0 right",
-  "sourcePort": [
-    10,
-    48
-  ],
-  "approvedFramePort": [
-    57.29881731324359,
-    69.22291350702368
-  ],
-  "mirrorRule": "x=192-x; direction=(180-direction)%360; vector.x changes sign",
-  "frames": [
+  "date": "2026-10-03",
+  "units": "source pixels and clockwise degrees",
+  "pivot": {
+    "x": 96,
+    "y": 128
+  },
+  "scale": {
+    "numerator": 25,
+    "denominator": 6
+  },
+  "mirror": "Use the sheet frameWidth for bitmap/socket reflection; mirror vector X and angle180-angle. World registration stays fixed; mirrored wider layers reflect their local pivot X as frameWidth-96.",
+  "poses": [
     {
-      "frame": 0,
+      "unit": "blue",
       "pose": "a0",
       "socket": "thruster-main",
       "position": {
@@ -22,15 +23,10 @@
       "unitVector": [
         -0.6243369698802865,
         0.7811551369866949
-      ],
-      "muzzle": {
-        "x": 109.04453177919262,
-        "y": 72.39316800950797
-      },
-      "muzzleDirectionDegrees": 0
+      ]
     },
     {
-      "frame": 1,
+      "unit": "blue",
       "pose": "dash",
       "socket": "thruster-main",
       "position": {
@@ -41,15 +37,10 @@
       "unitVector": [
         -0.7025697326766795,
         0.7116149033899017
-      ],
-      "muzzle": {
-        "x": 113.04453177919262,
-        "y": 71.39316800950797
-      },
-      "muzzleDirectionDegrees": 0
+      ]
     },
     {
-      "frame": 2,
+      "unit": "blue",
       "pose": "brake",
       "socket": "thruster-main",
       "position": {
@@ -60,12 +51,176 @@
       "unitVector": [
         -0.5392638405909744,
         0.8421368714354407
-      ],
-      "muzzle": {
-        "x": 110.04453177919262,
-        "y": 65.39316800950797
+      ]
+    },
+    {
+      "unit": "blue",
+      "pose": "separate-half",
+      "socket": "thruster-main",
+      "position": {
+        "x": 55.91834719338219,
+        "y": 72.20659954416848
       },
-      "muzzleDirectionDegrees": 0
+      "nozzleDirectionDegrees": 121.63353933657001,
+      "unitVector": [
+        -0.5244843931399555,
+        0.8514200616338639
+      ]
+    },
+    {
+      "unit": "blue",
+      "pose": "separate-full",
+      "socket": "thruster-main",
+      "position": {
+        "x": 53.91834719338219,
+        "y": 72.20659954416848
+      },
+      "nozzleDirectionDegrees": 121.63353933657001,
+      "unitVector": [
+        -0.5244843931399555,
+        0.8514200616338639
+      ]
+    },
+    {
+      "unit": "purple",
+      "pose": "a0",
+      "socket": "thruster-main",
+      "position": {
+        "x": 65.0,
+        "y": 75.0
+      },
+      "nozzleDirectionDegrees": 180,
+      "unitVector": [
+        -1.0,
+        1.2246467991473532e-16
+      ]
+    },
+    {
+      "unit": "purple",
+      "pose": "dash",
+      "socket": "thruster-main",
+      "position": {
+        "x": 70.27179119346489,
+        "y": 69.65164171151912
+      },
+      "nozzleDirectionDegrees": 186,
+      "unitVector": [
+        -0.9945218953682733,
+        -0.1045284632676535
+      ]
+    },
+    {
+      "unit": "purple",
+      "pose": "brake",
+      "socket": "thruster-main",
+      "position": {
+        "x": 65.88159573622346,
+        "y": 72.57843868301342
+      },
+      "nozzleDirectionDegrees": 174,
+      "unitVector": [
+        -0.9945218953682733,
+        0.10452846326765373
+      ]
+    },
+    {
+      "unit": "purple",
+      "pose": "draw",
+      "socket": "thruster-main",
+      "position": {
+        "x": 66.0,
+        "y": 71.0
+      },
+      "nozzleDirectionDegrees": 180,
+      "unitVector": [
+        -1.0,
+        1.2246467991473532e-16
+      ]
+    },
+    {
+      "unit": "purple",
+      "pose": "cut",
+      "socket": "thruster-main",
+      "position": {
+        "x": 72.27179119346489,
+        "y": 69.65164171151912
+      },
+      "nozzleDirectionDegrees": 186,
+      "unitVector": [
+        -0.9945218953682733,
+        -0.1045284632676535
+      ]
+    },
+    {
+      "unit": "green",
+      "pose": "a0",
+      "socket": "thruster-main",
+      "position": {
+        "x": 54.0,
+        "y": 71.0
+      },
+      "nozzleDirectionDegrees": 128.6598082540901,
+      "unitVector": [
+        -0.6246950475544244,
+        0.7808688094430303
+      ]
+    },
+    {
+      "unit": "green",
+      "pose": "dash",
+      "socket": "thruster-main",
+      "position": {
+        "x": 59.32109413515044,
+        "y": 64.71088554211023
+      },
+      "nozzleDirectionDegrees": 134.6598082540901,
+      "unitVector": [
+        -0.7028959193857219,
+        0.7112927150694718
+      ]
+    },
+    {
+      "unit": "green",
+      "pose": "brake",
+      "socket": "thruster-main",
+      "position": {
+        "x": 54.93089867790899,
+        "y": 69.51919485242229
+      },
+      "nozzleDirectionDegrees": 122.65980825409011,
+      "unitVector": [
+        -0.539649886056278,
+        0.841889541733027
+      ]
+    },
+    {
+      "unit": "green",
+      "pose": "draw",
+      "socket": "thruster-main",
+      "position": {
+        "x": 55.0,
+        "y": 67.0
+      },
+      "nozzleDirectionDegrees": 128.6598082540901,
+      "unitVector": [
+        -0.6246950475544244,
+        0.7808688094430303
+      ]
+    },
+    {
+      "unit": "green",
+      "pose": "cut",
+      "socket": "thruster-main",
+      "position": {
+        "x": 61.32109413515044,
+        "y": 64.71088554211023
+      },
+      "nozzleDirectionDegrees": 134.6598082540901,
+      "unitVector": [
+        -0.7028959193857219,
+        0.7112927150694718
+      ]
     }
-  ]
+  ],
+  "reverseJet": "Desired braking plume direction is FX-controlled; physical original port itself does not swivel."
 }

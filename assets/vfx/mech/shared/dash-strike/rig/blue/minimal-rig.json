@@ -362,6 +362,45 @@
           0
         ],
         "reason": "Clear the isolated inherited four-pixel inner-leg fragment as requested."
+      },
+      {
+        "position": [
+          64,
+          84
+        ],
+        "rgba": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "reason": "2026-10-03 requested check: this 3px horizontal notch is absent from the inverse-mapped accepted hover source; close with original dark overlap/outline."
+      },
+      {
+        "position": [
+          65,
+          84
+        ],
+        "rgba": [
+          34,
+          42,
+          92,
+          255
+        ],
+        "reason": "2026-10-03 requested check: this 3px horizontal notch is absent from the inverse-mapped accepted hover source; close with original dark overlap/outline."
+      },
+      {
+        "position": [
+          66,
+          84
+        ],
+        "rgba": [
+          34,
+          42,
+          92,
+          255
+        ],
+        "reason": "2026-10-03 requested check: this 3px horizontal notch is absent from the inverse-mapped accepted hover source; close with original dark overlap/outline."
       }
     ],
     "brake": [

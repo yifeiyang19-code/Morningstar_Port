@@ -24,7 +24,7 @@
       "afterSha256": "2328238e98ad95d37770ff565777fdc215332f3f232498b09bd1d1b19606f111"
     },
     "dash": {
-      "changedPixels": 9,
+      "changedPixels": 12,
       "onlyListedDarkRepairsAndStrayCleanup": true,
       "outsideRepairDifferencePixels": 0,
       "upperTransformUnchanged": true,
@@ -32,7 +32,7 @@
       "horizontalBarrelTranslationUnchanged": true,
       "normalThighNegativeSpacePreserved": true,
       "beforeSha256": "124ab9c88aafca75f797b0e8edbaf4d3868282e98fd92a4118d4387d4ce712ee",
-      "afterSha256": "abc2a51a7c071edb1eeea7ed1b13ac0cd9f45f39583618094e892f2f98d62e40"
+      "afterSha256": "48882baadfec8bc126dc9bf30d9eb98e0400a4dee54bb3386ad7335b80e6da8a"
     },
     "brake": {
       "changedPixels": 13,

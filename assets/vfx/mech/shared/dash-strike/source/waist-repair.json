@@ -259,6 +259,45 @@
           0
         ],
         "reason": "Clear the isolated inherited four-pixel inner-leg fragment as requested."
+      },
+      {
+        "position": [
+          64,
+          84
+        ],
+        "rgba": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "reason": "2026-10-03 requested check: this 3px horizontal notch is absent from the inverse-mapped accepted hover source; close with original dark overlap/outline."
+      },
+      {
+        "position": [
+          65,
+          84
+        ],
+        "rgba": [
+          34,
+          42,
+          92,
+          255
+        ],
+        "reason": "2026-10-03 requested check: this 3px horizontal notch is absent from the inverse-mapped accepted hover source; close with original dark overlap/outline."
+      },
+      {
+        "position": [
+          66,
+          84
+        ],
+        "rgba": [
+          34,
+          42,
+          92,
+          255
+        ],
+        "reason": "2026-10-03 requested check: this 3px horizontal notch is absent from the inverse-mapped accepted hover source; close with original dark overlap/outline."
       }
     ],
     "brake": [
@@ -557,5 +596,53 @@
       "hoverClearanceSourcePixels": 13,
       "contacts": []
     }
+  },
+  "followupInspection": {
+    "date": "2026-10-03",
+    "a0": {
+      "framePosition": [
+        66,
+        76
+      ],
+      "sourcePosition": [
+        69,
+        72
+      ],
+      "sourceHasHole": true,
+      "action": "preserved-original-hole"
+    },
+    "dash": {
+      "framePositions": [
+        [
+          64,
+          84
+        ],
+        [
+          65,
+          84
+        ],
+        [
+          66,
+          84
+        ]
+      ],
+      "sourcePositions": [
+        [
+          64,
+          86
+        ],
+        [
+          65,
+          86
+        ],
+        [
+          66,
+          86
+        ]
+      ],
+      "sourceHasGap": false,
+      "action": "closed-three-new-seam-pixels"
+    },
+    "unchanged": "Accepted upper movement, nozzle, barrel and remaining anatomy."
   }
 }
