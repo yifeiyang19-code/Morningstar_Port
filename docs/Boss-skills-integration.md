@@ -94,3 +94,23 @@ node tools/acceptance_boss.cjs
 | `phantom-parried` | `{x,y}`，该斩实际被Parry时发送；仍继续飞到终点，且不取消其余斩 |
 
 规则与事件检查 `node tools/check_full_port_arsenal.mjs` 全部PASS；`node tools/acceptance_phantom.cjs` 8步实机PASS、0错误（本地 `artifacts/acceptance/boss-phantom/2026-10-03T19-43-23-990Z/`），含实际F逐斩格挡、空格跳跃、M暂停、左右镜像、Cargo实际地形穿越事件、施法者环境击晕与离屏后已释放幻影继续、R清理。指定起招和初始位置是隔离夹具，不算全图通行或整招平衡新验收。
+
+## 2026-10-03 连续威吓突进接口
+
+正式场景使用 `FullPortRush`，仍占用 `pressure.action.kind === 'scare'`，保留主动轮转、通用出招间隔、8秒普通/3秒狂暴技能冷却及旧战斗日志。用户推荐数值集中在 `RUSH_TUNING`：普通默认3段/学习2–4/狂暴5，首段800ms/后段350ms预警、2600/s/1800最远、段间250ms、末段后900ms收招、每段125/总250。薄墙先于玩家碰撞截断，撞墙只停当前段，Parry停止整套并沿用2300ms硬直；原危险箱/承重环境模块保持，不新增爆炸箱或破坏规则。货箱/结构与突进之间原本未有专属主动撞击破坏绑定，此次也不添加，不能据此宣称环境组合验收通过。
+
+推荐假设：每段用起手时玩家当前速度线性预判，提前量为「本段预警时间＋按当前距离估算的冲刺到达时间」（距离上限1800），参数可调。方向用Boss和玩家脚底坐标推算，避免同层玩家较矮导致Boss直接撞入地板；锁定后不修正。细蓝锁定线按用户本次指定，蓝残影复用现有机体帧，不带物理/伤害。实体移动同步Phaser3.80.1的帧位置，避免POST_UPDATE再加一遍位移；所有时长和残影消散走世界钟。
+
+事件同时写入战斗日志并由 `scene.events` 发出，公共字段 `{castId,segment,count,worldMs}`，`segment` 从1开始、`count` 为本次锁定段数。
+
+| 事件 | 专用字段与时机 |
+|---|---|
+| `rush-warning` | `{x,y,targetX,targetY,dx,dy,warningMs}`，每段锁定时一次；x/y是Boss脚底出发点，targetX/targetY是预判玩家脚底；dx/dy为锁定单位方向 |
+| `rush-dash` | `{x,y,dx,dy,speed}`，每段真正出手时一次；x/y为实际脚底起点，speed单位世界单位/秒 |
+| `rush-stop` | `{reason,x,y}`，当前冲刺停止时；常规原因 `wall` / `range` / `edge`，被打断时保留实际中断原因，例如 `parry`、`stagger`、`environment hit` |
+| `rush-hit` | `{x,y,amount}`，玩家实际受到正值伤害时；每段最多一次，预算耗尽、无敌或闪烁不假报伤害 |
+| `rush-end` | `{reason:'complete'|'cancel'|'parry'}`，整套仅一次；未出手阶段被取消也发，末段收招结束才发complete，Parry先stop后end |
+
+验收入口：`node tools/check_full_port_rush.mjs` 与 `node tools/acceptance_rush.cjs`。阶段状态为已实现待用户体验；推荐数值不视为平衡已通过。
+
+27条专项断言PASS；实机9步PASS、0浏览器错误，证据在本地 `artifacts/acceptance/rush-v2/2026-10-03T19-50-43-889Z/`。真实D建立速度预判，F中断整套，M冻结预警/冲刺/残影，R清理；观测实体与精灵均为2600/s、首段1800距离、125×2共用250、350/250/900ms时间轴和现有西边界撞墙后继续下一段。实测发现的半宽舍入误取消已修：停止点留1世界单位间隙，并增加小数体宽回归。此前FAIL日志/截图保留在19-47-26-637Z目录；初始定位和指定起招是隔离夹具，不算通行或自由战斗验收。

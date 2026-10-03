@@ -10,6 +10,7 @@ import FullPortAnchorSweep from './FullPortAnchorSweep.js';
 import FullPortAirspace from './FullPortAirspace.js';
 import FullPortFracture from './FullPortFracture.js';
 import FullPortOverpressure from './FullPortOverpressure.js';
+import FullPortRush from './FullPortRush.js';
 
 export default class FullPortPressure extends ReworkBossPressure {
  constructor(e){
@@ -25,18 +26,18 @@ export default class FullPortPressure extends ReworkBossPressure {
   this.airspace=new FullPortAirspace(this);
   this.fracture=new FullPortFracture(this);
   this.overpressure=new FullPortOverpressure(this);
+  this.rush=new FullPortRush(this);
   this.rotation=0;this.meleeSafeUntil=0;
   this.arsenal.ready.slaughter=3000;this.nextScare=1500;
  }
  start(kind){
+  if(kind==='scare')return this.rush.start();
   if(kind==='gravity'&&(this.airspace?.occupied()||this.overpressure?.occupied()))return false;
   super.start(kind);
   if(this.action?.kind!==kind)return false;
-  if(kind==='scare'){this.nextScare=this.e.clock+(this.berserk?3000:8000);this.action.distance=Math.min(this.berserk?1600:1100,Math.abs(this.scene.player.body.center.x-this.scene.boss.body.center.x)+160);}
   return true;
  }
  get berserk(){return this.e.energy?.phase==='berserk';}
- get rushSpeed(){return this.berserk?2600:1400;}
  cooldownSlots(){return [[this,'nextScare'],[this,'nextGravity'],[this.arsenal.ready,'slaughter'],[this.arsenal.ready,'missiles'],[this.skills.ready,'scavenger'],[this.support.ready,'drones'],[this.support.ready,'suppression'],[this.prediction,'ready'],[this.barrier,'ready'],...[this.magnetic,this.anchorSweep,this.airspace,this.fracture,this.overpressure].map(module=>[module,'readyAt'])];}
  onBerserk(){for(const [object,key] of this.cooldownSlots())if(object!==this.magnetic&&object[key]>this.e.clock)object[key]=this.e.clock+(object[key]-this.e.clock)*.4;}
  busy(){return Boolean(this.support.action||this.support.bombs.length||this.support.bullets.length||this.action||this.arsenal.action||this.skills.action||this.prediction.action||this.prediction.projectile||this.magnetic.action||this.magnetic.hasDangerousFlights()||this.shaftJet.action||this.anchorSweep.action||this.anchorSweep.hasDangerousFlights()||this.airspace.action||this.fracture.action||this.overpressure.action||this.barrier.action);}
@@ -54,7 +55,7 @@ export default class FullPortPressure extends ReworkBossPressure {
   const clear=()=>this.clearLine(b.center,p.center),melee=()=>e.clock>=(this.meleeSafeUntil||0);
   const modules=['magnetic','shaftJet','anchorSweep','airspace','fracture','overpressure','prediction'];
   const candidates=[
-   ['scare',()=>melee()&&e.clock>=this.nextScare&&distance>270&&distance<850&&Math.abs(p.bottom-b.bottom)<140&&clear(),()=>this.start('scare'),()=>super.update(delta)],
+   ['scare',()=>melee()&&e.clock>=this.nextScare&&distance>270&&distance<850&&Math.abs(p.bottom-b.bottom)<140&&clear(),()=>this.start('scare'),()=>this.rush.update(delta)],
    ['slaughter',()=>melee()&&e.clock>=this.arsenal.ready.slaughter&&distance<800&&clear(),()=>this.arsenal.start('slaughter'),()=>this.arsenal.update(delta)],
    ...modules.map(name=>[name,()=>this[name].choose(),()=>this[name].start(),()=>this[name].update(delta)]),
    ['barrier',()=>!this.skills.fields.length&&!this.airspace.occupied()&&!this.overpressure.occupied()&&this.barrier.choose(),()=>this.barrier.start(),()=>this.barrier.update(delta)],
@@ -74,6 +75,7 @@ export default class FullPortPressure extends ReworkBossPressure {
   return false;
  }
  updateAction(delta){
+  if(this.action?.kind==='scare')return this.rush.update(delta);
   if(this.support.action)return this.support.update(delta);
   // Released support ordnance survives interruption and occupies the direct-attack slot.
   if(this.support.bombs.length||this.support.bullets.length)return true;
@@ -97,5 +99,5 @@ export default class FullPortPressure extends ReworkBossPressure {
   }
   return this.action||this.arsenal.action?super.update(delta):false;
  }
- cancel(reason='interrupted'){this.overpressure?.cancel(reason);this.fracture?.cancel(reason);this.airspace?.cancel(reason);this.anchorSweep?.cancel(reason);this.shaftJet?.cancel(reason);this.magnetic?.cancel(reason);this.prediction?.cancel(reason);this.barrier?.cancel(reason);this.support?.cancel(reason);this.skills?.cancel(reason);super.cancel(reason);}
+ cancel(reason='interrupted'){this.rush?.cancel(reason);this.overpressure?.cancel(reason);this.fracture?.cancel(reason);this.airspace?.cancel(reason);this.anchorSweep?.cancel(reason);this.shaftJet?.cancel(reason);this.magnetic?.cancel(reason);this.prediction?.cancel(reason);this.barrier?.cancel(reason);this.support?.cancel(reason);this.skills?.cancel(reason);super.cancel(reason);}
 }
