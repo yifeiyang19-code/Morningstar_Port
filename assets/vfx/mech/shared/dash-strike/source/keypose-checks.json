@@ -1,0 +1,29 @@
+{
+  "neutralDifferencePixels": {
+    "blue": 0,
+    "purple": 0,
+    "green": 0
+  },
+  "maxRigidJointLengthResidual": 1.5987211554602254e-14,
+  "lockedPaletteOnly": true,
+  "binaryAlpha": true,
+  "frameSize": [
+    192,
+    192
+  ],
+  "pivot": {
+    "x": 96,
+    "y": 128
+  },
+  "scale": {
+    "numerator": 25,
+    "denominator": 6
+  },
+  "noGroundPenetration": true,
+  "deformedCels": 3,
+  "deformedCelRule": "One shared dash-peak per unit; not a loop or runtime stretch",
+  "runtimeFilesMax2048": true,
+  "fullAnimationProduced": false,
+  "gameCodeChanged": false,
+  "mainMergedFromThisBranch": false
+}

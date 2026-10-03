@@ -1,0 +1,448 @@
+{
+  "schemaVersion": 1,
+  "packageId": "mech.shared.dash-strike",
+  "kind": "mech",
+  "status": "implemented-awaiting-review",
+  "sheets": [
+    {
+      "id": "blue-keys",
+      "file": "blue-keys.png",
+      "frameWidth": 192,
+      "frameHeight": 192,
+      "columns": 3,
+      "rows": 1,
+      "frameCount": 3,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 6
+      },
+      "pivot": {
+        "x": 96,
+        "y": 128
+      },
+      "mirrorX": true,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "actor",
+      "stretch": "none",
+      "palette": "palettes/blue.png"
+    },
+    {
+      "id": "purple-keys",
+      "file": "purple-keys.png",
+      "frameWidth": 192,
+      "frameHeight": 192,
+      "columns": 3,
+      "rows": 1,
+      "frameCount": 3,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 6
+      },
+      "pivot": {
+        "x": 96,
+        "y": 128
+      },
+      "mirrorX": true,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "actor",
+      "stretch": "none",
+      "palette": "palettes/purple.png"
+    },
+    {
+      "id": "green-keys",
+      "file": "green-keys.png",
+      "frameWidth": 192,
+      "frameHeight": 192,
+      "columns": 3,
+      "rows": 1,
+      "frameCount": 3,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 6
+      },
+      "pivot": {
+        "x": 96,
+        "y": 128
+      },
+      "mirrorX": true,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "actor",
+      "stretch": "none",
+      "palette": "palettes/green.png"
+    }
+  ],
+  "animations": [],
+  "frameData": {
+    "blue-keys": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 41,
+          "y": 59,
+          "width": 80,
+          "height": 69
+        },
+        "sockets": {
+          "grip": {
+            "x": 115.53439306459599,
+            "y": 66.61317645827381
+          },
+          "blade-origin": {
+            "x": 118.5051972708207,
+            "y": 66.19565715539362
+          },
+          "phantom-origin": {
+            "x": 76.98277907312568,
+            "y": 84.636265288163
+          },
+          "thruster": {
+            "x": 63.40698191695921,
+            "y": 81.6870736065963
+          }
+        },
+        "contacts": [
+          {
+            "x": 62.0,
+            "y": 128
+          },
+          {
+            "x": 97.0,
+            "y": 128
+          }
+        ]
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 48,
+          "y": 73,
+          "width": 83,
+          "height": 53
+        },
+        "sockets": {
+          "grip": {
+            "x": 71.69242341281593,
+            "y": 113.8064903684233
+          },
+          "blade-origin": {
+            "x": 67.98657913591464,
+            "y": 114.04181087384198
+          },
+          "phantom-origin": {
+            "x": 100.52473095393854,
+            "y": 97.38915569469276
+          },
+          "thruster": {
+            "x": 99.10015332546344,
+            "y": 84.92878206736005
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 52,
+          "y": 63,
+          "width": 76,
+          "height": 65
+        },
+        "sockets": {
+          "grip": {
+            "x": 123.01213861203607,
+            "y": 83.20995075363412
+          },
+          "blade-origin": {
+            "x": 125.94658141423749,
+            "y": 83.83368582608739
+          },
+          "phantom-origin": {
+            "x": 79.63535241366723,
+            "y": 85.44296425824211
+          },
+          "thruster": {
+            "x": 66.23250918248077,
+            "y": 81.78731201544889
+          }
+        },
+        "contacts": [
+          {
+            "x": 62.0,
+            "y": 128
+          },
+          {
+            "x": 97.0,
+            "y": 128
+          }
+        ]
+      }
+    ],
+    "purple-keys": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 49,
+          "y": 57,
+          "width": 96,
+          "height": 67
+        },
+        "sockets": {
+          "grip": {
+            "x": 80.33596940206672,
+            "y": 105.92699147456105
+          },
+          "blade-origin": {
+            "x": 49.56200688222969,
+            "y": 108.78457091466593
+          },
+          "phantom-origin": {
+            "x": 101.76473095393854,
+            "y": 97.38915569469276
+          },
+          "thruster": {
+            "x": 100.34015332546343,
+            "y": 84.92878206736005
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 66,
+          "y": 49,
+          "width": 64,
+          "height": 79
+        },
+        "sockets": {
+          "grip": {
+            "x": 106.13404479326792,
+            "y": 90.39017668927752
+          },
+          "blade-origin": {
+            "x": 130.14951605456815,
+            "y": 83.37183357300984
+          },
+          "phantom-origin": {
+            "x": 90.10313031621658,
+            "y": 95.52168129283395
+          },
+          "thruster": {
+            "x": 82.7940601414107,
+            "y": 83.70738938939077
+          }
+        },
+        "contacts": [
+          {
+            "x": 72.0,
+            "y": 128
+          },
+          {
+            "x": 104.0,
+            "y": 128
+          }
+        ]
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 43,
+          "y": 56,
+          "width": 80,
+          "height": 72
+        },
+        "sockets": {
+          "grip": {
+            "x": 98.81623886165407,
+            "y": 97.00046879768888
+          },
+          "blade-origin": {
+            "x": 123.47784057081697,
+            "y": 101.22011346739906
+          },
+          "phantom-origin": {
+            "x": 80.63535241366722,
+            "y": 95.44296425824211
+          },
+          "thruster": {
+            "x": 67.23250918248077,
+            "y": 91.78731201544889
+          }
+        },
+        "contacts": [
+          {
+            "x": 66.0,
+            "y": 128
+          },
+          {
+            "x": 102.0,
+            "y": 128
+          }
+        ]
+      }
+    ],
+    "green-keys": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 19,
+          "y": 67,
+          "width": 125,
+          "height": 57
+        },
+        "sockets": {
+          "grip": {
+            "x": 66.04928828104767,
+            "y": 95.68474292008248
+          },
+          "blade-origin": {
+            "x": 21.903376321253432,
+            "y": 101.19831466995433
+          },
+          "phantom-origin": {
+            "x": 99.28473095393855,
+            "y": 97.38915569469276
+          },
+          "thruster": {
+            "x": 97.86015332546343,
+            "y": 84.92878206736005
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 61,
+          "y": 48,
+          "width": 76,
+          "height": 80
+        },
+        "sockets": {
+          "grip": {
+            "x": 100.40024069086446,
+            "y": 78.24129063509392
+          },
+          "blade-origin": {
+            "x": 134.60512115000134,
+            "y": 66.62121521467787
+          },
+          "phantom-origin": {
+            "x": 88.10313031621658,
+            "y": 91.52168129283395
+          },
+          "thruster": {
+            "x": 80.7940601414107,
+            "y": 79.70738938939077
+          }
+        },
+        "contacts": [
+          {
+            "x": 70.0,
+            "y": 128
+          },
+          {
+            "x": 99.0,
+            "y": 128
+          }
+        ]
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 50,
+          "y": 50,
+          "width": 77,
+          "height": 78
+        },
+        "sockets": {
+          "grip": {
+            "x": 88.80532128066025,
+            "y": 95.55367780243492
+          },
+          "blade-origin": {
+            "x": 124.64236997953054,
+            "y": 100.10405586967283
+          },
+          "phantom-origin": {
+            "x": 78.63535241366723,
+            "y": 91.44296425824211
+          },
+          "thruster": {
+            "x": 65.23250918248077,
+            "y": 87.78731201544889
+          }
+        },
+        "contacts": [
+          {
+            "x": 64.0,
+            "y": 128
+          },
+          {
+            "x": 97.0,
+            "y": 128
+          }
+        ]
+      }
+    ]
+  },
+  "audio": [],
+  "sources": [
+    {
+      "files": [
+        "blue-keys.png",
+        "purple-keys.png",
+        "green-keys.png"
+      ],
+      "classification": "modified",
+      "origin": "assets/images/boss/blue_idle.png and assets/images/brothers/purple_idle.png, green_idle.png frame 0; existing blue rigid kit and original brother partition",
+      "license": "existing-project-asset",
+      "changes": "Original-pixel articulation with RotSprite; same shared pose specification; one offline dash-peak deformation explicitly requested by user; no AI redraw"
+    }
+  ],
+  "approvals": [],
+  "review": {
+    "image": "source/keyposes-review.png",
+    "cameraResolution": [
+      1920,
+      1080
+    ],
+    "combatZoom": 0.48,
+    "poseIds": [
+      "separate",
+      "dash",
+      "cut",
+      "brake"
+    ],
+    "inbetweensProduced": false,
+    "scope": "Key poses only. Full motion and direction banks wait for user approval."
+  },
+  "handoff": {
+    "readyForFinalIntegration": false,
+    "productionGate": "四个关键姿势等待用户确认；通过后才制作完整动画",
+    "notes": "Phantom b/c/d purple+green; blue caster a per real 700ms release event. Scare b/d blue and blended afterimage frames. No timers or damage logic in package."
+  },
+  "directionMethod": {
+    "status": "planned-after-key-approval",
+    "localRangeDegrees": [
+      -90,
+      90
+    ],
+    "stepDegrees": 5,
+    "zero": "right",
+    "positive": "down/clockwise",
+    "rear": "mirrorX together with sockets",
+    "bodyAimRotation": false,
+    "rule": "Keep phase body posture fixed across directions; solve arm, wrist and leg direction variants, do not rotate whole machine. Movement path comes from skill core.",
+    "stretch": "Only the single acceleration peak is baked with deformation; every other frame rigid."
+  }
+}
