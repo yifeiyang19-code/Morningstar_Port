@@ -29,6 +29,17 @@ export function segmentRectFraction(x,y,nx,ny,rect,pad=0){
   }
   return enter;
 }
+// Observation only: report actual lane crossings without stopping the phantom.
+export function phantomTerrainPasses(previous,next,y,rects,seen=new Set()){
+  const passes=[];
+  for(const rect of rects){
+    if(seen.has(rect))continue;
+    const fraction=segmentRectFraction(previous,y,next,y,rect);
+    if(fraction===null)continue;
+    seen.add(rect);passes.push({fraction,x:previous+(next-previous)*fraction,y,terrain:[...rect]});
+  }
+  return passes.sort((a,b)=>a.fraction-b.fraction);
+}
 
 export default class FullPortArsenal extends ReworkBossArsenal {
   constructor(owner){super(owner);delete this.ready.current;this.castSerial=0;}
@@ -55,13 +66,19 @@ export default class FullPortArsenal extends ReworkBossArsenal {
     // An independent phantom finishing must not shorten its caster's stun or hurt pose.
     if(this.e.clock>=(this.e.stunUntil||0)&&!this.e.result)this.s.boss.play('blue_idle_anim',true);
   }
-  contact(source,canParry=true){
+  phantomEvent(name,a,strike,data={}){
+    const payload={castId:a.castId,index:strike?.index,unit:strike?.index%2?'green':'purple',...data,worldMs:this.e.clock};
+    this.e.log(name,payload);this.s.events?.emit?.(name,payload);
+  }
+  contact(source,canParry=true,strike){
     const e=this.e,a=this.action;
     if(this.s.playerController.blinkAbility.isBlinking){e.log('arsenal-evade',{attack:source});return;}
     if(canParry&&e.clock>=e.parryStart+50&&e.clock<=e.parryUntil){
+      if(source==='Slaughter'&&strike)this.phantomEvent('phantom-parried',a,strike,{x:this.s.player.body.center.x,y:this.s.player.body.center.y});
       e.log('arsenal-projectile-parried',{attack:source,castId:a?.castId});e.parrySuccess({phantom:true});return;
     }
-    e.hurt(source,{amount:source==='Slaughter'?90:60,castId:a?.castId,cap:source==='Slaughter'?540:480});
+    const amount=e.hurt(source,{amount:source==='Slaughter'?90:60,castId:a?.castId,cap:source==='Slaughter'?540:480});
+    if(source==='Slaughter'&&strike&&amount>0)this.phantomEvent('phantom-hit',a,strike,{x:this.s.player.body.center.x,y:this.s.player.body.center.y,amount});
   }
   updateMissiles(a,age,dt){
     const b=this.s.boss.body,x=b.center.x+Math.cos(a.angle)*38,y=b.center.y-18;
@@ -116,7 +133,7 @@ export default class FullPortArsenal extends ReworkBossArsenal {
     const warning=this.s.add.sprite(sx,feet,purple?'purple_warning':'green_warning',0).setOrigin(.5,1).setScale(25/6).setFlipX(facing<0).setDepth(450);
     this.objects.push(warning);mech.setVisible(false);
     const warningLine=new PhantomWarningLine(this.s,sx,ex,feet-45);this.objects.push(...warningLine.objects);
-    const strike={index,sx,ex,sy,feet,hitY:feet-45,facing,color,mech,warning,warningLine,previous:sx,ghosts:[],nextTrailAt:0,view};
+    const strike={index,sx,ex,sy,feet,hitY:feet-45,facing,color,mech,warning,warningLine,previous:sx,ghosts:[],nextTrailAt:0,view,terrainPassed:new Set()};
     this.e.log('slash-lock',{index,unit:purple?'purple':'green',x:p.center.x,sx,ex,dir,feet,warningMs:PHANTOM_TUNING.warning,speed:PHANTOM_TUNING.speed,view});return strike;
   }
   update(delta){
@@ -155,6 +172,8 @@ export default class FullPortArsenal extends ReworkBossArsenal {
       }
       if(!strike.released){
         strike.released=true;strike.warning.destroy();strike.warningLine.destroy();strike.mech.setVisible(true);
+        const boss=this.s.boss.body.center;
+        this.phantomEvent('phantom-release',a,strike,{x:boss.x,y:boss.y,spawnX:strike.sx,spawnY:strike.feet,endX:strike.ex,facing:strike.facing,speed:PHANTOM_TUNING.speed});
         strike.slash=this.sprite('slash',strike.sx,strike.feet-200,440,520).setTint(strike.color).setFlipX(strike.facing<0);
         this.e.log('slash-strike',{index:strike.index,unit:strike.index%2?'green':'purple',sx:strike.sx,ex:strike.ex,feet:strike.feet,speed:PHANTOM_TUNING.speed});this.e.sound('destruction_fire_clean');
       }
@@ -162,6 +181,9 @@ export default class FullPortArsenal extends ReworkBossArsenal {
         const x=strike.sx+strike.facing*Math.min(Math.abs(strike.ex-strike.sx),PHANTOM_TUNING.speed*flightAge/1000);
         strike.mech.setPosition(x,strike.feet).setFrame(3+Math.min(2,Math.floor(flightAge/30))).setAlpha(1);
         strike.slash.setPosition(x+strike.facing*36,strike.feet-200).setRotation(strike.facing*.2);
+        for(const pass of phantomTerrainPasses(strike.previous,x,strike.hitY,this.s.arena.solidRects,strike.terrainPassed)){
+          this.phantomEvent('phantom-pass-terrain',a,strike,{x:pass.x,y:pass.y,terrain:pass.terrain});
+        }
         while(strike.nextTrailAt<=flightAge&&strike.nextTrailAt<=Math.abs(strike.ex-strike.sx)/PHANTOM_TUNING.speed*1000){
           const gx=strike.sx+strike.facing*PHANTOM_TUNING.speed*strike.nextTrailAt/1000;
           const ghost=this.s.add.sprite(gx,strike.feet,strike.mech.texture.key,5)
@@ -170,7 +192,7 @@ export default class FullPortArsenal extends ReworkBossArsenal {
         }
         if(!strike.hit){
           const p=this.s.player.body,fraction=segmentRectFraction(strike.previous,strike.hitY,x+strike.facing*40,strike.hitY,[p.x-12,p.y-22,p.width+24,p.height+44]);
-          if(fraction!==null){strike.hit=true;this.contact('Slaughter');if(!this.action)return;}
+          if(fraction!==null){strike.hit=true;this.contact('Slaughter',true,strike);if(!this.action)return;}
         }
         strike.previous=x;
         if(Math.abs(x-strike.ex)<.001)strike.endedAt=age;

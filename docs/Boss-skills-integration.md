@@ -81,3 +81,16 @@ node tools/acceptance_boss.cjs
 以上为开发自测证据，状态仍为已实现待验收，未标记用户已通过。
 
 正式目录合入后复验：在 C:\Morningstar_Port 当前地图上重新运行 Boss 浏览器验收，9步骤全部PASS（2026-09-28T19-14-56-161Z）。报告为 boss-skills/integrated-result.json；两张实机PNG已更新为此次组合运行的截图。地图美术及共享设计文档的其他未提交工作保留。
+
+## 2026-10-03 幻影事件接口
+
+只补观察事件，保持已通过的6斩、700ms间隔、1600ms预警、2100/s、逐斩90/总540、逐斩Parry及释放后贯穿至锁定屏幕端规则。所有事件同时写入战斗日志并由 `scene.events` 发出，公共字段 `{castId,index,unit:'purple'|'green',worldMs}`；`index` 从0开始。
+
+| 事件 | 专用字段与时机 |
+|---|---|
+| `phantom-release` | `{x,y,spawnX,spawnY,endX,facing,speed}`，该斩真正释放时一次；x/y是Boss本体中心，spawnX/spawnY是实际屏幕端出生的脚底锚点，事件不把幻影改成从Boss身边生成 |
+| `phantom-pass-terrain` | `{x,y,terrain:[x,y,w,h]}`，按真实锁定路线扫过实体矩形的进入位置发送，每斩每个实体只一次；不截断轨迹、不改实体碰撞 |
+| `phantom-hit` | `{x,y,amount}`，玩家实际受到正值伤害后发送；闪烁、无敌或预算耗尽不假报命中 |
+| `phantom-parried` | `{x,y}`，该斩实际被Parry时发送；仍继续飞到终点，且不取消其余斩 |
+
+规则与事件检查 `node tools/check_full_port_arsenal.mjs` 全部PASS；`node tools/acceptance_phantom.cjs` 8步实机PASS、0错误（本地 `artifacts/acceptance/boss-phantom/2026-10-03T19-43-23-990Z/`），含实际F逐斩格挡、空格跳跃、M暂停、左右镜像、Cargo实际地形穿越事件、施法者环境击晕与离屏后已释放幻影继续、R清理。指定起招和初始位置是隔离夹具，不算全图通行或整招平衡新验收。
