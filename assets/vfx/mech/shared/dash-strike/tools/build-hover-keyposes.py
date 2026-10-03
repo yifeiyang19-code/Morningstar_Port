@@ -1,4 +1,5 @@
 """Blue hover dash keys: approved original parts, fixed proportions, no whole-actor transforms."""
+raise SystemExit('Large articulation rejected by user. Use build-minimal-keyposes.py; direct approved hover frame only.')
 from pathlib import Path
 import json, math, hashlib, shutil
 import numpy as np

@@ -1,0 +1,196 @@
+{
+  "baseFrame": "blue-hover-reference.png",
+  "source": "assets/vfx/mech/blue/rail-tether/lock.png",
+  "sourceSha256": "3586ca2814e37819b006ca0d11b1825d0b81d7a6714754b45b0fab12ebbe4860",
+  "splitReassembledDifferencePixels": 0,
+  "upperRotationPivot": [
+    81.0,
+    83.0
+  ],
+  "horizontalBarrelCompensation": "Original endpoint bitmap translated to the rotated wrist; never angled, stretched or replaced",
+  "partsSha256": {
+    "minimal-upper": "9bcb69650391d353df7566efe95c1d156c71058f7e9d0437bf447358eac58dbf",
+    "minimal-legs": "a48c545c8d8ea44f61f022c9afd80b0de6f236f71367c9e108d7584c002caee7",
+    "horizontal-barrel": "e2cc7ca47b4558fdf8ae53d90a870d5e3073a4bae0d9ae5d5d6acd60204f48a0"
+  },
+  "pixelEdits": {
+    "a0": [],
+    "dash": [],
+    "brake": [
+      {
+        "position": [
+          88,
+          85
+        ],
+        "rgba": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "originalPosition": [
+          85,
+          85
+        ],
+        "reason": "Keep one original waist/thigh overlap row; repair the 1px seam without new artwork."
+      },
+      {
+        "position": [
+          89,
+          85
+        ],
+        "rgba": [
+          86,
+          106,
+          137,
+          255
+        ],
+        "originalPosition": [
+          86,
+          85
+        ],
+        "reason": "Keep one original waist/thigh overlap row; repair the 1px seam without new artwork."
+      },
+      {
+        "position": [
+          90,
+          85
+        ],
+        "rgba": [
+          86,
+          106,
+          137,
+          255
+        ],
+        "originalPosition": [
+          87,
+          85
+        ],
+        "reason": "Keep one original waist/thigh overlap row; repair the 1px seam without new artwork."
+      },
+      {
+        "position": [
+          91,
+          85
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "originalPosition": [
+          88,
+          85
+        ],
+        "reason": "Keep one original waist/thigh overlap row; repair the 1px seam without new artwork."
+      },
+      {
+        "position": [
+          92,
+          85
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "originalPosition": [
+          89,
+          85
+        ],
+        "reason": "Keep one original waist/thigh overlap row; repair the 1px seam without new artwork."
+      },
+      {
+        "position": [
+          93,
+          85
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "originalPosition": [
+          90,
+          85
+        ],
+        "reason": "Keep one original waist/thigh overlap row; repair the 1px seam without new artwork."
+      },
+      {
+        "position": [
+          94,
+          85
+        ],
+        "rgba": [
+          34,
+          42,
+          92,
+          255
+        ],
+        "originalPosition": [
+          91,
+          85
+        ],
+        "reason": "Keep one original waist/thigh overlap row; repair the 1px seam without new artwork."
+      }
+    ]
+  },
+  "seamRepair": {
+    "sourceOwnership": "Keep original arm and waist pixels through row85 in the upper group; lower-body translation begins at86. This fixes the new 8px/1px detached clusters from the first split, without deleting original pixels. D also restores 7 original waist overlap pixels at y85."
+  },
+  "thrusterOriginalKitPort": [
+    10,
+    48
+  ],
+  "thrusterApprovedFramePort": [
+    57.29881731324359,
+    69.22291350702368
+  ],
+  "poseSpecs": [
+    {
+      "id": "a0",
+      "label": "A0 蓄力",
+      "upperAngle": 0,
+      "upperShift": [
+        -3,
+        4
+      ],
+      "legsShift": [
+        0,
+        4
+      ],
+      "hint": "降低4px · 上身后移3px · 不转动"
+    },
+    {
+      "id": "dash",
+      "label": "B 悬浮冲刺",
+      "upperAngle": 6,
+      "upperShift": [
+        0,
+        0
+      ],
+      "legsShift": [
+        -3,
+        -1
+      ],
+      "hint": "上半身前倾6° · 双腿后移3px、上收1px"
+    },
+    {
+      "id": "brake",
+      "label": "D 急停",
+      "upperAngle": -6,
+      "upperShift": [
+        0,
+        0
+      ],
+      "legsShift": [
+        3,
+        0
+      ],
+      "hint": "上半身后仰6° · 双腿前移3px"
+    }
+  ]
+}

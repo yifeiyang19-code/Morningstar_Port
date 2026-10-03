@@ -1,51 +1,71 @@
 {
-  "units": "source pixels; degrees clockwise; zero right",
-  "mirrorRule": "x=192-x; direction=(180-direction)%360; vectors x sign reverses",
+  "units": "source pixels; degrees clockwise; 0 right",
+  "sourcePort": [
+    10,
+    48
+  ],
+  "approvedFramePort": [
+    57.29881731324359,
+    69.22291350702368
+  ],
+  "mirrorRule": "x=192-x; direction=(180-direction)%360; vector.x changes sign",
   "frames": [
     {
       "frame": 0,
       "pose": "a0",
       "socket": "thruster-main",
       "position": {
-        "x": 53.66259792078257,
-        "y": 74.4808481200002
+        "x": 54.29881731324359,
+        "y": 73.22291350702368
       },
-      "exhaustDirectionDegrees": 125.63353933657018,
+      "nozzleDirectionDegrees": 128.63353933657,
       "unitVector": [
-        -0.5825988366933468,
-        0.8127598633566738
+        -0.6243369698802865,
+        0.7811551369866949
       ],
-      "fxIntent": "开始点火 / 低悬浮"
+      "muzzle": {
+        "x": 109.04453177919262,
+        "y": 72.39316800950797
+      },
+      "muzzleDirectionDegrees": 0
     },
     {
       "frame": 1,
       "pose": "dash",
       "socket": "thruster-main",
       "position": {
-        "x": 66.15842787329538,
-        "y": 54.67452822444131
+        "x": 58.868752551313676,
+        "y": 66.82093762448
       },
-      "exhaustDirectionDegrees": 176.63353933657018,
+      "nozzleDirectionDegrees": 134.63353933657,
       "unitVector": [
-        -0.9982743731749959,
-        0.05872202195147055
+        -0.7025697326766795,
+        0.7116149033899017
       ],
-      "fxIntent": "长喷焰向后 / 身体不变形"
+      "muzzle": {
+        "x": 113.04453177919262,
+        "y": 71.39316800950797
+      },
+      "muzzleDirectionDegrees": 0
     },
     {
       "frame": 2,
       "pose": "brake",
       "socket": "thruster-main",
       "position": {
-        "x": 65.14986684791214,
-        "y": 72.06598599910998
+        "x": 55.988557192480954,
+        "y": 71.7758340322251
       },
-      "exhaustDirectionDegrees": 46.63353933657018,
+      "nozzleDirectionDegrees": 122.63353933657001,
       "unitVector": [
-        0.6866620767491187,
-        0.7269767481526402
+        -0.5392638405909744,
+        0.8421368714354407
       ],
-      "fxIntent": "短反喷 / 后续落地屈膝"
+      "muzzle": {
+        "x": 110.04453177919262,
+        "y": 65.39316800950797
+      },
+      "muzzleDirectionDegrees": 0
     }
   ]
 }

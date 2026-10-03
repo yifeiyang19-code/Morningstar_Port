@@ -36,19 +36,19 @@
       {
         "frame": 0,
         "bounds": {
-          "x": 50,
+          "x": 49,
           "y": 52,
-          "width": 64,
+          "width": 70,
           "height": 67
         },
         "sockets": {
           "thruster-main": {
-            "x": 53.66259792078257,
-            "y": 74.4808481200002
+            "x": 54.29881731324359,
+            "y": 73.22291350702368
           },
           "muzzle": {
-            "x": 108.8663100354262,
-            "y": 99.6979746970805
+            "x": 109.04453177919262,
+            "y": 72.39316800950797
           }
         },
         "contacts": []
@@ -56,19 +56,19 @@
       {
         "frame": 1,
         "bounds": {
-          "x": 53,
-          "y": 44,
-          "width": 58,
-          "height": 64
+          "x": 54,
+          "y": 48,
+          "width": 69,
+          "height": 66
         },
         "sockets": {
           "thruster-main": {
-            "x": 66.15842787329538,
-            "y": 54.67452822444131
+            "x": 58.868752551313676,
+            "y": 66.82093762448
           },
           "muzzle": {
-            "x": 60.86990396807728,
-            "y": 69.6907144049962
+            "x": 113.04453177919262,
+            "y": 71.39316800950797
           }
         },
         "contacts": []
@@ -76,19 +76,19 @@
       {
         "frame": 2,
         "bounds": {
-          "x": 48,
+          "x": 50,
           "y": 47,
-          "width": 63,
-          "height": 65
+          "width": 70,
+          "height": 68
         },
         "sockets": {
           "thruster-main": {
-            "x": 65.14986684791214,
-            "y": 72.06598599910998
+            "x": 55.988557192480954,
+            "y": 71.7758340322251
           },
           "muzzle": {
-            "x": 100.83247559358688,
-            "y": 96.89783704805774
+            "x": 110.04453177919262,
+            "y": 65.39316800950797
           }
         },
         "contacts": []
@@ -105,18 +105,18 @@
         "blue-brake.png"
       ],
       "classification": "modified",
-      "origin": "Approved assets/vfx/mech/blue/kit and rail-tether rigid component source; original blue_idle frame 0",
+      "origin": "Approved rail-tether/lock.png; SHA256 3586ca2814e37819b006ca0d11b1825d0b81d7a6714754b45b0fab12ebbe4860",
       "license": "existing-project-asset",
-      "changes": "Original-size original-color components articulated at joints; Scale2x x3 RotSprite; manually removed detached black occlusion debris only. No redraw, whole actor rotation, body stretch or baked motion FX."
+      "changes": "Direct accepted hover cel only: A0 lower4/rear upper3; B upper+6deg and lower-body(-3,-1); D upper-6deg and lower-body(+3,0). Original front end kept horizontal at0deg. Waist split repaired pixel-by-pixel; no new IK, part posing, new body artwork, whole body rotation/stretch or body FX."
     },
     {
       "files": [
-        "blue-idle-reference.png"
+        "blue-hover-reference.png"
       ],
       "classification": "direct",
-      "origin": "assets/images/boss/blue_idle.png frame 0, integer registration offset (48,32)",
+      "origin": "assets/vfx/mech/blue/rail-tether/lock.png",
       "license": "existing-project-asset",
-      "changes": "No changes to visible pixels"
+      "changes": "Exact file copy; no changed pixels."
     }
   ],
   "approvals": [],
@@ -133,48 +133,47 @@
       "brake"
     ],
     "unit": "blue",
-    "enlargedSourcePixelScale": 3,
-    "gameSourcePixelScale": 2,
-    "reference": "blue-idle-reference.png",
+    "reference": "blue-hover-reference.png",
+    "referenceApproval": "2026-09-30 rail-tether lock key and full motion",
     "allFacing": "right",
     "groundSourceY": 128,
+    "enlargedSourcePixelScale": 3,
+    "gameSourcePixelScale": 2,
     "silhouettes": [
       "source/blue-a0-silhouette.png",
       "source/blue-dash-silhouette.png",
       "source/blue-brake-silhouette.png"
     ],
     "checks": "source/keypose-checks.json",
-    "rig": "source/keypose-rig.json",
+    "rig": "rig/blue/minimal-rig.json",
     "thrusterAlignment": "source/thruster-sockets.json",
     "inbetweensProduced": false,
-    "scope": "Blue A0/B/D only, exact original idle beside each. All poses await user confirmation."
+    "scope": "Blue A0/B/D minimal modification only; exact accepted hover frame beside every pose."
   },
   "handoff": {
     "readyForFinalIntegration": false,
-    "productionGate": "蓝色悬浮 A0、B、D 三姿势待用户确认，未授权接入",
-    "notes": "All flames, speed lines, smears and afterimages are independent FX. Thruster position/direction provided in review.thrusterAlignment. D is the airborne counter-thrust peak; landing knee flexion belongs to later recovery cels."
+    "productionGate": "此轮蓝色A0/B/D等待用户确认",
+    "afterApproval": "User2026-10-03 explicitly authorizes proceeding directly to purple/green after this blue review passes; no separate purple/green confirmation gate.",
+    "notes": "FX owns flames, trails, streaks and translucency. Socket positions and physical nozzle directions provided in review.thrusterAlignment. No gameplay clock, path or damage logic."
   },
   "directionMethod": {
     "status": "planned-after-blue-key-approval",
-    "localRangeDegrees": [
-      -90,
-      90
-    ],
     "zero": "right",
     "positive": "down/clockwise",
-    "rear": "Mirror body and sockets together",
+    "rear": "Mirror image, sockets and nozzle vectors together",
     "bodyAimRotation": false,
     "wholeBodyStretch": false,
-    "rule": "Use phase-specific articulated direction cels; never rotate the whole actor. Body deformation is withdrawn; speed cues are FX-owned."
+    "rule": "Use the accepted minimal phase posture for direction frames; never rotate the entire actor."
   },
   "rejectedReview": {
     "date": "2026-10-03",
     "status": "rejected-by-user",
     "supersededCommits": [
       "7225b0f",
-      "2a54b54"
+      "2a54b54",
+      "c3b6d7f"
     ],
-    "scope": "Previous whole body stretch and fully redrawn anatomy; full redraw instruction withdrawn by user",
-    "archive": "Old purple/green and raster redraw data remain historical and excluded from active manifest; both old generators disabled"
+    "scope": "Old stretch, redraw and large joint articulation rejected; direct accepted hover frame is now required.",
+    "archive": "Old artwork and rig history retained but excluded from active manifest; former generators disabled."
   }
 }

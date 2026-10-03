@@ -1,7 +1,7 @@
 """Blue-only pixel redraw. New raster contours, not transformed old sprites.
 Original images provide design reference and locked palette only.
 """
-raise SystemExit('Rejected full-redraw workflow disabled. Use build-hover-keyposes.py with approved original components.')
+raise SystemExit('Rejected full-redraw workflow disabled. Use build-minimal-keyposes.py with approved original components.')
 from pathlib import Path
 import json, math, hashlib
 from PIL import Image, ImageDraw, ImageFont

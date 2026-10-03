@@ -1,7 +1,7 @@
 """Original-pixel shared dash keys. No runtime changes or AI redraw.
 Run from repository root. Approval is required before producing motion banks.
 """
-raise SystemExit('Rejected pose pipeline disabled. Use build-hover-keyposes.py with original rigid components; no body stretch.')
+raise SystemExit('Rejected pose pipeline disabled. Use build-minimal-keyposes.py with original rigid components; no body stretch.')
 from pathlib import Path
 import ast, math, json, hashlib, shutil
 import numpy as np

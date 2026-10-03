@@ -1,32 +1,16 @@
 {
   "date": "2026-10-03",
-  "status": "rigid-pixel-checks-passed-user-review-pending",
-  "scope": "Blue A0/B/D hover keys only",
-  "neutralDifferencePixels": 0,
-  "sourcePartSha256": {
-    "weapon": "87891126354252f63fb7bcd1b3a56de3d2f69a961c1f6198782d3058482e7ccf",
-    "right_upper_arm": "c6ce17ac86b7d17b20215f9b627938eaf0b6b8a72d5c53adb5c15700120e6266",
-    "left_foot": "6ef0f4e5fc756038fa46d40cd052ffb91c91b722750f0c532b9daa9c7e036b38",
-    "right_foot": "d73df58c4357a45cd7682894a6d20ccc982be9a1fd674eb027ff65aadb68d4b0",
-    "left_shin": "64424911d20e15833822370e421b99c1ef0522076cd0a732931046796a9acc05",
-    "right_shin": "6b147a13689753f5ea59726f9de5f5029510b39285ed3f9b4dd363f491d3899d",
-    "left_thigh": "7a3191f22e09cb33bb7547f25bf2977274a721f2d5e54fa6cb167842212ed437",
-    "right_thigh": "4306c37909477c99b5dc18feef1741bfa4912cdc229c220b57fbbe4e9d67edce",
-    "head": "e71242d9892391cd371aa79d35edd77d25ef4155a41a273e268734b8ee72a91d",
-    "thruster": "cd05acd4b7b7af0dc958d4543f987100be4af5a59ae2134c3928341a65e64e75",
-    "left_arm": "acfcd8add68cbee4b3a45ffaf5304693183b4a12aa922a5005f9286000856255",
-    "torso": "bdb37b62b3fb4a4a4b5b954ef483ee99d4bf1907f7f5dcbb15098c551f0d147b",
-    "torso-occlusion": "8b9d763c3aff0c1b9852d8f0f36988ba54e1cedbbf0d26d5f0fb07a508867f4c",
-    "joint-underpaint": "0ea1d45e6157aae3c2475979e62b08736f29ed55ef14d3cf8fb6ac6bc5b6deff",
-    "upper-arm": "aae9f9b5b271b33fedb1e4bb8849a81a0450d4f147b9cde357588ced367b292b"
-  },
-  "sourcePartsUnmodified": true,
-  "lockedPaletteOnly": true,
-  "maxRigidJointLengthResidual": 1.4210854715202004e-14,
-  "bodyShapeRedrawn": false,
+  "status": "pixel-checks-passed-user-review-pending",
+  "source": "assets/vfx/mech/blue/rail-tether/lock.png",
+  "sourceSha256": "3586ca2814e37819b006ca0d11b1825d0b81d7a6714754b45b0fab12ebbe4860",
+  "approvedDate": "2026-09-30",
+  "baseReferenceDifferencePixels": 0,
+  "splitReassembledDifferencePixels": 0,
+  "idleRearticulationUsed": false,
+  "newIKUsed": false,
   "wholeBodyRotated": false,
   "wholeBodyStretched": false,
-  "flamesOrAfterimagesBakedInBody": false,
+  "newBodyPainting": false,
   "frameSize": [
     192,
     192
@@ -39,21 +23,22 @@
     "numerator": 25,
     "denominator": 6
   },
-  "reviewResolution": [
+  "cameraResolution": [
     1920,
     1080
   ],
   "combatZoom": 0.48,
-  "gameSourcePixelScale": 2,
   "enlargedSourcePixelScale": 3,
-  "groundSourceY": 128,
-  "contactsEmpty": true,
+  "gameSourcePixelScale": 2,
+  "barrelDirectionDegrees": 0,
+  "lowerBodyRotationDegrees": 0,
+  "seamRepair": "Manually moved the split below the original far hand/waist boundary; retained all source pixels and removed the new split-caused disconnected clusters by correct ownership. D uses 7 explicitly listed original waist overlap pixels to close the 1px forward hip seam. Approved base detail remains unchanged.",
   "frames": {
     "a0": {
       "bounds": {
-        "x": 50,
+        "x": 49,
         "y": 52,
-        "width": 64,
+        "width": 70,
         "height": 67
       },
       "hoverClearanceSourcePixels": 9,
@@ -61,157 +46,56 @@
       "binaryAlpha": true,
       "silhouetteMatches": true,
       "pureBlackSilhouette": true,
-      "connectedComponents4Neighbor": 1,
       "sheetMatchesIndividual": true,
-      "sha256": "a780dd10b7b932a62ab00cb226bc381548d0fe59843719b344c1c5dc4d040fa1"
+      "newDetachedPixelClusters": 0,
+      "approvedDetachedDetailPreserved": true,
+      "horizontalFrontEndPixelPatternUnchanged": true,
+      "upperAngleDeltaDegrees": 0,
+      "legGeometry": "Only an integer translation of exact approved lower-body pixels",
+      "sha256": "7f42cf4ce434bb9ed8b0c8a1bfea4f6261fe9f54429462fd2e3dbcb536ae2c7e"
     },
     "dash": {
       "bounds": {
-        "x": 53,
-        "y": 44,
-        "width": 58,
-        "height": 64
+        "x": 54,
+        "y": 48,
+        "width": 69,
+        "height": 66
       },
-      "hoverClearanceSourcePixels": 20,
+      "hoverClearanceSourcePixels": 14,
       "sourcePaletteOnly": true,
       "binaryAlpha": true,
       "silhouetteMatches": true,
       "pureBlackSilhouette": true,
-      "connectedComponents4Neighbor": 1,
       "sheetMatchesIndividual": true,
-      "sha256": "3331aa42a2672017f739a14169025597822e07bd764c1c49ef282a65c3a26376"
+      "newDetachedPixelClusters": 0,
+      "approvedDetachedDetailPreserved": true,
+      "horizontalFrontEndPixelPatternUnchanged": true,
+      "upperAngleDeltaDegrees": 6,
+      "legGeometry": "Only an integer translation of exact approved lower-body pixels",
+      "sha256": "124ab9c88aafca75f797b0e8edbaf4d3868282e98fd92a4118d4387d4ce712ee"
     },
     "brake": {
       "bounds": {
-        "x": 48,
+        "x": 50,
         "y": 47,
-        "width": 63,
-        "height": 65
+        "width": 70,
+        "height": 68
       },
-      "hoverClearanceSourcePixels": 16,
+      "hoverClearanceSourcePixels": 13,
       "sourcePaletteOnly": true,
       "binaryAlpha": true,
       "silhouetteMatches": true,
       "pureBlackSilhouette": true,
-      "connectedComponents4Neighbor": 1,
       "sheetMatchesIndividual": true,
-      "sha256": "bd5c39f3e02d09ec88e726175b19acc22cece8392f533aea15836c6588dbe380"
+      "newDetachedPixelClusters": 0,
+      "approvedDetachedDetailPreserved": true,
+      "horizontalFrontEndPixelPatternUnchanged": true,
+      "upperAngleDeltaDegrees": -6,
+      "legGeometry": "Only an integer translation of exact approved lower-body pixels",
+      "sha256": "f1ee362c274473d4578ef6b8e75a4ed6616bb9f6f28516cbbb98bb832d663337"
     }
   },
-  "manualSeamCleanup": {
-    "a0": [
-      [
-        52,
-        83
-      ],
-      [
-        48,
-        71
-      ],
-      [
-        48,
-        72
-      ],
-      [
-        48,
-        73
-      ],
-      [
-        75,
-        95
-      ],
-      [
-        76,
-        95
-      ],
-      [
-        76,
-        96
-      ],
-      [
-        77,
-        96
-      ]
-    ],
-    "dash": [
-      [
-        62,
-        63
-      ],
-      [
-        62,
-        64
-      ],
-      [
-        85,
-        46
-      ],
-      [
-        84,
-        46
-      ],
-      [
-        59,
-        84
-      ],
-      [
-        61,
-        65
-      ],
-      [
-        61,
-        66
-      ]
-    ],
-    "brake": [
-      [
-        52,
-        54
-      ],
-      [
-        53,
-        54
-      ],
-      [
-        54,
-        54
-      ],
-      [
-        55,
-        53
-      ],
-      [
-        56,
-        53
-      ],
-      [
-        57,
-        53
-      ],
-      [
-        58,
-        53
-      ],
-      [
-        46,
-        71
-      ],
-      [
-        46,
-        72
-      ],
-      [
-        46,
-        73
-      ],
-      [
-        46,
-        74
-      ]
-    ]
-  },
-  "visualProportions": "Pending user comparison against exact original idle",
-  "fullAnimationProduced": false,
+  "inbetweensProduced": false,
   "gameCodeChanged": false,
   "mainMergedFromThisBranch": false
 }
