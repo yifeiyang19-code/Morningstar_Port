@@ -45,17 +45,17 @@
 
 | 素材 | 帧数 | 来源 |
 | --- | ---: | --- |
-| `thruster-dash-blue` | 8 | 项目贴图参考编辑生成；等比离线清理，背喷口角预绘 |
-| `thruster-brake-blue` | 8 | 项目贴图参考编辑生成；等比离线清理，背喷口角预绘 |
-| `startup-ring-blue` | 6 | 项目贴图参考编辑生成；等比离线清理，背喷口角预绘 |
-| `afterimage-blue` | 6 | 真实机体B帧逐像素派生；固定原RGB/剪影，离散透明度衰减 |
-| `warning-line-repeat` | 5 | 已批准磁轨中心3行位图裁切改造；批准不扩展至威吓新动画 |
-| `warning-line-end` | 5 | 已批准磁轨中心3行位图裁切改造；批准不扩展至威吓新动画 |
-| `dash-smear` | 8 | 现有位图内部纹理移位、片段运动及alpha改造 |
-| `directional-speed-lines` | 8 | 现有位图内部纹理移位、片段运动及alpha改造 |
-| `ground-skid-sparks` | 8 | 现有位图内部纹理移位、片段运动及alpha改造 |
-| `ground-dust` | 8 | 现有项目地面位图参考编辑生成；同包来源副本 |
-| `ground-rain` | 8 | 现有项目地面位图参考编辑生成；同包来源副本 |
+| `thruster-dash-blue` | 8 | 新做：蓝色参考编辑新做、紫绿改造；真实B背喷口角预绘 |
+| `thruster-brake-blue` | 8 | 新做：蓝色参考编辑新做、紫绿改造；D脚踝出点朝前下45°预绘 |
+| `startup-ring-blue` | 6 | 新做：蓝色参考编辑新做、紫绿改造；起步空心环留在出发点 |
+| `afterimage-blue` | 6 | 改造：真实机体B帧逐像素派生；固定原RGB/剪影，离散透明度衰减 |
+| `warning-line-repeat` | 5 | 改造：已批准磁轨中心3行位图裁切改造；批准不扩展至威吓新动画 |
+| `warning-line-end` | 5 | 改造：已批准磁轨中心3行位图裁切改造；批准不扩展至威吓新动画 |
+| `dash-smear` | 8 | 改造：现有位图内部纹理移位、片段运动及alpha改造 |
+| `directional-speed-lines` | 8 | 改造：现有位图内部纹理移位、片段运动及alpha改造 |
+| `ground-skid-sparks` | 8 | 改造：现有位图内部纹理移位、片段运动及alpha改造 |
+| `ground-dust` | 8 | 新做：现有项目地面位图参考编辑生成；同包来源副本 |
+| `ground-rain` | 8 | 新做：现有项目地面位图参考编辑生成；同包来源副本 |
 
 全部运行贴图固定25/12，无拉伸；素材、色板及来源副本均为本包相对路径。碎片烘入贴图，粒子发射器0。原方向参考与前景机体PNG保持。
 
@@ -65,3 +65,20 @@
 
 用户于2026-10-03明确允许临时接入并录制：仅核心自有分支、1920×1080/0.48、正常与0.25慢放、不合main。review.runtimePreviewAuthorized=true只记录此限定；正式接入授权与动态通过均false。 离线合成不替代实机证据。
 <!-- speed-candidate-package:end -->
+
+<!-- actual-speed-preview:start -->
+## 正式镜头动态待验收（2026-10-03）
+
+仅核心自有分支临时接入，1920×1080/0.48真实FullPortScene录像；正常和0.25慢放逐包画面相同，时间严格四倍。用户尚未确认新动画，正式接入授权仍false，不合并main。来源、帧数及注册点沿用上表和manifest；录像/截图来源为直接使用核心实机采集。
+
+| 实机镜头 | 正常 | 0.25倍速 |
+| --- | --- | --- |
+| scare-blue-dark-left | [录像](draft/runtime-scare-blue-dark-left-normal.webm) | [慢放](draft/runtime-scare-blue-dark-left-quarter.webm) |
+| scare-blue-hover-right | [录像](draft/runtime-scare-blue-hover-right-normal.webm) | [慢放](draft/runtime-scare-blue-hover-right-quarter.webm) |
+| scare-blue-dark-right | [录像](draft/runtime-scare-blue-dark-right-normal.webm) | [慢放](draft/runtime-scare-blue-dark-right-quarter.webm) |
+| scare-blue-bright-right | [录像](draft/runtime-scare-blue-bright-right-normal.webm) | [慢放](draft/runtime-scare-blue-bright-right-quarter.webm) |
+
+真实喷口对位、原像素残影、橙红预警、暂停/取消/R清理已专项核查。蓝/绿分别在正式暗底与明底实机对照；截图为真实视频解码帧，另附同取景灰度。完整媒体哈希、逐包时间校验和限制见draft/runtime-speed-preview.json。
+
+威吓录像使用2600/s、锁定1800的临时录制参数，实际约0.69秒、位移1820：最远1800未通过。正式技能代码仍普通1400/1100、狂暴2600/1600，本包未修改。幻影沿用真实2100/s。尘土仅真实有限喷焰击中楼板处触发，最多2组、无粒子发射器；现机体悬浮无脚摩擦，未伪造擦痕，雨水因无真实湿地接口仍未实机覆盖。
+<!-- actual-speed-preview:end -->
