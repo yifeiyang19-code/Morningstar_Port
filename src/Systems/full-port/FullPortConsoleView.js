@@ -1,5 +1,5 @@
 import {WORLD} from './FullPortLayout.js';
-import {CONSOLE_REGIONS,CONSOLE_KEYS,consolePanelLayout} from './FullPortConsoleLayout.js';
+import {CONSOLE_REGIONS,CONSOLE_KEYS,consolePanelLayout,consoleFrameFor,consoleThumbnailRect,consoleWorldToThumbnail,consoleViewToThumbnail} from './FullPortConsoleLayout.js';
 
 let nextInstance=0;
 const contains=(r,x,y)=>x>=r.x&&y>=r.y&&x<=r.x+r.width&&y<=r.y+r.height;
@@ -9,7 +9,7 @@ const cameraSnapshot=c=>({id:c.id,name:c.name,visible:c.visible,viewport:{x:c.x,
 export default class FullPortConsoleView {
  constructor(scene,panel){
   this.s=scene;this.panel=panel;this.instance=++nextInstance;this.layout=consolePanelLayout(scene.scale.width,scene.scale.height);
-  this.objects=new Set();this.uiObjects=new Set();this.previewObjects=new Set();this.chunks=new Map();this.fans=new Map();this.routed=new WeakSet();this.texturePrefix=`console-preview-${this.instance}-`;this.lastChunkRefresh=-Infinity;this.chunkSize=scene.art.chunkSize;this.originalWidth=this.layout.width;this.originalHeight=this.layout.height;this.baseLayout=this.layout;this.disposed=false;
+  this.objects=new Set();this.uiObjects=new Set();this.previewObjects=new Set();this.chunks=new Map();this.fans=new Map();this.routed=new WeakSet();this.texturePrefix=`console-preview-${this.instance}-`;this.terrainRevision=0;this.renderedTerrainRevision=0;this.terrainDirty=false;this.terrainDrawCount=0;this.lastTerrainDrawFrame=-1;this.lastTerrainDrawPhase=null;this.thumbnailTerrain=null;this.thumbnailRenderCount=0;this.thumbnailTextureKey=`console-thumbnail-${this.instance}`;this.lastDirtySource=null;this.lastDirtyFrame=-1;this.terrainObservers=[];this.chunkSize=scene.art.chunkSize;this.originalWidth=this.layout.width;this.originalHeight=this.layout.height;this.baseLayout=this.layout;this.disposed=false;
   const {width,height}=this.layout;
   this.backgroundCamera=scene.cameras.add(0,0,width,height,false,`console-background-${this.instance}`).setScroll(0,0);
   const a=this.layout.main,b=this.layout.room;
@@ -22,7 +22,7 @@ export default class FullPortConsoleView {
   this.frontRoot=scene.add.container(0,0).setDepth(19001);
   this.objects.add(this.backRoot);this.objects.add(this.frontRoot);this.uiObjects.add(this.backRoot);this.uiObjects.add(this.frontRoot);
   this.backGraphics=scene.add.graphics();this.frontGraphics=scene.add.graphics();this.backRoot.add(this.backGraphics);this.frontRoot.add(this.frontGraphics);
-  this.texts=[];this.buildUI();this.route();this.setVisible(false);
+  this.texts=[];this.buildUI();this.route();this.setVisible(false);this.observeTerrain();
  }
  text(x,y,value,size=1,color='#8bcbd4',root=this.frontRoot){
   const o=this.s.add.text(x,y,value,{fontFamily:'Consolas, monospace',fontSize:Math.max(10,this.layout.unit*size),color,lineSpacing:this.layout.unit*.25});root.add(o);this.texts.push(o);return o;
@@ -55,6 +55,8 @@ export default class FullPortConsoleView {
   this.text(l.main.x,l.height*.598,'LMB STRIKE -40 / DRAG PLATFORM -10 : STAGE A DISABLED',.65,'#657a83');
   this.text(l.width*.335,l.height*.956,'E / ESC CLOSE - PLAYER REMAINS EXPOSED',.75,'#a3b6ba');
   this.transitionGraphics=this.s.add.graphics();this.frontRoot.add(this.transitionGraphics);
+  this.thumbnailTexture=this.s.textures.createCanvas(this.thumbnailTextureKey,1,1);this.thumbnailImage=this.s.add.image(0,0,this.thumbnailTextureKey).setOrigin(0);this.frontRoot.add(this.thumbnailImage);
+  this.thumbnailGraphics=this.s.add.graphics();this.frontRoot.add(this.thumbnailGraphics);this.thumbnailLabel=this.text(0,0,'AREA / VIEW',.58,'#9ecbd0').setOrigin(1,1);this.miniMap=null;
  }
  setVisible(visible){for(const c of this.cameras)c.setVisible(visible);this.backRoot.setVisible(visible);this.frontRoot.setVisible(visible);if(!visible){this.clearChunks();this.clearFans();}}
  owns(object){return this.objects.has(object)||this.uiObjects.has(object)||this.previewObjects.has(object);}
@@ -106,6 +108,30 @@ export default class FullPortConsoleView {
   this.logText.setText(model.logs.slice(-5).map(x=>x.label).join('\n\n'));
   const p=model.transitionProgress;this.transitionGraphics.clear();
   if(p<1){this.transitionGraphics.fillStyle(0x09343e,(1-p)*.72).fillRect(l.main.x,l.main.y,l.main.width,l.main.height);this.mainCamera.setAlpha(Math.max(.2,p));}else this.mainCamera.setAlpha(1);
+  this.updateThumbnail(region,model.mainView,model.playerPoint,model.bossPoint);
+ }
+ updateThumbnail(region,view,player,boss){
+  const actual=consoleThumbnailRect(region,this.layout.main),sx=this.layout.width/this.baseLayout.width,sy=this.layout.height/this.baseLayout.height;
+  const rect={x:actual.x/sx,y:actual.y/sy,width:actual.width/sx,height:actual.height/sy},indicator=consoleViewToThumbnail(region,rect,view),g=this.thumbnailGraphics,u=this.baseLayout.unit;
+  this.thumbnailImage.setPosition(rect.x,rect.y).setDisplaySize(rect.width,rect.height);
+  g.clear().lineStyle(Math.max(1,u*.05),0x426777,.9).strokeRect(rect.x,rect.y,rect.width,rect.height);
+  g.fillStyle(0x4db8c9,.25).fillRect(indicator.x,indicator.y,indicator.width,indicator.height).lineStyle(Math.max(1,u*.075),0x8cf0ef,1).strokeRect(indicator.x,indicator.y,indicator.width,indicator.height);
+  for(const [point,color] of [[player,0x72e6ff],[boss,0xee74c5]])if(point){const p=consoleWorldToThumbnail(region,rect,point);if(p.visible)g.fillStyle(color,1).fillRect(p.x-u*.12,p.y-u*.12,u*.24,u*.24);}
+  this.thumbnailLabel.setPosition(rect.x+rect.width,rect.y-u*.12);
+  const map=point=>consoleWorldToThumbnail(region,actual,point||{x:NaN,y:NaN});
+  this.miniMap={rect:actual,frameBounds:consoleFrameFor(region).bounds,viewport:consoleViewToThumbnail(region,actual,view),player:map(player),boss:map(boss),terrain:this.thumbnailTerrain};
+ }
+ refreshThumbnailTerrain(region){
+  if(this.disposed||!this.panel.open)return false;
+  const frame=consoleFrameFor(region),[x,y,w,h]=frame.bounds,rect=consoleThumbnailRect(region,this.layout.main),width=Math.max(1,Math.ceil(rect.width)),height=Math.max(1,Math.ceil(rect.height));
+  if(this.thumbnailTerrain?.regionId===region.id&&this.thumbnailTerrain.revision===this.terrainRevision&&this.thumbnailTerrain.width===width&&this.thumbnailTerrain.height===height)return false;
+  if(this.thumbnailTexture.width!==width||this.thumbnailTexture.height!==height){this.s.textures.remove(this.thumbnailTextureKey);this.thumbnailTexture=this.s.textures.createCanvas(this.thumbnailTextureKey,width,height);this.thumbnailImage.setTexture(this.thumbnailTextureKey);}
+  const c=this.thumbnailTexture.context,art=this.s.art,wasOverview=art.overviewRendering;
+  c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,width,height);c.fillStyle='#06141d';c.fillRect(0,0,width,height);c.save();c.scale(width/w,height/h);c.translate(-x,-y);
+  try{art.overviewRendering=true;art.render(c,{x,y,w,h},'back');art.render(c,{x,y,w,h},'front');}finally{art.overviewRendering=wasOverview;c.restore();}
+  this.thumbnailTexture.refresh();this.thumbnailRenderCount++;this.thumbnailImage.setDisplaySize(rect.width/(this.layout.width/this.baseLayout.width),rect.height/(this.layout.height/this.baseLayout.height));
+  this.thumbnailTerrain={regionId:region.id,revision:this.terrainRevision,drawFrame:this.s.game?.loop?.frame??-1,renderCount:this.thumbnailRenderCount,width,height,textureKey:this.thumbnailTextureKey,source:'dedicated-terrain'};
+  if(this.miniMap)this.miniMap.terrain=this.thumbnailTerrain;return true;
  }
  ensureChunks(view,uiNow){
   const n=this.chunkSize,needed=new Set(),maxX=WORLD.width,maxY=WORLD.height;
@@ -118,14 +144,34 @@ export default class FullPortConsoleView {
    this.objects.add(sprite);this.previewObjects.add(sprite);const chunk={key,sprite,texture,x,y,w,h,layer};this.chunks.set(key,chunk);this.drawChunk(chunk);
   }
   for(const [key,chunk] of this.chunks)if(!needed.has(key))this.removeChunk(key,chunk);
-  // Only the copied terrain is refreshed; live actor/device sprites render every frame.
-  // Stagger raster refresh to avoid a full remote region redraw in one game frame.
-  if(uiNow-this.lastChunkRefresh>=100){const chunks=[...this.chunks.values()];if(chunks.length){this.refreshIndex=((this.refreshIndex||0)+1)%chunks.length;this.drawChunk(chunks[this.refreshIndex]);}this.lastChunkRefresh=uiNow;}
+  // Terrain notifications are coalesced into this frame's visible copied chunks.
+  if(!this.terrainDirty)this.renderedTerrainRevision=this.terrainRevision;
  }
- drawChunk(chunk){
-  const c=chunk.texture.context;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,chunk.w,chunk.h);c.save();c.translate(-chunk.x,-chunk.y);this.s.art.render(c,{x:chunk.x,y:chunk.y,w:chunk.w,h:chunk.h},chunk.layer);c.restore();chunk.texture.refresh();
+ drawChunk(chunk,phase='creation'){
+  const c=chunk.texture.context;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,chunk.w,chunk.h);c.save();c.translate(-chunk.x,-chunk.y);this.s.art.render(c,{x:chunk.x,y:chunk.y,w:chunk.w,h:chunk.h},chunk.layer);c.restore();chunk.texture.refresh();chunk.terrainRevision=this.terrainRevision;this.terrainDrawCount++;this.lastTerrainDrawFrame=this.s.game?.loop?.frame??-1;this.lastTerrainDrawPhase=phase;
  }
  removeChunk(key,chunk){chunk.sprite.destroy();this.objects.delete(chunk.sprite);this.previewObjects.delete(chunk.sprite);this.s.textures.remove(key);this.chunks.delete(key);}
+ flushTerrain(){
+  if(this.disposed||!this.panel.open||!this.terrainDirty)return false;
+  for(const chunk of this.chunks.values())if(chunk.terrainRevision!==this.terrainRevision)this.drawChunk(chunk,'prerender');
+  this.terrainDirty=false;this.renderedTerrainRevision=this.terrainRevision;return true;
+ }
+ staticTerrainSignature(){return JSON.stringify(this.s.art?.d?.art||[]);}
+ observeTerrain(){
+  this.terrainSignature=this.staticTerrainSignature();
+  const observe=(target,name,changed)=>{
+   const original=target?.[name];if(typeof original!=='function')return;
+   const owner=this,wrapper=function(...args){const result=original.apply(this,args);if(!owner.disposed)changed();return result;};
+   target[name]=wrapper;this.terrainObservers.push({target,name,original,wrapper});
+  };
+  observe(this.s.art,'invalidate',()=>{this.terrainSignature=this.staticTerrainSignature();this.invalidateTerrain('art.invalidate');});
+  observe(this.s.arena,'sync',()=>{const signature=this.staticTerrainSignature();if(signature!==this.terrainSignature){this.terrainSignature=signature;this.invalidateTerrain('arena.sync:static-art');}});
+ }
+ invalidateTerrain(source){this.terrainRevision++;this.terrainDirty=true;this.lastDirtySource=source;this.lastDirtyFrame=this.s.game?.loop?.frame??-1;}
+ stopObservingTerrain(){
+  for(const {target,name,original,wrapper} of this.terrainObservers.reverse())if(target[name]===wrapper)target[name]=original;
+  this.terrainObservers.length=0;this.terrainSignature=null;
+ }
  clearChunks(){for(const [key,c] of this.chunks)this.removeChunk(key,c);}
  syncFans(view){
   const visible=new Set();
@@ -141,12 +187,12 @@ export default class FullPortConsoleView {
  snapshot(){
   const main=cameraSnapshot(this.mainCamera),room=cameraSnapshot(this.roomCamera);
   const actors=c=>({player:c.renderList?.includes(this.s.player)||false,boss:c.renderList?.includes(this.s.boss)||false});
-  return {cameras:{main,room,background:cameraSnapshot(this.backgroundCamera),ui:cameraSnapshot(this.foregroundCamera)},renderActors:{main:actors(this.mainCamera),room:actors(this.roomCamera)},objects:{total:this.objects.size,previewChunks:this.chunks.size,fanCopies:this.fans.size*3,uiTexts:this.texts.length},ownedCameraBits:this.cameraBits,layout:this.layout};
+  return {terrain:{revision:this.terrainRevision,renderedRevision:this.renderedTerrainRevision,lastDrawFrame:this.lastTerrainDrawFrame,lastDrawPhase:this.lastTerrainDrawPhase,flushPhase:'prerender',preRenderListener:!this.disposed,drawCount:this.terrainDrawCount,pendingDirty:this.terrainDirty,lastDirtySource:this.lastDirtySource,lastDirtyFrame:this.lastDirtyFrame,observerCount:this.terrainObservers.length},miniMap:this.miniMap?{...this.miniMap,rect:{...this.miniMap.rect},frameBounds:[...this.miniMap.frameBounds],viewport:{...this.miniMap.viewport},player:{...this.miniMap.player},boss:{...this.miniMap.boss},terrain:this.thumbnailTerrain?{...this.thumbnailTerrain}:null}:null,cameras:{main,room,background:cameraSnapshot(this.backgroundCamera),ui:cameraSnapshot(this.foregroundCamera)},renderActors:{main:actors(this.mainCamera),room:actors(this.roomCamera)},objects:{total:this.objects.size,previewChunks:this.chunks.size,fanCopies:this.fans.size*3,uiTexts:this.texts.length},ownedCameraBits:this.cameraBits,layout:this.layout};
  }
  destroy(){
-  if(this.disposed)return;this.disposed=true;this.clearChunks();this.clearFans();
+  if(this.disposed)return;this.disposed=true;this.stopObservingTerrain();this.clearChunks();this.clearFans();
   for(const o of this.s.children.list)o.cameraFilter=(o.cameraFilter||0)&~this.cameraBits;
-  this.backRoot.destroy(true);this.frontRoot.destroy(true);this.objects.clear();
+  this.backRoot.destroy(true);this.frontRoot.destroy(true);this.s.textures.remove(this.thumbnailTextureKey);this.thumbnailTexture=null;this.thumbnailTerrain=null;this.terrainDirty=false;this.objects.clear();
   for(const c of this.cameras)this.s.cameras.remove(c,true);
  }
 }

@@ -3,8 +3,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
-import {CONSOLE_REGIONS,CONSOLE_UI,CONSOLE_KEYS,consolePanelLayout,nextConsoleRegion,consoleRegionAtPoint,clampConsoleView,zoomConsoleView,panConsoleView} from '../src/Systems/full-port/FullPortConsoleLayout.js';
+import {CONSOLE_REGIONS,CONSOLE_UI,CONSOLE_KEYS,consolePanelLayout,nextConsoleRegion,consoleRegionAtPoint,clampConsoleView,zoomConsoleView,panConsoleView,consoleFrameFor,consoleDefaultView,consoleWorldToThumbnail,consoleViewToThumbnail,consoleThumbnailRect} from '../src/Systems/full-port/FullPortConsoleLayout.js';
 import FullPortConsole from '../src/Systems/full-port/FullPortConsole.js';
+import {REGIONS} from '../src/Systems/full-port/FullPortLayout.js';
+import {CONSOLE_FRAMES} from '../src/Systems/full-port/FullPortConsoleFrames.js';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 let groups=0;
 const check=(name,run)=>{try{run();groups++;console.log('PASS '+name);}catch(error){console.error('FAIL '+name);throw error;}};
@@ -12,12 +14,14 @@ const near=(actual,expected,tolerance=1e-7)=>assert(Math.abs(actual-expected)<=t
 const expectedIds=['west','underWest','cargo','dock','defense','east','bridge'];
 const expectedNames=['WEST TOWER','UNDER WEST','CARGO','CENTRAL DOCK','DEFENSE','EAST TOWER','BRIDGE'];
 const clone=value=>JSON.parse(JSON.stringify(value));
-function inside(region,view){const [x,y,w,h]=region.bounds;assert(view.x>=x-1e-6);assert(view.y>=y-1e-6);assert(view.x+view.width<=x+w+1e-6);assert(view.y+view.height<=y+h+1e-6);assert(Number.isFinite(view.zoom)&&view.zoom>0);}
+function inside(region,view){const [x,y,w,h]=consoleFrameFor(region).bounds;assert(view.x>=x-1e-6);assert(view.y>=y-1e-6);assert(view.x+view.width<=x+w+1e-6);assert(view.y+view.height<=y+h+1e-6);assert(Number.isFinite(view.zoom)&&view.zoom>0);}
 check('seven west-to-east region panels, including clamped endpoints',()=>{
  assert.deepEqual(CONSOLE_REGIONS.map(r=>r.id),expectedIds);assert.deepEqual(CONSOLE_REGIONS.map(r=>r.name),expectedNames);
  let index=0;for(let i=1;i<7;i++){index=nextConsoleRegion(index,1);assert.equal(index,i);}assert.equal(nextConsoleRegion(6,1),6,'East end does not wrap');
  for(let i=5;i>=0;i--){index=nextConsoleRegion(index,-1);assert.equal(index,i);}assert.equal(nextConsoleRegion(0,-1),0,'West end does not wrap');assert.equal(nextConsoleRegion(3,0),3);
  assert.equal(CONSOLE_UI.switchMs,150,'Panel transitions use 150 real ms, not world time');
+ for(const region of CONSOLE_REGIONS){const original=REGIONS.find(r=>r.id===region.id),frame=CONSOLE_FRAMES[region.id];assert(frame,'Dedicated frame exists for '+region.id);assert.deepEqual(region.bounds,original.bounds,'Panel framing never changes world region ownership');assert.deepEqual(region.entry,original.entry,'Panel framing never changes region entry geometry');assert.deepEqual(region.frame,frame.bounds);assert.deepEqual(consoleFrameFor(region).bounds,frame.bounds);assert.deepEqual(region.defaultFocus,frame.focus);assert.equal(region.fitAxis,frame.fitAxis);assert(frame.bounds.every(Number.isFinite));assert(frame.bounds[2]>0&&frame.bounds[3]>0);}
+ assert.equal(CONSOLE_FRAMES.west.fitAxis,'width');assert.equal(CONSOLE_FRAMES.east.fitAxis,'width');assert.equal(CONSOLE_FRAMES.bridge.fitAxis,'height');
 });
 check('panel geometry scales with canvas resolution and stays on-canvas',()=>{
  const base=consolePanelLayout(1920,1080);
@@ -34,11 +38,12 @@ check('six Stage A keys expose approved labels and costs, all disabled',()=>{
  assert.deepEqual(CONSOLE_KEYS.map(k=>k.key),[1,2,3,4,5,6]);assert.deepEqual(CONSOLE_KEYS.map(k=>k.name),['TURRET','EMP PULSE','PORT POWER','PORT HEAT','GATE','DECOY']);assert.deepEqual(CONSOLE_KEYS.map(k=>k.cost),[20,70,5,50,30,30]);assert(CONSOLE_KEYS.every(k=>/DISABLED/.test(k.state)));
 });
 check('Boss-position region selection defaults to the correct seven-panel feed',()=>{
- assert.equal(consoleRegionAtPoint(2500,6272).id,'west');assert.equal(consoleRegionAtPoint(7000,5000).id,'cargo');assert.equal(consoleRegionAtPoint(20000,5000).id,'dock');assert.equal(consoleRegionAtPoint(26000,4000).id,'defense');assert.equal(consoleRegionAtPoint(31000,5500).id,'east');assert.equal(consoleRegionAtPoint(31000,7808).id,'east','Control-room Boss still maps to EAST TOWER, not an eighth panel');assert.equal(consoleRegionAtPoint(6000,7000).id,'underWest');assert.equal(consoleRegionAtPoint(15000,400).id,'bridge');
+ assert.equal(consoleRegionAtPoint(2500,6272).id,'west');assert.equal(consoleRegionAtPoint(7000,5000).id,'cargo');assert.equal(consoleRegionAtPoint(20000,5000).id,'dock');assert.equal(consoleRegionAtPoint(26000,4000).id,'defense');assert.equal(consoleRegionAtPoint(31000,5500).id,'east');assert.equal(consoleRegionAtPoint(31000,7808).id,'east','Control-room Boss still maps to EAST TOWER, not an eighth panel');assert.equal(consoleRegionAtPoint(6000,7000).id,'underWest');assert.equal(consoleRegionAtPoint(15000,400).id,'bridge');const east=CONSOLE_REGIONS.find(r=>r.id==='east'),belowFrame=consoleDefaultView(east,consolePanelLayout(1920,1080).main,{x:30480,y:7808});assert.equal(belowFrame.focusSource,'facility','Control-room alias cannot drag the east feed below its dedicated G boundary');assert.deepEqual(belowFrame.defaultFocus,east.defaultFocus);
 });
-check('view clamp keeps every camera inside its region at extreme pan/zoom inputs',()=>{
+check('view clamp keeps every camera inside its dedicated frame at extreme pan/zoom inputs',()=>{
  const viewport=consolePanelLayout(1920,1080).main;
  for(const region of CONSOLE_REGIONS){const original=clone(region);
+  const frame=consoleFrameFor(region).bounds,axis=region.fitAxis,expectedMin=axis==='width'?viewport.width/frame[2]:axis==='height'?viewport.height/frame[3]:Math.max(viewport.width/frame[2],viewport.height/frame[3]);const defaultView=clampConsoleView(region,viewport);near(defaultView.minZoom,expectedMin);if(axis==='width')near(defaultView.width,frame[2]);if(axis==='height')near(defaultView.height,frame[3]);
   for(const centerX of [-1e7,0,1e7])for(const centerY of [-1e7,0,1e7])for(const zoom of [-10,0,1e6]){
    const view=clampConsoleView(region,viewport,{centerX,centerY,zoom});inside(region,view);assert(view.zoom>=view.minZoom-1e-7&&view.zoom<=view.maxZoom+1e-7);
   }
@@ -55,6 +60,13 @@ check('wheel zoom preserves its world anchor and RMB pan uses remote-view coordi
  const panned=panConsoleView(region,viewport,zoomed,50,-25);inside(region,panned);near(panned.centerX,zoomed.centerX-50/zoomed.zoom);near(panned.centerY,zoomed.centerY+25/zoomed.zoom);
  assert.deepEqual(view,input,'Mouse helpers do not mutate the source/main camera view');
  for(let i=0;i<100;i++)inside(region,panConsoleView(region,viewport,panned,1e6,-1e6));
+ for(const item of CONSOLE_REGIONS){
+  const before=clone(item),frame=consoleFrameFor(item).bounds,thumbnail=consoleThumbnailRect(item,viewport);assert(thumbnail.width>0&&thumbnail.height>0);near(thumbnail.width/thumbnail.height,frame[2]/frame[3]);assert(thumbnail.x>=viewport.x&&thumbnail.y>=viewport.y&&thumbnail.x+thumbnail.width<=viewport.x+viewport.width+1e-7&&thumbnail.y+thumbnail.height<=viewport.y+viewport.height+1e-7,'Full-frame mini map stays inside main feed');
+  const center={x:frame[0]+frame[2]/2,y:frame[1]+frame[3]/2},marker=consoleWorldToThumbnail(item,thumbnail,center);near(marker.x,thumbnail.x+thumbnail.width/2);near(marker.y,thumbnail.y+thumbnail.height/2);assert.equal(marker.visible,true);const outside=consoleWorldToThumbnail(item,thumbnail,{x:frame[0]-1,y:frame[1]-1});assert.equal(outside.visible,false);
+  const view=clampConsoleView(item,viewport),projection=consoleViewToThumbnail(item,thumbnail,view);near(projection.x,thumbnail.x+(view.x-frame[0])/frame[2]*thumbnail.width);near(projection.y,thumbnail.y+(view.y-frame[1])/frame[3]*thumbnail.height);near(projection.width,view.width/frame[2]*thumbnail.width);near(projection.height,view.height/frame[3]*thumbnail.height);
+  const defaultFocus={x:item.defaultFocus.x,y:item.defaultFocus.y};const selected=consoleRegionAtPoint(defaultFocus.x,defaultFocus.y),fresh=consoleDefaultView(item,viewport,defaultFocus);inside(item,fresh);assert(/boss|facility/i.test(fresh.focusSource));assert.deepEqual(fresh.defaultFocus,defaultFocus);
+  const changed=panConsoleView(item,viewport,zoomConsoleView(item,viewport,fresh,-1),1e6,1e6);const reset=consoleDefaultView(item,viewport,defaultFocus);assert.deepEqual(reset,fresh,'Fresh default ignores earlier zoom/pan state');assert.deepEqual(item,before,'Projection/default helpers preserve owner data');
+ }
 });
 check('preview lifecycle API exists without world-time, battery or audio mutation code',()=>{
  for(const name of ['handleInteraction','handleEscape','show','close','setState','updateUI','snapshot','destroy'])assert.equal(typeof FullPortConsole.prototype[name],'function',name);
