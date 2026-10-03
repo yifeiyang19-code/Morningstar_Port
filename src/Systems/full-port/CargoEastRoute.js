@@ -31,5 +31,5 @@ export const CARGO_EAST_ROUTE=[...CARGO_MASS_ROUTE,
  {name:'返程两箱落口',x:5650,y:4096},
  {name:'返程翻主架左箱',x:5250,y:3920,jump:'single'},
  {name:'回到 A2 入口',x:4840,y:4096},
- {name:'沿 A2 返回左塔 3F',x:3000,y:4096}
+ {name:'沿 A2 返回左塔接驳面',x:3168,y:4096}
 ];
