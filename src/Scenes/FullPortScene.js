@@ -31,6 +31,8 @@ import FullPortTime from '../Systems/full-port/FullPortTime.js';
 import FullPortConsoleRules from '../Systems/full-port/FullPortConsoleRules.js';
 import FullPortRepairSquad from '../Systems/full-port/FullPortRepairSquad.js';
 import FullPortBridgeRepair from '../Systems/full-port/FullPortBridgeRepair.js';
+import FullPortWestValves from '../Systems/full-port/FullPortWestValves.js';
+import {westValveData,WestValvePreview} from '../Systems/full-port/WestValveData.js';
 
 export default class FullPortScene extends Phaser.Scene {
  constructor(){super('FullPortScene');}
@@ -69,6 +71,7 @@ export default class FullPortScene extends Phaser.Scene {
    this.towerCharge=new FullPortTowerCharge(this);
    this.consoleRules=new FullPortConsoleRules(this);
    this.repairSquad=new FullPortRepairSquad(this);this.bridgeRepair=new FullPortBridgeRepair(this);
+   const valveData=westValveData(this.layout);this.westValves=new FullPortWestValves(this,valveData);this.westValvePreview=new WestValvePreview(this,valveData);
    if(this.art.reviewGrey)for(const o of this.children.list)if(o.type==='Text'||o.texture?.key?.startsWith('port-part-')||o.texture?.key?.startsWith('lift-'))o.setVisible(false);
    this.hud=this.add.text(18,18,'',{fontFamily:'Microsoft YaHei,sans-serif',fontSize:'17px',color:'#d6e7ec',backgroundColor:'#0b2230e8',padding:{x:12,y:10}}).setScrollFactor(0).setDepth(8000);
    this.cameras.main.removeBounds().setZoom(COMBAT_ZOOM).startFollow(this.player.body.center,false,1,1);this.cameras.main.shake=()=>this.cameras.main;
@@ -111,7 +114,7 @@ export default class FullPortScene extends Phaser.Scene {
  }
  toggleOverview(){if(this.exporting)return;this.overviewOpen=!this.overviewOpen;this.overview.visible=this.overviewOpen;this.audioSystem?.setPaused(this.overviewOpen);this.miniMap.visible=this.miniMarker.visible=!this.overviewOpen;if(this.overviewOpen){this.physics.world.pause();this.tweens.pauseAll();this.boss.anims.pause();const p=this.player.body.center,m=this.screenLayout.overview;this.overviewMarker.setPosition(m.x+p.x/WORLD.width*m.width,m.y+p.y/WORLD.height*m.height);}else{this.physics.world.resume();this.tweens.resumeAll();this.boss.anims.resume();}}
  gotoRegion(id){const r=REGIONS.find(r=>r.id===id)||REGIONS[0];if(!this.inspection)return;if(this.overviewOpen)this.toggleOverview();this.clearHeldKeys();this.playerController.directionalDash.interrupt();this.playerController.blinkAbility.interrupt();this.playerController.movement.stopClimbing?.(true);this.player.body.allowGravity=true;this.onStair=false;this.place(this.player,...r.entry);this.art.nextChunks=0;this.currentArea=r.name;}
- clearHeldKeys(){for(const key of ['A','D','W','S','E']){const k=this.input.keyboard.addKey(key);k.isDown=false;k.isUp=true;}this.panel?.querySelectorAll('[aria-pressed]').forEach(b=>{b.setAttribute('aria-pressed','false');b.textContent=b.textContent.replace(/^停止/,'');});if(this.facilities)this.facilities.qte=null;this.controlsLocked=false;}
+ clearHeldKeys(){for(const key of ['A','D','W','S','E']){const k=this.input.keyboard.addKey(key);k.isDown=false;k.isUp=true;}this.panel?.querySelectorAll('[aria-pressed]').forEach(b=>{b.setAttribute('aria-pressed','false');b.textContent=b.textContent.replace(/^停止/,'');});this.controlsLocked=false;}
  createPanel(){
    const p=document.createElement('aside');this.panel=p;p.style.cssText='position:fixed;z-index:9000;left:8px;bottom:8px;box-sizing:border-box;width:max-content;max-width:min(1040px,calc(100vw - 16px));max-height:42vh;overflow:auto;background:#091e2ded;color:#b8d3da;padding:9px;font:13px sans-serif;border:1px solid #395763';
    p.innerHTML='<b>完整地图巡览</b> <button data-map>查看全图</button> <button data-combat>进入战斗</button><div data-areas></div><div data-move></div><output aria-label="全图状态" style="display:block;white-space:pre-line"></output>';
@@ -120,7 +123,7 @@ export default class FullPortScene extends Phaser.Scene {
    const sample=document.createElement('button');sample.textContent='导出 Cargo—左塔首层一屏';sample.onclick=()=>captureFullPort(this,CARGO_WEST_SLICE);capture.after(sample);
    for(const r of REGIONS){const b=document.createElement('button');b.textContent=r.name;b.onclick=()=>this.gotoRegion(r.id);p.querySelector('[data-areas]').append(b);}
    const anchors=document.createElement('div');p.append(anchors);
-   for(const [label,x,y] of [['主机舱',17190,6432],['保险按钮',19500,6432],['左塔楼梯',1120,6272],['G 电梯',1030,6272],['炮台 A',23236,2816],['B1 仪表',10624,7040],['右塔电梯',32200,6272],['吊爪 C1',6420,4130],['吊爪 C2',10170,3200],['C3 桥边（仅局部起点）',12990,480],['东箱山底（仅局部起点）',8590,6272]]){const b=document.createElement('button');b.textContent='巡览：'+label;b.onclick=()=>{if(!this.inspection)return;if(this.overviewOpen)this.toggleOverview();this.clearHeldKeys();this.playerController.directionalDash.interrupt();this.playerController.blinkAbility.interrupt();this.player.body.allowGravity=true;const c=label.startsWith('吊爪 ')?this.facilities.cranes.find(c=>c.id===label.slice(3)):null;const pt=c?.motion?c.motion.point(40+c.loadW/2,c.standY):[c?c.x+272:x,c?c.cy+20:y];this.place(this.player,...pt);this.art.nextChunks=0;this.currentArea=label;};anchors.append(b);}
+   for(const [label,x,y] of [['主机舱',17190,6432],['保险按钮',19500,6432],['左塔楼梯',1120,6272],['G 电梯',1030,6272],['炮台 A',23236,2816],['主干阀（临时）',this.westValves.valves.get('west-main')?.x??10000,this.westValves.valves.get('west-main')?.y+120||7040],['右塔电梯',32200,6272],['吊爪 C1',6420,4130],['吊爪 C2',10170,3200],['C3 桥边（仅局部起点）',12990,480],['东箱山底（仅局部起点）',8590,6272]]){const b=document.createElement('button');b.textContent='巡览：'+label;b.onclick=()=>{if(!this.inspection)return;if(this.overviewOpen)this.toggleOverview();this.clearHeldKeys();this.playerController.directionalDash.interrupt();this.playerController.blinkAbility.interrupt();this.player.body.allowGravity=true;const c=label.startsWith('吊爪 ')?this.facilities.cranes.find(c=>c.id===label.slice(3)):null;const pt=c?.motion?c.motion.point(40+c.loadW/2,c.standY):[c?c.x+272:x,c?c.cy+20:y];this.place(this.player,...pt);this.art.nextChunks=0;this.currentArea=label;};anchors.append(b);}
    for(const [label,key] of [['左行','A'],['右行','D'],['下穿斜坡','S'],['互动','E']]){const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed','false');b.onclick=()=>{const held=b.getAttribute('aria-pressed')!=='true',k=this.input.keyboard.addKey(key);k.isDown=held;k.isUp=!held;b.setAttribute('aria-pressed',String(held));b.textContent=held?'停止'+label:label;if(key==='E'&&held)this.encounter.dropCargo();};p.querySelector('[data-move]').append(b);}
    p.querySelector('[data-map]').onclick=()=>this.toggleOverview();p.querySelector('[data-combat]').onclick=e=>{this.inspection=!this.inspection;e.target.textContent=this.inspection?'进入战斗':'返回巡览';if(this.inspection)this.encounter.pressure.cancel('inspection');};
    if(this.encounter.traceCombat){
@@ -148,7 +151,7 @@ export default class FullPortScene extends Phaser.Scene {
    this.consoleRules?.update();
    if(!this.ready||this.overviewOpen||this.exporting||this.clocks.worldPaused)return;this.walkReview?.update();
    const worldDelta=this.clocks.worldDelta;
-   this.playerController.update(this.clocks.worldNow,worldDelta);this.encounter.update(worldDelta);this.facilities?.update(worldDelta);this.towerCharge.update();this.art.update(this.clocks.worldNow);this.repairSquad.update();
+   this.playerController.update(this.clocks.worldNow,worldDelta);this.encounter.update(worldDelta);this.westValves.update();this.westValvePreview.update();this.facilities?.update(worldDelta);this.towerCharge.update();this.art.update(this.clocks.worldNow);this.repairSquad.update();
    const p=this.player.body,region=REGIONS.find(r=>p.center.x>=r.bounds[0]&&p.center.x<=r.bounds[0]+r.bounds[2]&&p.center.y>=r.bounds[1]&&p.center.y<=r.bounds[1]+r.bounds[3]);
    const tower=this.towerCharge.snapshot();
    this.hud.setText([`MORNINGSTAR PORT · ${region?.name||'港口'} · ${this.inspection?'巡览 / Boss 待机':'战斗'}`,`生命 ${Math.ceil(this.encounter.hp)}/${this.encounter.maxHp}${this.encounter.statuses?.regenBlocked?' · 恢复被禁用':''}`,'A/D 移动 · 空格二段跳 · 双击方向 Dash · Q 闪现','A/D 自然上下坡 · S 下穿 · E 互动 · F 格挡 · M 全图 · R 重试',this.encounter.clock<this.encounter.messageUntil?this.encounter.message:this.facilities?.prompt||'',...(tower.boostPending?['强化跳跃：就绪（1次）']:[])]);

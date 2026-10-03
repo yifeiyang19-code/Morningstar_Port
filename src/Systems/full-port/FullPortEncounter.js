@@ -68,7 +68,8 @@ export default class FullPortEncounter {
  }
  turretHit(context={}){
    if(this.result||this.scene.inspection)return 0;
-   const removed=this.energy.turretHit();this.log('turret-energy-hit',{removed,remaining:this.energy.remaining,...context});
+   const multiplier=(context.firepower??1)*(this.scene.westValves?.turretMultiplier()??1);
+   const removed=this.energy.turretHit(multiplier);this.log('turret-energy-hit',{removed,multiplier,remaining:this.energy.remaining,...context});
    this.handleEnergyEvents(this.energy.drainEvents());return removed;
  }
  handleEnergyEvents(events){

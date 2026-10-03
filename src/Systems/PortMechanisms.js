@@ -1,3 +1,4 @@
+import { notifyBossAttack } from './full-port/RepairAttackGeometry.js';
 import {FireControlStudy,rayBox} from './port-mechanisms/FireControl.js';
 import {EngineHeatStudy} from './port-mechanisms/EngineHeat.js';
 import {mechanismLayout as layout,aimAt,gunPoint,gunPivot,inBox,intersects} from './port-mechanisms/Layout.js';
@@ -141,7 +142,7 @@ export default class PortMechanisms {
   fire(t,event){
     const shot={...(t.locked||this.lock(t,event.laser,event.owner)),owner:event.owner,life:event.laser?.38:.12,travel:0,repairCastId:`turret-${t.id}-${this.e.clock}-${event.index}`};
     t.locked=null;t.shotAt=this.e.clock/1000;
-    if(shot.laser){shot.distance=this.trace(shot);if(shot.owner==='boss')this.s.repairSquad?.bossHit({source:'boss',castId:shot.repairCastId,attackId:'turret-laser',geometry:{type:'line',x1:shot.origin[0],y1:shot.origin[1],x2:shot.origin[0]+shot.unit[0]*shot.distance,y2:shot.origin[1]+shot.unit[1]*shot.distance,radius:0}});this.targetHit(shot,shot.distance);this.beams.push(shot);}
+    if(shot.laser){shot.distance=this.trace(shot);if(shot.owner==='boss')notifyBossAttack(this.s,{source:'boss',castId:shot.repairCastId,attackId:'turret-laser',geometry:{type:'line',x1:shot.origin[0],y1:shot.origin[1],x2:shot.origin[0]+shot.unit[0]*shot.distance,y2:shot.origin[1]+shot.unit[1]*shot.distance,radius:0}});this.targetHit(shot,shot.distance);this.beams.push(shot);}
     else this.shots.push(shot);
     this.e.sound('destruction_fire_clean');this.e.log('fire-control-shot',{id:t.id,owner:shot.owner,laser:shot.laser,index:event.index});
   }
@@ -170,7 +171,7 @@ export default class PortMechanisms {
     }
     for(const shot of this.shots){
       const distance=Math.min(1600*dt,2600-shot.travel),wall=this.trace(shot,distance),hit=this.targetHit(shot,wall);
-      if(distance>0&&shot.owner==='boss')this.s.repairSquad?.bossHit({source:'boss',castId:shot.repairCastId,attackId:'turret-shell',geometry:{type:'line',x1:shot.origin[0],y1:shot.origin[1],x2:shot.origin[0]+shot.unit[0]*Math.min(wall,hit??distance),y2:shot.origin[1]+shot.unit[1]*Math.min(wall,hit??distance),radius:0,occlusion:{origin:[...shot.origin],rows:'all'}}});
+      if(distance>0&&shot.owner==='boss')notifyBossAttack(this.s,{source:'boss',castId:shot.repairCastId,attackId:'turret-shell',geometry:{type:'line',x1:shot.origin[0],y1:shot.origin[1],x2:shot.origin[0]+shot.unit[0]*Math.min(wall,hit??distance),y2:shot.origin[1]+shot.unit[1]*Math.min(wall,hit??distance),radius:0,occlusion:{origin:[...shot.origin],rows:'all'}}});
       if(hit!==null||wall<distance||shot.travel+distance>=2600){shot.done=true;this.beams.push({...shot,distance:hit??wall,life:.12});if(wall<distance)this.e.log('fire-control-shell-blocked',{id:shot.id});}
       else {shot.origin=[shot.origin[0]+shot.unit[0]*distance,shot.origin[1]+shot.unit[1]*distance];shot.travel+=distance;}
     }

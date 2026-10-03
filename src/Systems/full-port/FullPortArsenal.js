@@ -1,3 +1,4 @@
+import { notifyBossAttack } from './RepairAttackGeometry.js';
 import MissileTargetWindow from '../vfx/MissileTargetWindow.js';
 import PhantomWarningLine from '../vfx/PhantomWarningLine.js';
 import ReworkBossArsenal from '../ReworkBossArsenal.js';
@@ -110,9 +111,9 @@ export default class FullPortArsenal extends ReworkBossArsenal {
         for(const rect of this.s.arena.solidRects){const t=segmentRectFraction(m.x,m.y,nx,ny,rect,6);if(t!==null&&(terrain===null||t<terrain))terrain=t;}
         const hit=segmentRectFraction(m.x,m.y,nx,ny,[p.left,p.top,p.right-p.left,p.bottom-p.top],10);
         const blocked=terrain!==null&&(hit===null||terrain<=hit),fraction=blocked?terrain:hit??1;
-        if(distance>0)this.s.repairSquad?.bossHit({source:'boss',castId:a.castId,attackId:`missile-${m.index}`,geometry:{type:'line',x1:m.x,y1:m.y,x2:m.x+(nx-m.x)*fraction,y2:m.y+(ny-m.y)*fraction,radius:10,occlusion:{origin:[m.x,m.y],rows:'solid'}}});
+        if(distance>0)notifyBossAttack(this.s,{source:'boss',castId:a.castId,attackId:`missile-${m.index}`,geometry:{type:'line',x1:m.x,y1:m.y,x2:m.x+(nx-m.x)*fraction,y2:m.y+(ny-m.y)*fraction,radius:10,occlusion:{origin:[m.x,m.y],rows:'solid'}}});
         m.x+=(nx-m.x)*fraction;m.y+=(ny-m.y)*fraction;m.travel+=distance*fraction;
-        if(blocked){m.done=true;this.s.facilities?.damageTerrain(m.x,m.y,150);this.e.log('missile-blocked',{index:m.index,castId:a.castId});}
+        if(blocked){m.done=true;this.s.facilities?.damageTerrain(m.x,m.y,150,a.castId);this.e.log('missile-blocked',{index:m.index,castId:a.castId});}
         else if(hit!==null){m.done=true;this.contact('Missile');if(!this.action)return;}
         else if(m.travel>MISSILE_TUNING.range)m.done=true;
       }
@@ -182,7 +183,7 @@ export default class FullPortArsenal extends ReworkBossArsenal {
         const x=strike.sx+strike.facing*Math.min(Math.abs(strike.ex-strike.sx),PHANTOM_TUNING.speed*flightAge/1000);
         strike.mech.setPosition(x,strike.feet).setFrame(3+Math.min(2,Math.floor(flightAge/30))).setAlpha(1);
         strike.slash.setPosition(x+strike.facing*36,strike.feet-200).setRotation(strike.facing*.2);
-        if(this.s.clocks?.worldDelta!==0&&strike.repairAt!==this.e.clock){strike.repairAt=this.e.clock;this.s.repairSquad?.bossHit({source:'boss',castId:a.castId,attackId:`phantom-${strike.index}`,geometry:{type:'rect',rect:[Math.min(strike.previous,x+strike.facing*40)-12,strike.hitY-22,Math.abs(x+strike.facing*40-strike.previous)+24,44]}});}
+        if(this.s.clocks?.worldDelta!==0&&strike.repairAt!==this.e.clock){strike.repairAt=this.e.clock;notifyBossAttack(this.s,{source:'boss',castId:a.castId,attackId:`phantom-${strike.index}`,geometry:{type:'rect',rect:[Math.min(strike.previous,x+strike.facing*40)-12,strike.hitY-22,Math.abs(x+strike.facing*40-strike.previous)+24,44]}});}
         for(const pass of phantomTerrainPasses(strike.previous,x,strike.hitY,this.s.arena.solidRects,strike.terrainPassed)){
           this.phantomEvent('phantom-pass-terrain',a,strike,{x:pass.x,y:pass.y,terrain:pass.terrain});
         }

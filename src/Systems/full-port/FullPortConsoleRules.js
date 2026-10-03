@@ -44,7 +44,7 @@ export default class FullPortConsoleRules {
  }
  otherControlOwner(){
   const s=this.s,f=s.facilities;
-  return !!(s.gameOver||s.encounter?.result||s.craneControlsLocked||f?.qte||f?.playerLift||f?.playerTurret?.active);
+  return !!(s.gameOver||s.encounter?.result||s.craneControlsLocked||f?.playerLift||f?.playerTurret?.active);
  }
  interruptPlayer(){
   this.s.playerController?.directionalDash?.interrupt?.();

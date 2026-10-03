@@ -1,3 +1,9 @@
+/** Actual Boss attack footprints shared by construction and impact-driven devices. */
+export function notifyBossAttack(scene,payload){
+ scene?.repairSquad?.bossHit?.(payload);
+ scene?.westValves?.bossHit?.(payload);
+}
+
 /** Exact convex sweep of an axis-aligned attack box; never modifies collision. */
 export function repairBoxSweep([x,y,w,h],dx,dy){
  if(!dx||!dy)return {type:'rect',rect:[x+Math.min(0,dx),y+Math.min(0,dy),w+Math.abs(dx),h+Math.abs(dy)]};

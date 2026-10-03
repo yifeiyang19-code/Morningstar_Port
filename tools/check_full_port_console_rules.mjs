@@ -81,12 +81,12 @@ check('offline cannot open and rejects with offline reason',()=>{
 check('any positive damage can close using the hit interface',()=>{
  const f=fixture();f.rules.open();assert(f.rules.close('hit'));assert(!f.scene.controlsLocked);assert.equal(f.rows.at(-1).data.reason,'hit');
 });
-check('competing QTE, lift, turret, crane, game-over or unknown lock blocks open',()=>{
- const owners=[f=>f.scene.facilities.qte={},f=>f.scene.facilities.playerLift={},f=>f.scene.facilities.playerTurret={active:{}},f=>f.scene.craneControlsLocked=true,f=>f.scene.gameOver=true,f=>f.scene.controlsLocked=true];
+check('competing lift, turret, crane, game-over or unknown lock blocks open',()=>{
+ const owners=[f=>f.scene.facilities.playerLift={},f=>f.scene.facilities.playerTurret={active:{}},f=>f.scene.craneControlsLocked=true,f=>f.scene.gameOver=true,f=>f.scene.controlsLocked=true];
  for(const owner of owners){const f=fixture();owner(f);assert(!f.rules.open());assert(!f.rules.isOpen);equal(f.clock.worldScale,1);}
 });
 check('closing preserves every known control owner acquired while open',()=>{
- const owners=[f=>f.scene.facilities.qte={},f=>f.scene.facilities.playerLift={},f=>f.scene.facilities.playerTurret={active:{}},f=>f.scene.craneControlsLocked=true,f=>f.scene.gameOver=true,f=>f.scene.encounter.result='defeat'];
+ const owners=[f=>f.scene.facilities.playerLift={},f=>f.scene.facilities.playerTurret={active:{}},f=>f.scene.craneControlsLocked=true,f=>f.scene.gameOver=true,f=>f.scene.encounter.result='defeat'];
  for(const owner of owners){const f=fixture();f.rules.open();owner(f);f.rules.close();assert(f.scene.controlsLocked);assert(!f.scene.consoleControlsLocked);}
 });
 check('apply lock restores ownership if a facility clears the aggregate flag',()=>{
@@ -152,4 +152,7 @@ check('shutdown closes, clears operations and handlers, and leaves other locks i
  assert(f.rules.destroyed);assert(!f.rules.isOpen);assert.equal(f.rules.pending,null);assert.equal(f.rules.effects.size,0);assert.equal(f.clock.targetScale,1);assert(f.scene.controlsLocked);assert.equal(f.scene.events.listenerCount('shutdown'),0);
  const count=f.rows.length;f.rules.destroy();f.rules.update();assert(!f.rules.open());assert(!f.rules.fire(1));assert.equal(f.rows.length,count);
 });
+
+check('retired dial state cannot take control ownership',()=>{const f=fixture();f.scene.facilities.qte={};assert(f.rules.open());f.rules.close();assert(!f.scene.controlsLocked);});
+
 console.log(`PASS ${passed} console rules checks`);

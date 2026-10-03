@@ -1,3 +1,4 @@
+import { notifyBossAttack } from './RepairAttackGeometry.js';
 import {surfaceContour,contourContact} from './ScavengerContour.js';
 import ScavengerCue from './ScavengerCue.js';
 // Formal-scene skills. Timings other than confirmed damage/duration are tuning defaults.
@@ -84,7 +85,7 @@ export default class FullPortSkills {
    const span=surfaceSpan(this.s,field);field.contour=surfaceContour(this.s,field);
    if(!span||!field.contour?.segments.length){this.emitScavenger('field-end',field,{reason:'removed'});field.sprites.forEach(s=>s.destroy());this.fields.splice(this.fields.indexOf(field),1);this.e.damage.clearCast(field.id);this.e.log('scavenger-surface-ended',{castId:field.id,reason:'removed'});continue;}
    this.emitScavenger('field-update',field,{spread:Math.min(1,Math.max(0,(now-(field.startedAt??now))/300))});
-   if(now<=field.until&&this.s.clocks?.worldDelta!==0&&field.repairAt!==now){field.repairAt=now;const front=450*Math.min(1,Math.max(0,(now-(field.startedAt??now))/300));for(const segment of field.contour.segments){if(front<=segment.from)continue;const progress=Math.min(1,(front-segment.from)/segment.length);this.s.repairSquad?.bossHit({source:'boss',castId:field.id,attackId:`scavenger-field-${segment.side}-${segment.from}`,geometry:{type:'line',x1:segment.x1,y1:segment.y1,x2:segment.x1+(segment.x2-segment.x1)*progress,y2:segment.y1+(segment.y2-segment.y1)*progress,radius:12}});}}
+   if(now<=field.until&&this.s.clocks?.worldDelta!==0&&field.repairAt!==now){field.repairAt=now;const front=450*Math.min(1,Math.max(0,(now-(field.startedAt??now))/300));for(const segment of field.contour.segments){if(front<=segment.from)continue;const progress=Math.min(1,(front-segment.from)/segment.length);notifyBossAttack(this.s,{source:'boss',castId:field.id,attackId:`scavenger-field-${segment.side}-${segment.from}`,geometry:{type:'line',x1:segment.x1,y1:segment.y1,x2:segment.x1+(segment.x2-segment.x1)*progress,y2:segment.y1+(segment.y2-segment.y1)*progress,radius:12}});}}
    const onField=contourContact(field.contour,p,450*Math.min(1,Math.max(0,(now-(field.startedAt??now))/300))),dashing=onField&&this.s.playerController.directionalDash.isDashing;
    if(dashing&&!field.dashContact)this.emitScavenger('player-dash',field,{player:{x:p.center.x,y:p.center.y},direction:{x:Math.sign(p.velocity.x||0),y:Math.sign(p.velocity.y||0)}});field.dashContact=dashing;
    field.sprites.forEach((s,i)=>{const x=span.left+(span.right-span.left)*i/Math.max(1,field.sprites.length-1);s.setPosition(x,span.y(x)-20).setAlpha(.6+.3*Math.sin(now*.012+i));});
@@ -127,7 +128,7 @@ export default class FullPortSkills {
       const field={...surface,id:a.id,x:a.x,width:a.width,learningStrength:a.learningStrength,bossSnapshot:{...a.bossSnapshot},origin:{...a.origin},startedAt:now,offset:surface.rect?a.x-surface.rect[0]:0,until:now+t.duration,nextTick:now+250,sprites:[]};
       const span=surfaceSpan(s,field);if(!a.externalVfx&&!s.scavengerPresentation)for(let x=span.left;x<=span.right;x+=100)field.sprites.push(this.spark(x,span.y(x)-20).setScale(25/12).setDepth(451));this.fields.push(field);
       this.emitScavenger('impact',field);this.emitScavenger('field-start',field,{spreadMs:300});
-      s.repairSquad?.bossHit({source:'boss',castId:a.id,attackId:'scavenger-impact',geometry:{type:'rect',rect:[a.x-150,surface.y-90,300,102]}});
+      notifyBossAttack(s,{source:'boss',castId:a.id,attackId:'scavenger-impact',geometry:{type:'rect',rect:[a.x-150,surface.y-90,300,102]}});
       if(!a.externalVfx&&!s.scavengerPresentation){const burst=s.add.sprite(a.x,surface.y-28,'pathbreaker_energy',16).setScale(25/6).setDepth(452).play('scavenger_burst');this.beams.push({sprites:[burst],until:now+450});}e.sound('destruction_fire_clean');
       const p=s.player.body;if(p.right>=a.x-150&&p.left<=a.x+150&&p.bottom>=surface.y-90&&p.top<=surface.y+12&&!s.playerController.blinkAbility.isBlinking)e.hurt('清道夫冲击',{amount:150,castId:a.id,cap:450});
       if(e.result||this.action!==a)return true;
@@ -142,7 +143,7 @@ export default class FullPortSkills {
     if(now-a.lockAt>=t.warning){
      const sprites=[];for(let d=0;d<r.range;d+=56)sprites.push(this.spark(r.x+r.dx*d,r.y+r.dy*d,0xffa5e5).setRotation(Math.atan2(r.dy,r.dx)));
      this.beams.push({sprites,until:now+180});
-     s.repairSquad?.bossHit({source:'boss',castId:a.id,attackId:`piercing-${a.shots}`,geometry:{type:'line',x1:r.x,y1:r.y,x2:r.x+r.dx*r.range,y2:r.y+r.dy*r.range,radius:t.width/2}});
+     notifyBossAttack(s,{source:'boss',castId:a.id,attackId:`piercing-${a.shots}`,geometry:{type:'line',x1:r.x,y1:r.y,x2:r.x+r.dx*r.range,y2:r.y+r.dy*r.range,radius:t.width/2}});
      if(beamHitsBody(r,s.player.body,t.width)&&!s.playerController.blinkAbility.isBlinking)e.hurt('穿刺强光',{amount:180,castId:a.id,cap:540});
      e.log('piercing-fired',{castId:a.id,index:a.shots,ray:{...r}});e.sound('destruction_fire_clean');a.shots++;a.stage=a.shots<3?'gap':'recover';a.recoverAt=now;
     }

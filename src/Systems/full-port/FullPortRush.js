@@ -1,6 +1,6 @@
 import { segmentRectFraction } from './FullPortArsenal.js';
 import { WORLD } from './regions/shared.js';
-import { repairBoxSweep } from './RepairAttackGeometry.js';
+import { repairBoxSweep, notifyBossAttack } from './RepairAttackGeometry.js';
 
 // User-recommended v2 values, 2026-10-03. Prediction uses only observed velocity.
 export const RUSH_TUNING = Object.freeze({
@@ -117,7 +117,7 @@ export default class FullPortRush {
   const safeFraction=Math.max(0,first-(reason==='range'?0:t.stopGap/Math.max(step,1)));
   const player=rushSweepFraction(box(b),dx,dy,box(this.s.player.body));
   const repairFraction=player!==null&&player<=safeFraction&&this.e.clock>=this.e.parryStart+50&&this.e.clock<=this.e.parryUntil?player:safeFraction;
-  this.s.repairSquad?.bossHit({source:'boss',castId:a.castId,attackId:`rush-${a.segment}`,geometry:repairBoxSweep(box(b),dx*repairFraction,dy*repairFraction)});
+  notifyBossAttack(this.s,{source:'boss',castId:a.castId,attackId:`rush-${a.segment}`,geometry:repairBoxSweep(box(b),dx*repairFraction,dy*repairFraction)});
   if(player!==null&&player<=safeFraction&&this.contact(a))return;
   if(this.action!==a)return;
   this.trail(a);

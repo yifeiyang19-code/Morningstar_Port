@@ -11,6 +11,7 @@ import FullPortAirspace from './FullPortAirspace.js';
 import FullPortFracture from './FullPortFracture.js';
 import FullPortOverpressure from './FullPortOverpressure.js';
 import FullPortRush from './FullPortRush.js';
+import {LEARNING_TUNING} from './FullPortLearning.js';
 
 export default class FullPortPressure extends ReworkBossPressure {
  constructor(e){
@@ -52,6 +53,11 @@ export default class FullPortPressure extends ReworkBossPressure {
  finish(){if(this.action?.kind==='gravity')this.meleeSafeUntil=this.e.clock+2500;super.finish();}
  selectAttack(delta){
   const e=this.e,b=this.scene.boss.body,p=this.scene.player.body,distance=Math.hypot(p.center.x-b.center.x,p.center.y-b.center.y);
+  const valvePenalty=e.learning?.valveAvoidanceAt?.(b.center)??0;
+  if(valvePenalty>LEARNING_TUNING.valvePositionPenalty*.35&&e.clock-(this.lastValveDelay??-Infinity)>LEARNING_TUNING.valveDelayGapMs){
+   this.lastValveDelay=e.clock;e.nextAttack=e.clock+LEARNING_TUNING.valveDelayMs;this.scene.bossTraversal?.consumeAttackReady();
+   e.log('learning-valve-avoidance',{penalty:valvePenalty,nextAttack:e.nextAttack});return false;
+  }
   const clear=()=>this.clearLine(b.center,p.center),melee=()=>e.clock>=(this.meleeSafeUntil||0);
   const modules=['magnetic','shaftJet','anchorSweep','airspace','fracture','overpressure','prediction'];
   const candidates=[

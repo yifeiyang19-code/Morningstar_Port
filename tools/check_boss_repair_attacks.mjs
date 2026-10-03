@@ -19,17 +19,17 @@ function check(name,fn){try{fn();passed++;console.log('PASS '+name);}catch(error
 function display(key='test'){let p;return p=new Proxy({active:true,texture:{key},destroy(){this.active=false;}},{get(o,k){return k in o?o[k]:(...args)=>{if(k==='setPosition'){o.x=args[0];o.y=args[1];}return p;};}});}
 function body(x,y,w=34,h=70){return {x,y,width:w,height:h,center:{x:x+w/2,y:y+h/2},velocity:{x:0,y:0},get left(){return this.x;},get top(){return this.y;},get right(){return this.x+this.width;},get bottom(){return this.y+this.height;},setVelocity(){},setVelocityX(){},setVelocityY(){},updateFromGameObject(){this.x=this.actor.x;this.y=this.actor.y;this.center={x:this.x+this.width/2,y:this.y+this.height/2};}};}
 function fixture(){
- const notices=[],s={clocks:{worldDelta:16},events:new EventEmitter(),inspection:false,repairSquad:{bossHit(row){notices.push(row);}},arena:{solidRects:[],allRects:[],sync(){this.allRects=[...this.solidRects];}},layout:{stairs:[],lifts:[]},crateSprites:[],cameras:{main:{width:1920,height:1080,zoom:.48}},
+ const notices=[],valveNotices=[],s={clocks:{worldDelta:16},events:new EventEmitter(),inspection:false,repairSquad:{bossHit(row){notices.push(row);}},westValves:{bossHit(row){valveNotices.push(row);},bossGroups:()=>[{id:'steam',vents:[]}]},arena:{solidRects:[],allRects:[],sync(){this.allRects=[...this.solidRects];}},layout:{stairs:[],lifts:[]},crateSprites:[],cameras:{main:{width:1920,height:1080,zoom:.48}},
   player:{body:body(10000,7000),texture:{key:'player'},frame:{name:0}},playerController:{blinkAbility:{isBlinking:false},directionalDash:{isDashing:false}},
   bossTraversal:{fx:display(),cue:display(),hasGroundSupport:()=>false,planner:{clearAt:()=>true}},facilities:{lifts:[],beams:[],turrets:[],damageTerrain(){}},
   add:{graphics:display,text:display,sprite:(x,y,key)=>display(key).setPosition(x,y),image:display},anims:{exists:()=>true},tweens:{add(){}},scavengerPresentation:{}};
  s.boss=Object.assign(display(),{x:1000,y:800,body:body(1000,800,100,200)});s.boss.body.actor=s.boss;
  const e={clock:20000,stunUntil:0,parryStart:-Infinity,parryUntil:0,nextAttack:0,canBossAttack:()=>true,log(){},say(){},sound(){},hurt(){return 0;},damage:{clearCast(){}},parrySuccess(){},statuses:{applyBurn(){},applySlow(){}}};
  const owner={scene:s,e,action:null,fx:display(),label:display(),clearLine:()=>true,arsenal:{sprite:display}};
- return {s,e,owner,notices};
+ return {s,e,owner,notices,valveNotices};
 }
 const intersects=(g,bounds)=>repairIntersectsGeometry({bounds},g);
-const only=q=>{assert.equal(q.notices.length,1);assert.equal(q.notices[0].source,'boss');assert(q.notices[0].castId);assert(q.notices[0].attackId);return q.notices[0].geometry;};
+const only=q=>{assert.equal(q.notices.length,1);assert.deepEqual(q.valveNotices,q.notices,'same actual attack dispatches to both systems');assert.equal(q.notices[0].source,'boss');assert(q.notices[0].castId);assert(q.notices[0].attackId);return q.notices[0].geometry;};
 function crate(q,x=1300,y=600){const b={id:'cargo',x,y,w:80,h:80,hp:3,loose:true,values:[x,y,80,80],sprite:display(),obj:display()};b.obj.body={enable:true,updateFromGameObject(){}};q.s.crateSprites.push(b);return b;}
 
 check('exact diagonal sweep rejects empty AABB corners and preserves both endpoints',()=>{
@@ -42,7 +42,8 @@ check('rush notifies missed-player sweep, clips at wall and suppresses delta0',(
 });
 check('missile notifications end at actual blocking wall without player contact',()=>{
  const q=fixture(),r=Object.assign(Object.create(FullPortArsenal.prototype),{s:q.s,e:q.e,objects:[],finish(){},fx:display()});q.s.arena.solidRects=[[140,-20,1,40]];
- const a={castId:'missile',kind:'missiles',viewStopped:true,angle:0,fired:1,missiles:[{index:1,x:100,y:0,angle:0,travel:0,sprite:display(),locked:true}]};r.action=a;r.updateMissiles(a,2000,.1);assert(q.notices.length>0);assert(q.notices.every(n=>n.geometry.x2<=140));assert(q.notices.every(n=>n.geometry.occlusion.rows==='solid'));assert(!q.notices.some(n=>intersects(n.geometry,[150,-2,2,4])));
+ let terrainCast;q.s.facilities.damageTerrain=(x,y,radius,castId)=>{terrainCast=castId;};
+ const a={castId:'missile',kind:'missiles',viewStopped:true,angle:0,fired:1,missiles:[{index:1,x:100,y:0,angle:0,travel:0,sprite:display(),locked:true}]};r.action=a;r.updateMissiles(a,2000,.1);assert(q.notices.length>0);assert(q.notices.every(n=>n.geometry.x2<=140));assert(q.notices.every(n=>n.geometry.occlusion.rows==='solid'));assert(!q.notices.some(n=>intersects(n.geometry,[150,-2,2,4])));assert.equal(terrainCast,a.castId,'terrain impact retains the same valve deduplication source');
 });
 check('phantom warning and harmless tail are silent; active stroke pierces terrain',()=>{
  const q=fixture(),r=Object.assign(Object.create(FullPortArsenal.prototype),{s:q.s,e:q.e,objects:[],sprite:display,finish(){}});
@@ -90,7 +91,7 @@ check('shaft uses arrived front, ignores solid floors, excludes fade and pause',
 });
 check('overpressure reports reached active cells only; future and departed steam never reset',()=>{
  const q=fixture(),r=new FullPortOverpressure(q.owner);r.inRegion=()=>true;r.flow=()=>{};r.draw=()=>{};
- r.cast={id:'steam',nextDamage:Infinity,nozzles:[{index:0,stage:'active',stopAt:q.e.clock+1000,cells:[{x:1,y:2,w:24,h:24,arrival:q.e.clock-1,distance:0},{x:100,y:2,w:24,h:24,arrival:q.e.clock+100,distance:24}]}]};r.tick();assert.deepEqual(only(q).rect,[1,2,24,24]);q.s.clocks.worldDelta=0;q.e.clock++;r.tick();assert.equal(q.notices.length,1);q.s.clocks.worldDelta=16;q.e.clock+=1100;r.tick();assert.equal(q.notices.length,1);
+ r.cast={id:'steam',groupId:'steam',nextDamage:Infinity,nozzles:[{index:0,stage:'active',stopAt:q.e.clock+1000,cells:[{x:1,y:2,w:24,h:24,arrival:q.e.clock-1,distance:0},{x:100,y:2,w:24,h:24,arrival:q.e.clock+100,distance:24}]}]};r.tick();assert.deepEqual(only(q).rect,[1,2,24,24]);q.s.clocks.worldDelta=0;q.e.clock++;r.tick();assert.equal(q.notices.length,1);q.s.clocks.worldDelta=16;q.e.clock+=1100;r.tick();assert.equal(q.notices.length,1);
 });
 check('airspace trigger/warning is silent; actual fixed explosion retains cover metadata',()=>{
  const q=fixture(),r=new FullPortAirspace(q.owner);r.inRegion=()=>true;r.mines=[{id:'mine',index:0,x:100,y:100,stage:'triggered',explodeAt:q.e.clock+10,sprite:display(),label:display()}];r.tick();assert.equal(q.notices.length,0);q.e.clock+=10;r.tick();const g=only(q);assert.equal(g.radius,170);assert.deepEqual(g.occlusion,{origin:[100,100],rows:'all'});r.tick();assert.equal(q.notices.length,1);
