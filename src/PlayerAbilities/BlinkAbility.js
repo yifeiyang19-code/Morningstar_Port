@@ -53,6 +53,7 @@ export default class BlinkAbility {
     ty = safePoint.y;
 
     this.lastBlinkTime = now;
+    scene.playerController?.movement?.cancelJumpBurst();
     this.isBlinking = true;
     scene.audioCues?.play?.("playerBlink");
 

@@ -39,6 +39,13 @@ function harness(){
  t.external=false;m.nativePower=true;t.powerUntil=5150;p.e.clock=5200;p.updateTurrets(.05);assert.equal(m.owner,null,'locally powered firing ends when its lease expires');
 }
 {
+ const p=harness(),m=p.turrets[0].model;
+ m.hijack();m.update(2);assert.equal(m.owner,'boss');
+ p.e.canBossAttack=()=>false;p.e.canBossSustainFire=()=>true;
+ p.updateTurrets(.05);assert.equal(m.owner,'boss','Blue approach must not revoke an already activated turret');
+ p.e.canBossSustainFire=()=>false;p.updateTurrets(.05);assert.equal(m.owner,null,'Leaving the combat view still stops active boss fire control');
+}
+{
  const p=harness(),player=unit(6400,2960),outside=unit(7400,2960);p.s.player=player;
  const drone=unit(6650,2900);let hits=0,misses=0,droneHits=0;p.registerUnit({actor:player,character:true,rate:1,damage:n=>hits+=n});p.registerUnit({actor:outside,character:false,rate:1,damage:n=>misses+=n});p.registerUnit({actor:drone,character:false,rate:1,damage:n=>droneHits+=n});
  p.heat.press('start');p.updateHeat(10);assert.equal(p.heat.phase,'idle');assert.equal(hits,0);

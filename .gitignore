@@ -5,6 +5,7 @@ Thumbs.db
 .idea/
 
 # Local servers / logs
+/.preview/
 *.log
 npm-debug.log*
 

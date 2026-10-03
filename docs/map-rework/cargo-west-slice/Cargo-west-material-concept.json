@@ -1,0 +1,104 @@
+{
+  "kind": "generated concept, not gameplay screenshot",
+  "status": "已实现待验收",
+  "date": "2026-09-28",
+  "base": "Cargo-west-first-floor-live.png",
+  "baseSha256": "4736f294e7be759a50e0f16efa3ff06507dc0189a634e4dbbbdedde2fcc30123",
+  "canvas": [
+    1920,
+    1080
+  ],
+  "generatedSize": [
+    1672,
+    941
+  ],
+  "offlineResize": "nearest-neighbor to approved canvas; no runtime scale changes",
+  "camera": {
+    "zoom": 0.48,
+    "center": [
+      2960,
+      5625
+    ],
+    "bounds": [
+      960,
+      4500,
+      4000,
+      2250
+    ]
+  },
+  "tool": "built-in image_gen, reference image edit",
+  "regionalPaletteColors": 256,
+  "paletteStatus": "concept-only proposals, not approved or loaded by runtime",
+  "actors": [
+    {
+      "name": "blue-mech",
+      "bounds": [
+        1385,
+        658,
+        1460,
+        732
+      ],
+      "originalPixelsRestored": 3049
+    },
+    {
+      "name": "player",
+      "bounds": [
+        588,
+        821,
+        615,
+        851
+      ],
+      "originalPixelsRestored": 305
+    }
+  ],
+  "geometryStatus": "original map files unchanged; generated contours are approximate and cannot replace collision coordinates",
+  "newGameplayTest": false,
+  "paletteAllocation": "192 regional + 32 amber/red + 32 green, no dithering",
+  "sampleLuminanceNotLayerMask": {
+    "tower_wall": {
+      "bounds": [
+        160,
+        305,
+        220,
+        365
+      ],
+      "median": 0.18
+    },
+    "cargo_yellow": {
+      "bounds": [
+        1260,
+        268,
+        1460,
+        330
+      ],
+      "median": 0.336
+    },
+    "cargo_red": {
+      "bounds": [
+        1260,
+        394,
+        1460,
+        460
+      ],
+      "median": 0.192
+    },
+    "platform_top_rim": {
+      "bounds": [
+        1300,
+        484,
+        1370,
+        488
+      ],
+      "median": 0.966
+    },
+    "platform_body": {
+      "bounds": [
+        1300,
+        493,
+        1370,
+        509
+      ],
+      "median": 0.342
+    }
+  }
+}

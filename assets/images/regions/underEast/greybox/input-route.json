@@ -1,0 +1,78 @@
+{
+  "source": "real keyboard input in FullPortScene",
+  "teleportsDuringRoute": 0,
+  "steps": [
+    {
+      "name": "B2 track to right tower station: D then A on ramp",
+      "frame": 684,
+      "x": 30121.666666666624,
+      "feet": 7496,
+      "vy": 0,
+      "grounded": true,
+      "jumps": 0,
+      "ready": true
+    },
+    {
+      "name": "Right station west to maintenance station: A via inspection walk",
+      "frame": 2720,
+      "x": 17600.66666666902,
+      "feet": 7496,
+      "vy": 0,
+      "grounded": true,
+      "jumps": 0,
+      "ready": true
+    },
+    {
+      "name": "Maintenance station to west dark boundary: A down ramp",
+      "frame": 3720,
+      "x": 11419.33333333544,
+      "feet": 7808,
+      "vy": 0,
+      "grounded": true,
+      "jumps": 0,
+      "ready": true
+    },
+    {
+      "name": "West track back to maintenance station: D up ramp",
+      "frame": 4723,
+      "x": 17600.66666666903,
+      "feet": 7496,
+      "vy": 0,
+      "grounded": true,
+      "jumps": 0,
+      "ready": true
+    },
+    {
+      "name": "Maintenance station back east: D down ramp on track",
+      "frame": 6549,
+      "x": 30121.66666666663,
+      "feet": 7808,
+      "vy": 0,
+      "grounded": true,
+      "jumps": 0,
+      "ready": true
+    },
+    {
+      "name": "Right station climb and return B2: D then A then D",
+      "frame": 7255,
+      "x": 31742.999999999654,
+      "feet": 7808,
+      "vy": 0,
+      "grounded": true,
+      "jumps": 0,
+      "ready": true
+    },
+    {
+      "name": "East dark boundary and return: D then A",
+      "frame": 7493,
+      "x": 31736.666666666322,
+      "feet": 7808,
+      "vy": 0,
+      "grounded": true,
+      "jumps": 0,
+      "ready": true
+    }
+  ],
+  "errors": [],
+  "status": "PASS"
+}

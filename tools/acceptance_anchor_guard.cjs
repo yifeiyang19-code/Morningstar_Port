@@ -6,6 +6,7 @@ const crypto = require('node:crypto');
 const {execFileSync} = require('node:child_process');
 const {createRequire} = require('node:module');
 const root = path.resolve(__dirname, '..');
+const verifyVfx = process.argv.includes('--vfx');
 // Prefer project dependency; Codex's bundled Playwright is a supported fallback.
 function playwright() {
   try { return require('playwright'); } catch (error) {
@@ -89,6 +90,9 @@ window.__acceptance = {
     const body=s.player.body,velocity=body.setVelocity.bind(body);body.setVelocity=(...args)=>{window.__guardVelocity.push({at:e.clock,args});return velocity(...args);};
     for(const axis of ['X','Y']){const method='setVelocity'+axis,original=body[method].bind(body);body[method]=value=>{window.__guardVelocity.push({at:e.clock,axis,value});return original(value);};}
     s.events.on('postupdate',()=>{if(e.guardBreakUntil>0)window.__guardFrames.push({at:e.clock,hp:e.hp,vx:body.velocity.x,vy:body.velocity.y,jumps:s.jumpCount,blink:s.playerController.blinkAbility.isBlinking,dash:s.playerController.directionalDash.isDashing,parryPending:e.parryPending,parryUntil:e.parryUntil,guardBreakUntil:e.guardBreakUntil,parryReady:e.parryReady});});
+    window.__shieldFrame=null;window.__landingFrame=null;
+    const capture=()=>{const effects=s.anchorGuardBreakVfx?.effects||[],shield=effects.find(f=>f.kind==='shield'),landing=effects.find(f=>f.kind==='landing');if(!window.__shieldFrame&&shield&&e.clock-shield.at>=50)window.__shieldFrame=s.game.canvas.toDataURL('image/png');if(!window.__landingFrame&&landing&&e.clock-landing.at>=400)window.__landingFrame=s.game.canvas.toDataURL('image/png');if(window.__shieldFrame&&window.__landingFrame)s.game.events.off('postrender',capture);};
+    s.game.events.on('postrender',capture);s.events.once('shutdown',()=>s.game.events.off('postrender',capture));
     if(!a.start())throw Error('Anchor guard fixture refused');
    });
    await wait(()=>{const s=window.__acceptance.scene(),a=s.encounter.pressure.anchorSweep.action;return a&&s.encounter.clock-a.at>=1490;});
@@ -108,6 +112,20 @@ window.__acceptance = {
    assert(locked.every(s=>s.vx>600),'A/D cannot cancel outward knockback during operation lock');
    report.locked=locked;
    await page.screenshot({path:path.join(out,'guard-break-real-input.png')});
+   if(verifyVfx){
+    report.vfxBreak=await page.evaluate(()=>{const v=window.__acceptance.scene().anchorGuardBreakVfx;return v?{metrics:{...v.metrics},effects:v.effects.length}:null;});
+    assert(report.vfxBreak,'Guard-break renderer is installed');
+    assert.equal(report.vfxBreak.metrics.breaks,1,'Exactly one shield break');
+    assert(report.vfxBreak.effects>0,'Shield fragments/trail remain visible');
+    const shieldFrame=await page.evaluate(()=>window.__shieldFrame);
+    assert(shieldFrame,'Captured actual shield crack frame');
+    fs.writeFileSync(path.join(out,'guard-break-shield.png'),Buffer.from(shieldFrame.split(',')[1],'base64'));
+    await tap('m');
+    const paused=await page.evaluate(()=>{const s=window.__acceptance.scene();return {clock:s.encounter.clock,effects:s.anchorGuardBreakVfx.effects.length};});
+    await frames(10);
+    assert.deepEqual(await page.evaluate(()=>{const s=window.__acceptance.scene();return {clock:s.encounter.clock,effects:s.anchorGuardBreakVfx.effects.length};}),paused,'Map pause freezes visual lifetime');
+    await tap('m');
+   }
   });
   await step('damage-learning-once-and-F-recovers-after-six-hundred-ms',async()=>{
    const until=report.hit.parryReady;
@@ -122,6 +140,29 @@ window.__acceptance = {
    assert(report.hit.parryReady>=hits[0].at+599,'F recovery lasts at least 600ms');
    assert(Math.abs(report.hit.guardBreakUntil-hits[0].at-400)<2,'Operation lock is 400ms');
    for(const [axis,value] of [['X',650],['Y',-420]])assert(report.after.velocities.some(v=>Math.abs(v.at-hits[0].at)<2&&v.axis===axis&&v.value===value),'Exact knockback applied on impact '+axis);const event=report.after.logs.find(e=>e.kind==='anchor-guard-break');assert.equal(event.vx,650);assert.equal(event.vy,-420);
+  });
+  if(verifyVfx)await step('guard-break-VFX-landing-and-restart',async()=>{
+   await wait(()=>window.__acceptance.scene().anchorGuardBreakVfx.metrics.landings===1);
+   report.vfxLanding=await page.evaluate(()=>({...window.__acceptance.scene().anchorGuardBreakVfx.metrics}));
+   assert.equal(report.vfxLanding.breaks,1);
+   assert(report.vfxLanding.sounds>=1,'Guard-break audio playback requested');
+   await wait(()=>!!window.__landingFrame);
+   const landingFrame=await page.evaluate(()=>window.__landingFrame);
+   fs.writeFileSync(path.join(out,'guard-break-landing.png'),Buffer.from(landingFrame.split(',')[1],'base64'));
+   await tap('r');await wait(()=>window.__acceptance?.read().ready);
+   const clean=await page.evaluate(()=>{const v=window.__acceptance.scene().anchorGuardBreakVfx;return {effects:v.effects.length,breaks:v.metrics.breaks,landings:v.metrics.landings};});
+   assert.deepEqual(clean,{effects:0,breaks:0,landings:0},'Restart removes old effects and listeners');
+   await page.locator('[data-combat]').click();
+   await page.evaluate(()=>{
+    const s=window.__acceptance.scene(),e=s.encounter,a=e.pressure.anchorSweep;
+    e.pressure.cancel('inspection');s.place(s.player,16700,6848);s.place(s.boss,16400,6848);s.bossTraversal.phasing=false;
+    e.nextAttack=Infinity;e.pressure.selectAttack=()=>false;e.stunUntil=0;a.readyAt=0;
+    if(!a.start())throw Error('Ordinary-hit comparison fixture refused');
+   });
+   await wait(()=>window.__acceptance.scene().encounter.audit.some(e=>e.kind==='player-hit'&&e.source==='锚链横扫'));
+   const ordinary=await page.evaluate(()=>({...window.__acceptance.scene().anchorGuardBreakVfx.metrics}));
+   assert.equal(ordinary.breaks,0,'Ordinary damage does not display broken shield');
+   assert.equal(ordinary.sounds,0,'Ordinary damage does not play guard-break audio');
   });
   report.status='PASS';console.log('PASS Boss anchor guard-break acceptance');
  }catch(error){

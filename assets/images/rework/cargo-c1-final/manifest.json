@@ -1,0 +1,144 @@
+{
+  "status": "已实现待验收",
+  "approval": "2026-09-29 C1 same-camera concept",
+  "pixelScale": "25/12",
+  "modules": [
+    {
+      "name": "gantry-beam",
+      "pixels": [
+        1375,
+        81
+      ],
+      "source": "source-kit.png",
+      "method": "uniform pixel resize; dedicated web extended between original end joints",
+      "moving": false,
+      "states": [
+        "intact"
+      ]
+    },
+    {
+      "name": "post",
+      "pixels": [
+        31,
+        317
+      ],
+      "source": "source-kit.png",
+      "method": "uniform pixel resize; dedicated crane post",
+      "moving": false,
+      "states": [
+        "intact"
+      ]
+    },
+    {
+      "name": "hoist",
+      "pixels": [
+        205,
+        94
+      ],
+      "source": "source-kit.png",
+      "method": "uniform pixel resize",
+      "moving": true,
+      "states": [
+        "intact"
+      ]
+    },
+    {
+      "name": "spreader",
+      "pixels": [
+        407,
+        26
+      ],
+      "source": "source-kit.png",
+      "method": "uniform resize plus dedicated web extension",
+      "moving": true,
+      "states": [
+        "intact"
+      ]
+    },
+    {
+      "name": "jaw-left",
+      "pixels": [
+        37,
+        65
+      ],
+      "source": "source-kit.png",
+      "method": "uniform pixel resize",
+      "moving": true,
+      "states": [
+        "intact"
+      ]
+    },
+    {
+      "name": "jaw-right",
+      "pixels": [
+        38,
+        65
+      ],
+      "source": "source-kit.png",
+      "method": "uniform pixel resize",
+      "moving": true,
+      "states": [
+        "intact"
+      ]
+    },
+    {
+      "name": "rope",
+      "pixels": [
+        4,
+        43
+      ],
+      "source": "source-kit.png",
+      "method": "uniform pixel resize; crop repetition along length",
+      "moving": true,
+      "states": [
+        "intact"
+      ]
+    },
+    {
+      "name": "load",
+      "pixels": [
+        369,
+        216
+      ],
+      "source": "source-kit.png",
+      "method": "uniform pixel resize; bottom-centre registration",
+      "moving": true,
+      "states": [
+        "intact"
+      ]
+    },
+    {
+      "name": "wall",
+      "pixels": [
+        430,
+        850
+      ],
+      "source": "source-kit.png",
+      "method": "approved concept crop; repeat continuous wall panels",
+      "moving": false,
+      "states": [
+        "intact"
+      ]
+    }
+  ],
+  "reused": [
+    "cargo-lower-final/lamp.png",
+    "cargo-lower-final/halo.png"
+  ],
+  "states": {
+    "frame": [
+      "intact"
+    ],
+    "jaws": [
+      "closed",
+      "opening",
+      "open via separate pivoted parts"
+    ],
+    "load": [
+      "suspended",
+      "falling",
+      "landed"
+    ],
+    "damage": "No new crane destruction mechanic introduced; existing damage states unchanged"
+  }
+}

@@ -105,6 +105,23 @@ export default class FullPortLearning {
     this.advance();
     this.memory.observe(`weapon:${source}`, this.e.clock, { source, ...context, inference: 'received weapon damage only' });
   }
+  recordRailOutcome(outcome, context = {}) {
+    if (this.excluded()) return;
+    this.advance();
+    this.memory.observe(`rail:${outcome}`, this.e.clock, { outcome, ...context });
+  }
+  railTetherProfile() {
+    this.advance();
+    const prediction = this.predict(), reflected = this.memory.score('rail:reflect'), hit = this.memory.score('rail:hit');
+    const left = this.memory.score('action:dash-left') + this.memory.score('action:move-left');
+    const right = this.memory.score('action:dash-right') + this.memory.score('action:move-right');
+    const strength = Math.min(1, Math.max((prediction?.effectiveSamples ?? 0) / 8, Math.max(left, right) / 6, (reflected + hit) / 6));
+    const directional = Math.max(left, right) >= 2.5 && Math.max(left, right) / Math.max(.001, left + right) >= .65;
+    return { strength, count: strength ? Math.round(4 + 2 * strength) : 5,
+      reflectRate: reflected + hit >= 2 ? reflected / (reflected + hit) : 0,
+      blinkUses: this.memory.score('rail:blink'),
+      prediction: prediction?.effectiveSamples >= 2.5 && prediction.confidence >= .6 ? prediction : directional ? { dx: left > right ? -380 : 380, dy: 0, source: 'observed-direction' } : null };
+  }
   tick() {
     this.advance();
     const s = this.e.scene, p = this.position(), controller = s.playerController || {};

@@ -1,0 +1,82 @@
+{
+  "status": "已实现待验收",
+  "items": [
+    {
+      "id": "A1",
+      "presence": "不一致",
+      "difference": "有顶层连接；走道长度、断口位置不同。"
+    },
+    {
+      "id": "A2",
+      "presence": "不一致",
+      "difference": "连桥可进出真实 3F；低于示意图桥位。"
+    },
+    {
+      "id": "A3",
+      "presence": "有",
+      "difference": "Cargo 与左塔地面连续。"
+    },
+    {
+      "id": "B",
+      "presence": "有",
+      "difference": "整区箱山；最高箱顶与左塔 5F 同高。"
+    },
+    {
+      "id": "B1",
+      "presence": "不一致",
+      "difference": "七层可攀登；主货架仍偏长、偏规整。"
+    },
+    {
+      "id": "C1",
+      "presence": "有",
+      "difference": "大型龙门吊，单个悬吊货箱。"
+    },
+    {
+      "id": "C2",
+      "presence": "有",
+      "difference": "第二座龙门吊，单个悬吊货箱。"
+    },
+    {
+      "id": "C3",
+      "presence": "不一致",
+      "difference": "有岸桥体块；与上方断桥的关系不同。"
+    },
+    {
+      "id": "D",
+      "presence": "有",
+      "difference": "箱山顶部独立小门架。"
+    },
+    {
+      "id": "E",
+      "presence": "有",
+      "difference": "右侧上坡接码头高位落脚点。"
+    },
+    {
+      "id": "F",
+      "presence": "有",
+      "difference": "小方箱、大方箱和长箱。"
+    },
+    {
+      "id": "G",
+      "presence": "有",
+      "difference": "前排有碰撞；后排箱堆提供层次。"
+    },
+    {
+      "id": "H",
+      "presence": "有",
+      "difference": "仅放远景体块，没有灯光或材质。"
+    }
+  ],
+  "reference": "C:/Morningstar_Port/tmp/handoff/cargo-concept-structure.png",
+  "view": {
+    "bounds": [
+      1100,
+      0,
+      11664,
+      6581.90564292322
+    ],
+    "zoom": 0.18535665294924555,
+    "filename": "Cargo-whole-greybox-live.png"
+  },
+  "overlayConceptOpacity": 0.4
+}

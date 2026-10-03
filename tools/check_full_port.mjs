@@ -16,7 +16,8 @@ assert.equal(d.controls.filter(n=>n.kind==='repair').length,0);
 assert.deepEqual(d.controls.filter(n=>n.kind==='dial').map(n=>n.id),['A','B']);
 assert(d.lifts.find(l=>l.id==='west').ys.every(y=>y<=6272));
 assert(d.lifts.find(l=>l.id==='east').ys.includes(7808));
-assert(d.crates.length>=60);for(const b of d.crates)assert(Math.abs(b.w/b.h-585/275)<1e-8);
+assert(d.crates.length+(d.cargoMass?.rear.length||0)>=60,'Dense foreground and background cargo');for(const b of d.crates){if(!b.graybox)assert(Math.abs(b.w/b.h-585/275)<1e-8);else assert(b.w>=256&&b.h>=176&&b.h<=512,'Greybox uses authored square / long size classes');}
+await import('./check_cargo_mass.mjs');
 assert(d.art.filter(o=>o.part==='lamp').length>70);
 for(const t of d.turrets)for(const dir of [-1,1])for(let a=-85;a<=65;a++){
  assert(Math.abs(gunPivot(t,dir)[0]-t.x)>1060);
@@ -41,7 +42,7 @@ f.heat.press('start');f.heat.press('safety');for(let i=0;i<260;i++){for(const u 
 // Destroying support must make the surviving load fall, rather than hang in mid-air.
 {
  const test=Object.create(FullPortFacilities.prototype),values=[100,200,200,100],support=[100,300,200,100],floor=[0,500,1000,40];
- const load={x:100,y:200,w:200,h:100,values,hp:3,sprite:{},obj:{}};test.moveBody=()=>{};
+ const load={x:100,y:200,w:200,h:100,values,hp:3,sprite:{},obj:{setPosition(x,y){this.x=x;this.y=y;},body:{updateFromGameObject(){}}}};
  test.s={crateSprites:[load],player:{body:{x:2000,y:0,width:40,height:70}},boss:{body:{x:3000,y:0,width:80,height:160}},arena:{allRects:[values,support,floor]}};
  test.updateCrates(.05);assert.equal(load.y,200);test.s.arena.allRects=[values,floor];for(let i=0;i<40;i++)test.updateCrates(.05);assert.equal(load.y,400);assert.equal(values[1],400);assert.equal(load.sprite.y,400);
 }

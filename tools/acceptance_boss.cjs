@@ -103,7 +103,7 @@ window.__acceptance = {
   });
   await step('fixture-phantom-six-and-single-parry',async()=>{
    await page.evaluate(()=>{const s=window.__acceptance.scene(),e=s.encounter;e.pressure.cancel('test-fixture');s.place(s.player,2210,6272);s.place(s.boss,2600,6272);s.bossTraversal.phasing=false;e.stunUntil=0;e.nextAttack=Infinity;e.parryReady=0;e.parryPending=false;window.phantomStart=e.clock;window.parryBefore=e.parries;if(!e.pressure.arsenal.start('slaughter'))throw Error('Fixture cannot start phantom');});
-   await wait(()=>{const e=window.__acceptance.scene().encounter;return e.clock>=window.phantomStart+1290;});await tap('f');
+   await wait(()=>{const s=window.__acceptance.scene(),q=s.encounter.pressure.arsenal.action?.strikes[0];if(!q?.released||q.hit)return false;const remaining=q.facing*(s.player.body.center.x-q.previous)-65;return remaining>100&&remaining<260;});await tap('f');
    await wait(()=>window.__acceptance.scene().encounter.parries>window.parryBefore,null,3000);
    assert(await page.evaluate(()=>window.__acceptance.scene().encounter.pressure.arsenal.action?.kind==='slaughter'));
    assert.equal(await page.evaluate(()=>window.__acceptance.scene().encounter.stunUntil),0);

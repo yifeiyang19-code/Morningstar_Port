@@ -1,8 +1,19 @@
+import AudioReviewPanel from '../Systems/audio/AudioReviewPanel.js';
+import AudioCueManager from '../Managers/AudioCueManager.js';
+import SkillAudioAdapter from '../Systems/audio/SkillAudioAdapter.js';
+import PortAudioDirector from '../Systems/audio/PortAudioDirector.js';
+import MagneticEffects from '../Systems/vfx/MagneticEffects.js';
+import MagneticPresentation from '../Systems/vfx/MagneticPresentation.js';
+import AnchorPresentation from '../Systems/vfx/AnchorPresentation.js';
+import AnchorSkillEffects from '../Systems/vfx/AnchorSkillEffects.js';
+import MissileTargetWindow from '../Systems/vfx/MissileTargetWindow.js';
 import FullPortArena from '../Systems/full-port/FullPortArena.js';
 import FullPortArt from '../Systems/full-port/FullPortArt.js';
+import CargoCraneC2Art from '../Systems/full-port/CargoCraneC2Art.js';
 import FullPortEncounter from '../Systems/full-port/FullPortEncounter.js';
 import FullPortPursuit from '../Systems/full-port/FullPortPursuit.js';
 import FullPortFacilities from '../Systems/full-port/FullPortFacilities.js';
+import FullPortTowerCharge,{towerPlatformColor} from '../Systems/full-port/FullPortTowerCharge.js';
 import FullPortPlayerTurret from '../Systems/full-port/FullPortPlayerTurret.js';
 import captureFullPort from '../Systems/full-port/FullPortCapture.js';
 import RampTraversal from '../Systems/full-port/RampTraversal.js';
@@ -13,10 +24,20 @@ import BossScene from './BossScene.js';
 import {COMBAT_ZOOM,centeredCombatView,bossInsideCombatView} from '../Systems/CombatView.js';
 import {REGIONS,WORLD} from '../Systems/full-port/FullPortLayout.js';
 import {portScreenLayout} from '../Systems/ScreenLayout.js';
+import AnchorGuardBreakVfx from '../Systems/vfx/AnchorGuardBreakVfx.js';
+import AnchorWarningPresentation from '../Systems/vfx/AnchorWarningPresentation.js';
+import ScavengerPresentation from '../Systems/vfx/ScavengerPresentation.js';
 
 export default class FullPortScene extends Phaser.Scene {
  constructor(){super('FullPortScene');}
  preload(){
+   MagneticEffects.preload(this);
+   MissileTargetWindow.preload(this);
+   AnchorGuardBreakVfx.preload(this);
+   AnchorWarningPresentation.preload(this);
+   AnchorPresentation.preload(this);
+   AnchorSkillEffects.preload(this);
+   ScavengerPresentation.preload(this);
    FullPortPlayerTurret.preload(this);
    FullPortArt.preload(this);
    this.load.spritesheet('fullport_steam','assets/images/rework/full-port/steam-smoke.png',{frameWidth:48,frameHeight:48});
@@ -27,36 +48,46 @@ export default class FullPortScene extends Phaser.Scene {
  }
  create(){
    this.ready=false;this.gameOver=false;this.controlsLocked=false;this.overviewOpen=false;this.inspection=true;this.facilities=null;this.stableMovementBody=true;this.playerLiftInvulnerable=false;this.tweens.resumeAll();this.physics.world.gravity.y=900;
+   this.audioCues=new AudioCueManager(this).start();this.sfx=this.audioCues;this.skillAudio=new SkillAudioAdapter(this).start();this.audioDirector=new PortAudioDirector(this);
    this.arena=new FullPortArena(this).build();this.layout=this.arena.data;
    this.playerController=new PlayerController(this);this.player=this.playerController.create();this.playerController.blessingTreeAbility.destroy();this.playerController.blessingTreeAbility=null;
    BossScene.prototype.createBoss.call(this);this.boss.setScale(25/6).clearTint();this.bossMetadata=this.boss.getData('spriteMetadata');this.bossMetadata.options.applyHitbox=false;this.bossMetadata.options.applyRegistration=false;
-   this.place(this.player,2150,6272);this.place(this.boss,3900,6020);
+   this.place(this.player,2150,6272);this.place(this.boss,3900,this.layout.cargoMass.front.find(b=>3900>=b.x&&3900<=b.x+b.w&&b.bearing==='G').y);
    this.physics.add.collider(this.player,this.solidBodies);this.physics.add.collider(this.player,this.platformBodies,null,this.arena.processOneWayPlatform,this.arena);
    this.bossTraversal=new FullPortPursuit(this);this.encounter=new FullPortEncounter(this);
+   this.anchorGuardBreakVfx=new AnchorGuardBreakVfx(this);
+   this.anchorWarningPresentation=new AnchorWarningPresentation(this);
+   this.magneticPresentation=new MagneticPresentation(this,new MagneticEffects(this));
+   this.anchorPresentation=new AnchorPresentation(this,new AnchorSkillEffects(this));
    this.art=new FullPortArt(this,this.layout);this.player.setDepth(20);this.crateSprites=[];this.createCrates();this.facilities=new FullPortFacilities(this);
    this.ramps=new RampTraversal(this);
+   this.towerCharge=new FullPortTowerCharge(this);
+   if(this.art.reviewGrey)for(const o of this.children.list)if(o.type==='Text'||o.texture?.key?.startsWith('port-part-')||o.texture?.key?.startsWith('lift-'))o.setVisible(false);
    this.hud=this.add.text(18,18,'',{fontFamily:'Microsoft YaHei,sans-serif',fontSize:'17px',color:'#d6e7ec',backgroundColor:'#0b2230e8',padding:{x:12,y:10}}).setScrollFactor(0).setDepth(8000);
    this.cameras.main.removeBounds().setZoom(COMBAT_ZOOM).startFollow(this.player.body.center,false,1,1);this.cameras.main.shake=()=>this.cameras.main;
-   this.art.makeOverview(true);this.createOverview();this.createPanel();
+   this.art.makeOverview(true);this.createOverview();this.createPanel();if(new URLSearchParams(location.search).get('audioReview')==='1')this.audioReview=new AudioReviewPanel(this);
    this.walkReview=new FullPortWalkReview(this);
+   this.scavengerPresentation=new ScavengerPresentation(this);
    this.input.keyboard.on('keydown-M',()=>this.toggleOverview());this.input.keyboard.on('keydown-R',()=>{if(!this.exporting)this.scene.restart();});
    this.input.keyboard.on('keydown-ESC',()=>{if(!this.exporting)this.overviewOpen?this.toggleOverview():this.scene.start('MenuScene');});
    const uiRoots=[this.hud,this.overview,this.miniMap,this.miniMarker,this.encounter.banner,this.encounter.energyView.root];this.uiCamera=this.cameras.add(0,0,this.scale.width,this.scale.height);this.cameras.main.ignore(uiRoots);const seen=new WeakSet();
    this.routeCameras=()=>{for(const o of this.children.list){if(seen.has(o))continue;seen.add(o);if(!uiRoots.includes(o))this.uiCamera.ignore(o);}};this.routeCameras();this.events.on('postupdate',this.routeCameras);
-   this.events.once('shutdown',()=>{this.panel?.remove();this.events.off('postupdate',this.routeCameras);});
+   this.events.once('shutdown',()=>{this.skillAudio?.destroy();this.audioCues?.stop();this.panel?.remove();this.events.off('postupdate',this.routeCameras);});
    this.ready=true;this.art.update(0);this.gotoRegion(new URLSearchParams(location.search).get('area')||'west');
  }
  place(actor,x,feet){
+   if(actor===this.player)this.playerController?.movement?.cancelJumpBurst();
    const b=actor.body;actor.x=x;b.updateFromGameObject();actor.x+=x-b.center.x;actor.y+=feet-b.bottom;
    b.reset(actor.x,actor.y);b.updateFromGameObject();b.prev.copy(b.position);b.prevFrame.copy(b.position);b.autoFrame.copy(b.position);actor.setVelocity(0,0);
    if(actor===this.player)this.ramps?.reset();
  }
  createCrates(){
    this.art.parts.sprite('boxDamaged',0,0,1).destroy();
+   if(!this.textures.exists('cargo-greybox')){const t=this.textures.createCanvas('cargo-greybox',1,1);t.context.fillStyle='#ffffff';t.context.fillRect(0,0,1,1);t.refresh();}
    for(const b of this.layout.crates)this.addCargo(b.x,b.y,b.h,b.color,b);
  }
  addCargo(x,y,h,color,spec={}){
-   const b={x,y,h,w:585/275*h,color,id:'drop-'+this.crateSprites.length,...spec};const key=['boxBlue','boxRed','boxYellow'][b.color%3],sprite=this.art.parts.sprite(key,b.x,b.y,b.h/275,-12).setTint(0x89939c);
+   const b={x,y,h,w:585/275*h,color,id:'drop-'+this.crateSprites.length,...spec};const key=['boxBlue','boxRed','boxYellow'][b.color%3],sprite=(b.craneMaterial?this.facilities.cranes.find(c=>c.id===b.craneMaterial)?.presentation?.loadSprite(b.x,b.y,b.w,b.h):null)??CargoCraneC2Art.crate(this,b)??this.art.cargoEastGap?.crate(b)??this.art.cargoEast?.crate(b)??this.art.cargoUpper?.crate(b)??this.art.cargoSlice?.crate(b)??(b.graybox?this.add.image(b.x,b.y,'cargo-greybox').setOrigin(0).setDisplaySize(b.w,b.h).setTint([0xa28d67,0x947660,0xb0a17a][b.color%3]).setDepth(-12):this.art.parts.sprite(key,b.x,b.y,b.h/275,-12).setTint(0x89939c));
      const obj=this.arena.createStaticRect('cargo '+b.id,b.x,b.y,b.w,b.h,this.solidBodies,{kind:'solid'});const values=[b.x,b.y,b.w,b.h];this.arena.solidRects.push(values);this.crateSprites.push({...b,sprite,obj,values,hp:3});
    this.arena.sync();
  }
@@ -71,7 +102,7 @@ export default class FullPortScene extends Phaser.Scene {
    this.miniMap=this.add.image(mini.x,mini.y,this.art.overviewTexture).setOrigin(0).setDisplaySize(mini.width,mini.height).setScrollFactor(0).setDepth(8100).setAlpha(.85);
    this.miniMarker=this.add.graphics().setScrollFactor(0).setDepth(8101);
  }
- toggleOverview(){if(this.exporting)return;this.overviewOpen=!this.overviewOpen;this.overview.visible=this.overviewOpen;this.miniMap.visible=this.miniMarker.visible=!this.overviewOpen;if(this.overviewOpen){this.physics.world.pause();this.tweens.pauseAll();this.boss.anims.pause();const p=this.player.body.center,m=this.screenLayout.overview;this.overviewMarker.setPosition(m.x+p.x/WORLD.width*m.width,m.y+p.y/WORLD.height*m.height);}else{this.physics.world.resume();this.tweens.resumeAll();this.boss.anims.resume();}}
+ toggleOverview(){if(this.exporting)return;this.overviewOpen=!this.overviewOpen;this.overview.visible=this.overviewOpen;this.audioSystem?.setPaused(this.overviewOpen);this.miniMap.visible=this.miniMarker.visible=!this.overviewOpen;if(this.overviewOpen){this.physics.world.pause();this.tweens.pauseAll();this.boss.anims.pause();const p=this.player.body.center,m=this.screenLayout.overview;this.overviewMarker.setPosition(m.x+p.x/WORLD.width*m.width,m.y+p.y/WORLD.height*m.height);}else{this.physics.world.resume();this.tweens.resumeAll();this.boss.anims.resume();}}
  gotoRegion(id){const r=REGIONS.find(r=>r.id===id)||REGIONS[0];if(!this.inspection)return;if(this.overviewOpen)this.toggleOverview();this.clearHeldKeys();this.playerController.directionalDash.interrupt();this.playerController.blinkAbility.interrupt();this.playerController.movement.stopClimbing?.(true);this.player.body.allowGravity=true;this.onStair=false;this.place(this.player,...r.entry);this.art.nextChunks=0;this.currentArea=r.name;}
  clearHeldKeys(){for(const key of ['A','D','W','S','E']){const k=this.input.keyboard.addKey(key);k.isDown=false;k.isUp=true;}this.panel?.querySelectorAll('[aria-pressed]').forEach(b=>{b.setAttribute('aria-pressed','false');b.textContent=b.textContent.replace(/^停止/,'');});if(this.facilities)this.facilities.qte=null;this.controlsLocked=false;}
  createPanel(){
@@ -82,7 +113,7 @@ export default class FullPortScene extends Phaser.Scene {
    const sample=document.createElement('button');sample.textContent='导出 Cargo—左塔首层一屏';sample.onclick=()=>captureFullPort(this,CARGO_WEST_SLICE);capture.after(sample);
    for(const r of REGIONS){const b=document.createElement('button');b.textContent=r.name;b.onclick=()=>this.gotoRegion(r.id);p.querySelector('[data-areas]').append(b);}
    const anchors=document.createElement('div');p.append(anchors);
-   for(const [label,x,y] of [['主机舱',17190,6432],['保险按钮',19500,6432],['左塔楼梯',1120,6272],['G 电梯',1030,6272],['炮台 A',23236,2816],['B1 仪表',10624,7040],['右塔电梯',32200,6272],['吊爪 C1',6420,4130]]){const b=document.createElement('button');b.textContent='巡览：'+label;b.onclick=()=>{if(!this.inspection)return;if(this.overviewOpen)this.toggleOverview();this.clearHeldKeys();this.playerController.directionalDash.interrupt();this.playerController.blinkAbility.interrupt();this.player.body.allowGravity=true;const c=label==='吊爪 C1'?this.facilities.cranes[0]:null;this.place(this.player,c?c.x+272:x,c?c.cy+20:y);this.art.nextChunks=0;this.currentArea=label;};anchors.append(b);}
+   for(const [label,x,y] of [['主机舱',17190,6432],['保险按钮',19500,6432],['左塔中庭',1632,6272],['G 电梯',1030,6272],['炮台 A',23236,2816],['B1 仪表',10624,7040],['右塔电梯',32200,6272],['吊爪 C1',6420,4130],['吊爪 C2',10170,3200],['C3 桥边（仅局部起点）',12990,480],['东箱山底（仅局部起点）',8590,6272]]){const b=document.createElement('button');b.textContent='巡览：'+label;b.onclick=()=>{if(!this.inspection)return;if(this.overviewOpen)this.toggleOverview();this.clearHeldKeys();this.playerController.directionalDash.interrupt();this.playerController.blinkAbility.interrupt();this.player.body.allowGravity=true;const c=label.startsWith('吊爪 ')?this.facilities.cranes.find(c=>c.id===label.slice(3)):null;const pt=c?.motion?c.motion.point(40+c.loadW/2,c.standY):[c?c.x+272:x,c?c.cy+20:y];this.place(this.player,...pt);this.art.nextChunks=0;this.currentArea=label;};anchors.append(b);}
    for(const [label,key] of [['左行','A'],['右行','D'],['下穿斜坡','S'],['互动','E']]){const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed','false');b.onclick=()=>{const held=b.getAttribute('aria-pressed')!=='true',k=this.input.keyboard.addKey(key);k.isDown=held;k.isUp=!held;b.setAttribute('aria-pressed',String(held));b.textContent=held?'停止'+label:label;if(key==='E'&&held)this.encounter.dropCargo();};p.querySelector('[data-move]').append(b);}
    p.querySelector('[data-map]').onclick=()=>this.toggleOverview();p.querySelector('[data-combat]').onclick=e=>{this.inspection=!this.inspection;e.target.textContent=this.inspection?'进入战斗':'返回巡览';if(this.inspection)this.encounter.pressure.cancel('inspection');};
    if(this.encounter.traceCombat){
@@ -93,11 +124,12 @@ export default class FullPortScene extends Phaser.Scene {
      const inspectCamera=()=>{if(this.exporting)return;const c=this.cameras.main,v=c.worldView,b=this.player.body.center;const state={canvas:[this.scale.width,this.scale.height],zoom:c.zoom,world:[v.width,v.height],playerScreen:[(b.x-v.x)*c.zoom,(b.y-v.y)*c.zoom],bossInView:this.canBossAttack(),overview:this.overviewOpen};cameraStatus.dataset.camera=JSON.stringify(state);cameraStatus.textContent=`画布 ${state.canvas.join(' × ')} · 世界视野 ${state.world.map(Math.round).join(' × ')} · 玩家中心 ${state.playerScreen.map(Math.round).join(', ')} · Boss ${state.bossInView?'完整入镜':'未完整入镜'}`;};
      this.game.events.on('postrender',inspectCamera);this.events.once('shutdown',()=>this.game.events.off('postrender',inspectCamera));
      const jump=document.createElement('button');jump.textContent='跳跃（空格）';jump.onclick=()=>this.playerController.inputBuffer.push('jump',{},140);p.querySelector('[data-move]').append(jump);
+     for(const [key,label] of [['W','电梯上行（W）'],['S','电梯下行（S）']]){const b=document.createElement('button');b.textContent=label;b.onclick=()=>this.playerController.inputBuffer.push('dash:'+key,{},140);p.querySelector('[data-move]').append(b);}
    }
    document.body.append(p);
  }
  canBossAttack(){const c=this.cameras.main;return !this.overviewOpen&&bossInsideCombatView(this.boss.body,centeredCombatView(this.player.body.center.x,this.player.body.center.y,c.width,c.height,c.zoom));}
- isSolidAtWorld(x,y){return this.arena.allRects.some(([a,b,w,h])=>x>=a&&x<=a+w&&y>=b&&y<=b+h);}
+ isSolidAtWorld(x,y){return !!this.westLiftShaftGuard?.blocksPoint(x,y)||this.arena.allRects.some(([a,b,w,h])=>x>=a&&x<=a+w&&y>=b&&y<=b+h);}
  localCurrentTerrain(x,y){return this.arena.allRects.filter(([a,b,w,h])=>a<x+1500&&a+w>x-1500&&b<y+1500&&b+h>y-1500).map(([a,b,w,h])=>{const l=Math.max(a,x-1500),t=Math.max(b,y-1500);return [l,t,Math.min(a+w,x+1500)-l,Math.min(b+h,y+1500)-t];});}
  isBlockingSolidAtWorld(...args){return this.arena.isBlockingSolidAtWorld(...args);}
  isPlayerAreaEmptyAt(...args){return this.arena.isPlayerAreaEmptyAt(...args);}
@@ -106,12 +138,14 @@ export default class FullPortScene extends Phaser.Scene {
    // RampTraversal resolves ordinary A/D movement during the physics step.
  }
  update(time,delta){
-   if(!this.ready||this.overviewOpen||this.exporting)return;this.walkReview?.update();this.playerController.update(time,delta);this.encounter.update(delta);this.facilities?.update(delta);this.art.update(time);
+   if(!this.ready||this.overviewOpen||this.exporting)return;this.walkReview?.update();this.playerController.update(time,delta);this.encounter.update(delta);this.facilities?.update(delta);this.towerCharge.update();this.art.update(time);
    const p=this.player.body,region=REGIONS.find(r=>p.center.x>=r.bounds[0]&&p.center.x<=r.bounds[0]+r.bounds[2]&&p.center.y>=r.bounds[1]&&p.center.y<=r.bounds[1]+r.bounds[3]);
-   this.hud.setText([`MORNINGSTAR PORT · ${region?.name||'港口'} · ${this.inspection?'巡览 / Boss 待机':'战斗'}`,`生命 ${Math.ceil(this.encounter.hp)}/${this.encounter.maxHp}`,'A/D 移动 · 空格二段跳 · 双击方向 Dash · Q 闪现','A/D 自然上下坡 · S 下穿 · E 互动 · F 格挡 · M 全图 · R 重试',this.encounter.clock<this.encounter.messageUntil?this.encounter.message:this.facilities?.prompt||'']);
-   this.panel.querySelector('output').textContent=`玩家 ${Math.round(p.center.x)}, ${Math.round(p.bottom)} · ${this.currentArea||region?.name||''} · 货箱 ${this.crateSprites.filter(b=>b.hp>0).length} · 风机 ${this.art.fans.length}\n${this.facilities?.status||'新版全图结构 / 设施接入中'}`;
+   const tower=this.towerCharge.snapshot();
+   this.hud.setText([`MORNINGSTAR PORT · ${region?.name||'港口'} · ${this.inspection?'巡览 / Boss 待机':'战斗'}`,`生命 ${Math.ceil(this.encounter.hp)}/${this.encounter.maxHp}${this.encounter.statuses?.regenBlocked?' · 恢复被禁用':''}`,'A/D 移动 · 空格二段跳 · 双击方向 Dash · Q 闪现','A/D 自然上下坡 · S 下穿 · E 互动 · F 格挡 · M 全图 · R 重试',this.encounter.clock<this.encounter.messageUntil?this.encounter.message:this.facilities?.prompt||'',...(tower.boostPending?['强化跳跃：就绪（1次）']:[])]);
+   this.panel.querySelector('output').textContent=`玩家 ${Math.round(p.center.x)}, ${Math.round(p.bottom)} · ${this.currentArea||region?.name||''} · 货箱 ${this.crateSprites.filter(b=>b.hp>0).length} · 风机 ${this.art.fans.length}\n${this.facilities?.status||'新版全图结构 / 设施接入中'}\n右塔 EMP ${tower.progress}/${tower.capacity} · 平台 ${Math.round(tower.speed)}/s · 强化跳跃 ${tower.boostPending?'就绪（1次）':'无'} · ${tower.platforms.map(q=>q.key+':'+({uncharged:'未充能',charging:'充能中',charged:'满能',decaying:'衰退'}[q.phase])+(q.contributed?'✓':'')).join(' / ')}`;
    const m=this.screenLayout.mini,k=m.width/WORLD.width,v=centeredCombatView(p.center.x,p.center.y,this.scale.width,this.scale.height,this.cameras.main.zoom);
    const x=Math.max(0,v.x),y=Math.max(0,v.y),right=Math.min(WORLD.width,v.x+v.width),bottom=Math.min(WORLD.height,v.y+v.height);
    this.miniMarker.clear().lineStyle(1,0x99dadd).strokeRect(m.x+x*k,m.y+y*k,Math.max(0,right-x)*k,Math.max(0,bottom-y)*k).fillStyle(0xffffff).fillCircle(m.x+p.center.x*k,m.y+p.center.y*k,3);
+   for(const q of tower.platforms)this.miniMarker.fillStyle(towerPlatformColor(q.phase,q.charge)).fillRect(m.x+q.x*k,m.y+q.y*k,q.width*k,Math.max(1,q.height*k));
  }
 }
