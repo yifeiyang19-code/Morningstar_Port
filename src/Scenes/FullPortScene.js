@@ -28,6 +28,7 @@ import AnchorGuardBreakVfx from '../Systems/vfx/AnchorGuardBreakVfx.js';
 import AnchorWarningPresentation from '../Systems/vfx/AnchorWarningPresentation.js';
 import ScavengerPresentation from '../Systems/vfx/ScavengerPresentation.js';
 import FullPortTime from '../Systems/full-port/FullPortTime.js';
+import FullPortConsoleRules from '../Systems/full-port/FullPortConsoleRules.js';
 
 export default class FullPortScene extends Phaser.Scene {
  constructor(){super('FullPortScene');}
@@ -64,6 +65,7 @@ export default class FullPortScene extends Phaser.Scene {
    this.art=new FullPortArt(this,this.layout);this.player.setDepth(20);this.crateSprites=[];this.createCrates();this.facilities=new FullPortFacilities(this);
    this.ramps=new RampTraversal(this);
    this.towerCharge=new FullPortTowerCharge(this);
+   this.consoleRules=new FullPortConsoleRules(this);
    if(this.art.reviewGrey)for(const o of this.children.list)if(o.type==='Text'||o.texture?.key?.startsWith('port-part-')||o.texture?.key?.startsWith('lift-'))o.setVisible(false);
    this.hud=this.add.text(18,18,'',{fontFamily:'Microsoft YaHei,sans-serif',fontSize:'17px',color:'#d6e7ec',backgroundColor:'#0b2230e8',padding:{x:12,y:10}}).setScrollFactor(0).setDepth(8000);
    this.cameras.main.removeBounds().setZoom(COMBAT_ZOOM).startFollow(this.player.body.center,false,1,1);this.cameras.main.shake=()=>this.cameras.main;
@@ -71,7 +73,7 @@ export default class FullPortScene extends Phaser.Scene {
    this.walkReview=new FullPortWalkReview(this);
    this.scavengerPresentation=new ScavengerPresentation(this);
    this.input.keyboard.on('keydown-M',()=>this.toggleOverview());this.input.keyboard.on('keydown-R',()=>{if(!this.exporting)this.scene.restart();});
-   this.input.keyboard.on('keydown-ESC',()=>{if(!this.exporting)this.overviewOpen?this.toggleOverview():this.scene.start('MenuScene');});
+   this.input.keyboard.on('keydown-ESC',()=>{if(this.consoleRules?.isOpen){this.consoleRules.close('manual');return;}if(!this.exporting)this.overviewOpen?this.toggleOverview():this.scene.start('MenuScene');});
    const uiRoots=[this.hud,this.overview,this.miniMap,this.miniMarker,this.encounter.banner,this.encounter.energyView.root];this.uiCamera=this.cameras.add(0,0,this.scale.width,this.scale.height);this.cameras.main.ignore(uiRoots);const seen=new WeakSet();
    this.routeCameras=()=>{for(const o of this.children.list){if(seen.has(o))continue;seen.add(o);if(!uiRoots.includes(o))this.uiCamera.ignore(o);}};this.routeCameras();this.events.on('postupdate',this.routeCameras);
    this.events.once('shutdown',()=>{this.skillAudio?.destroy();this.audioCues?.stop();this.panel?.remove();this.events.off('postupdate',this.routeCameras);});
@@ -140,6 +142,7 @@ export default class FullPortScene extends Phaser.Scene {
    // RampTraversal resolves ordinary A/D movement during the physics step.
  }
  update(time,delta){
+   this.consoleRules?.update();
    if(!this.ready||this.overviewOpen||this.exporting||this.clocks.worldPaused)return;this.walkReview?.update();
    const worldDelta=this.clocks.worldDelta;
    this.playerController.update(this.clocks.worldNow,worldDelta);this.encounter.update(worldDelta);this.facilities?.update(worldDelta);this.towerCharge.update();this.art.update(this.clocks.worldNow);

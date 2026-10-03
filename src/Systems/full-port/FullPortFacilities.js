@@ -73,6 +73,8 @@ export default class FullPortFacilities {
  createShuttle(){const a=this.d.shuttle;this.shuttle={...a,active:false,direction:1,values:[a.x,a.y,a.w,24]};this.shuttle.sprite=a.graybox?this.s.add.image(a.x,a.y,'cargo-greybox').setOrigin(0).setDisplaySize(a.w,24).setTint(0xbfbaa1).setDepth(12):this.renderer.sprite('sampleBeam',a.x,a.y,a.w/754,12);this.shuttle.body=this.s.arena.createStaticRect('shuttle',a.x,a.y,a.w,24,this.s.platformBodies,{kind:'platform',oneWay:true});this.s.arena.platformRects.push(this.shuttle.values);this.s.arena.sync();}
  interaction(){return this.interactables.filter(n=>this.e.nearby(n,190)).sort((a,b)=>Math.abs(a.x-this.s.player.x)-Math.abs(b.x-this.s.player.x))[0];}
  interactNearest(){
+  if(this.s.consoleRules?.isOpen){this.s.consoleRules.close('manual');return;}
+  if(this.s.consoleRules?.nearConsole()){this.s.consoleRules.open('manual');return;}
   if(this.playerLift)return;
   if(this.qte){this.pauseDial();return;}
   if(this.playerTurret.active){this.playerTurret.stop('exit');return;}
@@ -210,7 +212,7 @@ export default class FullPortFacilities {
   if(this.e.clock>=this.nextPaint){this.nextPaint=this.e.clock+66;this.drawHeat();const v=this.s.cameras.main.worldView;for(const t of this.turrets)if(t.x>v.x-2000&&t.x<v.right+2000)this.renderer.turret(t.canvas,t,this.e.clock/1000);}
  }
  update(delta){
-  const dt=Math.min(delta,50)/1000;this.s.controlsLocked=!!this.e.result||!!this.playerTurret.active||this.e.clock<(this.e.guardBreakUntil||0);this.cables.clear();if(!this.e.result){this.updateControls(dt);this.updateLifts(dt);this.updateCranes(dt);this.updateShuttle(dt);this.updateCrates(dt);this.updateTurrets(dt);this.playerTurret.update(dt);this.updateHeat(dt);}this.draw();
+  const dt=Math.min(delta,50)/1000;this.s.controlsLocked=!!this.e.result||!!this.playerTurret.active||!!this.s.consoleRules?.isOpen||this.e.clock<(this.e.guardBreakUntil||0);this.cables.clear();if(!this.e.result){this.updateControls(dt);this.updateLifts(dt);this.updateCranes(dt);this.updateShuttle(dt);this.updateCrates(dt);this.updateTurrets(dt);this.playerTurret.update(dt);this.updateHeat(dt);}this.s.consoleRules?.applyLock();this.draw();
   this.status=`G ${this.gDone?Math.ceil(this.gRemaining)+' 秒':'关闭 / E 开启'} · B2 ${this.aDone?'已供电':'离线'} · B1 ${this.bDone?'已供电':'离线'} · 主机 ${Math.round(this.heat.temperature*100)}% · ${this.turrets.map(t=>t.id+':'+t.model.state).join(' / ')}\n电梯 ${this.lifts.map(l=>l.id+':'+(l.awaitingChoice?'W 顶层 / S 底层':({idle:l.stops[l.at]+' / 已关门',calling:'到站中','call-closing':'呼叫关门',sealing:'离舱关门',open:'已开门',closing:'关门',riding:'运行→'+l.stops[l.target],opening:'开门',unloading:'请出舱'}[l.phase]||l.phase))).join(' / ')}${this.playerLift?' · 乘梯无敌':''}`;
  }
 }
