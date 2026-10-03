@@ -9,8 +9,8 @@ export const BRIDGE_ART_SCOPE=Object.freeze({x:3232,y:0,w:4468,h:1500});
 const A1_FILES=['armor-head','rear-head'];
 const G02_FILES=['west-front','west-rear','east-front','east-rear'];
 export const BRIDGE_G02_SCOPES=Object.freeze({
- west:Object.freeze({x:7700,y:220,w:770,h:450,root:Object.freeze([5510,320,2960,80]),start:Object.freeze([7900,320]),center:Object.freeze([8350,285])}),
- east:Object.freeze({x:12960,y:380,w:750,h:450,root:Object.freeze([12960,480,4180,80]),start:Object.freeze([13500,480]),center:Object.freeze([13210,445])}),
+ west:Object.freeze({x:7700,y:195,w:770,h:500,root:Object.freeze([5510,320,2960,80]),start:Object.freeze([7900,320]),center:Object.freeze([8350,285])}),
+ east:Object.freeze({x:12960,y:330,w:750,h:500,root:Object.freeze([12960,480,4180,80]),start:Object.freeze([13500,480]),center:Object.freeze([13210,445])}),
 });
 const FILES=['armor-west','armor-east','rear-parapet','original-end-left','original-end-right',
  'eroded-edge-left-front','eroded-edge-right-front','eroded-edge-left-rear','eroded-edge-right-rear',
@@ -269,6 +269,30 @@ function installG02(art,s,data){
   const x=Math.min(before.x,left),y=Math.min(before.y,scope.y);
   return {x,y,w:Math.max(before.x+before.w,right)-x,h:Math.max(before.y+before.h,scope.y+scope.h)-y};
  }
+ function transition(c,o,root,view,left,right,rear){
+  const scope=root.scope,band=root.name==='west'?[scope.x,scope.x+250]:[scope.x+scope.w-210,scope.x+scope.w];
+  const lo=Math.max(left,band[0]),hi=Math.min(right,band[1]);if(hi-lo<=EPS)return;
+  c.save();c.beginPath();c.rect(lo,scope.y,hi-lo,scope.h);c.clip();
+  if(root.name==='west'){
+   // Continue the approved material phase only east of Cargo's boundary.
+   const [x,y]=scope.root,source=name=>s.textures.get(key(name)).getSourceImage();c.imageSmoothingEnabled=false;
+   if(rear){
+    const image=source('rear-parapet'),step=image.width*S;
+    for(let px=x+Math.floor((lo-x)/step)*step;px<hi;px+=step)c.drawImage(image,px,y-48*S,image.width*S,image.height*S);
+   }else{
+    const image=source('armor-east');c.drawImage(image,x,y-2*S,image.width*S,image.height*S);
+    // The existing long cyan core crosses x7700; retain its original phase.
+    const core=source('conduit-core');
+    for(const [px,py] of BRIDGE_CARGO_ASSEMBLY.east.conduits){
+     const cx=x+px*S;if(cx+core.width*S>lo&&cx<hi)c.drawImage(core,cx,y+py*S,core.width*S,core.height*S);
+    }
+   }
+  }else{
+   // The authored alpha tail exposes the original deck and truss beneath it.
+   original.object.call(this,c,o,view);
+  }
+  c.restore();
+ }
  function object(c,o,view){
   const root=!legacy&&owner(o);
   if(!root)return original.object.call(this,c,o,view);
@@ -281,9 +305,11 @@ function installG02(art,s,data){
   for(const [start,end] of g02RetainedIntervals(data,s.arena,root.rootId,scope)){
    const left=Math.max(start,o.x),right=Math.min(end,o.x+o.w);
    if(right-left<=EPS)continue;
+   transition.call(this,c,o,root,view,left,right,rear);
    c.save();c.beginPath();c.rect(left,scope.y,right-left,scope.h);c.clip();c.imageSmoothingEnabled=false;
-   // Both sides use their authored directions and fixed original texture origin.
-   c.drawImage(image,scope.x,scope.y+(rear?0:48*S),image.width*S,image.height*S);c.restore();
+   // The complete front module includes rail, body and hover units from the
+   // scope top; rear pieces share that origin and their authored direction.
+   c.drawImage(image,scope.x,scope.y,image.width*S,image.height*S);c.restore();
   }
  }
  art.bounds=bounds;art.object=object;
@@ -307,6 +333,13 @@ function installG02(art,s,data){
    };
    panel.append(locate,capture);
   }
+  const bothCapture=document.createElement('button');bothCapture.textContent='导出G02双端远景';
+  bothCapture.onclick=()=>{
+   const w=8000,zoom=s.scale.width/w,h=s.scale.height/zoom;
+   return captureFullPort(s,{bounds:[7000,-700,w,h],zoom,filename:`MorningstarPort-bridge-g02-both-${legacy?'before':'live'}-${s.scale.width}x${s.scale.height}.png`})
+    .catch(error=>console.error('G02 both bridge capture',error));
+  };
+  panel.append(bothCapture);
   s.panel.append(panel);
  };
  s.events.on('postupdate',ready);
@@ -321,7 +354,7 @@ export default {
  id:'bridge',parts:{safetyRail:WALL_PARTS.safetyRail,...RAMP_PARTS},
  assets:[SHARED_ASSETS.steel,SHARED_ASSETS.ramp,...FILES.map(name=>({order:18,type:'image',key:key(name),url:'assets/images/regions/bridge/cargo-hover/modules/'+name+'.png'})),
   ...A1_FILES.map(name=>({order:18,type:'image',key:key(name),url:'assets/images/regions/bridge/a1-head/'+name+'.png'})),
-  ...G02_FILES.map(name=>({order:18,type:'image',key:'g02-tear-'+name,url:'assets/images/regions/bridge/g02-tear/'+name+'.png?g02=20261003-tear'}))],
+  ...G02_FILES.map(name=>({order:18,type:'image',key:'g02-tear-'+name,url:'assets/images/regions/bridge/g02-tear/'+name+'.png?g02=20261003-bodytear-join'}))],
  initialize:install,
 };
 

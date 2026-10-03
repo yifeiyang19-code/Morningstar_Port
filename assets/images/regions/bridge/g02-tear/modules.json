@@ -5,7 +5,7 @@
   "cause": "C3横臂扫过撕断",
   "sweepWorldDirection": [
     1,
-    0.12
+    0
   ],
   "collisionChanges": false,
   "repairable": false,
@@ -16,15 +16,29 @@
   "appearanceBounds": {
     "west": [
       7700,
-      220,
+      195,
       770,
-      450
+      500
     ],
     "east": [
       12960,
-      380,
+      330,
       750,
-      450
+      500
+    ]
+  },
+  "deformationBounds": {
+    "west": [
+      7820,
+      320,
+      650,
+      80
+    ],
+    "east": [
+      12960,
+      480,
+      625,
+      80
     ]
   },
   "modules": [
@@ -32,16 +46,16 @@
       "side": "west",
       "sourceCrop": [
         0,
-        461,
-        1295,
-        977
+        105,
+        1525,
+        893
       ],
-      "uniformResizeWidth": 360,
-      "sourceDeckRow": 10,
-      "alignedDeckY": 48,
+      "uniformResizeWidth": 372,
+      "sourceDeckRow": 272,
+      "alignedDeckY": 60,
       "frontPixels": [
         372,
-        168
+        240
       ],
       "rearPixels": [
         372,
@@ -52,24 +66,24 @@
         "denominator": 12
       },
       "mirrored": false,
-      "nativeStarterPixels": 12,
-      "rasterWorldWidth": 775,
+      "deformationWorldLength": 650,
+      "rasterWorldWidth": 775.0,
       "scopeWorldWidth": 770
     },
     {
       "side": "east",
       "sourceCrop": [
-        358,
-        454,
-        1323,
-        870
+        107,
+        81,
+        1586,
+        937
       ],
       "uniformResizeWidth": 360,
-      "sourceDeckRow": 32,
-      "alignedDeckY": 48,
+      "sourceDeckRow": 370,
+      "alignedDeckY": 72,
       "frontPixels": [
         360,
-        168
+        240
       ],
       "rearPixels": [
         360,
@@ -79,10 +93,29 @@
         "numerator": 25,
         "denominator": 12
       },
-      "mirrored": false
+      "mirrored": false,
+      "deformationWorldLength": 625,
+      "rasterWorldWidth": 750.0,
+      "scopeWorldWidth": 750
     }
   ],
   "palette": "../cargo-hover/bridge-cargo-palette.png",
-  "source": "imagegen edits of existing cargo bridge modules; offline uniform resize, binary alpha, exact palette quantization",
-  "note": "front/attached scraps clipped to live original bridge; rear uses only 8px peeled plate strip inside 48px frame. West adds a 12px native repeated starter strip, 775-world raster cropped to 770-world scope; no stretch or mirror."
+  "source": "imagegen edits of existing A1 thick armor, cargo parapet and hover shell; offline uniform resize and exact palette quantization",
+  "note": "Whole thick armor RGB retained without stretch. AI-authored join Alpha transferred during native cleanup to avoid vertical replacement edges: original cargo material under west staggered entry; original deck/truss under east open tail. All new/old transition material clipped to live root, with no added physics. West pulls east/down, east pushes and folds east/up. Transparent rear prevents duplicate rails.",
+  "joinTransitions": {
+    "west": {
+      "world": [
+        7700,
+        7950
+      ],
+      "source": "same-phase cargo armor/parapet/conduit under AI-authored staggered entry Alpha"
+    },
+    "east": {
+      "world": [
+        13500,
+        13710
+      ],
+      "source": "original deck/truss under AI-authored open-tail Alpha"
+    }
+  }
 }
