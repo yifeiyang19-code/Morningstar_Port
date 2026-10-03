@@ -1,0 +1,427 @@
+{
+  "packageId": "skills.scare",
+  "date": "2026-10-03",
+  "scope": "static-direction-preview",
+  "status": "implemented-awaiting-review",
+  "authorizedForCoreIntegration": false,
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "combatZoom": 0.48,
+  "vfxScale": {
+    "numerator": 25,
+    "denominator": 12
+  },
+  "mechScale": {
+    "numerator": 25,
+    "denominator": 6
+  },
+  "reviewImage": "draft/scare-static-composite.png",
+  "animationProduced": false,
+  "allAssetsAreSingleStaticFrames": true,
+  "sheets": [
+    {
+      "id": "lock-line-body",
+      "file": "layers/lock-line-body.png",
+      "frameCount": 1,
+      "frameWidth": 120,
+      "frameHeight": 36,
+      "pivot": {
+        "x": 60,
+        "y": 18
+      },
+      "bounds": {
+        "x": 0,
+        "y": 15,
+        "width": 120,
+        "height": 6
+      },
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "classification": "modified",
+      "origin": "rail-tether/lock-line-body.png frame0; blue optical recolor",
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "stretch": "none",
+      "status": "implemented-awaiting-review",
+      "authorizedForCoreIntegration": false
+    },
+    {
+      "id": "lock-line-field",
+      "file": "layers/lock-line-field.png",
+      "frameCount": 1,
+      "frameWidth": 120,
+      "frameHeight": 36,
+      "pivot": {
+        "x": 60,
+        "y": 18
+      },
+      "bounds": {
+        "x": 0,
+        "y": 7,
+        "width": 120,
+        "height": 21
+      },
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "classification": "modified",
+      "origin": "rail-tether/lock-line-field.png frame0; blue recolor",
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "stretch": "none",
+      "status": "implemented-awaiting-review",
+      "authorizedForCoreIntegration": false
+    },
+    {
+      "id": "lock-line-target",
+      "file": "layers/lock-line-target.png",
+      "frameCount": 1,
+      "frameWidth": 36,
+      "frameHeight": 36,
+      "pivot": {
+        "x": 18,
+        "y": 18
+      },
+      "bounds": {
+        "x": 0,
+        "y": 9,
+        "width": 36,
+        "height": 19
+      },
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "classification": "modified",
+      "origin": "rail-tether/lock-line-pulse.png frame0",
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "stretch": "none",
+      "status": "implemented-awaiting-review",
+      "authorizedForCoreIntegration": false
+    },
+    {
+      "id": "blue-trail-light",
+      "file": "layers/blue-trail-light.png",
+      "frameCount": 1,
+      "frameWidth": 432,
+      "frameHeight": 144,
+      "pivot": {
+        "x": 24,
+        "y": 72
+      },
+      "bounds": {
+        "x": 6,
+        "y": 49,
+        "width": 420,
+        "height": 46
+      },
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "classification": "new",
+      "origin": "imagegen reference edit: blue_walk.png and rail lock-line-body",
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "stretch": "none",
+      "status": "implemented-awaiting-review",
+      "authorizedForCoreIntegration": false,
+      "cleanup": {
+        "rawSize": [
+          2172,
+          724
+        ],
+        "sourceCrop": [
+          73,
+          286,
+          2090,
+          509
+        ],
+        "uniformScale": 0.20823004462072384,
+        "nativeVisibleSize": [
+          420,
+          46
+        ]
+      }
+    },
+    {
+      "id": "ground-skid-sparks",
+      "file": "layers/ground-skid-sparks.png",
+      "frameCount": 1,
+      "frameWidth": 288,
+      "frameHeight": 96,
+      "pivot": {
+        "x": 264,
+        "y": 72
+      },
+      "bounds": {
+        "x": 5,
+        "y": 55,
+        "width": 276,
+        "height": 23
+      },
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "classification": "new",
+      "origin": "imagegen reference edit: friction-sparks.png and blue_walk.png",
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "stretch": "none",
+      "status": "implemented-awaiting-review",
+      "authorizedForCoreIntegration": false,
+      "cleanup": {
+        "rawSize": [
+          2172,
+          724
+        ],
+        "sourceCrop": [
+          147,
+          339,
+          2024,
+          495
+        ],
+        "uniformScale": 0.14704315396909962,
+        "nativeVisibleSize": [
+          276,
+          23
+        ]
+      },
+      "contains": [
+        "metal-scuff",
+        "friction-sparks"
+      ]
+    },
+    {
+      "id": "wall-impact",
+      "file": "layers/wall-impact.png",
+      "frameCount": 1,
+      "frameWidth": 192,
+      "frameHeight": 288,
+      "pivot": {
+        "x": 12,
+        "y": 144
+      },
+      "bounds": {
+        "x": 12,
+        "y": 8,
+        "width": 129,
+        "height": 252
+      },
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "classification": "new",
+      "origin": "imagegen reference edit: archived ground-impact-source.png and blue_walk.png",
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "stretch": "none",
+      "status": "implemented-awaiting-review",
+      "authorizedForCoreIntegration": false,
+      "cleanup": {
+        "rawSize": [
+          1060,
+          1484
+        ],
+        "sourceCrop": [
+          235,
+          136,
+          913,
+          1356
+        ],
+        "uniformScale": 0.20655737704918034,
+        "nativeVisibleSize": [
+          140,
+          252
+        ]
+      },
+      "direction": "wall at left; effect scatters right",
+      "clipLeftOfContactPlane": 12
+    },
+    {
+      "id": "blue-mech-afterimage",
+      "file": "layers/blue-mech-afterimage.png",
+      "frameCount": 1,
+      "frameWidth": 192,
+      "frameHeight": 192,
+      "pivot": {
+        "x": 96,
+        "y": 192
+      },
+      "bounds": {
+        "x": 10,
+        "y": 58,
+        "width": 130,
+        "height": 134
+      },
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "classification": "modified",
+      "origin": "blue_idle.png frame1; uniform offline nearest 2x and blue recolor",
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "stretch": "none",
+      "status": "implemented-awaiting-review",
+      "authorizedForCoreIntegration": false,
+      "originalSpritePixelScale": 2,
+      "doesNotModifyMechPose": true
+    }
+  ],
+  "scene": {
+    "classification": "direct",
+    "source": "C:\\Users\\yifei\\Documents\\Codex\\Morningstar_Port-worktrees\\map-east\\artifacts\\map-east\\control-room\\monitor-room-runtime\\monitor-wall-runtime-boss-live.png",
+    "copiedFile": "source/actual-scene.png",
+    "sha256": "9bcaefa27f6711ad6b6a01ae7da6d6a32120f5a52cf7338876c3656f1499fcad",
+    "artIsNotAIRedrawn": true,
+    "originalBossRestoredFromScreenshotPaletteMask": true,
+    "legacyThinRightAimGuideRemainsInSource": true,
+    "collisionEvidence": {
+      "file": "C:\\Users\\yifei\\Documents\\Codex\\Morningstar_Port-worktrees\\map-east\\src\\Systems\\full-port\\regions\\underEast.js",
+      "solid": "East control room west wall",
+      "worldRect": {
+        "x": 29376,
+        "y": 6808,
+        "width": 96,
+        "height": 1000
+      },
+      "visibleOuterEdgeX": 430,
+      "interiorContactFaceX": 476,
+      "floorCanvasY": 560,
+      "monitorsCollision": false
+    }
+  },
+  "composition": {
+    "movementDirection": "right-to-left",
+    "existingBossApproximateBox": {
+      "x": 634,
+      "y": 371,
+      "width": 192,
+      "height": 192
+    },
+    "player": {
+      "x": 960,
+      "y": 540
+    },
+    "warningStart": {
+      "x": 704,
+      "y": 479
+    },
+    "warningEnd": {
+      "x": 476,
+      "y": 479
+    },
+    "skidFoot": {
+      "x": 658,
+      "y": 560
+    },
+    "wallContact": {
+      "x": 476,
+      "y": 480
+    },
+    "note": "Several phase assets shown together for static visual review; not asserted to occur simultaneously in game."
+  },
+  "palettePolicy": {
+    "energy": "palettes/blue-energy.png",
+    "metalDust": "palettes/room-metal.png",
+    "friction": "palettes/friction-sparks.png",
+    "alphaLevels": [
+      0,
+      32,
+      64,
+      96,
+      128,
+      160,
+      192,
+      224,
+      255
+    ]
+  },
+  "runtimeParticlesInThisStaticPreview": 0,
+  "proposedBudget": {
+    "originalMechGhostLayers": 3,
+    "trailLightLayers": 1,
+    "warningBodyFieldTargetLayers": 3,
+    "skidCompositeLayers": 1,
+    "wallImpactLayers": 1,
+    "totalVfxLayersAtOnceForReview": 9,
+    "note": "Chips are baked pixels, no per-chip emitters. Final animation/event budget remains for core."
+  },
+  "sources": [
+    {
+      "key": "scene",
+      "file": "source\\actual-scene.png",
+      "sha256": "9bcaefa27f6711ad6b6a01ae7da6d6a32120f5a52cf7338876c3656f1499fcad"
+    },
+    {
+      "key": "trail",
+      "file": "source\\blue-trail-generated.png",
+      "sha256": "d31740fcc0ba05a94eed8890c146df22e92db12852dda03ac643e1b11454a111"
+    },
+    {
+      "key": "skid",
+      "file": "source\\ground-skid-generated.png",
+      "sha256": "644b146033d1d76224cce1fae1de01fd927d2b8742e09ecfe63a4606190664c1"
+    },
+    {
+      "key": "wall",
+      "file": "source\\wall-impact-generated.png",
+      "sha256": "852d04b699255fa6833829d6770ef44b8285d3b5dec100b1b4c4a8571dadddef"
+    },
+    {
+      "key": "boss",
+      "file": "source\\blue-idle-original.png",
+      "sha256": "add62ab906b8c3350dd1cd04756f5ed77285dfc6850afe6f74cc0064c3b7ed1b"
+    },
+    {
+      "key": "line",
+      "file": "source\\lock-line-body-reference.png",
+      "sha256": "9afc6732fe7d4cd11559339e0834f073d8df1855d71cc5691471efb6cfb12f25"
+    },
+    {
+      "key": "field",
+      "file": "source\\lock-line-field-reference.png",
+      "sha256": "c0fe1fa8e754a0554ae45cf0a4d586c62d2c0f722f9c9a28c27c5a372fffb307"
+    },
+    {
+      "key": "pulse",
+      "file": "source\\lock-line-pulse-reference.png",
+      "sha256": "647c725fe18e93461da617677febf8a2ed8ee94273c6b7133c860d868fb40c19"
+    },
+    {
+      "key": "frictionReference",
+      "file": "source\\friction-sparks-reference.png",
+      "sha256": "17f97aff1c5e32dd70c0e6cdb32c949f596e6749e2b1add5fb279a936582931c"
+    },
+    {
+      "key": "wallReference",
+      "file": "source\\ground-impact-reference.png",
+      "sha256": "7bba40fba192f8b17b3a7d2769f62ce37dc4334d697d619955c6d43cb7ba6dff"
+    },
+    {
+      "key": "blueWalkReference",
+      "file": "source\\blue-walk-reference.png",
+      "sha256": "596611af67323db4811ba30588b2abb0cc8cfdd9a1865742e2e237f6d8463d1b"
+    }
+  ],
+  "validation": {
+    "runtimePngDimensionsWithin2048": true,
+    "nativeScaleUniform": true,
+    "gameCodeModified": false,
+    "approvedExistingPackagesModified": false,
+    "approvalIsNotImpliedBySourceReuse": true,
+    "originalBossPaletteMaskPixels": 10200,
+    "originalPlayerRegionDifferentPixels": 0,
+    "originalBossPreservedPixelsDifferent": 0
+  },
+  "grayImage": "draft/scare-static-gray.png"
+}
