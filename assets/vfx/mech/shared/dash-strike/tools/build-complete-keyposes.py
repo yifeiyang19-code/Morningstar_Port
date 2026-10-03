@@ -114,3 +114,7 @@ dump(P/'source/thruster-sockets.json',{'date':'2026-10-03','units':'source pixel
 checks={'date':'2026-10-03','status':'pixel-checks-passed-new-keys-visual-review-pending','blueApprovedScope':'A0/B/D waist and method','newKeyPoses':{'blue':['separate-half','separate-full'],'purple':orders['purple'],'green':orders['green']},'frameRegistration':[96,128],'scale':{'numerator':25,'denominator':6},'sourcePixelScaleAtFormalCamera':2,'runtimeSheetsMax2048':True,'sheetPathsExist':True,'binaryActorAlpha':True,'actorAndBladeOriginalPalette':True,'physicalBladeSeparate':True,'slashSeparate':True,'socketCoverage':{c:len(units[c]) for c in units},'waistInspection':json.loads((P/'source/waist-repair.json').read_text(encoding='utf-8'))['followupInspection'],'sourceChecks':['source/keypose-checks.json','source/colored-keypose-checks.json','source/sword-keypose-checks.json','source/separation-keypose-rig.json'],'inbetweensProduced':False,'gameCodeChanged':False,'mainMerged':False,'runtimeHashes':{s['file']:sha(P/s['file']) for s in sheets}}
 dump(P/'source/complete-keypose-checks.json',checks)
 print('PASS full keypose delivery:',len(sheets),'runtime tables; 15 pose sockets;3 silhouette boards; separate metal/slash/ghost layers.')
+
+# Reapply authorized ankle alignment after regenerating the base key metadata.
+if (P/'source/brake-sockets.json').exists():
+ runpy.run_path(str(P/'tools/apply-brake-sockets.py'),run_name='__main__')

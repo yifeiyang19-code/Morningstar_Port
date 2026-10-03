@@ -115,5 +115,21 @@
     "green-slash.png": "87619f0e9f1c0c5a99e4dd8525f01eade086565a6fed0aa19639fe51e1ae4b0c",
     "green-separate-ghost.png": "f0b0d6c176910bfb690d08cff7fb0253e27a8a57ede23e9f58831b2d8ad44509",
     "blue-afterimage-keys.png": "f9adaacbc5cd1593b8beb8c18c4d885c0ca8520e9b0f99863d0a3e07631df3c0"
+  },
+  "brakeSocketChecks": {
+    "source": "source/brake-sockets.json",
+    "units": [
+      "blue",
+      "purple",
+      "green"
+    ],
+    "pose": "brake",
+    "frame": 2,
+    "sourceImagesUnchanged": true,
+    "originalRearSocketsUnchanged": true,
+    "existingNozzleShape": false,
+    "classification": "designated-emission-point",
+    "centerRayDistanceSourcePixels": 50,
+    "centerRayOpaqueIntersections": 0
   }
 }

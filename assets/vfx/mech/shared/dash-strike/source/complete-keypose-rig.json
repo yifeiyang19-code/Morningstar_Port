@@ -137,6 +137,10 @@
           "muzzle": {
             "x": 110.04453177919262,
             "y": 65.39316800950797
+          },
+          "brake-jet-front": {
+            "x": 96.0,
+            "y": 112.5
           }
         },
         "thrusterDirectionDegrees": 122.63353933657001,
@@ -145,12 +149,24 @@
         "unit": "blue",
         "socketDirectionsDegrees": {
           "thruster-main": 122.63353933657001,
-          "muzzle": 0
+          "muzzle": 0,
+          "brake-jet-front": 45.0
         },
         "thrusterUnitVector": [
           -0.5392638405909744,
           0.8421368714354407
-        ]
+        ],
+        "socketMetadata": {
+          "brake-jet-front": {
+            "classification": "designated-emission-point",
+            "existingNozzleShape": false,
+            "unitVector": [
+              0.7071067811865476,
+              0.7071067811865476
+            ],
+            "source": "source/brake-sockets.json"
+          }
+        }
       },
       {
         "unit": "blue",
@@ -430,13 +446,18 @@
           "blade-grip": {
             "x": 99.0,
             "y": 80.0
+          },
+          "brake-jet-front": {
+            "x": 103.0,
+            "y": 111.5
           }
         },
         "thrusterDirectionDegrees": 174,
         "socketDirectionsDegrees": {
           "thruster-main": 174,
           "muzzle": 0,
-          "blade-grip": 0
+          "blade-grip": 0,
+          "brake-jet-front": 45.0
         },
         "thrusterUnitVector": [
           -0.9945218953682733,
@@ -444,7 +465,18 @@
         ],
         "contacts": [],
         "hoverClearanceSourcePixels": 12,
-        "unit": "purple"
+        "unit": "purple",
+        "socketMetadata": {
+          "brake-jet-front": {
+            "classification": "designated-emission-point",
+            "existingNozzleShape": false,
+            "unitVector": [
+              0.7071067811865476,
+              0.7071067811865476
+            ],
+            "source": "source/brake-sockets.json"
+          }
+        }
       },
       {
         "id": "draw",
@@ -772,13 +804,18 @@
           "blade-grip": {
             "x": 90.0,
             "y": 78.0
+          },
+          "brake-jet-front": {
+            "x": 105.0,
+            "y": 113.5
           }
         },
         "thrusterDirectionDegrees": 122.65980825409011,
         "socketDirectionsDegrees": {
           "thruster-main": 122.65980825409011,
           "muzzle": 0,
-          "blade-grip": 0
+          "blade-grip": 0,
+          "brake-jet-front": 45.0
         },
         "thrusterUnitVector": [
           -0.539649886056278,
@@ -786,7 +823,18 @@
         ],
         "contacts": [],
         "hoverClearanceSourcePixels": 12,
-        "unit": "green"
+        "unit": "green",
+        "socketMetadata": {
+          "brake-jet-front": {
+            "classification": "designated-emission-point",
+            "existingNozzleShape": false,
+            "unitVector": [
+              0.7071067811865476,
+              0.7071067811865476
+            ],
+            "source": "source/brake-sockets.json"
+          }
+        }
       },
       {
         "id": "draw",

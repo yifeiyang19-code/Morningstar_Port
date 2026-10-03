@@ -447,11 +447,16 @@
           "muzzle": {
             "x": 110.04453177919262,
             "y": 65.39316800950797
+          },
+          "brake-jet-front": {
+            "x": 96.0,
+            "y": 112.5
           }
         },
         "socketDirectionsDegrees": {
           "thruster-main": 122.63353933657001,
-          "muzzle": 0
+          "muzzle": 0,
+          "brake-jet-front": 45.0
         },
         "contacts": []
       }
@@ -535,12 +540,17 @@
           "blade-grip": {
             "x": 99.0,
             "y": 80.0
+          },
+          "brake-jet-front": {
+            "x": 103.0,
+            "y": 111.5
           }
         },
         "socketDirectionsDegrees": {
           "thruster-main": 174,
           "muzzle": 0,
-          "blade-grip": 0
+          "blade-grip": 0,
+          "brake-jet-front": 45.0
         },
         "contacts": []
       }
@@ -624,12 +634,17 @@
           "blade-grip": {
             "x": 90.0,
             "y": 78.0
+          },
+          "brake-jet-front": {
+            "x": 105.0,
+            "y": 113.5
           }
         },
         "socketDirectionsDegrees": {
           "thruster-main": 122.65980825409011,
           "muzzle": 0,
-          "blade-grip": 0
+          "blade-grip": 0,
+          "brake-jet-front": 45.0
         },
         "contacts": []
       }
@@ -1467,11 +1482,16 @@
           "muzzle": {
             "x": 110.04453177919262,
             "y": 65.39316800950797
+          },
+          "brake-jet-front": {
+            "x": 96.0,
+            "y": 112.5
           }
         },
         "socketDirectionsDegrees": {
           "thruster-main": 122.63353933657001,
-          "muzzle": 0
+          "muzzle": 0,
+          "brake-jet-front": 45.0
         },
         "contacts": []
       }
@@ -1576,13 +1596,16 @@
     "checks": "source/complete-keypose-checks.json",
     "thrusterAlignment": "source/thruster-sockets.json",
     "sourceInspection": "source/waist-repair.json",
-    "inbetweensProduced": false
+    "inbetweensProduced": false,
+    "brakeAlignment": "source/brake-sockets.json"
   },
   "handoff": {
     "readyForFinalIntegration": false,
     "productionGate": "Blue A0/B/D已通过；紫绿同方法已授权直接制作。新增剥离/出刀本轮交关键帧，尚未做中间帧。",
     "fxAlignmentAuthorized": true,
-    "notes": "Every pose includes physical thruster port/direction. FX owns flames/reverse jets, speed lines and scrape marks. Sword actor keys have metal but no slash; alternative sword-body+blade layers share registration. Do not draw combined sword-keys and blade together. Caster/ghost keys register at same96,128 despite ghost384 frame width; draw ghost behind caster. For mirrored wider layers also reflect local pivot X to frameWidth-96 so world registration stays fixed. Ghost fully separated uses exact A0. Real release event is700ms from core; this package has no gameplay timing."
+    "notes": "Every pose includes physical thruster port/direction. FX owns flames/reverse jets, speed lines and scrape marks. Sword actor keys have metal but no slash; alternative sword-body+blade layers share registration. Do not draw combined sword-keys and blade together. Caster/ghost keys register at same96,128 despite ghost384 frame width; draw ghost behind caster. For mirrored wider layers also reflect local pivot X to frameWidth-96 so world registration stays fixed. Ghost fully separated uses exact A0. Real release event is700ms from core; this package has no gameplay timing.",
+    "brakeAlignmentAuthorized": true,
+    "brakeAlignmentNote": "D uses designated brake-jet-front at foot/ankle outer edge,45deg forward/down for right-facing frame; no physical nozzle added. Rear thruster-main stays unchanged."
   },
   "directionMethod": {
     "status": "keypose-stage",
