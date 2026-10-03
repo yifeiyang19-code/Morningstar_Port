@@ -1,8 +1,8 @@
 {
   "date": "2026-10-03",
-  "status": "implemented-awaiting-review",
-  "authorizedForCoreIntegration": false,
-  "scope": "Only newly animated floor grate and above/below lateral steam siblings. Approved static PNG hashes unchanged; no game code or manifest changes.",
+  "status": "user-approved",
+  "authorizedForCoreIntegration": true,
+  "scope": "Approved floor grate and above/below lateral steam; exact candidate bytes copied into formal manifest. No game code changes.",
   "scale": {
     "numerator": 25,
     "denominator": 12
@@ -564,5 +564,11 @@
     "C:\\Users\\yifei\\.codex\\worktrees\\boss-vfx-fx\\Morningstar_Port\\assets\\vfx\\skills\\shaft-jet\\draft\\steam-root-static.png": "eb849350dcaf94723c441d8ff106c964803d47ba334c3d8c26825f2825e1d580",
     "C:\\Users\\yifei\\.codex\\worktrees\\boss-vfx-fx\\Morningstar_Port\\assets\\vfx\\skills\\shaft-jet\\draft\\steam-static-composite.png": "8b09dfae309327d7cb81cde6c03aa0c900270991c923e50e0158c5a9fdc2c669",
     "C:\\Users\\yifei\\.codex\\worktrees\\boss-vfx-fx\\Morningstar_Port\\assets\\vfx\\skills\\shaft-jet\\draft\\steam-static-gray.png": "abb9fc9c3a79822b2de731a6c4ada5427605e9401a087e3b9691ed293188a2c6"
+  },
+  "approval": {
+    "date": "2026-10-03",
+    "scope": "Current eruption-animation.webm and quarter-speed material preview: root grate open/hold/close and hot-mouth lateral vapor, seamless two-layer upward UV flow and shared pulse, floor grate/vapor crossings, rolling steam head, narrow intermittent fade;9 sheets80 frames. Authorized for core integration; excludes remaining ring/lift/player statuses and whole-skill runtime/balance.",
+    "authorization": "已授权交给核心接入",
+    "runtimeAcceptance": "pending"
   }
 }

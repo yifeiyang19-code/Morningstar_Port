@@ -5,6 +5,11 @@ import numpy as np
 from PIL import Image
 
 ROOT=Path(__file__).resolve().parents[1]
+
+_approval_manifest=Path(__file__).resolve().parents[1]/'manifest.json'
+if any(v.get('id')=='eruption-root-grate' for v in __import__('json').loads(_approval_manifest.read_text(encoding='utf-8'))['sheets']):
+    raise SystemExit('Approved eruption assets are locked. Create separate candidates instead of overwriting confirmed artwork/approval records.')
+
 D=ROOT/'draft'; S=ROOT/'source'
 SIZE=(336,144); PIVOT={'x':168,'y':72}
 GEN=Path('C:/Users/yifei/.codex/generated_images/01a0fe12-6b9d-7a62-b6d6-91959be6d61f/exec-5c15d131-0ccd-49c1-8920-505b037fa26c.png')

@@ -1,7 +1,7 @@
 {
   "date": "2026-10-03",
-  "status": "implemented-awaiting-review",
-  "authorizedForCoreIntegration": false,
+  "status": "user-approved",
+  "authorizedForCoreIntegration": true,
   "canvas": [
     1920,
     1080
@@ -599,9 +599,8 @@
     }
   },
   "missing": [
-    "User animation visual confirmation",
-    "Formal manifest packaging/core authorization",
-    "Formal-scene runtime integration/player-operation acceptance"
+    "Formal-scene runtime integration/player-operation acceptance",
+    "Remaining unshown shaft-jet effects/audio"
   ],
   "files": {
     "eruption-animation.webm": 4276934,
@@ -609,9 +608,15 @@
   },
   "checks": [
     "Static image hashes locked",
-    "Approved pressure files/manifest unchanged",
+    "Approved pressure files and prior manifest entries unchanged; manifest extended with approved eruption group",
     "No engine or gameplay edits",
     "Continuous UV each layer, no stacked texture blocks",
     "Quarter stream-copy: identical encoded video packets"
-  ]
+  ],
+  "approval": {
+    "date": "2026-10-03",
+    "scope": "Current eruption-animation.webm and quarter-speed material preview: root grate open/hold/close and hot-mouth lateral vapor, seamless two-layer upward UV flow and shared pulse, floor grate/vapor crossings, rolling steam head, narrow intermittent fade;9 sheets80 frames. Authorized for core integration; excludes remaining ring/lift/player statuses and whole-skill runtime/balance.",
+    "authorization": "已授权交给核心接入",
+    "runtimeAcceptance": "pending"
+  }
 }

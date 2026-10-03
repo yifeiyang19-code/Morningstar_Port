@@ -1,6 +1,6 @@
 {
-  "status": "implemented-awaiting-review",
-  "authorizedForCoreIntegration": false,
+  "status": "user-approved",
+  "authorizedForCoreIntegration": true,
   "scope": "root and grate animation preview",
   "date": "2026-10-03",
   "sourceClassification": "modified",
@@ -393,5 +393,11 @@
     "paletteLocked": true,
     "rootMouthPositionAndBrightnessFixed": true
   },
-  "staticSourceSha256": "eb849350dcaf94723c441d8ff106c964803d47ba334c3d8c26825f2825e1d580"
+  "staticSourceSha256": "eb849350dcaf94723c441d8ff106c964803d47ba334c3d8c26825f2825e1d580",
+  "approval": {
+    "date": "2026-10-03",
+    "scope": "Current eruption-animation.webm and quarter-speed material preview: root grate open/hold/close and hot-mouth lateral vapor, seamless two-layer upward UV flow and shared pulse, floor grate/vapor crossings, rolling steam head, narrow intermittent fade;9 sheets80 frames. Authorized for core integration; excludes remaining ring/lift/player statuses and whole-skill runtime/balance.",
+    "authorization": "已授权交给核心接入",
+    "runtimeAcceptance": "pending"
+  }
 }

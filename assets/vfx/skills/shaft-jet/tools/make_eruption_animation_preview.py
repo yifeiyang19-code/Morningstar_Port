@@ -3,6 +3,11 @@ from pathlib import Path
 from PIL import Image
 import numpy as np,json,hashlib,subprocess,io,math,struct
 R=Path(__file__).resolve().parents[1];D=R/'draft'
+
+_approval_manifest=Path(__file__).resolve().parents[1]/'manifest.json'
+if any(v.get('id')=='eruption-root-grate' for v in __import__('json').loads(_approval_manifest.read_text(encoding='utf-8'))['sheets']):
+    raise SystemExit('Approved eruption assets are locked. Create separate candidates instead of overwriting confirmed artwork/approval records.')
+
 FF=Path(r'C:/Users/yifei/AppData/Local/ms-playwright/ffmpeg-1011/ffmpeg-win64.exe')
 M=json.loads((D/'eruption-column-animation.json').read_text());BG=Image.open(D/'existing-scene-background.png').convert('RGBA')
 CX,TOP,FLOOR,BOTTOM=1162,385,565,925

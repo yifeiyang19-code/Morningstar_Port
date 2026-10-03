@@ -1,7 +1,7 @@
 {
   "date": "2026-10-03",
-  "status": "implemented-awaiting-review",
-  "authorizedForCoreIntegration": false,
+  "status": "user-approved",
+  "authorizedForCoreIntegration": true,
   "head": {
     "file": "draft/eruption-head-loop.png",
     "frameSize": [
@@ -371,5 +371,11 @@
     "source": "modified",
     "frameMs": 50,
     "notes": "Existing source pixels cropped narrower and stepped alpha during400ms; no axis stretch"
+  },
+  "approval": {
+    "date": "2026-10-03",
+    "scope": "Current eruption-animation.webm and quarter-speed material preview: root grate open/hold/close and hot-mouth lateral vapor, seamless two-layer upward UV flow and shared pulse, floor grate/vapor crossings, rolling steam head, narrow intermittent fade;9 sheets80 frames. Authorized for core integration; excludes remaining ring/lift/player statuses and whole-skill runtime/balance.",
+    "authorization": "已授权交给核心接入",
+    "runtimeAcceptance": "pending"
   }
 }

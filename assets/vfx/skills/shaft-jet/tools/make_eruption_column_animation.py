@@ -4,6 +4,11 @@ import json,hashlib,shutil
 import numpy as np
 from PIL import Image
 R=Path(__file__).resolve().parents[1];D=R/'draft';S=R/'source'
+
+_approval_manifest=Path(__file__).resolve().parents[1]/'manifest.json'
+if any(v.get('id')=='eruption-root-grate' for v in __import__('json').loads(_approval_manifest.read_text(encoding='utf-8'))['sheets']):
+    raise SystemExit('Approved eruption assets are locked. Create separate candidates instead of overwriting confirmed artwork/approval records.')
+
 locks=json.loads((D/'steam-static-preview.json').read_text())['lockedStaticHashes']
 P=np.array(Image.open(R/'palettes/steam-neutral-heat.png').convert('RGB')).reshape(-1,3).astype(np.int32)
 A=np.array([0,32,64,96,128,160,192,224,240,255],dtype=np.int16)
