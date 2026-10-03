@@ -23,6 +23,8 @@
 - **默认不产出**设计稿 v1/v2/v3、HTML 预览页、录像、imagegen 提示词记录、审阅报告、验收报告文档。只有用户要求时才做。验收要求的截图照常交付，放在汇报里即可。
 - （2026-10-01 确认：区域并行施工）map-art 负责 west / underWest / cargo 及全部跨区接口（8002）；map-dock 负责 dock（8007）；map-east 负责 defense / east / underEast（8008）；map-bridge 负责 bridge（端口由用户指定）。只改各自区域模块，公共常量与汇总入口只读，须用户确认后由 map-art 修改。新环境素材放 `assets/images/regions/<id>/`，旧目录兼容保留；边界约定见 `docs/map-rework/region-boundaries.md`。
 
+- （2026-10-02 确认：总控台阶段A分工）map-east负责面板界面和输入，先用占位图形及明确标记的假数据；时间缩放、电量和功能规则等待技能核心接口。阶段A在自己分支验收，不合并main；阶段B–E须待A通过。
+
 - （2026-10-01 确认：Git LFS）新的音频、视频、GIF和源文件自动走LFS，提交前检查 `git lfs ls-files`；单个文件超过50 MB先告诉用户。只转换当前及后续匹配文件，不改写历史、不强制推送；运行时小PNG保留普通Git。
 
 - （2026-10-01 确认：map-east过程证据）东区结构施工截图与输入记录仅留本地artifacts/，不提交；实机截图仍交用户验收。
@@ -238,7 +240,8 @@ A/D 移动｜仅空格 跳跃（可二段跳，W 不跳跃）｜W 向上输入�
 
 - [ ] **右塔悬浮平台充能**（已实现待验收）：高跳与弹速已通过，完整EMP/狂暴待实测。`docs/Right-tower-console-clock-plan.md`
 - [ ] **码头损毁与修复复验**（已实现待验收）：大断口、不可攀墙及施工闪烁已修，待实玩确认。`docs/changelog.md`
-- [ ] **总控室与双时钟**（已批准待实现）：方案通过，待远控/音效接入。`docs/Right-tower-console-clock-plan.md`
+- [ ] **总控室与双时钟**（已批准待实现）：规则/时钟归技能核心，待接口。`docs/Right-tower-console-clock-plan.md`
+- [ ] **总控台面板A**（已实现待验收）：界面/输入已接，电量/倍率为假数据，待核心接入。`docs/map-rework/east-greybox-plan.md`
 - [ ] **监控墙完整动态**（已实现待验收）：雪花/扫描/随机火花已接，待用户验收。[方案](docs/map-rework/east-greybox-plan.md)
 - [ ] **音频核心第一阶段**（已实现待验收）：混音/事件/音乐引擎已接，待环境素材与听感。`docs/audio/README.md`
 - [ ] **磁轨牵引v2**（已实现待验收）：全箱紫光/齐射后追踪已修，灰弧未复现，待体验。`docs/Boss-magnetic-integration.md`

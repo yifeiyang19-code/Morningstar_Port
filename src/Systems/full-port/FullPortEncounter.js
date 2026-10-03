@@ -40,6 +40,7 @@ export default class FullPortEncounter {
    const legacy={Rush:250,Missile:60,Slaughter:90,Pulse:150,Breach:150,'吊箱坠落':300,'下落货箱':300,'货箱爆炸':250,'主机舱高温':50,'炮台穿墙激光':250,'炮台炮弹':150};
    const amount=this.damage.take({amount:legacy[source]??150,...options},this.clock);this.invulnerableUntil=this.damage.invulnerableUntil;
    if(!amount)return 0;
+   this.scene.consolePanel?.close('hit');
    if(!options.dot)this.scene.playerController.movement?.cancelJumpBurst();
    if(!options.dot){this.hurtUntil=this.clock+200;this.parryStart=-Infinity;this.parryUntil=0;this.parryPending=false;this.scene.playerController.animationStateMachine.requestAction('hurt',{lockMs:200,ignoreIfPlaying:false});this.sound('player_hurt_clean');}
    this.log('player-hit',{source,amount,hp:this.hp,castId:options.castId,dot:!!options.dot});
@@ -95,6 +96,7 @@ export default class FullPortEncounter {
  }
  finish(result){
    if(this.result||result==='victory'&&this.energy.phase!=='victory')return;
+   this.scene.consolePanel?.close('offline');
    this.statuses?.destroy(result==='defeat'?'death':'encounter ended');
    this.scene.bossTraversal.cancelApproach('encounter ended');
    this.pressure.cancel('encounter ended');this.scene.facilities?.playerTurret?.stop('encounter ended');
@@ -110,8 +112,8 @@ export default class FullPortEncounter {
    this.energyView.update(dt);this.scene.bossTraversal.tickPresentation();
    if(this.result)return;
    if(this.parryPending&&this.clock>this.parryUntil){this.parryPending=false;this.parryReady=this.clock+300;}
-   if(Phaser.Input.Keyboard.JustDown(this.keyE)&&!(this.clock<this.guardBreakUntil))this.dropCargo();
-   if(Phaser.Input.Keyboard.JustDown(this.keyF)&&this.clock>=this.parryReady&&!this.parryPending){this.parryStart=this.clock-50;this.parryUntil=this.clock+170;this.parryReady=this.parryUntil;this.parryPending=true;}
+   if(Phaser.Input.Keyboard.JustDown(this.keyE)&&!(this.clock<this.guardBreakUntil)){if(!this.scene.consolePanel?.handleInteraction())this.dropCargo();}
+   if(!this.scene.consolePanel?.open&&Phaser.Input.Keyboard.JustDown(this.keyF)&&this.clock>=this.parryReady&&!this.parryPending){this.parryStart=this.clock-50;this.parryUntil=this.clock+170;this.parryReady=this.parryUntil;this.parryPending=true;}
    if(!this.energy.canAttack){
      this.scene.boss.setVelocity(0,!this.scene.inspection&&this.energy.phase==='retreat'?-650:0);
      this.scene.bossTraversal.cue.setPosition(this.scene.boss.body.center.x,this.scene.boss.body.top-25).setText({transition:'应急储能启动',scan:'扫描 Morningstar · 需要修复',retreat:'撤离'}[this.energy.phase]||'');

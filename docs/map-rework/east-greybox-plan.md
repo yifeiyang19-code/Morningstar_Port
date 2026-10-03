@@ -58,7 +58,7 @@
 - 全部信号/扫描/投光/火花/粒子在世界钟推进后采样。优先读取核心`clocks.worldNow`，当前主线回退读取`encounter.clock`；M、Capture及场景暂停冻结，恢复不补播暂停时间，R清理旧对象/监听/本区纹理后只建一份新实例。
 - 8008真实E/D/S下B2、A到台前、两墙/Q越界拒绝、E/D/W返G、二次下行、Boss追击与真实命中、R共17项通过；320帧连续动态采样验证四屏异步、4–15秒随机爆电及同粒子一次反弹。20%权威世界钟夹具1000ms真实时间仅推进200ms，重复同钟不二次推进；此夹具只验本区消费世界钟，不能替代尚未接入的总控台全局双时钟。
 
-正式实机/灰度与输入/动画采样仅留本地`artifacts/map-east/control-room/monitor-room-runtime/full-input-retry-r/`；预览`http://127.0.0.1:8008/?scene=rework&area=underEast`。当前总控室本体基本通过，房间侧电梯衔接已获用户通过（2026-10-02）；总控台E/主屏展开和全局20%双时钟由boss-core接入，`console.implemented=false`与`mainScreen.integrationPending=true`保留。
+正式实机/灰度与输入/动画采样仅留本地`artifacts/map-east/control-room/monitor-room-runtime/full-input-retry-r/`；预览`http://127.0.0.1:8008/?scene=rework&area=underEast`。当前总控室本体基本通过，房间侧电梯衔接已获用户通过（2026-10-02）；总控台界面/输入由map-east按下节接入；正式主屏展开、规则和全局20%双时钟由boss-core及特效接入，`console.implemented=false`与`mainScreen.integrationPending=true`保留。
 
 核心接口：`console.mainScreenId`关联`screens.mainScreen`的`bounds/contentBounds/mapWorldBounds/mapAspect/consoleId`。核心应投影`contentBounds`为展开起点，目标读`portScreenLayout`，面板动画用界面钟；本区域不复制UI尺寸常量、不改普通M全图功能。
 
@@ -73,6 +73,18 @@
 - 轿厢投光裁取已有青色地面光纹理，位于[31818,7808]，深度25，不改变中央光池；只读实际east梯B2到站及开门比例，关门/离站为0。指示灯轻闪与投光取样使用已有世界钟回调，暂停/Capture冻结，无新timer/伤害/碰撞。
 
 前后Capture固定1920×1080、0.48，中心(30768,7773)，bounds=[28768,6648,4000,2250]，以露出完整最右外墙；真实走到该处再导出。开门与闭门分别对照，过程PNG/输入仅留本地`artifacts/map-east/control-room/lift-room-integration/`。用户于2026-10-02回复“此项通过”，锁定本节房间侧接口美术；原几何、电梯素材与通行保持。
+
+### 总控台面板阶段A（2026-10-02批准；2026-10-03已实现待验收）
+
+本轮按`C:/Morningstar_Port/tmp/handoff/console-panel-brief.md`及两张已确认参考图制作界面/输入；占位图形，7区切换、实时区域主屏、总控室ROOM // LIVE、信息块与六键展示。地图几何和已通过房间素材保持。用户最新分工：面板不实现时间缩放或电量规则，核心接口到位前展示PREVIEW DATA；六键和左键指令不发动。E在台前开关、Esc关闭，实际受击强关；按键/鼠标/切换动画按真实时间。过程截图、录像和帧率样本只留本地artifacts/。阶段A只提交本分支，不合并main；阶段B–E等待用户验收A。
+
+`FullPortConsoleLayout.js`集中管理7区、六键耗电标签和比例布局；`FullPortConsole.js`管理台前E/Esc、实际正伤害强关、A/D与鼠标、只读状态适配和生命周期；`FullPortConsoleView.js`以独立第二镜头渲染当前区及ROOM。最小Scene/Encounter/Facilities/PlayerController接线仅用于输入锁定、受击与场景清理，不改几何、时钟、电量或伤害规则。推荐输入值：互动横距220世界单位、滚轮步长1.12、放大上限为区域适配倍率的4倍；均集中在CONSOLE_UI。
+
+核心可通过`provider()`/`provider.snapshot()`或`setState(snapshot)`提供显示状态，UI不恢复或扣电、不调用时钟缩放。现发open/close/region/power事件附consoleId、previewData、source、uiMs/worldMs；正式核心事件归属接入时统一，当前preview事件不冒充指令，六键不发fire。核心时钟模块接口已收到，但面板开关/电量规则接口待提供，本轮不移入核心分支或直接设置倍率。
+
+已知占位：左右相邻窄条只有名称，未做实时缩略画面；约150ms切区淡入，未做房间主屏展开的正式演出。远区地形由原渲染器复制可视分块，每100真实ms轮换刷新一块，演员逐帧实时，远区炮台沿用世界66ms绘制刷新，范围包含面板镜头；地形损毁显示有分块刷新延迟，后续需接脏块事件。过程截图和录像仍只留本地artifacts/。
+
+2026-10-03专项验收：8组结构断言及15步实操通过、浏览器/资源错误0。真实AD/E/D/S乘梯至台前，E/Esc、7区不循环、滚轮/RMB、六键无指令/扣电、1280与1920画布切换、25小额伤害及生产Rush250命中关闭、R清理均覆盖。Boss入室使用已标注的门口初始位置/单招选取夹具，之后走生产追踪与碰撞；不替代完整自由战斗。1920×1080同机位各10秒：关闭59.98、打开58.58 FPS；实际世界仍×1。远区两炮台各4次真实刷新，约66.7世界ms。175份受测源码与磁盘完全一致；截图/录像/trace与结果仅本地`artifacts/acceptance/console-panel/2026-10-03T19-36-09-299Z/`。真实世界×.20/恢复、回电及音频双域未接入，不记作本轮通过。
 
 ## map-art / boss-core交接
 

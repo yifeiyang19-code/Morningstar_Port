@@ -13,6 +13,7 @@ import CargoCraneC2Art from '../Systems/full-port/CargoCraneC2Art.js';
 import FullPortEncounter from '../Systems/full-port/FullPortEncounter.js';
 import FullPortPursuit from '../Systems/full-port/FullPortPursuit.js';
 import FullPortFacilities from '../Systems/full-port/FullPortFacilities.js';
+import FullPortConsole from '../Systems/full-port/FullPortConsole.js';
 import FullPortTowerCharge,{towerPlatformColor} from '../Systems/full-port/FullPortTowerCharge.js';
 import FullPortPlayerTurret from '../Systems/full-port/FullPortPlayerTurret.js';
 import captureFullPort from '../Systems/full-port/FullPortCapture.js';
@@ -47,7 +48,7 @@ export default class FullPortScene extends Phaser.Scene {
    for(const [key,file] of [['purple_melee_original','purple_melee_original_pixels_v1'],['green_melee_original','green_melee_original_pixels_v1'],['blue_pathbreaker_original','blue_pathbreaker_drawn_frames_v5']])this.load.spritesheet(key,`assets/images/rework/${file}.png`,{frameWidth:128,frameHeight:128});
  }
  create(){
-   this.ready=false;this.gameOver=false;this.controlsLocked=false;this.overviewOpen=false;this.inspection=true;this.facilities=null;this.stableMovementBody=true;this.playerLiftInvulnerable=false;this.tweens.resumeAll();this.physics.world.gravity.y=900;
+   this.ready=false;this.gameOver=false;this.controlsLocked=false;this.consolePanel=null;this.overviewOpen=false;this.inspection=true;this.facilities=null;this.stableMovementBody=true;this.playerLiftInvulnerable=false;this.tweens.resumeAll();this.physics.world.gravity.y=900;
    this.audioCues=new AudioCueManager(this).start();this.sfx=this.audioCues;this.skillAudio=new SkillAudioAdapter(this).start();this.audioDirector=new PortAudioDirector(this);
    this.arena=new FullPortArena(this).build();this.layout=this.arena.data;
    this.playerController=new PlayerController(this);this.player=this.playerController.create();this.playerController.blessingTreeAbility.destroy();this.playerController.blessingTreeAbility=null;
@@ -68,11 +69,14 @@ export default class FullPortScene extends Phaser.Scene {
    this.art.makeOverview(true);this.createOverview();this.createPanel();if(new URLSearchParams(location.search).get('audioReview')==='1')this.audioReview=new AudioReviewPanel(this);
    this.walkReview=new FullPortWalkReview(this);
    this.scavengerPresentation=new ScavengerPresentation(this);
-   this.input.keyboard.on('keydown-M',()=>this.toggleOverview());this.input.keyboard.on('keydown-R',()=>{if(!this.exporting)this.scene.restart();});
-   this.input.keyboard.on('keydown-ESC',()=>{if(!this.exporting)this.overviewOpen?this.toggleOverview():this.scene.start('MenuScene');});
-   const uiRoots=[this.hud,this.overview,this.miniMap,this.miniMarker,this.encounter.banner,this.encounter.energyView.root];this.uiCamera=this.cameras.add(0,0,this.scale.width,this.scale.height);this.cameras.main.ignore(uiRoots);const seen=new WeakSet();
+   this.onMapKey=()=>{if(!this.consolePanel?.open)this.toggleOverview();};
+   this.onRestartKey=()=>{if(!this.exporting)this.scene.restart();};
+   this.onEscapeKey=()=>{if(this.exporting)return;if(this.consolePanel?.open){this.consolePanel.close('manual');return;}this.overviewOpen?this.toggleOverview():this.scene.start('MenuScene');};
+   this.input.keyboard.on('keydown-M',this.onMapKey);this.input.keyboard.on('keydown-R',this.onRestartKey);this.input.keyboard.on('keydown-ESC',this.onEscapeKey);
+   const uiRoots=this.uiRoots=[this.hud,this.overview,this.miniMap,this.miniMarker,this.encounter.banner,this.encounter.energyView.root];this.uiCamera=this.cameras.add(0,0,this.scale.width,this.scale.height);this.cameras.main.ignore(uiRoots);const seen=new WeakSet();
    this.routeCameras=()=>{for(const o of this.children.list){if(seen.has(o))continue;seen.add(o);if(!uiRoots.includes(o))this.uiCamera.ignore(o);}};this.routeCameras();this.events.on('postupdate',this.routeCameras);
-   this.events.once('shutdown',()=>{this.skillAudio?.destroy();this.audioCues?.stop();this.panel?.remove();this.events.off('postupdate',this.routeCameras);});
+   this.consolePanel=new FullPortConsole(this);
+   this.events.once('shutdown',()=>{this.consolePanel?.destroy();this.consolePanel=null;this.skillAudio?.destroy();this.audioCues?.stop();this.panel?.remove();this.events.off('postupdate',this.routeCameras);this.input.keyboard.off('keydown-M',this.onMapKey);this.input.keyboard.off('keydown-R',this.onRestartKey);this.input.keyboard.off('keydown-ESC',this.onEscapeKey);});
    this.ready=true;this.art.update(0);this.gotoRegion(new URLSearchParams(location.search).get('area')||'west');
  }
  place(actor,x,feet){
@@ -102,8 +106,8 @@ export default class FullPortScene extends Phaser.Scene {
    this.miniMap=this.add.image(mini.x,mini.y,this.art.overviewTexture).setOrigin(0).setDisplaySize(mini.width,mini.height).setScrollFactor(0).setDepth(8100).setAlpha(.85);
    this.miniMarker=this.add.graphics().setScrollFactor(0).setDepth(8101);
  }
- toggleOverview(){if(this.exporting)return;this.overviewOpen=!this.overviewOpen;this.overview.visible=this.overviewOpen;this.audioSystem?.setPaused(this.overviewOpen);this.miniMap.visible=this.miniMarker.visible=!this.overviewOpen;if(this.overviewOpen){this.physics.world.pause();this.tweens.pauseAll();this.boss.anims.pause();const p=this.player.body.center,m=this.screenLayout.overview;this.overviewMarker.setPosition(m.x+p.x/WORLD.width*m.width,m.y+p.y/WORLD.height*m.height);}else{this.physics.world.resume();this.tweens.resumeAll();this.boss.anims.resume();}}
- gotoRegion(id){const r=REGIONS.find(r=>r.id===id)||REGIONS[0];if(!this.inspection)return;if(this.overviewOpen)this.toggleOverview();this.clearHeldKeys();this.playerController.directionalDash.interrupt();this.playerController.blinkAbility.interrupt();this.playerController.movement.stopClimbing?.(true);this.player.body.allowGravity=true;this.onStair=false;this.place(this.player,...r.entry);this.art.nextChunks=0;this.currentArea=r.name;}
+ toggleOverview(){if(this.exporting||this.consolePanel?.open)return;this.overviewOpen=!this.overviewOpen;this.overview.visible=this.overviewOpen;this.audioSystem?.setPaused(this.overviewOpen);this.miniMap.visible=this.miniMarker.visible=!this.overviewOpen;if(this.overviewOpen){this.physics.world.pause();this.tweens.pauseAll();this.boss.anims.pause();const p=this.player.body.center,m=this.screenLayout.overview;this.overviewMarker.setPosition(m.x+p.x/WORLD.width*m.width,m.y+p.y/WORLD.height*m.height);}else{this.physics.world.resume();this.tweens.resumeAll();this.boss.anims.resume();}}
+ gotoRegion(id){if(this.consolePanel?.open)this.consolePanel.close('manual');const r=REGIONS.find(r=>r.id===id)||REGIONS[0];if(!this.inspection)return;if(this.overviewOpen)this.toggleOverview();this.clearHeldKeys();this.playerController.directionalDash.interrupt();this.playerController.blinkAbility.interrupt();this.playerController.movement.stopClimbing?.(true);this.player.body.allowGravity=true;this.onStair=false;this.place(this.player,...r.entry);this.art.nextChunks=0;this.currentArea=r.name;}
  clearHeldKeys(){for(const key of ['A','D','W','S','E']){const k=this.input.keyboard.addKey(key);k.isDown=false;k.isUp=true;}this.panel?.querySelectorAll('[aria-pressed]').forEach(b=>{b.setAttribute('aria-pressed','false');b.textContent=b.textContent.replace(/^停止/,'');});if(this.facilities)this.facilities.qte=null;this.controlsLocked=false;}
  createPanel(){
    const p=document.createElement('aside');this.panel=p;p.style.cssText='position:fixed;z-index:9000;left:8px;bottom:8px;box-sizing:border-box;width:max-content;max-width:min(1040px,calc(100vw - 16px));max-height:42vh;overflow:auto;background:#091e2ded;color:#b8d3da;padding:9px;font:13px sans-serif;border:1px solid #395763';
@@ -138,7 +142,7 @@ export default class FullPortScene extends Phaser.Scene {
    // RampTraversal resolves ordinary A/D movement during the physics step.
  }
  update(time,delta){
-   if(!this.ready||this.overviewOpen||this.exporting)return;this.walkReview?.update();this.playerController.update(time,delta);this.encounter.update(delta);this.facilities?.update(delta);this.towerCharge.update();this.art.update(time);
+   if(!this.ready)return;this.consolePanel?.updateUI(time,delta);if(this.overviewOpen||this.exporting)return;this.walkReview?.update();this.playerController.update(time,delta);this.encounter.update(delta);this.facilities?.update(delta);this.towerCharge.update();this.art.update(time);
    const p=this.player.body,region=REGIONS.find(r=>p.center.x>=r.bounds[0]&&p.center.x<=r.bounds[0]+r.bounds[2]&&p.center.y>=r.bounds[1]&&p.center.y<=r.bounds[1]+r.bounds[3]);
    const tower=this.towerCharge.snapshot();
    this.hud.setText([`MORNINGSTAR PORT · ${region?.name||'港口'} · ${this.inspection?'巡览 / Boss 待机':'战斗'}`,`生命 ${Math.ceil(this.encounter.hp)}/${this.encounter.maxHp}${this.encounter.statuses?.regenBlocked?' · 恢复被禁用':''}`,'A/D 移动 · 空格二段跳 · 双击方向 Dash · Q 闪现','A/D 自然上下坡 · S 下穿 · E 互动 · F 格挡 · M 全图 · R 重试',this.encounter.clock<this.encounter.messageUntil?this.encounter.message:this.facilities?.prompt||'',...(tower.boostPending?['强化跳跃：就绪（1次）']:[])]);
