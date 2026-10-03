@@ -1,6 +1,7 @@
 """Original-pixel shared dash keys. No runtime changes or AI redraw.
 Run from repository root. Approval is required before producing motion banks.
 """
+raise SystemExit('Rejected pose pipeline disabled. Use redraw-blue-keyposes.py; blue A0/B/D requires user review.')
 from pathlib import Path
 import ast, math, json, hashlib, shutil
 import numpy as np

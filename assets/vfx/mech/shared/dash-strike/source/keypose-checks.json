@@ -1,12 +1,7 @@
 {
-  "neutralDifferencePixels": {
-    "blue": 0,
-    "purple": 0,
-    "green": 0
-  },
-  "maxRigidJointLengthResidual": 1.5987211554602254e-14,
-  "lockedPaletteOnly": true,
-  "binaryAlpha": true,
+  "date": "2026-10-03",
+  "status": "pixel-checks-passed-user-review-pending",
+  "scope": "Only newly drawn blue A0/B/D; excludes rejected previous poses",
   "frameSize": [
     192,
     192
@@ -19,10 +14,96 @@
     "numerator": 25,
     "denominator": 6
   },
-  "noGroundPenetration": true,
-  "deformedCels": 3,
-  "deformedCelRule": "One shared dash-peak per unit; not a loop or runtime stretch",
-  "runtimeFilesMax2048": true,
+  "cameraResolution": [
+    1920,
+    1080
+  ],
+  "combatZoom": 0.48,
+  "gameSourcePixelScale": 2,
+  "enlargedSourcePixelScale": 4,
+  "sourcePaletteColorCount": 10,
+  "sourceNeutralBounds": [
+    5,
+    29,
+    70,
+    96
+  ],
+  "allFacing": "right",
+  "sourceBitmapTransformsUsed": false,
+  "wholeBodyStretchUsed": false,
+  "imageGenerationUsed": false,
+  "frames": {
+    "a0": {
+      "frameSize": [
+        192,
+        192
+      ],
+      "bounds": {
+        "x": 53,
+        "y": 76,
+        "width": 73,
+        "height": 52
+      },
+      "paletteColorCount": 9,
+      "lockedPaletteOnly": true,
+      "binaryAlpha": true,
+      "groundY": 128,
+      "soleContactsChecked": 2,
+      "connectedComponents4Neighbor": 1,
+      "silhouetteAlphaMatches": true,
+      "silhouettePureBlack": true,
+      "sheetFrameMatches": true,
+      "socketsOnVisiblePixels": true,
+      "sha256": "48ec3a76ca61e3a41d8bf4cdb1bdacd346e26e6afd96e7ec3860b7947fecd1e5"
+    },
+    "dash": {
+      "frameSize": [
+        192,
+        192
+      ],
+      "bounds": {
+        "x": 51,
+        "y": 65,
+        "width": 94,
+        "height": 63
+      },
+      "paletteColorCount": 9,
+      "lockedPaletteOnly": true,
+      "binaryAlpha": true,
+      "groundY": 128,
+      "soleContactsChecked": 1,
+      "connectedComponents4Neighbor": 1,
+      "silhouetteAlphaMatches": true,
+      "silhouettePureBlack": true,
+      "sheetFrameMatches": true,
+      "socketsOnVisiblePixels": true,
+      "sha256": "0022d0d52bcc2a2f9b93fd5ce9b49ed80cce3164e5154715d0fae06b51651363"
+    },
+    "brake": {
+      "frameSize": [
+        192,
+        192
+      ],
+      "bounds": {
+        "x": 54,
+        "y": 61,
+        "width": 81,
+        "height": 67
+      },
+      "paletteColorCount": 9,
+      "lockedPaletteOnly": true,
+      "binaryAlpha": true,
+      "groundY": 128,
+      "soleContactsChecked": 2,
+      "connectedComponents4Neighbor": 1,
+      "silhouetteAlphaMatches": true,
+      "silhouettePureBlack": true,
+      "sheetFrameMatches": true,
+      "socketsOnVisiblePixels": true,
+      "sha256": "e77c492743ac39fe6a0fc1b1bf816c5d279bd43fa5dd49d822fb4cd4954a4218"
+    }
+  },
+  "rigidJointLengthValidation": "Not claimed: these are newly drawn pixel cels, not transformed rig parts. Visual proportions remain pending user review.",
   "fullAnimationProduced": false,
   "gameCodeChanged": false,
   "mainMergedFromThisBranch": false
