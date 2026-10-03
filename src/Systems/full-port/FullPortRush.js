@@ -8,7 +8,7 @@ export const RUSH_TUNING = Object.freeze({
  speed:2600,range:1800,turnPause:250,recover:900,damage:125,cap:250,
  cooldown:8000,berserkCooldown:3000,learningSamples:8,responseSamples:6,
  predictionWarningFactor:1,predictionTravelFactor:1,maxFrameMs:50,
- lineWidth:3,trailInterval:40,trailLife:180,trailAlpha:.35,collisionEpsilon:.001,stopGap:1,
+ lineWidth:3,warningColor:0xff4c20,trailInterval:40,trailLife:180,trailAlpha:.35,collisionEpsilon:.001,stopGap:1,
 });
 const box = b => [b.x,b.y,b.width,b.height];
 export function rushSweepFraction(rect,dx,dy,other){
@@ -137,7 +137,7 @@ export default class FullPortRush {
  draw(a){
   const g=this.owner.fx;g.clear();this.owner.label.setVisible(false);
   this.s.bossTraversal.cue?.setText(`RUSH ${a.segment}/${a.count} / ${a.stage.toUpperCase()}`);
-  if(a.stage==='warning')g.lineStyle(RUSH_TUNING.lineWidth,0x79e5ff,.8).lineBetween(a.x,a.y,a.x+a.dx*RUSH_TUNING.range,a.y+a.dy*RUSH_TUNING.range);
+  if(a.stage==='warning')g.lineStyle(RUSH_TUNING.lineWidth,RUSH_TUNING.warningColor,.8).lineBetween(a.x,a.y,a.x+a.dx*RUSH_TUNING.range,a.y+a.dy*RUSH_TUNING.range);
  }
  cancel(reason='interrupted'){
   const a=this.action;if(!a)return;
