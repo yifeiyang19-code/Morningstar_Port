@@ -1,0 +1,1888 @@
+{
+  "schemaVersion": 1,
+  "region": "dock",
+  "destination": "assets/images/regions/dock/modules.json",
+  "preparedDate": "2026-10-03",
+  "status": "用户通过结构和路线方案；实机自测完成，不代表素材或新船楼概念通过",
+  "workflow": {
+    "stage": "模块制作计划",
+    "worktreeWritten": true,
+    "repairContractCommitted": true,
+    "nextGate": "相关镜头概念通过后按2.7先制作约一屏原生模块；未来甲板与船楼先确认具体几何和镜头概念",
+    "readBeforePlanning": [
+      "AGENTS.md §2.7–2.10",
+      "docs/design-spec.md §3.5",
+      "src/Systems/full-port/regions/dock.js",
+      "src/Systems/full-port/regions/dock.repair.js",
+      "docs/map-rework/region-boundaries.md 修复段"
+    ],
+    "noAssetProductionThisRound": true,
+    "noNewImageOrHtml": true,
+    "commitSHA": "06ae0bb748f64988f293d54a9422e172e890a5f2",
+    "notified": true,
+    "notifiedTo": "技能核心agent（boss-core）",
+    "notificationAuthorization": "本任务按用户明确授权已发送清单交接通知"
+  },
+  "approvedGeometry": {
+    "hullX": [
+      12100,
+      20800
+    ],
+    "hullLength": 8700,
+    "upperDeckY": 4096,
+    "floorYs": [
+      4096,
+      4864,
+      5568,
+      6272,
+      7040,
+      7808
+    ],
+    "hullBottomY": 7900,
+    "stairSlope": "2/3",
+    "ribSpacing": 870,
+    "deckMainHole": [
+      15160,
+      16880
+    ],
+    "deckMainHoleWidth": 1720,
+    "engineUpperRect": [
+      18400,
+      6708,
+      1700,
+      620
+    ],
+    "engineLowerPassageHeight": 480,
+    "CABIN": [
+      [
+        17780,
+        6336
+      ],
+      [
+        20720,
+        6336
+      ],
+      [
+        20720,
+        7808
+      ],
+      [
+        17780,
+        7808
+      ]
+    ],
+    "preserve": [
+      "C/D/H entrances",
+      "T/I1/I2",
+      "shared C1/C2/C3/CP interfaces",
+      "sealed cross-region geometry",
+      "all existing residual stair and plate positions"
+    ],
+    "geometrySource": "latest approved dock explosion-review greybox; legacy default geometry is not the manufacturing baseline"
+  },
+  "pixelSpecification": {
+    "scale": {
+      "numerator": 25,
+      "denominator": 12
+    },
+    "canvas": [
+      1920,
+      1080
+    ],
+    "conceptZoom": 0.48,
+    "runtimeZoomSource": "COMBAT_ZOOM",
+    "nativePixelMeaning": "1素材像素＝0.48视图下1画布像素；25/12只用于世界放置",
+    "dimensionRule": "world geometry remains locked; native dimensions rounded once offline; visual error≤1 world unit; bottom alignment / structural anchor alignment; never resize physics to texture",
+    "palette": {
+      "path": "assets/palettes/dock.png",
+      "status": "待制作与确认，文件不在本轮创建"
+    },
+    "luminance": {
+      "background": "20–35%",
+      "structure": "35–55%",
+      "standingEdgesAndInteractions": "70–90%",
+      "measurement": "Rec.709 median of main midtones excluding outline / highlights"
+    },
+    "lightDirection": "左上",
+    "outline": "区域统一深色描边",
+    "generationPipeline": [
+      "现有参考图编辑",
+      "离线缩至原生画布像素",
+      "量化dock色板",
+      "检查结构和轮廓",
+      "与相邻模块并排比较"
+    ],
+    "rotation": "预绘方向帧或已验收运行时方案",
+    "prohibit": [
+      "拉伸贴图",
+      "运行时高分辨率降到小于25/12",
+      "改灰盒尺寸匹配素材",
+      "用代码线代替正式美术"
+    ]
+  },
+  "styleRules": {
+    "theme": "侧视像素工业＋未来科技舰船",
+    "shipSilhouette": "船头向船尾逐渐升高、倾斜倒角装甲、干净线条、设备嵌入船体",
+    "traditionalFreighterElementsForbidden": [
+      "锚机",
+      "桅杆",
+      "烟囱",
+      "吊杆",
+      "救生艇"
+    ],
+    "interior": "减少杂物；完整／破损／修复受力关系清晰；无可动货箱",
+    "deck": "无可动货箱；可站、可进入、轮廓物件在未来灰盒先分类",
+    "largeStructures": "巨轮、船楼、龙门吊用专用大型部件，不用通用小块拼轮廓",
+    "noNewMainInteraction": true,
+    "noNewStoryProps": true
+  },
+  "stateContract": {
+    "states": [
+      "intact",
+      "damaged",
+      "repaired"
+    ],
+    "repairedMeaning": "六块指定踏面及承托永久接回已有捷径；1720甲板破口、批准残件和受损轮廓保留；不恢复整船完好",
+    "construction": "按严格标高从下向上；按钮与热运行状态独立于三态",
+    "repairSystem": "T一次E自动施工；不要求开发动机；技能核心机制尚未接入",
+    "destroyed": "未批准的全船再摧毁态不列入生产；已有箱或桥规则由其owner处理",
+    "constructionCollision": "施工中无碰撞；每段完工才登记该段踏面；承托外观始终无碰撞。",
+    "futureModuleScope": "未来甲板、船楼、逃生舱和新龙门吊的几何／镜头概念及三态规则另确认；不得将左舱六块修复自动扩到这些模块。"
+  },
+  "repairContract": {
+    "path": "src/Systems/full-port/regions/dock.repair.js",
+    "schema": [
+      "id",
+      "rect",
+      "order",
+      "seconds"
+    ],
+    "nativeFieldForbidden": true,
+    "secondsStatus": "8/4/4/4/6/4秒为试配，共30秒；待核心联调，不声称正式机制验收",
+    "supportMetadataLocation": "modules[].support；不得加入修复段id/rect/order/seconds四字段合同",
+    "commitSHA": "06ae0bb748f64988f293d54a9422e172e890a5f2",
+    "execution": {
+      "constructionCollides": false,
+      "registerTreadOnlyWhenComplete": true,
+      "timingAndOccupancyOwner": "boss-core"
+    }
+  },
+  "repairSegments": [
+    {
+      "id": "dock-long",
+      "rect": [
+        15740,
+        5880,
+        640,
+        48
+      ],
+      "order": 1,
+      "seconds": 8
+    },
+    {
+      "id": "dock-r1",
+      "rect": [
+        16680,
+        5208,
+        200,
+        48
+      ],
+      "order": 2,
+      "seconds": 4
+    },
+    {
+      "id": "dock-r3",
+      "rect": [
+        16024,
+        5120,
+        160,
+        48
+      ],
+      "order": 3,
+      "seconds": 4
+    },
+    {
+      "id": "dock-r2",
+      "rect": [
+        16480,
+        5104,
+        200,
+        48
+      ],
+      "order": 4,
+      "seconds": 4
+    },
+    {
+      "id": "dock-r4",
+      "rect": [
+        15320,
+        4740,
+        320,
+        48
+      ],
+      "order": 5,
+      "seconds": 6
+    },
+    {
+      "id": "dock-r5",
+      "rect": [
+        15640,
+        4620,
+        160,
+        48
+      ],
+      "order": 6,
+      "seconds": 4
+    }
+  ],
+  "knownLimits": [
+    "500净高专项检查发现长踏面／高位下梯／边界门楣侵入；不移动已批准位置，不声称500净高全面通过。",
+    "修复承托只做后侧无碰撞构件；不增加G地面可碰撞立柱、可攀面或新可站点。",
+    "船楼新8700尺度轮廓及未来甲板几何／镜头概念待确认；nativeSize:null为明确延期，不可据此运行时拉伸。",
+    "结构和路线方案通过、实机自测完成，不等于自动修复核心、五区热场联调或全部素材通过。",
+    "旧船楼不得直接放大；Cargo C3归map-art，不改其素材／几何。"
+  ],
+  "approvalEvidence": {
+    "designRule": "docs/design-spec.md §3.5 2026-10-03 latest confirmed direction",
+    "materialApproval": false,
+    "wheelhouseConceptApproval": false,
+    "futureDeckGeometryApproval": false
+  },
+  "modules": [
+    {
+      "id": "D-H01",
+      "name": "8700船体侧视剖面、船首与船尾大轮廓",
+      "sourceClass": "new",
+      "sourceRefs": [
+        "assets/images/rework/full-port/hull-kit-v1.png",
+        "assets/images/rework/production-study-v1/steel-atlas.png"
+      ],
+      "assetStatus": "制作计划；素材未通过",
+      "geometryChangedByArt": false,
+      "runtimeLoaded": false,
+      "states": {
+        "intact": "按已通过完好灰盒制作",
+        "damaged": "按已通过爆炸后灰盒制作",
+        "repaired": "保持爆炸后剩余结构，仅加入指定修复踏面及承托"
+      },
+      "movingParts": [],
+      "productionGate": "修复段清单已提交并通知boss-core；相关镜头概念通过后才制作",
+      "geometry": {
+        "source": "src/Systems/full-port/regions/dock.js:SHIP_HULL review",
+        "x": 12100,
+        "y": 4096,
+        "length": 8700,
+        "bottomY": 7900
+      },
+      "plannedAssets": [
+        {
+          "file": "hull/ship-cutaway-intact.png",
+          "nativeSize": [
+            4176,
+            1826
+          ]
+        },
+        {
+          "file": "hull/ship-cutaway-damaged.png",
+          "nativeSize": [
+            4176,
+            1826
+          ]
+        },
+        {
+          "file": "hull/ship-cutaway-repaired.png",
+          "nativeSize": [
+            4176,
+            1826
+          ]
+        }
+      ],
+      "reconstruction": "船首／中段／船尾用专用大部件分层；破口掩膜与结构状态独立。旧船壳只作材质参考，不放大旧轮廓、不用通用小块拼巨轮。",
+      "collision": "只读已批准船壳；不改变CABIN、外墙、船底或入口。",
+      "sourceLabel": "需要新画"
+    },
+    {
+      "id": "D-H02",
+      "name": "连续层板、挑空断口边缘及舱壁门洞框",
+      "sourceClass": "existing adaptation",
+      "sourceRefs": [
+        "assets/images/rework/production-study-v1/steel-atlas.png",
+        "assets/images/rework/full-port/interior-kit-v1.png"
+      ],
+      "assetStatus": "制作计划；素材未通过",
+      "geometryChangedByArt": false,
+      "runtimeLoaded": false,
+      "states": {
+        "intact": "完整连续层板及已批准开口",
+        "damaged": "保留1720甲板主破口与各层批准断口",
+        "repaired": "主破口不缩窄；六块修复踏面另列，原楼板不铺回完整状态"
+      },
+      "movingParts": [],
+      "productionGate": "修复段清单已提交并通知boss-core；相关镜头概念通过后才制作",
+      "geometry": {
+        "floorYs": [
+          4096,
+          4864,
+          5568,
+          6272,
+          7040,
+          7808
+        ],
+        "floorThickness": 48,
+        "deckHole": [
+          15160,
+          16880
+        ],
+        "doors": [
+          "D1",
+          "D2",
+          "D3",
+          "D4",
+          "H1",
+          "H2"
+        ]
+      },
+      "plannedAssets": [
+        {
+          "file": "interior/deck-repeat.png",
+          "nativeSize": [
+            96,
+            23
+          ]
+        },
+        {
+          "file": "interior/deck-end-intact.png",
+          "nativeSize": null
+        },
+        {
+          "file": "interior/deck-end-blast.png",
+          "nativeSize": null
+        },
+        {
+          "file": "interior/bulkhead-frame.png",
+          "nativeSize": null
+        }
+      ],
+      "reconstruction": "重复段按200世界长裁切；独立断端、门楣与门脚；高度服从灰盒，不靠贴图补净高。",
+      "sourceLabel": "现有素材改造"
+    },
+    {
+      "id": "D-H03",
+      "name": "等距背侧肋柱、后环廊与承托框",
+      "sourceClass": "existing adaptation",
+      "sourceRefs": [
+        "assets/images/rework/production-study-v1/steel-atlas.png",
+        "assets/images/rework/full-port/interior-kit-v1.png"
+      ],
+      "assetStatus": "制作计划；素材未通过",
+      "geometryChangedByArt": false,
+      "runtimeLoaded": false,
+      "states": {
+        "intact": "按已通过完好灰盒制作",
+        "damaged": "按已通过爆炸后灰盒制作",
+        "repaired": "保持爆炸后剩余结构，仅加入指定修复踏面及承托"
+      },
+      "movingParts": [],
+      "productionGate": "修复段清单已提交并通知boss-core；相关镜头概念通过后才制作",
+      "geometry": {
+        "ribSpacing": 870,
+        "source": "dock.js art-only ribs and approved rear frame"
+      },
+      "plannedAssets": [
+        {
+          "file": "interior/rib-long.png",
+          "nativeSize": [
+            23,
+            1782
+          ]
+        },
+        {
+          "file": "interior/rib-upper.png",
+          "nativeSize": [
+            23,
+            1044
+          ]
+        },
+        {
+          "file": "interior/rear-support-frame.png",
+          "nativeSize": null
+        }
+      ],
+      "collision": "全部无碰撞，不可站、不可攀；视觉上接实楼板，不能产生新的前景登高点。",
+      "layer": "后层20–35%，与前侧可站边缘明确分开",
+      "sourceLabel": "现有素材改造"
+    },
+    {
+      "id": "D-S01",
+      "name": "保底船头梯井、转接台与完好返梯",
+      "sourceClass": "existing adaptation",
+      "sourceRefs": [
+        "assets/images/rework/full-port/ramp-kit-v2.png",
+        "assets/images/rework/production-study-v1/steel-atlas.png"
+      ],
+      "assetStatus": "制作计划；素材未通过",
+      "geometryChangedByArt": false,
+      "runtimeLoaded": false,
+      "states": {
+        "intact": "整梯与360转接台",
+        "damaged": "保底梯井及机舱返梯基本完好；损伤只做表面",
+        "repaired": "保持相同完整梯井与返梯"
+      },
+      "movingParts": [],
+      "productionGate": "修复段清单已提交并通知boss-core；相关镜头概念通过后才制作",
+      "geometry": {
+        "slope": "2/3",
+        "source": "Bow intact stair 0..4 / Lower return stair / H2 engine-top access / Upper inspection stair"
+      },
+      "plannedAssets": [
+        {
+          "file": "stairs/tread-repeat.png",
+          "nativeSize": null
+        },
+        {
+          "file": "stairs/stringer-repeat.png",
+          "nativeSize": null
+        },
+        {
+          "file": "stairs/landing-end.png",
+          "nativeSize": null
+        }
+      ],
+      "reconstruction": "统一最小斜梯单元，裁切重复段，端座单独；不用拉伸大梯，不加栏杆、不移动梯端。",
+      "sourceLabel": "现有素材改造"
+    },
+    {
+      "id": "D-S02",
+      "name": "货舱断梯、落地残梯与承托瓦砾",
+      "sourceClass": "new",
+      "sourceRefs": [
+        "assets/images/rework/full-port/ramp-kit-v2.png",
+        "assets/images/rework/production-study-v1/steel-atlas.png"
+      ],
+      "assetStatus": "制作计划；素材未通过",
+      "geometryChangedByArt": false,
+      "runtimeLoaded": false,
+      "states": {
+        "intact": "两段完整货舱环廊斜梯",
+        "damaged": "使用已批准断梯残端、落地残梯和承托瓦砾",
+        "repaired": "损毁残段保留，仅指定踏面连接改善通行"
+      },
+      "movingParts": [],
+      "productionGate": "修复段清单已提交并通知boss-core；相关镜头概念通过后才制作",
+      "geometry": {
+        "source": "Rubble approach / Rubble fallen plate / Fallen lower stair on rubble / Original lower stair upper end / Original upper stair low and high end",
+        "combatClear": {
+          "x0": 15740,
+          "x1": 17240,
+          "feetY": 6272,
+          "collisionHeight": 325
+        }
+      },
+      "plannedAssets": [
+        {
+          "file": "damage/fallen-lower-stair.png",
+          "nativeSize": null
+        },
+        {
+          "file": "damage/lower-stair-upper-fragment.png",
+          "nativeSize": null
+        },
+        {
+          "file": "damage/upper-stair-fragments.png",
+          "nativeSize": null
+        },
+        {
+          "file": "damage/rubble-bearing.png",
+          "nativeSize": null
+        }
+      ],
+      "reconstruction": "专用残件；灰盒高位残端不移位，G战场不加可碰撞立柱或额外瓦砾。",
+      "sourceLabel": "需要新画"
+    },
+    {
+      "id": "D-S03",
+      "name": "垂落2F板与掀翻装甲门",
+      "sourceClass": "new",
+      "sourceRefs": [
+        "assets/images/rework/production-study-v1/steel-atlas.png",
+        "assets/images/rework/full-port/hull-kit-v1.png"
+      ],
+      "assetStatus": "制作计划；素材未通过",
+      "geometryChangedByArt": false,
+      "runtimeLoaded": false,
+      "states": {
+        "intact": "完整2F板与原闭合可站主装甲门",
+        "damaged": "已批准垂落板和仍铰接原甲板唇口的掀翻装甲门",
+        "repaired": "保留倾斜轮廓与1720甲板破口；只托平指定板尾和加接踏面"
+      },
+      "movingParts": [
+        "若需展示损毁过程，门板／铰轴／垂落板独立；本清单不授权新增爆炸动画"
+      ],
+      "productionGate": "修复段清单已提交并通知boss-core；相关镜头概念通过后才制作",
+      "geometry": {
+        "hangingPlate": [
+          15160,
+          4864,
+          16184,
+          5180
+        ],
+        "overturnedHatch": [
+          15640,
+          4620,
+          15160,
+          4096
+        ]
+      },
+      "plannedAssets": [
+        {
+          "file": "damage/hanging-2f-plate.png",
+          "nativeSize": null
+        },
+        {
+          "file": "damage/overturned-armor-hatch.png",
+          "nativeSize": null
+        },
+        {
+          "file": "damage/hinge-and-bearing-ends.png",
+          "nativeSize": null
+        }
+      ],
+      "collision": "残件坐标与斜率读灰盒；贴图不得把损坏梯补成完整梯。",
+      "sourceLabel": "需要新画"
+    },
+    {
+      "id": "D-R-dock-long",
+      "name": "长踏面连接及专用承托",
+      "sourceClass": "new",
+      "sourceRefs": [
+        "assets/images/rework/production-study-v1/steel-atlas.png",
+        "assets/images/rework/full-port/ramp-kit-v2.png"
+      ],
+      "assetStatus": "制作计划；素材未通过",
+      "geometryChangedByArt": false,
+      "runtimeLoaded": false,
+      "states": {
+        "intact": "新增修复件不出现；原整梯／整板由基础模块绘制",
+        "damaged": "踏面和新接承托不出现；保留原有承托来源",
+        "repaired": "只显本块踏面、端座和明确承托"
+      },
+      "movingParts": [
+        "踏面／承梁／端座分层供按段施工显露；不移动已批准残件"
+      ],
+      "productionGate": "修复段清单已提交并通知boss-core；相关镜头概念通过后才制作",
+      "repairSegmentId": "dock-long",
+      "geometryLabel": "长踏面连接",
+      "rect": [
+        15740,
+        5880,
+        640,
+        48
+      ],
+      "constructionOrder": 1,
+      "trialSeconds": 8,
+      "plannedAssets": [
+        {
+          "file": "repair/dock-long-tread.png",
+          "nativeSize": [
+            307,
+            23
+          ]
+        },
+        {
+          "file": "repair/dock-long-support.png",
+          "nativeSize": null
+        },
+        {
+          "file": "repair/dock-long-construction.png",
+          "nativeSize": null
+        }
+      ],
+      "support": {
+        "loadBearingSources": [
+          {
+            "name": "Fallen lower stair on rubble",
+            "anchor": [
+              15740,
+              5880
+            ]
+          },
+          {
+            "name": "Original lower stair upper end",
+            "anchor": [
+              16380,
+              5901.3333333333
+            ]
+          }
+        ],
+        "method": "跨接承梁两端分别嵌接落地残梯高端和原下梯上端；当前灰盒用两块24×48端座明确受力位置，无落地柱。",
+        "collision": false,
+        "groundColumnsAdded": false,
+        "canStandOnSupport": false,
+        "currentGreyboxArtOnlyConnectors": [
+          {
+            "shape": "rect",
+            "rect": [
+              15740,
+              5880,
+              24,
+              48
+            ]
+          },
+          {
+            "shape": "rect",
+            "rect": [
+              16356,
+              5880,
+              24,
+              48
+            ]
+          }
+        ],
+        "connectorSource": "src/Systems/full-port/regions/dock.js dockSupportId：本轮可见后侧灰盒承托",
+        "connectorStatus": "本轮新加可见承托的灰盒记录；正式承托素材与视觉仍待用户验收",
+        "visualApproved": false
+      },
+      "pixelCheck": {
+        "nativeSize": [
+          307,
+          23
+        ],
+        "worldVisualSize": [
+          639.5833333333334,
+          47.916666666666664
+        ],
+        "maxDimensionErrorWorld": 0.41666666666662877,
+        "alignment": "以已批准踏面坐标为基准；误差≤1世界单位，碰撞保持rect原值"
+      },
+      "sourceLabel": "需要新画"
+    },
+    {
+      "id": "D-R-dock-r1",
+      "name": "上梯第一踏面及专用承托",
+      "sourceClass": "new",
+      "sourceRefs": [
+        "assets/images/rework/production-study-v1/steel-atlas.png",
+        "assets/images/rework/full-port/ramp-kit-v2.png"
+      ],
+      "assetStatus": "制作计划；素材未通过",
+      "geometryChangedByArt": false,
+      "runtimeLoaded": false,
+      "states": {
+        "intact": "新增修复件不出现；原整梯／整板由基础模块绘制",
+        "damaged": "踏面和新接承托不出现；保留原有承托来源",
+        "repaired": "只显本块踏面、端座和明确承托"
+      },
+      "movingParts": [
+        "踏面／承梁／端座分层供按段施工显露；不移动已批准残件"
+      ],
+      "productionGate": "修复段清单已提交并通知boss-core；相关镜头概念通过后才制作",
+      "repairSegmentId": "dock-r1",
+      "geometryLabel": "上梯第一踏面",
+      "rect": [
+        16680,
+        5208,
+        200,
+        48
+      ],
+      "constructionOrder": 2,
+      "trialSeconds": 4,
+      "plannedAssets": [
+        {
+          "file": "repair/dock-r1-tread.png",
+          "nativeSize": [
+            96,
+            23
+          ]
+        },
+        {
+          "file": "repair/dock-r1-support.png",
+          "nativeSize": null
+        },
+        {
+          "file": "repair/dock-r1-construction.png",
+          "nativeSize": null
+        }
+      ],
+      "support": {
+        "loadBearingSources": [
+          {
+            "name": "Original upper stair low end",
+            "anchor": [
+              16920,
+              5354.6666666667
+            ]
+          }
+        ],
+        "method": "40厚后侧斜托从踏面下[16840,5256]接入原上梯低残端[16920,5354.6666666667]；踏面左端短悬挑，不向G落柱。",
+        "collision": false,
+        "groundColumnsAdded": false,
+        "canStandOnSupport": false,
+        "currentGreyboxArtOnlyConnectors": [
+          {
+            "shape": "sloped brace",
+            "from": [
+              16840,
+              5256
+            ],
+            "to": [
+              16920,
+              5354.6666666667
+            ],
+            "thicknessWorld": 40
+          }
+        ],
+        "connectorSource": "src/Systems/full-port/regions/dock.js dockSupportId：本轮可见后侧灰盒承托",
+        "connectorStatus": "本轮新加可见承托的灰盒记录；正式承托素材与视觉仍待用户验收",
+        "visualApproved": false
+      },
+      "pixelCheck": {
+        "nativeSize": [
+          96,
+          23
+        ],
+        "worldVisualSize": [
+          200,
+          47.916666666666664
+        ],
+        "maxDimensionErrorWorld": 0.0833333333333357,
+        "alignment": "以已批准踏面坐标为基准；误差≤1世界单位，碰撞保持rect原值"
+      },
+      "sourceLabel": "需要新画"
+    },
+    {
+      "id": "D-R-dock-r3",
+      "name": "垂落板尾托平及专用承托",
+      "sourceClass": "new",
+      "sourceRefs": [
+        "assets/images/rework/production-study-v1/steel-atlas.png",
+        "assets/images/rework/full-port/ramp-kit-v2.png"
+      ],
+      "assetStatus": "制作计划；素材未通过",
+      "geometryChangedByArt": false,
+      "runtimeLoaded": false,
+      "states": {
+        "intact": "新增修复件不出现；原整梯／整板由基础模块绘制",
+        "damaged": "踏面和新接承托不出现；保留原有承托来源",
+        "repaired": "只显本块踏面、端座和明确承托"
+      },
+      "movingParts": [
+        "踏面／承梁／端座分层供按段施工显露；不移动已批准残件"
+      ],
+      "productionGate": "修复段清单已提交并通知boss-core；相关镜头概念通过后才制作",
+      "repairSegmentId": "dock-r3",
+      "geometryLabel": "垂落板尾托平",
+      "rect": [
+        16024,
+        5120,
+        160,
+        48
+      ],
+      "constructionOrder": 3,
+      "trialSeconds": 4,
+      "plannedAssets": [
+        {
+          "file": "repair/dock-r3-tread.png",
+          "nativeSize": [
+            77,
+            23
+          ]
+        },
+        {
+          "file": "repair/dock-r3-support.png",
+          "nativeSize": null
+        },
+        {
+          "file": "repair/dock-r3-construction.png",
+          "nativeSize": null
+        }
+      ],
+      "support": {
+        "loadBearingSources": [
+          {
+            "name": "Hanging 2F plate",
+            "anchor": [
+              16184,
+              5180
+            ]
+          }
+        ],
+        "method": "托平面沿旧垂落板尾，板尾短肋紧贴既有残板；不抬高整块垂落板。",
+        "collision": false,
+        "groundColumnsAdded": false,
+        "canStandOnSupport": false,
+        "currentGreyboxArtOnlyConnectors": [
+          {
+            "shape": "rect",
+            "rect": [
+              16168,
+              5168,
+              16,
+              32
+            ]
+          }
+        ],
+        "connectorSource": "src/Systems/full-port/regions/dock.js dockSupportId：本轮可见后侧灰盒承托",
+        "connectorStatus": "本轮新加可见承托的灰盒记录；正式承托素材与视觉仍待用户验收",
+        "visualApproved": false
+      },
+      "pixelCheck": {
+        "nativeSize": [
+          77,
+          23
+        ],
+        "worldVisualSize": [
+          160.41666666666666,
+          47.916666666666664
+        ],
+        "maxDimensionErrorWorld": 0.4166666666666572,
+        "alignment": "以已批准踏面坐标为基准；误差≤1世界单位，碰撞保持rect原值"
+      },
+      "sourceLabel": "需要新画"
+    },
+    {
+      "id": "D-R-dock-r2",
+      "name": "上梯第二踏面及专用承托",
+      "sourceClass": "new",
+      "sourceRefs": [
+        "assets/images/rework/production-study-v1/steel-atlas.png",
+        "assets/images/rework/full-port/ramp-kit-v2.png"
+      ],
+      "assetStatus": "制作计划；素材未通过",
+      "geometryChangedByArt": false,
+      "runtimeLoaded": false,
+      "states": {
+        "intact": "新增修复件不出现；原整梯／整板由基础模块绘制",
+        "damaged": "踏面和新接承托不出现；保留原有承托来源",
+        "repaired": "只显本块踏面、端座和明确承托"
+      },
+      "movingParts": [
+        "踏面／承梁／端座分层供按段施工显露；不移动已批准残件"
+      ],
+      "productionGate": "修复段清单已提交并通知boss-core；相关镜头概念通过后才制作",
+      "repairSegmentId": "dock-r2",
+      "geometryLabel": "上梯第二踏面",
+      "rect": [
+        16480,
+        5104,
+        200,
+        48
+      ],
+      "constructionOrder": 4,
+      "trialSeconds": 4,
+      "plannedAssets": [
+        {
+          "file": "repair/dock-r2-tread.png",
+          "nativeSize": [
+            96,
+            23
+          ]
+        },
+        {
+          "file": "repair/dock-r2-support.png",
+          "nativeSize": null
+        },
+        {
+          "file": "repair/dock-r2-construction.png",
+          "nativeSize": null
+        }
+      ],
+      "support": {
+        "loadBearingSources": [
+          {
+            "name": "Original upper stair high end",
+            "anchor": [
+              16480,
+              5104
+            ]
+          },
+          {
+            "name": "dock-r1 completed tread",
+            "anchor": [
+              16680,
+              5256
+            ]
+          }
+        ],
+        "method": "左端接原上梯高残端；40厚后侧斜托从[16620,5152]接到已完成的dock-r1端座[16680,5256]，不设置竖向登高面。",
+        "collision": false,
+        "groundColumnsAdded": false,
+        "canStandOnSupport": false,
+        "currentGreyboxArtOnlyConnectors": [
+          {
+            "shape": "sloped brace",
+            "from": [
+              16620,
+              5152
+            ],
+            "to": [
+              16680,
+              5256
+            ],
+            "thicknessWorld": 40
+          }
+        ],
+        "connectorSource": "src/Systems/full-port/regions/dock.js dockSupportId：本轮可见后侧灰盒承托",
+        "connectorStatus": "本轮新加可见承托的灰盒记录；正式承托素材与视觉仍待用户验收",
+        "visualApproved": false
+      },
+      "pixelCheck": {
+        "nativeSize": [
+          96,
+          23
+        ],
+        "worldVisualSize": [
+          200,
+          47.916666666666664
+        ],
+        "maxDimensionErrorWorld": 0.0833333333333357,
+        "alignment": "以已批准踏面坐标为基准；误差≤1世界单位，碰撞保持rect原值"
+      },
+      "sourceLabel": "需要新画"
+    },
+    {
+      "id": "D-R-dock-r4",
+      "name": "2F至甲板接近踏面及专用承托",
+      "sourceClass": "new",
+      "sourceRefs": [
+        "assets/images/rework/production-study-v1/steel-atlas.png",
+        "assets/images/rework/full-port/ramp-kit-v2.png"
+      ],
+      "assetStatus": "制作计划；素材未通过",
+      "geometryChangedByArt": false,
+      "runtimeLoaded": false,
+      "states": {
+        "intact": "新增修复件不出现；原整梯／整板由基础模块绘制",
+        "damaged": "踏面和新接承托不出现；保留原有承托来源",
+        "repaired": "只显本块踏面、端座和明确承托"
+      },
+      "movingParts": [
+        "踏面／承梁／端座分层供按段施工显露；不移动已批准残件"
+      ],
+      "productionGate": "修复段清单已提交并通知boss-core；相关镜头概念通过后才制作",
+      "repairSegmentId": "dock-r4",
+      "geometryLabel": "2F至甲板接近踏面",
+      "rect": [
+        15320,
+        4740,
+        320,
+        48
+      ],
+      "constructionOrder": 5,
+      "trialSeconds": 6,
+      "plannedAssets": [
+        {
+          "file": "repair/dock-r4-tread.png",
+          "nativeSize": [
+            154,
+            23
+          ]
+        },
+        {
+          "file": "repair/dock-r4-support.png",
+          "nativeSize": null
+        },
+        {
+          "file": "repair/dock-r4-construction.png",
+          "nativeSize": null
+        }
+      ],
+      "support": {
+        "loadBearingSources": [
+          {
+            "name": "Hanging 2F plate",
+            "anchor": [
+              15560,
+              4987.4375
+            ]
+          }
+        ],
+        "method": "由垂落板上既有承托位置伸出短支撑，承托板缘；原有背侧短连板不成为可站竖柱。",
+        "collision": false,
+        "groundColumnsAdded": false,
+        "canStandOnSupport": false,
+        "currentGreyboxArtOnlyConnectors": [
+          {
+            "shape": "rect",
+            "rect": [
+              15544,
+              4788,
+              16,
+              230
+            ]
+          }
+        ],
+        "connectorSource": "src/Systems/full-port/regions/dock.js dockSupportId：本轮可见后侧灰盒承托",
+        "connectorStatus": "本轮新加可见承托的灰盒记录；正式承托素材与视觉仍待用户验收",
+        "visualApproved": false
+      },
+      "pixelCheck": {
+        "nativeSize": [
+          154,
+          23
+        ],
+        "worldVisualSize": [
+          320.8333333333333,
+          47.916666666666664
+        ],
+        "maxDimensionErrorWorld": 0.8333333333333144,
+        "alignment": "以已批准踏面坐标为基准；误差≤1世界单位，碰撞保持rect原值"
+      },
+      "sourceLabel": "需要新画"
+    },
+    {
+      "id": "D-R-dock-r5",
+      "name": "装甲门脚接板及专用承托",
+      "sourceClass": "new",
+      "sourceRefs": [
+        "assets/images/rework/production-study-v1/steel-atlas.png",
+        "assets/images/rework/full-port/ramp-kit-v2.png"
+      ],
+      "assetStatus": "制作计划；素材未通过",
+      "geometryChangedByArt": false,
+      "runtimeLoaded": false,
+      "states": {
+        "intact": "新增修复件不出现；原整梯／整板由基础模块绘制",
+        "damaged": "踏面和新接承托不出现；保留原有承托来源",
+        "repaired": "只显本块踏面、端座和明确承托"
+      },
+      "movingParts": [
+        "踏面／承梁／端座分层供按段施工显露；不移动已批准残件"
+      ],
+      "productionGate": "修复段清单已提交并通知boss-core；相关镜头概念通过后才制作",
+      "repairSegmentId": "dock-r5",
+      "geometryLabel": "装甲门脚接板",
+      "rect": [
+        15640,
+        4620,
+        160,
+        48
+      ],
+      "constructionOrder": 6,
+      "trialSeconds": 4,
+      "plannedAssets": [
+        {
+          "file": "repair/dock-r5-tread.png",
+          "nativeSize": [
+            77,
+            23
+          ]
+        },
+        {
+          "file": "repair/dock-r5-support.png",
+          "nativeSize": null
+        },
+        {
+          "file": "repair/dock-r5-construction.png",
+          "nativeSize": null
+        }
+      ],
+      "support": {
+        "loadBearingSources": [
+          {
+            "name": "Overturned armor hatch",
+            "anchor": [
+              15640,
+              4620
+            ]
+          },
+          {
+            "name": "dock-r4 completed tread",
+            "anchor": [
+              15640,
+              4740
+            ]
+          }
+        ],
+        "method": "接原掀翻门板脚端，短托落在已完成的dock-r4端座；不把门板扶正、不封甲板洞。",
+        "collision": false,
+        "groundColumnsAdded": false,
+        "canStandOnSupport": false,
+        "currentGreyboxArtOnlyConnectors": [
+          {
+            "shape": "rect",
+            "rect": [
+              15640,
+              4668,
+              16,
+              72
+            ]
+          }
+        ],
+        "connectorSource": "src/Systems/full-port/regions/dock.js dockSupportId：本轮可见后侧灰盒承托",
+        "connectorStatus": "本轮新加可见承托的灰盒记录；正式承托素材与视觉仍待用户验收",
+        "visualApproved": false
+      },
+      "pixelCheck": {
+        "nativeSize": [
+          77,
+          23
+        ],
+        "worldVisualSize": [
+          160.41666666666666,
+          47.916666666666664
+        ],
+        "maxDimensionErrorWorld": 0.4166666666666572,
+        "alignment": "以已批准踏面坐标为基准；误差≤1世界单位，碰撞保持rect原值"
+      },
+      "sourceLabel": "需要新画"
+    },
+    {
+      "id": "D-E01",
+      "name": "实体主机上壳与真实下部穿廊",
+      "sourceClass": "existing adaptation",
+      "sourceRefs": [
+        "assets/images/rework/production-study-v1/engine-atlas-v1.png",
+        "assets/images/rework/production-study-v1/parts.json"
+      ],
+      "assetStatus": "制作计划；素材未通过",
+      "geometryChangedByArt": false,
+      "runtimeLoaded": false,
+      "states": {
+        "intact": "已批准实体外形、通路与检修净空",
+        "damaged": "主体与两个人员口基本完好",
+        "repaired": "保持主机实体、通路与人员口"
+      },
+      "movingParts": [],
+      "productionGate": "修复段清单已提交并通知boss-core；相关镜头概念通过后才制作",
+      "geometry": {
+        "outer": [
+          18400,
+          6708,
+          1700,
+          1100
+        ],
+        "collidingUpper": [
+          18400,
+          6708,
+          1700,
+          620
+        ],
+        "lowerPassageHeight": 480,
+        "room": [
+          17780,
+          6336,
+          2940,
+          1472
+        ],
+        "CABIN": [
+          [
+            17780,
+            6336
+          ],
+          [
+            20720,
+            6336
+          ],
+          [
+            20720,
+            7808
+          ],
+          [
+            17780,
+            7808
+          ]
+        ]
+      },
+      "plannedAssets": [
+        {
+          "file": "engine/housing-upper.png",
+          "nativeSize": [
+            816,
+            298
+          ]
+        },
+        {
+          "file": "engine/rear-foundation.png",
+          "nativeSize": null
+        },
+        {
+          "file": "engine/rear-cooling-pipes.png",
+          "nativeSize": null
+        }
+      ],
+      "collision": "只使用上620实体；后承托框无碰撞，不能用前腿或整机外包封堵下480通路。",
+      "sourceLabel": "现有素材改造"
+    },
+    {
+      "id": "D-E02",
+      "name": "主机加速环、固定环座与表盘",
+      "sourceClass": "existing adaptation",
+      "sourceRefs": [
+        "assets/images/rework/production-study-v1/engine-atlas-v1.png",
+        "assets/images/rework/production-study-v1/parts.json"
+      ],
+      "assetStatus": "制作计划；素材未通过",
+      "geometryChangedByArt": false,
+      "runtimeLoaded": false,
+      "states": {
+        "intact": "按已通过完好灰盒制作",
+        "damaged": "按已通过爆炸后灰盒制作",
+        "repaired": "保持爆炸后剩余结构，仅加入指定修复踏面及承托"
+      },
+      "movingParts": [
+        "加速环独立",
+        "固定环座独立",
+        "表针独立；若含风机，叶轮独立"
+      ],
+      "productionGate": "修复段清单已提交并通知boss-core；相关镜头概念通过后才制作",
+      "plannedAssets": [
+        {
+          "file": "engine/stator.png",
+          "nativeSize": null
+        },
+        {
+          "file": "engine/acceleration-ring-directions.png",
+          "nativeSize": null
+        },
+        {
+          "file": "engine/gauge-and-needle.png",
+          "nativeSize": null
+        }
+      ],
+      "sourceParts": [
+        "engineStator",
+        "engineRing",
+        "engineGauge"
+      ],
+      "runtimeInputs": [
+        "技能核心本地主热量",
+        "启动尝试",
+        "world clock",
+        "heat phase"
+      ],
+      "motion": "旋转采用预绘角度帧或已验收方案；不得沿用旧任意缩放拼成新主机。所有状态和转速随世界暂停冻结。",
+      "sourceLabel": "现有素材改造"
+    },
+    {
+      "id": "D-I01",
+      "name": "I1启动、I2保险与T修复终端",
+      "sourceClass": "existing adaptation",
+      "sourceRefs": [
+        "assets/images/rework/production-study-v1/engine-buttons-v1.png",
+        "assets/images/rework/production-study-v1/parts.json"
+      ],
+      "assetStatus": "制作计划；素材未通过",
+      "geometryChangedByArt": false,
+      "runtimeLoaded": false,
+      "states": {
+        "intact": "按已通过完好灰盒制作",
+        "damaged": "按已通过爆炸后灰盒制作",
+        "repaired": "保持爆炸后剩余结构，仅加入指定修复踏面及承托"
+      },
+      "movingParts": [
+        "按钮未按／已按两帧",
+        "终端状态灯独立"
+      ],
+      "productionGate": "修复段清单已提交并通知boss-core；相关镜头概念通过后才制作",
+      "geometry": {
+        "I1": [
+          18000,
+          7808
+        ],
+        "I2": [
+          20600,
+          7808
+        ],
+        "T": [
+          16900,
+          6272
+        ]
+      },
+      "plannedAssets": [
+        {
+          "file": "interactions/start-up.png",
+          "nativeSize": null
+        },
+        {
+          "file": "interactions/start-down.png",
+          "nativeSize": null
+        },
+        {
+          "file": "interactions/safety-up.png",
+          "nativeSize": null
+        },
+        {
+          "file": "interactions/safety-down.png",
+          "nativeSize": null
+        },
+        {
+          "file": "interactions/repair-terminal-idle.png",
+          "nativeSize": null
+        },
+        {
+          "file": "interactions/repair-terminal-active.png",
+          "nativeSize": null
+        },
+        {
+          "file": "interactions/repair-terminal-complete.png",
+          "nativeSize": null
+        }
+      ],
+      "interaction": "只承接现有I1→I2主机启动与T一次E自动按段修复；不引入第三主要互动。修复不要求先开发动机。",
+      "sourceParts": [
+        "engineStartUp",
+        "engineStartDown",
+        "engineSafetyUp",
+        "engineSafetyDown"
+      ],
+      "sourceLabel": "现有素材改造"
+    },
+    {
+      "id": "D-I02",
+      "name": "施工进度与完成反馈",
+      "sourceClass": "new",
+      "sourceRefs": [
+        "assets/images/rework/production-study-v1/engine-buttons-v1.png",
+        "assets/images/rework/production-study-v1/steel-atlas.png"
+      ],
+      "assetStatus": "制作计划；素材未通过",
+      "geometryChangedByArt": false,
+      "runtimeLoaded": false,
+      "states": {
+        "intact": "无施工提示",
+        "damaged": "T未启动／施工待接",
+        "repaired": "每段完成永久显露，终端完成状态"
+      },
+      "movingParts": [
+        "每段施工掩膜",
+        "状态灯"
+      ],
+      "productionGate": "修复段清单已提交并通知boss-core；相关镜头概念通过后才制作",
+      "plannedAssets": [
+        {
+          "file": "repair/construction-seam-frames.png",
+          "nativeSize": null
+        },
+        {
+          "file": "interactions/repair-status-indicators.png",
+          "nativeSize": null
+        }
+      ],
+      "runtimeInputs": [
+        "修复段id",
+        "当前施工段order",
+        "世界秒数",
+        "完成段集合"
+      ],
+      "restriction": "当前只是制作计划；施工动画、消息与技能核心联调后验收，不用自动路线或模拟录像替代实机。",
+      "sourceLabel": "需要新画"
+    },
+    {
+      "id": "D-D01",
+      "name": "前甲板两扇滑动装甲舱门与船首对接夹臂",
+      "sourceClass": "new",
+      "sourceRefs": [
+        "assets/images/rework/full-port/hull-kit-v1.png",
+        "assets/images/rework/production-study-v1/steel-atlas.png"
+      ],
+      "assetStatus": "制作计划；素材未通过",
+      "geometryChangedByArt": false,
+      "runtimeLoaded": false,
+      "states": {
+        "intact": "未来科技门板与夹臂；具体灰盒待确认",
+        "damaged": "一门半开卡住；主破口门掀翻在旁，沿用已批准门脚关系",
+        "repaired": "主破口仍在，新增六板不恢复闭门"
+      },
+      "movingParts": [
+        "两扇门板与轨道／滑块独立",
+        "对接夹臂与安装座独立"
+      ],
+      "productionGate": "未来甲板色块灰盒／具体几何尚未通过；先交1920×1080实际镜头概念，再补原生尺寸与制作，不提前画或接入",
+      "plannedAssets": [
+        {
+          "file": "deck/fore-armor-hatch-panels.png",
+          "nativeSize": null
+        },
+        {
+          "file": "deck/fore-hatch-track.png",
+          "nativeSize": null
+        },
+        {
+          "file": "deck/drydock-docking-clamps.png",
+          "nativeSize": null
+        }
+      ],
+      "ownership": "船首夹臂自身属dock；CP柱脚、C1跨区接近段只保留，不擅改。",
+      "sourceLabel": "需要新画"
+    },
+    {
+      "id": "D-D02",
+      "name": "两台轨道磁悬浮装卸臂",
+      "sourceClass": "new",
+      "sourceRefs": [
+        "assets/images/rework/production-study-v1/steel-atlas.png",
+        "assets/images/rework/cargo-sample/crane-claw-v5.png"
+      ],
+      "assetStatus": "制作计划；素材未通过",
+      "geometryChangedByArt": false,
+      "runtimeLoaded": false,
+      "states": {
+        "intact": "两台专用科技臂",
+        "damaged": "一台完整可站，一台折断垂下",
+        "repaired": "不自动修复装卸臂；保持批准损坏外形"
+      },
+      "movingParts": [
+        "轨道",
+        "悬浮基座",
+        "臂段",
+        "铰节",
+        "抓取端"
+      ],
+      "productionGate": "未来甲板色块灰盒／具体几何尚未通过；先交1920×1080实际镜头概念，再补原生尺寸与制作，不提前画或接入",
+      "plannedAssets": [
+        {
+          "file": "deck/mag-loader-rail.png",
+          "nativeSize": null
+        },
+        {
+          "file": "deck/mag-loader-body-intact.png",
+          "nativeSize": null
+        },
+        {
+          "file": "deck/mag-loader-broken-hanging.png",
+          "nativeSize": null
+        },
+        {
+          "file": "deck/mag-loader-joints-and-grip.png",
+          "nativeSize": null
+        }
+      ],
+      "restriction": "独立于码头龙门吊；无新增主要互动或可动货箱。",
+      "sourceLabel": "需要新画"
+    },
+    {
+      "id": "D-D03",
+      "name": "起降平台、相控阵、雷达罩与胸口高散热掩体",
+      "sourceClass": "new",
+      "sourceRefs": [
+        "assets/images/rework/production-study-v1/steel-atlas.png",
+        "assets/images/rework/production-study-v1/engine-atlas-v1.png"
+      ],
+      "assetStatus": "制作计划；素材未通过",
+      "geometryChangedByArt": false,
+      "runtimeLoaded": false,
+      "states": {
+        "intact": "待该模块具体灰盒及1920×1080镜头概念确认后制定完好态；当前不制作",
+        "damaged": "损伤范围及表现待独立灰盒／镜头概念确认，不继承左舱爆炸确认范围",
+        "repaired": "不属于本轮六段左舱踏面修复；是否修复、修复结果待独立确认"
+      },
+      "movingParts": [
+        "设备壳与灯光层独立"
+      ],
+      "productionGate": "未来甲板色块灰盒／具体几何尚未通过；先交1920×1080实际镜头概念，再补原生尺寸与制作，不提前画或接入",
+      "plannedAssets": [
+        {
+          "file": "deck/landing-platform.png",
+          "nativeSize": null
+        },
+        {
+          "file": "deck/phased-array-panel-group.png",
+          "nativeSize": null
+        },
+        {
+          "file": "deck/radome.png",
+          "nativeSize": null
+        },
+        {
+          "file": "deck/low-cooling-cover.png",
+          "nativeSize": null
+        },
+        {
+          "file": "deck/inset-guidance-light-fixtures.png",
+          "nativeSize": null
+        }
+      ],
+      "restriction": "设备嵌入船体，少装饰；可站／掩体／纯轮廓须未来灰盒先分类。灯具用实物素材，光晕单独。",
+      "stateApproval": {
+        "intact": false,
+        "damaged": false,
+        "repaired": false
+      },
+      "sourceLabel": "需要新画"
+    },
+    {
+      "id": "D-D04",
+      "name": "船尾展开散热翼与嵌入冷却管",
+      "sourceClass": "new",
+      "sourceRefs": [
+        "assets/images/rework/production-study-v1/engine-atlas-v1.png",
+        "assets/images/rework/production-study-v1/steel-atlas.png"
+      ],
+      "assetStatus": "制作计划；素材未通过",
+      "geometryChangedByArt": false,
+      "runtimeLoaded": false,
+      "states": {
+        "intact": "待该模块具体灰盒及1920×1080镜头概念确认后制定完好态；当前不制作",
+        "damaged": "损伤范围及表现待独立灰盒／镜头概念确认，不继承左舱爆炸确认范围",
+        "repaired": "不属于本轮六段左舱踏面修复；是否修复、修复结果待独立确认"
+      },
+      "movingParts": [
+        "左右散热翼",
+        "翼片／铰轴",
+        "固定基座",
+        "热色／发光层"
+      ],
+      "productionGate": "未来甲板色块灰盒／具体几何尚未通过；先交1920×1080实际镜头概念，再补原生尺寸与制作，不提前画或接入",
+      "plannedAssets": [
+        {
+          "file": "deck/radiator-fixed-mount.png",
+          "nativeSize": null
+        },
+        {
+          "file": "deck/radiator-wing-closed.png",
+          "nativeSize": null
+        },
+        {
+          "file": "deck/radiator-wing-deployed.png",
+          "nativeSize": null
+        },
+        {
+          "file": "deck/radiator-hinges.png",
+          "nativeSize": null
+        },
+        {
+          "file": "deck/inset-cooling-lines.png",
+          "nativeSize": null
+        }
+      ],
+      "runtimeInputs": [
+        "当地热量",
+        "全船heat phase",
+        "启动尝试",
+        "world clock"
+      ],
+      "operationStates": [
+        "收拢冷却",
+        "展开升温",
+        "满热红光",
+        "散热回收"
+      ],
+      "restriction": "动力状态图与完好／破损／修复三态独立；不把CABIN扩成整船同一热区。",
+      "stateApproval": {
+        "intact": false,
+        "damaged": false,
+        "repaired": false
+      },
+      "sourceLabel": "需要新画"
+    },
+    {
+      "id": "D-W01",
+      "name": "按8700船体重做流线指挥塔／船楼",
+      "sourceClass": "new",
+      "sourceRefs": [
+        "assets/images/rework/full-port/hull-kit-v1.png",
+        "assets/images/rework/production-study-v1/steel-atlas.png",
+        "assets/images/rework/full-port/interior-kit-v1.png"
+      ],
+      "assetStatus": "制作计划；素材未通过",
+      "geometryChangedByArt": false,
+      "runtimeLoaded": false,
+      "states": {
+        "intact": "待该模块具体灰盒及1920×1080镜头概念确认后制定完好态；当前不制作",
+        "damaged": "损伤范围及表现待独立灰盒／镜头概念确认，不继承左舱爆炸确认范围",
+        "repaired": "不属于本轮六段左舱踏面修复；是否修复、修复结果待独立确认"
+      },
+      "movingParts": [
+        "外壳",
+        "剖面",
+        "可站走廊",
+        "室内框架",
+        "窗组／投光独立"
+      ],
+      "productionGate": "新船楼镜头尺度概念及具体几何待确认，当前只列返工计划，禁止直接使用旧417×590船楼放大填尺寸。",
+      "plannedAssets": [
+        {
+          "file": "wheelhouse/new-command-tower-exterior.png",
+          "nativeSize": null
+        },
+        {
+          "file": "wheelhouse/new-command-tower-cutaway.png",
+          "nativeSize": null
+        },
+        {
+          "file": "wheelhouse/outer-walkways-and-deck.png",
+          "nativeSize": null
+        },
+        {
+          "file": "wheelhouse/bridge-room-frame.png",
+          "nativeSize": null
+        }
+      ],
+      "geometry": {
+        "hullLengthReference": 8700,
+        "upperDeckY": 4096,
+        "heightDirection": "船尾塔至5F附近；具体X范围、层线、外走廊与顶层舱口先灰盒确认",
+        "approved": false
+      },
+      "reconstruction": "旧hull-kit只作像素材质参考；为8700新船体专门重画未来科技轮廓；不能用小块拼塔，不加烟囱／桅杆。",
+      "stateApproval": {
+        "intact": false,
+        "damaged": false,
+        "repaired": false
+      },
+      "sourceLabel": "需要新画"
+    },
+    {
+      "id": "D-W02",
+      "name": "指挥塔侧嵌入逃生舱与空发射槽",
+      "sourceClass": "new",
+      "sourceRefs": [
+        "assets/images/rework/full-port/hull-kit-v1.png",
+        "assets/images/rework/production-study-v1/steel-atlas.png"
+      ],
+      "assetStatus": "制作计划；素材未通过",
+      "geometryChangedByArt": false,
+      "runtimeLoaded": false,
+      "states": {
+        "intact": "待该模块具体灰盒及1920×1080镜头概念确认后制定完好态；当前不制作",
+        "damaged": "损伤范围及表现待独立灰盒／镜头概念确认，不继承左舱爆炸确认范围",
+        "repaired": "不属于本轮六段左舱踏面修复；是否修复、修复结果待独立确认"
+      },
+      "movingParts": [
+        "舱体",
+        "发射槽框",
+        "槽盖独立"
+      ],
+      "productionGate": "依赖D-W01新船楼灰盒和镜头概念；舱体可站范围待确认",
+      "plannedAssets": [
+        {
+          "file": "wheelhouse/escape-pod-shell.png",
+          "nativeSize": null
+        },
+        {
+          "file": "wheelhouse/launch-slot-full.png",
+          "nativeSize": null
+        },
+        {
+          "file": "wheelhouse/launch-slot-empty.png",
+          "nativeSize": null
+        }
+      ],
+      "restriction": "不是救生艇，不新增发射／玩家逃生主要互动；空槽只按批准构图。",
+      "stateApproval": {
+        "intact": false,
+        "damaged": false,
+        "repaired": false
+      },
+      "sourceLabel": "需要新画"
+    },
+    {
+      "id": "D-G01",
+      "name": "跨船上方码头龙门吊专用结构",
+      "sourceClass": "new",
+      "sourceRefs": [
+        "assets/images/rework/production-study-v1/steel-atlas.png",
+        "assets/images/rework/cargo-sample/crane-base.png",
+        "assets/images/rework/cargo-sample/crane-trolley.png",
+        "assets/images/rework/cargo-sample/crane-rope.png",
+        "assets/images/rework/cargo-sample/crane-claw-v5.png"
+      ],
+      "assetStatus": "制作计划；素材未通过",
+      "geometryChangedByArt": false,
+      "runtimeLoaded": false,
+      "states": {
+        "intact": "待该模块具体灰盒及1920×1080镜头概念确认后制定完好态；当前不制作",
+        "damaged": "损伤范围及表现待独立灰盒／镜头概念确认，不继承左舱爆炸确认范围",
+        "repaired": "不属于本轮六段左舱踏面修复；是否修复、修复结果待独立确认"
+      },
+      "movingParts": [
+        "专用钢架",
+        "行车",
+        "卷扬机",
+        "吊索",
+        "吊爪",
+        "左右夹臂"
+      ],
+      "productionGate": "码头龙门吊专用灰盒／镜头概念通过后制作；位置与尺度未锁定不出尺寸",
+      "plannedAssets": [
+        {
+          "file": "gantry/frame-and-feet.png",
+          "nativeSize": null
+        },
+        {
+          "file": "gantry/trolley.png",
+          "nativeSize": null
+        },
+        {
+          "file": "gantry/winch.png",
+          "nativeSize": null
+        },
+        {
+          "file": "gantry/cable-repeat.png",
+          "nativeSize": null
+        },
+        {
+          "file": "gantry/claw-and-clamps.png",
+          "nativeSize": null
+        }
+      ],
+      "ownership": "只规划新dock龙门吊；Cargo C3岸桥、CP主桅、横臂已通过材质与几何由map-art负责，不重画、不改连接。",
+      "restriction": "不能以船上传统吊杆替代；与两台甲板装卸臂为独立结构。",
+      "stateApproval": {
+        "intact": false,
+        "damaged": false,
+        "repaired": false
+      },
+      "sourceLabel": "需要新画"
+    },
+    {
+      "id": "D-L01",
+      "name": "分区热层、嵌入能量管线与启动光脉冲",
+      "sourceClass": "new",
+      "sourceRefs": [
+        "assets/images/rework/production-study-v1/engine-atlas-v1.png",
+        "assets/images/rework/full-port/interior-kit-v1.png"
+      ],
+      "assetStatus": "制作计划；素材未通过",
+      "geometryChangedByArt": false,
+      "runtimeLoaded": false,
+      "states": {
+        "intact": "既有嵌入管线与灯壳",
+        "damaged": "批准破口处断裂，不以光补回真实缺口",
+        "repaired": "仅指定段恢复结构，是否接回对应管线服从核心状态"
+      },
+      "movingParts": [
+        "材质",
+        "光层",
+        "热层分开"
+      ],
+      "productionGate": "对应镜头概念＋技能核心事件合同联调，不散落0.48常量、不新增热规则",
+      "plannedAssets": [
+        {
+          "file": "heat/inset-energy-line-repeat.png",
+          "nativeSize": null
+        },
+        {
+          "file": "heat/engine-local-heat-layer.png",
+          "nativeSize": null
+        },
+        {
+          "file": "heat/secondary-zone-heat-layers.png",
+          "nativeSize": null
+        },
+        {
+          "file": "heat/start-pulse-frames.png",
+          "nativeSize": null
+        }
+      ],
+      "runtimeInputs": [
+        "P/S1/S2/S3/S4本地归一热量",
+        "传播阶段",
+        "启动尝试",
+        "world clock"
+      ],
+      "heatZones": "CABIN仅主机净空；次区分别读取核心热量，船外不制热",
+      "sourceLabel": "需要新画"
+    },
+    {
+      "id": "D-C01",
+      "name": "仅舱外装卸区224红／黄可动箱",
+      "sourceClass": "existing adaptation",
+      "sourceRefs": [
+        "assets/images/rework/production-study-v1/cargo-short-atlas.png",
+        "assets/images/rework/production-study-v1/parts.json"
+      ],
+      "assetStatus": "制作计划；素材未通过",
+      "geometryChangedByArt": false,
+      "runtimeLoaded": false,
+      "states": {
+        "intact": "原箱",
+        "damaged": "如现有箱体系统有受损状态，复用；不新设计箱体破坏规则",
+        "repaired": "不属于舱内六段自动修复"
+      },
+      "movingParts": [
+        "箱体为完整独立刚体"
+      ],
+      "productionGate": "修复段清单已提交并通知boss-core；相关镜头概念通过后才制作",
+      "plannedAssets": [
+        {
+          "file": "crates/red-224.png",
+          "nativeSize": [
+            229,
+            108
+          ]
+        },
+        {
+          "file": "crates/yellow-224.png",
+          "nativeSize": [
+            229,
+            108
+          ]
+        }
+      ],
+      "crateSpecs": [
+        {
+          "colour": "red",
+          "x": 11440,
+          "feetY": 6272,
+          "collisionHeight": 224,
+          "collisionWidth": 476.50909090909096,
+          "type": "loose movable crate",
+          "nativeSize": [
+            229,
+            108
+          ]
+        },
+        {
+          "colour": "yellow",
+          "x": 21120,
+          "feetY": 6272,
+          "collisionHeight": 224,
+          "collisionWidth": 476.50909090909096,
+          "type": "loose movable crate",
+          "nativeSize": [
+            229,
+            108
+          ]
+        }
+      ],
+      "restriction": "船舱及甲板零可动箱；箱体原比例，固定25/12，原224碰撞不随108像素视觉高225改动。",
+      "skillDependency": {
+        "anchorSweep": "两种224红黄描边仍未适配，交技能／特效核心按最终箱结构适配；dock不修改技能资产",
+        "existingOutlineReference": "assets/vfx/skills/anchor-sweep/crate-warning-outline.png",
+        "magnetic": "已有224档紫光按最终原箱结构核对；不据此声称锚链描边通过"
+      },
+      "sourceLabel": "现有素材改造"
+    },
+    {
+      "id": "D-B01",
+      "name": "封闭干船坞后墙、岸缘与船底承托外观",
+      "sourceClass": "existing adaptation",
+      "sourceRefs": [
+        "assets/images/rework/full-port/interior-kit-v1.png",
+        "assets/images/rework/production-study-v1/steel-atlas.png"
+      ],
+      "assetStatus": "制作计划；素材未通过",
+      "geometryChangedByArt": false,
+      "runtimeLoaded": false,
+      "states": {
+        "intact": "封闭干船坞",
+        "damaged": "同一封闭边界",
+        "repaired": "同一封闭边界"
+      },
+      "movingParts": [],
+      "productionGate": "修复段清单已提交并通知boss-core；相关镜头概念通过后才制作",
+      "plannedAssets": [
+        {
+          "file": "drydock/rear-wall-repeat.png",
+          "nativeSize": null
+        },
+        {
+          "file": "drydock/rim-and-hull-contact.png",
+          "nativeSize": null
+        },
+        {
+          "file": "drydock/keel-bearing-appearance.png",
+          "nativeSize": null
+        }
+      ],
+      "collision": "仅外观；跨区sealed填充与地下封板由map-art维护，不开西地下／总控室／东地下口。",
+      "sourceLabel": "现有素材改造"
+    }
+  ],
+  "sourceClassificationLabels": {
+    "existing adaptation": "现有素材改造",
+    "purchased asset": "已购素材",
+    "new": "需要新画"
+  }
+}

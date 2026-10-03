@@ -1,6 +1,13 @@
+import { DOCK_REPAIR_SEGMENTS } from "./dock.repair.js";
+const dockReviewQuery=typeof location!=='undefined'?new URLSearchParams(location.search):new URLSearchParams();
+const DOCK_EXPLOSION_REVIEW=dockReviewQuery.get('dockReview')==='explosion';
+const DOCK_REVIEW_STATE=['intact','repaired'].includes(dockReviewQuery.get('dockState'))?dockReviewQuery.get('dockState'):'damaged';
 // The hull mask remains independent of the approved enclosed engine heat zone.
-export const SHIP_HULL=[[13460,5408],[16420,5408],[16420,5512],[17040,5512],[17040,5408],[20670,5408],[20670,5840],[20575,6170],[20320,6380],[19920,6464],[14200,6464],[13860,6350],[13640,6140],[13530,5840]];
-export const CABIN=[[17080,5448],[19560,5448],[19560,6432],[17080,6432]];
+const LEGACY_SHIP_HULL=[[13460,5408],[16420,5408],[16420,5512],[17040,5512],[17040,5408],[20670,5408],[20670,5840],[20575,6170],[20320,6380],[19920,6464],[14200,6464],[13860,6350],[13640,6140],[13530,5840]];
+const LEGACY_CABIN=[[17080,5448],[19560,5448],[19560,6432],[17080,6432]];
+export const SHIP_HULL=DOCK_EXPLOSION_REVIEW?[[12100,4096],[20800,4096],[20800,7808],[20400,7900],[12500,7900],[12100,7808]]:LEGACY_SHIP_HULL;
+// Review mode uses the already-approved engine rectangle; default core remains unchanged.
+export const CABIN=DOCK_EXPLOSION_REVIEW?[[17780,6336],[20720,6336],[20720,7808],[17780,7808]]:LEGACY_CABIN;
 export function pointInPolygon(x,y,points){let inside=false;for(let i=0,j=points.length-1;i<points.length;j=i++){const a=points[i],b=points[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])inside=!inside;}return inside;}
 export function bodyInCabin(b){
  // Clip the cabin polygon against the body; positive area excludes mere edge contact.
@@ -15,7 +22,7 @@ export function bodyInCabin(b){
 }
 
 
-export function buildDock(ctx){
+function buildDockLegacy(ctx){
  const {d,deck,stair,wall,solid,part,column,light,crate,nextId}=ctx;
  const grey={graybox:true,region:'dock',rail:false};
  const repairTargets=[];
@@ -83,5 +90,82 @@ export function buildDock(ctx){
  d.art.push({id:nextId(),kind:'suspension',x:16000,y:3480,w:880,h:900,layer:8});
  deck('Ship stern boarding lip',20600,5408,220,42);
  for(const a of [[12100,6272,13350,5408],[20770,5408,21700,6272]])stair('Boarding gangway',...a);
+ crate(11440,6272,224,1,{loose:true});crate(21120,6272,224,2,{loose:true});
+}
+
+// Local review of the approved large ship, without changing shared interfaces.
+export function buildDock(ctx){
+ if(!DOCK_EXPLOSION_REVIEW)return buildDockLegacy(ctx);
+ const {d,deck,stair,solid,crate,nextId}=ctx;
+ const state=DOCK_REVIEW_STATE, repaired=state==='repaired', intact=state==='intact';
+ const grey={graybox:true,region:'dock',rail:false};
+ const colors={floor:'#bac2c8',wall:'#414950',slab:'#858e96',stair:'#9ba2a8',rubble:'#697178',repair:'#81b39b'};
+ const block=(name,x,y,w,h,fill=colors.wall)=>{const r=solid(name,x,y,w,h,grey);d.art.push({...r,kind:'roomBay',fill,layer:11});return r;};
+ const floor=(name,a,b,y,hard=false,fill=colors.floor)=>b>a?deck(name,a,y,b-a,48,hard,{...grey,fill}):null;
+ const ramp=(name,a,fill=colors.stair)=>stair(name,...a,{...grey,fill});
+ d.ship.interior=SHIP_HULL;
+ d.ship.dockGreybox={approved:false,designApproved:true,version:3,state,routeEntry:[14500,6272],
+  terminal:{x:16900,y:6272,activation:{x:16780,y:6152,w:240,h:120}},
+  engineControls:{start:18000,safety:20600,feet:7808},room:{x:17780,y:6336,w:2940,h:1472},
+  combatClear:{x0:15740,x1:17240,y0:5947,y1:6272},requestedClearance:{rect:[15740,5772,1500,500],passed:false},repairSegments:DOCK_REPAIR_SEGMENTS,hole:[15160,16880],
+  repairPreview:repaired,shortcut:['rubble','fallen lower stair','lower stair upper end','upper broken stair','hanging slab','2F','overturned armor door','deck']};
+ // A quiet cutaway wall: ribs have no collision and cannot become climbing lips.
+ d.art.push({id:nextId(),kind:'roomBay',...grey,x:12100,y:4096,w:8700,h:3804,fill:'#202a32',layer:7});
+ for(let x=12970;x<20500;x+=870)if(x<14600||x>17320)d.art.push({id:nextId(),kind:'roomBay',...grey,x:x-24,y:4096,w:48,h:x<17700?3712:2176,fill:'#313b43',layer:7});
+ const wells={4096:[13128,13832],4864:[13040,13744],5568:[13032,13736],6272:[13040,13744],7040:[13128,13832]};
+ for(const y of [4096,4864,5568,6272,7040,7808]){
+  const gaps=wells[y]?[wells[y]]:[];
+  if(y===4096){gaps.push([17440,18144]);if(!intact)gaps.push([15160,16880]);}
+  if(y===4864)gaps.push(intact?[16184,16880]:[15160,16880]);
+  if(y===5568)gaps.push(intact?[15040,16880]:[14960,16880]);
+  if(y===7040)gaps.push([16838,17542]);
+  let cursor=12180,end=y===7040?17780:20720;
+  gaps.sort((a,b)=>a[0]-b[0]);
+  for(const [a,b] of gaps){floor('Dock review floor '+y,cursor,Math.min(a,end),y,y===4096||y===6272||y===7808);cursor=Math.max(cursor,b);}
+  floor('Dock review floor '+y,cursor,end,y,y===4096||y===6272||y===7808);
+ }
+ const bulkhead=(name,x,levels)=>{for(let i=0;i<levels.length-1;i++){const a=levels[i]+48,b=levels[i+1]-480;block(name+' lintel '+i,x,a,80,b-a);}};
+ bulkhead('D1',14600,[4096,4864,5568,6272,7040,7808]);
+ bulkhead('D2',17240,[4096,4864,5568,6272]);bulkhead('D3',19320,[4096,4864,5568,6272]);bulkhead('D4',16160,[6272,7040,7808]);
+ for(const x of [12100,20720]){block('Ship outer wall upper',x,4096,80,1756);block('Ship outer wall lower',x,6272,80,1628);}
+ block('Ship keel',12180,7808,8540,92);
+ const bow=[[12680,7808,13832,7040],[14192,7040,13040,6272],[12680,6272,13736,5568],[14096,5568,13040,4864],[12680,4864,13832,4096]];
+ bow.forEach((r,i)=>ramp('Bow intact stair '+i,r));
+ for(const [x,y,w] of [[13832,7040,360],[13736,5568,360],[12680,4864,360],[13832,4096,360],[17542,7040,360]])floor('Dock review stair transfer',x,x+w,y);
+ ramp('Lower return stair',[16390,7808,17542,7040]);ramp('Upper inspection stair',[18592,4864,17440,4096]);
+ const cargo=[[15824,6272,16880,5568],[17240,5568,16184,4864]];
+ if(intact)cargo.forEach((r,i)=>ramp('Cargo intact stair '+i,r));
+ else{
+  // The blast collapses only the lower fragment into the wall-supported debris.
+  // Its high end remains on the old stair line, above the whole 325-high arena.
+  ramp('Rubble approach',[14680,6272,15040,6020],colors.rubble);
+  ramp('Rubble fallen plate',[15040,6020,15160,6120],colors.rubble);
+  ramp('Fallen lower stair on rubble',[15160,6120,15740,5880]);
+  for(let x=14680;x<15740;x+=40){const y=x<15040?6272-(x-14680)*252/360:x<15160?6020+(x-15040)*100/120:6120-(x-15160)*240/580;d.art.push({id:nextId(),kind:'roomBay',...grey,x,y:y+40,w:40,h:Math.max(0,6272-y-40),fill:colors.rubble,layer:7});}
+  ramp('Original lower stair upper end',[16380,5901.3333333333,16880,5568]);
+  ramp('Original upper stair low end',[16880,5328,17240,5568]);
+  ramp('Original upper stair high end',[16184,5180,16480,5104]);
+  ramp('Hanging 2F plate',[15160,4864,16184,5180],colors.slab);
+  // An overturned armor hatch stays hinged to the original deck lip.
+  ramp('Overturned armor hatch',[15640,4620,15160,4096],colors.slab);
+  if(repaired){
+   for(const segment of DOCK_REPAIR_SEGMENTS){
+    const [x,y,w,h]=segment.rect;
+    const row=floor('Repair '+segment.id,x,x+w,y,false,colors.repair);
+    row.dockRepairId=segment.id;d.art.find(o=>o.id===row.id).dockRepairId=segment.id;
+   }
+   // Review-only rear supports: visibly join surviving structure, with no new collision.
+   const brace=(id,x1,y1,x2,y2)=>d.art.push({id:nextId(),kind:'stairs',...grey,dockSupportId:id,x1,y1,x2,y2,fill:'#516d60',layer:7});
+   for(const [id,x,y,w,h] of [['dock-long',15740,5880,24,48],['dock-long',16356,5880,24,48],['dock-r3',16168,5168,16,32],['dock-r4',15544,4788,16,230],['dock-r5',15640,4668,16,72]])d.art.push({id:nextId(),kind:'roomBay',...grey,dockSupportId:id,x,y,w,h,fill:'#516d60',layer:7});
+   brace('dock-r1',16840,5256,16920,5354.6666666667);
+   brace('dock-r2',16620,5152,16680,5256);
+
+  }
+ }
+ // Main engine is a solid 620-high block over a real 480-high passage.
+ block('Engine housing upper',18400,6708,1700,620,colors.floor);
+ block('Engine left upper seal',17700,6272,80,348);block('Engine left middle seal',17700,7040,80,348);block('Engine left bottom seal',17700,7808,80,92);
+ floor('H2 west landing',17780,17902,7040);ramp('H2 engine-top access',[17902,7040,18400,6708]);
+ floor('Dock west rim',11264,12100,6272,true);floor('Dock east rim',20800,22016,6272,true);
  crate(11440,6272,224,1,{loose:true});crate(21120,6272,224,2,{loose:true});
 }
