@@ -1,0 +1,125 @@
+[
+  {
+    "id": "a0",
+    "spec": {
+      "id": "a0",
+      "label": "A0 蓄力",
+      "upperAngle": 0,
+      "upperShift": [
+        -3,
+        4
+      ],
+      "legsShift": [
+        0,
+        4
+      ],
+      "hint": "降低4px · 上身后移3px · 不转动"
+    },
+    "barrelShift": [
+      -3,
+      4
+    ],
+    "barrelDirectionDegrees": 0,
+    "bounds": {
+      "x": 49,
+      "y": 52,
+      "width": 70,
+      "height": 67
+    },
+    "sockets": {
+      "thruster-main": {
+        "x": 54.29881731324359,
+        "y": 73.22291350702368
+      },
+      "muzzle": {
+        "x": 109.04453177919262,
+        "y": 72.39316800950797
+      }
+    },
+    "thrusterDirectionDegrees": 128.63353933657,
+    "hoverClearanceSourcePixels": 9,
+    "contacts": []
+  },
+  {
+    "id": "dash",
+    "spec": {
+      "id": "dash",
+      "label": "B 悬浮冲刺",
+      "upperAngle": 6,
+      "upperShift": [
+        0,
+        0
+      ],
+      "legsShift": [
+        -3,
+        -1
+      ],
+      "hint": "上半身前倾6° · 双腿后移3px、上收1px"
+    },
+    "barrelShift": [
+      1,
+      3
+    ],
+    "barrelDirectionDegrees": 0,
+    "bounds": {
+      "x": 54,
+      "y": 48,
+      "width": 69,
+      "height": 66
+    },
+    "sockets": {
+      "thruster-main": {
+        "x": 58.868752551313676,
+        "y": 66.82093762448
+      },
+      "muzzle": {
+        "x": 113.04453177919262,
+        "y": 71.39316800950797
+      }
+    },
+    "thrusterDirectionDegrees": 134.63353933657,
+    "hoverClearanceSourcePixels": 14,
+    "contacts": []
+  },
+  {
+    "id": "brake",
+    "spec": {
+      "id": "brake",
+      "label": "D 急停",
+      "upperAngle": -6,
+      "upperShift": [
+        0,
+        0
+      ],
+      "legsShift": [
+        3,
+        0
+      ],
+      "hint": "上半身后仰6° · 双腿前移3px"
+    },
+    "barrelShift": [
+      -2,
+      -3
+    ],
+    "barrelDirectionDegrees": 0,
+    "bounds": {
+      "x": 50,
+      "y": 47,
+      "width": 70,
+      "height": 68
+    },
+    "sockets": {
+      "thruster-main": {
+        "x": 55.988557192480954,
+        "y": 71.7758340322251
+      },
+      "muzzle": {
+        "x": 110.04453177919262,
+        "y": 65.39316800950797
+      }
+    },
+    "thrusterDirectionDegrees": 122.63353933657001,
+    "hoverClearanceSourcePixels": 13,
+    "contacts": []
+  }
+]

@@ -1,0 +1,118 @@
+{
+  "date": "2026-10-03",
+  "status": "implemented-awaiting-review",
+  "scope": "animation",
+  "authorizedForCoreIntegration": false,
+  "sourceSummary": "Modified: actual current mech B dash frames expanded by exact2x bitmap blocks, with discrete lifetime alpha. Blue B source is approved; purple/green production follows the approved blue method. New afterimage animation is awaiting visual review. No new art, pose change or runtime implementation.",
+  "entries": [
+    "afterimage-blue.json",
+    "afterimage-purple.json",
+    "afterimage-green.json"
+  ],
+  "bodyPose": "Current mech B / dash",
+  "sourceFrameSize": {
+    "width": 192,
+    "height": 192
+  },
+  "sharedNativeFrameSize": {
+    "width": 384,
+    "height": 384
+  },
+  "sharedPivot": {
+    "x": 192,
+    "y": 256
+  },
+  "nominalLifetimeMs": 300,
+  "frameDurationsMs": [
+    100,
+    40,
+    40,
+    40,
+    40,
+    40
+  ],
+  "alphaLevelsByColor": {
+    "blue": [
+      128,
+      96,
+      64,
+      48,
+      32,
+      0
+    ],
+    "purple": [
+      128,
+      96,
+      64,
+      48,
+      32,
+      0
+    ],
+    "green": [
+      144,
+      112,
+      80,
+      56,
+      32,
+      0
+    ]
+  },
+  "loop": false,
+  "formalCamera": {
+    "width": 1920,
+    "height": 1080,
+    "zoom": 0.48
+  },
+  "fixedScale": {
+    "numerator": 25,
+    "denominator": 12
+  },
+  "spacingSuggestion": {
+    "units": "native canvas pixels at camera0.48",
+    "direction": "Behind actual dash direction. Follow the foreground actor facing/flipX with the same existing rigid bitmap transform; never edit the pose.",
+    "nearToFarOffsets": [
+      40,
+      100,
+      190,
+      320
+    ],
+    "successiveGaps": [
+      40,
+      60,
+      90,
+      130
+    ],
+    "ageMsAt2600WorldPerSecond": [
+      32.05,
+      80.13,
+      152.24,
+      256.41
+    ],
+    "opacityPolicy": "Each ghost uses this atlas at opacity1. Older far ghosts are already dimmer by baked age alpha; avoid an additional old 0.1..0.4 multiplier.",
+    "runtimePositions": "Advice only. Core must derive emitted pose positions and age from actual motion, not teleport sprites or change the foreground actor."
+  },
+  "contrastDiagnostic": {
+    "file": "afterimage-contrast-check.png",
+    "columnOrder": [
+      "blue candidate",
+      "purple candidate",
+      "green candidate",
+      "existing purple reference at0.4"
+    ],
+    "rows": [
+      "dark actual monitor background",
+      "bright actual lit floor background"
+    ],
+    "nativePanelSize": {
+      "width": 192,
+      "height": 192
+    },
+    "notGameplayScreenshot": true,
+    "usesOriginalActualScenePixels": true
+  },
+  "integrationPending": [
+    "Parent formal-camera runtime preview",
+    "Runtime ghost sampling/dense-near sparse-far placement",
+    "User visual acceptance"
+  ]
+}

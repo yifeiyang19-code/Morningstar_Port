@@ -1,0 +1,1755 @@
+{
+  "date": "2026-10-03",
+  "status": "implemented-awaiting-review",
+  "authorization": "Direction approved; revised animations pending visual review",
+  "sheets": [
+    {
+      "id": "thruster-dash-blue",
+      "file": "thruster-dash-blue.png",
+      "frameWidth": 384,
+      "frameHeight": 384,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "pivot": {
+        "x": 348,
+        "y": 60
+      },
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "stretch": "none",
+      "palette": "palettes/blue-energy.png",
+      "frameData": [
+        {
+          "frame": 0,
+          "bounds": {
+            "x": 116,
+            "y": 52,
+            "width": 242,
+            "height": 245
+          },
+          "sockets": {
+            "outlet": {
+              "x": 348,
+              "y": 60
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 1,
+          "bounds": {
+            "x": 112,
+            "y": 52,
+            "width": 244,
+            "height": 238
+          },
+          "sockets": {
+            "outlet": {
+              "x": 348,
+              "y": 60
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 2,
+          "bounds": {
+            "x": 118,
+            "y": 49,
+            "width": 239,
+            "height": 243
+          },
+          "sockets": {
+            "outlet": {
+              "x": 348,
+              "y": 60
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 3,
+          "bounds": {
+            "x": 117,
+            "y": 52,
+            "width": 243,
+            "height": 240
+          },
+          "sockets": {
+            "outlet": {
+              "x": 348,
+              "y": 60
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 4,
+          "bounds": {
+            "x": 117,
+            "y": 51,
+            "width": 242,
+            "height": 242
+          },
+          "sockets": {
+            "outlet": {
+              "x": 348,
+              "y": 60
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 5,
+          "bounds": {
+            "x": 117,
+            "y": 51,
+            "width": 242,
+            "height": 242
+          },
+          "sockets": {
+            "outlet": {
+              "x": 348,
+              "y": 60
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 6,
+          "bounds": {
+            "x": 118,
+            "y": 52,
+            "width": 239,
+            "height": 240
+          },
+          "sockets": {
+            "outlet": {
+              "x": 348,
+              "y": 60
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 7,
+          "bounds": {
+            "x": 113,
+            "y": 51,
+            "width": 246,
+            "height": 242
+          },
+          "sockets": {
+            "outlet": {
+              "x": 348,
+              "y": 60
+            }
+          },
+          "contacts": []
+        }
+      ],
+      "durationsMs": [
+        45,
+        45,
+        45,
+        45,
+        45,
+        45,
+        45,
+        45
+      ],
+      "loop": true,
+      "holdLast": false,
+      "status": "implemented-awaiting-review",
+      "authorizedForCoreIntegration": false,
+      "directionApprovalOnly": true,
+      "source": {
+        "file": "source/speed/thruster-dash-source.png",
+        "sha256": "2a61e1d600b88fa7840237bfa2aba37e9b529ea556dcb28b4fe4fec91c40e5e2",
+        "classification": "new",
+        "tool": "builtin-imagegen-reference-edit",
+        "reference": "draft/propulsion/thruster-dash.png",
+        "process": "Shared uniform offline scale; source-socket anchor; limited palette/discrete alpha;8x Scale2x rotation for pre-rendered back nozzle angle, never runtime axis stretch"
+      },
+      "renderedDirectionDeg": 134.63353933657,
+      "runtimeEmitters": 0,
+      "attachment": "mech thruster-main dash socket; coordinates supplied separately by mech, never use shoulder origin",
+      "uniformFactor": 0.8436724565756824
+    },
+    {
+      "id": "thruster-dash-purple",
+      "file": "thruster-dash-purple.png",
+      "frameWidth": 384,
+      "frameHeight": 384,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "pivot": {
+        "x": 348,
+        "y": 60
+      },
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "stretch": "none",
+      "palette": "palettes/speed-purple.png",
+      "frameData": [
+        {
+          "frame": 0,
+          "bounds": {
+            "x": 19,
+            "y": 17,
+            "width": 339,
+            "height": 58
+          },
+          "sockets": {
+            "outlet": {
+              "x": 348,
+              "y": 60
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 1,
+          "bounds": {
+            "x": 21,
+            "y": 15,
+            "width": 334,
+            "height": 59
+          },
+          "sockets": {
+            "outlet": {
+              "x": 348,
+              "y": 60
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 2,
+          "bounds": {
+            "x": 26,
+            "y": 12,
+            "width": 332,
+            "height": 61
+          },
+          "sockets": {
+            "outlet": {
+              "x": 348,
+              "y": 60
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 3,
+          "bounds": {
+            "x": 23,
+            "y": 16,
+            "width": 335,
+            "height": 61
+          },
+          "sockets": {
+            "outlet": {
+              "x": 348,
+              "y": 60
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 4,
+          "bounds": {
+            "x": 26,
+            "y": 15,
+            "width": 333,
+            "height": 59
+          },
+          "sockets": {
+            "outlet": {
+              "x": 348,
+              "y": 60
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 5,
+          "bounds": {
+            "x": 24,
+            "y": 15,
+            "width": 334,
+            "height": 59
+          },
+          "sockets": {
+            "outlet": {
+              "x": 348,
+              "y": 60
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 6,
+          "bounds": {
+            "x": 25,
+            "y": 15,
+            "width": 332,
+            "height": 61
+          },
+          "sockets": {
+            "outlet": {
+              "x": 348,
+              "y": 60
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 7,
+          "bounds": {
+            "x": 25,
+            "y": 15,
+            "width": 333,
+            "height": 60
+          },
+          "sockets": {
+            "outlet": {
+              "x": 348,
+              "y": 60
+            }
+          },
+          "contacts": []
+        }
+      ],
+      "durationsMs": [
+        45,
+        45,
+        45,
+        45,
+        45,
+        45,
+        45,
+        45
+      ],
+      "loop": true,
+      "holdLast": false,
+      "status": "implemented-awaiting-review",
+      "authorizedForCoreIntegration": false,
+      "directionApprovalOnly": true,
+      "source": {
+        "file": "source/speed/thruster-dash-source.png",
+        "sha256": "2a61e1d600b88fa7840237bfa2aba37e9b529ea556dcb28b4fe4fec91c40e5e2",
+        "classification": "modified",
+        "tool": "builtin-imagegen-reference-edit",
+        "reference": "draft/propulsion/thruster-dash.png",
+        "process": "Shared uniform offline scale; source-socket anchor; limited palette/discrete alpha;8x Scale2x rotation for pre-rendered back nozzle angle, never runtime axis stretch"
+      },
+      "renderedDirectionDeg": 186.0,
+      "runtimeEmitters": 0,
+      "attachment": "mech thruster-main dash socket; coordinates supplied separately by mech, never use shoulder origin",
+      "uniformFactor": 0.8436724565756824
+    },
+    {
+      "id": "thruster-dash-green",
+      "file": "thruster-dash-green.png",
+      "frameWidth": 384,
+      "frameHeight": 384,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "pivot": {
+        "x": 348,
+        "y": 60
+      },
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "stretch": "none",
+      "palette": "palettes/speed-green.png",
+      "frameData": [
+        {
+          "frame": 0,
+          "bounds": {
+            "x": 116,
+            "y": 52,
+            "width": 242,
+            "height": 245
+          },
+          "sockets": {
+            "outlet": {
+              "x": 348,
+              "y": 60
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 1,
+          "bounds": {
+            "x": 112,
+            "y": 52,
+            "width": 244,
+            "height": 238
+          },
+          "sockets": {
+            "outlet": {
+              "x": 348,
+              "y": 60
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 2,
+          "bounds": {
+            "x": 117,
+            "y": 49,
+            "width": 240,
+            "height": 243
+          },
+          "sockets": {
+            "outlet": {
+              "x": 348,
+              "y": 60
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 3,
+          "bounds": {
+            "x": 117,
+            "y": 52,
+            "width": 243,
+            "height": 240
+          },
+          "sockets": {
+            "outlet": {
+              "x": 348,
+              "y": 60
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 4,
+          "bounds": {
+            "x": 117,
+            "y": 51,
+            "width": 242,
+            "height": 242
+          },
+          "sockets": {
+            "outlet": {
+              "x": 348,
+              "y": 60
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 5,
+          "bounds": {
+            "x": 116,
+            "y": 51,
+            "width": 243,
+            "height": 242
+          },
+          "sockets": {
+            "outlet": {
+              "x": 348,
+              "y": 60
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 6,
+          "bounds": {
+            "x": 118,
+            "y": 52,
+            "width": 239,
+            "height": 240
+          },
+          "sockets": {
+            "outlet": {
+              "x": 348,
+              "y": 60
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 7,
+          "bounds": {
+            "x": 113,
+            "y": 51,
+            "width": 246,
+            "height": 242
+          },
+          "sockets": {
+            "outlet": {
+              "x": 348,
+              "y": 60
+            }
+          },
+          "contacts": []
+        }
+      ],
+      "durationsMs": [
+        45,
+        45,
+        45,
+        45,
+        45,
+        45,
+        45,
+        45
+      ],
+      "loop": true,
+      "holdLast": false,
+      "status": "implemented-awaiting-review",
+      "authorizedForCoreIntegration": false,
+      "directionApprovalOnly": true,
+      "source": {
+        "file": "source/speed/thruster-dash-source.png",
+        "sha256": "2a61e1d600b88fa7840237bfa2aba37e9b529ea556dcb28b4fe4fec91c40e5e2",
+        "classification": "modified",
+        "tool": "builtin-imagegen-reference-edit",
+        "reference": "draft/propulsion/thruster-dash.png",
+        "process": "Shared uniform offline scale; source-socket anchor; limited palette/discrete alpha;8x Scale2x rotation for pre-rendered back nozzle angle, never runtime axis stretch"
+      },
+      "renderedDirectionDeg": 134.66,
+      "runtimeEmitters": 0,
+      "attachment": "mech thruster-main dash socket; coordinates supplied separately by mech, never use shoulder origin",
+      "uniformFactor": 0.8436724565756824
+    },
+    {
+      "id": "thruster-brake-blue",
+      "file": "thruster-brake-blue.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "pivot": {
+        "x": 12,
+        "y": 24
+      },
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "stretch": "none",
+      "palette": "palettes/blue-energy.png",
+      "frameData": [
+        {
+          "frame": 0,
+          "bounds": {
+            "x": 5,
+            "y": 18,
+            "width": 47,
+            "height": 50
+          },
+          "sockets": {
+            "outlet": {
+              "x": 12,
+              "y": 24
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 1,
+          "bounds": {
+            "x": 7,
+            "y": 19,
+            "width": 46,
+            "height": 50
+          },
+          "sockets": {
+            "outlet": {
+              "x": 12,
+              "y": 24
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 2,
+          "bounds": {
+            "x": 6,
+            "y": 19,
+            "width": 44,
+            "height": 47
+          },
+          "sockets": {
+            "outlet": {
+              "x": 12,
+              "y": 24
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 3,
+          "bounds": {
+            "x": 7,
+            "y": 19,
+            "width": 40,
+            "height": 43
+          },
+          "sockets": {
+            "outlet": {
+              "x": 12,
+              "y": 24
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 4,
+          "bounds": {
+            "x": 6,
+            "y": 19,
+            "width": 37,
+            "height": 39
+          },
+          "sockets": {
+            "outlet": {
+              "x": 12,
+              "y": 24
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 5,
+          "bounds": {
+            "x": 5,
+            "y": 19,
+            "width": 40,
+            "height": 40
+          },
+          "sockets": {
+            "outlet": {
+              "x": 12,
+              "y": 24
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 6,
+          "bounds": {
+            "x": 5,
+            "y": 18,
+            "width": 39,
+            "height": 38
+          },
+          "sockets": {
+            "outlet": {
+              "x": 12,
+              "y": 24
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 7,
+          "bounds": {
+            "x": 6,
+            "y": 19,
+            "width": 35,
+            "height": 37
+          },
+          "sockets": {
+            "outlet": {
+              "x": 12,
+              "y": 24
+            }
+          },
+          "contacts": []
+        }
+      ],
+      "durationsMs": [
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25
+      ],
+      "loop": false,
+      "holdLast": false,
+      "status": "implemented-awaiting-review",
+      "authorizedForCoreIntegration": false,
+      "directionApprovalOnly": true,
+      "source": {
+        "file": "source/speed/thruster-brake-source.png",
+        "sha256": "5df3e7784fc3011c843ee1c286c45399680ea8642ad307b36fc98a457e25d259",
+        "classification": "new",
+        "tool": "builtin-imagegen-reference-edit",
+        "reference": "draft/propulsion/thruster-brake.png",
+        "process": "Shared uniform offline scale; source-socket anchor; limited palette/discrete alpha;8x Scale2x rotation for pre-rendered back nozzle angle, never runtime axis stretch",
+        "rotation": "8x Scale2x RotSprite around fixed original FX origin; per-phase exhaust fan centroid aligned to user-authorized45deg foot outlet"
+      },
+      "renderedDirectionDeg": 45.0,
+      "runtimeEmitters": 0,
+      "maxLengthCanvasPx": 56.14712815451918,
+      "attachment": "D brake-jet-front foot/ankle designated emission point; mech PNG and rear data unchanged",
+      "finalSocketPending": false,
+      "uniformFactor": 0.17641184493590173,
+      "mechSocket": {
+        "file": "source/speed/mech-brake-sockets.json",
+        "sha256": "19b12351ac7370baf7ebbc3b1acc1a8cac1996d9bcc50f857734b7896826989e",
+        "pose": "brake",
+        "socket": "brake-jet-front",
+        "position": {
+          "x": 96.0,
+          "y": 112.5
+        },
+        "directionDeg": 45.0,
+        "classification": "designated-emission-point",
+        "existingNozzleShape": false,
+        "coordinateOrigin": "192x192 original mech frame top-left, pivot96,128, mech25/6"
+      },
+      "directionChecks": [
+        {
+          "frame": 0,
+          "sourceAngleDegrees": 22.56603147956593,
+          "bakedMeasuredAngleDegrees": 44.719920147308336,
+          "maxVisibleRadiusPx": 56.14712815451918,
+          "mechVisibleWidthCanvasPx": 140
+        },
+        {
+          "frame": 1,
+          "sourceAngleDegrees": 20.00197660819652,
+          "bakedMeasuredAngleDegrees": 44.78126118311104,
+          "maxVisibleRadiusPx": 55.93299562869845,
+          "mechVisibleWidthCanvasPx": 140
+        },
+        {
+          "frame": 2,
+          "sourceAngleDegrees": 22.813100974240378,
+          "bakedMeasuredAngleDegrees": 45.05014677719911,
+          "maxVisibleRadiusPx": 51.50242712727236,
+          "mechVisibleWidthCanvasPx": 140
+        },
+        {
+          "frame": 3,
+          "sourceAngleDegrees": 23.43438539888284,
+          "bakedMeasuredAngleDegrees": 44.95193854515386,
+          "maxVisibleRadiusPx": 50.284192347098504,
+          "mechVisibleWidthCanvasPx": 140
+        },
+        {
+          "frame": 4,
+          "sourceAngleDegrees": 23.199576111836954,
+          "bakedMeasuredAngleDegrees": 44.960709233788556,
+          "maxVisibleRadiusPx": 43.982951242498494,
+          "mechVisibleWidthCanvasPx": 140
+        },
+        {
+          "frame": 5,
+          "sourceAngleDegrees": 28.168010694714752,
+          "bakedMeasuredAngleDegrees": 45.0350784172754,
+          "maxVisibleRadiusPx": 44.749301670528894,
+          "mechVisibleWidthCanvasPx": 140
+        },
+        {
+          "frame": 6,
+          "sourceAngleDegrees": 27.681733606488663,
+          "bakedMeasuredAngleDegrees": 45.01801322651458,
+          "maxVisibleRadiusPx": 40.527768258318886,
+          "mechVisibleWidthCanvasPx": 140
+        },
+        {
+          "frame": 7,
+          "sourceAngleDegrees": 24.142987487378804,
+          "bakedMeasuredAngleDegrees": 45.4616348480814,
+          "maxVisibleRadiusPx": 38.71046370169182,
+          "mechVisibleWidthCanvasPx": 140
+        }
+      ]
+    },
+    {
+      "id": "thruster-brake-purple",
+      "file": "thruster-brake-purple.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "pivot": {
+        "x": 12,
+        "y": 24
+      },
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "stretch": "none",
+      "palette": "palettes/speed-purple.png",
+      "frameData": [
+        {
+          "frame": 0,
+          "bounds": {
+            "x": 5,
+            "y": 18,
+            "width": 47,
+            "height": 50
+          },
+          "sockets": {
+            "outlet": {
+              "x": 12,
+              "y": 24
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 1,
+          "bounds": {
+            "x": 7,
+            "y": 19,
+            "width": 46,
+            "height": 50
+          },
+          "sockets": {
+            "outlet": {
+              "x": 12,
+              "y": 24
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 2,
+          "bounds": {
+            "x": 6,
+            "y": 19,
+            "width": 44,
+            "height": 47
+          },
+          "sockets": {
+            "outlet": {
+              "x": 12,
+              "y": 24
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 3,
+          "bounds": {
+            "x": 7,
+            "y": 19,
+            "width": 40,
+            "height": 43
+          },
+          "sockets": {
+            "outlet": {
+              "x": 12,
+              "y": 24
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 4,
+          "bounds": {
+            "x": 6,
+            "y": 19,
+            "width": 37,
+            "height": 39
+          },
+          "sockets": {
+            "outlet": {
+              "x": 12,
+              "y": 24
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 5,
+          "bounds": {
+            "x": 5,
+            "y": 19,
+            "width": 40,
+            "height": 40
+          },
+          "sockets": {
+            "outlet": {
+              "x": 12,
+              "y": 24
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 6,
+          "bounds": {
+            "x": 5,
+            "y": 18,
+            "width": 39,
+            "height": 38
+          },
+          "sockets": {
+            "outlet": {
+              "x": 12,
+              "y": 24
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 7,
+          "bounds": {
+            "x": 6,
+            "y": 19,
+            "width": 35,
+            "height": 37
+          },
+          "sockets": {
+            "outlet": {
+              "x": 12,
+              "y": 24
+            }
+          },
+          "contacts": []
+        }
+      ],
+      "durationsMs": [
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25
+      ],
+      "loop": false,
+      "holdLast": false,
+      "status": "implemented-awaiting-review",
+      "authorizedForCoreIntegration": false,
+      "directionApprovalOnly": true,
+      "source": {
+        "file": "source/speed/thruster-brake-source.png",
+        "sha256": "5df3e7784fc3011c843ee1c286c45399680ea8642ad307b36fc98a457e25d259",
+        "classification": "modified",
+        "tool": "builtin-imagegen-reference-edit",
+        "reference": "draft/propulsion/thruster-brake.png",
+        "process": "Shared uniform offline scale; source-socket anchor; limited palette/discrete alpha;8x Scale2x rotation for pre-rendered back nozzle angle, never runtime axis stretch",
+        "rotation": "8x Scale2x RotSprite around fixed original FX origin; per-phase exhaust fan centroid aligned to user-authorized45deg foot outlet"
+      },
+      "renderedDirectionDeg": 45.0,
+      "runtimeEmitters": 0,
+      "maxLengthCanvasPx": 56.14712815451918,
+      "attachment": "D brake-jet-front foot/ankle designated emission point; mech PNG and rear data unchanged",
+      "finalSocketPending": false,
+      "uniformFactor": 0.17641184493590173,
+      "mechSocket": {
+        "file": "source/speed/mech-brake-sockets.json",
+        "sha256": "19b12351ac7370baf7ebbc3b1acc1a8cac1996d9bcc50f857734b7896826989e",
+        "pose": "brake",
+        "socket": "brake-jet-front",
+        "position": {
+          "x": 103.0,
+          "y": 111.5
+        },
+        "directionDeg": 45.0,
+        "classification": "designated-emission-point",
+        "existingNozzleShape": false,
+        "coordinateOrigin": "192x192 original mech frame top-left, pivot96,128, mech25/6"
+      },
+      "directionChecks": [
+        {
+          "frame": 0,
+          "sourceAngleDegrees": 22.56603147956593,
+          "bakedMeasuredAngleDegrees": 44.72189181916467,
+          "maxVisibleRadiusPx": 56.14712815451918,
+          "mechVisibleWidthCanvasPx": 152
+        },
+        {
+          "frame": 1,
+          "sourceAngleDegrees": 20.00197660819652,
+          "bakedMeasuredAngleDegrees": 44.756859433580864,
+          "maxVisibleRadiusPx": 55.93299562869845,
+          "mechVisibleWidthCanvasPx": 152
+        },
+        {
+          "frame": 2,
+          "sourceAngleDegrees": 22.813100974240378,
+          "bakedMeasuredAngleDegrees": 45.0696062175425,
+          "maxVisibleRadiusPx": 51.50242712727236,
+          "mechVisibleWidthCanvasPx": 152
+        },
+        {
+          "frame": 3,
+          "sourceAngleDegrees": 23.43438539888284,
+          "bakedMeasuredAngleDegrees": 44.95193854515386,
+          "maxVisibleRadiusPx": 50.284192347098504,
+          "mechVisibleWidthCanvasPx": 152
+        },
+        {
+          "frame": 4,
+          "sourceAngleDegrees": 23.199576111836954,
+          "bakedMeasuredAngleDegrees": 44.917228575436305,
+          "maxVisibleRadiusPx": 43.982951242498494,
+          "mechVisibleWidthCanvasPx": 152
+        },
+        {
+          "frame": 5,
+          "sourceAngleDegrees": 28.168010694714752,
+          "bakedMeasuredAngleDegrees": 44.97377685904244,
+          "maxVisibleRadiusPx": 44.749301670528894,
+          "mechVisibleWidthCanvasPx": 152
+        },
+        {
+          "frame": 6,
+          "sourceAngleDegrees": 27.681733606488663,
+          "bakedMeasuredAngleDegrees": 44.9957591818765,
+          "maxVisibleRadiusPx": 40.527768258318886,
+          "mechVisibleWidthCanvasPx": 152
+        },
+        {
+          "frame": 7,
+          "sourceAngleDegrees": 24.142987487378804,
+          "bakedMeasuredAngleDegrees": 45.4616348480814,
+          "maxVisibleRadiusPx": 38.71046370169182,
+          "mechVisibleWidthCanvasPx": 152
+        }
+      ]
+    },
+    {
+      "id": "thruster-brake-green",
+      "file": "thruster-brake-green.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "pivot": {
+        "x": 12,
+        "y": 24
+      },
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "stretch": "none",
+      "palette": "palettes/speed-green.png",
+      "frameData": [
+        {
+          "frame": 0,
+          "bounds": {
+            "x": 5,
+            "y": 18,
+            "width": 47,
+            "height": 50
+          },
+          "sockets": {
+            "outlet": {
+              "x": 12,
+              "y": 24
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 1,
+          "bounds": {
+            "x": 7,
+            "y": 19,
+            "width": 46,
+            "height": 50
+          },
+          "sockets": {
+            "outlet": {
+              "x": 12,
+              "y": 24
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 2,
+          "bounds": {
+            "x": 6,
+            "y": 19,
+            "width": 44,
+            "height": 47
+          },
+          "sockets": {
+            "outlet": {
+              "x": 12,
+              "y": 24
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 3,
+          "bounds": {
+            "x": 7,
+            "y": 19,
+            "width": 40,
+            "height": 43
+          },
+          "sockets": {
+            "outlet": {
+              "x": 12,
+              "y": 24
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 4,
+          "bounds": {
+            "x": 6,
+            "y": 19,
+            "width": 37,
+            "height": 39
+          },
+          "sockets": {
+            "outlet": {
+              "x": 12,
+              "y": 24
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 5,
+          "bounds": {
+            "x": 5,
+            "y": 19,
+            "width": 40,
+            "height": 40
+          },
+          "sockets": {
+            "outlet": {
+              "x": 12,
+              "y": 24
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 6,
+          "bounds": {
+            "x": 5,
+            "y": 18,
+            "width": 39,
+            "height": 38
+          },
+          "sockets": {
+            "outlet": {
+              "x": 12,
+              "y": 24
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 7,
+          "bounds": {
+            "x": 6,
+            "y": 19,
+            "width": 35,
+            "height": 37
+          },
+          "sockets": {
+            "outlet": {
+              "x": 12,
+              "y": 24
+            }
+          },
+          "contacts": []
+        }
+      ],
+      "durationsMs": [
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25
+      ],
+      "loop": false,
+      "holdLast": false,
+      "status": "implemented-awaiting-review",
+      "authorizedForCoreIntegration": false,
+      "directionApprovalOnly": true,
+      "source": {
+        "file": "source/speed/thruster-brake-source.png",
+        "sha256": "5df3e7784fc3011c843ee1c286c45399680ea8642ad307b36fc98a457e25d259",
+        "classification": "modified",
+        "tool": "builtin-imagegen-reference-edit",
+        "reference": "draft/propulsion/thruster-brake.png",
+        "process": "Shared uniform offline scale; source-socket anchor; limited palette/discrete alpha;8x Scale2x rotation for pre-rendered back nozzle angle, never runtime axis stretch",
+        "rotation": "8x Scale2x RotSprite around fixed original FX origin; per-phase exhaust fan centroid aligned to user-authorized45deg foot outlet"
+      },
+      "renderedDirectionDeg": 45.0,
+      "runtimeEmitters": 0,
+      "maxLengthCanvasPx": 56.14712815451918,
+      "attachment": "D brake-jet-front foot/ankle designated emission point; mech PNG and rear data unchanged",
+      "finalSocketPending": false,
+      "uniformFactor": 0.17641184493590173,
+      "mechSocket": {
+        "file": "source/speed/mech-brake-sockets.json",
+        "sha256": "19b12351ac7370baf7ebbc3b1acc1a8cac1996d9bcc50f857734b7896826989e",
+        "pose": "brake",
+        "socket": "brake-jet-front",
+        "position": {
+          "x": 105.0,
+          "y": 113.5
+        },
+        "directionDeg": 45.0,
+        "classification": "designated-emission-point",
+        "existingNozzleShape": false,
+        "coordinateOrigin": "192x192 original mech frame top-left, pivot96,128, mech25/6"
+      },
+      "directionChecks": [
+        {
+          "frame": 0,
+          "sourceAngleDegrees": 22.56603147956593,
+          "bakedMeasuredAngleDegrees": 44.72189181916467,
+          "maxVisibleRadiusPx": 56.14712815451918,
+          "mechVisibleWidthCanvasPx": 154
+        },
+        {
+          "frame": 1,
+          "sourceAngleDegrees": 20.00197660819652,
+          "bakedMeasuredAngleDegrees": 44.756859433580864,
+          "maxVisibleRadiusPx": 55.93299562869845,
+          "mechVisibleWidthCanvasPx": 154
+        },
+        {
+          "frame": 2,
+          "sourceAngleDegrees": 22.813100974240378,
+          "bakedMeasuredAngleDegrees": 45.0696062175425,
+          "maxVisibleRadiusPx": 51.50242712727236,
+          "mechVisibleWidthCanvasPx": 154
+        },
+        {
+          "frame": 3,
+          "sourceAngleDegrees": 23.43438539888284,
+          "bakedMeasuredAngleDegrees": 44.95193854515386,
+          "maxVisibleRadiusPx": 50.284192347098504,
+          "mechVisibleWidthCanvasPx": 154
+        },
+        {
+          "frame": 4,
+          "sourceAngleDegrees": 23.199576111836954,
+          "bakedMeasuredAngleDegrees": 44.917228575436305,
+          "maxVisibleRadiusPx": 43.982951242498494,
+          "mechVisibleWidthCanvasPx": 154
+        },
+        {
+          "frame": 5,
+          "sourceAngleDegrees": 28.168010694714752,
+          "bakedMeasuredAngleDegrees": 44.97377685904244,
+          "maxVisibleRadiusPx": 44.749301670528894,
+          "mechVisibleWidthCanvasPx": 154
+        },
+        {
+          "frame": 6,
+          "sourceAngleDegrees": 27.681733606488663,
+          "bakedMeasuredAngleDegrees": 44.9957591818765,
+          "maxVisibleRadiusPx": 40.527768258318886,
+          "mechVisibleWidthCanvasPx": 154
+        },
+        {
+          "frame": 7,
+          "sourceAngleDegrees": 24.142987487378804,
+          "bakedMeasuredAngleDegrees": 45.4616348480814,
+          "maxVisibleRadiusPx": 38.71046370169182,
+          "mechVisibleWidthCanvasPx": 154
+        }
+      ]
+    },
+    {
+      "id": "startup-ring-blue",
+      "file": "startup-ring-blue.png",
+      "frameWidth": 192,
+      "frameHeight": 192,
+      "columns": 3,
+      "rows": 2,
+      "frameCount": 6,
+      "pivot": {
+        "x": 96,
+        "y": 96
+      },
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "stretch": "none",
+      "palette": "palettes/blue-energy.png",
+      "frameData": [
+        {
+          "frame": 0,
+          "bounds": {
+            "x": 36,
+            "y": 25,
+            "width": 120,
+            "height": 148
+          },
+          "sockets": {
+            "outlet": {
+              "x": 96,
+              "y": 96
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 1,
+          "bounds": {
+            "x": 16,
+            "y": 11,
+            "width": 160,
+            "height": 176
+          },
+          "sockets": {
+            "outlet": {
+              "x": 96,
+              "y": 96
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 2,
+          "bounds": {
+            "x": 24,
+            "y": 18,
+            "width": 145,
+            "height": 165
+          },
+          "sockets": {
+            "outlet": {
+              "x": 96,
+              "y": 96
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 3,
+          "bounds": {
+            "x": 27,
+            "y": 16,
+            "width": 144,
+            "height": 162
+          },
+          "sockets": {
+            "outlet": {
+              "x": 96,
+              "y": 96
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 4,
+          "bounds": {
+            "x": 25,
+            "y": 16,
+            "width": 140,
+            "height": 161
+          },
+          "sockets": {
+            "outlet": {
+              "x": 96,
+              "y": 96
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 5,
+          "bounds": {
+            "x": 29,
+            "y": 17,
+            "width": 130,
+            "height": 161
+          },
+          "sockets": {
+            "outlet": {
+              "x": 96,
+              "y": 96
+            }
+          },
+          "contacts": []
+        }
+      ],
+      "durationsMs": [
+        25,
+        25,
+        25,
+        25,
+        25,
+        25
+      ],
+      "loop": false,
+      "holdLast": false,
+      "status": "implemented-awaiting-review",
+      "authorizedForCoreIntegration": false,
+      "directionApprovalOnly": true,
+      "source": {
+        "file": "source/speed/startup-ring-source.png",
+        "sha256": "61934dded2b84e67a5cf167166abf209ff2a6dbc43a9c99112ad58feca4e745d",
+        "classification": "new",
+        "tool": "builtin-imagegen-reference-edit",
+        "reference": "draft/propulsion/startup-ring.png",
+        "process": "Shared uniform offline scale; source-socket anchor; limited palette/discrete alpha;8x Scale2x rotation for pre-rendered back nozzle angle, never runtime axis stretch"
+      },
+      "renderedDirectionDeg": null,
+      "runtimeEmitters": 0,
+      "attachment": "Stay at dash departure point, not moving with actor; normal transient150ms",
+      "uniformFactor": 0.39819004524886875
+    },
+    {
+      "id": "startup-ring-purple",
+      "file": "startup-ring-purple.png",
+      "frameWidth": 192,
+      "frameHeight": 192,
+      "columns": 3,
+      "rows": 2,
+      "frameCount": 6,
+      "pivot": {
+        "x": 96,
+        "y": 96
+      },
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "stretch": "none",
+      "palette": "palettes/speed-purple.png",
+      "frameData": [
+        {
+          "frame": 0,
+          "bounds": {
+            "x": 36,
+            "y": 25,
+            "width": 120,
+            "height": 148
+          },
+          "sockets": {
+            "outlet": {
+              "x": 96,
+              "y": 96
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 1,
+          "bounds": {
+            "x": 16,
+            "y": 11,
+            "width": 160,
+            "height": 176
+          },
+          "sockets": {
+            "outlet": {
+              "x": 96,
+              "y": 96
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 2,
+          "bounds": {
+            "x": 24,
+            "y": 18,
+            "width": 145,
+            "height": 165
+          },
+          "sockets": {
+            "outlet": {
+              "x": 96,
+              "y": 96
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 3,
+          "bounds": {
+            "x": 27,
+            "y": 16,
+            "width": 144,
+            "height": 162
+          },
+          "sockets": {
+            "outlet": {
+              "x": 96,
+              "y": 96
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 4,
+          "bounds": {
+            "x": 25,
+            "y": 16,
+            "width": 140,
+            "height": 161
+          },
+          "sockets": {
+            "outlet": {
+              "x": 96,
+              "y": 96
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 5,
+          "bounds": {
+            "x": 29,
+            "y": 17,
+            "width": 130,
+            "height": 161
+          },
+          "sockets": {
+            "outlet": {
+              "x": 96,
+              "y": 96
+            }
+          },
+          "contacts": []
+        }
+      ],
+      "durationsMs": [
+        25,
+        25,
+        25,
+        25,
+        25,
+        25
+      ],
+      "loop": false,
+      "holdLast": false,
+      "status": "implemented-awaiting-review",
+      "authorizedForCoreIntegration": false,
+      "directionApprovalOnly": true,
+      "source": {
+        "file": "source/speed/startup-ring-source.png",
+        "sha256": "61934dded2b84e67a5cf167166abf209ff2a6dbc43a9c99112ad58feca4e745d",
+        "classification": "modified",
+        "tool": "builtin-imagegen-reference-edit",
+        "reference": "draft/propulsion/startup-ring.png",
+        "process": "Shared uniform offline scale; source-socket anchor; limited palette/discrete alpha;8x Scale2x rotation for pre-rendered back nozzle angle, never runtime axis stretch"
+      },
+      "renderedDirectionDeg": null,
+      "runtimeEmitters": 0,
+      "attachment": "Stay at dash departure point, not moving with actor; normal transient150ms",
+      "uniformFactor": 0.39819004524886875
+    },
+    {
+      "id": "startup-ring-green",
+      "file": "startup-ring-green.png",
+      "frameWidth": 192,
+      "frameHeight": 192,
+      "columns": 3,
+      "rows": 2,
+      "frameCount": 6,
+      "pivot": {
+        "x": 96,
+        "y": 96
+      },
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "stretch": "none",
+      "palette": "palettes/speed-green.png",
+      "frameData": [
+        {
+          "frame": 0,
+          "bounds": {
+            "x": 36,
+            "y": 25,
+            "width": 120,
+            "height": 148
+          },
+          "sockets": {
+            "outlet": {
+              "x": 96,
+              "y": 96
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 1,
+          "bounds": {
+            "x": 16,
+            "y": 11,
+            "width": 160,
+            "height": 176
+          },
+          "sockets": {
+            "outlet": {
+              "x": 96,
+              "y": 96
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 2,
+          "bounds": {
+            "x": 24,
+            "y": 18,
+            "width": 145,
+            "height": 165
+          },
+          "sockets": {
+            "outlet": {
+              "x": 96,
+              "y": 96
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 3,
+          "bounds": {
+            "x": 27,
+            "y": 16,
+            "width": 144,
+            "height": 162
+          },
+          "sockets": {
+            "outlet": {
+              "x": 96,
+              "y": 96
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 4,
+          "bounds": {
+            "x": 25,
+            "y": 16,
+            "width": 140,
+            "height": 161
+          },
+          "sockets": {
+            "outlet": {
+              "x": 96,
+              "y": 96
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 5,
+          "bounds": {
+            "x": 29,
+            "y": 17,
+            "width": 130,
+            "height": 161
+          },
+          "sockets": {
+            "outlet": {
+              "x": 96,
+              "y": 96
+            }
+          },
+          "contacts": []
+        }
+      ],
+      "durationsMs": [
+        25,
+        25,
+        25,
+        25,
+        25,
+        25
+      ],
+      "loop": false,
+      "holdLast": false,
+      "status": "implemented-awaiting-review",
+      "authorizedForCoreIntegration": false,
+      "directionApprovalOnly": true,
+      "source": {
+        "file": "source/speed/startup-ring-source.png",
+        "sha256": "61934dded2b84e67a5cf167166abf209ff2a6dbc43a9c99112ad58feca4e745d",
+        "classification": "modified",
+        "tool": "builtin-imagegen-reference-edit",
+        "reference": "draft/propulsion/startup-ring.png",
+        "process": "Shared uniform offline scale; source-socket anchor; limited palette/discrete alpha;8x Scale2x rotation for pre-rendered back nozzle angle, never runtime axis stretch"
+      },
+      "renderedDirectionDeg": null,
+      "runtimeEmitters": 0,
+      "attachment": "Stay at dash departure point, not moving with actor; normal transient150ms",
+      "uniformFactor": 0.39819004524886875
+    }
+  ],
+  "new": 3,
+  "modified": 6,
+  "particleEmitters": 0,
+  "backNozzleAnglesFromMech": {
+    "blue": 134.63353933657,
+    "purple": 186.0,
+    "green": 134.66
+  },
+  "missing": [
+    "Real-game preview and dynamic visual acceptance"
+  ],
+  "brakeSocketData": "source/speed/mech-brake-sockets.json",
+  "brakeSourceHasNoHardwareNozzle": true,
+  "brakeNozzleAngleFromMech": 45.0
+}

@@ -1,0 +1,167 @@
+{
+  "date": "2026-10-03",
+  "id": "directional-speed-lines",
+  "status": "implemented-awaiting-review",
+  "reviewState": "pending",
+  "authorizedForCoreIntegration": false,
+  "socketsPending": true,
+  "classification": "modified",
+  "file": "draft/propulsion/directional-speed-lines.png",
+  "frameCount": 1,
+  "frameWidth": 384,
+  "frameHeight": 120,
+  "columns": 1,
+  "rows": 1,
+  "margin": 0,
+  "spacing": 0,
+  "pivot": {
+    "x": 360,
+    "y": 60
+  },
+  "bounds": {
+    "x": 36,
+    "y": 0,
+    "width": 324,
+    "height": 93
+  },
+  "scale": {
+    "numerator": 25,
+    "denominator": 12
+  },
+  "mirrorX": true,
+  "stretch": "none",
+  "alphaMode": "blended",
+  "blendMode": "normal",
+  "layerRole": "body",
+  "palette": "palettes/blue-energy.png",
+  "alphaLevels": [
+    0,
+    64,
+    128,
+    192,
+    255
+  ],
+  "frameData": [
+    {
+      "frame": 0,
+      "bounds": {
+        "x": 36,
+        "y": 0,
+        "width": 324,
+        "height": 93
+      },
+      "sockets": {
+        "contact": {
+          "x": 360,
+          "y": 60
+        }
+      },
+      "contacts": []
+    }
+  ],
+  "direction": "rightward dash, inherited unchanged source geometry; mirror bitmap for leftward dash",
+  "source": {
+    "classification": "modified",
+    "package": "skills.slaughter",
+    "origin": "../slaughter/draft/speed-lines-purple.png",
+    "sha256": "629b1b7fbdf03e906b58c5b39437012fe4d912a2b74fd53da7ebd305cc016fac",
+    "registrationRecord": "../slaughter/draft/support-static-assets.json",
+    "registrationRecordSha256": "c99b7ba4f16ab4d5a8d6e3113381341a961df1d7e87bf1af5a1e063948861e56",
+    "sourcePalette": "../slaughter/palettes/phantom-purple.png",
+    "sourcePaletteSha256": "a6179fa2db29b9421076cb9574a6ef6837fa30c9a56a08ff2079f95914cfab76",
+    "targetPaletteSha256": "33c920638860b1f2facddccd28e37d473c4d5f122a9d1bc34aef677b383920eb",
+    "process": "Deterministic five-colour purple to existing blue-energy RGB mapping only; every source pixel coordinate, alpha, frame size, pivot, socket and bound retained. No resampling, mirroring, generated art or drawn lines."
+  },
+  "colorMapping": [
+    {
+      "sourcePaletteIndex": 0,
+      "bluePaletteIndex": 0,
+      "sourceRGB": [
+        75,
+        37,
+        110
+      ],
+      "targetRGB": [
+        19,
+        34,
+        74
+      ],
+      "pixelCount": 3003
+    },
+    {
+      "sourcePaletteIndex": 1,
+      "bluePaletteIndex": 1,
+      "sourceRGB": [
+        120,
+        53,
+        182
+      ],
+      "targetRGB": [
+        34,
+        65,
+        136
+      ],
+      "pixelCount": 2828
+    },
+    {
+      "sourcePaletteIndex": 2,
+      "bluePaletteIndex": 3,
+      "sourceRGB": [
+        177,
+        105,
+        238
+      ],
+      "targetRGB": [
+        61,
+        171,
+        234
+      ],
+      "pixelCount": 2003
+    },
+    {
+      "sourcePaletteIndex": 3,
+      "bluePaletteIndex": 4,
+      "sourceRGB": [
+        214,
+        181,
+        255
+      ],
+      "targetRGB": [
+        125,
+        249,
+        255
+      ],
+      "pixelCount": 354
+    },
+    {
+      "sourcePaletteIndex": 4,
+      "bluePaletteIndex": 5,
+      "sourceRGB": [
+        255,
+        244,
+        255
+      ],
+      "targetRGB": [
+        217,
+        250,
+        255
+      ],
+      "pixelCount": 1172
+    }
+  ],
+  "pngSha256": "77f3f96b9258a05ec5af6d861aeaeacaa0ef1804b8fe1f540206b3c55673ac1f",
+  "nontransparentPixels": 9360,
+  "checks": {
+    "sameDimensions": true,
+    "exactAlpha": true,
+    "sameVisibleFootprint": true,
+    "sameBounds": true,
+    "sameRegistrationPoint": true,
+    "transparentPixelsUnchanged": true,
+    "palettePixelsOutside": 0,
+    "sourceFilesUnchanged": true
+  },
+  "animationProduced": false,
+  "gameCodeModified": false,
+  "note": "Inherited contact socket is the texture registration anchor; final mech socket alignment remains pending."
+}

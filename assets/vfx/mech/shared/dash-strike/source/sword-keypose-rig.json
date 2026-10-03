@@ -1,0 +1,397 @@
+{
+  "date": "2026-10-03",
+  "frameSize": [
+    192,
+    192
+  ],
+  "pivot": {
+    "x": 96,
+    "y": 128
+  },
+  "scale": {
+    "numerator": 25,
+    "denominator": 6
+  },
+  "poseOrder": [
+    "draw",
+    "cut"
+  ],
+  "sameSlashDirection": "Rear upper toward forward lower; draw blade -140deg and cut+12deg in both colors",
+  "mirrorRule": "x=192-x;direction=(180-direction)%360; vector.x reversed; body never rotated for aim",
+  "colors": {
+    "purple": [
+      {
+        "id": "draw",
+        "spec": {
+          "id": "draw",
+          "upperAngle": 0,
+          "upperShift": [
+            -2,
+            0
+          ],
+          "legsShift": [
+            -3,
+            -1
+          ],
+          "armAngle": -8,
+          "armExtraShift": [
+            -3,
+            0
+          ],
+          "bladeAngle": -140
+        },
+        "bounds": {
+          "x": 51,
+          "y": 39,
+          "width": 76,
+          "height": 76
+        },
+        "bodyBounds": {
+          "x": 51,
+          "y": 39,
+          "width": 69,
+          "height": 76
+        },
+        "bladeBounds": {
+          "x": 81,
+          "y": 46,
+          "width": 46,
+          "height": 38
+        },
+        "slashBounds": {
+          "x": 72,
+          "y": 24,
+          "width": 100,
+          "height": 106
+        },
+        "sockets": {
+          "thruster-main": {
+            "x": 66.0,
+            "y": 71.0
+          },
+          "grip": {
+            "x": 95.0,
+            "y": 82.0
+          },
+          "blade-origin": {
+            "x": 120,
+            "y": 78
+          },
+          "blade-tip": {
+            "x": 82.46382228717007,
+            "y": 46.503407125359566
+          }
+        },
+        "socketDirectionsDegrees": {
+          "thruster-main": 180,
+          "grip": -8,
+          "blade-origin": -140,
+          "blade-tip": -140
+        },
+        "thrusterUnitVector": [
+          -1.0,
+          1.2246467991473532e-16
+        ],
+        "armRigidTranslation": [
+          -5,
+          0
+        ],
+        "contacts": [],
+        "layerOrder": [
+          "body",
+          "blade",
+          "slash"
+        ],
+        "bladeGripMethod": "Original forearm retained byte-for-byte before rigid transform; metal hilt attaches to its original weapon endpoint, while source hand clamp remains the grip socket."
+      },
+      {
+        "id": "cut",
+        "spec": {
+          "id": "cut",
+          "upperAngle": 6,
+          "upperShift": [
+            2,
+            0
+          ],
+          "legsShift": [
+            -3,
+            -1
+          ],
+          "armAngle": 8,
+          "armExtraShift": [
+            0,
+            0
+          ],
+          "bladeAngle": 12
+        },
+        "bounds": {
+          "x": 58,
+          "y": 37,
+          "width": 119,
+          "height": 78
+        },
+        "bodyBounds": {
+          "x": 58,
+          "y": 37,
+          "width": 70,
+          "height": 78
+        },
+        "bladeBounds": {
+          "x": 121,
+          "y": 82,
+          "width": 56,
+          "height": 18
+        },
+        "slashBounds": {
+          "x": 75,
+          "y": 18,
+          "width": 122,
+          "height": 133
+        },
+        "sockets": {
+          "thruster-main": {
+            "x": 72.27179119346489,
+            "y": 69.65164171151912
+          },
+          "grip": {
+            "x": 102.94667874930545,
+            "y": 83.93629338513503
+          },
+          "blade-origin": {
+            "x": 128,
+            "y": 86
+          },
+          "blade-tip": {
+            "x": 175.92923243595646,
+            "y": 96.18767285007021
+          }
+        },
+        "socketDirectionsDegrees": {
+          "thruster-main": 186,
+          "grip": 8,
+          "blade-origin": 12,
+          "blade-tip": 12
+        },
+        "thrusterUnitVector": [
+          -0.9945218953682733,
+          -0.1045284632676535
+        ],
+        "armRigidTranslation": [
+          3,
+          2
+        ],
+        "contacts": [],
+        "layerOrder": [
+          "body",
+          "blade",
+          "slash"
+        ],
+        "bladeGripMethod": "Original forearm retained byte-for-byte before rigid transform; metal hilt attaches to its original weapon endpoint, while source hand clamp remains the grip socket."
+      }
+    ],
+    "green": [
+      {
+        "id": "draw",
+        "spec": {
+          "id": "draw",
+          "upperAngle": 0,
+          "upperShift": [
+            -2,
+            0
+          ],
+          "legsShift": [
+            -3,
+            -1
+          ],
+          "armAngle": -8,
+          "armExtraShift": [
+            -3,
+            0
+          ],
+          "bladeAngle": -140
+        },
+        "bounds": {
+          "x": 51,
+          "y": 31,
+          "width": 78,
+          "height": 84
+        },
+        "bodyBounds": {
+          "x": 51,
+          "y": 31,
+          "width": 72,
+          "height": 84
+        },
+        "bladeBounds": {
+          "x": 83,
+          "y": 38,
+          "width": 46,
+          "height": 38
+        },
+        "slashBounds": {
+          "x": 74,
+          "y": 16,
+          "width": 100,
+          "height": 106
+        },
+        "sockets": {
+          "thruster-main": {
+            "x": 55.0,
+            "y": 67.0
+          },
+          "grip": {
+            "x": 86.0,
+            "y": 79.0
+          },
+          "blade-origin": {
+            "x": 122,
+            "y": 70
+          },
+          "blade-tip": {
+            "x": 84.46382228717007,
+            "y": 38.503407125359566
+          }
+        },
+        "socketDirectionsDegrees": {
+          "thruster-main": 128.6598082540901,
+          "grip": -8,
+          "blade-origin": -140,
+          "blade-tip": -140
+        },
+        "thrusterUnitVector": [
+          -0.6246950475544244,
+          0.7808688094430303
+        ],
+        "armRigidTranslation": [
+          -5,
+          0
+        ],
+        "contacts": [],
+        "layerOrder": [
+          "body",
+          "blade",
+          "slash"
+        ],
+        "bladeGripMethod": "Original forearm retained byte-for-byte before rigid transform; metal hilt attaches to its original weapon endpoint, while source hand clamp remains the grip socket."
+      },
+      {
+        "id": "cut",
+        "spec": {
+          "id": "cut",
+          "upperAngle": 6,
+          "upperShift": [
+            2,
+            0
+          ],
+          "legsShift": [
+            -3,
+            -1
+          ],
+          "armAngle": 8,
+          "armExtraShift": [
+            0,
+            0
+          ],
+          "bladeAngle": 12
+        },
+        "bounds": {
+          "x": 54,
+          "y": 30,
+          "width": 126,
+          "height": 85
+        },
+        "bodyBounds": {
+          "x": 54,
+          "y": 30,
+          "width": 78,
+          "height": 85
+        },
+        "bladeBounds": {
+          "x": 124,
+          "y": 77,
+          "width": 56,
+          "height": 18
+        },
+        "slashBounds": {
+          "x": 78,
+          "y": 12,
+          "width": 122,
+          "height": 133
+        },
+        "sockets": {
+          "thruster-main": {
+            "x": 61.32109413515044,
+            "y": 64.71088554211023
+          },
+          "grip": {
+            "x": 93.88049701845989,
+            "y": 80.19911603762972
+          },
+          "blade-origin": {
+            "x": 131,
+            "y": 81
+          },
+          "blade-tip": {
+            "x": 178.92923243595646,
+            "y": 91.18767285007021
+          }
+        },
+        "socketDirectionsDegrees": {
+          "thruster-main": 134.6598082540901,
+          "grip": 8,
+          "blade-origin": 12,
+          "blade-tip": 12
+        },
+        "thrusterUnitVector": [
+          -0.7028959193857219,
+          0.7112927150694718
+        ],
+        "armRigidTranslation": [
+          3,
+          1
+        ],
+        "contacts": [],
+        "layerOrder": [
+          "body",
+          "blade",
+          "slash"
+        ],
+        "bladeGripMethod": "Original forearm retained byte-for-byte before rigid transform; metal hilt attaches to its original weapon endpoint, while source hand clamp remains the grip socket."
+      }
+    ]
+  },
+  "layerDefinitions": {
+    "body": {
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "actor",
+      "palette": "Per original mech"
+    },
+    "blade": {
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "actor",
+      "palette": "Per original mech, metal/trim only"
+    },
+    "slash": {
+      "frameSize": [
+        384,
+        192
+      ],
+      "sheetSize": [
+        768,
+        192
+      ],
+      "pivot": {
+        "x": 96,
+        "y": 128
+      },
+      "alphaMode": "blended",
+      "blendMode": "add",
+      "layerRole": "core",
+      "palette": null,
+      "source": "Confirmed boss_arsenal_v1.png slash crop .60,.49,.40,.49; off-line native106x125. Tint copied from the confirmed phantom colors; +11.459deg fixed angle. No runtime stretch."
+    }
+  },
+  "bodySourceMethod": "Minimal source upper/legs groups from accepted original cel; upper0/-2 draw and+6/+2 cut, integer translated legs; original weapon rotated only -8/+8 degrees with Scale2x8 RotSprite; no whole actor rotation/stretch or AI painting."
+}
