@@ -1,5 +1,5 @@
 import FullPortConsoleView from './FullPortConsoleView.js';
-import {CONSOLE_REGIONS,CONSOLE_KEYS,CONSOLE_UI,consoleRegionAtPoint,nextConsoleRegion,clampConsoleView,zoomConsoleView,panConsoleView} from './FullPortConsoleLayout.js';
+import {CONSOLE_REGIONS,CONSOLE_KEYS,CONSOLE_UI,consoleRegionAtPoint,nextConsoleRegion,consoleDefaultView,clampConsoleView,zoomConsoleView,panConsoleView} from './FullPortConsoleLayout.js';
 export {CONSOLE_REGIONS,CONSOLE_KEYS,CONSOLE_UI} from './FullPortConsoleLayout.js';
 
 const validReason=reason=>reason==='hit'?'hit':reason==='offline'||reason==='emp'?'offline':'manual';
@@ -9,23 +9,24 @@ const fakeState=()=>({power:100,worldScale:.2,phase:'PRIMARY',rage:false,preview
 // Stage A UI adapter: state is displayed, never applied to the simulation.
 export default class FullPortConsole {
  constructor(scene,{provider=null}={}){
-  this.s=scene;this.provider=provider;this.state=fakeState();this._open=false;this.disposed=false;this.logs=[];this.regionIndex=0;this.views=new Map();this.transitionStartedAt=-Infinity;this.lastUiNow=-Infinity;this.lastPower=100;this.drag=null;
+  this.s=scene;this.provider=provider;this.state=fakeState();this._open=false;this.disposed=false;this.logs=[];this.regionIndex=0;this.transitionStartedAt=-Infinity;this.lastUiNow=-Infinity;this.lastPower=100;this.drag=null;
   this.view=new FullPortConsoleView(scene,this);this.view.originalWidth=this.view.layout.width;this.view.originalHeight=this.view.layout.height;
   this.mainView=clampConsoleView(CONSOLE_REGIONS[0],this.view.layout.main);
   this.onA=event=>{if(this.open&&!event.repeat)this.switchRegion(-1);};
   this.onD=event=>{if(this.open&&!event.repeat)this.switchRegion(1);};
-  this.onWheel=(pointer,objects,dx,dy)=>{if(!this.open||!inside(this.view.layout.main,pointer)||!dy)return;this.mainView=zoomConsoleView(this.region,this.view.layout.main,this.mainView,dy,pointer);this.views.set(this.region.id,this.mainView);};
+  this.onWheel=(pointer,objects,dx,dy)=>{if(!this.open||!inside(this.view.layout.main,pointer)||!dy)return;this.mainView=zoomConsoleView(this.region,this.view.layout.main,this.mainView,dy,pointer);};
   this.onPointerDown=pointer=>{if(this.open&&pointer.rightButtonDown()&&inside(this.view.layout.main,pointer))this.drag={x:pointer.x,y:pointer.y};};
-  this.onPointerMove=pointer=>{if(!this.open||!this.drag)return;if(!pointer.rightButtonDown()){this.drag=null;return;}this.mainView=panConsoleView(this.region,this.view.layout.main,this.mainView,pointer.x-this.drag.x,pointer.y-this.drag.y);this.views.set(this.region.id,this.mainView);this.drag={x:pointer.x,y:pointer.y};};
+  this.onPointerMove=pointer=>{if(!this.open||!this.drag)return;if(!pointer.rightButtonDown()){this.drag=null;return;}this.mainView=panConsoleView(this.region,this.view.layout.main,this.mainView,pointer.x-this.drag.x,pointer.y-this.drag.y);this.drag={x:pointer.x,y:pointer.y};};
   this.onPointerUp=()=>{this.drag=null;};
   this.onContextMenu=event=>{if(this.open)event.preventDefault();};
   this.onPostUpdate=()=>this.updateUI(this.uiNow(),0);
+  this.onPreRender=()=>{if(this.open&&!this.s.exporting&&!this.s.overviewOpen){this.view.flushTerrain();this.view.refreshThumbnailTerrain(this.region);}};
   this.onResize=()=>{this.view.resize();this.mainView=clampConsoleView(this.region,this.view.layout.main,this.mainView);};
   this.onShutdown=()=>this.destroy();
   scene.input.keyboard.on('keydown-A',this.onA);scene.input.keyboard.on('keydown-D',this.onD);
   scene.input.on('wheel',this.onWheel);scene.input.on('pointerdown',this.onPointerDown);scene.input.on('pointermove',this.onPointerMove);scene.input.on('pointerup',this.onPointerUp);
   scene.game.canvas.addEventListener('contextmenu',this.onContextMenu);
-  scene.events.on('postupdate',this.onPostUpdate);scene.events.once('shutdown',this.onShutdown);scene.scale.on('resize',this.onResize);
+  scene.events.on('postupdate',this.onPostUpdate);scene.events.on('prerender',this.onPreRender);scene.events.once('shutdown',this.onShutdown);scene.scale.on('resize',this.onResize);
   this.syncMarkers();
  }
  get open(){return this._open;}
@@ -54,7 +55,7 @@ export default class FullPortConsole {
   this._open=true;this.drag=null;
   const boss=this.s.boss?.body?.center||this.s.boss||{x:0,y:0},region=consoleRegionAtPoint(boss.x,boss.y);
   this.regionIndex=CONSOLE_REGIONS.findIndex(r=>r.id===region.id);
-  this.mainView=clampConsoleView(region,this.view.layout.main,{centerX:boss.x,centerY:boss.y});this.views.set(region.id,this.mainView);
+  this.mainView=consoleDefaultView(region,this.view.layout.main,boss);
   this.transitionStartedAt=this.uiNow();this.lastUiNow=-Infinity;
   if(this.s.panel?.style){this.oldTourVisibility=this.s.panel.style.visibility;this.s.panel.style.visibility='hidden';}
   this.view.setVisible(true);this.addLog('CONSOLE OPEN');this.emit('console-open',{reason:validReason(reason)});this.syncMarkers();this.updateUI(this.uiNow(),0);return true;
@@ -80,7 +81,7 @@ export default class FullPortConsole {
  }
  switchRegion(direction){
   if(!this.open)return false;const index=nextConsoleRegion(this.regionIndex,direction);if(index===this.regionIndex)return false;
-  const from=this.region.id;this.views.set(from,this.mainView);this.regionIndex=index;this.mainView=clampConsoleView(this.region,this.view.layout.main,this.views.get(this.region.id));
+  const from=this.region.id;this.regionIndex=index;const boss=this.s.boss?.body?.center||this.s.boss;this.mainView=consoleDefaultView(this.region,this.view.layout.main,boss);
   this.transitionStartedAt=this.uiNow();this.lastUiNow=-Infinity;this.drag=null;this.addLog(`REGION ${this.region.name}`);this.emit('console-region',{from,to:this.region.id});this.syncMarkers();return true;
  }
  addLog(label){this.logs.push({label,uiMs:this.uiNow(),worldMs:this.worldNow()});if(this.logs.length>8)this.logs.shift();}
@@ -95,22 +96,22 @@ export default class FullPortConsole {
   this.view.route();
   if(this.s.exporting||this.s.overviewOpen){for(const c of this.view.cameras)c.setVisible(false);return;}
   if(this.open)for(const c of this.view.cameras)c.setVisible(true);
-  if(uiNow===this.lastUiNow)return;this.lastUiNow=uiNow;this.readProvider();
+  if(uiNow===this.lastUiNow&&!this.view.terrainDirty)return;this.lastUiNow=uiNow;this.readProvider();
   if(!this.open)return;
   const boss=this.s.boss?.body?.center||this.s.boss||{x:0,y:0};
   const transitionProgress=Math.max(0,Math.min(1,(uiNow-this.transitionStartedAt)/CONSOLE_UI.switchMs));
-  this.view.update(uiNow,{state:this.state,mainView:this.mainView,regionIndex:this.regionIndex,bossRegion:consoleRegionAtPoint(boss.x,boss.y),logs:this.logs,transitionProgress});
+  this.view.update(uiNow,{state:this.state,mainView:this.mainView,regionIndex:this.regionIndex,bossRegion:consoleRegionAtPoint(boss.x,boss.y),bossPoint:boss,playerPoint:this.s.player?.body?.center||this.s.player,logs:this.logs,transitionProgress});
  }
  snapshot(){
   if(this.disposed)return {destroyed:true,open:false,isOpen:false,stage:'A_UI_PREVIEW',previewData:this.state.previewData,listenerCount:0,objects:{total:0,previewChunks:0,fanCopies:0,uiTexts:0}};
   const now=this.uiNow(),view=this.view.snapshot();
-  return {open:this.open,isOpen:this.open,stage:'A_UI_PREVIEW',previewData:this.state.previewData,previewPower:this.state.power,previewWorldScale:this.state.worldScale,displayedPower:this.state.power,displayedWorldScale:this.state.worldScale,state:{...this.state},uiNow:now,worldNow:this.worldNow(),regionId:this.region.id,regionIndex:this.regionIndex,regions:CONSOLE_REGIONS.map(r=>({id:r.id,name:r.name,bounds:[...r.bounds]})),mainView:{...this.mainView},roomView:{...view.cameras.room.worldView,zoom:view.cameras.room.zoom,centerX:view.cameras.room.worldView.x+view.cameras.room.worldView.width/2,centerY:view.cameras.room.worldView.y+view.cameras.room.worldView.height/2},transitionUiMs:CONSOLE_UI.switchMs,transitionProgress:Math.max(0,Math.min(1,(now-this.transitionStartedAt)/CONSOLE_UI.switchMs)),keys:CONSOLE_KEYS.map(k=>({...k,enabled:false})),logs:this.logs.map(x=>({...x})),listenerCount:this.disposed?0:10,...view};
+  return {open:this.open,isOpen:this.open,stage:'A_UI_PREVIEW',previewData:this.state.previewData,previewPower:this.state.power,previewWorldScale:this.state.worldScale,displayedPower:this.state.power,displayedWorldScale:this.state.worldScale,state:{...this.state},uiNow:now,worldNow:this.worldNow(),regionId:this.region.id,regionIndex:this.regionIndex,regions:CONSOLE_REGIONS.map(r=>({id:r.id,name:r.name,bounds:[...r.bounds],frame:[...r.frame],defaultFocus:{...r.defaultFocus},fitAxis:r.fitAxis})),mainView:{...this.mainView},roomView:{...view.cameras.room.worldView,zoom:view.cameras.room.zoom,centerX:view.cameras.room.worldView.x+view.cameras.room.worldView.width/2,centerY:view.cameras.room.worldView.y+view.cameras.room.worldView.height/2},transitionUiMs:CONSOLE_UI.switchMs,transitionProgress:Math.max(0,Math.min(1,(now-this.transitionStartedAt)/CONSOLE_UI.switchMs)),keys:CONSOLE_KEYS.map(k=>({...k,enabled:false})),logs:this.logs.map(x=>({...x})),listenerCount:this.disposed?0:11,...view};
  }
  destroy(){
   if(this.disposed)return;this.close('manual');this.disposed=true;
   const s=this.s;s.input.keyboard.off('keydown-A',this.onA);s.input.keyboard.off('keydown-D',this.onD);
   s.input.off('wheel',this.onWheel);s.input.off('pointerdown',this.onPointerDown);s.input.off('pointermove',this.onPointerMove);s.input.off('pointerup',this.onPointerUp);s.game.canvas.removeEventListener('contextmenu',this.onContextMenu);
-  s.events.off('postupdate',this.onPostUpdate);s.events.off('shutdown',this.onShutdown);s.scale.off('resize',this.onResize);this.view.destroy();
+  s.events.off('postupdate',this.onPostUpdate);s.events.off('prerender',this.onPreRender);s.events.off('shutdown',this.onShutdown);s.scale.off('resize',this.onResize);this.view.destroy();
   for(const key of ['consoleRoot','consoleOpen','consoleRegion','consolePreviewData','consoleMain','consoleRoom'])delete s.game.canvas.dataset[key];
  }
 }
