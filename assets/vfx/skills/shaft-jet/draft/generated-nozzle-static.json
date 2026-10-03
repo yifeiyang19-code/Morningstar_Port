@@ -3,8 +3,8 @@
   "packageId": "skills.shaft-jet",
   "date": "2026-10-03",
   "scope": "temporary-generated-floor-nozzle-static-candidate",
-  "status": "implemented-awaiting-review",
-  "authorizedForCoreIntegration": false,
+  "status": "user-approved",
+  "authorizedForCoreIntegration": true,
   "classification": "new",
   "frameCount": 1,
   "candidateState": "eruption-white-hot",
@@ -130,5 +130,12 @@
     "runtimeMax2048": true,
     "rootVaporCompositePending": false
   },
-  "rootComposite": "draft/generated-nozzle-root-static.png"
+  "rootComposite": "draft/generated-nozzle-root-static.png",
+  "authorization": "已授权交给核心接入",
+  "approval": {
+    "date": "2026-10-03",
+    "scope": "2026-10-03 用户确认 generated-nozzle-composite.png 临时喷口：每柱仅起始楼板一口，橙红预警、白热喷发与根汽一体、冷却暗口、消失后恢复地板；已授权交给核心接入当前三种单帧口态及已有喷流。根部组合仅为静态拼接参考；不含新增生成/冷却逐帧动画、未展示状态特效或整招实机验收。",
+    "authorization": "已授权交给核心接入",
+    "runtimeAcceptance": "pending"
+  }
 }

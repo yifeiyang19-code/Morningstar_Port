@@ -3,6 +3,8 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 import numpy as np,json,hashlib
 R=Path(__file__).resolve().parents[1];D=R/'draft'
+if (D/'generated-nozzle-preview.json').exists() and json.loads((D/'generated-nozzle-preview.json').read_text(encoding='utf-8')).get('status')=='user-approved':
+ raise SystemExit('Approved nozzle composite is locked; prepare a separate candidate.')
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 locked=[R/'manifest.json',*R.glob('pressure-*.png'),*R.glob('eruption-*.png')]
 locked_sha={str(p):sha(p) for p in locked}

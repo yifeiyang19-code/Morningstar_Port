@@ -119,19 +119,20 @@ metadata见`draft/eruption-column-animation.json`、`eruption-root-animation.jso
 
 正式清单与授权在`manifest.json`；逐字节复制、原预警保持及9表SHA256核对见`draft/eruption-package-check.json`。注册点/源像素→世界换算、连续UV差速、整柱相位、真实越层触发及暂停/清理均由核心统一实现。本包没有创建另一份判定、计时或游戏逻辑。原制作工具在批准后拒绝覆盖已批准候选；需修改时另做待审素材。
 
-## 临时喷口修正（2026-10-03 最新用户要求，静态待确认）
+## 临时喷口修正（2026-10-03，用户已通过）
 
-本节替换前文“地图固定格栅/各层新格栅口”的来源约定：喷口由特效在每根柱子的起始楼板顶面临时生成，不依赖地图格栅、B1格栅或立管坐标。每柱只生成一个；上方真实楼板交点只用穿层侧汽，不生成喷口或中段金属井盖。原19表113帧与manifest保留，已有柱身/头/侧汽通过范围保持；新喷口及本节合成仍待用户确认，不继承旧根部通过。
+用户确认 `draft/generated-nozzle-composite.png` 的临时喷口与源头拼接，已授权交给核心接入。2026-10-03随后收回的是机体速度感合成确认，井道喷流确认保持。喷口由特效在每根柱子的起始楼板顶面生成；每柱仅一个，不依赖地图/B1格栅或立管。上方真实楼板只播穿层侧汽，不生成喷口或金属井盖。本节替换前文固定格栅与逐层掀盖绑定；旧PNG保留归档，已批准的压力光边/箭头/前锋/顶角、双层柱身/头/侧汽保持。
 
-先看`draft/generated-nozzle-composite.png`（1920×1080/0.48，灰度版`draft/generated-nozzle-gray.png`），主柱的起始楼板只有一处喷口，上层没有新源口。左侧四个1:1静态对照：橙红预警口显现→白热口与根部一体→衰减后冷却暗下→1–2秒后地板恢复原样。这里是素材关键状态合成，尚未实现生成/冷却动画或游戏计时；真实位置/阶段/取消与重开清理由核心提供。
+| 正式口态 | 来源 | 帧数 | 原生尺寸 / 注册点 |
+|---|---|---:|---|
+| generated-nozzle-warning-static.png | 改造：批准热口原像素映射限定橙红暖色和离散alpha | 1 | 96×48 / (48,32)，起始楼板顶面 |
+| generated-nozzle-static.png | 新做：内置参考编辑现有压力格栅和批准根部热芯，形成熔开/顶裂地板的临时热口 | 1 | 96×48 / (48,32) |
+| generated-nozzle-cool-static.png | 改造：同形材质映射暗钢色板与离散alpha | 1 | 96×48 / (48,32) |
 
-| 候选素材 | 来源 / 帧数 | 原生尺寸 / 注册点 |
-|---|---|---|
-| generated-nozzle-static | 新做：内置参考编辑现有压力格栅和批准根部热芯，改成熔开/顶裂地板的临时格栅状红热口；1帧 | 96×48 / (48,32)，起始楼板顶面 |
-| generated-nozzle-warning-static | 改造：同形原像素映射限定橙红暖色和离散alpha；1帧 | 96×48 / (48,32) |
-| generated-nozzle-root-static | 改造：新热口与已通过根汽第0帧按原注册点组合；1帧 | 336×144 / (168,120) |
-| generated-nozzle-cool-static | 改造：同形材质映射既有暗钢色板与离散alpha；1帧 | 96×48 / (48,32) |
+`draft/generated-nozzle-root-static.png` 是新口与已批准根汽第0帧的组合参考（改造1帧，336×144 / 168,120），不放正式manifest，不替换根汽循环。合成图及Rec.709灰度已锁定。三个正式口态逐字节复制批准候选，无重新绘制或量化；来源/sha256/单帧bounds/socket见manifest与generated-nozzle-package-check.json。正式包共22表116帧27个动画，原19表113帧定义及PNG不变。
 
-净口86画布像素（180world×0.48=86.4，原生四舍五入），视觉179.1667world，误差0.8333world；碰撞/判定保持180world。独立口层只绘地板破口与热条缝，不含柱子、永久设备框或喷口硬件；根汽保持喇叭口与贴地侧汽，白热源头和柱芯无缝组合。整体固定25/12，不按轴拉伸；色板为west+steam-neutral-heat，不用Boss紫。粒子0。源PNG在source/generated-nozzle-source.png并走LFS；参考与离线缩图、86px校准、限色和alpha检查见generated-nozzle-static.json。
+净口86画布像素（180world×0.48=86.4，原生四舍五入），视觉179.1667world，误差0.8333world；碰撞/判定保持。独立口层只绘地板破口与热条缝，不含柱子、永久设备或喷口硬件。固定25/12，west+steam-neutral-heat限定色板与离散alpha；不按轴拉伸，粒子发射器0。源图保留source/generated-nozzle-source.png并走LFS，参考和离线清理记录在generated-nozzle-static.json。
 
-新图及preview.json检查主柱喷口1、上方喷口0、消失对照与原地板像素一致；既有正式manifest/全部pressure与eruption根PNG的哈希保持。原素材中的中段金属井盖保留归档，不再作为最新接入职责。新喷口待静态视觉确认，通过后才做生成/保持/冷却消散动画和正式清单，尚未授权交给核心接入。
+接入：三态共享pivot(48,32)，对齐事件的起始楼板顶面，仅此处创建1口。预警显示warning，喷发显示hot并叠已批准eruption-root-vapor循环，热口是最亮源头；上层只叠eruption-floor-vapor。喷发衰减后切cool，按真实核心时钟冷却1–2秒后清除，地板恢复原样；cancel/R/shutdown立即清。每个单帧动画100ms/holdLast只表明保持一张图，不能当阶段或冷却时长。普通normal混合，新口在根汽下方；预警仍在蒸汽上方。
+
+当前授权是临时喷口静态方向、三口态正式素材与已有喷流接入。生成/冷却逐帧动画未制作，实机联调及整招玩家操作验收待核心交付。没有修改游戏代码，没有合并main。

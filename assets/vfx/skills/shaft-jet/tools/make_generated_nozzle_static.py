@@ -20,6 +20,8 @@ def quant_rgb(rgb,palette):
  return palette[d.argmin(1)][inv].reshape(rgb.shape)
 def rect(box):return {'x':int(box[0]),'y':int(box[1]),'width':int(box[2]-box[0]),'height':int(box[3]-box[1])}
 def make(generated=None):
+ if (PKG/'draft/generated-nozzle-preview.json').exists() and json.loads((PKG/'draft/generated-nozzle-preview.json').read_text(encoding='utf-8')).get('status')=='user-approved':
+  raise SystemExit('Approved nozzle pixels are locked; prepare a separate candidate.')
  if generated:
   p=Path(generated).resolve()
   if p!=SOURCE.resolve():shutil.copyfile(p,SOURCE)
