@@ -74,6 +74,10 @@ export default class FullPortScene extends Phaser.Scene {
    this.hud=this.add.text(18,18,'',{fontFamily:'Microsoft YaHei,sans-serif',fontSize:'17px',color:'#d6e7ec',backgroundColor:'#0b2230e8',padding:{x:12,y:10}}).setScrollFactor(0).setDepth(8000);
    this.cameras.main.removeBounds().setZoom(COMBAT_ZOOM).startFollow(this.player.body.center,false,1,1);this.cameras.main.shake=()=>this.cameras.main;
    this.art.makeOverview(true);this.createOverview();this.createPanel();if(new URLSearchParams(location.search).get('audioReview')==='1')this.audioReview=new AudioReviewPanel(this);
+   if(new URLSearchParams(location.search).get('missileVfxPreview')==='1')this.vfx=new BossVfx(this);
+   this.shaftJetWarningVfx=new ShaftJetWarningEffects(this);
+   if(new URLSearchParams(location.search).get('shaftSteamPreview')==='1')this.shaftJetPresentation=new ShaftJetSteamPresentation(this);
+   if(new URLSearchParams(location.search).get('speedPreview')==='1')this.speedPreviewPresentation=new SpeedEventPresentation(this,{range:1800});
    this.walkReview=new FullPortWalkReview(this);
    this.scavengerPresentation=new ScavengerPresentation(this);
    this.input.keyboard.on('keydown-M',()=>this.toggleOverview());this.input.keyboard.on('keydown-R',()=>{if(!this.exporting)this.scene.restart();});
@@ -81,10 +85,6 @@ export default class FullPortScene extends Phaser.Scene {
    const uiRoots=[this.hud,this.overview,this.miniMap,this.miniMarker,this.encounter.banner,this.encounter.energyView.root];this.uiCamera=this.cameras.add(0,0,this.scale.width,this.scale.height);this.cameras.main.ignore(uiRoots);const seen=new WeakSet();
    this.routeCameras=()=>{for(const o of this.children.list){if(seen.has(o))continue;seen.add(o);if(!uiRoots.includes(o))this.uiCamera.ignore(o);}};this.routeCameras();this.events.on('postupdate',this.routeCameras);
    this.events.once('shutdown',()=>{this.skillAudio?.destroy();this.audioCues?.stop();this.panel?.remove();this.events.off('postupdate',this.routeCameras);});
-   if(new URLSearchParams(location.search).get('missileVfxPreview')==='1')this.vfx=new BossVfx(this);
-   this.shaftJetWarningVfx=new ShaftJetWarningEffects(this);
-   if(new URLSearchParams(location.search).get('shaftSteamPreview')==='1')this.shaftJetPresentation=new ShaftJetSteamPresentation(this);
-   if(new URLSearchParams(location.search).get('speedPreview')==='1')this.speedPreviewPresentation=new SpeedEventPresentation(this,{range:1800});
    this.ready=true;this.art.update(0);this.gotoRegion(new URLSearchParams(location.search).get('area')||'west');
  }
  place(actor,x,feet){
