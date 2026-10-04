@@ -1,0 +1,37 @@
+{
+  "neutralDifferentPixels": 0,
+  "originalPalette": true,
+  "alphaBinary": true,
+  "rigidArmLegLengths": true,
+  "pivot": [
+    96,
+    128
+  ],
+  "frameSize": [
+    192,
+    192
+  ],
+  "scale": {
+    "numerator": 25,
+    "denominator": 6
+  },
+  "combatZoom": 0.48,
+  "canvasPixelsPerSourcePixel": 2,
+  "hoverContactsEmpty": true,
+  "feetBelowVirtualPivot": false,
+  "clearanceBelowPivotSourcePixels": {
+    "gather": 12,
+    "lock": 13,
+    "fire": 12
+  },
+  "recoilSourcePixels": [
+    -4,
+    -1
+  ],
+  "reviewOnlyKeyPoses": true,
+  "inbetweensProduced": false,
+  "manifestValidation": "PASS",
+  "maxJointResidual": 1.0658141036401503e-14,
+  "maxPalmSocketDistanceToCyanPixelSourcePixels": 0.5137296234658874,
+  "noKeyFrameCutoff": true
+}

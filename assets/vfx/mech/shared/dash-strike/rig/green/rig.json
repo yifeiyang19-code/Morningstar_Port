@@ -1,0 +1,183 @@
+{
+  "source": "assets/images/brothers/green_idle.png",
+  "neutralDifferencePixels": 0,
+  "neutralParts": [
+    "head-thruster",
+    "torso",
+    "upper-arm",
+    "forearm",
+    "front-thigh",
+    "front-shin",
+    "front-foot",
+    "back-thigh",
+    "back-shin",
+    "back-foot"
+  ],
+  "hip": [
+    32,
+    68
+  ],
+  "arm": {
+    "shoulder": [
+      18,
+      54
+    ],
+    "elbow": [
+      34,
+      56
+    ],
+    "upperPivot": [
+      18,
+      54
+    ],
+    "forePivot": [
+      34,
+      56
+    ],
+    "upperBaseline": 7.125016348901798,
+    "foreBaseline": 0,
+    "upperLength": 16.1245154965971,
+    "wristLength": 9.0,
+    "gripOffset": [
+      9,
+      3
+    ],
+    "tipOffset": [
+      45,
+      0
+    ]
+  },
+  "legs": [
+    {
+      "id": "front",
+      "hip": [
+        26,
+        68
+      ],
+      "knee": [
+        20,
+        81
+      ],
+      "ankle": [
+        16,
+        90
+      ],
+      "thigh": "front-thigh",
+      "shin": "front-shin",
+      "foot": "front-foot",
+      "lengths": [
+        14.317821063276353,
+        9.848857801796104
+      ]
+    },
+    {
+      "id": "back",
+      "hip": [
+        35,
+        68
+      ],
+      "knee": [
+        36,
+        82
+      ],
+      "ankle": [
+        43,
+        91
+      ],
+      "thigh": "back-thigh",
+      "shin": "back-shin",
+      "foot": "back-foot",
+      "lengths": [
+        14.035668847618199,
+        11.40175425099138
+      ]
+    }
+  ],
+  "palette": [
+    [
+      0,
+      0,
+      0,
+      255
+    ],
+    [
+      21,
+      137,
+      104,
+      255
+    ],
+    [
+      34,
+      42,
+      92,
+      255
+    ],
+    [
+      44,
+      91,
+      109,
+      255
+    ],
+    [
+      55,
+      68,
+      110,
+      255
+    ],
+    [
+      56,
+      0,
+      44,
+      255
+    ],
+    [
+      70,
+      198,
+      87,
+      255
+    ],
+    [
+      86,
+      106,
+      137,
+      255
+    ],
+    [
+      139,
+      171,
+      191,
+      255
+    ],
+    [
+      201,
+      236,
+      133,
+      255
+    ]
+  ],
+  "jointAngleLimitsDegrees": {
+    "body": [
+      -25,
+      60
+    ],
+    "upperArm": [
+      -175,
+      175
+    ],
+    "forearm": [
+      -180,
+      180
+    ],
+    "thigh": [
+      -180,
+      180
+    ],
+    "shin": [
+      -180,
+      180
+    ]
+  },
+  "repair": "Hidden surfaces copied or filled from locked source colors only. Repair is not included in neutral reconstruction.",
+  "method": "Disjoint source partition / existing blue kit / RotSprite Scale2x x3 / original palette",
+  "stretchException": "Only dash-peak is offline pixel deformation requested by user; all rigid base poses preserve joint lengths."
+}

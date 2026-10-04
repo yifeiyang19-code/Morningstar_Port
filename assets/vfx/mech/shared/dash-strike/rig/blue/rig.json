@@ -1,0 +1,238 @@
+{
+  "source": "Approved blue kit / rail-tether rigid parts",
+  "neutralDifferencePixels": 0,
+  "sourcePartSha256": {
+    "weapon": "87891126354252f63fb7bcd1b3a56de3d2f69a961c1f6198782d3058482e7ccf",
+    "right_upper_arm": "c6ce17ac86b7d17b20215f9b627938eaf0b6b8a72d5c53adb5c15700120e6266",
+    "left_foot": "6ef0f4e5fc756038fa46d40cd052ffb91c91b722750f0c532b9daa9c7e036b38",
+    "right_foot": "d73df58c4357a45cd7682894a6d20ccc982be9a1fd674eb027ff65aadb68d4b0",
+    "left_shin": "64424911d20e15833822370e421b99c1ef0522076cd0a732931046796a9acc05",
+    "right_shin": "6b147a13689753f5ea59726f9de5f5029510b39285ed3f9b4dd363f491d3899d",
+    "left_thigh": "7a3191f22e09cb33bb7547f25bf2977274a721f2d5e54fa6cb167842212ed437",
+    "right_thigh": "4306c37909477c99b5dc18feef1741bfa4912cdc229c220b57fbbe4e9d67edce",
+    "head": "e71242d9892391cd371aa79d35edd77d25ef4155a41a273e268734b8ee72a91d",
+    "thruster": "cd05acd4b7b7af0dc958d4543f987100be4af5a59ae2134c3928341a65e64e75",
+    "left_arm": "acfcd8add68cbee4b3a45ffaf5304693183b4a12aa922a5005f9286000856255",
+    "torso": "bdb37b62b3fb4a4a4b5b954ef483ee99d4bf1907f7f5dcbb15098c551f0d147b",
+    "torso-occlusion": "8b9d763c3aff0c1b9852d8f0f36988ba54e1cedbbf0d26d5f0fb07a508867f4c",
+    "joint-underpaint": "0ea1d45e6157aae3c2475979e62b08736f29ed55ef14d3cf8fb6ac6bc5b6deff",
+    "upper-arm": "aae9f9b5b271b33fedb1e4bb8849a81a0450d4f147b9cde357588ced367b292b"
+  },
+  "neutralParts": [
+    "weapon",
+    "right_upper_arm",
+    "left_foot",
+    "right_foot",
+    "left_shin",
+    "right_shin",
+    "left_thigh",
+    "right_thigh",
+    "head",
+    "thruster",
+    "left_arm",
+    "torso"
+  ],
+  "body": "Original head, closed chest and torso with approved hidden underpaint; thruster is a separate original swivel part",
+  "method": "Original component rigid articulation / Scale2x x3 RotSprite / no whole actor rotation or stretch",
+  "poseSpecs": [
+    {
+      "id": "a0",
+      "label": "A0 蓄力",
+      "lean": -6,
+      "shift": [
+        -3,
+        -8
+      ],
+      "legs": {
+        "left": [
+          -10,
+          32,
+          -12
+        ],
+        "right": [
+          15,
+          30,
+          10
+        ]
+      },
+      "legMode": "rail-rest-deltas",
+      "cannon": [
+        70,
+        45
+      ],
+      "farArm": 10,
+      "thrusterAngle": -6,
+      "fx": "开始点火 / 低悬浮"
+    },
+    {
+      "id": "dash",
+      "label": "B 悬浮冲刺",
+      "lean": 23,
+      "shift": [
+        2,
+        -13
+      ],
+      "legs": {
+        "left": [
+          128,
+          151,
+          -20
+        ],
+        "right": [
+          153,
+          160,
+          -20
+        ]
+      },
+      "legMode": "absolute-chain-directions",
+      "cannon": [
+        165,
+        190
+      ],
+      "farArm": -22,
+      "thrusterAngle": 45,
+      "fx": "长喷焰向后 / 身体不变形"
+    },
+    {
+      "id": "brake",
+      "label": "D 悬浮急停",
+      "lean": -14,
+      "shift": [
+        -4,
+        -12
+      ],
+      "legs": {
+        "left": [
+          48,
+          35,
+          0
+        ],
+        "right": [
+          60,
+          35,
+          0
+        ]
+      },
+      "legMode": "absolute-chain-directions",
+      "cannon": [
+        85,
+        50
+      ],
+      "farArm": -8,
+      "thrusterAngle": -85,
+      "fx": "短反喷 / 后续落地屈膝"
+    }
+  ],
+  "pixelCleanup": {
+    "a0": [
+      [
+        52,
+        83
+      ],
+      [
+        48,
+        71
+      ],
+      [
+        48,
+        72
+      ],
+      [
+        48,
+        73
+      ],
+      [
+        75,
+        95
+      ],
+      [
+        76,
+        95
+      ],
+      [
+        76,
+        96
+      ],
+      [
+        77,
+        96
+      ]
+    ],
+    "dash": [
+      [
+        62,
+        63
+      ],
+      [
+        62,
+        64
+      ],
+      [
+        85,
+        46
+      ],
+      [
+        84,
+        46
+      ],
+      [
+        59,
+        84
+      ],
+      [
+        61,
+        65
+      ],
+      [
+        61,
+        66
+      ]
+    ],
+    "brake": [
+      [
+        52,
+        54
+      ],
+      [
+        53,
+        54
+      ],
+      [
+        54,
+        54
+      ],
+      [
+        55,
+        53
+      ],
+      [
+        56,
+        53
+      ],
+      [
+        57,
+        53
+      ],
+      [
+        58,
+        53
+      ],
+      [
+        46,
+        71
+      ],
+      [
+        46,
+        72
+      ],
+      [
+        46,
+        73
+      ],
+      [
+        46,
+        74
+      ]
+    ]
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "source": "original blue kit / approved anchor articulation",
+  "neutralDifferencePixels": 0,
+  "coordinateSystem": "96x96 original source parts; exported frame offset(48,32)",
+  "articulation": "forward kinematics, no limb stretching",
+  "hoverFootContactRule": "contacts=[]; all feet stay above fixed registration; no planted foot locking",
+  "rotation": "offline Scale2x x3 (8x) RotSprite; locked palette; baked per-part angles",
+  "partPivots": {
+    "upper-arm": [
+      28,
+      50
+    ],
+    "forearm": [
+      40,
+      52
+    ],
+    "open-palm": [
+      54,
+      53
+    ],
+    "body": [
+      33,
+      62
+    ],
+    "left_thigh": [
+      24,
+      62
+    ],
+    "left_shin": [
+      22,
+      70
+    ],
+    "left_foot": [
+      20,
+      81
+    ],
+    "right_thigh": [
+      41,
+      62
+    ],
+    "right_shin": [
+      47,
+      70
+    ],
+    "right_foot": [
+      43,
+      81
+    ]
+  },
+  "keyPoseAngles": {
+    "gather": {
+      "far": [
+        -165,
+        -173,
+        -150
+      ],
+      "near": [
+        -12,
+        -8,
+        -30
+      ]
+    },
+    "lock": {
+      "far": [
+        95,
+        -150,
+        65
+      ],
+      "near": [
+        -48,
+        45,
+        0
+      ]
+    },
+    "fire": {
+      "far": [
+        95,
+        -150,
+        65
+      ],
+      "near": [
+        -15,
+        -2,
+        0
+      ]
+    }
+  },
+  "armLengths": [
+    12,
+    16
+  ],
+  "chestShutterTravelSourcePixels": [
+    1,
+    2
+  ],
+  "palmFrontArmorTravelSourcePixels": 2,
+  "directionFrameStage": "after user key-pose approval"
+}

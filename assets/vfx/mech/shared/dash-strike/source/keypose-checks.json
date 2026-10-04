@@ -1,0 +1,113 @@
+{
+  "date": "2026-10-03",
+  "status": "pixel-checks-passed-user-review-pending",
+  "source": "assets/vfx/mech/blue/rail-tether/lock.png",
+  "sourceSha256": "3586ca2814e37819b006ca0d11b1825d0b81d7a6714754b45b0fab12ebbe4860",
+  "approvedDate": "2026-09-30",
+  "baseReferenceDifferencePixels": 0,
+  "splitReassembledDifferencePixels": 0,
+  "idleRearticulationUsed": false,
+  "newIKUsed": false,
+  "wholeBodyRotated": false,
+  "wholeBodyStretched": false,
+  "newBodyPainting": false,
+  "frameSize": [
+    192,
+    192
+  ],
+  "pivot": {
+    "x": 96,
+    "y": 128
+  },
+  "scale": {
+    "numerator": 25,
+    "denominator": 6
+  },
+  "cameraResolution": [
+    1920,
+    1080
+  ],
+  "combatZoom": 0.48,
+  "enlargedSourcePixelScale": 6,
+  "gameSourcePixelScale": 2,
+  "barrelDirectionDegrees": 0,
+  "lowerBodyRotationDegrees": 0,
+  "seamRepair": "Listed dark waist/hip pixel edits close all belt pinholes, join the D lower waist edge, clear stray light and isolated pixels; original separation between the thighs remains. See source/waist-repair.json.",
+  "frames": {
+    "a0": {
+      "bounds": {
+        "x": 49,
+        "y": 52,
+        "width": 70,
+        "height": 67
+      },
+      "hoverClearanceSourcePixels": 9,
+      "sourcePaletteOnly": true,
+      "binaryAlpha": true,
+      "silhouetteMatches": true,
+      "pureBlackSilhouette": true,
+      "sheetMatchesIndividual": true,
+      "newDetachedPixelClusters": 0,
+      "isolatedJoinDetailCleared": true,
+      "waistRepairChangedPixels": 8,
+      "outsideListedWaistEditsDifferencePixels": 0,
+      "beltPinholesClosed": true,
+      "waistOutlineJoined": true,
+      "horizontalFrontEndPixelPatternUnchanged": true,
+      "upperAngleDeltaDegrees": 0,
+      "legGeometry": "Integer translation of exact approved lower-body pixels; only the listed four-pixel inner-leg fragment is cleared",
+      "sha256": "2328238e98ad95d37770ff565777fdc215332f3f232498b09bd1d1b19606f111"
+    },
+    "dash": {
+      "bounds": {
+        "x": 54,
+        "y": 48,
+        "width": 69,
+        "height": 66
+      },
+      "hoverClearanceSourcePixels": 14,
+      "sourcePaletteOnly": true,
+      "binaryAlpha": true,
+      "silhouetteMatches": true,
+      "pureBlackSilhouette": true,
+      "sheetMatchesIndividual": true,
+      "newDetachedPixelClusters": 0,
+      "isolatedJoinDetailCleared": true,
+      "waistRepairChangedPixels": 12,
+      "outsideListedWaistEditsDifferencePixels": 0,
+      "beltPinholesClosed": true,
+      "waistOutlineJoined": true,
+      "horizontalFrontEndPixelPatternUnchanged": true,
+      "upperAngleDeltaDegrees": 6,
+      "legGeometry": "Integer translation of exact approved lower-body pixels; only the listed four-pixel inner-leg fragment is cleared",
+      "sha256": "48882baadfec8bc126dc9bf30d9eb98e0400a4dee54bb3386ad7335b80e6da8a"
+    },
+    "brake": {
+      "bounds": {
+        "x": 50,
+        "y": 47,
+        "width": 70,
+        "height": 68
+      },
+      "hoverClearanceSourcePixels": 13,
+      "sourcePaletteOnly": true,
+      "binaryAlpha": true,
+      "silhouetteMatches": true,
+      "pureBlackSilhouette": true,
+      "sheetMatchesIndividual": true,
+      "newDetachedPixelClusters": 0,
+      "isolatedJoinDetailCleared": true,
+      "waistRepairChangedPixels": 13,
+      "outsideListedWaistEditsDifferencePixels": 0,
+      "beltPinholesClosed": true,
+      "waistOutlineJoined": true,
+      "horizontalFrontEndPixelPatternUnchanged": true,
+      "upperAngleDeltaDegrees": -6,
+      "legGeometry": "Integer translation of exact approved lower-body pixels; only the listed four-pixel inner-leg fragment is cleared",
+      "sha256": "2e3f459a2050555fa552f813682809de3e5b9e934078ba6c254dc13482de8437"
+    }
+  },
+  "inbetweensProduced": false,
+  "gameCodeChanged": false,
+  "mainMergedFromThisBranch": false
+}

@@ -1,0 +1,34 @@
+{
+  "status": "implemented-awaiting-review",
+  "rejectedPriorPoses": true,
+  "approvedScavengerPngByteIdentical": true,
+  "fixedSolesAcrossThreePoses": true,
+  "checks": [
+    {
+      "pose": "windup",
+      "groundPass": true,
+      "palettePass": true,
+      "legLengthsPass": true,
+      "armLengthsPass": true,
+      "torsoLeanDegrees": -18
+    },
+    {
+      "pose": "swing",
+      "groundPass": true,
+      "palettePass": true,
+      "legLengthsPass": true,
+      "armLengthsPass": true,
+      "torsoLeanDegrees": 24
+    },
+    {
+      "pose": "pull",
+      "groundPass": true,
+      "palettePass": true,
+      "legLengthsPass": true,
+      "armLengthsPass": true,
+      "torsoLeanDegrees": -28
+    }
+  ],
+  "runtimeCodeChanged": false,
+  "liveGameplayVerified": false
+}

@@ -1,0 +1,633 @@
+{
+  "baseFrame": "blue-hover-reference.png",
+  "source": "assets/vfx/mech/blue/rail-tether/lock.png",
+  "sourceSha256": "3586ca2814e37819b006ca0d11b1825d0b81d7a6714754b45b0fab12ebbe4860",
+  "splitReassembledDifferencePixels": 0,
+  "upperRotationPivot": [
+    81.0,
+    83.0
+  ],
+  "horizontalBarrelCompensation": "Original endpoint bitmap translated to the rotated wrist; never angled, stretched or replaced",
+  "partsSha256": {
+    "minimal-upper": "9bcb69650391d353df7566efe95c1d156c71058f7e9d0437bf447358eac58dbf",
+    "minimal-legs": "a48c545c8d8ea44f61f022c9afd80b0de6f236f71367c9e108d7584c002caee7",
+    "horizontal-barrel": "e2cc7ca47b4558fdf8ae53d90a870d5e3073a4bae0d9ae5d5d6acd60204f48a0"
+  },
+  "pixelEdits": {
+    "a0": [],
+    "dash": [],
+    "brake": [
+      {
+        "position": [
+          88,
+          85
+        ],
+        "rgba": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "originalPosition": [
+          85,
+          85
+        ],
+        "reason": "Keep one original waist/thigh overlap row; repair the 1px seam without new artwork."
+      },
+      {
+        "position": [
+          89,
+          85
+        ],
+        "rgba": [
+          86,
+          106,
+          137,
+          255
+        ],
+        "originalPosition": [
+          86,
+          85
+        ],
+        "reason": "Keep one original waist/thigh overlap row; repair the 1px seam without new artwork."
+      },
+      {
+        "position": [
+          90,
+          85
+        ],
+        "rgba": [
+          86,
+          106,
+          137,
+          255
+        ],
+        "originalPosition": [
+          87,
+          85
+        ],
+        "reason": "Keep one original waist/thigh overlap row; repair the 1px seam without new artwork."
+      },
+      {
+        "position": [
+          91,
+          85
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "originalPosition": [
+          88,
+          85
+        ],
+        "reason": "Keep one original waist/thigh overlap row; repair the 1px seam without new artwork."
+      },
+      {
+        "position": [
+          92,
+          85
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "originalPosition": [
+          89,
+          85
+        ],
+        "reason": "Keep one original waist/thigh overlap row; repair the 1px seam without new artwork."
+      },
+      {
+        "position": [
+          93,
+          85
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "originalPosition": [
+          90,
+          85
+        ],
+        "reason": "Keep one original waist/thigh overlap row; repair the 1px seam without new artwork."
+      },
+      {
+        "position": [
+          94,
+          85
+        ],
+        "rgba": [
+          34,
+          42,
+          92,
+          255
+        ],
+        "originalPosition": [
+          91,
+          85
+        ],
+        "reason": "Keep one original waist/thigh overlap row; repair the 1px seam without new artwork."
+      }
+    ]
+  },
+  "waistRepairEdits": {
+    "a0": [
+      {
+        "position": [
+          76,
+          84
+        ],
+        "rgba": [
+          34,
+          42,
+          92,
+          255
+        ],
+        "reason": "Close belt pinhole with existing dark blue."
+      },
+      {
+        "position": [
+          76,
+          85
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Close belt pinhole with existing deep purple."
+      },
+      {
+        "position": [
+          77,
+          84
+        ],
+        "rgba": [
+          34,
+          42,
+          92,
+          255
+        ],
+        "reason": "Close belt pinhole with existing dark blue."
+      },
+      {
+        "position": [
+          77,
+          85
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Close belt pinhole with existing deep purple."
+      },
+      {
+        "position": [
+          78,
+          96
+        ],
+        "rgba": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "reason": "Clear the isolated inherited four-pixel inner-leg fragment as requested."
+      },
+      {
+        "position": [
+          79,
+          96
+        ],
+        "rgba": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "reason": "Clear the isolated inherited four-pixel inner-leg fragment as requested."
+      },
+      {
+        "position": [
+          79,
+          97
+        ],
+        "rgba": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "reason": "Clear the isolated inherited four-pixel inner-leg fragment as requested."
+      },
+      {
+        "position": [
+          80,
+          97
+        ],
+        "rgba": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "reason": "Clear the isolated inherited four-pixel inner-leg fragment as requested."
+      }
+    ],
+    "dash": [
+      {
+        "position": [
+          79,
+          80
+        ],
+        "rgba": [
+          34,
+          42,
+          92,
+          255
+        ],
+        "reason": "Close belt pinhole with existing dark blue."
+      },
+      {
+        "position": [
+          79,
+          81
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Close belt pinhole with existing deep purple."
+      },
+      {
+        "position": [
+          80,
+          80
+        ],
+        "rgba": [
+          34,
+          42,
+          92,
+          255
+        ],
+        "reason": "Close belt pinhole with existing dark blue."
+      },
+      {
+        "position": [
+          80,
+          81
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Close belt pinhole with existing deep purple."
+      },
+      {
+        "position": [
+          96,
+          87
+        ],
+        "rgba": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "reason": "Clear the stray one-pixel hip-edge tip."
+      },
+      {
+        "position": [
+          75,
+          91
+        ],
+        "rgba": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "reason": "Clear the isolated inherited four-pixel inner-leg fragment as requested."
+      },
+      {
+        "position": [
+          76,
+          91
+        ],
+        "rgba": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "reason": "Clear the isolated inherited four-pixel inner-leg fragment as requested."
+      },
+      {
+        "position": [
+          76,
+          92
+        ],
+        "rgba": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "reason": "Clear the isolated inherited four-pixel inner-leg fragment as requested."
+      },
+      {
+        "position": [
+          77,
+          92
+        ],
+        "rgba": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "reason": "Clear the isolated inherited four-pixel inner-leg fragment as requested."
+      },
+      {
+        "position": [
+          64,
+          84
+        ],
+        "rgba": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "reason": "2026-10-03 requested check: this 3px horizontal notch is absent from the inverse-mapped accepted hover source; close with original dark overlap/outline."
+      },
+      {
+        "position": [
+          65,
+          84
+        ],
+        "rgba": [
+          34,
+          42,
+          92,
+          255
+        ],
+        "reason": "2026-10-03 requested check: this 3px horizontal notch is absent from the inverse-mapped accepted hover source; close with original dark overlap/outline."
+      },
+      {
+        "position": [
+          66,
+          84
+        ],
+        "rgba": [
+          34,
+          42,
+          92,
+          255
+        ],
+        "reason": "2026-10-03 requested check: this 3px horizontal notch is absent from the inverse-mapped accepted hover source; close with original dark overlap/outline."
+      }
+    ],
+    "brake": [
+      {
+        "position": [
+          79,
+          80
+        ],
+        "rgba": [
+          34,
+          42,
+          92,
+          255
+        ],
+        "reason": "Close belt pinhole with existing dark blue."
+      },
+      {
+        "position": [
+          79,
+          81
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Close belt pinhole with existing deep purple."
+      },
+      {
+        "position": [
+          80,
+          80
+        ],
+        "rgba": [
+          34,
+          42,
+          92,
+          255
+        ],
+        "reason": "Close belt pinhole with existing dark blue."
+      },
+      {
+        "position": [
+          80,
+          81
+        ],
+        "rgba": [
+          56,
+          0,
+          44,
+          255
+        ],
+        "reason": "Close belt pinhole with existing deep purple."
+      },
+      {
+        "position": [
+          85,
+          85
+        ],
+        "rgba": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "reason": "Continue the original black lower waist edge across the exposed seam."
+      },
+      {
+        "position": [
+          86,
+          85
+        ],
+        "rgba": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "reason": "Continue the original black lower waist edge across the exposed seam."
+      },
+      {
+        "position": [
+          87,
+          85
+        ],
+        "rgba": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "reason": "Continue the original black lower waist edge across the exposed seam."
+      },
+      {
+        "position": [
+          89,
+          85
+        ],
+        "rgba": [
+          34,
+          42,
+          92,
+          255
+        ],
+        "reason": "Remove stray light pixels from the restored overlap edge; keep this seam dark."
+      },
+      {
+        "position": [
+          90,
+          85
+        ],
+        "rgba": [
+          34,
+          42,
+          92,
+          255
+        ],
+        "reason": "Remove stray light pixels from the restored overlap edge; keep this seam dark."
+      },
+      {
+        "position": [
+          81,
+          92
+        ],
+        "rgba": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "reason": "Clear the isolated inherited four-pixel inner-leg fragment as requested."
+      },
+      {
+        "position": [
+          82,
+          92
+        ],
+        "rgba": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "reason": "Clear the isolated inherited four-pixel inner-leg fragment as requested."
+      },
+      {
+        "position": [
+          82,
+          93
+        ],
+        "rgba": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "reason": "Clear the isolated inherited four-pixel inner-leg fragment as requested."
+      },
+      {
+        "position": [
+          83,
+          93
+        ],
+        "rgba": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "reason": "Clear the isolated inherited four-pixel inner-leg fragment as requested."
+      }
+    ]
+  },
+  "seamRepair": {
+    "sourceOwnership": "Keep original arm and waist pixels through row85 in the upper group; lower-body translation begins at86. The initial split retains original hand and waist ownership. Final narrow dark repairs close belt pinholes and the D forward hip edge; explicitly listed stray pixels are cleared under the 2026-10-03 request."
+  },
+  "thrusterOriginalKitPort": [
+    10,
+    48
+  ],
+  "thrusterApprovedFramePort": [
+    57.29881731324359,
+    69.22291350702368
+  ],
+  "poseSpecs": [
+    {
+      "id": "a0",
+      "label": "A0 蓄力",
+      "upperAngle": 0,
+      "upperShift": [
+        -3,
+        4
+      ],
+      "legsShift": [
+        0,
+        4
+      ],
+      "hint": "降低4px · 上身后移3px · 不转动"
+    },
+    {
+      "id": "dash",
+      "label": "B 悬浮冲刺",
+      "upperAngle": 6,
+      "upperShift": [
+        0,
+        0
+      ],
+      "legsShift": [
+        -3,
+        -1
+      ],
+      "hint": "上半身前倾6° · 双腿后移3px、上收1px"
+    },
+    {
+      "id": "brake",
+      "label": "D 急停",
+      "upperAngle": -6,
+      "upperShift": [
+        0,
+        0
+      ],
+      "legsShift": [
+        3,
+        0
+      ],
+      "hint": "上半身后仰6° · 双腿前移3px"
+    }
+  ]
+}

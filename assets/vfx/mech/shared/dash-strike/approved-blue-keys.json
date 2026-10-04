@@ -1,0 +1,61 @@
+{
+  "date": "2026-10-03",
+  "scope": "Blue A0/B/D minimal accepted hover method, horizontal front end and waist/hip repair; includes the specifically requested inspection correction.",
+  "status": "user-approved",
+  "referenceSha256": "3586ca2814e37819b006ca0d11b1825d0b81d7a6714754b45b0fab12ebbe4860",
+  "followupInspection": {
+    "date": "2026-10-03",
+    "a0": {
+      "framePosition": [
+        66,
+        76
+      ],
+      "sourcePosition": [
+        69,
+        72
+      ],
+      "sourceHasHole": true,
+      "action": "preserved-original-hole"
+    },
+    "dash": {
+      "framePositions": [
+        [
+          64,
+          84
+        ],
+        [
+          65,
+          84
+        ],
+        [
+          66,
+          84
+        ]
+      ],
+      "sourcePositions": [
+        [
+          64,
+          86
+        ],
+        [
+          65,
+          86
+        ],
+        [
+          66,
+          86
+        ]
+      ],
+      "sourceHasGap": false,
+      "action": "closed-three-new-seam-pixels"
+    },
+    "unchanged": "Accepted upper movement, nozzle, barrel and remaining anatomy."
+  },
+  "sha256": {
+    "blue-a0.png": "2328238e98ad95d37770ff565777fdc215332f3f232498b09bd1d1b19606f111",
+    "blue-dash.png": "48882baadfec8bc126dc9bf30d9eb98e0400a4dee54bb3386ad7335b80e6da8a",
+    "blue-brake.png": "2e3f459a2050555fa552f813682809de3e5b9e934078ba6c254dc13482de8437",
+    "blue-keys.png": "1319e7d7d51212b221e9222ab874d491d110a945c9e8da6cb60941dd72b6d7f0"
+  },
+  "otherKeyPosesApproved": false
+}

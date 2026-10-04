@@ -1,0 +1,207 @@
+{
+  "date": "2026-10-03",
+  "frameSize": [
+    192,
+    192
+  ],
+  "pivot": {
+    "x": 96,
+    "y": 128
+  },
+  "scale": {
+    "numerator": 25,
+    "denominator": 6
+  },
+  "colors": {
+    "purple": {
+      "source": "assets\\images\\rework\\purple_melee_original_pixels_v1.png",
+      "sourceSha256": "9c0317b8ccc9115c286b19ac45403dd397fb566428f7a838d20e992ee9ca2622",
+      "sourceCropDifferencePixels": 0,
+      "referenceToOriginalDifferencePixels": 0,
+      "registrationShiftFromIdle": [
+        0,
+        -12
+      ],
+      "splitReassembledDifferencePixels": 0,
+      "wholeBodyRotated": false,
+      "wholeBodyStretched": false,
+      "newIK": false,
+      "newBodyPainting": false,
+      "frames": {
+        "a0": {
+          "mainBodyAndLegsConnected": true,
+          "newDetachedWaistClusters": 0,
+          "listedWaistAndForearmOpeningsClosed": true,
+          "preservedOriginalNegativeSpaces": "Original small contour, hand and inter-leg spaces remain; see original approved cel. Purple detached upper decoration is inherited from the source, not a waist fragment.",
+          "sourcePaletteOnly": true,
+          "binaryAlpha": true,
+          "silhouetteMatches": true,
+          "horizontalBarrelPixelsUnchanged": true,
+          "upperAngleDeltaDegrees": 0,
+          "legRotationDegrees": 0,
+          "waistRepairChangedPixels": 2,
+          "outsideListedEditsDifferencePixels": 0,
+          "sha256": "74084f231d79c5f5c710ee7dde80ad47bc4658da5eff7dbdbd6eb351122cb9c1"
+        },
+        "dash": {
+          "mainBodyAndLegsConnected": true,
+          "newDetachedWaistClusters": 0,
+          "listedWaistAndForearmOpeningsClosed": true,
+          "preservedOriginalNegativeSpaces": "Original small contour, hand and inter-leg spaces remain; see original approved cel. Purple detached upper decoration is inherited from the source, not a waist fragment.",
+          "sourcePaletteOnly": true,
+          "binaryAlpha": true,
+          "silhouetteMatches": true,
+          "horizontalBarrelPixelsUnchanged": true,
+          "upperAngleDeltaDegrees": 6,
+          "legRotationDegrees": 0,
+          "waistRepairChangedPixels": 18,
+          "outsideListedEditsDifferencePixels": 0,
+          "sha256": "4b98981564b3d05285dc85bdfb8b14b3e17e6110d73b4b9bdb3858a16f281da3"
+        },
+        "brake": {
+          "mainBodyAndLegsConnected": true,
+          "newDetachedWaistClusters": 0,
+          "listedWaistAndForearmOpeningsClosed": true,
+          "preservedOriginalNegativeSpaces": "Original small contour, hand and inter-leg spaces remain; see original approved cel. Purple detached upper decoration is inherited from the source, not a waist fragment.",
+          "sourcePaletteOnly": true,
+          "binaryAlpha": true,
+          "silhouetteMatches": true,
+          "horizontalBarrelPixelsUnchanged": true,
+          "upperAngleDeltaDegrees": -6,
+          "legRotationDegrees": 0,
+          "waistRepairChangedPixels": 26,
+          "outsideListedEditsDifferencePixels": 0,
+          "sha256": "70478d52932f534016b344fb4582429178ab1a7af15a17404f000171b62ba4ef"
+        }
+      }
+    },
+    "green": {
+      "source": "assets\\images\\rework\\green_melee_original_pixels_v1.png",
+      "sourceSha256": "5608c68e0806b075291fbb76b016c08578a61bd2a535d0130a8485cdece7752a",
+      "sourceCropDifferencePixels": 0,
+      "referenceToOriginalDifferencePixels": 0,
+      "registrationShiftFromIdle": [
+        0,
+        -12
+      ],
+      "splitReassembledDifferencePixels": 0,
+      "wholeBodyRotated": false,
+      "wholeBodyStretched": false,
+      "newIK": false,
+      "newBodyPainting": false,
+      "frames": {
+        "a0": {
+          "mainBodyAndLegsConnected": true,
+          "newDetachedWaistClusters": 0,
+          "listedWaistAndForearmOpeningsClosed": true,
+          "preservedOriginalNegativeSpaces": "Original small contour, hand and inter-leg spaces remain; see original approved cel. Purple detached upper decoration is inherited from the source, not a waist fragment.",
+          "sourcePaletteOnly": true,
+          "binaryAlpha": true,
+          "silhouetteMatches": true,
+          "horizontalBarrelPixelsUnchanged": true,
+          "upperAngleDeltaDegrees": 0,
+          "legRotationDegrees": 0,
+          "waistRepairChangedPixels": 0,
+          "outsideListedEditsDifferencePixels": 0,
+          "sha256": "402cf0368663dd65da309b158babd018b892b3318c6c17abdcda7e10f9593529"
+        },
+        "dash": {
+          "mainBodyAndLegsConnected": true,
+          "newDetachedWaistClusters": 0,
+          "listedWaistAndForearmOpeningsClosed": true,
+          "preservedOriginalNegativeSpaces": "Original small contour, hand and inter-leg spaces remain; see original approved cel. Purple detached upper decoration is inherited from the source, not a waist fragment.",
+          "sourcePaletteOnly": true,
+          "binaryAlpha": true,
+          "silhouetteMatches": true,
+          "horizontalBarrelPixelsUnchanged": true,
+          "upperAngleDeltaDegrees": 6,
+          "legRotationDegrees": 0,
+          "waistRepairChangedPixels": 5,
+          "outsideListedEditsDifferencePixels": 0,
+          "sha256": "cc0efd27329bb16a3fdb3a3e367ead05ea600e581539a72231ec7b33f3fa6a73"
+        },
+        "brake": {
+          "mainBodyAndLegsConnected": true,
+          "newDetachedWaistClusters": 0,
+          "listedWaistAndForearmOpeningsClosed": true,
+          "preservedOriginalNegativeSpaces": "Original small contour, hand and inter-leg spaces remain; see original approved cel. Purple detached upper decoration is inherited from the source, not a waist fragment.",
+          "sourcePaletteOnly": true,
+          "binaryAlpha": true,
+          "silhouetteMatches": true,
+          "horizontalBarrelPixelsUnchanged": true,
+          "upperAngleDeltaDegrees": -6,
+          "legRotationDegrees": 0,
+          "waistRepairChangedPixels": 18,
+          "outsideListedEditsDifferencePixels": 0,
+          "sha256": "f37fb35bf141b7f20e81734e085858968b6b6f9f18b772bcff273ea23d54d728"
+        }
+      }
+    }
+  },
+  "newWaistOpeningsClosedRegions": {
+    "purple": {
+      "a0": [
+        [
+          80,
+          96,
+          81,
+          98
+        ]
+      ],
+      "dash": [
+        [
+          94,
+          87,
+          95,
+          93
+        ]
+      ],
+      "brake": [
+        [
+          83,
+          92,
+          84,
+          94
+        ],
+        [
+          94,
+          92,
+          102,
+          93
+        ],
+        [
+          95,
+          93,
+          103,
+          94
+        ]
+      ]
+    },
+    "green": {
+      "a0": [],
+      "dash": [
+        [
+          91,
+          83,
+          92,
+          88
+        ]
+      ],
+      "brake": [
+        [
+          89,
+          67,
+          90,
+          74
+        ],
+        [
+          84,
+          88,
+          95,
+          89
+        ]
+      ]
+    }
+  },
+  "visualInspection": "Original reference and A0/B/D compared side by side at x4 nearest-neighbor pixels. Each color retains its original shape, proportions and source palette; narrow hip and forearm seams repaired without adding body or motion FX."
+}

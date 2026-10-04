@@ -1,0 +1,1528 @@
+{
+  "schemaVersion": 1,
+  "packageId": "mech.blue.anchor-sweep",
+  "kind": "mech",
+  "status": "implemented-awaiting-review",
+  "sheets": [
+    {
+      "id": "blue-anchor-keys",
+      "file": "keyposes.png",
+      "frameWidth": 192,
+      "frameHeight": 192,
+      "columns": 3,
+      "rows": 1,
+      "frameCount": 3,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 6
+      },
+      "pivot": {
+        "x": 96,
+        "y": 128
+      },
+      "mirrorX": true,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "actor",
+      "stretch": "none",
+      "palette": "palettes/blue.png"
+    },
+    {
+      "id": "blue-anchor-windup",
+      "file": "windup-frames.png",
+      "frameWidth": 192,
+      "frameHeight": 192,
+      "columns": 6,
+      "rows": 1,
+      "frameCount": 6,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 6
+      },
+      "pivot": {
+        "x": 96,
+        "y": 128
+      },
+      "mirrorX": true,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "actor",
+      "stretch": "none",
+      "palette": "palettes/blue.png"
+    },
+    {
+      "id": "blue-anchor-sweep",
+      "file": "sweep-frames.png",
+      "frameWidth": 192,
+      "frameHeight": 192,
+      "columns": 6,
+      "rows": 1,
+      "frameCount": 6,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 6
+      },
+      "pivot": {
+        "x": 96,
+        "y": 128
+      },
+      "mirrorX": true,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "actor",
+      "stretch": "none",
+      "palette": "palettes/blue.png"
+    },
+    {
+      "id": "blue-anchor-snag-pull",
+      "file": "snag-pull-frames.png",
+      "frameWidth": 192,
+      "frameHeight": 192,
+      "columns": 6,
+      "rows": 1,
+      "frameCount": 6,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 6
+      },
+      "pivot": {
+        "x": 96,
+        "y": 128
+      },
+      "mirrorX": true,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "actor",
+      "stretch": "none",
+      "palette": "palettes/blue.png"
+    },
+    {
+      "id": "blue-anchor-recover",
+      "file": "recover-frames.png",
+      "frameWidth": 192,
+      "frameHeight": 192,
+      "columns": 6,
+      "rows": 1,
+      "frameCount": 6,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 6
+      },
+      "pivot": {
+        "x": 96,
+        "y": 128
+      },
+      "mirrorX": true,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "actor",
+      "stretch": "none",
+      "palette": "palettes/blue.png"
+    },
+    {
+      "id": "blue-anchor-snag-recover",
+      "file": "snag-recover-frames.png",
+      "frameWidth": 192,
+      "frameHeight": 192,
+      "columns": 6,
+      "rows": 1,
+      "frameCount": 6,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 6
+      },
+      "pivot": {
+        "x": 96,
+        "y": 128
+      },
+      "mirrorX": true,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "actor",
+      "stretch": "none",
+      "palette": "palettes/blue.png"
+    },
+    {
+      "id": "blue-anchor-sweep-smear",
+      "file": "sweep-smear.png",
+      "frameWidth": 192,
+      "frameHeight": 192,
+      "columns": 2,
+      "rows": 1,
+      "frameCount": 2,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 6
+      },
+      "pivot": {
+        "x": 96,
+        "y": 128
+      },
+      "mirrorX": true,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "actor",
+      "stretch": "none",
+      "palette": "palettes/blue.png"
+    }
+  ],
+  "animations": [
+    {
+      "id": "windup-key",
+      "sheet": "blue-anchor-keys",
+      "frames": [
+        0
+      ],
+      "durationsMs": [
+        1000
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "swing-key",
+      "sheet": "blue-anchor-keys",
+      "frames": [
+        1
+      ],
+      "durationsMs": [
+        1000
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "pull-key",
+      "sheet": "blue-anchor-keys",
+      "frames": [
+        2
+      ],
+      "durationsMs": [
+        1000
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "windup",
+      "sheet": "blue-anchor-windup",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        180,
+        300,
+        380,
+        280,
+        240,
+        220
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "sweep",
+      "sheet": "blue-anchor-sweep",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        150,
+        100,
+        50,
+        30,
+        10,
+        10
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "snag-pull",
+      "sheet": "blue-anchor-snag-pull",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        120,
+        120,
+        160,
+        180,
+        200,
+        220
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "recover",
+      "sheet": "blue-anchor-recover",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        200,
+        100,
+        110,
+        130,
+        150,
+        160
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "snag-recover",
+      "sheet": "blue-anchor-snag-recover",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        200,
+        100,
+        110,
+        130,
+        150,
+        160
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "sweep-smear",
+      "sheet": "blue-anchor-sweep-smear",
+      "frames": [
+        0,
+        1
+      ],
+      "durationsMs": [
+        30,
+        10
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": []
+    }
+  ],
+  "frameData": {
+    "blue-anchor-keys": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 49,
+          "y": 53,
+          "width": 60,
+          "height": 75
+        },
+        "sockets": {
+          "support-grip": {
+            "x": 70.2209,
+            "y": 60.2913
+          },
+          "grip": {
+            "x": 67.7085,
+            "y": 64.3422
+          },
+          "back": {
+            "x": 61.1718,
+            "y": 90.5162
+          }
+        },
+        "contacts": [
+          {
+            "x": 62,
+            "y": 128
+          },
+          {
+            "x": 102,
+            "y": 128
+          }
+        ]
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 54,
+          "y": 66,
+          "width": 81,
+          "height": 62
+        },
+        "sockets": {
+          "support-grip": {
+            "x": 127.9518,
+            "y": 89.4498
+          },
+          "grip": {
+            "x": 114.9668,
+            "y": 98.5094
+          },
+          "back": {
+            "x": 75.6181,
+            "y": 80.4551
+          }
+        },
+        "contacts": [
+          {
+            "x": 62,
+            "y": 128
+          },
+          {
+            "x": 102,
+            "y": 128
+          }
+        ]
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 45,
+          "y": 67,
+          "width": 73,
+          "height": 61
+        },
+        "sockets": {
+          "support-grip": {
+            "x": 110.8957,
+            "y": 80.8232
+          },
+          "grip": {
+            "x": 100.6359,
+            "y": 86.3091
+          },
+          "back": {
+            "x": 56.3053,
+            "y": 94.149
+          }
+        },
+        "contacts": [
+          {
+            "x": 62,
+            "y": 128
+          },
+          {
+            "x": 102,
+            "y": 128
+          }
+        ]
+      }
+    ],
+    "blue-anchor-windup": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 53,
+          "y": 70,
+          "width": 76,
+          "height": 58
+        },
+        "sockets": {
+          "support-grip": {
+            "x": 121.9543,
+            "y": 87.9541
+          },
+          "grip": {
+            "x": 109.9543,
+            "y": 92.0459
+          },
+          "back": {
+            "x": 66.0,
+            "y": 85.0
+          }
+        },
+        "contacts": [
+          {
+            "x": 62,
+            "y": 128
+          },
+          {
+            "x": 102,
+            "y": 128
+          }
+        ]
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 52,
+          "y": 70,
+          "width": 75,
+          "height": 58
+        },
+        "sockets": {
+          "support-grip": {
+            "x": 120.6809,
+            "y": 81.0568
+          },
+          "grip": {
+            "x": 109.247,
+            "y": 86.1085
+          },
+          "back": {
+            "x": 65.442,
+            "y": 85.48
+          }
+        },
+        "contacts": [
+          {
+            "x": 62,
+            "y": 128
+          },
+          {
+            "x": 102,
+            "y": 128
+          }
+        ]
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 52,
+          "y": 61,
+          "width": 69,
+          "height": 67
+        },
+        "sockets": {
+          "support-grip": {
+            "x": 114.0647,
+            "y": 68.5839
+          },
+          "grip": {
+            "x": 104.3391,
+            "y": 75.1027
+          },
+          "back": {
+            "x": 64.3726,
+            "y": 86.4915
+          }
+        },
+        "contacts": [
+          {
+            "x": 62,
+            "y": 128
+          },
+          {
+            "x": 102,
+            "y": 128
+          }
+        ]
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 50,
+          "y": 50,
+          "width": 59,
+          "height": 78
+        },
+        "sockets": {
+          "support-grip": {
+            "x": 96.5005,
+            "y": 57.071
+          },
+          "grip": {
+            "x": 90.167,
+            "y": 64.119
+          },
+          "back": {
+            "x": 62.8928,
+            "y": 88.1295
+          }
+        },
+        "contacts": [
+          {
+            "x": 62,
+            "y": 128
+          },
+          {
+            "x": 102,
+            "y": 128
+          }
+        ]
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 50,
+          "y": 50,
+          "width": 59,
+          "height": 78
+        },
+        "sockets": {
+          "support-grip": {
+            "x": 79.4185,
+            "y": 56.6073
+          },
+          "grip": {
+            "x": 75.7712,
+            "y": 62.2598
+          },
+          "back": {
+            "x": 61.7819,
+            "y": 89.5961
+          }
+        },
+        "contacts": [
+          {
+            "x": 62,
+            "y": 128
+          },
+          {
+            "x": 102,
+            "y": 128
+          }
+        ]
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 49,
+          "y": 53,
+          "width": 60,
+          "height": 75
+        },
+        "sockets": {
+          "support-grip": {
+            "x": 70.2209,
+            "y": 60.2913
+          },
+          "grip": {
+            "x": 67.7085,
+            "y": 64.3422
+          },
+          "back": {
+            "x": 61.1718,
+            "y": 90.5162
+          }
+        },
+        "contacts": [
+          {
+            "x": 62,
+            "y": 128
+          },
+          {
+            "x": 102,
+            "y": 128
+          }
+        ]
+      }
+    ],
+    "blue-anchor-sweep": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 49,
+          "y": 53,
+          "width": 60,
+          "height": 75
+        },
+        "sockets": {
+          "support-grip": {
+            "x": 70.2209,
+            "y": 60.2913
+          },
+          "grip": {
+            "x": 67.7085,
+            "y": 64.3422
+          },
+          "back": {
+            "x": 61.1718,
+            "y": 90.5162
+          }
+        },
+        "contacts": [
+          {
+            "x": 62,
+            "y": 128
+          },
+          {
+            "x": 102,
+            "y": 128
+          }
+        ]
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 50,
+          "y": 51,
+          "width": 59,
+          "height": 77
+        },
+        "sockets": {
+          "support-grip": {
+            "x": 78.1184,
+            "y": 57.4886
+          },
+          "grip": {
+            "x": 75.5864,
+            "y": 62.4663
+          },
+          "back": {
+            "x": 62.4652,
+            "y": 88.8226
+          }
+        },
+        "contacts": [
+          {
+            "x": 62,
+            "y": 128
+          },
+          {
+            "x": 102,
+            "y": 128
+          }
+        ]
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 52,
+          "y": 50,
+          "width": 57,
+          "height": 78
+        },
+        "sockets": {
+          "support-grip": {
+            "x": 95.4529,
+            "y": 57.2624
+          },
+          "grip": {
+            "x": 91.9661,
+            "y": 64.2898
+          },
+          "back": {
+            "x": 65.4745,
+            "y": 85.7764
+          }
+        },
+        "contacts": [
+          {
+            "x": 62,
+            "y": 128
+          },
+          {
+            "x": 102,
+            "y": 128
+          }
+        ]
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 54,
+          "y": 61,
+          "width": 70,
+          "height": 67
+        },
+        "sockets": {
+          "support-grip": {
+            "x": 116.4368,
+            "y": 68.5007
+          },
+          "grip": {
+            "x": 109.3792,
+            "y": 77.7677
+          },
+          "back": {
+            "x": 70.2328,
+            "y": 82.5559
+          }
+        },
+        "contacts": [
+          {
+            "x": 62,
+            "y": 128
+          },
+          {
+            "x": 102,
+            "y": 128
+          }
+        ]
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 54,
+          "y": 66,
+          "width": 78,
+          "height": 62
+        },
+        "sockets": {
+          "support-grip": {
+            "x": 125.7134,
+            "y": 82.2677
+          },
+          "grip": {
+            "x": 114.7521,
+            "y": 91.7846
+          },
+          "back": {
+            "x": 73.8841,
+            "y": 80.9831
+          }
+        },
+        "contacts": [
+          {
+            "x": 62,
+            "y": 128
+          },
+          {
+            "x": 102,
+            "y": 128
+          }
+        ]
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 54,
+          "y": 66,
+          "width": 81,
+          "height": 62
+        },
+        "sockets": {
+          "support-grip": {
+            "x": 127.9518,
+            "y": 89.4498
+          },
+          "grip": {
+            "x": 114.9668,
+            "y": 98.5094
+          },
+          "back": {
+            "x": 75.6181,
+            "y": 80.4551
+          }
+        },
+        "contacts": [
+          {
+            "x": 62,
+            "y": 128
+          },
+          {
+            "x": 102,
+            "y": 128
+          }
+        ]
+      }
+    ],
+    "blue-anchor-snag-pull": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 54,
+          "y": 66,
+          "width": 81,
+          "height": 62
+        },
+        "sockets": {
+          "support-grip": {
+            "x": 127.9518,
+            "y": 89.4498
+          },
+          "grip": {
+            "x": 114.9668,
+            "y": 98.5094
+          },
+          "back": {
+            "x": 75.6181,
+            "y": 80.4551
+          }
+        },
+        "contacts": [
+          {
+            "x": 62,
+            "y": 128
+          },
+          {
+            "x": 102,
+            "y": 128
+          }
+        ]
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 54,
+          "y": 67,
+          "width": 77,
+          "height": 61
+        },
+        "sockets": {
+          "support-grip": {
+            "x": 125.0131,
+            "y": 86.8375
+          },
+          "grip": {
+            "x": 112.6709,
+            "y": 95.3356
+          },
+          "back": {
+            "x": 70.8531,
+            "y": 81.9776
+          }
+        },
+        "contacts": [
+          {
+            "x": 62,
+            "y": 128
+          },
+          {
+            "x": 102,
+            "y": 128
+          }
+        ]
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 51,
+          "y": 69,
+          "width": 75,
+          "height": 59
+        },
+        "sockets": {
+          "support-grip": {
+            "x": 119.1539,
+            "y": 83.2651
+          },
+          "grip": {
+            "x": 107.8425,
+            "y": 90.6124
+          },
+          "back": {
+            "x": 63.4047,
+            "y": 86.261
+          }
+        },
+        "contacts": [
+          {
+            "x": 62,
+            "y": 128
+          },
+          {
+            "x": 102,
+            "y": 128
+          }
+        ]
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 47,
+          "y": 67,
+          "width": 73,
+          "height": 61
+        },
+        "sockets": {
+          "support-grip": {
+            "x": 113.6854,
+            "y": 81.3553
+          },
+          "grip": {
+            "x": 103.1199,
+            "y": 87.5131
+          },
+          "back": {
+            "x": 58.3072,
+            "y": 91.2866
+          }
+        },
+        "contacts": [
+          {
+            "x": 62,
+            "y": 128
+          },
+          {
+            "x": 102,
+            "y": 128
+          }
+        ]
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 45,
+          "y": 67,
+          "width": 73,
+          "height": 61
+        },
+        "sockets": {
+          "support-grip": {
+            "x": 110.8957,
+            "y": 80.8232
+          },
+          "grip": {
+            "x": 100.6359,
+            "y": 86.3091
+          },
+          "back": {
+            "x": 56.3053,
+            "y": 94.149
+          }
+        },
+        "contacts": [
+          {
+            "x": 62,
+            "y": 128
+          },
+          {
+            "x": 102,
+            "y": 128
+          }
+        ]
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 45,
+          "y": 67,
+          "width": 73,
+          "height": 61
+        },
+        "sockets": {
+          "support-grip": {
+            "x": 110.8957,
+            "y": 80.8232
+          },
+          "grip": {
+            "x": 100.6359,
+            "y": 86.3091
+          },
+          "back": {
+            "x": 56.3053,
+            "y": 94.149
+          }
+        },
+        "contacts": [
+          {
+            "x": 62,
+            "y": 128
+          },
+          {
+            "x": 102,
+            "y": 128
+          }
+        ]
+      }
+    ],
+    "blue-anchor-recover": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 54,
+          "y": 66,
+          "width": 81,
+          "height": 62
+        },
+        "sockets": {
+          "support-grip": {
+            "x": 127.9518,
+            "y": 89.4498
+          },
+          "grip": {
+            "x": 114.9668,
+            "y": 98.5094
+          },
+          "back": {
+            "x": 75.6181,
+            "y": 80.4551
+          }
+        },
+        "contacts": [
+          {
+            "x": 62,
+            "y": 128
+          },
+          {
+            "x": 102,
+            "y": 128
+          }
+        ]
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 54,
+          "y": 66,
+          "width": 81,
+          "height": 62
+        },
+        "sockets": {
+          "support-grip": {
+            "x": 127.5528,
+            "y": 89.252
+          },
+          "grip": {
+            "x": 114.6493,
+            "y": 97.9305
+          },
+          "back": {
+            "x": 74.7863,
+            "y": 80.6816
+          }
+        },
+        "contacts": [
+          {
+            "x": 62,
+            "y": 128
+          },
+          {
+            "x": 102,
+            "y": 128
+          }
+        ]
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 54,
+          "y": 66,
+          "width": 80,
+          "height": 62
+        },
+        "sockets": {
+          "support-grip": {
+            "x": 126.6537,
+            "y": 88.8734
+          },
+          "grip": {
+            "x": 113.9225,
+            "y": 96.7319
+          },
+          "back": {
+            "x": 73.0465,
+            "y": 81.2457
+          }
+        },
+        "contacts": [
+          {
+            "x": 62,
+            "y": 128
+          },
+          {
+            "x": 102,
+            "y": 128
+          }
+        ]
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 54,
+          "y": 67,
+          "width": 78,
+          "height": 61
+        },
+        "sockets": {
+          "support-grip": {
+            "x": 124.9079,
+            "y": 88.3523
+          },
+          "grip": {
+            "x": 112.476,
+            "y": 94.7321
+          },
+          "back": {
+            "x": 70.0886,
+            "y": 82.5081
+          }
+        },
+        "contacts": [
+          {
+            "x": 62,
+            "y": 128
+          },
+          {
+            "x": 102,
+            "y": 128
+          }
+        ]
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 54,
+          "y": 69,
+          "width": 76,
+          "height": 59
+        },
+        "sockets": {
+          "support-grip": {
+            "x": 122.9792,
+            "y": 88.0334
+          },
+          "grip": {
+            "x": 110.8381,
+            "y": 92.8965
+          },
+          "back": {
+            "x": 67.3098,
+            "y": 84.0937
+          }
+        },
+        "contacts": [
+          {
+            "x": 62,
+            "y": 128
+          },
+          {
+            "x": 102,
+            "y": 128
+          }
+        ]
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 53,
+          "y": 70,
+          "width": 76,
+          "height": 58
+        },
+        "sockets": {
+          "support-grip": {
+            "x": 121.9543,
+            "y": 87.9541
+          },
+          "grip": {
+            "x": 109.9543,
+            "y": 92.0459
+          },
+          "back": {
+            "x": 66.0,
+            "y": 85.0
+          }
+        },
+        "contacts": [
+          {
+            "x": 62,
+            "y": 128
+          },
+          {
+            "x": 102,
+            "y": 128
+          }
+        ]
+      }
+    ],
+    "blue-anchor-snag-recover": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 45,
+          "y": 67,
+          "width": 73,
+          "height": 61
+        },
+        "sockets": {
+          "support-grip": {
+            "x": 110.8957,
+            "y": 80.8232
+          },
+          "grip": {
+            "x": 100.6359,
+            "y": 86.3091
+          },
+          "back": {
+            "x": 56.3053,
+            "y": 94.149
+          }
+        },
+        "contacts": [
+          {
+            "x": 62,
+            "y": 128
+          },
+          {
+            "x": 102,
+            "y": 128
+          }
+        ]
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 45,
+          "y": 67,
+          "width": 74,
+          "height": 61
+        },
+        "sockets": {
+          "support-grip": {
+            "x": 111.8497,
+            "y": 81.2515
+          },
+          "grip": {
+            "x": 101.413,
+            "y": 86.6614
+          },
+          "back": {
+            "x": 56.9078,
+            "y": 93.3078
+          }
+        },
+        "contacts": [
+          {
+            "x": 62,
+            "y": 128
+          },
+          {
+            "x": 102,
+            "y": 128
+          }
+        ]
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 47,
+          "y": 67,
+          "width": 73,
+          "height": 61
+        },
+        "sockets": {
+          "support-grip": {
+            "x": 113.8467,
+            "y": 82.2467
+          },
+          "grip": {
+            "x": 103.053,
+            "y": 87.471
+          },
+          "back": {
+            "x": 58.2957,
+            "y": 91.5711
+          }
+        },
+        "contacts": [
+          {
+            "x": 62,
+            "y": 128
+          },
+          {
+            "x": 102,
+            "y": 128
+          }
+        ]
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 49,
+          "y": 68,
+          "width": 75,
+          "height": 60
+        },
+        "sockets": {
+          "support-grip": {
+            "x": 117.2464,
+            "y": 84.2791
+          },
+          "grip": {
+            "x": 105.8932,
+            "y": 89.1046
+          },
+          "back": {
+            "x": 61.0847,
+            "y": 88.7056
+          }
+        },
+        "contacts": [
+          {
+            "x": 62,
+            "y": 128
+          },
+          {
+            "x": 102,
+            "y": 128
+          }
+        ]
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 52,
+          "y": 69,
+          "width": 75,
+          "height": 59
+        },
+        "sockets": {
+          "support-grip": {
+            "x": 120.4452,
+            "y": 86.6493
+          },
+          "grip": {
+            "x": 108.6334,
+            "y": 91.0005
+          },
+          "back": {
+            "x": 64.272,
+            "y": 86.1469
+          }
+        },
+        "contacts": [
+          {
+            "x": 62,
+            "y": 128
+          },
+          {
+            "x": 102,
+            "y": 128
+          }
+        ]
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 53,
+          "y": 70,
+          "width": 76,
+          "height": 58
+        },
+        "sockets": {
+          "support-grip": {
+            "x": 121.9543,
+            "y": 87.9541
+          },
+          "grip": {
+            "x": 109.9543,
+            "y": 92.0459
+          },
+          "back": {
+            "x": 66.0,
+            "y": 85.0
+          }
+        },
+        "contacts": [
+          {
+            "x": 62,
+            "y": 128
+          },
+          {
+            "x": 102,
+            "y": 128
+          }
+        ]
+      }
+    ],
+    "blue-anchor-sweep-smear": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 70,
+          "y": 52,
+          "width": 51,
+          "height": 39
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 86,
+          "y": 63,
+          "width": 45,
+          "height": 37
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ]
+  },
+  "audio": [],
+  "sources": [
+    {
+      "files": [
+        "keyposes.png",
+        "windup-frames.png",
+        "sweep-frames.png",
+        "snag-pull-frames.png",
+        "recover-frames.png",
+        "snag-recover-frames.png",
+        "sweep-smear.png"
+      ],
+      "classification": "modified",
+      "origin": "assets/images/boss/blue_idle.png frame 0; existing-project rig from commit 00518ff",
+      "license": "existing-project-asset",
+      "changes": "Original-pixel articulation; independent free-hand pixels plus armor strips form knuckles and thumb; Scale2x x3 rotation. No generative redraw. 192px frame at unchanged 25/6 scale. Review-only chain excluded."
+    }
+  ],
+  "approvals": [
+    {
+      "date": "2026-09-29",
+      "scope": "Revised windup / swing / pull key poses: visible gripping hands and exaggerated body actions; excludes intermediate frames, full chain VFX and live integration.",
+      "status": "user-approved"
+    },
+    {
+      "date": "2026-09-29",
+      "scope": "Normal-route motion-preview.gif: effortful slow raise, accelerating heavy sweep, smear alignment and slow recovery. Does not approve full chain VFX or live integration; snag-pull timing not newly approved.",
+      "status": "user-approved"
+    }
+  ],
+  "runtimeUse": {
+    "auditDate": "2026-10-04",
+    "activeOnMain": false,
+    "classification": "approved-historical-motion-package",
+    "canonicalCurrentPackageId": "mech.blue.anchor-overhead-strike",
+    "currentActorFrameSize": {
+      "width": 192,
+      "height": 192
+    },
+    "currentActorPivot": {
+      "x": 96,
+      "y": 128
+    },
+    "legacyKeyApproval": "approved-keys.json",
+    "legacyMotionApproval": "approved-motion.json",
+    "rule": "Retain the192px2026-09-29 approved source package as a whole. The128px core draft is a different unapproved pose set, not a padding conversion. Do not mix its PNGs, pivot, grip or manifest with this approved set, and do not replace the current main overhead-strike playback with this historical package."
+  }
+}
