@@ -1,0 +1,40 @@
+# Boss 布局层：实现与接入方案（2026-10-04）
+状态：已批准待实现范围内的实现方案；推荐调参未获观感/手感确认。
+目标：复用实际学习记忆，把既有技能串成有破绽的局；不增加技能或伤害。
+范围：只新增 src/Systems/boss-ai/ 与配套检查/预览文件，不修改 boss-core 技能、地图几何或已通过特效。
+
+## 数据结构与调度
+- PloyDefinition：id、区域、铺垫/收网技能、适用画像、破绽、正常技能接口。首局 herding-jet（赶入喷流）。
+- PloyState：独立流水 id、方向、起手 Boss 位置、目标、实际 castId、铺垫/等待/收网/结算状态与超时。目标只在技能正常锁定帧提交，不逐帧改已锁定目标。
+- PloyMemory：每局破解证据与连续破解次数；证据按同一世界钟 60 秒半衰期衰减。连破两次暂避该局，只有存在可靠相反画像才反向使用。
+- Profile：优先 core 提供；兼容读取 FullPortLearning 实际 action:* 分数。无观察数据不出局；不读取按键队列、不填假样本、不制造设施使用次数。
+- 打分：方向可靠性×0.65 + 有效样本强度×0.35，减破解证据×0.2；有效方向样本至少2.5、占比至少0.65、最终分至少0.6。无可行目标或技能不满足原互斥/冷却，返回原单招轮转。
+- 接入点：FullPortPressure.selectAttack 的实例包装（只在原攻击准备流程放行后选局）；e.log 的实例包装仅旁听真实施放/命中/打断。scene preupdate 做清理和完成检测。卸载时恢复原方法，不覆盖别人后来安装的包装。
+- 第一局：Boss 在常逃方向的反侧发起既有 scare → 保持正常收招与下一招间隔 → 仍在同侧才使用 shaftJet。玩家绕到初始Boss身后、跨区、Parry或环境反击都立即结束本局，保留既有已释放危险物。
+- 没有 core 的目标参数接口时仅调用原生 start，不写 action/columns。此模式明确标 legacy-current-position，收网只锁当前真实玩家点；预判方向目标等待 core 接口，不宣称已实现。
+
+## 推荐调参表（未逐项确认）
+| 参数 | 默认 | 理由 |
+|---|---:|---|
+| 阶段 II / III 门槛 | 主能源0.70 / 0.35 | 沿用旧Boss阶段参数；core正式阶段接口优先 |
+| 局间隔 II / III / 狂暴 | 45000 / 30000 / 20000ms | 任务书推荐值，按世界钟 |
+| 首次局等待 | 当前阶段完整间隔 | 阶段I不提前蓄积立即连局 |
+| 有效方向样本 / 占比 / 分数 | 2.5 / 0.65 / 0.60 | 避免偶发移动当习惯 |
+| 破解分数惩罚 / 半衰期 | 0.20 / 60000ms | 复用学习衰减尺度 |
+| 每局总超时 | 18000ms | 等接口/地形失效时退回单招，不占死调度 |
+| 铺垫位置 | Boss与玩家270–850，脚底差<140 | 完整复用原scare门槛 |
+
+## 公平与接口
+原技能决定伤害、预警、实体位置、飞行与冷却；布局不缩短预警，不重置技能冷却、不提前nextAttack、不移动演员。直接攻击与持续封锁占位和穿透互斥从native候选门槛保守复用。重力后近身锁、离屏不出招、Parry宽限、巡览/胜负禁攻照常。
+事件：ploy-start {ployId,sequenceId,region,setupSkill,direction,mode}；ploy-spring {ployId,sequenceId,skill,target,castId,mode}；ploy-result {ployId,sequenceId,result,reason}。结果只能由本局实际cast命中/结算、真实Parry和环境命中给出；普通被迫取消不算破解。
+
+## 给 boss-core 的数据接口请求
+1. castBossSkill({skill,target:{x,y},intent,sequenceId})：按原合法性/冷却/互斥启动一次；返回 {accepted,castId,lockedTarget,warningMs,mode} 或 {accepted:false,reason}。scare与shaftJet优先。不得由布局层写技能内部数据。
+2. getBossPlayerProfile()：方向（left/right有效样本与占比）、blink使用时机、设施使用/真实出口、Parry成功/尝试、样本时间。未知返回null。
+3. getBossCombatPhase()：I / II / III / berserk；getActiveBossThreats() 给实际判定占位、穿透与释放状态。
+4. 正式场景创建后调用 installFullPortCunning(scene,{coreAdapter})；返回可销毁控制器。不要求修改技能规则。
+5. skill结果/锁定接口的castId要与player-hit一致；喷流阶段事件目前已有castId可直接旁听。
+
+## 验收
+纯规则：I无局、世界间隔、真实画像门槛、破解下降与60秒衰减、连破换局、原生冷却/重力锁/穿透互斥、逐cast结算、超时不死锁、卸载/重试。
+实机：正式西塔场景，真实A/D建立画像后开始局；跟随逃跑中招与绕后破解各录一段，截图和输入记录在artifacts，明确初始位置/阶段诊断夹具。截图不能替代通行或完整平衡。
