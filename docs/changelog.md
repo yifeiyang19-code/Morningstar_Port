@@ -1320,3 +1320,9 @@
 - 固定379/e848RAM正式修复最新11/11实机：真实D/E激活、六段各自然15世界秒和7back、真实A终端返程；严格身份/顺序/其余字段/范围/arena/body审计，只允许预登记15TowerCharge surface正常x横移。原逐字平台比较仍false及12:33最终FAIL保留。60.128/60.010FPS、源码差异0。artifacts/patches/formal-dock-repair-live-20261004/runs/2026-10-04T12-50-53-899Z/；不含全部修复后捷径、打开面板像素、自由战斗或500净高通过。
 - 固定379/9171RAM West实际Dash10P、管网超压9P；初始局部真实箱111站位后A/D/Space通行，原40秒/最后5秒、友方6秒保护及逐喷口时序/收尾通过。真实Rush第一cast整套只转阀一格，第二次公开请求skill-unavailable导致整体FAIL，原失败截图/日志保留；没有关原prepareAttack、假学记忆、改cover/阀门或写步数。原件artifacts/acceptance/west-valves-formal-overlay/2026-10-04T12-56-46-297Z-dash-close、12-58-02-484Z-overpressure-events、12-58-46-423Z-boss-rush。
 - 上述RAM实机、UI自己旧核心A15/B10和整合自己2d39均不转授当前完整组合。当前本头原39、正式producer热周期、六段施工及正式B仍待实际新运行；S1–S4高处/S2可见气流/全路线/VFX未覆盖。时钟、控制台八效果为已实现待验收，不写用户已通过。
+
+### 2026-10-04 boss-core：完整811实际证据与移动支撑兼容修补
+- 固定完整811/正式Dock4f42，原未改验收39/39、P完整自然热周期10/10、正式六段各15世界秒施工11/11、右塔真实P1→P6充能/EMP11/11、真实控制台B10/10均实际运行；来源和定位/AI隔离边界见本地 `artifacts/mail/out/055`–`059`。B旧远程发动机夹具FAIL完整保留，修正为真实E/D/E及显式控制台定位；不声称全船路线、500净高、自然狂暴或观感已通过。
+- 正式West真实E/G及四步Cargo→V1路线通过，两次原生Rush各转V1一格；第三次18秒等待FAIL，完整原件在 `artifacts/acceptance/west-valves-formal-production/2026-10-04T13-53-36-553Z-boss-rush/`。合法静态ready点与Rush独立LOS在单招隔离夹具下不一致；只读复核见062/064，不据此改掩体、技能视线或宣称自由战斗死局。
+- S2真实E/D/E、相同定位冷/热Space、M双钟冻结、R清理8/8实际通过，页面错误0/208来源前后相同；66/80真实prePhysics及72/79原生worldstep检验托升cap和正残余重力，升高251.25→266.5333仅辅助。实际静止Boss每3000ms+.01总账通过；证据 `artifacts/acceptance/engine-S2-airflow/2026-10-04T14-06-01-933Z/`、063。三个公开setup不算S2通行或飞行Boss证明。
+- 自然右塔记录中发现固定世界落点在横移P6边缘逐帧失效；仅改Pursuit内部保存同一真实支撑的相对落点，原完整机体/支撑/入镜/近玩家复核、撤销条件及原计时保持。新生产15回归、旧Pursuit10组、诱饵24项通过。未改Tower、技能、地图或素材；新头实机待独立运行，811旧证据不自动转授。三共享规则文档本次不改，main不合不推。
