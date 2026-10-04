@@ -12,13 +12,13 @@ const bundled = path.join(process.env.USERPROFILE, '.cache/codex-runtimes/codex-
 const { chromium } = createRequire(bundled)('playwright');
 const names = ['rush-warning', 'rush-dash', 'rush-stop', 'rush-hit', 'rush-end', 'phantom-release', 'phantom-pass-terrain', 'phantom-hit', 'phantom-parried'];
 const files = ['src/Scenes/FullPortScene.js', 'src/Systems/vfx/SpeedEventPresentation.js', 'src/Systems/vfx/SpeedPreviewPresentation.js',
-  'src/Systems/full-port/FullPortPressure.js', 'src/Systems/full-port/FullPortArsenal.js', 'assets/vfx/skills/scare/manifest.json', 'assets/vfx/skills/slaughter/manifest.json'];
+  'src/Systems/full-port/FullPortPressure.js', 'src/Systems/full-port/FullPortArsenal.js', 'assets/vfx/skills/scare/manifest.json', 'assets/vfx/skills/slaughter/manifest.json', 'src/Systems/vfx/PhantomInteractionPreview.js', 'assets/vfx/skills/slaughter/interaction/manifest.json'];
 const sha = name => crypto.createHash('sha256').update(fs.readFileSync(path.join(root, name))).digest('hex');
 const report = { status: 'FAIL', started: new Date().toISOString(), checks: [], errors: [], fixtures: [], images: [], events: [],
   scope: 'Real 1920x1080 FullPortScene/COMBAT_ZOOM event rehearsal on explicit speedPreview=1 only. Rush events are manual presentation fixtures: no new rush action, motion, collision, hit, damage, range or chained-skill acceptance is claimed. Boss coordinates remain its real body; rush payload speed is read from the current unmodified production getter. Phantom uses the real current slaughter action, actual motion and observed releases, then manually emits observation events. Initial actor positioning and isolation of unrelated navigation/skill selection are explicit fixtures; no geometry, damage, energy, velocity parameters, world clock, production source or material contract edits.',
   sourceHashes: Object.fromEntries(files.map(n => [n, sha(n)])), knownGaps: ['New boss-core rush/phantom events have not been merged; native new-event integration remains pending.',
     'Rush event rehearsal does not prove 2600/s,1800 swept travel, damage125/cap250, prediction, walls, learning or Parry interruption rules.',
-    'FX remain animation candidates with formal integration and dynamic visual approval false.', 'Interaction slots have no approved animated package and do not draw draft replacements.'], outputDirectory: out };
+    'FX remain animation candidates with formal integration and dynamic visual approval false.', 'Phantom contact artwork is delivered and technical-preview-authorized only; manual contact events do not prove real terrain/hit/Parry triggers. Rush-hit/caster-separation slots remain empty.'], outputDirectory: out };
 let browser, page;
 const write = () => fs.writeFileSync(path.join(out, 'checks.json'), JSON.stringify(report, null, 2));
 const wait = (fn, arg, timeout = 15000) => page.waitForFunction(fn, arg, { polling: 'raf', timeout });
@@ -45,7 +45,7 @@ async function open(preview) {
     window.__eventRead = () => {
       const s = window.__eventGame.scene.getScene('FullPortScene'), v = s.speedPreviewPresentation, e = s.encounter;
       const sprite = o => ({ x: o.x, y: o.y, frame: o.frame?.name, alpha: o.alpha, visible: o.visible, active: o.active, rotation: o.rotation,
-        flipX: o.flipX, origin: [o.originX, o.originY], scale: [o.scaleX, o.scaleY], role: o.speedPreviewSource?.role });
+        flipX: o.flipX, origin: [o.originX, o.originY], scale: [o.scaleX, o.scaleY], role: o.speedPreviewSource?.role ?? o.phantomInteractionSource?.role });
       const a = e.pressure.arsenal.action;
       return { clock: e.clock, frame: s.game.loop.frame, canvas: [s.game.canvas.width, s.game.canvas.height], zoom: s.cameras.main.zoom,
         overview: s.overviewOpen, inspection: s.inspection, hp: e.hp, result: e.result,
@@ -96,9 +96,9 @@ async function pauseFreeze(label) {
   assert.equal(after.clock, before.clock); assert.deepEqual(after.sprites, before.sprites); assert.deepEqual(after.vfx, before.vfx);
   report[label] = { clock: before.clock, owned: before.sprites.length, heldFrames: after.frame - before.frame }; await tap('m');
 }
-async function screenshot() {
+async function screenshot(prefix = 'manual-diagonal-warning') {
   const src = await page.evaluate(() => new Promise(resolve => window.__eventGame.renderer.snapshot(image => resolve(image.src))));
-  const normal = path.join(out, 'manual-diagonal-warning-live.png'); fs.writeFileSync(normal, Buffer.from(src.split(',')[1], 'base64'));
+  const normal = path.join(out, prefix + '-live.png'); fs.writeFileSync(normal, Buffer.from(src.split(',')[1], 'base64'));
   const gray = await page.evaluate(async src => {
     const im = new Image(); im.src = src; await im.decode(); const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;
     const ctx = c.getContext('2d'); ctx.drawImage(im, 0, 0); const data = ctx.getImageData(0, 0, c.width, c.height);
@@ -107,7 +107,7 @@ async function screenshot() {
     if (c.width !== 1920 || c.height !== 1080 || visiblePixels < 10000) throw Error('Actual renderer snapshot must be a nonblack1920x1080 frame');
     ctx.putImageData(data, 0, 0); return c.toDataURL('image/png');
   }, src);
-  const grayPath = path.join(out, 'manual-diagonal-warning-gray.png'); fs.writeFileSync(grayPath, Buffer.from(gray.split(',')[1], 'base64'));
+  const grayPath = path.join(out, prefix + '-gray.png'); fs.writeFileSync(grayPath, Buffer.from(gray.split(',')[1], 'base64'));
   report.images.push({ normal, gray: grayPath, canvas: [1920, 1080], source: 'Original Phaser post-render snapshot; gray only Rec.709 luminance conversion, no overlays or generated artwork', state: await read() });
 }
 (async () => {
@@ -117,7 +117,7 @@ async function screenshot() {
     await installRoute(); await open(false);
     await step('normal-URL-does-not-create-or-subscribe-preview', async () => {
       const state = await page.evaluate(names => { const s = window.__eventGame.scene.getScene('FullPortScene'); return { preview: !!s.speedPreviewPresentation,
-        subscriptions: Object.fromEntries(names.map(n => [n, s.events.listenerCount(n)])), previewTextures: s.textures.getTextureKeys().filter(k => k.startsWith('vfx-package:skills.scare:') || k.startsWith('vfx-package:skills.slaughter:')) }; }, names);
+        subscriptions: Object.fromEntries(names.map(n => [n, s.events.listenerCount(n)])), previewTextures: s.textures.getTextureKeys().filter(k => k.startsWith('vfx-package:skills.scare:') || k.startsWith('vfx-package:skills.slaughter:') || k.startsWith('vfx-package:skills.slaughter.interaction:')) }; }, names);
       assert.equal(state.preview, false); assert.deepEqual(Object.values(state.subscriptions), names.map(() => 0)); assert.equal(state.previewTextures.length, 0); report.normalURL = state;
     });
     await open(true); await setup();
@@ -189,6 +189,31 @@ async function screenshot() {
       assert.notEqual(event.spawnX, event.x, 'Actual screen-edge phantom must not be spawned at caster center');
       report.realPhantom = { started, before, after, measuredSpeed: measured, observedReleaseEvents: emitted,
         scope: 'Untouched real current slaughter movement; only release observation events are manually bridged, not native new-core interface acceptance' };
+      const contacts = await page.evaluate(index => {
+        const s = window.__eventGame.scene.getScene('FullPortScene'), e = s.encounter;
+        const action = e.pressure.arsenal.action, q = action.strikes.find(q => q.index === index);
+        const p = s.player.body.center, rects = s.arena.solidRects;
+        const rect = rects.map(r => Array.isArray(r) ? [...r] : [r.x,r.y,r.w??r.width,r.h??r.height])
+          .filter(r => r.every(Number.isFinite) && r[2] > 0 && r[3] > 0)
+          .sort((a,b) => Math.abs(a[1]-q.feet)-Math.abs(b[1]-q.feet))[0];
+        if (!rect || !s.speedPreviewPresentation.interactionPreview?.ready) throw Error('Delivered preview or real terrain unavailable');
+        const common = { castId: action.castId, index, unit: index % 2 ? 'green' : 'purple', worldMs: e.clock };
+        const terrain = { ...common, terrain: rect, x: Math.max(rect[0],Math.min(rect[0]+rect[2],p.x)), y: rect[1]+rect[3]/2 };
+        const hit = { ...common, x:p.x, y:p.y, amount:90 }, parry = { ...common, x:p.x, y:p.y };
+        s.events.emit('phantom-pass-terrain', terrain); s.events.emit('phantom-hit', hit); s.events.emit('phantom-parried', parry);
+        return { terrain, hit, parry, beforeX:q.mech.x, facing:q.facing,
+          scope:'Manual material event rehearsal at actual terrain/player coordinates; no claimed terrain traversal, damage or F-Parry success' };
+      }, strike.index);
+      await frames(2); const contactState = await read();
+      const contactPreview = contactState.vfx.interactionPreview;
+      assert.equal(contactPreview.ownedSprites,4); assert.equal(contactPreview.recordCount,3);
+      assert(contactPreview.interactions.every(i => i.facing === contacts.facing));
+      assert(!contactState.phantom.strikes.find(q => q.index === strike.index).done);
+      report.manualContactRehearsal={...contacts,state:contactState};
+      await tap('m'); await frames(3); await screenshot('manual-phantom-interaction');
+      const frozenContacts = await read(); await frames(14);
+      assert.deepEqual((await read()).vfx.interactionPreview.interactions, frozenContacts.vfx.interactionPreview.interactions);
+      await tap('m');
       await tap('m'); const pausedBeforeCancel = await read(); assert(pausedBeforeCancel.overview); assert(pausedBeforeCancel.sprites.length > 0);
       await page.evaluate(() => { const s = window.__eventGame.scene.getScene('FullPortScene'); s.encounter.pressure.cancel('event-rehearsal-cancel'); window.__restorePhantomObserver(); });
       await frames(4); const pausedAfterCancel = await read(); assert.equal(pausedAfterCancel.clock, pausedBeforeCancel.clock);

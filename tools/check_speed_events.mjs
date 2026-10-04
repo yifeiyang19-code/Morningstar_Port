@@ -13,6 +13,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const json = file => JSON.parse(readFileSync(resolve(ROOT, file), 'utf8'));
 const manifests = ['scare', 'slaughter'].map(skill => json('assets/vfx/skills/' + skill + '/manifest.json'));
 const mech = json('assets/vfx/mech/shared/dash-strike/manifest.json');
+const interactionPackage = json('assets/vfx/skills/slaughter/interaction/manifest.json');
 const protectedPaths = ['src/Systems/vfx/SpeedPreviewPresentation.js', ...['scare', 'slaughter'].map(s => 'assets/vfx/skills/' + s + '/manifest.json')];
 const digest = path => createHash('sha256').update(readFileSync(resolve(ROOT, path))).digest('hex');
 const protectedBefore = protectedPaths.map(digest);
@@ -30,7 +31,7 @@ class Sprite {
   destroy() { this.active = false; this.visible = false; }
 }
 function fixture(options = {}) {
-  const cache = new Map([...manifests, mech].map(m => [packageKey(m.packageId), m]));
+  const cache = new Map([...manifests, mech, ...(options.withInteractions ? [interactionPackage] : [])].map(m => [packageKey(m.packageId), m]));
   const s = { encounter: { clock: 0, result: null, pressure: { action: null, arsenal: { action: null } } },
     clocks: { worldNow: 0, worldPaused: false, worldDelta: 0, worldScale: 1 }, inspection: false, overviewOpen: false, exporting: false,
     events: new EventEmitter(), cache: { json: { get: k => cache.get(k), exists: k => cache.has(k) } }, textures: { exists: () => true },
@@ -54,8 +55,8 @@ function runningRush() {
   for (let at = 850; at <= 1400; at += 50) { f.s.boss.body.center.x = 1000 + 2600 * (at - 800) / 1000; f.tick(at); }
   return f;
 }
-function runningPhantom(index = 0, facing = 1) {
-  const f = fixture(), releasedAt = 1700 + index * 700;
+function runningPhantom(index = 0, facing = 1, options = {}) {
+  const f = fixture(options), releasedAt = 1700 + index * 700;
   const strike = { index, sx: 1000, ex: 1000 + facing * 2000, feet: 2000, facing, previous: 1000,
     mech: new Sprite(1000, 2000, 'source-phantom'), warning: new Sprite(), ghosts: [], released: true, done: false };
   const action = { kind: 'slaughter', castId: 'phantom-test', at: 0, strikes: [strike] };
@@ -275,6 +276,53 @@ check('explicit destroyed-source phantom cancellation cleans immediately during 
   near(f.s.encounter.clock, at); f.v.destroy();
 });
 
+check('delivered contacts share one observation listener, exact release facing and true coordinates', () => {
+  const f = runningPhantom(1, -1, { withInteractions: true }), at = f.stopAt;
+  assert(f.v.interactionPreview.ready); assert.equal(f.s.events.listenerCount('postupdate'), 1);
+  for (const name of SPEED_EVENT_NAMES) assert.equal(f.s.events.listenerCount(name), 1);
+  const common = { castId: f.action.castId, index: 1, unit: 'green', worldMs: at, x: 1400, y: 1900 };
+  const physics = structuredClone(f.s.boss.body), sourceX = f.strike.mech.x;
+  for (const name of ['phantom-pass-terrain', 'phantom-hit', 'phantom-parried']) {
+    const data = name === 'phantom-pass-terrain' ? { ...common, terrain: [1380, 1850, 100, 100] } : { ...common, amount: 90 };
+    f.emit(name, data); f.emit(name, data);
+  }
+  f.tick(at); const state = f.v.presentationState().interactionPreview;
+  assert.equal(state.ownedSprites, 4); assert.equal(state.recordCount, 3);
+  for (const c of state.interactions) { assert.equal(c.facing, -1); assert.equal(c.unit, 'green');
+    assert.deepEqual(c.position, { x: 1400, y: 1900 }); assert.equal(c.bornAt, at); }
+  assert(f.v.interactionPreview.ownedSprites.every(s => s.flipX && s.scaleX === 25 / 12 && s.scaleY === 25 / 12));
+  assert.deepEqual(f.s.boss.body, physics); assert.equal(f.strike.mech.x, sourceX); assert.equal(f.strike.done, false);
+  assert(f.v.interactionEvents.filter(e => e.name !== 'phantom-release').every(e => e.materialReady));
+  assert.equal(f.v.interactionEvents.find(e => e.name === 'phantom-release').materialReady, false);
+  assert.equal(f.v.ownedSprites.length, f.v._owned.size + 4);
+  f.v.destroy(); assert.equal(f.s.events.listenerCount('shutdown'), 0);
+});
+check('M freezes contacts; hard source cancellation clears both queues and rejects late contact art', () => {
+  const f = runningPhantom(0, 1, { withInteractions: true });
+  const common = { castId: f.action.castId, index: 0, unit: 'purple', worldMs: f.stopAt, x: 1450, y: 1900, amount: 90 };
+  f.emit('phantom-hit', common); f.tick(f.stopAt);
+  const before = f.v.interactionPreview.presentationState(); assert.equal(before.ownedSprites, 1);
+  f.s.overviewOpen = f.s.clocks.worldPaused = true; f.tick(f.stopAt);
+  assert.deepEqual(f.v.interactionPreview.presentationState().interactions, before.interactions);
+  f.emit('phantom-parried', { ...common, worldMs: f.stopAt + 500 });
+  f.strike.mech.destroy(); f.tick(f.stopAt);
+  assert.equal(f.v.interactionPreview.ownedSprites.length, 0); assert.equal(f.v.interactionPreview.queue.length, 0);
+  f.s.overviewOpen = f.s.clocks.worldPaused = false; f.tick(f.stopAt + 600);
+  assert.equal(f.v.interactionPreview.ownedSprites.length, 0); f.v.destroy();
+});
+check('caster retirement and normal endpoints keep finite contacts; R clears every candidate and subscription', () => {
+  const f = runningPhantom(0, 1, { withInteractions: true }), at = f.stopAt;
+  f.emit('phantom-hit', { castId: f.action.castId, index: 0, unit: 'purple', worldMs: at, x: 1400, y: 1900, amount: 90 });
+  f.tick(at); f.action.retired = true; f.action.viewStopped = true; f.tick(at + 25);
+  assert.equal(f.v.interactionPreview.ownedSprites.length, 1); assert.equal(f.strike.done, false);
+  f.strike.endedAt = at + 50; f.strike.done = true; f.strike.mech.destroy(); f.tick(at + 50);
+  assert.equal(f.v.interactionPreview.ownedSprites.length, 1);
+  f.tick(at + 340); assert.equal(f.v.interactionPreview.ownedSprites.length, 1);
+  f.tick(at + 341); assert.equal(f.v.interactionPreview.ownedSprites.length, 0);
+  f.s.events.emit('shutdown'); assert.equal(f.v.ownedSprites.length, 0); assert.equal(f.v.interactionPreview.queue.length, 0);
+  for (const name of [...SPEED_EVENT_NAMES, 'postupdate', 'shutdown']) assert.equal(f.s.events.listenerCount(name), 0);
+  const clean = fixture({ withInteractions: true }); clean.tick(0); assert.equal(clean.v.interactionPreview.ownedSprites.length, 0); clean.v.destroy();
+});
 console.log(`Speed event VFX checks: ${passed} passed, ${failures.length} failed`);
 if (failures.length) process.exitCode = 1;
 

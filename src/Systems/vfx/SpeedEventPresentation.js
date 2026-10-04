@@ -1,4 +1,5 @@
 import SpeedPreviewPresentation, { SPEED_PREVIEW_SPEC } from './SpeedPreviewPresentation.js';
+import PhantomInteractionPreview from './PhantomInteractionPreview.js';
 
 export const SPEED_EVENT_NAMES = Object.freeze([
   'rush-warning', 'rush-dash', 'rush-stop', 'rush-hit', 'rush-end',
@@ -22,6 +23,12 @@ const phantomId = data => data.castId + ':' + data.index;
  * production rush publishes a range/tuning getter; there is no private range default.
  */
 export default class SpeedEventPresentation extends SpeedPreviewPresentation {
+  static preload(scene) {
+    if (!super.preload(scene)) return false;
+    PhantomInteractionPreview.preload(scene);
+    return true;
+  }
+
   constructor(scene, options = {}) {
     super(scene, options);
     this.rangeOption = options.range;
@@ -31,11 +38,14 @@ export default class SpeedEventPresentation extends SpeedPreviewPresentation {
     this.phantomReleases = new Map(); this.interactionEvents = [];
     this.eventDiagnostics = []; this.eventCounts = {};
     if (!this.ready) return;
+    this.interactionPreview = new PhantomInteractionPreview(scene, { search: options.search });
     for (const name of SPEED_EVENT_NAMES) {
       const listener = data => this.enqueue(name, data);
       this.listeners.push([name, listener]); scene.events.on(name, listener);
     }
   }
+
+  get ownedSprites() { return [...super.ownedSprites, ...(this.interactionPreview?.ownedSprites || [])]; }
 
   paused() { return super.paused() || !!this.s.clocks?.worldPaused; }
   rushEventMode() { return this.eventRushObserved || !!this.s.encounter?.pressure?.rush; }
@@ -74,9 +84,13 @@ export default class SpeedEventPresentation extends SpeedPreviewPresentation {
   interaction(name, data) {
     const slot = SPEED_INTERACTION_SLOTS[name];
     if (!slot) return;
-    // No draft single-frame replacement: these slots hold event data until an
-    // approved animated package is delivered. They never cancel a moving phantom.
-    this.interactionEvents.push({ name, slot, data: structuredClone(data), materialReady: false });
+    // The delivered interaction package is authorized only for this explicit
+    // technical preview. Caster separation and rush-hit still have empty slots.
+    const delivered = name.startsWith('phantom-') && name !== 'phantom-release';
+    const materialReady = delivered && !!this.interactionPreview?.ready;
+    if (name.startsWith('phantom-')) this.interactionPreview?.enqueue(name, data);
+    this.interactionEvents.push({ name, slot, data: structuredClone(data), materialReady,
+      ...(materialReady ? { authorization: 'temporary-core-branch-technical-preview-only' } : {}) });
     if (this.interactionEvents.length > 128) this.interactionEvents.shift();
   }
   drain(now, cleanupOnly = false) {
@@ -144,6 +158,8 @@ export default class SpeedEventPresentation extends SpeedPreviewPresentation {
     const wasEnded = record.ended;
     const retiredSource = record.kind === 'slaughter' && record.strike?.done && record.source?.visible === false;
     super.endRecord(record, complete);
+    if (!wasEnded && !complete && record.kind === 'slaughter')
+      this.interactionPreview?.remove(record.castId, record.strike.index);
     if (retiredSource && record.source?.active !== false) record.source?.setVisible(false);
     // Segments share the physical Boss. Once its presentation has been restored
     // at the segment boundary, a retiring old ghost must not restore it again
@@ -172,6 +188,7 @@ export default class SpeedEventPresentation extends SpeedPreviewPresentation {
       if (!record.ended && record.source?.active === false && !Number.isFinite(record.strike?.endedAt)) {
         this.endRecord(record, false);
         this.phantomReleases.delete(record.id);
+        this.interactionPreview?.remove(record.castId, record.strike.index);
       }
     }
   }
@@ -229,6 +246,7 @@ export default class SpeedEventPresentation extends SpeedPreviewPresentation {
     } else this.syncScare(pressure?.action, now);
     this.syncPhantoms(pressure?.arsenal?.action, now);
     this.renderTails(now);
+    this.interactionPreview?.update(now);
     const activeCast = pressure?.arsenal?.action?.castId;
     for (const [id, data] of this.phantomReleases) if (data.castId !== activeCast && !this.records.has(id)) this.phantomReleases.delete(id);
     this.metrics.maxOwned = Math.max(this.metrics.maxOwned, this.ownedSprites.length);
@@ -236,10 +254,17 @@ export default class SpeedEventPresentation extends SpeedPreviewPresentation {
   }
   clear(reason = 'cancel') {
     super.clear(reason);
+    this.interactionPreview?.clear(reason);
     this.eventQueue = []; this.seenEvents?.clear(); this.finishedRushCasts?.clear(); this.phantomReleases?.clear();
     this.interactionEvents = []; this.eventCounts = {}; this.eventDiagnostics = [];
     this.eventRushObserved = false; this.eventPhantomObserved = false;
   }
+  destroy() {
+    if (this.dead) return;
+    super.destroy();
+    this.interactionPreview?.destroy();
+  }
+
   presentationState() {
     const base = super.presentationState(), record = this.scare;
     return { ...base, adapter: 'skill-observation-events',
@@ -251,7 +276,10 @@ export default class SpeedEventPresentation extends SpeedPreviewPresentation {
       interactionSlots: { ...SPEED_INTERACTION_SLOTS }, interactions: structuredClone(this.interactionEvents),
       diagnostics: structuredClone(this.eventDiagnostics),
       phantomReleaseCount: this.phantomReleases.size,
-      limitations: [...base.limitations, 'Interaction slots have no approved animated package; no draft art is drawn.'] };
+      interactionPreview: this.interactionPreview?.presentationState() ?? null,
+      limitations: [...base.limitations,
+        'Phantom interactions are temporary technical preview candidates, not formally approved.',
+        'Rush-hit and caster separation have no delivered animated package; those slots remain empty.'] };
   }
 }
 
