@@ -142,4 +142,4 @@ check('multiobject same-source ledgers and only-read snapshots are independent',
 check('bad actors or repeated ids are rejected without consuming world time',()=>{
     const app=ready(),before=app.snapshot();assert.throws(()=>app.update(50,{global:idle,actors:[actor('x','boss',P),actor('x','boss',P)]}),/unique/);assert.deepEqual(app.snapshot(),before);
 });
-console.log(`PASS thermal integration candidate ${count} checks; recommended source arbitration only, no production or browser acceptance`);
+console.log(`PASS thermal application ${count} pure checks; source arbitration remains a recommended interpretation, no browser acceptance`);
