@@ -1,0 +1,1263 @@
+{
+  "schemaVersion": 1,
+  "packageId": "skills.shaft-jet.column",
+  "kind": "skill",
+  "date": "2026-10-04",
+  "status": "implemented-awaiting-review",
+  "deliveryStage": "inactive-column-playback-candidate",
+  "authorization": "信箱001要求内外两层差速；本单速度载体不用于本轮接入。保留准备素材，不丢弃原批准内容。",
+  "authorizedForCoreIntegration": false,
+  "review": {
+    "runtimePreviewAuthorized": false,
+    "dynamicVisualApproved": false,
+    "authorizationScope": "temporary-core-branch-preview-only",
+    "evidence": "tmp/handoff/agent-orders-1004.md boss-vfx-fx第1项：直接出动画和实机录像；boss-vfx第2项：一张循环贴图拉伸到柱高并滚动纹理"
+  },
+  "sheets": [
+    {
+      "id": "eruption-column-loop",
+      "file": "eruption-column-loop.png",
+      "frameWidth": 120,
+      "frameHeight": 384,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 60,
+        "y": 192
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "alphaLevels": [
+        0,
+        32,
+        64,
+        96,
+        128,
+        160,
+        192,
+        224,
+        240
+      ],
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "y",
+      "palette": "palettes/steam-and-metal.png",
+      "pngSha256": "4c33be3892fadbfffc1a46cd4d5e8a646755e3450f29664ad84f808d94f32d77",
+      "frameRgbaSha256": [
+        "7916d9fa9412c5902fb9e625c6e8933367055cabacca2675c219f3702bb173ea",
+        "e4d386ad3554beb473270373c54fd16e1ba9ff5b3f2091443f961ec419d9fc64",
+        "771085e6e3f290e4885a745f9100a054179f34d35a016dfb674bb3810490e554",
+        "9002d9eab73c0acb157ae610e4e1ec23d9d70be7289c16333edc041bf95a1826",
+        "7916d9fa9412c5902fb9e625c6e8933367055cabacca2675c219f3702bb173ea",
+        "19c79a7ab49ba5606b4d20d1a2f973bf0f8e5cdea71aa8f53a435d7e6056ae89",
+        "9002d9eab73c0acb157ae610e4e1ec23d9d70be7289c16333edc041bf95a1826",
+        "e4d386ad3554beb473270373c54fd16e1ba9ff5b3f2091443f961ec419d9fc64"
+      ]
+    },
+    {
+      "id": "eruption-column-fade",
+      "file": "eruption-column-fade.png",
+      "frameWidth": 120,
+      "frameHeight": 384,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 60,
+        "y": 192
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "alphaLevels": [
+        0,
+        32,
+        64,
+        96,
+        128,
+        160,
+        192,
+        240
+      ],
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "y",
+      "palette": "palettes/steam-and-metal.png",
+      "pngSha256": "5f44f39028f283610cb8c6bed0d24f6033283a8125364c7ffa57973ffb0a5761",
+      "frameRgbaSha256": [
+        "85bd493f084a573741cc37403e655e9863391bf78e468c1c6575b8e7b74fafeb",
+        "b42ca3742a475d8cdf328ccf24c4acca8579436a4001dbabc987b36fbfd799c0",
+        "090341c9bec200596aa4918f52787a5dcda6f9a9acb2258eb8cd659330d643f1",
+        "57d7dabb4f6c40a313d2625d80e4d56c1b7077492e8fca5137e8c43feff945c8",
+        "4f78491ec7dc7e930dbbf7d3c4b74453745d1a02655410c277441e671dcf2c3c",
+        "761783d3b84436a7c4d3bf5d8bed09f3a2238ee98dc9352969df3b1c86a2870c",
+        "04fe168a7eeb0b346f746c5a414ba77d0ad76ac817fcbd39f1e4409c2fbfd297",
+        "dd493585bde88d5307e760b29cdd3a721ad9fa8fa5cb16618c77889c0d6be401"
+      ]
+    },
+    {
+      "id": "eruption-head-loop",
+      "file": "eruption-head-loop.png",
+      "frameWidth": 180,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 90,
+        "y": 6
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "smoke",
+      "stretch": "none",
+      "palette": "palettes/steam-and-metal.png",
+      "pngSha256": "27a2a27645f7a58d451f77c3d0b8ff657cb0f99fe946390c4e57310d166de5b1"
+    },
+    {
+      "id": "eruption-root-vapor-loop",
+      "file": "eruption-root-vapor-loop.png",
+      "frameWidth": 336,
+      "frameHeight": 144,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 168,
+        "y": 120
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "smoke",
+      "stretch": "none",
+      "palette": "palettes/steam-and-metal.png",
+      "pngSha256": "a1def866ec5f8d5cde9c8e64b66145e0e2af58de880e0bbb1fae74d11753c2cb"
+    },
+    {
+      "id": "eruption-floor-vapor-loop",
+      "file": "eruption-floor-vapor-loop.png",
+      "frameWidth": 336,
+      "frameHeight": 144,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 168,
+        "y": 72
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "smoke",
+      "stretch": "none",
+      "palette": "palettes/steam-and-metal.png",
+      "pngSha256": "d7844e6712b0b888522cc0793fce9fd1a18185d16ac567b522ae13b30b23f426"
+    },
+    {
+      "id": "generated-nozzle-warning-static",
+      "file": "generated-nozzle-warning-static.png",
+      "frameWidth": 96,
+      "frameHeight": 48,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 48,
+        "y": 32
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "actor",
+      "stretch": "none",
+      "palette": "palettes/steam-and-metal.png",
+      "pngSha256": "6b3c37903328c5ab88c57f0d41bd794911369ac45f92dda399b520538831c6c8"
+    },
+    {
+      "id": "generated-nozzle-static",
+      "file": "generated-nozzle-static.png",
+      "frameWidth": 96,
+      "frameHeight": 48,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 48,
+        "y": 32
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "actor",
+      "stretch": "none",
+      "palette": "palettes/steam-and-metal.png",
+      "pngSha256": "ecc26aacec73429d244b9f4bc633196b57cf89f60e9a2238f5ed98798c0b45c2"
+    },
+    {
+      "id": "generated-nozzle-cool-static",
+      "file": "generated-nozzle-cool-static.png",
+      "frameWidth": 96,
+      "frameHeight": 48,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 48,
+        "y": 32
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "actor",
+      "stretch": "none",
+      "palette": "palettes/steam-and-metal.png",
+      "pngSha256": "e2e02da568947056c0452ebe9bc364825f518d714e2d6c1ccc807678d40dc1d7"
+    }
+  ],
+  "animations": [
+    {
+      "id": "eruption-column-loop",
+      "sheet": "eruption-column-loop",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "eruption-column-fade",
+      "sheet": "eruption-column-fade",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "eruption-head",
+      "sheet": "eruption-head-loop",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "eruption-root-vapor",
+      "sheet": "eruption-root-vapor-loop",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "eruption-floor-vapor",
+      "sheet": "eruption-floor-vapor-loop",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "generated-nozzle-warning-static",
+      "sheet": "generated-nozzle-warning-static",
+      "frames": [
+        0
+      ],
+      "durationsMs": [
+        100
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "generated-nozzle-static",
+      "sheet": "generated-nozzle-static",
+      "frames": [
+        0
+      ],
+      "durationsMs": [
+        100
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "generated-nozzle-cool-static",
+      "sheet": "generated-nozzle-cool-static",
+      "frames": [
+        0
+      ],
+      "durationsMs": [
+        100
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    }
+  ],
+  "frameData": {
+    "eruption-column-loop": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 10,
+          "y": 0,
+          "width": 101,
+          "height": 384
+        },
+        "sockets": {
+          "uvOrigin": {
+            "x": 60,
+            "y": 192
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 10,
+          "y": 0,
+          "width": 101,
+          "height": 384
+        },
+        "sockets": {
+          "uvOrigin": {
+            "x": 60,
+            "y": 192
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 10,
+          "y": 0,
+          "width": 101,
+          "height": 384
+        },
+        "sockets": {
+          "uvOrigin": {
+            "x": 60,
+            "y": 192
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 10,
+          "y": 0,
+          "width": 101,
+          "height": 384
+        },
+        "sockets": {
+          "uvOrigin": {
+            "x": 60,
+            "y": 192
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 10,
+          "y": 0,
+          "width": 101,
+          "height": 384
+        },
+        "sockets": {
+          "uvOrigin": {
+            "x": 60,
+            "y": 192
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 10,
+          "y": 0,
+          "width": 101,
+          "height": 384
+        },
+        "sockets": {
+          "uvOrigin": {
+            "x": 60,
+            "y": 192
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 10,
+          "y": 0,
+          "width": 101,
+          "height": 384
+        },
+        "sockets": {
+          "uvOrigin": {
+            "x": 60,
+            "y": 192
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 10,
+          "y": 0,
+          "width": 101,
+          "height": 384
+        },
+        "sockets": {
+          "uvOrigin": {
+            "x": 60,
+            "y": 192
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "eruption-column-fade": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 10,
+          "y": 0,
+          "width": 100,
+          "height": 384
+        },
+        "sockets": {
+          "uvOrigin": {
+            "x": 60,
+            "y": 192
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 16,
+          "y": 0,
+          "width": 88,
+          "height": 384
+        },
+        "sockets": {
+          "uvOrigin": {
+            "x": 60,
+            "y": 192
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 14,
+          "y": 0,
+          "width": 92,
+          "height": 384
+        },
+        "sockets": {
+          "uvOrigin": {
+            "x": 60,
+            "y": 192
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 22,
+          "y": 0,
+          "width": 76,
+          "height": 384
+        },
+        "sockets": {
+          "uvOrigin": {
+            "x": 60,
+            "y": 192
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 24,
+          "y": 0,
+          "width": 72,
+          "height": 384
+        },
+        "sockets": {
+          "uvOrigin": {
+            "x": 60,
+            "y": 192
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 28,
+          "y": 0,
+          "width": 64,
+          "height": 384
+        },
+        "sockets": {
+          "uvOrigin": {
+            "x": 60,
+            "y": 192
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 34,
+          "y": 0,
+          "width": 52,
+          "height": 384
+        },
+        "sockets": {
+          "uvOrigin": {
+            "x": 60,
+            "y": 192
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {
+          "uvOrigin": {
+            "x": 60,
+            "y": 192
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "eruption-head-loop": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 34,
+          "y": 7,
+          "width": 110,
+          "height": 85
+        },
+        "sockets": {
+          "front": {
+            "x": 90,
+            "y": 6
+          },
+          "bodyStart": {
+            "x": 90,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 34,
+          "y": 4,
+          "width": 110,
+          "height": 88
+        },
+        "sockets": {
+          "front": {
+            "x": 90,
+            "y": 6
+          },
+          "bodyStart": {
+            "x": 90,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 34,
+          "y": 1,
+          "width": 110,
+          "height": 91
+        },
+        "sockets": {
+          "front": {
+            "x": 90,
+            "y": 6
+          },
+          "bodyStart": {
+            "x": 90,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 34,
+          "y": 0,
+          "width": 110,
+          "height": 92
+        },
+        "sockets": {
+          "front": {
+            "x": 90,
+            "y": 6
+          },
+          "bodyStart": {
+            "x": 90,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 34,
+          "y": 0,
+          "width": 110,
+          "height": 92
+        },
+        "sockets": {
+          "front": {
+            "x": 90,
+            "y": 6
+          },
+          "bodyStart": {
+            "x": 90,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 34,
+          "y": 4,
+          "width": 110,
+          "height": 88
+        },
+        "sockets": {
+          "front": {
+            "x": 90,
+            "y": 6
+          },
+          "bodyStart": {
+            "x": 90,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 34,
+          "y": 4,
+          "width": 110,
+          "height": 88
+        },
+        "sockets": {
+          "front": {
+            "x": 90,
+            "y": 6
+          },
+          "bodyStart": {
+            "x": 90,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 34,
+          "y": 4,
+          "width": 110,
+          "height": 88
+        },
+        "sockets": {
+          "front": {
+            "x": 90,
+            "y": 6
+          },
+          "bodyStart": {
+            "x": 90,
+            "y": 60
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "eruption-root-vapor-loop": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 5,
+          "y": 0,
+          "width": 326,
+          "height": 129
+        },
+        "sockets": {
+          "outlet": {
+            "x": 168,
+            "y": 120
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 5,
+          "y": 0,
+          "width": 326,
+          "height": 129
+        },
+        "sockets": {
+          "outlet": {
+            "x": 168,
+            "y": 120
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 5,
+          "y": 0,
+          "width": 326,
+          "height": 129
+        },
+        "sockets": {
+          "outlet": {
+            "x": 168,
+            "y": 120
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 5,
+          "y": 0,
+          "width": 326,
+          "height": 129
+        },
+        "sockets": {
+          "outlet": {
+            "x": 168,
+            "y": 120
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 5,
+          "y": 0,
+          "width": 326,
+          "height": 129
+        },
+        "sockets": {
+          "outlet": {
+            "x": 168,
+            "y": 120
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 5,
+          "y": 0,
+          "width": 326,
+          "height": 129
+        },
+        "sockets": {
+          "outlet": {
+            "x": 168,
+            "y": 120
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 5,
+          "y": 0,
+          "width": 326,
+          "height": 129
+        },
+        "sockets": {
+          "outlet": {
+            "x": 168,
+            "y": 120
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 5,
+          "y": 0,
+          "width": 326,
+          "height": 129
+        },
+        "sockets": {
+          "outlet": {
+            "x": 168,
+            "y": 120
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "eruption-floor-vapor-loop": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 12,
+          "y": 20,
+          "width": 312,
+          "height": 85
+        },
+        "sockets": {
+          "flowCenter": {
+            "x": 168,
+            "y": 72
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 10,
+          "y": 20,
+          "width": 308,
+          "height": 85
+        },
+        "sockets": {
+          "flowCenter": {
+            "x": 168,
+            "y": 72
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 13,
+          "y": 17,
+          "width": 314,
+          "height": 86
+        },
+        "sockets": {
+          "flowCenter": {
+            "x": 168,
+            "y": 72
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 8,
+          "y": 17,
+          "width": 315,
+          "height": 89
+        },
+        "sockets": {
+          "flowCenter": {
+            "x": 168,
+            "y": 72
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 12,
+          "y": 17,
+          "width": 318,
+          "height": 87
+        },
+        "sockets": {
+          "flowCenter": {
+            "x": 168,
+            "y": 72
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 11,
+          "y": 17,
+          "width": 313,
+          "height": 87
+        },
+        "sockets": {
+          "flowCenter": {
+            "x": 168,
+            "y": 72
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 18,
+          "y": 17,
+          "width": 310,
+          "height": 87
+        },
+        "sockets": {
+          "flowCenter": {
+            "x": 168,
+            "y": 72
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 12,
+          "y": 15,
+          "width": 311,
+          "height": 89
+        },
+        "sockets": {
+          "flowCenter": {
+            "x": 168,
+            "y": 72
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "generated-nozzle-warning-static": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 0,
+          "y": 21,
+          "width": 96,
+          "height": 17
+        },
+        "sockets": {
+          "outlet": {
+            "x": 48,
+            "y": 32
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "generated-nozzle-static": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 0,
+          "y": 21,
+          "width": 96,
+          "height": 17
+        },
+        "sockets": {
+          "outlet": {
+            "x": 48,
+            "y": 32
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "generated-nozzle-cool-static": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 0,
+          "y": 21,
+          "width": 96,
+          "height": 17
+        },
+        "sockets": {
+          "outlet": {
+            "x": 48,
+            "y": 32
+          }
+        },
+        "contacts": []
+      }
+    ]
+  },
+  "audio": [],
+  "sources": [
+    {
+      "files": [
+        "eruption-column-loop.png"
+      ],
+      "classification": "modified",
+      "origin": [
+        "source/eruption-outer-pulse.png",
+        "source/eruption-core-pulse.png"
+      ],
+      "license": "existing-approved-project-art",
+      "changes": "Alpha-composite two mutually-exclusive approved pixel masks; original source RGB/alpha and coordinates exactly preserved. New 10/04 body-only Y-stretch playback; no new artwork."
+    },
+    {
+      "files": [
+        "eruption-column-fade.png"
+      ],
+      "classification": "modified",
+      "origin": [
+        "source/eruption-outer-fade.png",
+        "source/eruption-core-fade.png"
+      ],
+      "license": "existing-approved-project-art",
+      "changes": "Alpha-composite two mutually-exclusive approved pixel masks; original source RGB/alpha and coordinates exactly preserved. New 10/04 body-only Y-stretch playback; no new artwork."
+    },
+    {
+      "files": [
+        "eruption-head-loop.png"
+      ],
+      "classification": "direct",
+      "origin": "Existing approved skill.shaft-jet / eruption-head-loop.png",
+      "license": "existing-approved-project-art",
+      "changes": "Exact PNG copy; frameData/pivot and original animation timings preserved; no stretch permitted."
+    },
+    {
+      "files": [
+        "eruption-root-vapor-loop.png"
+      ],
+      "classification": "direct",
+      "origin": "Existing approved skill.shaft-jet / eruption-root-vapor-loop.png",
+      "license": "existing-approved-project-art",
+      "changes": "Exact PNG copy; frameData/pivot and original animation timings preserved; no stretch permitted."
+    },
+    {
+      "files": [
+        "eruption-floor-vapor-loop.png"
+      ],
+      "classification": "direct",
+      "origin": "Existing approved skill.shaft-jet / eruption-floor-vapor-loop.png",
+      "license": "existing-approved-project-art",
+      "changes": "Exact PNG copy; frameData/pivot and original animation timings preserved; no stretch permitted."
+    },
+    {
+      "files": [
+        "generated-nozzle-warning-static.png"
+      ],
+      "classification": "direct",
+      "origin": "Existing approved skill.shaft-jet / generated-nozzle-warning-static.png",
+      "license": "existing-approved-project-art",
+      "changes": "Exact PNG copy; frameData/pivot and original animation timings preserved; no stretch permitted."
+    },
+    {
+      "files": [
+        "generated-nozzle-static.png"
+      ],
+      "classification": "direct",
+      "origin": "Existing approved skill.shaft-jet / generated-nozzle-static.png",
+      "license": "existing-approved-project-art",
+      "changes": "Exact PNG copy; frameData/pivot and original animation timings preserved; no stretch permitted."
+    },
+    {
+      "files": [
+        "generated-nozzle-cool-static.png"
+      ],
+      "classification": "direct",
+      "origin": "Existing approved skill.shaft-jet / generated-nozzle-cool-static.png",
+      "license": "existing-approved-project-art",
+      "changes": "Exact PNG copy; frameData/pivot and original animation timings preserved; no stretch permitted."
+    }
+  ],
+  "approvals": []
+}

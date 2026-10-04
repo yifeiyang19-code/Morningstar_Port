@@ -4,7 +4,7 @@
   "date": "2026-10-01",
   "stage": "Cargo侧一屏实机拼装",
   "status": "已实现待验收",
-  "purpose": "按用户指定的逐步化为齑粉表现，重新设计Cargo侧一屏桥梁模块；清单不加载进游戏，未制作或接入粉碎动画。",
+  "purpose": "Cargo侧已接原生悬浮桥模块与真实切区分批粒化；正式新增跨度使用独立formal模块，现有样板保持。",
   "scope": {
     "concept": "bridge-cargo-hover-concept.png",
     "comparison": "bridge-cargo-comparison.png",

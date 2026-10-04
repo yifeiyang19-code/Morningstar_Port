@@ -1,7 +1,9 @@
 const SCALE=25/12;
 // Presentation only: encounter age freezes with M and never changes missile aim.
 export default class MissileTargetWindow {
- static preload(s){for(const id of ['window','reticle','scan'])s.load.svg('missile_target_'+id,'assets/ui/missile-target-'+id+'.svg');}
+ // Hand-off from warning to salvo: the monitor snaps shut onto the target instead of vanishing.
+ static CLOSE_MS=180;
+ static preload(s){for(const id of ['window','reticle','scan'])s.load.svg('missile_target_'+id,'assets/ui/missile-target-'+id+'.svg');s.load.image('missile-glow','assets/vfx/missile/glow.png');}
  constructor(s){
   this.frame=s.add.image(0,0,'missile_target_window').setScale(SCALE).setDepth(450);
   this.scan=s.add.image(0,0,'missile_target_scan').setScale(SCALE).setDepth(450.1);
@@ -20,6 +22,12 @@ export default class MissileTargetWindow {
   const pulse=this.phase==='locked'?(Math.floor((age-850)/60)%2?.6:1):.7+.2*Math.sin(age/110);
   this.reticle.setAlpha(pulse);this.frame.setAlpha(this.phase==='locked'?1:.9);
   this.label.setAlpha(this.phase==='locked'?pulse:1);
+ }
+ close(p,t){
+  const k=Math.max(.04,(1-t)**2);
+  this.phase='launch';this.scan.setVisible(false);
+  this.frame.setPosition(p.x,p.y).setScale(SCALE*k).setAlpha(1);this.reticle.setPosition(p.x,p.y).setScale(SCALE*Math.max(.2,1-t)).setAlpha(1);
+  this.label.setText('LAUNCH').setPosition(p.x,p.y-184*k-30).setAlpha(Math.floor(t*6)%2?.55:1);
  }
  hide(){for(const o of this.objects)o.setVisible(false);}
 }

@@ -110,7 +110,8 @@ export default class FullPortArt {
  invalidate(){this.cargoSlice?.rebuild();this.cargoUpper?.rebuild();this.cargoEast?.rebuild();this.cargoEastGap?.rebuild();for(const o of this.chunks.values()){o.sprite.destroy();this.s.textures.remove(o.key);}this.chunks.clear();this.nextChunks=0;}
  update(time){
    for(const f of this.fans){f.rotor.rotation=time*.0008;const visible=this.s.cameras.main.worldView.contains(f.x,f.y);f.housing.visible=f.rotor.visible=f.grille.visible=visible;}
-   if(time<this.nextChunks)return;this.nextChunks=time+180;
+   const uiTime=this.s.clocks?.uiNow??time;
+   if(uiTime<this.nextChunks)return;this.nextChunks=uiTime+180;
    const view=this.s.cameras.main.worldView,n=this.chunkSize,needed=new Set();
    for(let ix=Math.max(0,Math.floor(view.x/n));ix<=Math.min(15,Math.floor(view.right/n));ix++)for(let iy=Math.max(0,Math.floor(view.y/n));iy<=Math.min(3,Math.floor(view.bottom/n));iy++)for(const layer of ['back','front']){
      const key=`full-art-${ix}-${iy}-${layer}`;needed.add(key);

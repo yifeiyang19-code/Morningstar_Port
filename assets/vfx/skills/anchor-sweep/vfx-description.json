@@ -1,0 +1,197 @@
+{
+  "status": "已实现待验收",
+  "draftOnly": true,
+  "date": "2026-09-29",
+  "runtimeScale": {
+    "numerator": 25,
+    "denominator": 12
+  },
+  "palette": [
+    "0e1429",
+    "182440",
+    "293c59",
+    "425875",
+    "67889d",
+    "93bdc9",
+    "d4eef0",
+    "362943"
+  ],
+  "previewOnly": true,
+  "noGameplayIntegration": true,
+  "sheet": "draft/anchor-angles-sheet.png",
+  "frameWidth": 168,
+  "frameHeight": 168,
+  "columns": 4,
+  "rows": 2,
+  "frames": 8,
+  "anglesClockwise": [
+    0,
+    45,
+    90,
+    135,
+    180,
+    225,
+    270,
+    315
+  ],
+  "anchor": {
+    "x": 0.5,
+    "y": 0.5
+  },
+  "visibleHeightPixels": 116,
+  "blend": "NORMAL",
+  "tiling": "none; never stretch",
+  "rotation": "Scale2x x3 (8x), nearest rotation, nearest reduction; palette snap",
+  "gaps": [
+    "Outline manual cleanup and attachment-eye offsets pending",
+    "Chain links and all action effects not delivered"
+  ],
+  "v2Batch1": {
+    "date": "2026-09-29",
+    "status": "incomplete",
+    "previewSpec": "draft/anchor-v2-preview.json",
+    "authorizedForCoreIntegration": false,
+    "secondBatch": "preview ready at1428;1314 superseded",
+    "confirmedRules": "R1428 full180-degree semicircle about locked grip; warning and hit region rotate with aim; axis=(facing*cos(aim),sin(aim)); no terrain clipping; movable crates radial launch; outside radius or rotated half-plane is safe",
+    "crateRevision": {
+      "date": "2026-09-29",
+      "status": "incomplete",
+      "source": "modified from existing mech references",
+      "peakDustWidthPxBefore": 64,
+      "peakDustWidthPxAfter": 169,
+      "instancesAt12Crates": 48,
+      "pivotAndScaleUnchanged": true,
+      "activeRequirement": false,
+      "cancelledByUser": true,
+      "cancellation": {
+        "date": "2026-09-30",
+        "source": "direct user instruction in skill VFX material thread",
+        "scope": [
+          "crate-impact-sparks",
+          "crate-impact-dust",
+          "ground-impact",
+          "ground-crack"
+        ],
+        "rule": "Cancel crate-launch sparks, crate-launch dust burst, anchor ground shockwave/debris and ground crack decal. Preserve actual crate radial launch gameplay.",
+        "preserve": [
+          "warning",
+          "crate-outline",
+          "wind-pressure",
+          "approved mech/anchor/chain presentation",
+          "separate A4 guard-break effects"
+        ],
+        "historicalAssetsRetained": true
+      },
+      "authorizedForCoreIntegration": false,
+      "authorization": false
+    },
+    "historicalScope": [
+      "crate launch sparks and dust",
+      "ground shockwave and debris with eight-second crack",
+      "six-frame directional wind pressure"
+    ],
+    "scope": [],
+    "cancellation": {
+      "date": "2026-09-30",
+      "source": "direct user instruction in skill VFX material thread",
+      "scope": [
+        "crate-impact-sparks",
+        "crate-impact-dust",
+        "ground-impact",
+        "ground-crack"
+      ],
+      "rule": "Cancel crate-launch sparks, crate-launch dust burst, anchor ground shockwave/debris and ground crack decal. Preserve actual crate radial launch gameplay.",
+      "preserve": [
+        "warning",
+        "crate-outline",
+        "wind-pressure",
+        "approved mech/anchor/chain presentation",
+        "separate A4 guard-break effects"
+      ],
+      "historicalAssetsRetained": true
+    },
+    "cancelledEffects": [
+      "crate-impact-sparks",
+      "crate-impact-dust",
+      "ground-impact",
+      "ground-crack"
+    ],
+    "remainingWind": "Superseded by approved v2Batch2 wind-radius-1428 assets; no batch1 implementation pending."
+  },
+  "v2Batch2": {
+    "date": "2026-09-29",
+    "status": "user-approved",
+    "confirmedRadiusWorld": 1428,
+    "optionalRadiusWorld": 1430,
+    "previewSpec": "draft/anchor-v2-batch2-preview.json",
+    "authorizedForCoreIntegration": true,
+    "approvalDate": "2026-09-29",
+    "authorization": "已授权交给核心接入",
+    "runtimeAcceptance": "pending",
+    "orientation": {
+      "confirmationDate": "2026-09-29",
+      "confirmationSource": "latest user confirmation relayed by VFX core",
+      "radiusWorld": 1428,
+      "center": "locked grip",
+      "semicircleDegrees": 180,
+      "warningAndHitRegionRotateTogether": true,
+      "axis": "(facing*cos(aim), sin(aim))",
+      "textureRotationRadians": "facing*aim after facing mirror",
+      "layers": [
+        "warning-fill-1428",
+        "warning-edge-1428",
+        "warning-flash-1428"
+      ],
+      "rotationPivot": "each warning layer own pivot aligned at locked grip",
+      "safety": "outside radius or outside rotated half-plane; behind Boss is not always safe",
+      "runtimeVisualAcceptance": "user-approved",
+      "runtimeVisualApprovalDate": "2026-09-29",
+      "runtimeVisualApprovalScope": "R1428; locked grip; aim rotation and facing mirror; orange-red progressive fill; fixed2px edge; last200ms white flash; warning only"
+    },
+    "crateOutlineAdaptation": {
+      "date": "2026-09-30",
+      "status": "incomplete",
+      "label": "未适配，待码头重做后调整",
+      "scope": "码头224高红黄货箱描边",
+      "confirmationSource": "user message in VFX core thread, verified 2026-09-30",
+      "currentProduction": false,
+      "stretchAllowed": false,
+      "resumeAfter": "码头重做后调整"
+    }
+  },
+  "impactEffects": {
+    "date": "2026-09-30",
+    "status": "incomplete",
+    "previewSpec": "draft/impact-effects-preview.json",
+    "authorizedForCoreIntegration": false,
+    "activeRequirement": false,
+    "cancelledByUser": true,
+    "cancellation": {
+      "date": "2026-09-30",
+      "source": "direct user instruction in skill VFX material thread",
+      "scope": [
+        "crate-impact-sparks",
+        "crate-impact-dust",
+        "ground-impact",
+        "ground-crack"
+      ],
+      "rule": "Cancel crate-launch sparks, crate-launch dust burst, anchor ground shockwave/debris and ground crack decal. Preserve actual crate radial launch gameplay.",
+      "preserve": [
+        "warning",
+        "crate-outline",
+        "wind-pressure",
+        "approved mech/anchor/chain presentation",
+        "separate A4 guard-break effects"
+      ],
+      "historicalAssetsRetained": true
+    },
+    "authorization": false
+  },
+  "mechanicalPresentationAcceptance": {
+    "date": "2026-09-30",
+    "status": "user-approved",
+    "scope": "complete mech+anchor+chain presentation",
+    "confirmationSource": "user confirmation relayed by VFX core",
+    "excludes": "the four new impact effect previews"
+  }
+}

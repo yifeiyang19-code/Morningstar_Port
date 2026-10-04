@@ -1,0 +1,88 @@
+{
+  "date": "2026-10-03",
+  "status": "user-approved",
+  "authorizedForCoreIntegration": true,
+  "approvalScope": "Current eruption-animation.webm and quarter-speed material preview: root grate open/hold/close and hot-mouth lateral vapor, seamless two-layer upward UV flow and shared pulse, floor grate/vapor crossings, rolling steam head, narrow intermittent fade;9 sheets80 frames. Authorized for core integration; excludes remaining ring/lift/player statuses and whole-skill runtime/balance.",
+  "newSheets": [
+    {
+      "id": "eruption-root-grate",
+      "file": "eruption-root-grate.png",
+      "sha256": "12f03d85b024075288c1a610cdb6070eaf3637d30e8ccbf23877eb66442e2eb1",
+      "frameCount": 16
+    },
+    {
+      "id": "eruption-root-vapor-loop",
+      "file": "eruption-root-vapor-loop.png",
+      "sha256": "a1def866ec5f8d5cde9c8e64b66145e0e2af58de880e0bbb1fae74d11753c2cb",
+      "frameCount": 8
+    },
+    {
+      "id": "eruption-floor-grate",
+      "file": "eruption-floor-grate.png",
+      "sha256": "0f5664dad4c399846bc0e48b6a23d2561324e9d84a2d9880cf04d99071de6fea",
+      "frameCount": 8
+    },
+    {
+      "id": "eruption-floor-vapor-loop",
+      "file": "eruption-floor-vapor-loop.png",
+      "sha256": "d7844e6712b0b888522cc0793fce9fd1a18185d16ac567b522ae13b30b23f426",
+      "frameCount": 8
+    },
+    {
+      "id": "eruption-head-loop",
+      "file": "eruption-head-loop.png",
+      "sha256": "27a2a27645f7a58d451f77c3d0b8ff657cb0f99fe946390c4e57310d166de5b1",
+      "frameCount": 8
+    },
+    {
+      "id": "eruption-outer-pulse",
+      "file": "eruption-outer-pulse.png",
+      "sha256": "28e2aca75eca8de4a472aed4ccba024fcb2144e63db3488df8afb7ff5fb948f9",
+      "frameCount": 8
+    },
+    {
+      "id": "eruption-outer-fade",
+      "file": "eruption-outer-fade.png",
+      "sha256": "62e4f4a463c0e0358fa85ee457d0880811aa03302a00b3d8c8c3be690f23ac3d",
+      "frameCount": 8
+    },
+    {
+      "id": "eruption-core-pulse",
+      "file": "eruption-core-pulse.png",
+      "sha256": "3c6b664037c62e8d46bd81ba4d11188edb286205a32dbd8488bbab3c35529192",
+      "frameCount": 8
+    },
+    {
+      "id": "eruption-core-fade",
+      "file": "eruption-core-fade.png",
+      "sha256": "71b848cbad964f2aa84b46428afe69d7bb5efc17f223dec7057b8a1e69d85254",
+      "frameCount": 8
+    }
+  ],
+  "existingPressureSheetHashes": {
+    "pressure-base-grate.png": "e708aa46e7dd35032ebe66ca38e2489774ddd27aa521aec951de29b25ae02ecb",
+    "pressure-base-ripple.png": "7ac9264e6740c90aef08aa5b756978eb65c41991a7cbaaa2608c02b10eda1993",
+    "pressure-front-line.png": "863736478c6004052c2baced0d8b2cf8a9b5d9334fc89cbd541fafcc3b1d072d",
+    "pressure-graphic-edge-left.png": "8708ee8f73c2952a13810ff98bf305b311876b91781e29af314c942086caaa7d",
+    "pressure-graphic-arrow-up.png": "95675640b572ea5b32fdc6058dc3a557c78eb1d61a5db5d2b949f8b723c744f5",
+    "pressure-graphic-edge-dashed.png": "0df3a2d90b32b76e816356f654b211fba4bc9c021ec319e28209d64011763ce4",
+    "pressure-graphic-corner-top-left.png": "ea0acb7c93c3dad5bbb137c6b9f35d3046c333c55a60d2525492a3c55590795d",
+    "pressure-steam-front.png": "591c9e63dea48cdc03fd94b271823801e15cc1fadf9c7b6481d679c316fab47e",
+    "pressure-steam-leak.png": "d902705b27473c4050662f5effa14801be94c9d036b9ba89a5612d404e9fd615",
+    "pressure-steam-fragments.png": "d0ac5d40463e60893c9f11b2153ecd63414c8a26ec6ccd6a300afb01e4fc7e46"
+  },
+  "totalSheets": 19,
+  "totalFrames": 113,
+  "totalAnimations": 24,
+  "checks": [
+    "Runtime sheets are byte-identical to user-approved draft candidates",
+    "Old pressure sheets, frameData and animations unchanged",
+    "All native colours/alpha locked",
+    "All4 body/fade sheets each frame top/bottom RGBA identical",
+    "Source bounds and sockets recorded in manifest"
+  ],
+  "intentionalEmptyFrames": [
+    "eruption-outer-fade frame7",
+    "eruption-core-fade frame7"
+  ]
+}

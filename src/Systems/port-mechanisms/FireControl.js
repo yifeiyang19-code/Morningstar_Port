@@ -11,7 +11,7 @@ export class FireControlStudy {
  reset(nativePower=false){this.state=nativePower?'friendly-idle':'off';this.nativePower=nativePower;this.owner=null;this.timer=0;this.remaining=0;this.fired=0;this.counter=0;this.countering=false;this.phase='idle';this.events=[];}
  hijack(eligible=true){if(!eligible||this.owner||this.state==='linking')return false;this.state='linking';this.timer=defenseTuning.linkSeconds;this.phase='link';return true;}
  startCounter(inRange){if(!inRange||this.owner!=='boss')return false;this.countering=true;this.counter=0;return true;}
- finish(){this.state=this.nativePower?'friendly-idle':'off';this.owner=null;this.phase='idle';this.countering=false;this.counter=0;}
+ finish(){this.state=this.nativePower?'friendly-idle':'off';this.owner=null;this.phase='idle';this.remaining=0;this.countering=false;this.counter=0;}
  update(dt,{aligned=false,inRange=false,activeRegion=true}={}){
   if(!activeRegion&&(this.state==='linking'||this.owner==='boss')){this.finish();return;}
   if(this.state==='linking'){this.timer-=dt;if(this.timer<=0){this.state='hijacked';this.owner='boss';this.remaining=defenseTuning.shots;this.fired=0;this.phase='tracking';}return;}

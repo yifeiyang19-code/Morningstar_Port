@@ -1,0 +1,17 @@
+{
+  "idleDifferentPixels": 0,
+  "approvedKeysByteIdentical": true,
+  "scavengerFrames": 8,
+  "anchorKeys": 3,
+  "anchorPalettePass": true,
+  "anchorFeetFixed": true,
+  "anchorLegLengthsPass": true,
+  "sourceSHA256": "add62ab906b8c3350dd1cd04756f5ed77285dfc6850afe6f74cc0064c3b7ed1b",
+  "anchorFrameSize": [
+    192,
+    192
+  ],
+  "anchorArmLengthsPass": true,
+  "anchorPoseStatus": "implemented-awaiting-review",
+  "anchorPreviousPosesRejected": true
+}

@@ -19,6 +19,13 @@ const report={status:'FAIL',started:new Date().toISOString(),steps:[],routes:[],
 const sources=new Map();
 function snapshot(dir){for(const entry of fs.readdirSync(dir,{withFileTypes:true})){const file=path.join(dir,entry.name);if(entry.isDirectory())snapshot(file);else if(/\.(js|json)$/.test(file))sources.set(file,fs.readFileSync(file));}}
 snapshot(path.join(root,'src'));sources.set(path.join(root,'index.html'),fs.readFileSync(path.join(root,'index.html')));
+const eastRef=process.argv.find(arg=>arg.startsWith('--east-ref='))?.slice('--east-ref='.length);
+if(eastRef){
+ const commit=execFileSync('git',['rev-parse',`${eastRef}^{commit}`],{cwd:root,encoding:'utf8'}).trim();
+ const relative='src/Systems/full-port/regions/east.js',data=execFileSync('git',['show',`${commit}:${relative}`],{cwd:root});
+ sources.set(path.join(root,relative),data);report.mapOverlay={commit,file:relative,sha256:crypto.createHash('sha256').update(data).digest('hex'),scope:'Read-only fixed region data in private server RAM; own production region unchanged'};
+ report.scope='Fixed15-platform region data overlay; actual A/D, Space, M and R. Inspection start fixture isolates Boss; no player/charge/clock/HP/deadline rewrites. Proves natural P1 charge and boosted P1-to-P3 skip only; not whole-tower traversal, six-cell natural EMP or combat feel.';
+}
 report.sourceHashes=Object.fromEntries([...sources].map(([file,data])=>[path.relative(root,file),crypto.createHash('sha256').update(data).digest('hex')]));
 try{report.gitHead=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();report.gitStatus=execFileSync('git',['status','--short'],{cwd:root,encoding:'utf8'});}catch{}
 let browser,context,page,server,current='setup';
@@ -28,7 +35,9 @@ const wait=(fn,arg,timeout=15000)=>page.waitForFunction(fn,arg,{timeout,polling:
 const platform=(s,key)=>s.platforms.find(p=>p.key===key);
 // Locked by the user's height approval; these are measurements from the real
 // input run on 2026-10-02T01-35-54-785Z, not values derived from burst code.
-const JUMP_BASELINE={ordinary:{velocity:680,rise:251.25,ascentSeconds:46/60},boosted:{velocity:680*Math.sqrt(2),rise:505.7762372412835,ascentSeconds:65/60},double:{velocity:640,rise:222.25,ascentSeconds:43/60}};
+const JUMP_BASELINE={ordinary:{velocity:680,rise:251.25,ascentSeconds:46/60},boosted:{velocity:680*Math.sqrt(2.40),rise:251.25*2.40,ascentSeconds:78/60},double:{velocity:640,rise:222.25,ascentSeconds:43/60}};
+// Ordinary/double measurements stay locked. Boosted reference is the new2.40
+// tuning target; the independent real800px skip below validates its purpose.
 function assertBurstJump(jump,baseline,label){
  const launch=jump.launch||jump.samples.find(s=>s.vy<0),apex=jump.samples.find(s=>!s.grounded&&s.vy>=0);
  assert(launch&&apex,`${label} records a real launch and an airborne apex`);
@@ -109,12 +118,55 @@ async function measureJump(name){
   await route.fulfill({response,body:source.replace(marker,`const acceptanceGame=new Phaser.Game(config);
 window.__towerAcceptance={
  scene:()=>acceptanceGame.scene.getScene('FullPortScene'),observer:{events:[],jump:null},
- read(){const s=this.scene(),b=s?.player?.body,t=s?.towerCharge,e=s?.encounter,snap=t?.snapshot?.();return {ready:!!(s?.ready&&b&&t),frame:acceptanceGame.loop.frame,clock:e?.clock,physicsSeconds:this.observer.physicsSeconds??0,bodyGravityY:b?.gravity.y,worldGravityY:s?.physics?.world?.gravity.y,allowGravity:b?.allowGravity,jumpBurst:s?.playerController?.movement?.jumpBurst?{...s.playerController.movement.jumpBurst}:null,x:b?.center.x,y:b?.bottom,vx:b?.velocity.x,vy:b?.velocity.y,grounded:!!(b?.blocked.down||b?.touching.down),jumps:s?.jumpCount,hp:e?.hp,inspection:s?.inspection,overview:s?.overviewOpen,paused:s?.physics?.world?.isPaused,canvas:[acceptanceGame.canvas.width,acceptanceGame.canvas.height],zoom:s?.cameras?.main?.zoom,tower:snap||null,boostPending:!!snap?.boostPending,boostSource:snap?.boostSource??null,tuning:t?.model?.tuning??null,progress:snap?.progress??t?.model?.progress??t?.model?.state?.progress,speed:snap?.speed??t?.model?.speed??t?.model?.state?.speed,platforms:(t?.platforms||[]).map(p=>{const v=t.model?.platforms?.get(p.key)||{},body=p.obj?.body;return {...v,key:p.key,direction:p.direction,x:body?.left??p.x,y:body?.top??p.y,width:body?.width??p.width,height:body?.height??p.height,motionEnabled:p.motionEnabled,phase:v.phase??v.state,charge:v.charge,contributed:v.contributed,boostAvailable:v.boostAvailable,active:p.obj?.active,bodyEnabled:body?.enable,nav:p.values?Array.from(p.values):null,sprite:p.sprite?{x:p.sprite.x,y:p.sprite.y,active:p.sprite.active}:null};}),logs:e?.audit?.slice(-80)};},
+ read(){const s=this.scene(),b=s?.player?.body,t=s?.towerCharge,e=s?.encounter,live=!!(s?.ready&&b&&t&&!t.destroyed&&t.platforms?.every(p=>p.obj?.body)),snap=live?t.snapshot():null;return {ready:live,frame:acceptanceGame.loop.frame,clock:e?.clock,physicsSeconds:this.observer.physicsSeconds??0,bodyGravityY:b?.gravity.y,worldGravityY:s?.physics?.world?.gravity.y,allowGravity:b?.allowGravity,jumpBurst:s?.playerController?.movement?.jumpBurst?{...s.playerController.movement.jumpBurst}:null,x:b?.center.x,y:b?.bottom,vx:b?.velocity.x,vy:b?.velocity.y,grounded:!!(b?.blocked.down||b?.touching.down),jumps:s?.jumpCount,hp:e?.hp,inspection:s?.inspection,overview:s?.overviewOpen,paused:s?.physics?.world?.isPaused,canvas:[acceptanceGame.canvas.width,acceptanceGame.canvas.height],zoom:s?.cameras?.main?.zoom,tower:snap||null,boostPending:!!snap?.boostPending,boostSource:snap?.boostSource??null,tuning:t?.model?.tuning??null,progress:snap?.progress??t?.model?.progress??t?.model?.state?.progress,speed:snap?.speed??t?.model?.speed??t?.model?.state?.speed,platforms:(live?t.platforms:[]).map(p=>{const v=t.model?.platforms?.get(p.key)||{},body=p.obj?.body;return {...v,key:p.key,direction:p.direction,x:body?.left??p.x,y:body?.top??p.y,width:body?.width??p.width,height:body?.height??p.height,motionEnabled:p.motionEnabled,phase:v.phase??v.state,charge:v.charge,contributed:v.contributed,boostAvailable:v.boostAvailable,active:p.obj?.active,bodyEnabled:body?.enable,nav:p.values?Array.from(p.values):null,sprite:p.sprite?{x:p.sprite.x,y:p.sprite.y,active:p.sprite.active}:null};}),logs:e?.audit?.slice(-80)};},
  beginJump(name){const s=this.read();this.observer.jump={name,startY:s.y,minY:s.y,minVy:0,airborne:false,ended:false,samples:[]};},
- attach(){const s=this.scene(),observer=this.observer={events:[],jump:null,launches:[],lastJumpCount:0,physicsSeconds:0};s.physics.world.on('worldstep',dt=>{observer.physicsSeconds+=dt;});for(const name of ['tower-platform-state','tower-jump-ready','tower-platform-boost','tower-emp-progress','tower-emp-windup','tower-emp-fired','tower-emp-hit','tower-emp-end'])s.events.on(name,data=>observer.events.push({name,clock:s.encounter.clock,...data}));s.events.on('postupdate',()=>{const b=s.player?.body;if(!b)return;if(s.jumpCount>observer.lastJumpCount&&b.velocity.y<0)observer.launches.push({clock:s.encounter.clock,physicsSeconds:observer.physicsSeconds,jumps:s.jumpCount,y:b.bottom,bodyGravityY:b.gravity.y,jumpBurst:s.playerController?.movement?.jumpBurst?{...s.playerController.movement.jumpBurst}:null,vy:b.velocity.y,boostPending:!!s.towerCharge.snapshot().boostPending});observer.lastJumpCount=s.jumpCount;const m=observer.jump;if(!m||m.ended)return;const grounded=!!(b.blocked.down||b.touching.down);m.minY=Math.min(m.minY,b.bottom);m.minVy=Math.min(m.minVy,b.velocity.y);if(!grounded&&b.velocity.y<0)m.airborne=true;if(m.airborne&&grounded)m.ended=true;m.samples.push({clock:s.encounter.clock,physicsSeconds:observer.physicsSeconds,x:b.center.x,y:b.bottom,vy:b.velocity.y,grounded,jumps:s.jumpCount,bodyGravityY:b.gravity.y,worldGravityY:s.physics.world.gravity.y,allowGravity:b.allowGravity,jumpBurst:s.playerController?.movement?.jumpBurst?{...s.playerController.movement.jumpBurst}:null});});}
+ attach(){const s=this.scene(),observer=this.observer={events:[],jump:null,launches:[],lastJumpCount:0,physicsSeconds:0};s.physics.world.on('worldstep',dt=>{observer.physicsSeconds+=dt;});for(const name of ['tower-platform-state','tower-jump-ready','tower-platform-boost','tower-emp-progress','tower-emp-windup','tower-emp-fired','tower-emp-hit','tower-emp-end'])s.events.on(name,data=>observer.events.push({name,clock:s.encounter.clock,...data}));s.events.on('postupdate',()=>{const b=s.player?.body;if(!s.ready||!b||s.towerCharge?.destroyed)return;if(s.jumpCount>observer.lastJumpCount&&b.velocity.y<0)observer.launches.push({clock:s.encounter.clock,physicsSeconds:observer.physicsSeconds,jumps:s.jumpCount,y:b.bottom,bodyGravityY:b.gravity.y,jumpBurst:s.playerController?.movement?.jumpBurst?{...s.playerController.movement.jumpBurst}:null,vy:b.velocity.y,boostPending:!!s.towerCharge.snapshot().boostPending});observer.lastJumpCount=s.jumpCount;const m=observer.jump;if(!m||m.ended)return;const grounded=!!(b.blocked.down||b.touching.down);m.minY=Math.min(m.minY,b.bottom);m.minVy=Math.min(m.minVy,b.velocity.y);if(!grounded&&b.velocity.y<0)m.airborne=true;if(m.airborne&&grounded)m.ended=true;m.samples.push({clock:s.encounter.clock,physicsSeconds:observer.physicsSeconds,x:b.center.x,y:b.bottom,vy:b.velocity.y,grounded,jumps:s.jumpCount,bodyGravityY:b.gravity.y,worldGravityY:s.physics.world.gravity.y,allowGravity:b.allowGravity,jumpBurst:s.playerController?.movement?.jumpBurst?{...s.playerController.movement.jumpBurst}:null});});}
 };`)});
  });
+ const phaserCache=path.join(process.env.LOCALAPPDATA||'','Temp','morningstar-phaser-3.80.1.js');
+ if(fs.existsSync(phaserCache)){
+  const bytes=fs.readFileSync(phaserCache);assert(bytes.includes(Buffer.from('3.80.1')),'Pinned Phaser cache');
+  report.engine={version:'3.80.1',source:phaserCache,sha256:crypto.createHash('sha256').update(bytes).digest('hex')};
+  await page.route('https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js',route=>route.fulfill({status:200,contentType:'text/javascript',body:bytes}));
+ }
  await page.goto(`http://127.0.0.1:${server.address().port}/?scene=rework&area=east&combatLog=1`);await wait(()=>window.__towerAcceptance?.read().ready,null,60000);await frames(4);await page.evaluate(()=>window.__towerAcceptance.attach());
+ if(eastRef){
+  await step('fixed-fifteen-platforms-and-ordinary-jump',async()=>{
+   const s=await read();assert(s.inspection);assert.equal(s.platforms.length,15);assert.equal(s.progress,0);assert(!s.boostPending);
+   for(let i=1;i<15;i++)assert.equal(s.platforms[i-1].y-s.platforms[i].y,400);
+   assert(s.platforms.every(p=>p.motionEnabled));assert(s.platforms.some(p=>p.direction<0)&&s.platforms.some(p=>p.direction>0));
+   const ordinary=await measureJump('ordinaryJump');assertBurstJump(ordinary,JUMP_BASELINE.ordinary,'Ordinary first jump');
+  });
+  await step('real-G-to-P1-natural-single-charge',async()=>{
+   await jumpToP1();await wait(()=>{const s=window.__towerAcceptance.read();return s.boostPending&&s.progress===1;},null,25000);await frames(2);
+   const s=await read(),p=platform(s,'P1');assert(s.grounded&&Math.abs(s.y-p.y)<3);assert.equal(p.phase,'decaying');assert(p.charge<1&&p.charge>0);
+   assert.equal(s.tuning.jumpHeightMultiplier,2.40);assert.equal(s.progress,1);report.picked= s;
+  });
+  await step('real-charged-first-plus-second-Space-skips-P2',async()=>{
+   await wait(()=>{const s=window.__towerAcceptance.read(),p=s.platforms.find(p=>p.key==='P3');return s.grounded&&s.boostPending&&Math.abs(p.x+p.width/2-s.x)<60;},null,35000);
+   const start=await read();assert(Math.abs(start.y-platform(start,'P1').y)<3);assert.equal(start.y-platform(start,'P3').y,800);
+   await page.evaluate(()=>window.__towerAcceptance.beginJump('skip800'));await tap('Space');
+   await wait(()=>{const s=window.__towerAcceptance.read();return !s.grounded&&s.jumps===1&&s.vy>=-65;},null,4000);
+   const firstApex=await read();assert(firstApex.y<start.y-590,'First boosted jump has a distinct higher apex');await tap('Space');
+   const second=await read();assert.equal(second.jumps,2);assert(!second.boostPending);let held='',deadline=Date.now()+7000;
+   try{while(true){const s=await read(),target=platform(s,'P3');if(s.grounded){assert(Math.abs(s.y-target.y)<3,'First supported landing is P3, not P2');break;}
+    assert(Date.now()<deadline,'P3 landing missed');const dx=target.x+target.width/2-s.x,input=dx>35?'d':dx< -35?'a':'';
+    if(input!==held){if(held)await page.keyboard.up(held);if(input)await page.keyboard.down(input);held=input;}await frames(1);
+   }}finally{if(held)await page.keyboard.up(held);}
+   const finish=await read(),measurement=await page.evaluate(()=>window.__towerAcceptance.observer.jump);
+   assert(measurement.airborne&&measurement.ended);let leftGround=false;
+   for(const sample of measurement.samples){if(!sample.grounded&&sample.vy<0)leftGround=true;if(leftGround&&sample.grounded)assert(Math.abs(sample.y-platform(finish,'P3').y)<3,'No intermediate P2 landing');}
+   assert(start.y-measurement.minY>=800);assert.equal(start.y-finish.y,800);assert.equal(finish.jumps,0);
+   assert(measurement.samples.filter(s=>s.vy>=40&&!s.grounded).every(s=>s.bodyGravityY===0&&s.worldGravityY===900));
+   assert(measurement.samples.every(s=>s.vy<=820.01));report.skip800={start,firstApex,second,finish,measurement,inputs:'Space, Space near observed first apex; A/D tracks actual P3 center; no Dash/Blink'};
+  });
+  await step('real-M-freeze-and-R-owned-cleanup',async()=>{
+   await tap('m');const paused=await read();await frames(12);const frozen=await read();assert.equal(frozen.clock,paused.clock);assert.deepEqual(frozen.platforms,paused.platforms);await tap('m');
+   await page.evaluate(()=>{window.__towerOld=window.__towerAcceptance.scene().towerCharge;});await tap('r');await wait(()=>window.__towerAcceptance.read().ready);await frames(4);
+   const fresh=await read();assert.equal(fresh.platforms.length,15);assert.equal(fresh.progress,0);assert(!fresh.boostPending);assert(await page.evaluate(()=>window.__towerOld.destroyed&&window.__towerOld!==window.__towerAcceptance.scene().towerCharge));
+  });
+  report.observer=await page.evaluate(()=>window.__towerAcceptance.observer);report.status='PASS';console.log('PASS fixed fifteen-platform natural charge and real800-unit skip');return;
+ }
  await step('east-start-opposite-directions-and-normal-jump',async()=>{
   const s=await read();assert.deepEqual(s.canvas,[1920,1080]);assert.equal(s.zoom,.48);assert(s.inspection);assert(Math.abs(s.x-30400)<8&&Math.abs(s.y-6272)<3);assert.equal(s.platforms.length,5);assert.equal(s.progress,0);assert(!s.boostPending);assert(s.platforms.every(p=>p.motionEnabled),'All five platforms move after the authored east lift relocation');
   assert(s.platforms.some(p=>p.direction>0)&&s.platforms.some(p=>p.direction<0),'Opening platforms actually use both directions');assert.equal(platform(s,'P1').direction,-1,'P1 starts toward its longer runway');assert.equal(platform(s,'P3').direction,1,'P3 starts opposite P1');
@@ -135,7 +187,7 @@ window.__towerAcceptance={
  });
  await step('real-S-off-platform-boosted-jump-once',async()=>{
   await dropToGround();assert((await read()).boostPending,'A real S exit keeps the next-jump token');await walkToGroundX(29450);const start=await read();assert(start.boostPending,'Walking away keeps the next-jump token');assert(start.platforms.every(p=>start.x<p.x-30||start.x>p.x+p.width+30),'Full jump measured away from moving platform collision columns');
-  const jump=await measureJump('boostedJump');assertBurstJump(jump,JUMP_BASELINE.boosted,'Boosted first jump');assert(jump.rise/report.ordinaryJump.rise>1.9&&jump.rise/report.ordinaryJump.rise<2.1,'Real off-platform first-jump height doubles');assert(!jump.finish.boostPending,'One successful jump consumes the token');assert(Math.abs(jump.finish.y-6272)<3,'Full jump lands on the real G floor');
+  const jump=await measureJump('boostedJump');assertBurstJump(jump,JUMP_BASELINE.boosted,'Boosted first jump');assert(jump.rise/report.ordinaryJump.rise>2.3&&jump.rise/report.ordinaryJump.rise<2.5,'Real off-platform first-jump height matches2.40 skip tuning');assert(!jump.finish.boostPending,'One successful jump consumes the token');assert(Math.abs(jump.finish.y-6272)<3,'Full jump lands on the real G floor');
   const normal=await measureJump('afterBoostNormalJump');assertBurstJump(normal,JUMP_BASELINE.ordinary,'Following unboosted jump');assert(normal.rise/report.ordinaryJump.rise>.95&&normal.rise/report.ordinaryJump.rise<1.05,'No permanent jump upgrade after one token');assert.equal(normal.finish.progress,1,'Jumping and landing outside platforms grant no cells');report.routes.push({name:'Consume token after stepping off cleared P1',inputs:'S, A, Space, Space after landing',start,finish:normal.finish});
   const doubleStart=await read();await tap('Space');await wait(y=>{const s=window.__towerAcceptance.read();return !s.grounded&&s.jumps===1&&s.vy<0&&y-s.y>50;},doubleStart.y);await page.evaluate(()=>window.__towerAcceptance.beginJump('normalDoubleJump'));await tap('Space');const double=await read(),launches=await page.evaluate(()=>window.__towerAcceptance.observer.launches),doubleLaunch=launches[launches.length-1];assert.equal(double.jumps,2,'Actual second airborne Space uses the double jump');assert.equal(doubleLaunch.jumps,2);assert(!double.boostPending);await wait(()=>{const s=window.__towerAcceptance.read();return s.jumps===2&&!s.grounded&&s.vy>=0;},null,4000);await page.screenshot({path:path.join(out,'normalDoubleJump-real-apex.png')});await wait(()=>window.__towerAcceptance.read().grounded,null,5000);const doubleMeasurement=await page.evaluate(()=>window.__towerAcceptance.observer.jump);report.normalDoubleJump={...doubleMeasurement,rise:doubleLaunch.y-doubleMeasurement.minY,inputs:'Space, Space after observed 50-world-unit ascent, while still rising',state:double,launch:doubleLaunch,finish:await read()};assertBurstJump(report.normalDoubleJump,JUMP_BASELINE.double,'Ordinary double jump');
  });

@@ -28,9 +28,10 @@ for(const r of [...room.ceiling.segments,...room.roofBacking,...room.sideWalls])
 }
 assert(room.ceiling.segments.some(r=>r.x<=31650&&r.x+r.w>=32008),'Former shaft is sealed');
 assert.equal(room.access.dockOpening,false);assert.equal(room.access.westUndergroundOpening,false);
-assert.deepEqual(d.eastFloatingPlatforms.map(p=>[p.key,p.centerX,p.y,p.width,p.thickness]),[
- ['P1',31318,6080,600,50],['P2',32100,5824,600,50],['P3',31080,5504,600,50],['P4',31860,5232,600,50],['P5',31000,4920,600,50],
-],'Approved five platforms remain unchanged');
+assert.deepEqual(d.eastFloatingPlatforms.slice(0,5).map(p=>[p.key,p.centerX,p.y,p.width,p.thickness]),[
+ ['P1',31318,6080,600,50],['P2',32100,5680,600,50],['P3',31080,5280,600,50],['P4',31860,4880,600,50],['P5',31000,4480,600,50],
+],'2026-10-03 re-greybox retains first-five centers and sizes at new approved heights');
+assert.equal(d.eastFloatingPlatforms.length,15);
 // Exercise the production factory/node so anchors cover art, hitboxes and labels together.
 const image=()=>({setOrigin(){return this;},setScale(){return this;},setDepth(){return this;},setPosition(){return this;},setVisible(){return this;},setCrop(){return this;}});
 const geometry=JSON.parse(fs.readFileSync(new URL('../assets/images/rework/full-port/lift-doors/geometry.json',import.meta.url)));
@@ -40,10 +41,10 @@ f.label=(x,y,text)=>({x,y,text});
 f.s={cache:{json:{get:()=>geometry}},add:{image},arena:{createStaticRect:()=>({}),platformRects:[]},platformBodies:{}};
 f.createLifts();
 for(const n of f.interactables){
- const expected=n.lift.id==='east'?31918:n.lift.x+n.lift.w+90;
+ const expected=n.lift.callX??n.lift.x+n.lift.w+90;
  assert.equal(n.x+n.width/2,expected);assert.equal(n.y+n.height,n.lift.ys[n.stop]);
  assert.equal(n.label.x+80,expected);assert(sprites.some(v=>v.x===expected-45&&v.y===n.lift.ys[n.stop]-90),'Button art follows interaction anchor');
  if(n.lift.id==='east')assert(n.x+n.width<lift.x,'Whole call hitbox stays left of shaft');
 }
 assert.equal(f.interactables.filter(n=>n.lift.id==='east').length,2);
-console.log('PASS east G/B2 lift: far-right shaft, left button art/hitboxes/labels, continuous ground, sealed former opening, clear actual shaft, unchanged five platforms.');
+console.log('PASS east G/B2 lift: far-right shaft, left button art/hitboxes/labels, continuous ground, sealed former opening, clear actual shaft, accepted first-five centers/sizes and revised fifteen-platform tower.');

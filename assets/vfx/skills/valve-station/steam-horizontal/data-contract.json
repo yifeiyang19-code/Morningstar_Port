@@ -1,0 +1,249 @@
+{
+  "date": "2026-10-04",
+  "status": "implemented-awaiting-review",
+  "authorizedForCoreIntegration": false,
+  "runtimePreviewAuthorized": false,
+  "technicalPreviewAuthorized": false,
+  "dynamicVisualApproved": false,
+  "offlinePreviewOnly": true,
+  "coreCommit": "6b8a27a22f43e84451abd3c13570b96a5e6eb9ad",
+  "mapDataSource": "source/map-coordinate-data.json",
+  "mapDataSha256": "e916be3b025dfa8db1ceac15ebf4e9d489f34f3fadd507ac8d3a5ad2b178b279",
+  "dataSource": "source/core-event-interface.md",
+  "reportSource": "source/core-report-028.md",
+  "position": {
+    "mapOrigin": "art.leftTopRectangle",
+    "mouthX": "art.x+art.w/2",
+    "mouthY": "art.y=feet-32",
+    "portWorldSize": [
+      112,
+      32
+    ],
+    "directionDefault": 1,
+    "explicitDirections": [
+      -1,
+      1
+    ],
+    "positiveDirection": "horizontal-right",
+    "negativeDirection": "horizontal-left"
+  },
+  "bossData": {
+    "speedWorldUnitsPerSecond": 400,
+    "rangeWorldUnits": 1104,
+    "spreadWorldUnits": 240,
+    "cellWorldUnits": 24,
+    "warningMs": 1800,
+    "staggerMs": 600,
+    "durationMs": 3600,
+    "maxPropagationMs": 2760,
+    "removeDelayAfterFarthestTailMs": 100,
+    "clock": "worldMs",
+    "frontAuthority": "Live cast.nozzles[].cells/arrival including floor cut and delayed paths; scalar straight preview below is not actual flow cells."
+  },
+  "events": {
+    "public": [
+      "castId",
+      "groupId",
+      "ventId",
+      "index",
+      "x",
+      "y",
+      "direction",
+      "worldMs",
+      "temporary",
+      "owner:boss"
+    ],
+    "vent-warning": [
+      "warningMs",
+      "fireAt",
+      "stopAt"
+    ],
+    "vent-erupt": [
+      "durationMs"
+    ],
+    "vent-end": [
+      "reason"
+    ],
+    "lifecycle": "Warning cancel clears immediately; ordinary interrupt preserves already emitted tail until actual vent-end; valve-open clears enemy group immediately. Boss recovery/action end does not remove tails."
+  },
+  "playerCompatibility": {
+    "staticRuleBoundsWorld": [
+      180,
+      500
+    ],
+    "ruleBoundsTemporary": true,
+    "hasNewPerVentFront": false,
+    "note": "No player horizontal/front asset or gameplay claim produced. Player old candidate/temporary static rule left unchanged."
+  },
+  "material": {
+    "scale": {
+      "numerator": 25,
+      "denominator": 12
+    },
+    "stretch": "none",
+    "bodyFrameSize": [
+      192,
+      72
+    ],
+    "bodyPivot": [
+      96,
+      36
+    ],
+    "bodyVisibleTransversePx": 50,
+    "coreVisibleTransversePx": 15,
+    "widthNotRuleSpread": true,
+    "periodSourcePx": 192,
+    "cosmeticTextureSpeedsSourcePxPerSecond": {
+      "outer": 205,
+      "core": 775
+    },
+    "origin": "Shared authoritative mouth world position; move UV to direction*speed*worldAge. Never reset at front/floor/camera.",
+    "rootFrameSize": [
+      72,
+      168
+    ],
+    "rootPivotOutlet": [
+      12,
+      84
+    ],
+    "rootMirrorPivot": [
+      60,
+      84
+    ],
+    "headFrameSize": [
+      48,
+      96
+    ],
+    "headPivotFront": [
+      45,
+      48
+    ],
+    "headBodyJoin": [
+      18,
+      48
+    ],
+    "headMirrorPivot": [
+      3,
+      48
+    ],
+    "headMirrorBodyJoin": [
+      30,
+      48
+    ],
+    "headBodyOverlapPx": 18,
+    "nativeTranspose": "90deg clockwise, point boundary formula(xPrime,yPrime)=(oldHeight-y,x). No filtering/RGB/alpha interpolation."
+  },
+  "camera": {
+    "source": "C:\\Users\\yifei\\Documents\\Codex\\Morningstar_Port-worktrees\\map-art\\artifacts\\acceptance\\underwest-valve-revised-20261004\\V3-formal-camera.png",
+    "metadataSource": "C:\\Users\\yifei\\Documents\\Codex\\Morningstar_Port-worktrees\\map-art\\artifacts\\acceptance\\underwest-valve-revised-20261004\\capture-only.json",
+    "worldView": [
+      6050,
+      5880,
+      4000,
+      2250
+    ],
+    "center": [
+      8050,
+      7005
+    ],
+    "zoom": 0.48,
+    "canvas": [
+      1920,
+      1080
+    ]
+  },
+  "portsIllustrated": [
+    {
+      "ventId": "N3-1",
+      "index": 0,
+      "mouthWorld": [
+        8500.0,
+        7008
+      ],
+      "floorWorldY": 7040,
+      "direction": 1,
+      "mouthCanvasExact": [
+        1176.0,
+        541.4399999999999
+      ],
+      "mouthCanvasRounded": [
+        1176,
+        541
+      ],
+      "fireAtRelativeMs": 1800,
+      "stopAtRelativeMs": 5400,
+      "illustratedVentEndRelativeMs": 8260
+    },
+    {
+      "ventId": "N3-2",
+      "index": 1,
+      "mouthWorld": [
+        8800.0,
+        7008
+      ],
+      "floorWorldY": 7040,
+      "direction": 1,
+      "mouthCanvasExact": [
+        1320.0,
+        541.4399999999999
+      ],
+      "mouthCanvasRounded": [
+        1320,
+        541
+      ],
+      "fireAtRelativeMs": 2400,
+      "stopAtRelativeMs": 6000,
+      "illustratedVentEndRelativeMs": 8860
+    },
+    {
+      "ventId": "N3-3",
+      "index": 2,
+      "mouthWorld": [
+        9100.0,
+        7008
+      ],
+      "floorWorldY": 7040,
+      "direction": 1,
+      "mouthCanvasExact": [
+        1464.0,
+        541.4399999999999
+      ],
+      "mouthCanvasRounded": [
+        1464,
+        541
+      ],
+      "fireAtRelativeMs": 3000,
+      "stopAtRelativeMs": 6600,
+      "illustratedVentEndRelativeMs": 9460
+    }
+  ],
+  "preview": {
+    "scope": "Boss N3 horizontal material phase illustration on true V3 pixels; not real scene integration/collision screenshot",
+    "rangeCanvas": 529.92,
+    "speedCanvasPxPerSecond": 192,
+    "direction": 1,
+    "floorClip": "Known start-floor top7040 clips material below canvas556.8 only. Does not simulate full live flow graph.",
+    "samples": {
+      "staticRelativeMs": 4200,
+      "totalMs": 9760,
+      "stepMs": 80
+    },
+    "residueMs": 2000,
+    "residueStatus": "Brief cosmetic recommendation only; no replacement for vent-end or flow cells."
+  },
+  "budget": {
+    "maxVents": 9,
+    "activeSpritesPerVent": 4,
+    "activeSpriteMax": 36,
+    "residueExtraMax": 9,
+    "peakSpriteMax": 45,
+    "particleEmitters": 0,
+    "individualParticles": 0,
+    "performanceMeasured": false
+  },
+  "missing": [
+    "Map nozzle hardware artwork. Existing center/top DATA is sufficient registration, no new socket inferred.",
+    "Actual cast cells/arrival stream and worldMs for runtime flow/occlusion presentation.",
+    "Color and dynamic user visual review; runtime/core integration permission."
+  ]
+}

@@ -82,7 +82,7 @@ assert.match(evidencePrefix,/^[a-zA-Z0-9-]+$/,'local evidence prefix');
   assert.equal(await page.evaluate(()=>window.__audioOld.state.destroyed),true); assert.equal(await page.evaluate(()=>window.__audioOld.state.voices.length),0);
   const restarted=await read(); assert(restarted.audio.voices.every(v=>v.bus==='ambience'),'fresh scene owns only new exploration environment'); assert.equal(restarted.audio.duckGain,1); assert.equal(restarted.bgm.state,'exploration');
   assert.deepEqual(errors,[]);
-  fs.writeFileSync(path.join(out,evidencePrefix+'runtime-check.json'),JSON.stringify({status:'PASS',date:'2026-10-04',scope:'Natural attack; real double-D, Space, Q, F, M/R input; read-only state capture. Central clock panel not present in current main.',exploration,warning,paused,dash,blink,restarted,errors},null,2));
+  fs.writeFileSync(path.join(out,evidencePrefix+'runtime-check.json'),JSON.stringify({status:'PASS',date:'2026-10-04',scope:'Natural attack; real double-D, Space, Q, F, M/R input; read-only state capture. This natural-input slice does not cover formal Console/subtitle/world-slow operation or all three new skills.',exploration,warning,paused,dash,blink,restarted,errors},null,2));
   console.log('PASS actual Phaser audio: precombat environment without music, real Dash/Blink shared feedback, natural warning -6dB, M pauses voices/transport, R destroys old voices and restores clean exploration');
  } finally { await browser.close(); }
 })().catch(e=>{console.error(e);process.exitCode=1;});

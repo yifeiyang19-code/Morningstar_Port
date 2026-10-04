@@ -1,0 +1,174 @@
+{
+  "status": "已实现待验收",
+  "frameWidth": 128,
+  "frameHeight": 128,
+  "frameCount": 3,
+  "origin": [
+    0.5,
+    0.875
+  ],
+  "worldScale": 4.166666666666667,
+  "groundY": 112,
+  "poses": [
+    {
+      "pose": "windup",
+      "joints": [
+        {
+          "side": "left",
+          "hip": [
+            24,
+            66
+          ],
+          "knee": [
+            16.932561057858614,
+            70.2486829487623
+          ],
+          "ankle": [
+            20,
+            81
+          ],
+          "lengths": [
+            8.246211251235321,
+            11.180339887498949
+          ]
+        },
+        {
+          "side": "right",
+          "hip": [
+            41,
+            66
+          ],
+          "knee": [
+            49.50078365898153,
+            71.26656217880246
+          ],
+          "ankle": [
+            43,
+            81
+          ],
+          "lengths": [
+            10.0,
+            11.704699910719626
+          ]
+        }
+      ],
+      "opaqueBounds": [
+        21,
+        38,
+        72,
+        112
+      ]
+    },
+    {
+      "pose": "swing",
+      "joints": [
+        {
+          "side": "left",
+          "hip": [
+            26,
+            66
+          ],
+          "knee": [
+            18.730049359625617,
+            69.89201974385024
+          ],
+          "ankle": [
+            20,
+            81
+          ],
+          "lengths": [
+            8.246211251235321,
+            11.180339887498949
+          ]
+        },
+        {
+          "side": "right",
+          "hip": [
+            43,
+            66
+          ],
+          "knee": [
+            50.792874237974644,
+            72.26666666666667
+          ],
+          "ankle": [
+            43,
+            81
+          ],
+          "lengths": [
+            10.0,
+            11.704699910719626
+          ]
+        }
+      ],
+      "opaqueBounds": [
+        23,
+        49,
+        86,
+        112
+      ]
+    },
+    {
+      "pose": "pull",
+      "joints": [
+        {
+          "side": "left",
+          "hip": [
+            19,
+            66
+          ],
+          "knee": [
+            13.353521302447124,
+            72.00976524650352
+          ],
+          "ankle": [
+            20,
+            81
+          ],
+          "lengths": [
+            8.246211251235321,
+            11.180339887498949
+          ]
+        },
+        {
+          "side": "right",
+          "hip": [
+            36,
+            66
+          ],
+          "knee": [
+            45.354510916805154,
+            69.53456157215759
+          ],
+          "ankle": [
+            43,
+            81
+          ],
+          "lengths": [
+            10.0,
+            11.704699910719626
+          ]
+        }
+      ],
+      "opaqueBounds": [
+        16,
+        49,
+        80,
+        112
+      ]
+    }
+  ],
+  "source": "../kit",
+  "intermediateFrames": false,
+  "limitsOverride": {
+    "weapon": [
+      -30,
+      135
+    ],
+    "right_upper_arm": [
+      -20,
+      95
+    ]
+  },
+  "note": "Extended weapon angles are proposals for anchor poses, not changes to approved scavenger poses."
+}

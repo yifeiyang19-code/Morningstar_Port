@@ -1,0 +1,80 @@
+{
+  "date": "2026-10-03",
+  "status": "implemented-awaiting-review",
+  "authorizedForCoreIntegration": false,
+  "canvas": [
+    1920,
+    1080
+  ],
+  "zoom": 0.48,
+  "scale": {
+    "numerator": 25,
+    "denominator": 12
+  },
+  "stage": "static-direction-composite",
+  "reviewImage": "draft/propulsion-speed-composite.png",
+  "sourceBackground": "source/actual-scene.png",
+  "socketsPending": true,
+  "nozzlePositions": null,
+  "velocityPresentation": "Primary speed impression: three thrust states, startup ring and extended streak; existing ghosts are secondary",
+  "composition": "Independent flame specimens at native canvas size plus ring/streak samples on unedited real-game background. Multiple phases together, not runtime integration.",
+  "placements": [
+    {
+      "asset": "draft/propulsion/dash-smear-strip.png",
+      "pivotCanvas": [
+        704,
+        479
+      ],
+      "mirrorX": true,
+      "opacity": 0.85,
+      "socketAlignment": false
+    },
+    {
+      "asset": "draft/propulsion/startup-ring.png",
+      "pivotCanvas": [
+        1060,
+        479
+      ],
+      "mirrorX": false,
+      "opacity": 0.65,
+      "socketAlignment": false
+    },
+    {
+      "asset": "draft/propulsion/thruster-charge.png",
+      "pivotCanvas": [
+        360,
+        845
+      ],
+      "mirrorX": false,
+      "opacity": 1,
+      "socketAlignment": false
+    },
+    {
+      "asset": "draft/propulsion/thruster-dash.png",
+      "pivotCanvas": [
+        1080,
+        845
+      ],
+      "mirrorX": false,
+      "opacity": 1,
+      "socketAlignment": false
+    },
+    {
+      "asset": "draft/propulsion/thruster-brake.png",
+      "pivotCanvas": [
+        1480,
+        845
+      ],
+      "mirrorX": false,
+      "opacity": 1,
+      "socketAlignment": false
+    }
+  ],
+  "sourceMode": "Builtin imagegen reference edits for five blue shapes; identical alpha/pixels recoloured for purple/green",
+  "missing": [
+    "User static visual confirmation",
+    "Final nozzle sockets from mech agent and alignment",
+    "Animation frames",
+    "Formal manifest/core integration authorization"
+  ]
+}

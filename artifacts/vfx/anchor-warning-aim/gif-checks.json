@@ -1,0 +1,26 @@
+[
+  {
+    "name": "right-up",
+    "frames": 154,
+    "normalMs": 3080,
+    "slowMs": 12320
+  },
+  {
+    "name": "right-down",
+    "frames": 155,
+    "normalMs": 3100,
+    "slowMs": 12400
+  },
+  {
+    "name": "left-up",
+    "frames": 155,
+    "normalMs": 3100,
+    "slowMs": 12400
+  },
+  {
+    "name": "left-down",
+    "frames": 156,
+    "normalMs": 3120,
+    "slowMs": 12480
+  }
+]

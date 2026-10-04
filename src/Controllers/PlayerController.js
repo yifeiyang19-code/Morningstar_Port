@@ -10,6 +10,7 @@ import GhostTrail from "../Systems/GhostTrail.js";
 import FixedStepRunner from "../Systems/FixedStepRunner.js";
 import InputBuffer from "../Systems/InputBuffer.js";
 import PlayerParticleJuice from "../Systems/PlayerParticleJuice.js";
+import { worldNow } from "../Systems/full-port/FullPortTime.js";
 
 export default class PlayerController {
   constructor(scene) {
@@ -186,13 +187,20 @@ export default class PlayerController {
 
   update(time, delta) {
     const scene = this.scene;
+    time = scene.clocks ? worldNow(scene) : time;
 
     if (!this.player || !this.player.active) return;
 
-    this.sampleInput();
-    scene.facilities?.handleLiftInput?.(this);
-    scene.facilities?.handleCraneInput?.();
-    scene.towerCharge?.handleInput();
+    if(scene.consoleRules?.isOpen){
+      // Keep panel input live without sampling ordinary character/nearby device input.
+      this.inputBuffer.clear();
+      scene.inputState={jumpPressed:false,blinkPressed:false,dashTap:{A:false,D:false,W:false,S:false}};
+    }else{
+      this.sampleInput();
+      scene.facilities?.handleLiftInput?.(this);
+      scene.facilities?.handleCraneInput?.();
+      scene.towerCharge?.handleInput();
+    }
     this.movement?.refreshJumpBurst();
 
     this.animationStateMachine?.update();
@@ -321,7 +329,7 @@ export default class PlayerController {
 
   damagePlayer(amount = 1) {
     const scene = this.scene;
-    const now = scene.time.now;
+    const now = worldNow(scene);
 
     if (scene.gameOver) {
       return false;

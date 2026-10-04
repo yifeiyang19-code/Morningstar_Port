@@ -1,0 +1,341 @@
+{
+  "date": "2026-10-01",
+  "item": 4,
+  "name": "锁定线",
+  "status": "user-approved",
+  "authorizedForCoreIntegration": true,
+  "authorization": "已授权交给核心接入",
+  "camera": {
+    "canvas": [
+      1920,
+      1080
+    ],
+    "zoom": 0.48,
+    "offlinePreview": true
+  },
+  "normal": "draft/lock-line.gif",
+  "slow": "draft/lock-line-quarter-speed.gif",
+  "assets": [
+    {
+      "id": "lock-line-body",
+      "file": "lock-line-body.png",
+      "frames": 4,
+      "frameSize": [
+        120,
+        36
+      ],
+      "columns": 4,
+      "pivot": [
+        60,
+        18
+      ],
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "classification": "modified",
+      "source": "source/lock-beam.png",
+      "visibleThicknessPx": 6,
+      "alphaMode": "binary",
+      "loop": true,
+      "durationsMs": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "stretch": "none",
+      "visibleBounds": [
+        [
+          0,
+          15,
+          120,
+          21
+        ],
+        [
+          0,
+          15,
+          120,
+          21
+        ],
+        [
+          0,
+          15,
+          120,
+          21
+        ],
+        [
+          0,
+          15,
+          120,
+          21
+        ]
+      ],
+      "approvedDraftFile": "draft/lock-line-body.png",
+      "status": "user-approved",
+      "authorizedForCoreIntegration": true,
+      "approvalDate": "2026-10-01"
+    },
+    {
+      "id": "lock-line-field",
+      "file": "lock-line-field.png",
+      "frames": 8,
+      "frameSize": [
+        120,
+        36
+      ],
+      "columns": 4,
+      "pivot": [
+        60,
+        18
+      ],
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "classification": "new",
+      "source": "source/lock-line-magnetic-source.png",
+      "visibleThicknessPx": 24,
+      "alphaMode": "blended",
+      "loop": true,
+      "durationsMs": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "stretch": "none",
+      "visibleBounds": [
+        [
+          0,
+          7,
+          120,
+          28
+        ],
+        [
+          0,
+          7,
+          120,
+          28
+        ],
+        [
+          0,
+          7,
+          120,
+          28
+        ],
+        [
+          0,
+          9,
+          120,
+          28
+        ],
+        [
+          0,
+          7,
+          120,
+          30
+        ],
+        [
+          0,
+          7,
+          120,
+          29
+        ],
+        [
+          0,
+          7,
+          120,
+          29
+        ],
+        [
+          0,
+          6,
+          120,
+          30
+        ]
+      ],
+      "approvedDraftFile": "draft/lock-line-field.png",
+      "status": "user-approved",
+      "authorizedForCoreIntegration": true,
+      "approvalDate": "2026-10-01"
+    },
+    {
+      "id": "lock-line-pulse",
+      "file": "lock-line-pulse.png",
+      "frames": 1,
+      "frameSize": [
+        36,
+        36
+      ],
+      "columns": 1,
+      "pivot": [
+        18,
+        18
+      ],
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "classification": "modified",
+      "source": "source/lock-line-magnetic-source.png",
+      "visibleThicknessPx": 19,
+      "alphaMode": "blended",
+      "loop": false,
+      "durationsMs": [
+        50
+      ],
+      "stretch": "none",
+      "visibleBounds": [
+        [
+          0,
+          9,
+          36,
+          28
+        ]
+      ],
+      "approvedDraftFile": "draft/lock-line-pulse.png",
+      "status": "user-approved",
+      "authorizedForCoreIntegration": true,
+      "approvalDate": "2026-10-01"
+    },
+    {
+      "id": "lock-line-flash",
+      "file": "lock-line-flash.png",
+      "frames": 1,
+      "frameSize": [
+        120,
+        36
+      ],
+      "columns": 1,
+      "pivot": [
+        60,
+        18
+      ],
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "classification": "modified",
+      "source": "source/lock-beam.png",
+      "visibleThicknessPx": 6,
+      "alphaMode": "binary",
+      "loop": false,
+      "durationsMs": [
+        50
+      ],
+      "stretch": "none",
+      "visibleBounds": [
+        [
+          0,
+          15,
+          120,
+          21
+        ]
+      ],
+      "approvedDraftFile": "draft/lock-line-flash.png",
+      "status": "user-approved",
+      "authorizedForCoreIntegration": true,
+      "approvalDate": "2026-10-01"
+    }
+  ],
+  "textureContract": {
+    "tileLengthPx": 120,
+    "tileWorldLength": {
+      "numerator": 250,
+      "denominator": 1
+    },
+    "scale": {
+      "numerator": 25,
+      "denominator": 12
+    },
+    "visibleThicknessPx": 6,
+    "lengthRule": "repeat body and field textures independently; crop final tiles; fixed line thickness; never nonuniform scaling",
+    "origin": "line centre from crate centre; crates/wrap occlude the body at source; white flash last",
+    "angles": "horizontal, diagonal, near vertical and six simultaneous rays",
+    "runtimeOrientationValidationPending": true
+  },
+  "timing": {
+    "previewLockMs": 600,
+    "warningFrameMs": 100,
+    "whiteFlashMsAssumption": 50,
+    "lockWindowContractMs": [
+      400,
+      600
+    ],
+    "launchTimingOwner": "skill/core; preview does not authorize game timing or speed",
+    "fieldFrameMs": 80,
+    "movingPulseCountPerLine": 2,
+    "pulseProgressExample": "pow(elapsedLockFraction,1.4); second packet phase offset0.5; no projectile speed change",
+    "fieldFinalFadeMs": 200,
+    "whiteFlashMs": 50,
+    "actualLockOwner": "Actual lockMs/start and fire event from skill;600ms is the reviewed example, never a hardcoded replacement for400-600ms gameplay."
+  },
+  "budget": {
+    "maxCrates": 10,
+    "maxArrayCrates": 6,
+    "maxTrackingCrates": 4,
+    "trackingOrangeLines": 0,
+    "maxRangeExampleWorld": 2400,
+    "maxTilesPerLayerPerArrayCrateAt2400World": 10,
+    "bodyInstancesAt2400World": 60,
+    "fieldInstancesAt2400World": 60,
+    "movingPulseInstances": 12,
+    "lineTextureInstancesAt2400World": 132,
+    "generalCountRule": "sum 2*ceil(lineCanvasLength/120)+2 over active array locks",
+    "flashReusesLinePool": true,
+    "extraEmitterParticles": 0,
+    "actualRuntimePerformanceMeasured": false
+  },
+  "layerOrder": [
+    "dust",
+    "orange lock line",
+    "cargo and purple wrap",
+    "sparks and dust bursts",
+    "white flash"
+  ],
+  "sources": {
+    "warningLine": "modified source/lock-beam.png for straight warning body and final flash; AI-reference edited magnetic field from existing warning beam and approved magnetic wrap, downsampled to 120x36, danger-palette quantized; pulse is a 36x36 crop of that field texture",
+    "context": "direct approved magnetic-cargo-wrap.png, existing blue/red/yellow cargo atlas and player-idle; no new mech action"
+  },
+  "validation": {
+    "canvas": [
+      1920,
+      1080
+    ],
+    "sourceFramesDistinct": true,
+    "nativeTileSeamsContinuous": true,
+    "normalContainsWhiteCore": false,
+    "normalDurationMs": 6000,
+    "decodedFrames": 97,
+    "quarterSpeedSamePixels": true,
+    "quarterSpeedDurationRatio": 4,
+    "previewPeakTiles": 66
+  },
+  "pending": [
+    "core arbitrary-angle native sampling and clipping",
+    "core live lock/fire/cancel/pause/restart alignment",
+    "core full-load performance and integrated visual acceptance"
+  ],
+  "approval": {
+    "date": "2026-10-01",
+    "scope": "item4 lock warning: orange-red axis4, circulating magnetic-field arcs8, directionally accelerating pulse1 and terminal white flash1; native shape/colour/registration and reviewed visual rhythm",
+    "status": "user-approved",
+    "authorization": "已授权交给核心接入",
+    "source": "direct user: 已检查目前的预警线。视觉确认通过。允许接入",
+    "preview": "draft/lock-line.gif?style=magnetic-flow&reload=1",
+    "additionalPreview": "draft/lock-line-quarter-speed.gif?style=magnetic-flow&reload=1",
+    "assets": [
+      "lock-line-body",
+      "lock-line-field",
+      "lock-line-pulse",
+      "lock-line-flash"
+    ],
+    "gameplayBoundary": "Uses existing actual lock/fire events; no change to targeting rules, lock window, projectile speed or launch sequence. Full integrated skill and other candidate effects still await acceptance."
+  },
+  "approvedManifest": "manifest.json"
+}

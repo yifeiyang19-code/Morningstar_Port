@@ -1,0 +1,269 @@
+{
+  "date": "2026-10-03",
+  "status": "pending",
+  "stage": "static-candidates",
+  "authorized": false,
+  "authorizedForCoreIntegration": false,
+  "socketsPending": true,
+  "scope": "Two blue one-frame propulsion candidates only. Actual mech nozzle sockets are not provided or attached.",
+  "formalCamera": {
+    "canvas": [
+      1920,
+      1080
+    ],
+    "zoom": 0.48
+  },
+  "sheets": [
+    {
+      "id": "thruster-brake",
+      "file": "draft/propulsion/thruster-brake.png",
+      "frameWidth": 240,
+      "frameHeight": 144,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "pivot": {
+        "x": 24,
+        "y": 72
+      },
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "mirrorX": true,
+      "stretch": "none",
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "core",
+      "palette": "palettes/blue-energy.png",
+      "socketsPending": true,
+      "frameData": [
+        {
+          "frame": 0,
+          "bounds": {
+            "x": 12,
+            "y": 17,
+            "width": 220,
+            "height": 100
+          },
+          "sockets": {},
+          "contacts": []
+        }
+      ],
+      "status": "pending",
+      "authorized": false,
+      "source": {
+        "classification": "new",
+        "origin": "source/propulsion/thruster-brake-generated.png",
+        "tool": "builtin-imagegen-reference-edit",
+        "references": [
+          "source/propulsion/brake-ring-blue-trail-reference.png",
+          "source/propulsion/brake-ring-blue-idle-reference.png"
+        ],
+        "license": "existing-project-reference-assets; builtin-imagegen-output",
+        "process": {
+          "sourceBounds": [
+            103,
+            165,
+            1517,
+            811
+          ],
+          "sourceAnchor": [
+            180,
+            516
+          ],
+          "uniformFactor": 0.15557217651458488,
+          "reducedSize": [
+            220,
+            100
+          ],
+          "placement": [
+            12,
+            17
+          ],
+          "alphaThreshold": 128,
+          "paletteAlpha": [
+            64,
+            128,
+            192,
+            192,
+            255,
+            255,
+            255
+          ]
+        }
+      },
+      "alphaLevels": [
+        0,
+        64,
+        128,
+        192,
+        255
+      ],
+      "visibleColors": 7,
+      "nontransparentPixels": 13000,
+      "sha256": "9fdea5d54e3d5749c23bdc4c632bdf3baa7189b78e6a1b07ef1cee9bc4a03dab"
+    },
+    {
+      "id": "startup-ring",
+      "file": "draft/propulsion/startup-ring.png",
+      "frameWidth": 192,
+      "frameHeight": 192,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "pivot": {
+        "x": 96,
+        "y": 96
+      },
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "mirrorX": true,
+      "stretch": "none",
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "core",
+      "palette": "palettes/blue-energy.png",
+      "socketsPending": true,
+      "frameData": [
+        {
+          "frame": 0,
+          "bounds": {
+            "x": 26,
+            "y": 14,
+            "width": 141,
+            "height": 164
+          },
+          "sockets": {},
+          "contacts": []
+        }
+      ],
+      "status": "pending",
+      "authorized": false,
+      "source": {
+        "classification": "new",
+        "origin": "source/propulsion/startup-ring-generated.png",
+        "tool": "builtin-imagegen-reference-edit",
+        "references": [
+          "source/propulsion/brake-ring-blue-trail-reference.png",
+          "source/propulsion/brake-ring-blue-idle-reference.png",
+          "source/propulsion/brake-ring-field-reference.png"
+        ],
+        "license": "existing-project-reference-assets; builtin-imagegen-output",
+        "process": {
+          "sourceBounds": [
+            171,
+            85,
+            1097,
+            1162
+          ],
+          "sourceAnchor": [
+            633.5,
+            623.5
+          ],
+          "uniformFactor": 0.1522748375116063,
+          "reducedSize": [
+            141,
+            164
+          ],
+          "placement": [
+            26,
+            14
+          ],
+          "alphaThreshold": 128,
+          "paletteAlpha": [
+            64,
+            128,
+            192,
+            192,
+            255,
+            255,
+            255
+          ]
+        }
+      },
+      "alphaLevels": [
+        0,
+        64,
+        128,
+        192,
+        255
+      ],
+      "visibleColors": 7,
+      "nontransparentPixels": 5327,
+      "sha256": "25e10ee00fa62b974b91d9cbac1f63d53c13b93f9e7271ff1e9945aa0d577ed9"
+    }
+  ],
+  "sourceReferences": [
+    {
+      "file": "source/propulsion/brake-ring-blue-trail-reference.png",
+      "sha256": "3b4cf18ea9b4de0f40af210e64060429d55f0ec7a11c848270391518e5f0276b"
+    },
+    {
+      "file": "source/propulsion/brake-ring-blue-idle-reference.png",
+      "sha256": "add62ab906b8c3350dd1cd04756f5ed77285dfc6850afe6f74cc0064c3b7ed1b"
+    },
+    {
+      "file": "source/propulsion/brake-ring-field-reference.png",
+      "sha256": "52048594d93a6bf416fe4c7d4e0be6fcf1bc19722a1c40850b1df35eb193286a"
+    }
+  ],
+  "paletteOriginal": {
+    "file": "palettes/blue-energy.png",
+    "sha256": "33c920638860b1f2facddccd28e37d473c4d5f122a9d1bc34aef677b383920eb",
+    "colors": [
+      [
+        19,
+        34,
+        74
+      ],
+      [
+        34,
+        65,
+        136
+      ],
+      [
+        51,
+        104,
+        220
+      ],
+      [
+        61,
+        171,
+        234
+      ],
+      [
+        125,
+        249,
+        255
+      ],
+      [
+        217,
+        250,
+        255
+      ],
+      [
+        255,
+        255,
+        245
+      ]
+    ]
+  },
+  "interface": {
+    "thrusterBrake": "Pivot is provisional plume origin. Baseline faces right; exhaust expands rightward for braking. Do not attach until true nozzle socket is returned.",
+    "startupRing": "Pivot is ring center. Empty center. Neither independent timing nor collision is included."
+  },
+  "checks": [
+    "Two separate builtin reference-edit calls; no drawn primitives",
+    "Uniform offline downsampling and source-anchor placement",
+    "Same existing seven-color blue-energy palette, discrete alpha 0/64/128/192/255",
+    "Dimensions, real visible bounds and empty ring center verified"
+  ],
+  "limitations": [
+    "Pending static composite and user confirmation",
+    "No animation, manifest, game code or integration authorization",
+    "Mech socket remains pending"
+  ]
+}

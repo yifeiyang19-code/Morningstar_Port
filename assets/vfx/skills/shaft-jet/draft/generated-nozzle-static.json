@@ -1,0 +1,141 @@
+{
+  "id": "generated-nozzle-static",
+  "packageId": "skills.shaft-jet",
+  "date": "2026-10-03",
+  "scope": "temporary-generated-floor-nozzle-static-candidate",
+  "status": "user-approved",
+  "authorizedForCoreIntegration": true,
+  "classification": "new",
+  "frameCount": 1,
+  "candidateState": "eruption-white-hot",
+  "file": "draft/generated-nozzle-static.png",
+  "frameWidth": 96,
+  "frameHeight": 48,
+  "pivot": {
+    "x": 48,
+    "y": 32
+  },
+  "floorTopAnchor": {
+    "x": 48,
+    "y": 32
+  },
+  "bounds": {
+    "x": 0,
+    "y": 21,
+    "width": 96,
+    "height": 17
+  },
+  "scale": {
+    "numerator": 25,
+    "denominator": 12
+  },
+  "alphaMode": "blended",
+  "blendMode": "normal",
+  "stretch": "none",
+  "opening": {
+    "leftCanvas": 5,
+    "rightCanvasExclusive": 91,
+    "netCanvasWidth": 86,
+    "nominalWorldWidth": 180,
+    "visualWorldWidth": 179.16666666666666,
+    "rounding": "180 world × 0.48 = 86.4, native opening rounded to86. Gameplay range is unchanged."
+  },
+  "requestedLifecycle": {
+    "start": "Only at each column starting floor; generated temporary torn/melted floor opening, never a permanent map installation",
+    "warning": "red-hot grate-like strip slits",
+    "eruption": "brightest yellow-white mouth, parent combines with approved root vapor",
+    "cooldown": "darken for1–2s then disappear",
+    "implementedHere": "One static white-hot candidate only; no animation/gameplay timers or lifetime logic"
+  },
+  "contentPolicy": {
+    "steamColumnIncluded": false,
+    "permanentInstallationFrameIncluded": false,
+    "nozzleHardwareIncluded": false,
+    "mechIncluded": false,
+    "codeDrawnArtShapes": false,
+    "coolFloorLipPixels": "west subset",
+    "heatPixels": "steam-neutral-heat plus deep red west subset"
+  },
+  "source": {
+    "file": "source/generated-nozzle-source.png",
+    "rawSize": [
+      1774,
+      887
+    ],
+    "sha256": "e3de9520dce04ab793127352e0785efde8c4137f469b9ecd5c6ef8c4ed7443e3",
+    "tool": "built-in imagegen reference edit",
+    "classification": "new",
+    "promptSummary": "参考现有压力格栅与已通过根部热芯，改为被压力顶裂/熔开的临时楼板破口：红热条缝、黄白最亮中心与少量翘起熔边；无蒸汽柱、永久安装框、紫光或水花。",
+    "references": [
+      {
+        "file": "pressure-base-grate.png",
+        "sha256": "e708aa46e7dd35032ebe66ca38e2489774ddd27aa521aec951de29b25ae02ecb"
+      },
+      {
+        "file": "draft/steam-root-static.png",
+        "sha256": "eb849350dcaf94723c441d8ff106c964803d47ba334c3d8c26825f2825e1d580"
+      }
+    ]
+  },
+  "offlineCleanup": {
+    "uniformScale": 0.09907834101382489,
+    "uniformScaleFraction": {
+      "numerator": 86,
+      "denominator": 868
+    },
+    "resizedSourceSize": [
+      176,
+      88
+    ],
+    "sourceOpening": {
+      "left": 483,
+      "rightExclusive": 1351,
+      "bandPeakY": 596
+    },
+    "sourceFloorAnchor": {
+      "x": 917.0,
+      "y": 596
+    },
+    "nativePlacement": {
+      "x": -43,
+      "y": -27
+    },
+    "outerSourceRimCroppedToCell": true,
+    "note": "Uniform source scaling calibrates the hot opening to86px; source metal/cracks beyond the96px cell are cropped, never axis-stretched or newly drawn."
+  },
+  "paletteFiles": [
+    "palettes/west.png",
+    "palettes/steam-neutral-heat.png"
+  ],
+  "alphaLevels": [
+    0,
+    64,
+    128,
+    192,
+    255
+  ],
+  "validation": {
+    "netOpening86": true,
+    "palettePixelsOutside": 0,
+    "alphaOutsidePolicy": [],
+    "actualColorCount": 22,
+    "actualAlphaLevels": [
+      0,
+      64,
+      128,
+      192,
+      255
+    ],
+    "referenceHashUnchanged": true,
+    "runtimeMax2048": true,
+    "rootVaporCompositePending": false
+  },
+  "rootComposite": "draft/generated-nozzle-root-static.png",
+  "authorization": "已授权交给核心接入",
+  "approval": {
+    "date": "2026-10-03",
+    "scope": "2026-10-03 用户确认 generated-nozzle-composite.png 临时喷口：每柱仅起始楼板一口，橙红预警、白热喷发与根汽一体、冷却暗口、消失后恢复地板；已授权交给核心接入当前三种单帧口态及已有喷流。根部组合仅为静态拼接参考；不含新增生成/冷却逐帧动画、未展示状态特效或整招实机验收。",
+    "authorization": "已授权交给核心接入",
+    "runtimeAcceptance": "pending"
+  }
+}

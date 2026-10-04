@@ -1,0 +1,179 @@
+{
+  "id": "thruster-dash-purple",
+  "file": "thruster-dash-purple.png",
+  "frameWidth": 384,
+  "frameHeight": 384,
+  "columns": 4,
+  "rows": 2,
+  "frameCount": 8,
+  "pivot": {
+    "x": 348,
+    "y": 60
+  },
+  "scale": {
+    "numerator": 25,
+    "denominator": 12
+  },
+  "mirrorX": true,
+  "alphaMode": "blended",
+  "blendMode": "normal",
+  "stretch": "none",
+  "palette": "palettes/speed-purple.png",
+  "frameData": [
+    {
+      "frame": 0,
+      "bounds": {
+        "x": 19,
+        "y": 17,
+        "width": 339,
+        "height": 58
+      },
+      "sockets": {
+        "outlet": {
+          "x": 348,
+          "y": 60
+        }
+      },
+      "contacts": []
+    },
+    {
+      "frame": 1,
+      "bounds": {
+        "x": 21,
+        "y": 15,
+        "width": 334,
+        "height": 59
+      },
+      "sockets": {
+        "outlet": {
+          "x": 348,
+          "y": 60
+        }
+      },
+      "contacts": []
+    },
+    {
+      "frame": 2,
+      "bounds": {
+        "x": 26,
+        "y": 12,
+        "width": 332,
+        "height": 61
+      },
+      "sockets": {
+        "outlet": {
+          "x": 348,
+          "y": 60
+        }
+      },
+      "contacts": []
+    },
+    {
+      "frame": 3,
+      "bounds": {
+        "x": 23,
+        "y": 16,
+        "width": 335,
+        "height": 61
+      },
+      "sockets": {
+        "outlet": {
+          "x": 348,
+          "y": 60
+        }
+      },
+      "contacts": []
+    },
+    {
+      "frame": 4,
+      "bounds": {
+        "x": 26,
+        "y": 15,
+        "width": 333,
+        "height": 59
+      },
+      "sockets": {
+        "outlet": {
+          "x": 348,
+          "y": 60
+        }
+      },
+      "contacts": []
+    },
+    {
+      "frame": 5,
+      "bounds": {
+        "x": 24,
+        "y": 15,
+        "width": 334,
+        "height": 59
+      },
+      "sockets": {
+        "outlet": {
+          "x": 348,
+          "y": 60
+        }
+      },
+      "contacts": []
+    },
+    {
+      "frame": 6,
+      "bounds": {
+        "x": 25,
+        "y": 15,
+        "width": 332,
+        "height": 61
+      },
+      "sockets": {
+        "outlet": {
+          "x": 348,
+          "y": 60
+        }
+      },
+      "contacts": []
+    },
+    {
+      "frame": 7,
+      "bounds": {
+        "x": 25,
+        "y": 15,
+        "width": 333,
+        "height": 60
+      },
+      "sockets": {
+        "outlet": {
+          "x": 348,
+          "y": 60
+        }
+      },
+      "contacts": []
+    }
+  ],
+  "durationsMs": [
+    45,
+    45,
+    45,
+    45,
+    45,
+    45,
+    45,
+    45
+  ],
+  "loop": true,
+  "holdLast": false,
+  "status": "implemented-awaiting-review",
+  "authorizedForCoreIntegration": false,
+  "directionApprovalOnly": true,
+  "source": {
+    "file": "source/speed/thruster-dash-source.png",
+    "sha256": "2a61e1d600b88fa7840237bfa2aba37e9b529ea556dcb28b4fe4fec91c40e5e2",
+    "classification": "modified",
+    "tool": "builtin-imagegen-reference-edit",
+    "reference": "draft/propulsion/thruster-dash.png",
+    "process": "Shared uniform offline scale; source-socket anchor; limited palette/discrete alpha;8x Scale2x rotation for pre-rendered back nozzle angle, never runtime axis stretch"
+  },
+  "renderedDirectionDeg": 186.0,
+  "runtimeEmitters": 0,
+  "attachment": "mech thruster-main dash socket; coordinates supplied separately by mech, never use shoulder origin",
+  "uniformFactor": 0.8436724565756824
+}

@@ -1,0 +1,426 @@
+{
+  "date": "2026-10-03",
+  "status": "pixel-checks-passed-keypose-visual-review-pending",
+  "frameSize": [
+    192,
+    192
+  ],
+  "pivot": {
+    "x": 96,
+    "y": 128
+  },
+  "scale": {
+    "numerator": 25,
+    "denominator": 6
+  },
+  "sameTwoBladeAnglesBothColors": true,
+  "colorBodiesRepainted": false,
+  "colors": {
+    "purple": {
+      "referenceSha256": "d08db9dfa4ee499a6ca5537a840df1c05731b775b55b1ad24ecfb4ca3728a6ff",
+      "sourcePartSha256": {
+        "upper": "4798d893f1024da8156a185045cc6797a6ff336df7a2de7c3a543614b1011972",
+        "legs": "267642d9bdc31728b8c07e95a051b6b8f07beec8efb70c20c5e61a0a1e69160a",
+        "weapon": "ecfc2d4c21b194311c3c878f53f8aeb708754f08cc4312a010b1d65a9e435107"
+      },
+      "frames": {
+        "draw": {
+          "lockedOriginalPaletteOnly": true,
+          "binaryActorAndBladeAlpha": true,
+          "bodyWholeRotated": false,
+          "bodyWholeStretched": false,
+          "bladeSeparateFromBody": true,
+          "slashSeparateFromBodyAndBlade": true,
+          "silhouetteIncludesMetalBlade": true,
+          "bladeNoClipping": true,
+          "armLengthResidual": 0,
+          "slashNoClipping": true,
+          "newWaistAndArmPinholesClosed": true,
+          "newDetachedJoinComponents": 0,
+          "bodyComponents4Neighbor": [
+            2138,
+            36,
+            5,
+            4
+          ],
+          "combinedComponents4Neighbor": [
+            2472,
+            36,
+            5,
+            4
+          ],
+          "manualSeamEdits": [
+            {
+              "position": [
+                71,
+                92
+              ],
+              "rgba": [
+                56,
+                0,
+                44,
+                255
+              ],
+              "reason": "Close the newly exposed waist/upper-thigh pinhole with original deep shadow."
+            },
+            {
+              "position": [
+                72,
+                91
+              ],
+              "rgba": [
+                56,
+                0,
+                44,
+                255
+              ],
+              "reason": "Close the newly exposed waist/upper-thigh pinhole with original deep shadow."
+            },
+            {
+              "position": [
+                72,
+                92
+              ],
+              "rgba": [
+                56,
+                0,
+                44,
+                255
+              ],
+              "reason": "Close the newly exposed waist/upper-thigh pinhole with original deep shadow."
+            },
+            {
+              "position": [
+                73,
+                90
+              ],
+              "rgba": [
+                56,
+                0,
+                44,
+                255
+              ],
+              "reason": "Close the newly exposed waist/upper-thigh pinhole with original deep shadow."
+            },
+            {
+              "position": [
+                73,
+                91
+              ],
+              "rgba": [
+                56,
+                0,
+                44,
+                255
+              ],
+              "reason": "Close the newly exposed waist/upper-thigh pinhole with original deep shadow."
+            },
+            {
+              "position": [
+                73,
+                92
+              ],
+              "rgba": [
+                56,
+                0,
+                44,
+                255
+              ],
+              "reason": "Close the newly exposed waist/upper-thigh pinhole with original deep shadow."
+            },
+            {
+              "position": [
+                90,
+                92
+              ],
+              "rgba": [
+                34,
+                42,
+                92,
+                255
+              ],
+              "reason": "Close the new one-pixel waist seam, original palette dark."
+            }
+          ],
+          "outsideListedSeamEditsDifferencePixels": 0,
+          "bodySha256": "b24a90dcd8a5f1e2fe4ba0ceb69f17f692edc6e69c24a4ede048288ec8fa82f6",
+          "combinedSha256": "4cb85801965dd3b149a81f12fb76f7b584cd4152dc9be035df4b301c6c357446"
+        },
+        "cut": {
+          "lockedOriginalPaletteOnly": true,
+          "binaryActorAndBladeAlpha": true,
+          "bodyWholeRotated": false,
+          "bodyWholeStretched": false,
+          "bladeSeparateFromBody": true,
+          "slashSeparateFromBodyAndBlade": true,
+          "silhouetteIncludesMetalBlade": true,
+          "bladeNoClipping": true,
+          "armLengthResidual": 0,
+          "slashNoClipping": true,
+          "newWaistAndArmPinholesClosed": true,
+          "newDetachedJoinComponents": 0,
+          "bodyComponents4Neighbor": [
+            2172,
+            33,
+            5,
+            2
+          ],
+          "combinedComponents4Neighbor": [
+            2560,
+            33,
+            5,
+            2
+          ],
+          "manualSeamEdits": [
+            {
+              "position": [
+                73,
+                92
+              ],
+              "rgba": [
+                56,
+                0,
+                44,
+                255
+              ],
+              "reason": "Close the newly exposed crescent waist/hip overlap after the cut upper group moves two pixels forward; preserve the inherited one-pixel hole at78,88."
+            },
+            {
+              "position": [
+                74,
+                92
+              ],
+              "rgba": [
+                56,
+                0,
+                44,
+                255
+              ],
+              "reason": "Close the newly exposed crescent waist/hip overlap after the cut upper group moves two pixels forward; preserve the inherited one-pixel hole at78,88."
+            },
+            {
+              "position": [
+                75,
+                91
+              ],
+              "rgba": [
+                56,
+                0,
+                44,
+                255
+              ],
+              "reason": "Close the newly exposed crescent waist/hip overlap after the cut upper group moves two pixels forward; preserve the inherited one-pixel hole at78,88."
+            },
+            {
+              "position": [
+                75,
+                92
+              ],
+              "rgba": [
+                56,
+                0,
+                44,
+                255
+              ],
+              "reason": "Close the newly exposed crescent waist/hip overlap after the cut upper group moves two pixels forward; preserve the inherited one-pixel hole at78,88."
+            },
+            {
+              "position": [
+                76,
+                90
+              ],
+              "rgba": [
+                56,
+                0,
+                44,
+                255
+              ],
+              "reason": "Close the newly exposed crescent waist/hip overlap after the cut upper group moves two pixels forward; preserve the inherited one-pixel hole at78,88."
+            },
+            {
+              "position": [
+                76,
+                91
+              ],
+              "rgba": [
+                56,
+                0,
+                44,
+                255
+              ],
+              "reason": "Close the newly exposed crescent waist/hip overlap after the cut upper group moves two pixels forward; preserve the inherited one-pixel hole at78,88."
+            },
+            {
+              "position": [
+                76,
+                92
+              ],
+              "rgba": [
+                56,
+                0,
+                44,
+                255
+              ],
+              "reason": "Close the newly exposed crescent waist/hip overlap after the cut upper group moves two pixels forward; preserve the inherited one-pixel hole at78,88."
+            },
+            {
+              "position": [
+                77,
+                89
+              ],
+              "rgba": [
+                56,
+                0,
+                44,
+                255
+              ],
+              "reason": "Close the newly exposed crescent waist/hip overlap after the cut upper group moves two pixels forward; preserve the inherited one-pixel hole at78,88."
+            },
+            {
+              "position": [
+                77,
+                90
+              ],
+              "rgba": [
+                56,
+                0,
+                44,
+                255
+              ],
+              "reason": "Close the newly exposed crescent waist/hip overlap after the cut upper group moves two pixels forward; preserve the inherited one-pixel hole at78,88."
+            },
+            {
+              "position": [
+                77,
+                91
+              ],
+              "rgba": [
+                56,
+                0,
+                44,
+                255
+              ],
+              "reason": "Close the newly exposed crescent waist/hip overlap after the cut upper group moves two pixels forward; preserve the inherited one-pixel hole at78,88."
+            },
+            {
+              "position": [
+                77,
+                92
+              ],
+              "rgba": [
+                56,
+                0,
+                44,
+                255
+              ],
+              "reason": "Close the newly exposed crescent waist/hip overlap after the cut upper group moves two pixels forward; preserve the inherited one-pixel hole at78,88."
+            },
+            {
+              "position": [
+                78,
+                89
+              ],
+              "rgba": [
+                56,
+                0,
+                44,
+                255
+              ],
+              "reason": "Close the newly exposed crescent waist/hip overlap after the cut upper group moves two pixels forward; preserve the inherited one-pixel hole at78,88."
+            }
+          ],
+          "outsideListedSeamEditsDifferencePixels": 0,
+          "bodySha256": "cb779f8d9fa33f1db2c9569d81f8b873c9525932f26013d79f6120898cbfd6f4",
+          "combinedSha256": "e545d93e860971f3c2e1c9ab9c629fc154649bff701ff67f083503f587ba40dc"
+        }
+      }
+    },
+    "green": {
+      "referenceSha256": "643bf4354febeef3ce821e95aea4072f19123896fafece84e8f030b7d0472b21",
+      "sourcePartSha256": {
+        "upper": "49e47dfb4c7b0fb2277ab2413ffa8f2cd4b1a85cb9617ced78649fb4228dd67a",
+        "legs": "546998e6ed88d1b02536cdd5729ec3fe40f03912ab01a5444e12e0aa8010a7aa",
+        "weapon": "c0cc162a895c3ac823c0139b43aabd562009134b7e25ae7880b36f12f6ce285b"
+      },
+      "frames": {
+        "draw": {
+          "lockedOriginalPaletteOnly": true,
+          "binaryActorAndBladeAlpha": true,
+          "bodyWholeRotated": false,
+          "bodyWholeStretched": false,
+          "bladeSeparateFromBody": true,
+          "slashSeparateFromBodyAndBlade": true,
+          "silhouetteIncludesMetalBlade": true,
+          "bladeNoClipping": true,
+          "armLengthResidual": 0,
+          "slashNoClipping": true,
+          "newWaistAndArmPinholesClosed": true,
+          "newDetachedJoinComponents": 0,
+          "bodyComponents4Neighbor": [
+            3152
+          ],
+          "combinedComponents4Neighbor": [
+            3529
+          ],
+          "manualSeamEdits": [],
+          "outsideListedSeamEditsDifferencePixels": 0,
+          "bodySha256": "7b3c0402574086de66e65bb21b84a17b35d241127d90c07504003538427d4b80",
+          "combinedSha256": "d79bf873737506e246e4c8f86bc74195f2d82bf53adc3c1294f40b2a3f7ae93a"
+        },
+        "cut": {
+          "lockedOriginalPaletteOnly": true,
+          "binaryActorAndBladeAlpha": true,
+          "bodyWholeRotated": false,
+          "bodyWholeStretched": false,
+          "bladeSeparateFromBody": true,
+          "slashSeparateFromBodyAndBlade": true,
+          "silhouetteIncludesMetalBlade": true,
+          "bladeNoClipping": true,
+          "armLengthResidual": 0,
+          "slashNoClipping": true,
+          "newWaistAndArmPinholesClosed": true,
+          "newDetachedJoinComponents": 0,
+          "bodyComponents4Neighbor": [
+            3231
+          ],
+          "combinedComponents4Neighbor": [
+            3608
+          ],
+          "manualSeamEdits": [
+            {
+              "position": [
+                94,
+                74
+              ],
+              "rgba": [
+                34,
+                42,
+                92,
+                255
+              ],
+              "reason": "Close the new rigid forearm/receiver seam using original dark metal."
+            },
+            {
+              "position": [
+                94,
+                75
+              ],
+              "rgba": [
+                34,
+                42,
+                92,
+                255
+              ],
+              "reason": "Close the new rigid forearm/receiver seam using original dark metal."
+            }
+          ],
+          "outsideListedSeamEditsDifferencePixels": 0,
+          "bodySha256": "d471cb3327533e07ea18240d3c2e4a8bf81bd734bab756c88b68293155ded5d4",
+          "combinedSha256": "3d86f7f8acdc354c0aef363503e52d1f4600cda37deea70f3f0eca513e404941"
+        }
+      }
+    }
+  },
+  "gameCodeChanged": false,
+  "mainMerged": false
+}

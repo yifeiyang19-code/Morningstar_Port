@@ -108,3 +108,10 @@ RegionAmbience默认雨远近独立loop，海浪按实际缓存解码时长双�
 冻结484dd9的第二次phase-fixture2-1004检查PASS：已有debugEnergySeconds=60，真实A/D/Space/F/M，HP944.13且未结束；配置120BPM/4/4的小节格2秒，实际两转换误差12.583/10.193ms，观察最大有效音乐步16.760ms（门禁该步＋1ms）。原纯检查16.894ms断言保持，不证明未知节拍原MP3的真实强拍对齐。三阶段机械床、远近雨及海浪世界域输出，音乐/过场UI域、warning压低−6dB、M运输/能源/声音暂停恢复、完整片fallback=false。46.14秒1920×1080双声道完整解码sample peak−6.559819dBFS，RMS−25.638189dBFS；录音抽样peak−8.798604仅诊断估计，整轨以完整解码值为准。新文件在artifacts/audio/phase-fixture2-1004-*；首轮HP0的FAIL全部保留。
 
 随后同一自有窗口串行原tools/acceptance.cjs，实际38步骤/29路线PASS、errors=[]、exit0，证据artifacts/acceptance/2026-10-04T11-30-42-393Z/result.json。该结果只属于本audio分支484dd9；dial A/B及crane release仍为明示夹具，不代表全图八设施状态、连续吊箱站稳、正式core/AI/Console组合或听感已过。trace.zip 329366570字节（约314MiB）本地验收取证，媒体/追踪保持本地。独立两文件源码数据见artifacts/audio/fixed-handoff-484dd9，后续组合须保留原core双时钟语义与默认false fallback。main516未合未推，合并决定继续USER信箱。
+
+
+### 2026-10-04 完整预演来源冲突修复
+
+在 audio-core 固定工作树合入完整预演来源 82f2399f8b178afb182864dc8f168c1ffc3915a3，不改 main、不推送。实际两份音频代码共八段冲突沿用已核对的完整双方时钟实现：音乐/UI 读 UI 钟，阶段底噪/环境/技能读世界钟；真实 worldDelta/uiDelta 帧帽、暂停归属、退役层、许可别名、并发和重开清理均保留。AGENTS 采用完整预演规则，仅保留本分支最新音频任务状态。
+
+当前完整源上的13组音频相关宿主检查通过；其中新技能17组仍明确使用固定 da67b6f 发射器，并非当前全部技能实机。实际三方字节、冲突现场与日志在本工作树 artifacts/audio/merge-82f-owner/。当前完整源的原 acceptance 与自然输入录音待共享浏览器窗口；不借用旧阶段夹具、旧预演或解码结果作为新控制台/字幕及全声音覆盖。正式 AI Bootstrap 尚未启用；严格 URL 门控飞弹特效的原生声音缺口仍属数据交接，未由此修补。观感、听感、保底、原素材许可与合入 main 仍待用户决定。

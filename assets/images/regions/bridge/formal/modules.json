@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "region": "bridge",
+  "date": "2026-10-04",
+  "status": "已实现待验收",
+  "authorization": "Claude001: tonight formal modules and seams, per-span evidence; subjective appearance remains user decision",
+  "geometryChanges": false,
+  "sharedOrSkillCoreChanges": false,
+  "scale": {
+    "numerator": 25,
+    "denominator": 12
+  },
+  "camera": "COMBAT_ZOOM from central config; no asset zoom dependency",
+  "palette": "../cargo-hover/bridge-cargo-palette.png",
+  "repeatPhase": "original bridgeStartX, never fracture child x or BR repair segment boundaries",
+  "activeFormalSpans": [
+    "bridge-formal-sp03",
+    "bridge-formal-sp04",
+    "bridge-formal-sp05",
+    "bridge-formal-sp06"
+  ],
+  "plannedFormalSpans": [],
+  "preserve": [
+    "Cargo approved screen x3232..7700",
+    "G02 scopes/alpha/deformation/direction",
+    "A1/tower landing geometry"
+  ],
+  "modules": [
+    {
+      "id": "standard-front",
+      "file": "standard-front.png",
+      "native": [
+        480,
+        120
+      ],
+      "world": [
+        1000,
+        250
+      ],
+      "source": "existing armor-west reference edit",
+      "state": "intact",
+      "runtime": "horizontal repeat, native tail crop"
+    },
+    {
+      "id": "construction-front",
+      "file": "construction-front.png",
+      "native": [
+        480,
+        120
+      ],
+      "world": [
+        1000,
+        250
+      ],
+      "source": "standard-front reference edit",
+      "state": "construction",
+      "collision": false,
+      "runtime": "only actual core job.gaps minus retained bridge; optional when core absent"
+    },
+    {
+      "id": "tail-front",
+      "file": "tail-front.png",
+      "native": [
+        120,
+        120
+      ],
+      "world": [
+        250,
+        250
+      ],
+      "source": "A1 armor-head reference edit plus native standing lip",
+      "state": "joined intact end",
+      "runtime": "west of x29376, exact boundary clip"
+    }
+  ],
+  "reusedModules": [
+    "rear-parapet",
+    "hover-shell",
+    "hover-core",
+    "hover-glow",
+    "damaged-hover-shell",
+    "conduit-core-off native short crop",
+    "original-end-left/right",
+    "eroded-edge-left/right-front/rear",
+    "material-grains",
+    "powder-trail",
+    "erosion-mask-narrow/medium/wide"
+  ],
+  "nativeGapStyle": "old rusty edges, permanent",
+  "fractureGapStyle": "fresh fine-grain erosion edge, core-owned actual intervals",
+  "materialEdits": {
+    "west": "../g02-tear/west-front-metal.png",
+    "east": "../g02-tear/east-front-metal.png",
+    "invariant": "alpha exactly identical to original asset; deep blue folded and peeled steel; narrow exposed metal/rust edges"
+  },
+  "assembly": "installCargo > installFormal > installG02",
+  "repair": "bridgeCargo.restored refreshes Cargo and Formal retained; collision restored exclusively by core",
+  "evidence": "local artifacts/bridge-formal, no unapproved images in docs",
+  "imageTool": "built-in imagegen; existing bridge images as edit targets; uniform nearest shrink, native crop and existing palette cleanup",
+  "brightnessReview": "SP03 actual body/parapet median20.05 percent versus structure35-55; standing lip sample93.44 includes highlights; pending lighting review, Cargo screen unchanged"
+}

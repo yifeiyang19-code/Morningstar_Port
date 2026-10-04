@@ -1,0 +1,129 @@
+{
+  "date": "2026-10-03",
+  "scope": "User-authorized D leg/ankle forward-down braking emission points; original mech PNGs and rear thruster data unchanged.",
+  "socket": "brake-jet-front",
+  "frameSize": {
+    "width": 192,
+    "height": 192
+  },
+  "coordinateOrigin": "Top-left (0,0) of a single192x192 frame including transparent padding, not visible bounds or atlas origin. X right, Y down; source pixels before scale.",
+  "pivot": {
+    "x": 96,
+    "y": 128
+  },
+  "scale": {
+    "numerator": 25,
+    "denominator": 6
+  },
+  "angleConvention": "Clockwise degrees:0 right,90 down,180 left,270 up. Direction is intended brake plume, not actor rotation or rear nozzle direction.",
+  "classification": "designated-emission-point",
+  "existingLegNozzleShape": false,
+  "mirroring": {
+    "frameWidth": 192,
+    "x": "192-x",
+    "y": "unchanged",
+    "directionDegrees": 135,
+    "unitVector": [
+      -0.7071067811865476,
+      0.7071067811865476
+    ]
+  },
+  "poses": [
+    {
+      "unit": "blue",
+      "pose": "brake",
+      "label": "D 急停",
+      "sourceFrame": "blue-brake.png",
+      "sourceFrameSha256": "2e3f459a2050555fa552f813682809de3e5b9e934078ba6c254dc13482de8437",
+      "sheet": "blue-keys",
+      "frame": 2,
+      "socket": "brake-jet-front",
+      "position": {
+        "x": 96.0,
+        "y": 112.5
+      },
+      "nozzleDirectionDegrees": 45.0,
+      "unitVector": [
+        0.7071067811865476,
+        0.7071067811865476
+      ],
+      "classification": "designated-emission-point",
+      "existingLegNozzleShape": false,
+      "placement": "Front/down outer edge of the original forward-shifted foot/ankle. No new nozzle pixels drawn.",
+      "nearestOriginalOutlinePixel": {
+        "x": 95,
+        "y": 112
+      },
+      "distanceToPixelCenter": 0.5,
+      "centerRayCheck": {
+        "distanceSourcePixels": 50,
+        "sampleStepSourcePixels": 0.125,
+        "opaqueIntersections": 0
+      }
+    },
+    {
+      "unit": "purple",
+      "pose": "brake",
+      "label": "D 急停",
+      "sourceFrame": "purple-brake.png",
+      "sourceFrameSha256": "70478d52932f534016b344fb4582429178ab1a7af15a17404f000171b62ba4ef",
+      "sheet": "purple-keys",
+      "frame": 2,
+      "socket": "brake-jet-front",
+      "position": {
+        "x": 103.0,
+        "y": 111.5
+      },
+      "nozzleDirectionDegrees": 45.0,
+      "unitVector": [
+        0.7071067811865476,
+        0.7071067811865476
+      ],
+      "classification": "designated-emission-point",
+      "existingLegNozzleShape": false,
+      "placement": "Front/down outer edge of the original forward-shifted foot/ankle. No new nozzle pixels drawn.",
+      "nearestOriginalOutlinePixel": {
+        "x": 102,
+        "y": 111
+      },
+      "distanceToPixelCenter": 0.5,
+      "centerRayCheck": {
+        "distanceSourcePixels": 50,
+        "sampleStepSourcePixels": 0.125,
+        "opaqueIntersections": 0
+      }
+    },
+    {
+      "unit": "green",
+      "pose": "brake",
+      "label": "D 急停",
+      "sourceFrame": "green-brake.png",
+      "sourceFrameSha256": "f37fb35bf141b7f20e81734e085858968b6b6f9f18b772bcff273ea23d54d728",
+      "sheet": "green-keys",
+      "frame": 2,
+      "socket": "brake-jet-front",
+      "position": {
+        "x": 105.0,
+        "y": 113.5
+      },
+      "nozzleDirectionDegrees": 45.0,
+      "unitVector": [
+        0.7071067811865476,
+        0.7071067811865476
+      ],
+      "classification": "designated-emission-point",
+      "existingLegNozzleShape": false,
+      "placement": "Front/down outer edge of the original forward-shifted foot/ankle. No new nozzle pixels drawn.",
+      "nearestOriginalOutlinePixel": {
+        "x": 104,
+        "y": 113
+      },
+      "distanceToPixelCenter": 0.5,
+      "centerRayCheck": {
+        "distanceSourcePixels": 50,
+        "sampleStepSourcePixels": 0.125,
+        "opaqueIntersections": 0
+      }
+    }
+  ]
+}

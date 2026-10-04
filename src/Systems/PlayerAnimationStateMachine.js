@@ -1,4 +1,5 @@
 import InputBuffer from "./InputBuffer.js";
+import { worldNow } from "./full-port/FullPortTime.js";
 
 export default class PlayerAnimationStateMachine {
   constructor(scene, player, options = {}) {
@@ -29,14 +30,14 @@ export default class PlayerAnimationStateMachine {
   update() {
     this.buffer.expire();
 
-    if (this.actionLayer !== "none" && this.scene.time.now >= this.actionLockedUntil) {
+    if (this.actionLayer !== "none" && worldNow(this.scene) >= this.actionLockedUntil) {
       this.actionLayer = "none";
     }
   }
 
   isActionLocked() {
     this.update();
-    return this.actionLayer !== "none" && this.scene.time.now < this.actionLockedUntil;
+    return this.actionLayer !== "none" && worldNow(this.scene) < this.actionLockedUntil;
   }
 
   requestMovement(state) {
@@ -55,7 +56,7 @@ export default class PlayerAnimationStateMachine {
     const definition = this.stateDefinitions[state] || {};
     const duration = options.lockMs ?? definition.lockMs ?? 0;
     this.actionLayer = state;
-    this.actionLockedUntil = this.scene.time.now + duration;
+    this.actionLockedUntil = worldNow(this.scene) + duration;
 
     const animationKey = this.animationForState(state, "action");
     if (animationKey) {

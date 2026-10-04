@@ -1,0 +1,145 @@
+{
+  "id": "startup-ring-blue",
+  "file": "startup-ring-blue.png",
+  "frameWidth": 192,
+  "frameHeight": 192,
+  "columns": 3,
+  "rows": 2,
+  "frameCount": 6,
+  "pivot": {
+    "x": 96,
+    "y": 96
+  },
+  "scale": {
+    "numerator": 25,
+    "denominator": 12
+  },
+  "mirrorX": true,
+  "alphaMode": "blended",
+  "blendMode": "normal",
+  "stretch": "none",
+  "palette": "palettes/blue-energy.png",
+  "frameData": [
+    {
+      "frame": 0,
+      "bounds": {
+        "x": 36,
+        "y": 25,
+        "width": 120,
+        "height": 148
+      },
+      "sockets": {
+        "outlet": {
+          "x": 96,
+          "y": 96
+        }
+      },
+      "contacts": []
+    },
+    {
+      "frame": 1,
+      "bounds": {
+        "x": 16,
+        "y": 11,
+        "width": 160,
+        "height": 176
+      },
+      "sockets": {
+        "outlet": {
+          "x": 96,
+          "y": 96
+        }
+      },
+      "contacts": []
+    },
+    {
+      "frame": 2,
+      "bounds": {
+        "x": 24,
+        "y": 18,
+        "width": 145,
+        "height": 165
+      },
+      "sockets": {
+        "outlet": {
+          "x": 96,
+          "y": 96
+        }
+      },
+      "contacts": []
+    },
+    {
+      "frame": 3,
+      "bounds": {
+        "x": 27,
+        "y": 16,
+        "width": 144,
+        "height": 162
+      },
+      "sockets": {
+        "outlet": {
+          "x": 96,
+          "y": 96
+        }
+      },
+      "contacts": []
+    },
+    {
+      "frame": 4,
+      "bounds": {
+        "x": 25,
+        "y": 16,
+        "width": 140,
+        "height": 161
+      },
+      "sockets": {
+        "outlet": {
+          "x": 96,
+          "y": 96
+        }
+      },
+      "contacts": []
+    },
+    {
+      "frame": 5,
+      "bounds": {
+        "x": 29,
+        "y": 17,
+        "width": 130,
+        "height": 161
+      },
+      "sockets": {
+        "outlet": {
+          "x": 96,
+          "y": 96
+        }
+      },
+      "contacts": []
+    }
+  ],
+  "durationsMs": [
+    25,
+    25,
+    25,
+    25,
+    25,
+    25
+  ],
+  "loop": false,
+  "holdLast": false,
+  "status": "implemented-awaiting-review",
+  "authorizedForCoreIntegration": false,
+  "directionApprovalOnly": true,
+  "source": {
+    "file": "source/speed/startup-ring-source.png",
+    "sha256": "61934dded2b84e67a5cf167166abf209ff2a6dbc43a9c99112ad58feca4e745d",
+    "classification": "new",
+    "tool": "builtin-imagegen-reference-edit",
+    "reference": "draft/propulsion/startup-ring.png",
+    "process": "Shared uniform offline scale; source-socket anchor; limited palette/discrete alpha;8x Scale2x rotation for pre-rendered back nozzle angle, never runtime axis stretch"
+  },
+  "renderedDirectionDeg": null,
+  "runtimeEmitters": 0,
+  "attachment": "Stay at dash departure point, not moving with actor; normal transient150ms",
+  "uniformFactor": 0.39819004524886875
+}

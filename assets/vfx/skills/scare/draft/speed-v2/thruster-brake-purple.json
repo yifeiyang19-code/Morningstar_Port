@@ -1,0 +1,254 @@
+{
+  "id": "thruster-brake-purple",
+  "file": "thruster-brake-purple.png",
+  "frameWidth": 96,
+  "frameHeight": 96,
+  "columns": 4,
+  "rows": 2,
+  "frameCount": 8,
+  "pivot": {
+    "x": 12,
+    "y": 24
+  },
+  "scale": {
+    "numerator": 25,
+    "denominator": 12
+  },
+  "mirrorX": true,
+  "alphaMode": "blended",
+  "blendMode": "normal",
+  "stretch": "none",
+  "palette": "palettes/speed-purple.png",
+  "frameData": [
+    {
+      "frame": 0,
+      "bounds": {
+        "x": 5,
+        "y": 18,
+        "width": 47,
+        "height": 50
+      },
+      "sockets": {
+        "outlet": {
+          "x": 12,
+          "y": 24
+        }
+      },
+      "contacts": []
+    },
+    {
+      "frame": 1,
+      "bounds": {
+        "x": 7,
+        "y": 19,
+        "width": 46,
+        "height": 50
+      },
+      "sockets": {
+        "outlet": {
+          "x": 12,
+          "y": 24
+        }
+      },
+      "contacts": []
+    },
+    {
+      "frame": 2,
+      "bounds": {
+        "x": 6,
+        "y": 19,
+        "width": 44,
+        "height": 47
+      },
+      "sockets": {
+        "outlet": {
+          "x": 12,
+          "y": 24
+        }
+      },
+      "contacts": []
+    },
+    {
+      "frame": 3,
+      "bounds": {
+        "x": 7,
+        "y": 19,
+        "width": 40,
+        "height": 43
+      },
+      "sockets": {
+        "outlet": {
+          "x": 12,
+          "y": 24
+        }
+      },
+      "contacts": []
+    },
+    {
+      "frame": 4,
+      "bounds": {
+        "x": 6,
+        "y": 19,
+        "width": 37,
+        "height": 39
+      },
+      "sockets": {
+        "outlet": {
+          "x": 12,
+          "y": 24
+        }
+      },
+      "contacts": []
+    },
+    {
+      "frame": 5,
+      "bounds": {
+        "x": 5,
+        "y": 19,
+        "width": 40,
+        "height": 40
+      },
+      "sockets": {
+        "outlet": {
+          "x": 12,
+          "y": 24
+        }
+      },
+      "contacts": []
+    },
+    {
+      "frame": 6,
+      "bounds": {
+        "x": 5,
+        "y": 18,
+        "width": 39,
+        "height": 38
+      },
+      "sockets": {
+        "outlet": {
+          "x": 12,
+          "y": 24
+        }
+      },
+      "contacts": []
+    },
+    {
+      "frame": 7,
+      "bounds": {
+        "x": 6,
+        "y": 19,
+        "width": 35,
+        "height": 37
+      },
+      "sockets": {
+        "outlet": {
+          "x": 12,
+          "y": 24
+        }
+      },
+      "contacts": []
+    }
+  ],
+  "durationsMs": [
+    25,
+    25,
+    25,
+    25,
+    25,
+    25,
+    25,
+    25
+  ],
+  "loop": false,
+  "holdLast": false,
+  "status": "implemented-awaiting-review",
+  "authorizedForCoreIntegration": false,
+  "directionApprovalOnly": true,
+  "source": {
+    "file": "source/speed/thruster-brake-source.png",
+    "sha256": "5df3e7784fc3011c843ee1c286c45399680ea8642ad307b36fc98a457e25d259",
+    "classification": "modified",
+    "tool": "builtin-imagegen-reference-edit",
+    "reference": "draft/propulsion/thruster-brake.png",
+    "process": "Shared uniform offline scale; source-socket anchor; limited palette/discrete alpha;8x Scale2x rotation for pre-rendered back nozzle angle, never runtime axis stretch",
+    "rotation": "8x Scale2x RotSprite around fixed original FX origin; per-phase exhaust fan centroid aligned to user-authorized45deg foot outlet"
+  },
+  "renderedDirectionDeg": 45.0,
+  "runtimeEmitters": 0,
+  "maxLengthCanvasPx": 56.14712815451918,
+  "attachment": "D brake-jet-front foot/ankle designated emission point; mech PNG and rear data unchanged",
+  "finalSocketPending": false,
+  "uniformFactor": 0.17641184493590173,
+  "mechSocket": {
+    "file": "source/speed/mech-brake-sockets.json",
+    "sha256": "19b12351ac7370baf7ebbc3b1acc1a8cac1996d9bcc50f857734b7896826989e",
+    "pose": "brake",
+    "socket": "brake-jet-front",
+    "position": {
+      "x": 103.0,
+      "y": 111.5
+    },
+    "directionDeg": 45.0,
+    "classification": "designated-emission-point",
+    "existingNozzleShape": false,
+    "coordinateOrigin": "192x192 original mech frame top-left, pivot96,128, mech25/6"
+  },
+  "directionChecks": [
+    {
+      "frame": 0,
+      "sourceAngleDegrees": 22.56603147956593,
+      "bakedMeasuredAngleDegrees": 44.72189181916467,
+      "maxVisibleRadiusPx": 56.14712815451918,
+      "mechVisibleWidthCanvasPx": 152
+    },
+    {
+      "frame": 1,
+      "sourceAngleDegrees": 20.00197660819652,
+      "bakedMeasuredAngleDegrees": 44.756859433580864,
+      "maxVisibleRadiusPx": 55.93299562869845,
+      "mechVisibleWidthCanvasPx": 152
+    },
+    {
+      "frame": 2,
+      "sourceAngleDegrees": 22.813100974240378,
+      "bakedMeasuredAngleDegrees": 45.0696062175425,
+      "maxVisibleRadiusPx": 51.50242712727236,
+      "mechVisibleWidthCanvasPx": 152
+    },
+    {
+      "frame": 3,
+      "sourceAngleDegrees": 23.43438539888284,
+      "bakedMeasuredAngleDegrees": 44.95193854515386,
+      "maxVisibleRadiusPx": 50.284192347098504,
+      "mechVisibleWidthCanvasPx": 152
+    },
+    {
+      "frame": 4,
+      "sourceAngleDegrees": 23.199576111836954,
+      "bakedMeasuredAngleDegrees": 44.917228575436305,
+      "maxVisibleRadiusPx": 43.982951242498494,
+      "mechVisibleWidthCanvasPx": 152
+    },
+    {
+      "frame": 5,
+      "sourceAngleDegrees": 28.168010694714752,
+      "bakedMeasuredAngleDegrees": 44.97377685904244,
+      "maxVisibleRadiusPx": 44.749301670528894,
+      "mechVisibleWidthCanvasPx": 152
+    },
+    {
+      "frame": 6,
+      "sourceAngleDegrees": 27.681733606488663,
+      "bakedMeasuredAngleDegrees": 44.9957591818765,
+      "maxVisibleRadiusPx": 40.527768258318886,
+      "mechVisibleWidthCanvasPx": 152
+    },
+    {
+      "frame": 7,
+      "sourceAngleDegrees": 24.142987487378804,
+      "bakedMeasuredAngleDegrees": 45.4616348480814,
+      "maxVisibleRadiusPx": 38.71046370169182,
+      "mechVisibleWidthCanvasPx": 152
+    }
+  ]
+}

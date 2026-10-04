@@ -1,4 +1,238 @@
 # Morningstar Port — 进度记录
+## 2026-10-04 console-ui：完整974来源兼容与正式热夹具（已实现待验收）
+
+- 私有分支实际704ccbda双父246679c/97496完整合成，7文件15块冲突的working/stage1/2/3保存在 `C:/Morningstar_Port/tmp/worktrees/console-ui/artifacts/mail/ui-source-composition-97496/`；PlayerController沿现任rules.isOpen，Scene使用中央UI钟、真实provider与成对M/R/Esc清理。所有其它src/assets逐blob等974，唯一生产差异为保留exporting期间Esc先返回，防止规则close恢复UI相机污染导出；未改main或推送。
+- 新A加入生产Capture原readback等待期间真实Escape。首跑 `artifacts/acceptance/console-panel/2026-10-04T14-20-59-096Z/` 前九组PASS、errors0，关/开59.984/59.982FPS，后在观察器释放回调把完整renderer返回浏览器桥而Node `ERR_STRING_TOO_LONG` 退出1；原result/PNG保持FAIL。已落盘真实frame3847/exporting=true/rulesOpen=true/panelOpen=true/worldUIVisible=false/hudVisible=false，手工207源比对零变化；媒体未正常关闭，无完整录像或trace交付。进程核对确认自有Playwright已自动关闭后只释放本人nonce。仅修测试释放函数返回undefined与桥调用不返回对象，不改生产或放宽断言。
+- 标准B按真实thermal/heatOptions能力分支；正式Dock使用Core059已采集的真实I1-E/D/I2-E、实际地板/全碰撞体/头顶净空校验及明示控制台设置定位，自然I2后3250ms再E/4；legacy原启动保持。新增原生engine-start-attempt/engine-boss-dissipation观察与P profile/.02账本，不放入console协议唯一事件断言；原201个assert表达式全部保留，新223个，门户及其后所有case原字节不变。原fire+13000/21000超时/单全港命中/HP/slow/温度断言仍保持。
+- 13组结构/导出Esc正负控、语法、实际release回调只调用一次且返回undefined均通过。完整源固定ebf403a6，A15与B10已独立实机通过；不借旧DFA/CABIN/26或Core811 artifact结果转授。C/D、素材、主观和拒绝音未放行。历史EOF/LFS raw警告保存，继承素材未重新转换或改写历史。
+- A原件 `C:/Morningstar_Port/tmp/worktrees/console-ui/artifacts/acceptance/console-panel/2026-10-04T14-31-51-144Z/`：14:31:51.145Z–14:33:26.757Z，15/15 PASS_A_CORE、errors0、exit0；真实G/E/D/S乘梯、A到总控台/E、七区/滚轮/右拖、电量/双钟、1280↔1920、实际hurt25及原生Rush125关闭、R清理通过。生产Capture真实Escape在frame3841/exporting与rules/panel均true、UIcamera/HUD均false，原snapshot出PNG后完整恢复。首维修目标正式provider的[15740,5880,640,48]同帧碰撞/主屏/缩略图更新；此elapsedMs夹具不称六段自然15秒或全部七承托像素验收。开台十秒59.996FPS、世界/UI=.20。
+- B原件 `C:/Morningstar_Port/tmp/worktrees/console-ui/artifacts/acceptance/console-panel-b/2026-10-04T14-33-58-705Z/`：14:33:58.706Z–14:35:53.523Z，10/10 PASS_B_CORE、errors0、exit0。八效果真实键鼠发动、Space落台、炮台两次自然八秒、普通/狂暴EMP、三路G/电梯/摆渡、传送门真实A进入、分身实际感知/天基炮命中不假学习、M/R、19/21CSS点拖分界/八种取消/无电拒绝通过。正式I1-E/D/I2-E两次原生accepted，I2至真实4发动3297.56世界ms；之后自然13000世界ms升温、全港单次暴露/HP/减速断言通过，实际engine/P温度.7190643、global=.70、P耗散1500ms/.02事件与Energy.heatDrainBonus=.02相符。开台十秒59.893FPS、世界/UI=.20；M时UI633.25ms、world/audio0。明示初始定位与狂暴phase夹具不称全图去回程、自然12分钟狂暴或自然完整热周期。
+- 两场同HEAD ebf403a6、207生产源项manifest `37c6b9870205091687b9312b98879b70e3b61d2a40bbd4dbdd63992464e4c80b`、diskSourceChanges=[]；原Phaser canvas1920×1080/20fpsVP8/audio=false，均stopRequested=true/error=null/原画布保留。A video22,175,572B/SHA256fd12f6d939602e7a13dfa94f41852f74f1b96794da385bc748a540d8759edf9a、trace34,959,636B/SHA256797e83d9a943b1b30f73e07847e94f3ba1bc60382b153ef2ee5e4c3655f4bf5e；B video32,892,742B/SHA25664df1df6fe28ce86de9ea0e43cbfaf1fe6b1cf633deb9bf902f0ce909eac373a、trace36,879,177B/SHA25614c12eff6c77f450b0d6f2f539e6b6f486603b9a1e3c59cfc05652e69fda53bc。落盘哈希复核一致、进程exit0后仅释放本人935b5224锁。当前974完整来源独立通过不转授来信IN075的04e新核心来源；main516仍未合未推。
+
+## 2026-10-04 console-ui：同源完整A15与B10交付（已实现待验收）
+
+- 当前生产529源不变，02cdbc9工具完整B10/10 `PASS_B_CORE`、errors0、exit0，12:44:26.336Z–12:46:10.638Z；证据 `C:/Morningstar_Port/tmp/worktrees/console-ui/artifacts/acceptance/console-panel-b/2026-10-04T12-44-26-335Z/`。真实数字1–6、LMB点天基炮/拖临时平台与Space上穿落台/D走离、首次和复用两次自然八秒炮台（首次80枚0.5）、普通/狂暴EMP、三路G/电梯/摆渡、真实CABIN内13秒热量单暴露/HP/减速、真实A进传送门/重入保护/Boss排除、分身实际感知/玩家武器击Boss后不假学习、M世界冻结及R全部清理通过。初始摆位/规划隔离/原生按钮夹具均明示，不是全图通行或新版五区热/正式Dock六段证明。
+- 真实CSS19/21分别只发orbital/platform，八种取消（切区/缩放/右拖/resize/关闭/受击/断电/无效目标）恰一事件且不收费；6选点优先、repeat不重复、无电七次拒绝/灰闪反馈、pending后R清理通过。16次测试观察器清理均通过，旧core/effects销毁、pending=null、旧UI listener/object=0、原canvas保持。开台十秒59.976FPS、两feed约20Hz、世界/UI0.20；M短窗UI推进649.85ms、原生delta633.24ms（差16.61一帧），世界/音频0，保留原暂停规则，未用世界停止的音频计数替代UI。
+- 源码集合SHA256 `0ce7d305a56f43f4a09c03f748eb38c40aadf19af02fc594da498873d2d8b667`、diskSourceChanges=[]，与529 A15实机目录 `C:/Morningstar_Port/tmp/worktrees/console-ui/artifacts/acceptance/console-panel/2026-10-04T12-20-58-666Z/` 同源（A开台59.990FPS、双feed20.030Hz）；A原工具SHA7bf1a66，B本次宿主A工具SHA29722748/B1eb6d8b1/checker2975729d，原历史证明哈希不回填。全阶段原canvas录像1920×1080/20fpsVP8/audio=false，29,715,860字节/98389.2ms、stop/error=null/原画布保留，SHA256 `39ee498ab26fb7f283f12259b07c8e52c5a5b180e20abdf763fb0bc3b0afcf7a`；trace33,544,087字节SHA256 `010de07f0e3b52f2d5d2f3ec0f1a31f289d13037945124398657ac93e739e3af`。媒体/browser关闭后释放自有锁，旧FAIL与局部PASS均保留。
+- 12组结构检查/语法/时序正负控通过，无新素材或音视频提交；LFS已检查，本次最终提交仅状态文档。main仍516为当前分支祖先，未合未推；组合版须按现任UI七文件精确来源（Console/View/checker529、Layout aaaf、Frames原、A02、Bb5d50）保留新核心/地图后独立复验，不用私有DFA依赖回盖新列车。观感、正式素材、拒绝音/听感及自由战斗仍另验，任务不标用户通过；后续C/D未放行，按信箱值守。
+
+## 2026-10-04 console-ui：B八组实机通过、M观察器修正（已实现待验收）
+
+- 固定b5d50b9、生产529源不变，实际完整B停止于第九M采样断言，前八组PASS、errors0、exit1，证据 `C:/Morningstar_Port/tmp/worktrees/console-ui/artifacts/acceptance/console-panel-b/2026-10-04T12-35-29-923Z/`。真实数字/鼠标八功能、热量13秒单暴露/HP/减速、传送门真实A进入与850ms重入保护、分身原感知/天基炮命中不假学习已通过；第九完整M/R与第十手势仍待完成，原FAIL不回填。
+- 原UI真实时钟在M时继续推进、worldPaused/worldDelta0、原音频paused；测试观察器却把UI期望复用了overview时停止的audioDelta，从而错误比较UI与0。新增独立uiDelta无条件累计，世界/音频原暂停条件与全部断言保持，measure先保存期望/实值再断言。实际观察器纯回调验证暂停/恢复/销毁边界、12组与语法通过；无生产时钟/音频/UI源码修改，529 A15完整实机仍对应原生产集合。
+- 原canvas录像26,827,012字节/90862.4ms、正常stop/error=null/原画布保留，SHA256 `51032541fd05ddc131a72314713d7f420f61025133bf6c813193bbba975c6757`；trace29,032,363字节SHA256 `fdd4a705f5ec33daf275a31548266bcf8f71e95614f24c384dd654f2aae566b4`。完整B待重新执行，不删除失败断言或修改既定规则，main未合未推。
+
+## 2026-10-04 console-ui：当前529 A完整通过、B热夹具待修（已实现待验收）
+
+- 签名修正后固定5291869，完整A15/15、errors0、exit0，实机 `C:/Morningstar_Port/tmp/worktrees/console-ui/artifacts/acceptance/console-panel/2026-10-04T12-20-58-666Z/`；10秒闭台60.002FPS、开台59.990FPS，两feed各201draw/20.030Hz、世界/UI0.20，源码SHA256 `0ce7d305a56f43f4a09c03f748eb38c40aadf19af02fc594da498873d2d8b667`、磁盘变化0。完整真实乘梯、七区、输入/电池、原生Rush125碰撞、同帧旧26码头修复/断桥与R清理通过；旧码头时序夹具不冒充新版六段/自然15秒。
+- 原canvas录像24,700,443字节/88655.3ms、正常stop/error=null/原画布保留，SHA256 `a08b65847f5fb17b8a27b57bb87c293a2e64320ef8118a005552bf915b9aac9f`；trace37,146,056字节SHA256 `26936dc5bc912e99e5c007b55d2e6c232b6ef8029fa864ea5c0f0f3014413576`。媒体/浏览器完整关闭后同源B执行，最终FAIL目录 `C:/Morningstar_Port/tmp/worktrees/console-ui/artifacts/acceptance/console-panel-b/2026-10-04T12-22-50-288Z/`，前五组实际通过，第六热量初始摆位失败、后续未执行，errors0、独立源哈希核对0变化。B录像22,005,413字节/SHA256 `aec1644c5982308fab30cca3ca9bdd384c6326ec4c9f63604cf14b7a3418086d`，trace23,693,049字节/SHA256 `62ad15bce62142260cd9728883118ddc31fc231e9c9f17b4061672067f191d70`。
+- 实际formal=false热判定用CABINpolygon x17080–19560/y5448–6432，工具误用粗bounds x13430–20730而把玩家/Boss放在13540/14040、feet6464；需要真实多边形内的native地面初始夹具，不改地图、时钟或热规则。此原因不与外部Core047旧underEast墙失败混为一谈，正式Dock/五区P仍待其新组合独立验收。热夹具已改为真实polygon/实际body净空/完整native floor支撑，实际回调离线正例与封闭负例通过、12组检查通过；本UI完整B待实机复验，不标用户通过，main未合未推。
+
+## 2026-10-04 console-ui：B四组实际通过与后续修正（已实现待验收）
+
+- 固定1665dd61实际B完整运行最终FAIL/退出1，目录 `C:/Morningstar_Port/tmp/worktrees/console-ui/artifacts/acceptance/console-panel-b/2026-10-04T12-11-44-974Z/`。前四组实际通过：生产八功能注册与E/Esc/D/Space、鼠标天基炮/真实单跳落台及D走离、首次和复用自然八秒炮台（首次80枚火力0.5）、普通/狂暴EMP；第五三路供电断言停止，后续未执行，errors0，独立sourceHashes逐文件比对变化0。原生录像19,950,186字节/64811.4ms、stop/error=null/画布保留，SHA256 `18fa969f542d23cffbe87b3c9b7cf30841c53b711477cf984e5af6055362d733`；trace21,377,468字节，SHA256 `bdd18c3a9bcc19881df6c3c19a23262c093cde5885c12931b470132cdda93880`。原P1截住落地的首轮FAIL另保留，不改为通过。
+- 原trace call@1256核证Crown/East已在目标层进入原生opening（door0.02307077、无乘客），West仍calling；工具漏合法opening，修正白名单同时补无乘客、停靠层、门进度断言与早落盘，不修改电梯。炮台名义8000.000000000001仅容许1e-7世界ms运算误差，真实等待与弱火力断言保留，不启用保底版。
+- 外部core固定5acedee/e848Dock正式第一段自然15秒失败数据仅证明关闭面板下源签名滞后：provider先sync，区域监听同帧后添back支撑，世界美术/碰撞正确；当前无开台DT像素证据，不称缓存画面缺图或正式六段通过。本UI已加入一次脏通知后prerender读取最终签名的最小修正，纯检查12组通过；未新增地形、规则、素材或事件监听。完成后A15/B10重验，旧A的完整PASS仍只对应旧封存源。
+
+## 2026-10-04 console-ui：固定核心与六键接线后的A完整复验（已实现待验收）
+
+- 固定0f0769d核心dfa与aaaf3bb输入源码，f65f1a8工具，完整15/15、errors0、退出0；实机目录 `C:/Morningstar_Port/tmp/worktrees/console-ui/artifacts/acceptance/console-panel/2026-10-04T11-46-40-137Z/`。真实G→电梯E/D/S→B2台前A/E，闭台10s60.050FPS、开台59.994FPS，两路各201次/19.998Hz、402复用帧、世界/UI0.20；原生Rush首警800ms、实际125碰撞关闭、旧码头修复frame5119/断桥frame5228同帧像素与真实碰撞、静态sync负控及R全部清理通过。当前码头为明示temporary-26-target-compatibility；真实T/E启动生产队列，crew.elapsedMs专项仅验证同帧，不能当作新版六段或真实15秒施工通过。
+- 源码集合SHA256 `3892cc73c7d22ed9ae46435287eb5ab6682be86e4e4b66030fb1cdc46a0fce06`，A工具 `7bf1a66e57dbe43427ad7e2968d2fde93a504ce8e85c8f4c53daad8723395b78`，磁盘源码变化0。原game.canvas录像1920×1080/20fpsVP8、24,793,638字节/89417.5ms，正常stop/error=null/原画布保留，SHA256 `7955a55f153ba3cf24ddf5bf74372d6e5f8191e5c20d7dafd6396e577e6507de`；trace37,353,378字节、SHA256 `fef4b468805d1a2cbcab830c74ade828c897b51847c7cbb7c7a97f1f6eba9eda`。旧737ce1b的11-38-36-465Z仍FAIL：13前项及Rush125真实命中后，工具错误要求旧几何具备formal供方；未回填旧状态、不改地图，保留正式六段断言并适配真实旧供方后重跑。B10未跑、正式素材/拒绝音/观感仍另验，不标用户通过、未合并main。
+
+## 2026-10-04 console-ui：真实阶段A接线（已实现待验收）
+
+- 新建console-ui独立工作树与8013预览。从main516af26接入核心753e019/e12c444依赖和指定map-east7011f63/768a607，随后只接map-east3307365六份面板/检查文件；原已通过地图几何、素材、碰撞不改。
+- UI读取scene.consoleRules快照；E仅Encounter→Facilities，Esc代理核心关闭，UI只监听带core/source与consoleId的开关/电量事件，不重复发事件或推进时钟。世界20%、200真实ms恢复、开台/断电停回电归核心。UI容器注册真实时间域；六键/左键不生效。七区设施取景、外置整宽缩略条、调试文字过滤、50真实ms双feed与覆盖相机/地形清理沿用最新面板增量。
+- 纯检查时钟35、规则33、玩家时钟9、音频时钟和面板8组通过。真实核心专项9/9、浏览器错误0，证据 `C:/Morningstar_Port/tmp/worktrees/console-ui/artifacts/acceptance/console-rules/2026-10-04T08-17-26-601Z/`：标明台前定位夹具后真实E/Esc/D/空格/F/R，倍率0.20/200ms、电量与断电无积压、生产火力压制25实际伤害当帧关闭及重建清理；九张PNG，无录像，不作为地图通行或完整A证明。
+- 最终完整A15/15项、零浏览器错误、原画布录像和清理完成，进程exit0；证据 `C:/Morningstar_Port/tmp/worktrees/console-ui/artifacts/acceptance/console-panel/2026-10-04T10-14-52-414Z/`。从标明east/G起点真实A/D/E呼梯、D进舱、S下B2、A到台前；10秒闭台60.014FPS、开台59.998FPS，两feed19.966Hz，世界/UI比0.20。七区默认与右拖边界14张PNG、输入锁/真实电池与断电/resize/生产截图/25实际受击/ROOM追击/原核心Rush真实250碰撞当帧强关通过；维修frame4744、断桥frame4821同步刷新主屏/缩略条，负对照与碰撞保持；R清理旧rules/clocks、4相机、缓存/监听/包装并重建真实核心。测试观察器9c14db4只在shutdown解绑，不更改生产规则。
+- 最终源码集合SHA256 `30c948814234c390ba947357ed20f14140aa55976d5f116c46c1cff3a3e7f937`，工具 `dcb241d318bbcbe0677f5bd5cc915fdafe09e76369239b7b949fe8c41252b3ef`，验收期间磁盘源码变化0。原game.canvas录像 `video/canvas-live.webm` 23,326,829字节、101394.9ms、1920×1080/20fpsVP8，resize/R保留原画布且正常请求停止，无音轨；SHA256 `73249ce00b3488eaa399e35ca0c19284a356fa365ebd35d1d2d02dd8404372e8`。trace31,914,928字节、SHA256 `31fff34bc5902e3b24eaba05031a95432d0bc7850608b315a5b70cd4bba52810`。媒体仅本地，不提交。Claude003已放行完整A客观项，观感仍由用户判定，不标用户通过。
+- 较早08-49轮只通过前13项且无录像；旧工具7真实秒预算只推进1409.8世界ms，Claude002授权改7000世界ms/35000UIms看门狗，原伤害、碰撞、时钟和媒体断言保留。09-44原画布录像轮14项完成但R暴露测试postupdate空引用，已修测试观察器并由最终轮覆盖；integrator报告该轮曾有约1分钟重叠。10-01曾在BUSY锁下误启本agent进程，已仅终止自己进程、保留ABORTED证据；后续claim与启动同一条件分支，BUSY立即退出且不创建浏览器，最终轮实际独占锁。
+- 保留加载/停帧失败：world-clock08-19-47；panel08-21-28（setup-failure.md）、08-28-28（真实ready25.026秒/558请求已完成后frame83停帧，result/trace/video）、08-30-22（前四项真实输入通过）。08-53串行CDP录像仍在E开台后frame1574停帧，4项通过、闭台57.957FPS、零错误，原因未确定；已有录像4,806,845字节。按共享锁排队重跑，全部原断言保留，未为超时改生产实现；3cdc32c增加原game.canvas的20fpsVP8录像选项，7b8d840拒绝提前停录且媒体/关闭完成后才写PASS，尚待实机。
+- c86ce17按boss-core a8c7af5正式DATA同步B–D参数和集中推荐值，供电默认沿用已确认G/电梯/往返平台三路、15电；第四路稳定未确认、不注册或收费。规则33/面板8组通过，UI继续读真实snapshot，尚无正式效果或假fire。键6选点取消的单独入口仍待核心交接，已在信箱015请求已有接口数据。主生产接线42a0e77、工作方式授权记录397acbf。
+- 缓存整改a684a46已完整实机15/15、零错误、原画布录像和进程清理exit0，证据 `C:/Morningstar_Port/tmp/worktrees/console-ui/artifacts/acceptance/console-panel/2026-10-04T10-54-27-044Z/`。实际双feed密度统一K=424/s=0.20703125；同40块/原world footprint下Canvas28,764,160字节（27.43MiB），原1:1画布671,088,640字节（640MiB），减少95.714%；实际共享ArrayBuffer去重后读回另28,764,160字节，GPU/进程总内存不估。各10秒闭台59.974FPS、开台60.014FPS，双feed20.038Hz、world/ui0.20；wheel/resize真实旧对象销毁、原几何/相机/导出/受击/R及frame5008维修/frame5113切桥的同帧像素/碰撞/缩略图/负对照通过。仅清!o.scene文字引用，原断言保留；panel纯检查由8增至10组。
+- 缓存复验源码集合SHA256 `6443eb07603d1eb90590a292d8a740d62cd900ac6e5ad94482abbdab45536c91`；工具 `2f2120bdba6399d2cb5dea8fbf72c813b405080c0b9b3c906bf8104a2317edf1`；磁盘源码变化0。原canvas录像24,400,883字节/87869.2ms，SHA256 `654eee5e9fc31b9a3223b340eccd49780f492d2f318c76c9877ab48f28150f79`；trace36,858,819字节/SHA256 `f1835a9260735bf123cb585b4a385f38e5e1d91955b24ea2d511f150c933048c`。实际浏览器锁于10:54取得，finished10:56:02，原画布/R/正常stop和媒体校验完成，随后只释放自己的锁；媒体只留本地。原A与缓存观感仍由用户判定，不自行称概念图水准；按003缓存实机完成后直接做B/六键，固定core dfa取消接口DATA已收，离线面板候选实机许可false。正式素材、听感、自然EMP/狂暴和自由战斗另验；未合并main、未推送。
+
+## 2026-10-03 map-east：面板A骨架通过与取景修正（已实现待验收）
+
+- 用户通过范围仅为当前占位界面骨架；七区默认取景、边界平移、缩略条与破坏/修复即时刷新需修正，完整阶段A、正式素材及阶段B–E没有随此次确认通过。规则同轮写入AGENTS与design-spec3.9，旧骨架证据见下条。
+- 面板矩形独立于共享REGIONS，分别向map-art、map-dock、map-bridge确认范围和设施锚点；由map-east写入region-boundaries文档及面板专用配置，几何和区域判定保持。核心接口已有，但本轮按用户指定先修取景；假数据标记继续保留，不合并main。
+
+- 新增FullPortConsoleFrames专用七矩形/设施焦点/填充轴，负责人确认值写入region-boundaries：west[96,0,3200,6376]、underWest[96,6272,11288,1648]、cargo[3136,512,9216,5888]、dock[11850,2300,9300,5700]、defense[22016,0,7360,6376]、east[29344,0,3136,6376]、bridge[160,-640,32288,2304]。REGIONS/共享几何不改；打开/切区重置，框内Boss优先，否则设施。两塔填宽、桥填高；码头cover在当前主屏比例下填宽，覆盖船底7900并留100余量，向上平移可见预留5F；B2 Boss仍归EAST面板但框外焦点回退到悬浮平台。
+- 主屏角落新增真实静态地形缩略条、当前视口及框内Boss/玩家标记；只在切区/地形版本变化时重绘小纹理。取消100ms分块轮询，包装既有art.invalidate/arena.sync，全部postupdate后在prerender同帧合并更新可见复制块与缩略图，不改原renderer。实际码头生产修复frame3668重画24块、断桥生产切断frame3739重画8块，各块一次；主屏/缩略图像素哈希改变，脏/绘制帧相同，无变化sync不重绘。地形夹具仅独立验证生产变化（明确初始位置/等待加速），不作为路线通行证明。
+- 最终check_console_panel.mjs 8/8组、check_east_lift_interface.mjs通过；完整实操15/15步、浏览器错误0。真实AD/E/D/S到B2台前，A/D七区端点、滚轮/RMB、切回默认、E/Esc、假provider不写世界、1280→1920、25小伤/Rush真实250碰撞强关、R清理覆盖。十四张1920×1080图均来自真实A/D切换和RMB平移；cargo默认已到下界，改为实际平移到相反上界验证。R后旧11类监听/包装/相机清理；桥模块先销毁并还原原renderer时不复装失效包装。
+- 帧率在1920×1080同位置、默认CARGO（36个复制块）、真实世界×1，各采样10秒：完整录像轮关闭53.46→打开34.57 FPS；独立无录像/无trace轮各预热约5秒，关闭60.04→打开48.04 FPS。Edge154.0.4258.53/headless、Node24.19、14700HX；这仍是面板性能开销与波动，不能宣称稳定60或用此前高值替代。真实×.20/回电/音频域尚未接入，不据此推断正式双时钟性能。
+- 最终证据仅本地artifacts/acceptance/console-panel/2026-10-03T20-13-04-365Z/（十四原图、主屏裁切汇总、录像/trace/result）及2026-10-03T20-16-11-505Z/（无媒体FPS）。176份生产源码SHA256集合b38b8abd1774e83cd103b978d0cacbce56132c33445fe78d0593b5011747473b，两轮及磁盘一致；验收工具03aa87035d8f28b3d697c59ba8e7cfa3668a888d04a8f1f1d31a24a0d81e9806、静态工具356a1a2fc0774969d26b517fb4c1e04fc0ac34e0cf36b90a255387f070d6e7af。视频16528648字节/43ad16727e3bc393fe53cb381d11d86890284b3fdd7d9d04ecc612de1a0b96c0；媒体不提交，不新增LFS或>50MB文件。
+- 本轮20-01（Cargo边界已在原位）、20-02（renderCount误算镜头配置）、20-05（销毁snapshot缺字段）、20-08（桥自有销毁先还原renderer）辅助失败全部保留。只校正观察方式并增强生命周期断言，未删玩法断言、未改冻结生产源码；最终20-13全程通过。取景修正仍待用户判定；下一步接技能核心时间/电量/事件接口，不在UI自行实现规则，B–E未开始；仅提交map-east，不合并/推送main。
+
+## 2026-10-03 map-east：总控台面板A界面预览（骨架用户已通过；规则未接入）
+
+- 按2026-10-02用户任务及最新分工，在正式FullPortScene接入3个Console模块：E/Esc开关、任何实际正伤害强关、7区A/D不循环/默认Boss区、区域实时第二镜头/滚轮/RMB、ROOM实时房间、四信息块及六键名称/耗电/禁用状态。最小Scene/Encounter/Facilities/PlayerController接线只处理输入/清理/绘制范围，不改几何、伤害数值、电梯或已通过素材。
+- POWER100和WORLD TIME×.20明确标为PREVIEW DATA，provider()/snapshot()/setState只读适配显示；没有恢复/扣电、缩放世界、改音频或指令发动。preview开关/切区/电量事件附consoleId/source/uiMs/worldMs，六键不发fire。核心时钟接口已收到，控制台开关/电池接口尚未到位，未移入其分支或直接调用临时时钟入口；B–E未开始。
+- `check_console_panel.mjs`8组与`check_east_lift_interface.mjs`通过；`acceptance_console_panel.cjs`15步真实输入验证、浏览器/资源错误0。从已标注east/G起点真实AD/E/D/S下B2、A到台前；覆盖全部七区、鼠标缩放平移、E/Esc、六键不生效、只显示provider假37/.63、真实画布1280→1920、生产25小额伤害关闭及R清理。Boss门口初始位置/开启战斗/延迟随机攻击和一次Rush选招明确标为夹具，不改玩家位置/HP/钟；生产入室追踪、ROOM渲染两角色及真实Rush预警→冲撞→250伤害→hit关闭通过，不冒充自然全程自由战斗。
+- 只读终审发现远区炮台纹理原仅随玩家镜头刷新，本轮沿用原renderer和66世界ms，将绘制范围包含已开面板主屏；实际DEFENSE两炮台各4次刷新/66.6–66.7ms。1920×1080同机位各10秒关闭59.98、打开58.58 FPS，实际世界×1；本轮关闭trace资产/DOM快照降低记录开销，不能把旧35.69/22.24（并发污染）或59.08/51.41（高记录开销）与本轮差异称为生产性能提升。
+- 最终本地证据`artifacts/acceptance/console-panel/2026-10-03T19-36-09-299Z/`，175份生产源码与最终工作树一致，集合SHA256 `d3dc47d7b63c123cf1f19833141a7f6bd73f6bbcfd99259a903bcd38f24423ac`；录像/trace另存哈希。旧21-47完整但并发污染、21-48中断、21-54 Rush选招前距离等待超时及19-34日志取整误筛预警记录保留；最终仅清理新模块末尾空行/换行，并修测试为正式资格同步启动及与生产日志一致的取整观察，保留原伤害/清理断言，不为通过改玩法。过程PNG/录像/trace不提交，提交文件均小文本，不新增LFS媒体或>50MB文件。
+- 占位范围：相邻窄条只有名称、未做实时缩略画面；切区150ms淡入，正式主屏展开与素材待E；远区地形每100真实ms轮换一分块，损毁画面有刷新延迟，后续接脏块通知。8008预览恢复；只提交map-east，不合并或推送main。真实双时钟/回电/断电、音频域仍待核心规则接入，不将界面验收写成完整阶段A规则通过。
+
+## 2026-10-03 boss-vfx：威吓与幻影仅临时接入录制（已实现待验收）
+
+- 直接核对技能特效素材agent聊天中的人类原文“允许临时接入并录制”：只在boss-vfx录正式场景1920×1080／COMBAT_ZOOM及0.25倍速，动画仍待用户验收，不合main。取fx独立cda4224、机体9cf06b7交接，候选26表190帧及套件精确原文导入本地dae6b0d；manifest仍authorizedForCoreIntegration=false、runtimePreviewAuthorized=true。
+- 新增SpeedPreviewPresentation与正式场景三行入口，仅speedPreview=1加载/创建。播放三色既有A0/B/D、实际背喷口长焰、脚踝200ms制动焰、150ms起步环、速度层与残影；镜像喷口和非中心素材锚点一起反射，机体不旋转。威吓沿实际锁定路线橙红预警，真实起冲当帧50ms白闪，不延迟位移；已通过的幻影整条预警和刀光保持。
+- 残影按真实轨迹32/80/152/256ms非均匀历史取样，使用原像素自带alpha，不重复减透明；出手结束保留原出生时刻，260ms全透明／300ms销毁，幻影原150ms收招之后短焰与D姿势仍完整保留200ms。地面尘土只在当前有限喷焰与真实楼板顶面相交时播放，同屏最多2组、320ms；三姿势contacts为空，不制造刮地火花，尚无真实湿地接口，不假造雨水互动。
+- check_speed_vfx.mjs专项24/24 PASS。实机使用A/D/Space、M暂停预警与发射后姿势/帧/历史、取消、R真实换场清理，八个左右/明暗/悬空镜头与真实喷焰接地均检查（含蓝色明底补录）；截图由实机录像原帧解码并导Rec.709灰度，没有离线动画替代。原速与慢放逐包画面相同，仅PTS与Duration精确4倍，源/素材哈希保持。证据仅本地artifacts/vfx/speed-preview/，不提交媒体。
+- 数值未通过项保留：录像夹具临时2600速度、1800锁定距离；真实物理步速度2600、阶段约0.69秒，但旧离散停止逻辑实际1820，超出20。生产判定/伤害/地形和数值未修改（普通1400/1100、狂暴2600/1600，幻影2100保持）；录像验证标PARTIAL，不冒充1800通过，不因数字偏差反复重录稳定镜头。
+- 首轮测试重开竞态、旧观察器shutdown引用和首段加载卡顿均保留本地诊断；只修录制夹具身份等待/解绑观察器及补首段，不改技能规则或删数值断言。新动画动态确认、正式接入授权、湿地/脚部互动及整招平衡仍未完成；未同步main或推送。
+
+## 2026-10-03 boss-vfx：新版喷流动画素材确认，等正式包交接（已批准待实现）
+
+- 在收到候选交接进度后，fx同步新的用户确认；核心直接read_thread核对该聊天人类原文“技能特效素材允许井道喷流通过。”，当前预览为eruption-animation.webm。仅本9表80帧素材与正式尺度预览通过，允许完成正式打包/标注核心接入授权；AGENTS 2.5原静态条目改写为当前动画素材规则，没有勾选整招实机或平衡。
+- fx正在完成包根PNG与manifest，将交独立正式提交；b251037仍是历史候选元数据、授权false。核心只更新确认/交接记录，未取未完成工作区、未接入、未合并main。幻影/威吓a4d5c7c仍待静态确认，不随本次喷流批准。
+
+## 2026-10-03 boss-vfx：新版素材交接进度已收到（未完成）
+
+- 技能特效素材agent转达用户明确“仅通知进度、不接入、不合并main”。收到b251037喷流9表80帧及a4d5c7c幻影/威吓静态候选提交，均仍待视觉确认、接入授权false。只核对只读交接并更新现有接入记录/任务状态，未导入素材或修改播放与技能代码。
+- 喷流384源px上下周期、白芯1550/外汽410源px/s、真实floor根部定位、90/1200/400ms权威阶段，已记录到Boss-shaft-jet-integration.md；素材候选原速2.8秒/慢放11.2秒及三处放大图由fx交付。幻影/威吓候选无正式manifest，不将已有招式通过扩大为这些新素材授权。
+
+## 2026-10-03 boss-vfx：fx新版单柱静态确认与动画交接（已批准待实现）
+
+- 直接读取技能特效素材agent聊天中用户“静态通过”，并获其确认当前仅静态通过、允许制作动画、未授权新喷发正式接入。按切换后的客户端2026-10-03记录于AGENTS 2.5；证据为fx提交47aab679及assets/vfx/skills/shaft-jet/draft/steam-static-composite.png，不复制或导入候选图。
+- 本地boss-vfx同步main 516af26的左塔已确认灰盒、1024层线与真实楼板/梯井。design-spec冲突保留main最新环境规则并补回柱体撤回状态；未修改地图或判定。同步仅用于新版穿层取点，不是旧柱体发布。
+- 确认独立根部/掀开格栅与最亮白热口、灰白外汽/白淡黄硬核、短过渡橙热顶雾、楼板上下侧雾；差速上滚、全柱脉动、掀回及动态实机仍待验收。新版注册点、真实楼板出口、连续UV与400ms回落等交接反馈已发给fx；fx回复将提供完整分层契约、预算和注册点，保持授权false。
+
+## 2026-10-02 boss-vfx：停止旧柱体发布，先对接fx新版（未完成）
+
+- 用户撤回成组喷发柱实机“通过”，明确“不通过，先和技能特效素材的新版素材对接”。批准记录已同轮改写：AGENTS、design-spec、common.steam manifest/README及接入说明恢复未通过；此前压力预警线与90ms节奏仍保留批准。main仍7019bd0，未合入/未推送旧柱体。
+- 原boss-vfx代码和历史素材完整保留；临时限定发布准备安全存于stash（withdrawn shaft release preparation; not authorized for main），没有发布。限定版本20运行时（含30原像素）/27预警/41规则PASS；实机前5项PASS，第二次真实施放拒绝而中止，未冒充完整通过、未跑后续acceptance，也没有改判定绕过。失败日志本地保留；新版联调时一并修验收夹具。
+- 已向“技能特效素材agent”传达新版对接任务，要求独立提交/manifest、注册点、头身根部/穿层拼接、快白芯与慢外汽上滚速度及循环、统一宽脉动、格栅掀开/持续/落回标签、每层触发点和预算。读取该聊天的人类最新确认：只静态方向通过，动画制作中；未把静态确认扩为动画或生产接入授权。
+- 新版静态注册/双层UV契约已只读核对，详细准备写入Boss-shaft-jet-integration.md。进一步反馈根部不能直接贴bottomY（在楼板下40单位）、动态差速接缝、源px/s/原生脉动帧、400ms格栅回落标签和bounds格式；新版PNG/GIF未导入、未正式授权。
+
+## 2026-10-02 boss-vfx：井道喷流正式柱体确认后撤回（未完成）
+
+- 用户在123bcb6修复的正式实机原速与0.25倍慢放后回复“通过”。确认当前压力预警和成组喷发柱头/身/喷口/白芯/外围汽、上下接缝、随真实90ms前沿上冲、到顶持续和400ms消散；AGENTS 2.5、design-spec 4.5、素材manifest/README及接入说明同轮同步。玩家状态、命中顿帧、电梯底汽、专属音效、推荐数值和自由战斗平衡仍未批准。
+- 已通过的喷发柱任务从当前任务移到本记录，当前任务仅列剩余表现。来源仍为common/steam包所列参考编辑与已购烟雾，未接入fx分支尚未批准的新蒸汽素材。
+- 发布范围只含两个已批准喷流素材包、三个播放模块、正式场景六行接入、相关检查和两段已批准视频；boss-vfx历史未验收飞弹与Arsenal改动保留原分支，不带入main。通过临时发布分支保持主线范围清晰，先同步main及验收，再仅快进合入，不强推。
+
+## 2026-10-02 boss-vfx：正式预警线通过，补接成组喷发柱（已实现待验收）
+
+- 用户确认“预警线通过”，明确喷发柱没有特效、不予通过。仅锁定现有正式压力预警，AGENTS 2.5同轮记录；没有把预警通过扩大为喷发柱或整招通过。先前仅加载WarningEffects导致释放后无柱体，本轮直接补正式场景缺失的加载与v2订阅，不再只交独立视觉夹具。
+- 同步main 7019bd0中的真实90ms立方上冲前沿、持续/衰减和地图最新确认；仅AGENTS/design-spec冲突，保留核心现行规则及已确认预警。未编辑FullPortShaftJet、楼板、货箱、电梯或技能数值。ShaftJetRuntimePresentation复用common.steam已修注册点，逐柱显示前锋/柱身/喷口/白芯/外围汽，旧警线禁绘；pending新fx素材未经确认不取用。
+
+
+- 验证：common蒸汽30项、压力预警27项、技能规则41项、运行时20项全部PASS；正式FullPortScene实机9项PASS、浏览器错误0。真实A/D横移、M冻结、R重开及结束/取消清理；三柱峰值67个蒸汽对象，四柱90个，预警/蒸汽总峰值194。逐帧真实前沿采样28.31/56.62/89.93ms，首个不小于90ms的123.23ms样本全部到顶（采样间隔所致）；每柱持续段均实际播放8帧。正式预警模块与已批准shaft-jet素材未改。
+- 录像为1920×1080正式镜头0.48：原速[5.76秒](../artifacts/vfx/shaft-jet-runtime/shaft-jet-runtime-real.webm)，4,232,027字节；[0.25倍慢放](../artifacts/vfx/shaft-jet-runtime/shaft-jet-runtime-quarter.webm)23.02秒，4,232,059字节，仅改变时间戳，均走LFS。实机图与灰度图、checks.json及失败轨迹仅留本地同目录。验收夹具明确三/四柱数量、初始机位与单招隔离，未重写warningMs、战斗时钟、frontY或判定规则；不替代自由战斗平衡验收。
+- 首轮实机脚本在四张大图导出期间跨过持续阶段，导致导出后检查读到正确清理的状态；失败证据保留history/。调整为先实时断言并M冻结再导出，未改变运行时、时钟或删断言，复测9项通过。现有common素材作为缺失柱体接入修复；整体喷发观感仍待用户验收，新fx素材未批准、不接入。本轮仅提交boss-vfx，不合入main。
+
+## 2026-10-04 map-dock：既有822源的码头冲突合成（已实现待验收）
+
+- 按IN057既有一文件两块冲突，在自己的map-dock分支合成固定822e391（Core93/East完整/Art共享裁剪）。主目录/main516不动、不推；其他运行模块与素材仅沿用自动合并的已交源码，手动代码只解dock.art.js。新依赖FullPortRepairTerrain、dock.repair.compat及RepairSquad齐全，直接导入不再缺模块，没有复制核心机制或动态回退。
+- 进口保留双方并集；旧applyTarget继续调用Core共享refreshRepairTerrain，七个晚添承托仍使用原refreshDockTargetArt数组参数、真实backChunks和front/back/overview身份检查，不混传共享helper的对象参数。Core旧26兼容resolver/provider与正式v3六段委托均保留；自身七支撑实体验证/负ID/去重/Set清理与完整Q录像包装保持。refreshDockTargetArt/reveal/production/explosion四函数内容相对4ea归一换行后完全一致；dock.js/repair原字节不变。own-822-composition-invariants.json记录原源与合成art SHA256 cf72c8cd27aa3e6c9959bf2c11f07c4e4d0671128b90959b15f0f465fd49c674。
+- 自身13＋共享12占位检查25/25 PASS，原共享五FAIL因实际纳入已交裁剪而通过，未删除/改写原断言；旧失败日志保留。既有承托完整mock（错绑定/未完工/禁用/去重/身份/局部刷新/清理/四态）PASS；语法和真实import图链接PASS。check-dock-ship-own-822-composed.log、check-dock-supports-own-822-composed.log、own-822-dock-art-import-link.log仅本地，不代替E施工、路线或热態。自己暂存路径diff-check退出0；全合成继承5处外部文件EOF空行告警退出2，保留owner字节不擅修，own-822-inherited-whitespace.log记录。
+- 文档冲突仅保留最新自身码头状态与train其它owner既有处理；gaps24非码头段原样保留train，25/19说明核心及共享裁剪已合成本源、实际路线/次区仍待。自动合并的design3.5写“500是审阅者自行追加、不是用户要求”，与用户明确要求“从地面往上至少有500的净高”矛盾，已恢复原用户核查和侵入记录；沿夜间001/006不把它当本夜额外硬失败，不搬冻结几何、不宣称500通过。
+- owner050的P自然周期证据已只读独立核对：固定Core93＋East124，RAM三个Dock模块served hash逐一同e848（dock.js c4ba4e6…，并非本源d730/14b producer）；10PASS/errors0/sourceguard及204项src+index条目、10张1920×1080、真实E/A/D/M/R、66000世界ms与FPS均一致。P16×1.5s耗散＋.32、5281tick误差5.54e-17及R清理保持，I2/忙由原dock gate拦，不算Core拒绝事件实机证明。owner93-P-cycle-evidence-scope.json/log只记录其精确源，未复制53MB媒体、不转授本合成源。
+- 已处理IN057–060：Root822/1de8/8a各原39PASS仅其固定头；8a维护后的共享roof24真实旧船及缺hull负控PASS，旧828两FAIL/ENOENT保留。Core379＋RAMe848六段自然90秒、7承托和同帧签名的前10顶层事实通过，但第11existingGeometryUnchanged(platforms)原FAIL仍令整体退出1；动态横移差值待owner审计，未自行忽略全部平台或宣称机制全通过。long两端座被踏面遮挡的正式可见性风险仍保留；两屏概念各两轮已交，正式素材/船楼不启保底。
+
+## 2026-10-04 map-dock：Core93事件时间原点合同复核（已实现待验收）
+
+- 核心93a4e579（parent124）已针对本轮DATA先复现再修正直接press/drainEvents时间原点，推进事件不重复加offset。map-dock仅更新自己的素材JSON/md及边界事件合同，没有复制核心代码、修改热数值/几何或更换图像。
+- 固定Core93＋own14b生产类VM追加8/8 PASS，10个HeatState/Application/修复相关blob与4d一致；真实Facilities在shared起点5000时即时拒绝/I1/I2/warning/busy均5000，推进2000ms后heating/busy均7000，零起点0→2000保持，无双加/重复事件/推进。冻结producer身份、五区两层复制及只读采样保持，原修复六段blob604a021不变。core93-own14b-dock-clock-contract.json/log仅本地，旧4d条件性差异证据保留；不把这8项算成实际P热伤或Dock6施工。
+- 只读逐blob/字段delta确认四个公开热事件worldMs均共享原点，订阅者不得再加offset；heat.snapshot.worldMs及heat.sample/thermal.sample显式atMs仍模型本地，从事件时刻采样减thermal.offsetMs，省略atMs无需转换，时长不转换。offsetMs是Application实例属性，并非snapshot返回字段；kind/其余字段、snapshot/sample结构与原4d相同。93-dock-art-events-delta.json/log记录源码证据，未选择脉冲映射。
+- 已处理IN054–056精确范围：828完整East组合原39PASS/errors0，仅属于828；其dock_ship静态24及共享roof隔离15通过不替代键控通行，旧roof两负控FAIL及默认ENOENT保留。第一dock-long真实15世界秒完成及两承托已发生，但首段末UI签名FAIL、后五段未验；UI529缓存修正另由owner维护，不在地图重复补机制。新822原39、Core93自然P周期和本分支14b producer尚待各自实际证据，不转授旧头PASS。main516未合未推。
+
+## 2026-10-04 map-dock：冻结五区制热数据与正式事件合同（已实现待验收）
+
+- dock.js新增深冻结DOCK_HEAT_ZONES，正式buildDock将同一P/S1/S2/S3/S4数组传入layout.dockHeatZones；严格沿用10月2日通过、原图补录的5组7矩形，不改CABIN、任何碰撞、按钮、船楼或路线。其余完整ctx.d在default/intact/damaged/repaired四态与固定e848逐对象相等；相对098d975批准灰盒仍只排除003授权两块精确岸基。源SHA256 d730942d09642e6d2acb1eaba299bb5d0a3b996eff1cf4b210ffff324a9a6417，dock-heat-zones-result.json/log记录冻结、坐标、同一数组身份与固定Core helper复制检查全部PASS。
+- 新producer最终内存组合追加7/7 PASS：固定其余map图为e848，覆盖本轮dock.js原始SHA，真实Core4d Facilities构造器安装五区与Application；消费克隆、不回写冻结数组，显式producer优先、sample/snapshot均只读。证据core4d-own-dock-contract-producer-final.json/log，旧14项未重跑；没有实际Arcade物理、热伤或自然周期结论。
+- Core4d1453c已交五区HeatState、正式Facilities消费和Application，地图分支未合入核心；AGENTS、3.5、gaps19/25及边界接口同步为源码已实现待验收。自身check_dock_ship新增包络冻结/身份断言后13 PASS/0 FAIL；共享7 PASS/5 FAIL原失败保持，整体退出1，不把未合共享释放当通过。检查日志check-dock-ship-heat-metadata-019.log；语法、JSON和diff核对通过，不跑新UI、不转授120纯项或列车39原验收为新版热态验收。
+- 固定own e848＋Core4d的真实模块VM接口小检14 PASS/0 FAIL，44依赖来源固定，core4d-own-dock-contract.json/log；正式修复adapter、T及承托与先前e870/94af字节相同。数组／{zones}均读取复制，9种显式坏输入报错、不回退；sample/snapshot只读五区字段，未冒充真实碰撞或自然周期。非零shared初始世界时5000时，真实Facilities按钮/预警事件worldMs=0、后续heating=7000；零原点为0/2000一致。该条件性事件口径已作为DATA交核心，地图不修核心时间。
+- 素材JSON的thermalContract及D-E02/D-D04/D-L01输入引用同步真实scene.events四种事件：attempt、phase、end、实际接受耗散；payload不含kind。snapshot提供五区热量、部分阶段S2 frontY、环角度/速度与按钮状态；散热翼开合、管线连通、脉冲路径/参数/触发映射仍缺，不从踏面完工推断连通、不以cycleId去重全部尝试。core4d-dock-art-events.json/log只记录固定源码字段，无正式素材制作或新观感确认。
+- 推荐的全港/发动机按较高归一q选择整套profile仍未追加为用户批准：S1 q=1为speed=.4/热伤0，全港q=.9单独为.19/50每秒，组合取S1整套；仅交数值与推荐边界，不在地图决定新的仲裁策略。已处理IN050/051/052/053：第一轮炮台真实8秒及75–81弹事实成立，第二reuse原浮点失败、随后新容差工具不是实际通过；DockT6与66秒周期仍待对应实机证据。全部新增过程证据仅在本工作树artifacts/night-1004，未合并main或推送。
+
+## 2026-10-04 map-dock：正式完工事件与原灰盒承托适配（已实现待验收）
+
+- 固定core e8707b1的六段provider、T近邻委托和新机舱主热层已交接；码头四字段清单原blob不变。地图原T等待包装不阻挡核心interactNearest的正式分支，核心晚postupdate同步同一终端。清单8/4/4/4/6/4仅为authoredSeconds，实际规则每段15世界秒，六段共90；未把试配30秒当新平衡。
+- 提取静态repaired已有七个后景模板供动态完成复用；原坐标、颜色、层和正ID完全保持。地图收到dock修复terrain-changed后，再核对真实启用one-way平台及绑定矩形，才加对应无碰撞承托；负ID -38101..-38107、不重复、不提前造碰撞。仅刷新相交back/front及overview既有纹理，关场只退订和删除自己新增的七行，未修改核心、邻区或公共汇总。
+- 自身四态与批准098d975灰盒/美术/正ID逐对象比较PASS，仅排除Claude003授权的两块精确岸基；本地check-default-dock-supports-final.json。支撑mock覆盖缺失/未完工/禁用/错绑定/重复/未知/static去重、精确七模板、back/front和overview身份、旧front-only与关场清理，check-dock-repair-supports-001.log全PASS。d944爆炸巡览/Q整段不变；语法与diff检查PASS，LFS仍1155项，无媒体提交。
+- e870固定源码既有112项及覆盖d944地图的31项纯检查PASS；两方production/provider内存组合修正后16/16 PASS。初次失败保留在repair-provider-core-e8707b-own-d944ad5.json/log：假玩家被真实Dock初始化移回14500后未放到T，且JSON依赖误当JS；只修夹具初始位置/JSON读取，不改生产或删除断言。修正证据另存-corrected.json/log，精确发现动态完工原本缺七支撑，本次接图解决接口缺口。此证据使用假scene/renderer，不算真实E施工、全船路线、热态撤离或性能验收；新版组合实机仍排队。
+- 固定own94af0a0+core e870最终支撑组合24/24 PASS（23功能契约＋源码核对）：完成顺序承托数2→3→4→5→6→7，实际完工前0；重复事件不新增/重绘，T和标签同步、纹理/行身份及清理保持，六块完工碰撞关场不被承托清理删除。证据repair-support-core-e8707b-own-94af0a0-final-04.json/log；02/03的VM数组跨域原型比较及CRLF/LF元数据误报保留，只修夹具引用断言/规范化内容核对，未改生产。仍是假canvas/body后端执行真实core注册流程，不算实机动态或FPS通过。
+- 已按预授权将原通过dock-heat-zones.html的P/S1/S2/S3/S4 boxes交boss-core，并补录design-spec3.5；源SHA256 c5ba73d6277ce2ed1cf67d393105b30cc515432b499bd3459bd1fd32b5172b2a。功能包络不改碰撞/CABIN，S4塔框不授权新船楼实体；图示阶段非连续曲线公式。e870只适配主区几何，五区20/40热规则仍待实现。长板两端座可能被板面遮住，正式可见承梁/嵌接仍需素材，未宣称可见性或观感通过；未合并main/推送。
+
+## 2026-10-04 map-dock：封闭岸基空带实体封堵（已实现待验收）
+
+- 按信箱003与map-art数据对齐，仅新增西/东两块dockExteriorSeal：[-38001:11384,6320,716,656]、[-38002:20800,6320,1080,656]；深灰地基灰盒，无新入口、路线或机制。共享右侧136封墙及6976顶板仍由map-art维护，原共享正ID与船内全部批准几何保持。
+- `check_dock_ship.mjs`补精确负ID与匹配美术、两块完整6320–6976覆盖、共享封墙不重复、6650/6900四探点断言；当前自身12 PASS/0 FAIL，共享7 PASS/5 FAIL，真实H2/H1/I1/I2/主机下廊占位失败仍保留。只在内存组合east2e76f0b与roof853d9cf后24 PASS/0 FAIL，未覆盖或合入他区生产文件。
+- core修复兼容f66fa98独立核查21 PASS：正式六段四字段同原blob，显式旧26转换保持，正式空数组不回退、native缺省接受及副本不共享、完整依赖图可链接。格式兼容不代表新版六段provider、T按E或20/40秒热场接入。
+- 共用窗口09:52–09:57真实复测：C1从船内14500向西A至11936.76，D返12605.26；沿船D到21091.93穿C2，A返20319.26，均脚G6272且无跳跃/Dash/定位替代。Q安全点先成功；岸下[11900,6650/6900]、[21100,6650/6900]四次真实输入均消费且拒绝，位置/lastBlinkTime保持。原首轮安全点也未移动，不计负例通过；仅在opt-in灰盒工具补真实同帧KeyQ的既有FIFO及只读消费记录，不改正式Blink。两张1920×1080/0.48实机截图、DOM操作核对日志`dock-void-live-003.json`与四态基线`check-default-dock-003-q.json`仅留本地artifacts，浏览器错误0。
+- 静态组合与核心合同证据仍为本地`dock-void-fill-result.json/.log`、`repair-compat-core-f66fa98.json/.log`，最新ea211e9/35a3dad的碰撞builder blob与原受测两提交逐字节一致。自身预览尚有五共享占位失败，不宣称下舱已通；500历史侵入审计、E坡顶80重叠、观感与船楼后续确认均保持，不合并main。
+
+
+
+## 2026-10-04 map-dock：正式修复清单与旧数据兼容约定（已实现待验收）
+
+- 按INTEGRATOR-010/012核查core5e05a1e：consumer实际支持default数组/函数，阻塞是native===false过滤与26旧target映射。与core约定正式dock.repair.js保持0a01251同blob604a021b08ae3d164276794547dd77d7e7660868，DOCK_REPAIR_SEGMENTS/default六段四字段、坐标/order/8-4-4-4-6-4秒试配不变。
+- 旧26转换由core独立dock.repair.compat.js维护并读取原REPAIR_TUNING；resolver区分正式数组及显式旧targets，正式空数组不得回退，Dock缺省native或false可用、true排除，temporary按解析结果。核心固定修正提交待回归交接；新provider、T委托和实际完工碰撞仍待接入，不将格式兼容当施工验收。
+- 自身只清理implementation-gaps25较早“运行未落地/普通旧几何”与正式默认落地的现状矛盾，不覆盖其它区域或镜头条目。共享7项真实占位失败断言保持，码头生产几何和正式清单未改。
+
+
+## 2026-10-04 map-dock：封闭船壳与共享地下裁剪专项检查（已实现待验收）
+
+- 按信箱002和INTEGRATOR-006补`tools/check_dock_ship.mjs`：默认主破口船体、连续外壁仅C1/C2开口、完整龙骨、实体主机/480下廊、H1/H2与按钮、六段修复合同为冻结数据检查；不改生产几何，不以静态检查代替真实路线或Blink。
+- 自身冻结结构8 PASS/0 FAIL；共享接入3 PASS/7 FAIL，返回1保留真实障碍：旧6976封板挡H2底部、7040旧填块挡H1/I1/I2及整个主机下廊；两岸下中心(11900,6650)/(21100,6650)完整34×70玩家体仍可落入静态空带。已直接将精确六点外轮廓及探点数据交接map-art/map-east，由其按裁定裁剪。
+- 原先候选底部122空带已排除：y8135三探点均被现有East basement foundation[11384,8070,21064,122]阻挡。500历史审计保留，按001/INTEGRATOR-006不列今晚硬失败；不移动批准结构。共享E坡顶80×72与船头墙重叠仍待方向决定，不新增入口。
+- 两个实际镜头底图及主破口/船尾概念、现有素材离线候选均仅留本地artifacts/night-1004；模块清单更新实机已截取状态。96×23楼板/860×850墙材左右像素接边差异0，主体亮度38.51%/24.67%、踏面顶沿77.90%；候选色板138色与观感尚未通过，未接入或提交图片，未用候选重拼大型船体。
+
+
+
+## 2026-10-03 集束飞弹射击阶段表现（已实现待验收）与方向Dash冷却统一
+
+- 用户批准表现项1–7：4组×4枚连发（组内50ms、组间200ms，末发1100+1200ms）、双发射口轮转、向瞄准线上侧扇形起飞（12°–48°，近距离收窄，贴身回到原±2°）、出膛500→920/s（300ms）、逐枚素材烟迹（暖色助推/灰白制导/锁定后橙红）、锁定瞬间白闪+放大+提示音后保持红色、地形/命中/射程耗尽三种爆点、每组炮口焰与发射器/机体后坐（机体仅视觉位移，碰撞体不动）。
+- 点火收束（2026-10-03 用户已确认，并说明少数飞弹打不到玩家属正常，不要求16枚全中）：起飞后200ms无制导，随后250ms以360°/s“点火收束”转向玩家且期间不锁定，之后恢复原90°/s有限转向与500距离锁定。原因：仅靠90°/s在1250施放距离内无法把扇形收回，实测静止玩家16枚只中2–3枚；加入收束后717与1012距离均16/16命中、480上限不变。
+- 同日用户允许把收束从250ms缩短为120ms以自然漏弹：隔离夹具静止玩家约715距离13/16抵达、约1012距离16/16；150ms仍全中、100ms在715距离仅9/16。
+- 同日用户批准表现项8–11（已实现待验收）：首组发射+2%镜头缩放、150ms按战斗时钟回弹（`FullPortScene.zoomPunch`，视野判定仍用未放大的缩放）；每枚轻“嗖”声随序号升调、每组一次低频发射声、擦身未中的掠过声（均复用现有音频并变调，未试听）；监视窗口在发射起180ms内收缩到目标点并显示LAUNCH后隐藏；飞弹尾焰与爆点带加色光晕（层级在B1黑暗层之上，新素材 `assets/vfx/missile/glow.png` 为脚本生成的分级光圈）、撞地形飞出碎屑并留1.6秒烟。`acceptance_missile_target.cjs` 的隐藏断言同步为“先进入launch、1秒内全部隐藏”，该脚本本轮未运行。
+- 伤害、枚数、锁定距离、射程、地形阻挡和离屏规则未改；参数仍集中在MISSILE_TUNING，属未确认试配值。烟迹/爆点按战斗时钟推进（M暂停冻结），施放被打断时随飞弹一并清除。
+- `node tools/check_full_port_arsenal.mjs` PASS（新增连发时序、扇形、出膛加速、助推/收束不锁定断言）。隔离夹具实机（玩家15800,5408；Boss 15100及14800）浏览器错误0，截图 `docs/boss-missile/salvo-fire-live.png`；未做自然调度、真实按键闪避/格挡及acceptance_boss/acceptance_missile_target回归。
+- 方向Dash冷却统一为800ms（原水平850/上1100/下750），三个方向仍各自独立计时；未实机验证。
+
+
+## 2026-10-03 map-east：取景修正通过、面板小修与15台右塔（已实现待验收）
+
+- 2026-10-03用户随后确认全塔统一约400升差/约15台，允许重排原下五台，每屏上限从5改为6；普通二段是唯一通行门槛，强化跳可越一台为奖励；最高速需实测录像，顶端桥尾也验证。规则同轮改写design-spec3.7、AGENTS与灰盒方案，原五台图仅历史素材保留。
+
+- 用户通过768a607的七区独立范围、默认/边界取景及同帧地形刷新；规则同轮同步AGENTS、design-spec3.9和region-boundaries。完整A双时钟/电量未通过，本体/电梯已通过部分保持。
+- 用户调整优先级：先同步main；半小时内面板隐藏世界标签、设施主体默认取景、缩略条外移加宽、主屏/ROOM约20Hz缓存并复测≥55FPS目标；随后右塔全塔结构（塔身/浮台/EMP天线与脉冲台/右端门框、去旧顶桁架和黄梯），先交全塔灰盒加已有素材实机。Defense只读提出三炮楼差异和实心地基方案，不动手。核心接口联调移到右塔后；不合并main。
+- main516af26已通过36e22c7同步进map-east，仅AGENTS相邻插入产生冲突，双方职责与面板规则均保留；当前左塔六层中庭/上下叠梯已进入预览，不再使用旧楼梯地图。
+- 面板小修：Boss框外默认按设施主体框放大，完整边界保持；面板复制地形过滤中文区名/楼层文字，原世界不隐藏。缩略条移至主屏下方整宽，保持地形原比例并加宽轴导航。主屏/ROOM用原生DynamicTexture固定50ms相位缓存，地形/视图变化同帧强刷，其余帧复用；覆盖期间停止原main/UI重复绘制，但prerender维持follow/worldView。关闭/受击/销毁及导出后恢复原可见性，不改物理、时钟、电量或音乐。
+- 右塔改为P1 y6080，每400至P15 y480，普通二段接塔顶128；每屏最多6，P1避开最右梯，其他平台横移覆盖塔右侧。后层灰盒塔身、塔顶EMP天线/六格脉冲台及G右端门框均无碰撞；旧East楼板/黄梯/通用墙柱移除，保留历史ID分配。Bridge旧桁架y214–424仍属map-bridge，未越区删除。
+- 日常结构检查：check_east_tower 7组、check_tower_adapter 6组、check_east_lift_interface通过。额外check_full_port在旧“灯具>70”计数断言失败：本轮移除旧East墙/灯后69，main原86；未为通过降低或删除全图断言，当前交付是灰盒，不宣称全图美术/里程碑通过。正式灯具配置及该全图断言须随后按新版美术标准核对。
+- 面板最终完整15/15、check_console_panel8组、错误0；14默认/边界PNG、两feed实时/20Hz复用、native图像边界、全画布不透明/PNG六点、resize1280→1920、生产Capture导出恢复、E/Esc/25hit/真实Rush250hit、生产地形同帧及R清理通过。完整59.98→60.01FPS（20.04Hz），独立预热各5秒/采样10秒60.03→59.36FPS（20.02Hz）。真实世界×1，179份受测源码集合cd839525f2f051431cf66bea22702cd81fbcb01f63d6f7b3457ff1d24c88e933，两轮/磁盘一致。证据本地artifacts/acceptance/console-panel/2026-10-03T20-58-01-338Z、2026-10-03T20-59-58-887Z，14图已换为当前main地图。
+- 失败保留：54.25与51.16FPS未达标、首次E后frame998停（无浏览器错误，原因未确认）、Bridge/Cargo销毁恢复观察、真实Capture/resize缓存图片越框。按生产原值修重复世界绘制、固定相位、临时导出所有权与纹理resize后显示缩放；新增native断言不删原断言。假数据/世界×1/B–E不变，不把FPS通过记为完整A核心规则通过。
+- 全塔实操：真实A/D与Space逐台P1–P15→T128→A走到桥尾x29125，D回塔顶留玩家尺度；最高220/s独立17段全部PASS，各跳一次落台、无fall recovery、无Dash/Blink/强化跳，浏览器错误0。低速60/s同17段均完成；其后R观察工具竞态失败，以及修观察时误返回整场景导致驱动序列化上限的重复低速记录均保留，不记为路线失败或删除证据。最高速夹具只固定原模型progress=6/advance以维持峰速且不拾强化，原平台运动/载人、玩家位置/跳跃/物理/HP/世界钟保持；不冒充自然六格EMP流程。
+- 全塔实机来自原生FullPortCapture：bounds[29312,-512,3456,6888]、COMBAT_ZOOM、1659×3306，冻结物理/动画且隐藏UI；原图East-full-tower-live.png、外侧标高图East-full-tower-annotated.png（2119×3306）。每台站立y和升差192/400/352均标出，塔顶实际玩家作为34×70碰撞体尺度参照。证据仅artifacts/map-east/east-tower/2026-10-03T21-07-51-334Z/（最高速PASS/输入/原图/标高/录像），低速实录21-02-41-430Z；最高视频9739754字节、低速10142694字节，无>50MB提交文件。178份src加未变index共179份与最终面板集合cd839525…完全相同，源变更列表为空；8008实际east/east.art/ConsoleView/west四文件HTTP字节与工作树相同。
+- 尚未完成：原强化+二段728.026不能越两段400，需要boss-core按最新奖励目标调数值；旧bridge桁架y214–424归map-bridge/map-art处理。当前灰盒未获用户实机通过，不铺正式塔美术，不接面板核心/B–E，不合并main。
+- Defense仅只读方案：保留炮位/两层联系与操纵接口，A完整永久主路，B通透服务架，C破损错位挑台；本区下方新增实心地基[22016,6376,7360,1816]建议，未修改Defense。详见east-greybox-plan末节，待用户批准。
+
+
+
+## 2026-10-03 map-east：面板A骨架通过与取景修正（已实现待验收）
+
+- 用户通过范围仅为当前占位界面骨架；七区默认取景、边界平移、缩略条与破坏/修复即时刷新需修正，完整阶段A、正式素材及阶段B–E没有随此次确认通过。规则同轮写入AGENTS与design-spec3.9，旧骨架证据见下条。
+- 面板矩形独立于共享REGIONS，分别向map-art、map-dock、map-bridge确认范围和设施锚点；由map-east写入region-boundaries文档及面板专用配置，几何和区域判定保持。核心接口已有，但本轮按用户指定先修取景；假数据标记继续保留，不合并main。
+
+- 新增FullPortConsoleFrames专用七矩形/设施焦点/填充轴，负责人确认值写入region-boundaries：west[96,0,3200,6376]、underWest[96,6272,11288,1648]、cargo[3136,512,9216,5888]、dock[11850,2300,9300,5700]、defense[22016,0,7360,6376]、east[29344,0,3136,6376]、bridge[160,-640,32288,2304]。REGIONS/共享几何不改；打开/切区重置，框内Boss优先，否则设施。两塔填宽、桥填高；码头cover在当前主屏比例下填宽，覆盖船底7900并留100余量，向上平移可见预留5F；B2 Boss仍归EAST面板但框外焦点回退到悬浮平台。
+- 主屏角落新增真实静态地形缩略条、当前视口及框内Boss/玩家标记；只在切区/地形版本变化时重绘小纹理。取消100ms分块轮询，包装既有art.invalidate/arena.sync，全部postupdate后在prerender同帧合并更新可见复制块与缩略图，不改原renderer。实际码头生产修复frame3668重画24块、断桥生产切断frame3739重画8块，各块一次；主屏/缩略图像素哈希改变，脏/绘制帧相同，无变化sync不重绘。地形夹具仅独立验证生产变化（明确初始位置/等待加速），不作为路线通行证明。
+- 最终check_console_panel.mjs 8/8组、check_east_lift_interface.mjs通过；完整实操15/15步、浏览器错误0。真实AD/E/D/S到B2台前，A/D七区端点、滚轮/RMB、切回默认、E/Esc、假provider不写世界、1280→1920、25小伤/Rush真实250碰撞强关、R清理覆盖。十四张1920×1080图均来自真实A/D切换和RMB平移；cargo默认已到下界，改为实际平移到相反上界验证。R后旧11类监听/包装/相机清理；桥模块先销毁并还原原renderer时不复装失效包装。
+- 帧率在1920×1080同位置、默认CARGO（36个复制块）、真实世界×1，各采样10秒：完整录像轮关闭53.46→打开34.57 FPS；独立无录像/无trace轮各预热约5秒，关闭60.04→打开48.04 FPS。Edge154.0.4258.53/headless、Node24.19、14700HX；这仍是面板性能开销与波动，不能宣称稳定60或用此前高值替代。真实×.20/回电/音频域尚未接入，不据此推断正式双时钟性能。
+- 最终证据仅本地artifacts/acceptance/console-panel/2026-10-03T20-13-04-365Z/（十四原图、主屏裁切汇总、录像/trace/result）及2026-10-03T20-16-11-505Z/（无媒体FPS）。176份生产源码SHA256集合b38b8abd1774e83cd103b978d0cacbce56132c33445fe78d0593b5011747473b，两轮及磁盘一致；验收工具03aa87035d8f28b3d697c59ba8e7cfa3668a888d04a8f1f1d31a24a0d81e9806、静态工具356a1a2fc0774969d26b517fb4c1e04fc0ac34e0cf36b90a255387f070d6e7af。视频16528648字节/43ad16727e3bc393fe53cb381d11d86890284b3fdd7d9d04ecc612de1a0b96c0；媒体不提交，不新增LFS或>50MB文件。
+- 本轮20-01（Cargo边界已在原位）、20-02（renderCount误算镜头配置）、20-05（销毁snapshot缺字段）、20-08（桥自有销毁先还原renderer）辅助失败全部保留。只校正观察方式并增强生命周期断言，未删玩法断言、未改冻结生产源码；最终20-13全程通过。取景修正仍待用户判定；下一步接技能核心时间/电量/事件接口，不在UI自行实现规则，B–E未开始；仅提交map-east，不合并/推送main。
+
+
+## 2026-10-03 map-east：总控台面板A界面预览（骨架用户已通过；规则未接入）
+
+- 按2026-10-02用户任务及最新分工，在正式FullPortScene接入3个Console模块：E/Esc开关、任何实际正伤害强关、7区A/D不循环/默认Boss区、区域实时第二镜头/滚轮/RMB、ROOM实时房间、四信息块及六键名称/耗电/禁用状态。最小Scene/Encounter/Facilities/PlayerController接线只处理输入/清理/绘制范围，不改几何、伤害数值、电梯或已通过素材。
+- POWER100和WORLD TIME×.20明确标为PREVIEW DATA，provider()/snapshot()/setState只读适配显示；没有恢复/扣电、缩放世界、改音频或指令发动。preview开关/切区/电量事件附consoleId/source/uiMs/worldMs，六键不发fire。核心时钟接口已收到，控制台开关/电池接口尚未到位，未移入其分支或直接调用临时时钟入口；B–E未开始。
+- `check_console_panel.mjs`8组与`check_east_lift_interface.mjs`通过；`acceptance_console_panel.cjs`15步真实输入验证、浏览器/资源错误0。从已标注east/G起点真实AD/E/D/S下B2、A到台前；覆盖全部七区、鼠标缩放平移、E/Esc、六键不生效、只显示provider假37/.63、真实画布1280→1920、生产25小额伤害关闭及R清理。Boss门口初始位置/开启战斗/延迟随机攻击和一次Rush选招明确标为夹具，不改玩家位置/HP/钟；生产入室追踪、ROOM渲染两角色及真实Rush预警→冲撞→250伤害→hit关闭通过，不冒充自然全程自由战斗。
+- 只读终审发现远区炮台纹理原仅随玩家镜头刷新，本轮沿用原renderer和66世界ms，将绘制范围包含已开面板主屏；实际DEFENSE两炮台各4次刷新/66.6–66.7ms。1920×1080同机位各10秒关闭59.98、打开58.58 FPS，实际世界×1；本轮关闭trace资产/DOM快照降低记录开销，不能把旧35.69/22.24（并发污染）或59.08/51.41（高记录开销）与本轮差异称为生产性能提升。
+- 最终本地证据`artifacts/acceptance/console-panel/2026-10-03T19-36-09-299Z/`，175份生产源码与最终工作树一致，集合SHA256 `d3dc47d7b63c123cf1f19833141a7f6bd73f6bbcfd99259a903bcd38f24423ac`；录像/trace另存哈希。旧21-47完整但并发污染、21-48中断、21-54 Rush选招前距离等待超时及19-34日志取整误筛预警记录保留；最终仅清理新模块末尾空行/换行，并修测试为正式资格同步启动及与生产日志一致的取整观察，保留原伤害/清理断言，不为通过改玩法。过程PNG/录像/trace不提交，提交文件均小文本，不新增LFS媒体或>50MB文件。
+- 占位范围：相邻窄条只有名称、未做实时缩略画面；切区150ms淡入，正式主屏展开与素材待E；远区地形每100真实ms轮换一分块，损毁画面有刷新延迟，后续接脏块通知。8008预览恢复；只提交map-east，不合并或推送main。真实双时钟/回电/断电、音频域仍待核心规则接入，不将界面验收写成完整阶段A规则通过。
+
 
 ## 2026-10-02 boss-core：井道喷流真实快速前沿（已实现待验收）
 
@@ -60,6 +294,23 @@
 - 合并main 737333c后正式acceptance首轮在左塔route28错过坡边起跳、落回G；失败保留于artifacts/acceptance/2026-10-02T18-01-51-643Z/。用main原underEast构建对照，solids/platforms/ramps/crates/lifts全部逐值一致，未改通行代码/验收脚本。原脚本复跑退出0：41项、32段真实按键路线PASS/错误0，170份源码SHA256完全一致；最终证据artifacts/acceptance/2026-10-02T18-05-13-336Z/result.json。
 - 本地实机灰盒与输入证据：`artifacts/map-east/control-room/monitor-composition-greybox/`；不提交图片/输入。原8屏素材保留，旧固定漏电停止。新的纹理光照/随机断线火花/雪花扫描均未制作，灰盒已通过，镜头概念及正式素材/动态另验收。
 
+
+## 2026-10-02
+
+### boss-vfx：井道喷流突然起喷节奏（用户已通过），成组表现（已实现待验收）
+
+- 用户确认上一轮e6296b6的约90ms突然上冲节奏，并明确蒸汽成组出现。仅确认起喷节奏；AGENTS 2.5记录美术范围，design-spec 4.5记录玩家附近成组、不同高度、可见前沿、穿层但不取消实体碰撞及先前用户技能介绍。
+- 本屏成组样板推荐三根750/1125/1500高柱、420横向间距同步喷发；数量/间距/持续时间只是视觉夹具假设，整体素材观感和真实技能判定未通过。逐柱columnId共享castId，整组结束/取消不会误留同组对象；生产前沿仍必须来自boss-core，未改FullPortShaftJet。
+- 同镜头视觉证据artifacts/vfx/shaft-jet-group/；D/M/R、组生命周期与固定原生缩放使用专项及正式场景检查。专项30项PASS（原22保留、新增8组行为）；正式场景12项PASS、浏览器错误0，三柱均播放全部8个循环帧，峰值89对象；实际D移动、活动组M暂停冻结、整组结束清零及R重开清理均验证。组视频约4MB，LFS管理，实机PNG与Rec.709灰度只留本地。
+
+### boss-vfx：分层压力预警素材确认（用户已通过，实机接入待验收）
+
+- 已从技能素材任务的真实用户消息核对2026-10-02对pressure-warning.gif的“此版通过”；独立交付23f774d404f47b2169bb6c1f1c362f4e65c319a0明确已授权交给核心接入。10表33帧13动画原样锁定，只接此预警，不扩大为喷发或玩家状态批准。
+- AGENTS 2.5改写旧“当前未视为美术通过”，保留v2事件接口与未完成范围；生产接入使用技能真实castId/columnId/世界尺寸/倒计时，不新增伤害或楼板碰撞。
+- 新增ShaftJetWarningEffects并在FullPortScene加载和订阅真实整组warning、逐柱erupt及整组end；原生重复/末段裁切，9种缓存色阶逐像素映射保持批准预览和原alpha，未改包内PNG/GIF。前锋在真实倒计时末200ms到达实际柱顶，白闪80ms及最多4画布像素内收均不延迟技能发射；格栅/弱漏气来自实际楼板顶面，只读地形数据。
+- 专项27项PASS；真实FullPortScene 9项PASS、浏览器错误0。真实A/D进入锁定柱间空隙，M冻结全部精灵字段，逐柱erupt同帧清预警，正常结束/取消/R清对象和监听。四柱峰194对象、23碎屑patch（上限512对象/24patch）；9色阶纹理均NEAREST。当前3柱/4柱数量与尺寸来自技能推荐参数，未视为用户确认数值。
+- 正式1920×1080/COMBAT_ZOOM实机录像artifacts/vfx/shaft-jet-pressure-real/pressure-warning-real.webm（1781032字节，LFS）；三柱中段/白闪、四柱白闪及Rec.709灰度、检查日志仅留同目录本地。录像从实际核心施放录制，只有初始单技能/位置及数量夹具与其他Boss攻击暂停，不伪造warning事件/前沿或修改判定。首轮3柱使用自然默认profile；max4与视频3柱只覆盖本实例profile.count，实际学习倒计时保留，视频沿用真实结束后已清理场景。此前重复加载发生浏览器缓冲/预览连接故障，解除临时调试route、恢复HTTP缓存及8004的HTTP/1.1连接复用服务后完整重跑9项；固定帧数按键改为真实位移提前停车，所有空隙/清理断言保留。失败证据/旧PASS视频留history，不屏蔽浏览器错误。
+- 喷发柱、强漏气、格栅掀回、灼烧/减速/禁疗素材仍待批准接入；本轮不加载common.steam喷发样板。真实核心riseSpeed仍3000/s，本次三柱高度3072/1152/2112对应1024/384/704ms到顶，与已确认约90ms起喷节奏不一致，需boss-core统一权威前沿；未改FullPortShaftJet或其数值。接入实机待用户验收，仅提交boss-vfx，不将历史未批准改动合入main。
 
 > 从 AGENTS.md 移出的详细进度、验收证据和一次性确认（2026-09-28 起）。执行者不需要每轮读取；需要查历史证据时再看。
 
@@ -939,6 +1190,25 @@
 - 同机位概念/实机/Rec.709灰度：[对照](../assets/images/regions/bridge/cargo-hover/bridge-cargo-assembly-comparison.png)。新增粒化与断后图为直接核心夹具实机渲染；用户尚未通过正式美术或动态。
 - 实机差距：桥壳与挡板主体中间调约20%低于35–55%结构目标，顶沿约78%；原断口较概念内移，分缝与悬浮摆位有差异；连续切割及码头修复回调仍需核心/接口负责人处理。
 
+### A1悬浮桥头方向（2026-10-02，用户已通过）
+
+- 用户确认“A1悬浮桥头的方向通过”，仅授权第1步正式接入。方向范围为桥侧x3232..3700的悬浮装甲、冷青导轨与独立悬浮器；桥面[3232,128,1952,80]、塔侧接口与原断口保持，实机效果另行验收。
+- 仅将这张已通过概念原样归档为[通过图](map-rework/bridge/A1-hover-head-concept.png)，来源为`../assets/images/regions/bridge/a1-head/bridge-a1-head-concept.png`；过程截图只留本地artifacts/。逐步骤交图确认，map-bridge暂不合入main。
+- 后续构图遵循先完整桥、再按损坏原因确定断口；按Boss约400世界高、二段跳约474世界高与水平Dash320世界单位标注净空和跨越能力。第2–4步未执行、未通过，本条不将整桥构图或新实机美术写成已锁定。
+
+- 第1步已实现待验收：仅bridge.art.js接入225×120前壳、225×48后挡板及已有悬浮三件，固定25/12；桥侧旧黄栏杆/钢桁架在x3232..3700删除，桥面碰撞及塔侧接口不变。正式前后图均为1920×1080、中心[3177,93]、镜头配置缩放、冻结物理/动画且隐藏UI；本地证据artifacts/acceptance/bridge-a1-2026-10-02/，未归档为通过图。
+- 日常验收：G关闭，从局部起点x4900按A约4.5秒到x3152，再D约2.2秒回x4026，全程脚点y128；断桥切割6项、断层裁决16项与跨x3700的A1专项8项通过。前后像素差异仅[986,512,1211,717]，塔侧与x3700以东差异0；本分支左塔仍为旧实机结构，新灰盒联审待map-art同步，不改塔侧归属。第2–4步保持未开始，未合入main。
+
+### BR-G02结构、方向与规模及清单优先顺序（2026-10-03，用户已通过范围确认）
+
+- 用户最新通过BR-G02两端结构、向东扫向和规模；西端外观范围[7700,195,770,500]、东端[12960,330,750,500]及现有碰撞保持，受损段西650/东625世界单位。挂片无碰撞，4490原生缺口与已通过Cargo侧一屏保持；第5节已通过的G02结构任务移入本条。
+- 材质未通过，留到全桥正式模块阶段统一为深蓝金属板弯折、卷边、起皱与剥皮，禁止块状碎裂和龟裂，东端重点返工。本条不扩大为最终材质、全桥构图、多状态通行或修复实机通过。
+- 已通过范围的实机证据原样归档：[西端结构](map-rework/bridge/approved-g02/west-live.png)、[东端结构](map-rework/bridge/approved-g02/east-live.png)、[双端规模](map-rework/bridge/approved-g02/both-live.png)。前两张为1920×1080、正式0.48镜头，双端远景为0.24；仅通过结构/方向/规模，图中材质待改。源图位于本地artifacts/bridge-g02-body/，其余过程图不提交。
+- 本轮已有Cargo前后逐像素差异0、bridge-cut 6/6、fracture 16/16和split绘制拆分检查通过；bridge.js、C3和技能核心未改，脚本不扩展用户通过范围。
+- 最新明确授权立即提交bridge.repair.js清单并通知boss-core，无需等待总构图剩余项通过；执行顺序为清单→总构图剩项/其余四缺口录像→正式模块/材质。正式清单已提交d3c9eab（20可修段＋5原生缺口，原桥面矩形，约20秒/段），并通知现有“技能核心agent”；其回报ec0972c已接入同段多缺口单次20秒施工，107条检查、BR-07实机8项PASS。该核心提交未进入map-bridge，双方均未合入main、未推送。
+
+- 总构图剩项已补各跨下沉原因与通行关系示意，仅C3向东扫掠原因已锁定，其余原因为建议。新图留本地artifacts/bridge-composition/，待用户确认，不归档为通过图。用户选择先查看清单和构图；四小缺口完整实测录像仍待交，G01按钮驱动物理模拟片段不冒充真实键盘验收，其余后台节流片段标为无效。临时录制控件已撤回，桥碰撞及美术均保持。
+
 ## 2026-10-02 — 左塔六层全塔灰盒（已实现待验收）
 - 用户确认楼层影响与A1/A2/A3接驳后改共享层线；G至T六段1024，B1/B2、Cargo和其他区域几何/ID与改造前基线逐项相同。24实体挑台混合192–224单跳与280–320二段跳，6真实可站夹层、交错隔墙、2集中塌板、112宽贯通下落口；固定无G路线到天台，管道/格栅仅外观，不固定技能喷发坐标。
 - 天台梯移至x1080，右门/呼叫x1500，避免挡住A1；货梯仅G/5F、呼叫x960。封闭井player-only实体不进入Boss/技能地形数组，Dash扫描与Blink落点共享禁入。货梯5F从门外经y1280井底绕行接中庭，不依赖G。门体、1120速度、W/S选层、乘梯无敌与退出关门保持。
@@ -963,3 +1233,359 @@
 
 - 灰盒通过后的规定合并回归：map-art已同步main7019bd0，冲突仅喷流规则与验收采样字段；完整保留最新喷流v2以及westGreybox/blink/jumps字段。3f96b4b运行正式验收38项/29真实按键路线PASS、浏览器错误0，证据artifacts/acceptance/2026-10-02T21-48-03-800Z/；井道防入、Cargo/西塔契约、三梯行为及喷流v2的41模型场景均通过。喷流模型检查不作为自然Boss施放或动态美术通过。
 - 技能核心交接：正式天台梯为x580..880，下站832、上站128，货梯x400..880/1152与6272；喷流运行时按实际ys读取最高层，无固定立管。现有acceptance_shaft_jet.cjs仍含旧x2770天台梯实机夹具，需核心维护者同步；T128位于原west区域判定y224之外，是否应属断桥技能区需核心核对，不由美术改共享范围。
+
+### 2026-10-03 — 新版井道蒸汽接入8004（已实现待用户验收）
+
+- 导入fx独立正式包4cb2472的shaft-jet目录，新9表80帧/11动画，原压力10表33帧/13动画全部定义与PNG字节保持；原common蒸汽只留历史。FullPortScene切换ShaftJetSteamPresentation，双连续UV原生像素、实际front与建筑楼板出口/越层一次注册；判定、技能数值、地图/碰撞与规则文件未改。
+- 首轮实机脚本虽9项通过，视觉审阅发现root下多露40世界单位白芯；按批准预览的真实出口平面修正body/head裁切，保留原生上下侧汽。旧证据已留本地before-root-clip，不作为最终接入验收。
+- 最终31项新版播放/实际PNG检查、原预警27项、技能41模型场景通过；最终实际FullPortScene浏览器9项通过、错误0，A/D脱离三柱间隙、M冻结、R/complete/cancel纹理和对象清理、3/4柱真实阶段与UV通过。蒸汽峰值37/50≤68；初始定位/隔离其它AI/显式数量为fixture，其余时钟、冷却、HP、前沿和碰撞原样，不代表自然AI平衡。
+- 最终1920×1080实机录像artifacts/vfx/shaft-jet-steam/shaft-jet-steam-real.webm（6.15秒）与shaft-jet-steam-quarter.webm（24.59秒）约4.05MB/份、同码流PTS四倍，LFS；PNG/灰度/根口、楼板、中段3倍crop与checks.json只留本地。五项源码hash一致；整招实机仍待用户确认，不合main或推送。
+### 2026-10-03 — 井道喷流改为每柱起始楼板一个喷口（已实现待验收）
+
+- 用户要求取消预警沿每个平面生成井盖，喷口由特效在warning事件column.x/bottomY所在起始楼板顶面生成，不对齐地图格栅。已删除预警中段GRATE与喷发floor-grate两条生成路径，跨层雾汽保留；预警/喷发共用锁定原点，不挪到中段平台或旁边箱顶，缺起始地面不生成悬浮井盖。
+- 预警真实期限到达即清理，补漏收erupt/end的残留保护；结束、取消、R、巡览与shutdown清对象/动态纹理。原素材PNG、判定、前沿/持续/衰减、地图与规则文档未改；原穿层金属素材只留历史，实际最多44件。- 本次预警32项、新蒸汽34项、技能41项均通过；正式1920×1080实机8项通过、错误0。三/四柱逐柱预警井盖最多1、喷发根口1、沿途金属0；蒸汽峰值26/34≤44。A/D、M、R、完整结束和取消清理通过，五项源码hash固定。实机仅初始位置/单技能/数量为夹具，未改时钟、HP、冷却、判定与碰撞，不代表自然AI平衡。
+- 本轮原图、灰度、根口/穿层/中段裁切与checks.json只留artifacts/vfx/shaft-jet-single-grate；无新录像，旧证据未覆盖。boss-vfx本地提交，整招实机待用户确认，不合main或推送；保护规则文档保持原样，起点喷口最新规则已同步包README与接入交接。
+
+### 2026-10-03 — 已批准临时喷口三态接入（已实现待验收）
+
+- 核实素材聊天用户本轮确认与接入授权，导入bc25875的3口态/manifest/来源，旧19表保持；保留9df4131每柱单起始楼板规则。warning替换橙红口、active白热口置于原root-vapor循环下，旧三类金属源口不播放，上层只侧汽；组合静态图仅参考。
+- actual fade结束后冷却1500ms再恢复原地板，complete/recover不延长期限，M冻结，cancel/R/巡览/结果/shutdown立即清；无碰撞无伤害。只改播放与素材，技能、地图、规则文件与速度候选不改；整招实机待用户确认，不合main或推送。
+- 最终专项预警33/喷口蒸汽43/技能41、包22表116帧27动画全部通过；正式浏览器12/12、错误0。真实A/D/M(active+cool)/R(active+cool)/cancel(active+cool)/巡览/1500ms到期全清，三四柱每柱单口、旧金属0，蒸汽峰25/34≤44/冷口3/4≤4、UV12/16、8项hash与叠层561条记录核对通过。证据只留artifacts/vfx/shaft-jet-generated-nozzle的22张PNG（含灰度）与checks.json；无新视频，不合main/推送。
+
+### 2026-10-03 — 当前井道喷流静态素材用户已通过
+
+- 用户明确“此版静态素材通过”，对应08ee7be本版展示的静态形状/材质/配色亮度/正式镜头尺寸及临时喷口与根汽拼接；确认已同步包README与接入说明。
+- 仅新增静态确认，不扩大为动态时序、冷却过程或整招实机通过；已有确认保持。未改图片/数据/代码，无需重复脚本或浏览器验收；未合main/推送，动态实机仍已实现待验收。
+- AGENTS确认同步此前因原任务只读边界被自动审批拒绝；随后用户明确回复“允许”仅同步这条静态确认，已写入AGENTS.md第2.5节，未扩大其他文件授权或动态验收范围。
+
+### 2026-10-04 console-ui 固定效果核心实际合入（2026-10-04T11:11:21.130Z，已实现待验收）
+
+- 私有console-ui实际merge固定dfa88c4829abf382e83cd23fad065cee1f78cef6，提交0f0769d0bdc4e45ca20370ef7853e845f64d0406；11处conflict已解决，不是建议补丁。Scene保留现任UI双feed、唯一时钟与唯一E链、具名M/R/Esc清理及先UI后worldPause门控；正式Effects/Repair/Valves按worldframe一次更新。Encounter/Facilities的真实hit/offline、F、T与远程绘制沿固定core，正式类updateBoss/targetHit不被共享代理覆盖。
+- Core接口、cancelPending、最新参数、旧仪表盘退休及修复依赖完整合入；未带入dfa之后的高跳/阀门改动。FullPortRepairTerrain仅去除末尾冗余空行。接口文档保留现任A/缓存客观证据及Claude003推进范围，没有将旧A当新组合PASS。
+- 本树相关pure checks：Rules43、Time35、Player9、Sky13、Power34、Environment29、HeatApplication5、Decoy24、Rush29、RepairSquad41、Dock31、Bridge25、Terrain5均PASS；Scene语法及diff检查PASS，无未解决index。继承LFS媒体salvo2.96MB，LFS扫描1158项。
+- B与六键生产输入及新组合实机尚未完成，正式面板候选仍未加载。拒绝音当前无正式console-key-reject映射，沿真实事件留待音频owner；不借旧laser_charge_clean冒充拒绝音。
+- 回执两处029-fixed-core-merge-complete.md；已处理Claude003、IN035/037/038，不宣称解决了列车5fa+East八块源码，也不宣称列车原39组合PASS。一次跨聊天接口回执被自动审批拒绝（只授权文件信箱），未发送/未绕过，继续既定信箱。main516保持，无main合并或push。
+
+### 2026-10-04 console-ui B与六键生产接线（已实现待验收）
+
+- 三个UI模块接实际main DT worldPoint、20 CSSpx点/拖识别、1–5 begin/fire{}、6先begin再选脚底、真实取消及core拒绝灰显/抖动/日志；未改正式房间/视框/平台几何或栅格缓存。View originalVisible元数据改回实际保存的原值，并另列currentVisible；不改变相机所有权。
+- 源码审阅按固定Phaser3.80.1实际KeyboardPlugin/KeyMap发现数字绑定应为ONE…SIX，已修on/off；多pointer归属和touch CSS identifier匹配已修。修后构造器/真实事件/归属/repeat/真实核心身份/R清理10组纯复验PASS，原23契约组保持；正式可重跑checker由tools负责人纳入，未用这些pure替代实机。同行逐方法确认13个View缓存/路由/resize/flush方法保持，并只读解析固定0f核心闭包183 JS+9 JSON，语法/依赖零错误。
+- 正式拒绝音暂未映射，沿core console-key-reject交音频owner；不生成或借旧laser音。B与所有短按新的实机、15项A回归、原canvas录像仍待共享浏览器测试，不标用户通过、不合并main。
+
+
+### 2026-10-04 map-dock：已通过主破口作为正式默认灰盒（已实现待验收）
+- 在map-dock同步main=516af26，提交9bb0b5f；四份原本未提交的确认文档完整备份于本地artifacts/night-1004/pre-sync-documents，并保留stash。恢复时以main为底仅接回码头确认，未回退跳跃、左塔、磁轨或井道喷流。
+- 新8700船壳／五层舱内／单主破口成为FullPortScene默认damaged；intact/repaired是显式静态对照。逐项与098d975已批准审阅几何比较，solids/platforms/stairs/crates均相同；CABIN、新主机实体、C/D/H入口和T/I1/I2不移动。
+- 独立生产适配保留正常面板；仅Dock巡览入口对齐[14500,6272]，不改REGIONS。现有引擎按钮定位I1/I2并保留顺序、同层、落地、近距和CABIN约束；T明确等待核心，不启用旧450ms修复。引擎节点缺失时入口、18个无碰撞标识、T和导出仍可用；退出时清理／还原包装。旧巡览主机锚点和核心分区热尚未接。
+- 默认实机破口PNG：本地artifacts/dock-scale/MorningstarPort-dock-explosion-damaged-2026-10-04T08-26-09-296Z.png，1920×1080／COMBAT_ZOOM／中心[16020,5196]／框[14020,4071,4000,2250]，来源Phaser renderer.snapshotArea，冻结物理动画并隐藏UI。无生成像素。
+- 新代码下行实录：MorningstarPort-dock-explosion-damaged-2026-10-04T08-27-44-469Z.webm及.json，193.271秒墙钟／236样本，从[16950,4096]到[16804.33,6272]；初始定位1次，跳跃0、Dash0、单次S下穿1次，录制中不改坐标或速度。后台IAB受机器队列拖慢，不以墙钟或录像FPS作性能通过证据。
+- 正常模式另用A/D从G走到1F、2F、甲板破口边。10月3日完整船头上行录像仍保留；10月4日复录MorningstarPort-dock-explosion-damaged-2026-10-04T08-33-06-984Z只到1F，收到浏览器队列广播后停止，明确不算完整保底通过证据，排队后补录。
+- acceptance.cjs全部PASS，证据本地artifacts/acceptance/2026-10-04T08-23-20-979Z/result.json；伤害9、锚链35、Cargo箱山与西塔梯井检查PASS。局部坐标对照／0、1、2节点生产mock通过；其他五脚本保留旧船／旧塔断言漂移，详见本地artifacts/night-1004/checks.json与信箱004，不删除断言或重录共享基线。
+- 已处理信箱001-reply与BROADCAST-001-browser-queue：保留冻结位置，Boss325碰撞满足，约400全身帧局部视觉穿插；500差异继续照实记录，不为它移动几何。共享6976封板覆盖H2下沿64、underEast填充覆盖H1/B2/I1/I2，跨区数据交信箱003。18/19取证仍基于旧main船体，需用本分支新版船体重新取证；船体外壳和地下墙面优先进入一屏美术阶段。
+- 六踏面清单补原生规格和现有裁区，long端座可能遮住需在正式图露出嵌接承托；未制作新素材、未启用船楼保底、未合并main或推送。过程图／录像／信箱均仅本地。
+
+
+
+### 2026-10-04 — map-dock 新船接缝取景与保底路线复录（已实现待验收）
+- 默认正式地图增加船头/码头、船尾/码头、Cargo地下接口及船尾下壳四个原生一屏导出，1920×1080、COMBAT_ZOOM取值；只移动截图相机，玩家位置/碰撞保持。旧爆炸导出保留，全部按钮随场景关闭回收。
+- 串行浏览器锁下复录船头保底上行：14500/6272 → 13914.9/4096，89.990秒、2059坐标样本；仅A/D、0跳跃、0Dash、0S下穿、1次录像前初始起点设置。中途先走过1F转接点后掉回G，再通过完整梯井恢复并抵达甲板，保留实际过程。
+- 本地录像/输入 `artifacts/dock-scale/MorningstarPort-dock-explosion-damaged-2026-10-04T08-47-22-216Z.webm` / 同名.json；甲板终点 `...08-48-57-020Z.png`。排队取消的08-33-06录像不记通过。
+- 新船尾已替换旧矩形遮坡；新船下舱仍被共享6976封板及underEast的7040填块占据，当前未越区修改。新取景证据分别为 `...damaged-stern-lower-hull-2026-10-04T08-46-23-276Z.png`、`...damaged-stern-2026-10-04T08-46-35-518Z.png`、`...damaged-cargo-interface-2026-10-04T08-46-44-214Z.png`、`...damaged-bow-2026-10-04T08-47-06-595Z.png`，均在artifacts/dock-scale/。
+- 按001信箱回复继续冻结几何，未以500净高审计移动踏面；Boss 325碰撞可容纳，400完整帧在最低处约69视觉穿插仍是已知。夜间概念只作本地审阅，未宣称用户观感通过或接入正式素材。
+
+
+### 2026-10-04 — map-east 夜间交付与责任交接（已实现待验收）
+
+- 按sprint-plan-1010第2节及agent-orders-1004执行，main516af26已同步；面板交接console-ui，已直接发送“UI agent”，3307365最新四Console模块及两专项工具由其接手；map-east不再改面板。设计冻结、Claude客观/用户观感与合并、两轮上限和夜间信箱写入AGENTS。
+- 右塔当前生产灰盒用真实A/D＋Space在60与220各走P1–P15→T→桥尾再返塔顶，共34段通过、无Dash/Blink/强化跳。最高速仅隔离固定充能模型进度以覆盖短峰值，未改物理/人物或时钟，不是自然EMP验收。全塔真实捕获+图外逐台高度/400间距标注：`C:/Users/yifei/Documents/Codex/Morningstar_Port-worktrees/map-east/artifacts/map-east/east-tower/2026-10-04T08-13-52-718Z/`；连续录像约22MB、179源码/入口始末一致、浏览器错误0。图中旧屋顶桁架归map-bridge；强化跳728.026不足跨两段800仍归核心调整，不改变已确认间距。
+- 总控室保持已通过本体与B2房间侧接口，实际E/D/S下B2、A台前、E/D/W回G及M/Esc/R共8项通过；35秒/763样本证四雪花8帧异步/恢复、两工作屏扫描与投光、三断线4–15世界秒爆电、下落粒子至多一次反弹。完整录像约10.7MB、固定实机/灰度/样本：`C:/Users/yifei/Documents/Codex/Morningstar_Port-worktrees/map-east/artifacts/map-east/control-room/oct4-current-runtime/2026-10-04T08-19-04-818Z/`。录像采样有开销不代表正常帧率，核心双时钟未接。源码/37PNG始末一致，错误0；动态观感仍待用户。
+- Defense已经Claude001批准并完成差异灰盒，6组专项静态通过；不再是“尚未施工”。保留炮台/屋面/四桥/共享G及既有实心地下碰撞，A永久主路、B短服务接驳、C残板/破损斜撑，地下只补外观。首次实际A/D/Space第21步“MAIN A ramp 2 high entrance”FAIL：此前20步上行/炮位/桥往返通过，坡3右端23991/4091.62向左接坡2高口23844/4096时回落旧坡，x23839、feet3958.356、rampContact420、HP2000，未Dash/Blink/强化。错误0、源/素材变化0；该次维修/残板组未执行。原失败/result/8640462字节录像保留于`artifacts/map-east/defense-greybox/2026-10-04T10-11-18-269Z/`；另路走落即使PASS也只证明现成退路，不覆盖逆向FAIL或启用保底。炮管/邻屋顶及B桥净空1246.95仍交核心/跨区方。
+
+- 2026-10-04独立维修通道验收17步PASS：真实A/D从G经A坡上行、走落到4864维修层，两处原124宽缺口均单跳双向往返，覆盖A/B/C维修层；R开始新实例，浏览器错误0、源/素材变化0。落桥只等自然重力：x24500松D时feet4787.167未落地，约6帧后x24504/feet4864接触成立，没有人物或物理赋值。证据`artifacts/map-east/defense-maintenance-settled/2026-10-04T10-33-41-274Z/`，录像6159724字节。此独立PASS不覆盖原A逆向失败或改写旧维修工具结果。
+- 同日残板原工具21步PASS、第22步“west ledge returns to preserved maintenance floor”FAIL：已真实到三炮位、C东缘走落4544残板、普通二段跨380到4224残板；返回4864时目标x27680/容差±24，frame2906到27683.333后松D，2908为27689.667/held空；因与目标相差9.667>8又按D，2914落地x27721.333，超出原容差。输入记录及原FAIL保留于`artifacts/map-east/defense-greybox/2026-10-04T10-34-33-192Z/`，错误0、源/素材变化0。下方5200残板返主路未完成。新的独立工具只锁定首次到达或跨过目标后的真实松键、不重新按方向，保留原采样和x±24/y±12；尚未实跑，不宣称残板全通行。
+- 同日现成C东缘走落回G的独立工具尚未到C：前4步PASS，第5步A坡2低口FAIL，原目标22368松键后实际x22350.667/body.right22367.667/feet4866.5未接地，证据`artifacts/map-east/defense-existing-fall-return/2026-10-04T10-33-19-099Z/`。新独立工具将真实键控站位改为22388，保留原坡及x±20/y±12；结果未完成，不能视为原A逆向已修或启用保底。
+- 首次G21样板实机8步全部PASS：21原生图像/12墙片/7key实际25/12、crop、0Body/UI过滤；真实E/D/S/A下B2至台前和E/D/W返G；door纹理投光/M/Esc/Capture冻结、R新body与旧21对象/监听/7Texture重载，B2监控正常。1461投光观察、浏览器错误0、源/PNG变化0；同机位1920×1080/COMBAT_ZOOM/center31040,6237。证据`artifacts/map-east/east-ground-seam-live/2026-10-04T10-01-11-252Z/`，源集合24da7cd912cdb84dbfc9cb6043909165e01ece02c5746cec26b9da848ac9b48a。
+- 首次G21墙亮度未达标：原生PNG墙ROI[300,120,420,140]直接sRGB Rec.709中位41.2522/255=16.1773%，低于20–35%背景目标；ROI不是完整层掩膜。原前后图、灰度、亮度失败保留，接缝观感由用户判定；只返工本屏主墙曝光，不扩为全塔美术。G33后续事实另列，不覆盖首版失败。
+- G33第一轮实际33图像/12曝光副本/7key、Image ADD真实常量1及25/12无Body已核；仅前两步PASS，第三步G开门第二张capture冻结观察FAIL，`artifacts/map-east/east-ground-seam-live-exposure/2026-10-04T10-33-06-205Z/`原目录保留、错误0、源变化0。首张原生同机位PNG的墙ROI709中位53.478/255=20.971765%，单样本处于20–35%，不等于完整层掩膜/八步/用户观感通过。源集合39b6aef44b10779172af43e49ca34fe25233037843d71a55a651063fba2809e0。
+- 冻结只读诊断：beforeMaterial在await动态import前，生产Capture开启exporting在其后，存在正常postupdate竞争窗口；首张实际updates11/world183.05恒定，第二张断言前未保存原始attempt，不能直接排除生产异常。独立本地候选以Capture真实exporting起点采freezeStart、所有assert前保存纯诊断/原生PNG，保留原八步与冻结/同机位/ADD/M/R断言；候选尚未实测，不改原失败为PASS、不通过削断言规避。
+- G21接入后正常总控室独立FPS复测60.018974（约60.019）：真实E/D/S/A至台前，5秒暖机，10013.5真实ms/601postrender，world10015.4ms/real1.000189744；无录像/trace/测量期大型采样、未打开面板。证据`artifacts/map-east/control-room/oct4-post-G-normal-fps/2026-10-04T10-12-30-777Z/`；是实际世界×1的房间性能，不是面板或全局×.20通过。G33独立复测另得60.017176FPS：601postrender/10013.8真实ms，world10015.44ms、world/real1.000163774，同样5秒暖机/无录像trace/面板关闭；`artifacts/map-east/control-room/oct4-post-G-exposure-normal-fps/2026-10-04T10-35-29-964Z/`错误0、源/PNG不变。不是面板/×.20，也不能覆盖G33八步原FAIL。
+- 原封不动`tools/acceptance.cjs`串行38步骤含29路线PASS，浏览器错误0：`artifacts/acceptance/2026-10-04T10-13-04-745Z/`；旧8:22/8:24 setup超时与8:27诊断PASS保留。A/B、吊箱沿用原显式夹具；这份回归不能覆盖新的Defense逆向FAIL、全图8状态或完整自由战斗。trace.zip 323437676字节已告知，仅本地、不提交。G33接入后另轮同一原工具38步骤/29路线PASS、错误0：`artifacts/acceptance/2026-10-04T10-36-03-950Z/`；范围与原夹具不变，不覆盖新Defense逆向FAIL或G33冻结观察FAIL。该轮trace.zip 323544869字节已告知，仅本地、不提交。
+- 独立后续三项（2026-10-04，未完成）：G完整八步改以真实冻结开启时刻取基准；Defense现成走落工具改A2入口键控站位22388；残板工具在首次到达或跨过目标后锁定松键，不再重新按方向。三个工具只完成语法检查/只读审查，等待共享锁；未改生产，未降低原冻结/画布/crop/ADD/M/R或站位断言。原A逆向FAIL仍未解决，未启用保底。
+- DATA003（2026-10-04，仅核心高度建议）：31f5a55建议倍率2.40，首强化607.777＋普通第二222.25约830；本分支未集成，用户手感未判。保留已确认15台/约400间距及普通二段标准，不把数据回包或后续单切片测试计为本区强化奖励/自然EMP通过。
+- 今晚范围：右塔34段通行及总控室8步动态是客观证据，最高速明确模型夹具、房间录像763采样不是正常FPS；自然EMP/强化奖励、室内狂暴退路/完整战斗、新船Q/Dash实机隔离仍未完成。塔灰盒/监控墙完整动态/G接缝/Defense外观与手感由用户决定，既有2026-10-02本体基本通过与B2接口已通过保持，不扩大通过范围。Console已移交console-ui，双时钟/电量/规则归boss-core，共享接线冲突由现任owner/integrator处理，map-east不再改面板；旧330证据不转授新整合树。不合并main、不推送。
+
+- 过程输入/图/录像和两处发件箱仅留artifacts及授权root tmp/handoff，不提交。未合并main、未推送；主观未决列USER文件并继续读信。
+
+- 本轮固定源码提交：G33贴图曝光 e9a38e29c73b33ad2867979c3b575197454c229e；Defense差异灰盒与六组专项 42c4d871591d053d6f4173c96a711613c4fecdce。提交不改变受测生产字节；原A逆向仍未完成，不把固定提交视为用户通过。两份过程数据、所有图/录像及共享冲突快照均不提交。
+- Defense绘制器清理检查范围：单wrapper静态恢复通过；完整defense→underEast包装链未覆盖。两者shutdown顺序令旧art保留Defense wrapper，但R实际重新创建art且无旧独立sprites/postupdate监听，现有17步R无错误；不能因此宣称完整组合生命周期已验证，亦不把此未覆盖项写成已证实可见回归。
+
+- 2026-10-04独立复验结果（原失败保留）：G33真实freezeStart工具8/8通过，33原生Image/12同PNG ADD1副本/无Body与UI过滤、E/D/S/A下B2及E/D/W返G、M/Esc、R旧对象/监听销毁和7个东Texture重载。1476真实灯光样本；两次Capture各6帧约349.3/294.5真实ms，世界钟/材质update/投光和ADD均零增量，snapshot时physics/time/anims暂停、UI隐藏；M20帧同样冻结，Esc恢复。232份源/素材SHA不变、错误0；原第三步FAIL仍保留，不能把本次观察数据回填旧未保存数值。证据`artifacts/map-east/east-ground-seam-live-exposure-freeze-baseline/2026-10-04T11-21-59-955Z/`，结果SHA f20f74c8afa61acd0fdef3e98f5819bada2546da7415fe4fce42c0e36eb26e88。墙ROI20.971765%仍只是一处样本，用户观感未判。
+- 2026-10-04独立现成退路18步PASS：仅A2真实键控脚点22368→22388，原坡与x±20/y±12不变，从G真实A/D和普通Space到三炮位；C东缘只D走离屋面后松键、自然落回既有G，最终x29190.667/feet6272/接地，返回不Space/W/S/Dash/Blink/强化、不改角色或时钟。源码/素材2121份始末不变、错误/资源失败0，录像6796472字节；证据`artifacts/map-east/defense-existing-fall-return-a2-entry/2026-10-04T11-22-30-306Z/`。只证明现成返回地面，不覆盖原A逆向FAIL。
+- 2026-10-04独立残板工具23步PASS、第24步FAIL：永久松键修正后实际回4864于x27683.333，原±24/y±12保持；但工具把x27176.667称为维修层西落口，那里实际仍在原Cross battery bridge ID480[26500,4864,750,44]上，桥与C floor ID471[27216,4864,1640,45]重叠34。第24步540条样本均x27176.667/feet4864/vx=vy=0/grounded=true/jumps0/held空，本步INPUT[]，等18.031秒超时，没有实际Space或起跳。因此原错误文字“air jump did not reach”不能作为实跳失败/几何不可达证据；下5200板和其后返4864未覆盖。完整FAIL/输入/7714769字节录像保留于`artifacts/map-east/defense-remnants-responsive/2026-10-04T11-23-26-411Z/`；只校正本地验证路线到既有真实124缺口，不改已批几何/原容差，不掩盖原A逆向或提前启用保底。
+
+- 2026-10-04 11:44独立现有缺口残板路线29步PASS：前三炮位和上方4544/4224残板后，真实A到既有4864桥西缘，走入124缺口[26376,26500]。实际x26435.667/body[26418.667,26452.667]/feet4906.75、未接地/jumps0，再D及恰好两次普通Space：触发feet5249/jumps0→1与feet5252.198/jumps1→2，实际脚底最高5011.667/5041.042。首次真实下板接地x27544/feet5200（松键稳定x27550.333），原x27480–28070/y±12保持；普通二段返x27810/feet4864，再两124缺口单跳回A floor x23959.333/feet4864，R建立新G状态。全程4109条逐帧观察、192条新下板动作观察，无Dash/Blink/强化或相冲方向，三块残板均有实际来回路线；2121源/素材SHA始末不变、错误/资源失败0。普通跳上升附加重力1125来自原PlayerMovement，不是外部改写；日志只读，未改角色/碰撞/HP/clock/设施。视频9228388字节，四张原生截图，证据`artifacts/map-east/defense-remnants-gap-route-candidate/2026-10-04T11-44-55-868Z/`，结果SHA51ae829fc5f3ecd5f87ddafcce40f2f2e990eba64c888f9281336f24d202d731。此独立路线只补原工具站在桥上未发Space的覆盖缺口，原A逆向/10:34松键/11:23未起跳FAIL全部保留，不代表原逆向修复、全区八态/完整战斗或用户手感通过。
+
+
+## 2026-10-03 — 左塔两屏材质方向通过，站门与结构修正待验收
+
+用户确认左塔下层中庭与上层双梯镜头材质概念通过；仅锁定材质方向，不以概念图代替正式拼装。授权补货梯G/5F与塔冠梯局部5F/T固定站门，检查井道封闭及离站闭门，清理十字杆、孤立短台与细竖线。已锁定灰盒碰撞若需删除先汇报；本轮禁止合并main。证据概念在本地artifacts/acceptance/west-concept-20261002/，不提交图片。
+
+
+
+### 2026-10-03 — 用户批准左塔六根十字杆的灰盒删除
+
+原因：夹层竖杆穿过短横板形成意义不明十字构件，既像承重又是隔墙。用户批准实体与外观一起移除：1F [1040,5428,48,510]；2F [2510,4404,48,510]；3F [1040,3380,48,510]；4F [2510,2356,48,510]；5F [1040,1332,48,510]；T [2510,308,48,510]。其余平台与路线检查点保持，消耗原ID以避免后续对象重新编号。W21 [1432,952,144,48] 保留站立面与碰撞，补接墙托架。用户要求无电梯G→T复走及各层横向攻击实体遮挡复查；缺失不自行加新构件。本轮不合并main。
+
+
+
+### 2026-10-03 — 左塔站门与结构收口（已实现待验收，未合并main）
+
+- 货梯G6272/5F1152与登顶梯局部5F832/T128四处固定门框、双门板全部补齐，沿用已通过的原生门材和25/12。门仅随当前真实轿厢在本层到站时开；离站与运行保持闭合，井道禁入仍由既有实体与玩家专用门口保护负责。未改1120速度、W/S选择、G供电、离舱关门及喷流规则。
+- 按当天用户授权删六根实体十字杆，余下碰撞、平台、塌板、设施、接口和路线检查点与516af26逐项相同；保留W21 [1432,952,144,48]。横板用批准概念裁出的蓝钢前沿与斜托架接后墙，旧短直杆外观不再显示；楼板底管线保持纯外观（本轮末按用户更正删除全部固定格栅），贯穿细肋和井道导轨压暗并放后层。六张在用小位图固定25/12，备用格栅源图不加载或放置，未重新生成场景，未动Cargo/其他agent区域。
+- 真实浏览器A/D+空格从正常G出生点连续走到T并返回，途中未定位、未用电梯/Dash/Blink：中庭40.31秒上行、11.68秒返回；中庭加塌板44.44秒上行、12.38秒返回。路线数据与已通过灰盒完全相同。证据：artifacts/acceptance/west-greybox/2026-10-03T19-59-53-509Z/result.json；气流仍未接入，不计第三路通过。
+- 六层横向遮挡逐层复查：G/1F/2F/3F/4F已有货梯背墙 [360,832,40,5464] 与封闭侧墙 [880,1152,40,4890.8333333333]；5F已有登顶梯背墙 [540,0,40,856] 与封闭侧墙 [880,128,40,560.25]。这些是进入arena.solidRects的真实布局实体，区别于只阻止玩家入井的WestLiftShaftGuard附加保护；缺失层为空。遮挡集中在左侧井道，中庭内六杆移除后不新增掩体，不能据此宣称任意站位都安全或阻挡穿墙技能。
+- check_west_structure_cleanup、check_west_lift_landing_doors（786运行帧）、check_west_lift_shafts与check_full_port_lifts通过。实际E按铃拍到四处到站开门，其余空层仍关门；前后捕获浏览器错误均0。开门拍照使用明确局部摆位，只算门的表现检查，不算通行证明。G-T通行证据与此分开保留。
+- 用户要求的同机位前后圈注、Rec.709灰度、四处门的开/关特写以及全塔路线标注放本地ignored artifacts/acceptance/west-cleanup-20261003/。原截图由FullPortCapture/Phaser真实渲染导出；圈与路线箭头是审阅标注，不是游戏美术。待用户验收，未提交过程图片，未合并main或推送。
+
+
+
+
+### 2026-10-03 — 左塔结构收口用户已通过
+
+用户确认门、删除六根竖杆、W21踏步托架和固定格栅删除通过，授权此范围合并main。西地下未通过，不纳入此提交。
+
+
+## 2026-10-03 完好舱内底稿用户已通过
+
+- 用户明确回复“完好底稿通过”，范围为最新dock-interior-compartments及上一轮总览：固定船体／五层层高、船头与货舱两处主要上下通路、横向舱壁门洞、货舱修正坡头、下舱返梯、上层检修斜梯、实体主机轮廓及真实检修通路。设计规则同步design-spec3.5，旧待确认条目改写；AGENTS将已通过的分舱设计移出当前任务，保留灰盒落地与三态设计待办。
+- 锁定船头五梯12680/7808→13832/7040、14192/7040→13040/6272、12680/6272→13736/5568、14096/5568→13040/4864、12680/4864→13832/4096，坡度2/3、704井与360转接。货舱X14600..17320/Y4096..6272，货舱两梯15824/6272→16880/5568、17240/5568→16184/4864；2F实板14680..16184、净口16184..16880（696）、右廊16880..17240（360），1F挑空15040..16880（1840）及两侧360廊保持，后环廊无碰撞。横壁厚80，X14600贯五层、X17240/X19320分上三层、X16160分下两层，各门净高480；肋柱等距、不站、不攀壁。
+- 下舱返梯16390/7808→17542/7040、B1口16838..17542及17542..17902水平360接既有H2／机顶坡17902/7040→18400/6708；甲板检修梯18592/4864→17440/4096，口17440..18144（704）。甲板检修梯脚单次S选择2F水平分支再A过D2已作为图示操作锁定；上下坡A/D、真实通行仍待落地验收。主装甲门板X15380..16660/y4096只在完好基线闭合可站，未来爆炸口与双门外观另设计。
+- 主机外包X18400..20100/Y6708..7808，上620实体[18400,6708,1700,620]，下480真实通路；左右各620、顶净高388，后侧承托不碰撞、不增加前腿或整外包AABB。H2[17700,6620,80,420]、H1[17700,7388,80,420]、CABIN X17780..20720/Y6336..7808、I1(18000,7808)、I2(20600,7808)、T(16900,6272)及E区[16780,6152,240,120]保持；I2旁217宽Boss右壁余11.5仍需实测。
+- 本轮仅同步用户确认与记录，源图几何保持，未改dock.js/dock.art.js、共享接口或技能核心；原736/320预览及五取景证据仍只为设计预览，artifacts/dock-scale/dock-interior-layout-*.png仅本地、不提交。没有新增实机路线、合并或推送验收；新灰盒运行尚未落地，热机制亦待核心接入。
+- 下一步：基于已锁定底稿设计一次爆炸、一个约占左舱三分之一且对齐主装甲门的主破口；按连接柱壁的垂落板／下沉板／下层残骸与断中段梯设计破损及修复，交同机位三态对照。实际施工段与上甲板修复包络待该阶段确认，不提前实施破损或扩大共享接口。
+
+- 同轮同步用户替换的最新版AGENTS.md，按客户端日期2026-10-03记录本次完好底稿确认；左船舱仍由map-dock维护，左塔1024新层线不改码头已锁定704–768层高，跨区接口继续归map-art。码头旧碎片复验任务由新底稿落地及三态设计任务取代。
+
+
+## 2026-10-03 单一货舱爆炸三态与路线示意（待用户确认）
+
+- 用户再次确认完好底稿，指定一个贯穿3F/2F/1F至G、至少1500宽的货舱主破口，保留固定结构／口／互动／热区；只交示意，不铺素材，过程留本地artifacts且不合并main。约束已写入design-spec3.5；下列坐标是待确认候选，不是施工锁定。
+- 爆心16020/4780，主冲击向上偏右；甲板口15160..16880宽1720，既有2F左尾板15160..16184折落至16184/5180（下沉316）并通过左板根连D1。货舱原1F已挑空，沿用底稿，爆炸只将左环廊口15040退至14960（80边缘剥落）；保留D2右360廊和梯端承托，未倒补完好底稿楼板。
+- 下梯两端15824/6272→16240/5994.7、16640/5728→16880/5568；上梯尾16880/5328→17240/5568保持原位，头部随相连板折落16184/5180→16480/5104。每段均实接G／右廊／左板根，断掉中段，虚线标原梯去向；梯头变形316需用户确认，不能称其完全保留原高度。
+- 下层残骸集中14680..15740，接左壁和G实地，不均匀撒碎片；最高6020，主体在破口西侧；15740..17240留1500净战场，T激活区16780..17020、6152..6272保持清空。图保留玩家34×70与Boss217×325比例，所有柱壁不可攀、船内无可动箱。
+- 蓝下行X16560为玩家路线，共同净道16480..16640仅160宽，34宽玩家可直落，217宽Boss不可整身无接触直落；橙实线上行沿残骸堆顶折走、经D1和原完整船头梯至甲板，箭头沿真实原坡线。橙虚线为两处400横距、267/224升差的二段跳＋方向Dash候选，随后沿垂落板经D1回船头；实机尚未落地，不以静态几何推算宣称已通过，热态／禁跳状况仍靠船头绕路。
+- 修复一句话定义：加固残板、扩大已有落脚边缘，保留主破口和路线关系。候选将甲板两岸各扩80（口仍1560），左1F仅恢复被撕掉的原80边缘、板尾加160平踏面、下梯残端加100平台；不填整洞、不补整条斜梯。施工次序、A/B模块和碰撞细节须用户确认后再做。
+- 上方桥只读核对worktree与主目录：中央主梁12960..17140@y480、原缺口17140..17500、东段17500..21140@y288，T=128仅桥层基准。15160..16880破口全部投影在中央主梁；现成14590..15870@y1136、16400..18300@y1040步道及12680..21180@y3200龙门吊遮挡。甲板至主梁3616高于镜头2250视野，不承诺同镜头或舱内直接看见；共享步道和桥均未改。
+- 四张主图统一生成数据：完好／破损／修复可共同切货舱或全船取景，另有完整船头绕路图及压缩纵向桥投影。源与预览在artifacts/dock-scale/dock-explosion-*.html，设计截图同目录；全部仅本地，不提交。正式dock.js/dock.art.js与素材未改，main未合并、未推送；本轮不跑正式通行验收。
+
+- 本轮示意验收：浏览器切换货舱／全船后，三态同步同坐标取景；736与320宽检查无横向溢出、运行错误／警告／alert均0。三态截图最终统一704×517，保留figcaption，过程图与三态拼版仅本地artifacts。脚本语法与git diff --check通过，未以示意检查替代A/D／空格／Dash真实通行。
+
+- 同轮用户补充核心清单接口：三态示意通过后，先交src/Systems/full-port/regions/dock.repair.js，每段仅用id/rect/order/seconds/native五字段，说明写region-boundaries「修复段」，清单提交后通知boss-core，随后铺素材。本轮未创建未批准的施工清单，未发送核心消息；工作顺序已写AGENTS和design-spec。
+- 截图复核并修正浏览器裁切坐标：最终从已查看的视口截图裁出四张主图与桥投影，三态统一704×517且逐张非空；拼版保持原像素，未拿生成图当实机。
+
+
+
+## 2026-10-03 主破口修订与修前／修后捷径实走（已实现待验收）
+
+- 用户通过三态方向，要求保持1720甲板口、把破口内上行捷径修为走与单跳、扣除残梯／瓦砾后G净宽至少1500；本轮交修订示意及实走，等待用户确认。只启用正式FullPortScene的显式dockReview=explosion静态灰盒模式；普通入口几何、ID、art/metadata、CABIN与船壳和HEAD精确回归一致。未铺素材、未创建最终repair清单、未提交／合并／推送。
+- 爆心16020/4780，只保留距爆心近损毁更重，去掉方向箭头。甲板口15160..16880保持1720。瓦砾和塌下低梯集中西侧14680..15740，低梯15160/6120→15740/5880落在残骸上；原高梯16380/5901.33→16880/5568下沿5941.33，位于G层Boss头顶5947以上。G实际连续净空15740..17240、5947..6272，1500×325；T激活区不占用实体净空。
+- 静态修复比较添加六块48厚踏面，底向上顺序为[15740,5880,640,48]、[16680,5208,200,48]、[16480,5104,200,48]、[16024,5120,160,48]、[15320,4740,320,48]、[15640,4620,160,48]。灰盒托架为不可站立轮廓，未将六候选冒充已批准repair合同；施工秒数待清单提交阶段给出。船头完整梯保持独立保底，不填甲板口、不新增固定斜梯。
+- 实走使用浏览器人工点击按键等价控件：A/D保持方向、空格每点击一次只投递一次常规跳跃输入，方向按钮双击产生两次常规点按，由已有玩家控制器判定Dash；未改玩家位置／速度／跳跃或Dash能力。每次载入仅在录像开始前定位一次G起点14500/6272，录像中零定位，画布1920×1080、镜头读取COMBAT_ZOOM（0.48）。Boss巡览待机、发动机关闭；修复是静态几何结果对照，未验证E激活施工。
+- 修前连续成功原片MorningstarPort-dock-explosion-damaged-2026-10-03T20-36-11-592Z.webm及同名JSON：沿残骸／残梯→1F环廊→上残梯／垂落板→翻折装甲门板→甲板，六次跳跃构成三组二段跳，前两组真实向右／向左Dash，第三组原地二段跳，无失败回退；到15019.33/4096落地。先前两次方向点按间隔超过280ms而未触发Dash的记录和入口落点失误原片保留在本地，不冒充成功Dash验收。
+- 修后原片MorningstarPort-dock-explosion-repaired-2026-10-03T20-33-02-530Z.webm及同名JSON：先走过下断梯补板，再五次单跳，各次起跳ground=true且其间重新落地，方向点按与实际Dash均零；起跳X16976.33/16742/16241.67/15272.67/15450，到15013/4096落地。JSON无jumpCount字段，不把采样说成直接计数断言；位置和输入在更新路线图标明。
+- 过程示意、录像／JSON和真实1920×1080截图在artifacts/dock-scale，仅本地不提交。几何检查验证三态1720口、1500×325净空、固定门／机舱、船内无箱、六修复矩形；普通入口回归、语法及格式检查通过。此处不代表五层完整通行、热机制、共享地下封板、Boss战斗或里程碑验收通过，未跑全图acceptance代替实际操作。
+- 船楼比例／风格与新船体不搭的反馈已记录design-spec3.5和AGENTS2.9；破损修订通过后按8700船长及未来科技语言重做船楼，列入后续模块素材清单。修订通过后的下一步仍是五字段dock.repair.js、边界约定修复段说明、提交并通知boss-core；不合并main。
+
+- 最终展示核查：浏览器切全船／货舱取景，实际290及706宽检查，无横向溢出、控制台错误／警告／alert为0。长图导出曾出现离屏空白，已明确标为incomplete；改用逐图可见视口截图，最后完好／破损／修复三张均706×518、同一坐标范围，拼版dock-explosion-revised-three-states.png逐张目视非空。路线图标签来自全部六／五次跳跃及两次成功Dash事件；蓝色下行路线为S下穿示意，船头保底梯本轮未实测，不将它们混入真实上行轨迹。
+
+
+
+### 2026-10-03 — 码头破损／修复方案通过，清单交接前实走
+
+用户通过破损和修复方案，授权先提交修复段清单并通知boss-core，随后交素材清单；不再交示意图，不合并main。已同步design-spec 3.5、AGENTS工作／承托规则及region-boundaries修复段约定。
+
+- 清单6段：长踏面[15740,5880,640,48]；R1[16680,5208,200,48]；R3[16024,5120,160,48]；R2[16480,5104,200,48]；R4[15320,4740,320,48]；R5[15640,4620,160,48]。严格按标高自下向上排序，编号不作为order；工时暂配8/4/4/4/6/4共30世界秒，待核心联调。施工中无碰撞、完工才注册。正式E触发／动态逐段施工仍由核心接入，静态repaired不是机制已实现。
+- 六板可见承托来源均列入素材计划：长板接回两端原断梯；R1由残上梯斜托，R2接上梯原位高残端并向R1承托；R3托于垂落板尾；R4托于垂落板；R5接掀翻装甲门脚并落托至R4。审阅灰盒新增连接件只在后层无碰撞，不增加地面柱或可攀墙；踏面位置／碰撞、CABIN及所有入口和互动点未移动。
+- 新增实际路线录像（均1920×1080／COMBAT_ZOOM=0.48，只本地artifacts/dock-scale）：`MorningstarPort-dock-explosion-damaged-2026-10-03T20-59-23-702Z.webm/.json`，38.038秒，甲板16950/4096起步A走入破口，在16696.67/5690.22被原断梯短暂承托，一次S下穿后到16696.67/6272；零跳跃／零Dash，无上行绕路。`MorningstarPort-dock-explosion-damaged-2026-10-03T21-00-37-431Z.webm/.json`，71.972秒，从14500/6272沿船头完整梯井到13930/4096，仅A/D、零跳跃／零Dash／零S；中途一次转向过早回落至原B1–G坡后重新走到梯脚，未剪去操作，之后连续G→1F→2F→甲板。录像期间未定位或覆写速度，两份记录均只有录像前初始化1次，Boss待机、热量关闭。终点实机PNG同目录；过程证据不提交。
+- **500净高核查未通过**：指定框[15740,5772,1500,500]；修复长板侵入X15740..16380/Y5880..5928，余高344、侵入156。原下梯上残端解析承载线侵入X16380..16574（最低5901.33，余高370.67）；其40厚可见包络侵入X16380..16634（最低5941.33，余高330.67、侵入169.33），美术包络不是四面实体碰撞。D2门楣X17240..17320/5616..5792位于框右边界外，框内无正面积交集，但跨门只有480净高，少20。修前500高连续子段640及606宽；修后仅16634..17240的606宽。未移动刚通过的板／门，本轮提交不能宣称1500×500净空通过。
+- G以上实际路线和清单静态状态已检查；下舱共享6976封板／7040..8070填充未释放，底舱、Boss进退、热态及真实施工仍未验。船楼按8700新船体与未来科技语言重做列入素材清单，轮廓／镜头概念尚未通过，未铺新素材。
+
+修复合同已提交`06ae0bb748f64988f293d54a9422e172e890a5f2`（仅清单和边界说明），已按用户授权通知技能核心agent（boss-core）。素材计划26模块与6板支撑已完成`assets/images/regions/dock/modules.{json,md}`，未铺素材；G实机侵入标注截图`artifacts/dock-scale/MorningstarPort-dock-explosion-repaired-2026-10-03T21-06-42-180Z.png`。新增标注文字换行曾导致启动语法错误，已改模板字符串并通过真实模块import和浏览器启动／走动／截图复验；伤害9项及锚链35项原专项通过，500结果仍未通过。
+
+
+
+## 2026-10-02 巨轮整体放大：完好全船总览待确认
+
+- 用户确认整体放大方向，否决旧均匀碎片式左舱灰盒；方向与新的顺序已替换design-spec 3.5，推荐尺寸尚未锁定。正文优先于ship-scale-proposal.png中3F上甲板、1090层高及更大主机尺寸。
+- 本轮只交按世界坐标等比绘制的完好全船总览。船X12500..20800；楼板Y4864/5568/6272/7040，底舱承载面推荐7808、船壳底7900；四层净层段高704/704/768/768，驾驶楼顶4096。完整梯统一坡度2/3，水平1056或1152，功能梯井推荐640，柱网830；净空尚未实测。
+- 机舱候选[17700,6272,3100,1628]，主机[19000,6660,1700,1100]；B1楼板在机舱左侧收口。H2上口[17700,6620,80,420]、H1下口[17700,7388,80,420]。CABIN净空建议X17780..20720/Y6336..7808；I1(18000,7808)、I2(20600,7808)，同层相隔2600。
+- T建议(16900,6272)、E区[16780,6152,240,120]；施工包络X12580..17620/Y4864..7808，实际只施工随后确认的受损板/断梯，不补功能梯井。保留占位等待、狂暴暂停及修复已毁断桥附加效果；具体破口和补板尚未设计。
+- map-art需将Dock bounds改为[11264,3000,10752,5192]、entry推荐[14500,6272]；释放旧Y6976封板及Y7040以下码头地下填充，移除旧码头地下装饰排，东坞墙延到底。地下填充在underEast模块，需map-art协调map-east调整；underEast已缩在右塔下、Defense下已实心，原样保持。西地下/总控室与坞不连通，8070坞底及8192世界底边保持。
+- 浏览器核对全船、长梯、机舱及控制点四个选项，坐标/范围/单位效果更新正确，736及320宽布局可读。过程截图在本地artifacts/dock-scale/，不提交。没有改运行dock.js/dock.art.js、共享接口或CABIN，没有实测路线或运行地图验收；待用户确认后协调共享范围并落地完好灰盒，再设计单一主破口、交三态同机位对照。
+
+
+## 2026-10-02 巨轮总览微调：缩短C1补入船长
+
+- 按用户最新指示略增长船体，缩减C1西侧G登船接近距离补入船长；本轮假设增量400（约4.8%），尺寸仍待总览确认。船首最外缘12500→12100，壁厚朝船内；船尾20800不动，船长8300→8700。西侧楼板起点12180，柱网重排为870等距；左舱修复包络西端相应为12180。
+- 西岸末端12420→12040，缩短380；跳板[12420,6272,240,40]→[12040,6272,220,40]，缩短20。按Dock西界11264到船首衡量，C1接近距离1236→836。CP桅杆x11900..12028完整落岸，船首与CP间隔72，保留12岸端余量；维修井封墙与所有共享接口不动。
+- 机舱、CABIN候选、两个人员口、双按钮、T、楼层标高、驾驶楼及长梯端点沿用上一总览。既有E坡顶x11664..12214、底4680；新船首上甲板端部114宽净高184，不能作为Boss完整站立点或主长梯出口，主梯端点仍在开阔段。该处正式落地再验净空与路线。
+- 浏览器核对更新总览的8700船长、C1缩短标注及机舱候选，过程截图保存在本地artifacts/dock-scale/ship-scale-c1-adjusted.png，不提交；本轮仅改总览与设计记录，未改运行地图及共享接口，未实测路线。
+
+
+## 2026-10-02 巨轮8700总览用户通过及未来科技甲板补充
+
+- 用户回复“此版允许通过。”，确认ship-scale-greybox.html修复版的完好全船总览，包括船首12100、船尾20800、船长8700、C1接近距离836（减400：西岸380＋跳板20）、CP完整承托、870等距肋柱、完整长梯坡度2/3及640功能梯井。该任务标为用户已通过并移入本记录；AGENTS新任务“巨轮完好舱内落地”为已批准待实现，未把总览确认当作真实通行或美术通过。
+- 机舱锁定X17700..20800/Y6272..7900；主机[19000,6660,1700,1100]，B1楼板左墙收口。H2上口[17700,6620,80,420]、H1下口[17700,7388,80,420]；CABIN=[[17780,6336],[20720,6336],[20720,7808],[17780,7808]]。I1(18000,7808)、I2(20600,7808)，同层2600间距；T(16900,6272)、E区[16780,6152,240,120]；修复包络X12180..17620/Y4864..7808，具体受损板/断梯待爆炸方案，不补梯井。
+- 随后用户补充未来科技甲板，明确答复上甲板采用y4096、调整原标高；记录时按最小舱内改动保留4864作为内2F及5568/6272/7040/7808内楼板（因此甲板下增加4096..4864的768高舱段）。旧四层称呼/驾驶楼4096屋顶已在当前规则改写，指挥塔转为船尾、至5F附近；不擅自改动已经确认的右下机舱与双人员口。4096..4864新舱段的长梯端点和完整梯井需要随舱内落地核对。
+- 甲板物件按用户补充逐项写入design-spec3.5：对接夹臂、两扇装甲舱门、两台磁悬浮装卸臂、起降平台、相控阵/雷达罩、小散热块/冷却管、展开散热翼、可进舰桥的指挥塔、嵌入逃生舱；需标可站/可进入/仅轮廓，并有锚链1428退路。大块倾斜倒角装甲与嵌入设备、管线微光/尾至首启动光脉冲、装甲翘起/断管火花/全息闪烁替换传统货轮元素，暂不加故事，先做舱内；后续总览须补甲板色块，本轮未提前施工甲板或龙门吊。
+- map-art交接：当前Dock bounds[11264,3000,10752,3920]止于6920，舱内阶段建议先下扩为[11264,3000,10752,5192]、entry[14500,6272]，未来指挥塔/龙门吊阶段再定上界；范围还被锚链区域判定读取。移除interfaces.js中[11384,6976,10632,64]封板、协调underEast.js释放[11384,7040,10632,1030]实体填充及旧地下装饰排，右封墙延至8192，保留8070底基、西井墙、Defense实心地基及右塔总控室隔离；船坞不连西地下或总控室。
+- 技能核心交接：CABIN/双按钮/施工范围为上述锁定坐标；FullPortFacilities热层仍固定[13430,5390,7300,1080]、底6470，须改为新机舱映射，否则新热区有判定却没有红染/扭曲。需提供temperature/phase及每次启动尝试状态给散热翼展开发红/冷却收回和尾至首光脉冲，技能伤害、减速及热量规则不变；断桥修复附加效果仍待桥梁恢复接口。
+- 总览失败根因已在沙箱预览捕获为ResizeObserver loop completed with undelivered notifications；改为宽度缓存＋requestAnimationFrame后，首次加载、四按钮及320/736宽切换不再报错，状态保存兼容缺方法/非Promise。过程截图本地artifacts/dock-scale/ship-scale-runtime-fixed.png，不提交。本轮只锁定规则与交接，未修改运行地图或共享接口，未进行新舱内通行及热区验收。
+
+
+
+## 2026-10-02 舱内完好灰盒设计底稿待确认
+
+- 用户明确“先允许开启设计舱内灰盒”。本轮交设计剖面底稿，不把已通过全船总览视为本轮详细结构通过，不提前设计破损或落地旧碎片方案。层面固定4096/4864/5568/6272/7040/7808，大段连续、仅功能梯井开口；870等距肋柱在后景无碰撞，舱壁阻挡且不可攀，船内无可动货箱。
+- 候选左梯端点依次为(13520,7808)→(14672,7040)、(15032,7040)→(13880,6272)、(13520,6272)→(14576,5568)、(14936,5568)→(13880,4864)、(13520,4864)→(14672,4096)，坡度2/3；机内梯(18932,7808)→(17780,7040)。四个左梯换向点留360真实水平转接，避免共点换向继续选中原梯；功能梯井拟从总览640改为704，为Boss约217×325碰撞体留过板净空。该调整仅提案，不写入已确认几何；静态算式不能代替真实A/D验收。
+- 功能梯井候选：4096=[13968,14672]、4864=[13880,14584]、5568=[13872,14576]、6272=[13880,14584]、7040=[13968,14672]；底稿板厚48。机舱B1平台收在17780，删除向东盖住梯头的360板；B2重复绘制已去掉。主机1700×1100暂按后景无碰撞处理，底舱前方可连续走到I2，为本轮假设。
+- 机舱范围、CABIN、H1/H2、I1/I2与T/E激活区沿用已通过坐标；总览与机舱取景显式标记C1/C2、H1/H2、I1启动/I2保险、G层T按E激活及玩家/Boss的热区效果，修复扩踏面与恢复Boss击毁断桥效果。旧施工包络X12180..17620/Y4864..7808作为暂存基线，未覆盖新上甲板4096；是否向上扩、冲击来向、主破口、受损层、连柱残板/残骸及A/B施工段待爆炸与修复三态确认，完好阶段未施工。
+- 浏览器逐项查看全舱/上半/下半/机舱四种取景，并在736与320宽检查布局。诊断页监听error/unhandledrejection，无报错或ResizeObserver循环；切换显示正确。过程截图在本地artifacts/dock-scale/dock-interior-intact-*.png，不提交；这是设计预览截图，不是实机截图或路线验证。本轮未改dock.js/dock.art.js、共享接口、技能核心，没有运行地图或合并验收。
+- 下一步：用户确认完好底稿及704梯井/360转接后，在底稿上设计一个主破口、连接柱壁的残板和下层残骸，交完好/破损/修复同机位对照。共享范围/封板与热层仍由维护者同步，正式地图落地及真实操作另验。
+
+
+
+## 2026-10-02 完好舱内分舱／三层货舱／实体主机修订（后续底稿已通过）
+
+- 用户确认五层704–768层高不再改、主机必须有碰撞实体；同意船头704梯井与360水平转接，但上一详细底稿仍不通过。用户要求第二上下通路在三层货舱，横向舱壁留门洞，实体发动机的周围/顶上有活动空间，双按钮在两侧。上述确认与要求同步design-spec3.5，未把本轮候选坐标标为通过。
+- 船X12100..20800、层面4096/4864/5568/6272/7040/7808、C1/C2、T16900/6272及E区、H1/H2、CABIN不动。为与货舱分开，船头梯井整体西移840：五梯为12680/7808→13832/7040、14192/7040→13040/6272、12680/6272→13736/5568、14096/5568→13040/4864、12680/4864→13832/4096，坡度2/3，704井/360转接尺寸保持。端点移位为提案，未改运行。
+- 货舱候选外包X14600..17320/Y4096..6272，三层净跨2176；壁内14680..17240。随后通路复核修正2F为左廊14680..16184、中央净口16184..16880（696）、右廊16880..17240（360）；1F左右360廊与1840挑空保持。两梯15824/6272→16880/5568、17240/5568→16184/4864，坡度2/3，中间360转接。后环廊仅轮廓无碰撞；2F两侧各有真实接入，右侧改由上层检修梯经D2到达。主装甲门板X15380..16660/y4096在完好底稿闭合可站，今后主破口仍与货舱对齐；不将完好门板提前画成爆炸空洞。新增通路详见随后本轮记录，均待确认。
+- 横舱壁候选X14600贯通五层、X17240围货舱三层、X19320分上部船尾三层，X16160分G以下两层；厚80，各门净高480，连接各层水平踏面，足够325身体。背墙肋柱无碰撞、舱壁阻挡不可攀；货舱内部不再穿满均匀立柱，保留两侧承重边界。T位于货舱G右侧，位置及激活区保持，船内无可动货箱。
+- 实体主机候选外包X18400..20100/Y6708..7808（1700×1100），为上620高硬实体[18400,6708,1700,620]＋下480高真实可进入检修穿廊，B2地板连续；后侧承托框仅轮廓无碰撞，不加整机AABB或前腿封洞。左右活动区各620；机顶按热区上界6336保守净高372（物理48厚G板下沿6320对应388），够217×325身体，不承诺400整帧全部无遮挡。H2与舱外B1地板连续接17780..17902/y7040台，单坡17902/7040→18400/6708登顶，122接脚台不是独立Boss驻足台。I1仍18000/7808、I2仍20600/7808（两侧、2600间距）；穿廊确保右按钮落地后有固定返回路径。底部穿廊与上部实体组合是本轮明确假设，不把1100外包称整块实心；尚未实测。
+- 本轮只更新设计总览与规范。浏览器检查全船/船头/货舱/机舱取景及736/320宽；错误监测与状态切换核对，过程证据仅本地artifacts/dock-scale/dock-interior-compartments-*.png，不提交。设计预览不代替实机截图；正式dock.js/dock.art.js、跨区接口与技能核心未改，未实测A/D或合并验收。
+- 下一步：用户确认这版完好分舱与机体轮廓后，在货舱设计一个贯穿甲板/中层的主破口及修复三态，同机位对照后再做实机路线；修复上界是否扩到4096与实际模块仍待三态方案。共享封板/地下填充、热层/区域范围与恢复断桥接口仍按原交接由维护者调整。
+
+
+
+## 2026-10-02 发动机主／次制热设计（已由随后整版确认锁定）
+
+- 用户要求扩大制热，有主制热与次级制热，逐渐到全船且各区效果不同。方向同步design-spec3.5，取消旧左舱完全不发热限制；保留CABIN主热区、五层、船体、C1/C2、H1/H2及T，次区功能包络、效果和图示时序已由随后“此版通过”锁定；完整分舱碰撞底稿仍待确认。
+- 已通过的功能热包络：P主区保持X17780..20720/Y6336..7808；S1后舱X17240..20720/Y4144..6272、左底舱X12180..17720/Y6320..7808；S2三层货舱X14680..17240/Y4144..6272；S3船头梯井X12180..14680/Y4144..6320；S4甲板及未来指挥塔，甲板示意X12180..20720/Y3856..4096，塔示意X19400..20400/Y2560..4096只作后续范围轮廓、未锁定塔结构。实体结构不参与可动单位热判定，后续应使用船内净空多边形，身体跨区去重；船外码头不制热。
+- 最新效果（2026-10-02确认范围：S1/S2/S3减速加倍、次区无伤害、S4可极轻微减速）：P保留0..90%减速与≥65%危险结算（玩家50生命/秒；Boss在P连续每1.5秒一次、主能源基础耗散速率永久＋2%，S2每3秒＋1%、S3每5秒＋0.5%（2026-10-02最新确认））；S1减速上限60%、S2为40%、S3为20%，所有次区无玩家DOT；Boss在S2/S3按最新分区耗散计时，S1/S4不增加耗散。S4上限5%，S2空中上推120世界单位/秒²已随整版通过；玩家/Boss共用当地移动／气流参数，各项取较强、不重复叠加。满热剩余移动倍率对应S1/S2/S3/S4=40/60/80/95%，不能误把减速上限当剩余速度。
+- 最新周期（2026-10-02确认范围：20秒加速、散热至少40秒）：20秒转速与主热量同步升峰，满热维持4秒；含2秒起压预警并以40秒散热下限计算，整轮最早66秒，从I2保险闭合算、不含I1与I2之间等待。已通过的扩散时点从I2起：0..2预警、2秒P、6秒S1、11秒S2由下向上、16秒S3、21秒S4、22秒主区满热，26秒开始散热；图为阶段快照、非数值模拟。外区先凉、全区归零后再启、不积累跨轮余热已随整版通过；实际散热延长或次区余热更久，结束需相应推迟，不能固定66秒。
+- 技能核心交接：dock只提供heatZones的id/role/polygon/profileId/传播顺序与绘制边界；核心管理热周期与效果profile，并提供每区localTemperature/phase、起压／热前沿到达／停机事件、单位有效热效及restartReady。单位每帧只解析一次，兼容已确认总控室热区取高值；跨区保留累计世界秒数、以新区域标准结算已获确认；计时门槛、非计数区暂停及真正离热清零规则已随整版通过，不复用每区独立计时器。移动减速应作用移动能力，不逐帧乘现有二维速度，重力与二段跳保持；热层旧固定世界框需改分区裁切，不准整屏交替闪烁。I2到H1约2820，加实体绕行后实际撤离仍需真实按键验证；2秒预警不作为安全已证实的结论。
+- 本轮交互图dock-heat-zones.html沿用最新完好分舱剖面，只叠热范围和阶段。浏览器逐项验证8个阶段及736/320宽，无运行错误或ResizeObserver循环；阶段与填色同步，过程设计截图仅本地artifacts/dock-scale/dock-heat-zones-*.png，不提交。不是实机截图；未改dock.js/dock.art.js、CABIN运行数据、共享接口或技能核心，未运行新热机制、真实路线及合并验收。
+- 下一步：分区制热设计已通过；仍需先确认完好分舱碰撞底稿，再设计主破口和修复三态；新增热机制由技能核心接入并实测移动／跳跃、双方单位效果、撤离与冷却复启。
+
+
+## 2026-10-02 制热减速与周期调整记录
+
+- 用户允许S1/S2/S3减速加倍，确认不需要次区伤害；S4允许极轻微减速，加速改20秒、散热至少40秒。规则同步3.5及3.8数值表，旧候选30/20/10%、S4不减速和36秒整轮直接改写；随后整版确认已包含热包络、气流、5%减速与图示时序；完好分舱碰撞和实际运行验收仍未通过。
+- 随后整版通过已锁定S4上限5%、4秒满热、2秒预警及20秒转速与主热量同步升峰。主区热伤阈值不变且选40秒线性冷却时，危险窗口约25秒，比旧周期更长；每秒伤害未增加，但留在主区的累计热伤与Boss环境次数增加，需要真实绕机撤离复验。技能核心需改heating=20/cooling>=40、提供全区冷却完成状态和分区slowMax，并关闭次区玩家热伤，Boss在S2/S3按随后最新确认的分区耗散规则计时；代码及旧单CABIN断言由维护者接入，需拆开玩家DOT与Boss计时开关。
+- 更新同一dock-heat-zones图的减速与阶段标注；浏览器查看升温／散热／最早结束及736/320宽，未见运行错误。过程设计截图仅本地artifacts/dock-scale/dock-heat-zones-confirmed-*.png，不提交；不是实机截图。dock.js/dock.art.js、共享接口和EngineHeat核心未改，未运行新热机制或合并验收。
+
+
+## 2026-10-02 Boss分区耗散与跨区累计确认
+
+- 用户确认P每连续1.5秒永久加主能源基础耗散速率2%（已随整版通过）、S2每3秒加1%、S3每5秒加0.5%；跨区累计时间保留，以新进入区域标准结算。同步3.5、3.8及4.7能源规则，旧发动机3秒／2.5%和所有次区不计Boss耗散限制直接改写，玩家次区无热伤与其它环境默认2.5%保持。新规则为已批准待实现，不是技能核心已接入。
+- 已通过的结算细节：剩余世界秒数跨P/S2/S3携带，按当前区interval用完整间隔逐次结算，减去相应秒数、保留余数；例如S2累1秒→P再0.5秒结算＋2%，P累1秒→S3再4秒结算＋0.5%；S3累4秒→P立即两次合计＋4%、余1秒，再0.5秒再次＋2%。多次结算不能被同帧事件ID去重吞掉，不转成区间进度百分比。
+- 已通过的计时边界：P/S2/S3使用当地归一热量≥65%门槛，S1/S4仍在热场时暂停计时并保留余秒；真正离开所有热场、计数区降到门槛下或整轮结束清零。身体重叠只选一个当前区，推荐P>S2>S3；总控室热源仍需维护者按既有取高值规则选择，不能另开计时器叠算。当地65%门槛、非计数区暂停、离热清零与单区不并计已随整版通过；具体身体判区及总控／发动机有效profile解析由技能核心落实，不代表舱内碰撞轮廓通过。
+- 核心交接：热profile需bossExposureEnabled/interval/drainBonusPerHit，拆开玩家damageRate；Encounter把分区增量传到Energy，能源单独累加environmentDrainBonus=0.02/0.01/0.005，各次命中次数仍为整数、其它武器默认0.025。只加基础耗散速率，不直接扣能源、复利、打断或新增学习；狂暴热命中不缩短60秒应急储能。共享单timer与有效zoneId应按世界钟推进，S1/S4及世界暂停时冻结保留，当前计数区低于阈值时清零，不按现实时间越过世界暂停。
+- 已更新同一热图的P/S2/S3单位效果及跨区规则，浏览器检查阶段切换和736/320宽，无报错；过程设计截图仅本地artifacts/dock-scale/dock-heat-zones-drain-*.png，不提交。未改dock.js/dock.art.js、共享接口或能源／热核心，没有新机制实测或合并验收；正式跨区累计、立即结算、暂停／离热与狂暴由技能核心接入后验证。
+
+
+## 2026-10-02 分区制热与跨区耗散整版用户已通过
+
+- 用户回复“此版通过”，确认范围为dock-heat-zones总图及上一轮说明：五区功能制热包络、90/60/40/20/5%减速、S2空中弱上推120世界单位/秒²、次区无玩家热伤，以及2秒预警／20秒升峰／4秒满热／至少40秒散热。此前对应候选与待确认文字已改写，规则同步design-spec3.5、3.8、4.7；AGENTS仅保留“分区制热接入”待实现任务。
+- 传播从I2确认计t=0：P于2秒、S1于6秒、S2于11秒由底向上、S3于16秒、S4于21秒开始；P于22秒满热，26秒开始散热，整轮最早66秒。散热S4/S3先凉、S2其次、S1最后，全部归零方可再启，延长散热则顺延。热图阶段快照不作为连续曲线或实机数值模拟；未来指挥塔仍只作热范围预留轮廓。
+- Boss在P/S2/S3当地热量≥65%累计同一份余秒，分别按1.5秒/＋2%、3秒/＋1%、5秒/＋0.5%永久加基础耗散；换区按新标准逐次扣完整间隔并留余数。S3积4秒进入P应立即结算两次合计＋4%、余1秒，再0.5秒＋2%；S1/S4暂停保留，离热、计数区降阈值或整轮结束清零，重叠只用一个有效区。实现可按P>S2>S3择强，不能同帧去重吞掉有效多次结算；世界暂停冻结。
+- 本轮核对设计正文、数值表、已知差异、历史记录与图中状态标注一致；只同步设计批准，不改dock.js/dock.art.js、共享接口或热／能源核心，未做新热机制的实机操作、合并或推送。此前736/320宽与阶段切换的浏览器证据仍为设计预览，过程截图仅本地artifacts/不提交。
+- 技能核心仍需接入分区热量、独立Boss曝光计时及耗散增量；连续热曲线／空间前沿、单位净空裁剪、气流与Boss技能／跳跃、总控热源有效profile及真实撤离路线由维护者落实并验收。完好分舱碰撞、实体主机具体轮廓、未来甲板／塔结构及主破口／修复三态不随本次通过，先推进完好分舱确认。
+
+
+## 2026-10-02 完好舱内底稿：坡头、返梯与机舱净空复核
+
+- 用户允许开始上一轮下一步：继续完善完好舱内灰盒，先交总览确认，再设计损毁与修复三态。本轮只更新设计剖面；船体、五层704–768、C1/C2、H1/H2、T/I1/I2及已通过热分区不动，不改正式地图或技能核心。
+- 修正货舱第二梯向左上行的收口：2F左实板14680..16184，净口16184..16880宽696，右廊16880..17240宽360；旧右侧连续板盖住左上行梯头的问题已在底稿移除。1F1840挑空、两条货舱斜梯和360换向保持。主装甲门板15380..16660/y4096锁定完好闭合、可站，作为随后爆炸前底稿；后环廊无碰撞，不能算同层跨空通路。
+- 新增上层检修斜梯18592/4864→17440/4096，坡度2/3，甲板口17440..18144宽704；高头在D2墙右缘17320外120，超过Boss半宽108.5，低头距D3墙728。它连接甲板和右2F走廊／环廊；上下梯用A/D，低头反向会重新吸附，需单次S选择2F水平分支再A过D2。分岔操作已写入图；静态位置不等于实机通行通过，不以跳跃或传送替代验证。
+- 新增机舱外下舱返梯16390/7808→17542/7040，坡度2/3；B1净口16838..17542宽704，17542..17902水平转接360，穿既有H2并接17902/7040→18400/6708机顶坡。H1/B2经船内返梯就近回H2，不只绕船头；新梯与两个功能口位置均已随完好底稿通过，不改变机舱或热包络。
+- 主机锁定上620碰撞实体＋下480真实检修通路，两侧620；G板下沿6320至顶踏面6708实际净高388（Boss325余63），不再把CABIN热上界6336当碰撞顶板。两个人员口420高余95；I2中心20600处完整217宽Boss框距右墙20720仅11.5，图已放实尺寸参照，需实测进退。后侧承托与环廊明确仅轮廓；舱壁不可攀，船内无可动箱。
+- 图中同步已通过分区效果，移除旧“玩家／Boss共同50伤害/秒”说法：P玩家50生命/秒、Boss按1.5秒＋2%耗散独立结算；货舱、船头、下舱分别标S2/S3/S1效果，修复T按E及240×120激活区、扩踏面和恢复已毁断桥也显式标注。整体热场规则仍以design-spec3.5为准。
+- 浏览器检查全船、船头、货舱、机舱和返梯五个取景及736/320宽；入口／单位效果随取景更新，错误监测和控制切换核对。过程设计截图仅本地artifacts/dock-scale/dock-interior-layout-*.png，不提交；它们不是实机截图。本轮未跑新结构A/D、S分岔、热态撤离或合并验收；完好底稿随后已获用户通过，下一步设计一个主破口与三态对照。
+
+### 2026-10-04 boss-core：完整码头来源合成与验收边界
+- 自己的工作树从379完整合并map-dock4f42（双父4ea8/822），实际0冲突；Core93五区/世界毫秒/单一耗散、UI529四源保持。正式五区producer与六段清单/完工七承托采用owner完整源，main516不改不推。合并时仅最小同步三共享规则文档；500净高原要求/未满足差异和冻结几何保持。
+- 验收工具同步owner来源：map-art b767共享屋顶历史底稿/缺船负控；console-ui02 A测量区分UI和暂停音频，B b5实际CABIN初始夹具。仅检查源，不转授他们的实机PASS。桥修复检查旧“当前默认26”前提在正式默认下FAIL，原文件/两次错误夹具日志保留；改用同份dock.js保留的真实buildDockLegacy独立执行26兼容，当前正式默认另检查准确6及无legacy jobs，原桥20可修/5native边界、重复/占位/重切等断言保留，现26项PASS，不改生产。
+- 先前固定93/e848RAM组合P热量10/10实机：真实I1/I2 E/A/D、完整最低66世界秒、90%减速单次应用、50/秒热伤、自然16次1.5秒共+.32基础耗散，M暂停/R清理与约60FPS；原视频53MB/trace58MB仅本地，不提交。原件artifacts/acceptance/thermal-P-cycle/2026-10-04T12-27-05-787Z/。
+- 固定379/e848RAM正式修复最新11/11实机：真实D/E激活、六段各自然15世界秒和7back、真实A终端返程；严格身份/顺序/其余字段/范围/arena/body审计，只允许预登记15TowerCharge surface正常x横移。原逐字平台比较仍false及12:33最终FAIL保留。60.128/60.010FPS、源码差异0。artifacts/patches/formal-dock-repair-live-20261004/runs/2026-10-04T12-50-53-899Z/；不含全部修复后捷径、打开面板像素、自由战斗或500净高通过。
+- 固定379/9171RAM West实际Dash10P、管网超压9P；初始局部真实箱111站位后A/D/Space通行，原40秒/最后5秒、友方6秒保护及逐喷口时序/收尾通过。真实Rush第一cast整套只转阀一格，第二次公开请求skill-unavailable导致整体FAIL，原失败截图/日志保留；没有关原prepareAttack、假学记忆、改cover/阀门或写步数。原件artifacts/acceptance/west-valves-formal-overlay/2026-10-04T12-56-46-297Z-dash-close、12-58-02-484Z-overpressure-events、12-58-46-423Z-boss-rush。
+- 上述RAM实机、UI自己旧核心A15/B10和整合自己2d39均不转授当前完整组合。当前本头原39、正式producer热周期、六段施工及正式B仍待实际新运行；S1–S4高处/S2可见气流/全路线/VFX未覆盖。时钟、控制台八效果为已实现待验收，不写用户已通过。
+
+## 2026-10-04 — 断桥冲刺信箱与正式模块首跨（待实机验收）
+
+- 读取sprint-plan-1010第2节、agent-orders-1004自己的章节和mail/README。main同步到本分支提交4816207，保留双方AGENTS任务和changelog记录；未合回main、未推送。
+- 修复清单d3c9eab（20可修段＋5永久原生缺口）已由boss-core接入并被Claude001客观放行。来信001核对既定下沉方向，并把正式模块/接缝提到今晚优先；观感不代用户通过。收件已处理001-reply.md、BROADCAST-001-browser-queue.md。
+- 新可见预览下G01/G03/G04连续往返两岸着陆，分别84/81/68个真实采样。只操作已有A/D和空格验收按钮，起点在开录前定位，去返中间无传送，未使用Dash/Blink。证据为本地artifacts/bridge-gap-traversal/G01、G03、G04-roundtrip-ui-landed.webm及同名json；不是原生键盘手动录像。G05继续按browser.lock排队，1fps失效尝试没有判路线失败。
+- 六跨平台/美术加不可变原根字段，后四跨hover-formal，首跨SP03先启用；原始碰撞、ID、数组顺序和Cargo原对象逐项不变，几何哈希8968ee1e823376693a407cf07fb16ac5a93c1c94c7c2c997508b98e1ef9a72a8。右塔自产旧truss只屏蔽绘制，不移接口、deck或邻区对象。
+- 原生标准段480×120与施工骨架480×120均以已有厚桥参考编辑、等比最近邻缩小、原生裁切、265色量化，固定25/12。G02金属前层另存west/east-front-metal.png，372×240/360×240，alpha与原图逐像素相等，原图保留作材质对照；结构/范围/Cargo固定一屏不动。素材观感仍待用户，不把生成图当实机。
+- SP03按原根1000w相位、500w悬浮节距，暗导轨和失效单元说明现有下沉；真实切区一起粒化，恢复hook重建retained，G02两岸新端缘读取合并存活区间。bridge-cut6/6、fracture16/16、语法/空白检查通过，绘制夹具不冒充实机。本地准备与信箱证据在artifacts/bridge-formal/、artifacts/mail/out/，不提交过程图/录像。
+
+## 2026-10-04 断桥SP03首跨与四小缺口证据
+- G01/G03/G04/G05单次连续去返已录，只有录前局部定位，录中无传送/Dash；使用正式场景已有A/D持键及空格按钮，不称原生键盘手动录像，均触及世界上边界。实际输入/帧/落地记录在本地artifacts/bridge-gap-traversal/，待Claude客观审阅。
+- SP03正式标准模块、G02两岸金属材质、施工无碰撞骨架及x29376桥尾候选已制作；当前仅SP03启用，逐跨继续。几何/ID/顺序和Cargo原美术保持，正式观感未通过。FullPortCapture实机、同机位新旧和Rec.709灰度在本地artifacts/bridge-formal/，未通过图不提交docs。
+- 实机SP03局部A/D为14000→14741→13968，脚高480；不代表整跨或G02下层绕行。Cargo固定画面桥体带像素差异0，整屏下方背景因同步main有96067像素变化，不写成整屏零差异。
+- 补G02西岸7700..8470真实材质粒化采样，修复后缓存刷新再切有效；离线真实素材8项、bridge-cut6/6、fracture16/16通过，离线mock不替代实机。施工核心及切割全桥动态仍待联调。
+- 遵守浏览器队列并释放自有锁，已处理至INTEGRATOR-013：后续先留integrator两步、再boss-core，再取断桥下一批。不合回main、不推送。
+- SP03主体中间调约20.05%，低于结构35–55%，顶沿含高光样本约93.44%；客观亮度差距待本屏明暗收尾，不改Cargo已通过一屏，不宣称正式素材通过。
+
+### 2026-10-04 断桥SP04逐跨施工
+
+- SP04 x17500..21140/y288启用正式悬浮模块；原生两端和桥面碰撞保持，SP05/06尚未启用。
+- 同机位旧/新/灰度为本地artifacts/bridge-formal/sp04-before.png、sp04-live.png、sp04-live-gray.png及对应json。FullPortCapture正式0.48、1920×1080，非生成图。
+- 实际已有A/D按钮模拟持键18540→19262→18508，41样本脚高288，最终两方向关闭；仅局部步行。明暗仍沿用首跨偏暗候选，不标用户已通过。
+
+### 2026-10-04 断桥SP05逐跨施工
+
+- SP05 x21500..25596/y128启用正式悬浮模块，同原生端头/碰撞；SP06尚待逐跨实机。
+- 正式0.48、1920×1080旧/新/灰度为本地artifacts/bridge-formal/sp05-before.png、sp05-live.png、sp05-live-gray.png及json。
+- 已有A/D控件局部22540→23262→22502，42样本脚高128，两方向最终关闭。只证明局部步行，观感和明暗未通过。
+
+### 2026-10-04 断桥SP06与右塔屋顶接点
+
+- 最后一跨x25956..29376/y128启用正式悬浮桥，250世界长收口29126..29376，碰撞和邻区接口不变。SP03–06已分别交图，不扩大为用户观感通过。
+- 正式旧/新/灰度为本地artifacts/bridge-formal/sp06-before.png、sp06-live.png、sp06-live-gray.png及json；1920×1080、0.48、FullPortCapture，非生成图。
+- 既有A/D控件26996→29548（进入现右塔屋顶）→26952，146可见状态脚高128、最终左右关闭；无中途定位/跳/Dash/Blink。记录sp06-walk.json。新版EMP设施未接入8009，完整修复和全桥下层绕行未实测。
+- 本批完成后自己的agent预览tab已转空白再释放带nonce的浏览器锁；用户原8009页和服务保留，按023把浏览器让给已就绪集成队列。
+
+### 2026-10-04 G02绕行几何与过期说明
+
+只读当前main516af26：西岸下行C1/C2/E→Dock目标链可由几何定位；干船坞东口龙骨/坡净空、右塔P5 y4920到保留4064楼板的856高差及双向回程未实测。共享边界文档旧G楼梯直达顶过期，交邻区负责人/集成，不自行改接口。右塔回SP03只经过G05/G04/G03三处；G01属西侧。详见bridge/repair-segments.md第8节，不作为全桥或跨区通行通过。
+
+### 2026-10-04 正式桥粉碎材质颜色修正
+
+只改Formal粒子分类：提亮外装甲候选被旧色差规则误作青轨的13685/17674像素，增加Rec709字节亮度门槛100后为0，保留现有三档真正发光青色100%。Cargo判据、碰撞、切割区间和粉碎节奏保持；默认正式素材未替换，候选仍在本地。bridge-cut6/6、fracture16/16、语法/diff检查通过；位图数据检查不冒充实际Boss切割或20秒修复联调。
+
+
+### 2026-10-04 map-bridge：正式外装甲明暗候选实机取证（待观感）
+
+- SP03同bounds[13050,-680,4000,2250]/1920×1080/0.48真实FullPortCapture补候选和灰度；主体ROI[1000,578,370,86]以Rec709直算、排Y<25与Y>145，中位20.0542%→37.1722%。后挡板ROI20.0542%、顶沿含高光样本93.4384%保持，不声称全层达标。
+- 首次缓存取图主体0差异，已改标cache-attempt；最终临时指向本地独立素材URL取证，原bridge.art与standard-front字节均恢复，候选未默认启用。过程图/JSON仅artifacts/bridge-formal/lighting-candidate，观感由用户决定，无main合入或推送。
+
+### 2026-10-04 map-bridge：source兼容检查（非实机验收）
+
+- 根据dad38d8／bb55867的stage1／2／3及实际working快照，七个MD冲突按范围与日期兼容：非桥当前任务保持最新48d、桥当前状态保持bb，双方完整历史保留；码头四字段无native、断桥五字段显式native分别成节，不扩大用户通过或合main授权。候选与逐块差分仅留本地artifacts/bridge-source-compat/。
+- 本轮runtime实际三方merge为0冲突。生命周期harness真实导入source共12/12，但Canvas／body为壳mock，只证明该harness的对象与清理合同，不是实玩；此兼容记录不提供新的通行、帧率、观感或修复联调通过结论。
+
+- 日常局部实机另行补证：SP03使用现有A/D巡览控件，定位后连续14000→14538→14057，脚点y480，双向输入结束均已释放。先前一次持键过久越界记录保留且不计通过；记录只有界面坐标和时刻，不宣称原生键盘或逐帧输入遥测。1920×1080/0.48正式截图桥体带与原素材取证逐像素一致；未在此8009头接入自然20秒核心修复。过程JSON和图均仅artifacts/bridge-source-compat/。
+
+### 2026-10-04 map-bridge：G02复原概览刷新范围补足
+
+- Core811提供静态包络DATA后，桥侧仅在匿名deck dirty footprint中按原桥面y320/480及x交集补G02作者scope；legacy和有id/style/span/root的物件保持原bounds路径，Core接口、几何、清单与素材不动。East真实front-metal最高alpha y334.1667，旧概览clip top358.4风险补为307.2；没有把静态风险称作实机已发生故障。
+- 独立实际导入FullPortArtRenderer.bounds、当前集成4a69a2a的refreshRepairTerrain和BridgeRepair.restore，8/8坐标/外包专项通过；Canvas只记录裁剪而不栅格化，未证明自然20秒施工位图。首轮legacy高度字面475与实际475.00000000000006的fixture浮点失败已保留，改用冻结原公式精确比较，未删断言；原12项生命周期结果独立保留。当前集成三方运行文件merge exit0，语法/diff通过。
+- G02东端日常实机控件往返13500→13741→13544、脚点480且输入释放，1920×1080/0.48正式PNG及灰度留本地artifacts/bridge-source-compat。下载事件监听超时，但native Downloads原PNG与所见blob UUID一致，实际图已读；原机位JSON未下载，不伪造为原导出记录。正式图仍是完好默认素材，不宣称修复后的overview实机通过，观感及自然施工保持待验。
+
+### 2026-10-04 boss-core：完整811实际证据与移动支撑兼容修补
+- 固定完整811/正式Dock4f42，原未改验收39/39、P完整自然热周期10/10、正式六段各15世界秒施工11/11、右塔真实P1→P6充能/EMP11/11、真实控制台B10/10均实际运行；来源和定位/AI隔离边界见本地 `artifacts/mail/out/055`–`059`。B旧远程发动机夹具FAIL完整保留，修正为真实E/D/E及显式控制台定位；不声称全船路线、500净高、自然狂暴或观感已通过。
+- 正式West真实E/G及四步Cargo→V1路线通过，两次原生Rush各转V1一格；第三次18秒等待FAIL，完整原件在 `artifacts/acceptance/west-valves-formal-production/2026-10-04T13-53-36-553Z-boss-rush/`。合法静态ready点与Rush独立LOS在单招隔离夹具下不一致；只读复核见062/064，不据此改掩体、技能视线或宣称自由战斗死局。
+- S2真实E/D/E、相同定位冷/热Space、M双钟冻结、R清理8/8实际通过，页面错误0/208来源前后相同；66/80真实prePhysics及72/79原生worldstep检验托升cap和正残余重力，升高251.25→266.5333仅辅助。实际静止Boss每3000ms+.01总账通过；证据 `artifacts/acceptance/engine-S2-airflow/2026-10-04T14-06-01-933Z/`、063。三个公开setup不算S2通行或飞行Boss证明。
+- 自然右塔记录中发现固定世界落点在横移P6边缘逐帧失效；仅改Pursuit内部保存同一真实支撑的相对落点，原完整机体/支撑/入镜/近玩家复核、撤销条件及原计时保持。新生产15回归、旧Pursuit10组、诱饵24项通过。未改Tower、技能、地图或素材；新头实机待独立运行，811旧证据不自动转授。三共享规则文档本次不改，main不合不推。

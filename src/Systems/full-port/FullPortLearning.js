@@ -1,6 +1,7 @@
 import BossLearningMemory from '../BossLearningMemory.js';
 
-export const LEARNING_TUNING = Object.freeze({ halfLife: 60000, cell: 320, maxEntries: 256, actionGap: 5000 });
+export const LEARNING_TUNING = Object.freeze({ halfLife: 60000, cell: 320, maxEntries: 256, actionGap: 5000,
+ valveAvoidRadius:600,valveEvidence:3,valvePositionPenalty:1400,valveDelayMs:800,valveDelayGapMs:8000,valveHijackFirstMs:1000,valveHijackGapMs:9000 });
 
 // Observes completed motion, never input keys, queued commands or ability targets.
 export default class FullPortLearning {
@@ -110,6 +111,22 @@ export default class FullPortLearning {
     this.advance();
     this.memory.observe(`rail:${outcome}`, this.e.clock, { outcome, ...context });
   }
+  recordValveEvents(){
+    for(const row of this.e.scene.westValves?.drainLearningEvents()??[]){
+      if(this.excluded())continue;
+      this.memory.observe(row.key,row.worldMs,row.context);
+    }
+  }
+  valveAvoidanceAt(point){
+    this.advance();
+    let penalty=0;
+    for(const v of this.e.scene.westValves?.valves.values()??[]){
+      const score=this.memory.score(`valve:boss-hit:${v.id}`);
+      const distance=Math.hypot(point.x-v.x-v.width/2,point.y-v.y-v.height/2);
+      penalty=Math.max(penalty,Math.max(0,1-distance/LEARNING_TUNING.valveAvoidRadius)*Math.min(1,score/LEARNING_TUNING.valveEvidence)*LEARNING_TUNING.valvePositionPenalty);
+    }
+    return penalty;
+  }
   railTetherProfile() {
     this.advance();
     const prediction = this.predict(), reflected = this.memory.score('rail:reflect'), hit = this.memory.score('rail:hit');
@@ -124,6 +141,7 @@ export default class FullPortLearning {
   }
   tick() {
     this.advance();
+    this.recordValveEvents();
     const s = this.e.scene, p = this.position(), controller = s.playerController || {};
     const dash = !!controller.directionalDash?.isDashing;
     const blink = !!controller.blinkAbility?.isBlinking;

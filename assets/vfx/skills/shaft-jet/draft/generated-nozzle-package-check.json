@@ -1,0 +1,69 @@
+{
+  "date": "2026-10-03",
+  "status": "user-approved",
+  "authorizedForCoreIntegration": true,
+  "authorization": "已授权交给核心接入",
+  "approvalScope": "2026-10-03 用户确认 generated-nozzle-composite.png 临时喷口：每柱仅起始楼板一口，橙红预警、白热喷发与根汽一体、冷却暗口、消失后恢复地板；已授权交给核心接入当前三种单帧口态及已有喷流。根部组合仅为静态拼接参考；不含新增生成/冷却逐帧动画、未展示状态特效或整招实机验收。",
+  "newSheets": [
+    {
+      "id": "generated-nozzle-warning-static",
+      "file": "generated-nozzle-warning-static.png",
+      "draft": "draft/generated-nozzle-warning-static.png",
+      "sha256": "6b3c37903328c5ab88c57f0d41bd794911369ac45f92dda399b520538831c6c8",
+      "classification": "modified",
+      "frameCount": 1
+    },
+    {
+      "id": "generated-nozzle-static",
+      "file": "generated-nozzle-static.png",
+      "draft": "draft/generated-nozzle-static.png",
+      "sha256": "ecc26aacec73429d244b9f4bc633196b57cf89f60e9a2238f5ed98798c0b45c2",
+      "classification": "new",
+      "frameCount": 1
+    },
+    {
+      "id": "generated-nozzle-cool-static",
+      "file": "generated-nozzle-cool-static.png",
+      "draft": "draft/generated-nozzle-cool-static.png",
+      "sha256": "e2e02da568947056c0452ebe9bc364825f518d714e2d6c1ccc807678d40dc1d7",
+      "classification": "modified",
+      "frameCount": 1
+    }
+  ],
+  "existingSheetHashes": {
+    "pressure-base-grate.png": "e708aa46e7dd35032ebe66ca38e2489774ddd27aa521aec951de29b25ae02ecb",
+    "pressure-base-ripple.png": "7ac9264e6740c90aef08aa5b756978eb65c41991a7cbaaa2608c02b10eda1993",
+    "pressure-front-line.png": "863736478c6004052c2baced0d8b2cf8a9b5d9334fc89cbd541fafcc3b1d072d",
+    "pressure-graphic-edge-left.png": "8708ee8f73c2952a13810ff98bf305b311876b91781e29af314c942086caaa7d",
+    "pressure-graphic-arrow-up.png": "95675640b572ea5b32fdc6058dc3a557c78eb1d61a5db5d2b949f8b723c744f5",
+    "pressure-graphic-edge-dashed.png": "0df3a2d90b32b76e816356f654b211fba4bc9c021ec319e28209d64011763ce4",
+    "pressure-graphic-corner-top-left.png": "ea0acb7c93c3dad5bbb137c6b9f35d3046c333c55a60d2525492a3c55590795d",
+    "pressure-steam-front.png": "591c9e63dea48cdc03fd94b271823801e15cc1fadf9c7b6481d679c316fab47e",
+    "pressure-steam-leak.png": "d902705b27473c4050662f5effa14801be94c9d036b9ba89a5612d404e9fd615",
+    "pressure-steam-fragments.png": "d0ac5d40463e60893c9f11b2153ecd63414c8a26ec6ccd6a300afb01e4fc7e46",
+    "eruption-root-grate.png": "12f03d85b024075288c1a610cdb6070eaf3637d30e8ccbf23877eb66442e2eb1",
+    "eruption-root-vapor-loop.png": "a1def866ec5f8d5cde9c8e64b66145e0e2af58de880e0bbb1fae74d11753c2cb",
+    "eruption-floor-grate.png": "0f5664dad4c399846bc0e48b6a23d2561324e9d84a2d9880cf04d99071de6fea",
+    "eruption-floor-vapor-loop.png": "d7844e6712b0b888522cc0793fce9fd1a18185d16ac567b522ae13b30b23f426",
+    "eruption-head-loop.png": "27a2a27645f7a58d451f77c3d0b8ff657cb0f99fe946390c4e57310d166de5b1",
+    "eruption-outer-pulse.png": "28e2aca75eca8de4a472aed4ccba024fcb2144e63db3488df8afb7ff5fb948f9",
+    "eruption-outer-fade.png": "62e4f4a463c0e0358fa85ee457d0880811aa03302a00b3d8c8c3be690f23ac3d",
+    "eruption-core-pulse.png": "3c6b664037c62e8d46bd81ba4d11188edb286205a32dbd8488bbab3c35529192",
+    "eruption-core-fade.png": "71b848cbad964f2aa84b46428afe69d7bb5efc17f223dec7057b8a1e69d85254"
+  },
+  "existingSheetDefinitionsAndAnimationsUnchanged": true,
+  "totalSheets": 22,
+  "totalFrames": 116,
+  "totalAnimations": 27,
+  "singleFrameHold": "100ms sample is a hold; actual phases/cooling1000–2000ms and cleanup come from core",
+  "startingFloorNozzlesPerColumn": 1,
+  "upperFloorNozzlesPerColumn": 0,
+  "rootVaporAnimation": "eruption-root-vapor; overlay nozzle beneath existing vapor loop; root static composite is reference only",
+  "retiredBindings": [
+    "pressure-base-grate",
+    "eruption-root-grate",
+    "eruption-floor-grate"
+  ],
+  "runtimeAcceptance": "pending",
+  "multiFrameNozzleAnimation": "not produced"
+}

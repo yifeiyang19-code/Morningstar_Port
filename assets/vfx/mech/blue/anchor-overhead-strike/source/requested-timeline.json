@@ -1,0 +1,59 @@
+{
+  "date": "2026-09-29",
+  "source": "explicit-user-request",
+  "status": "implemented-awaiting-full-motion-review",
+  "phases": [
+    {
+      "id": "K1",
+      "phase": "现有凝聚和挂链",
+      "status": "user-approved"
+    },
+    {
+      "id": "K2",
+      "phase": "手向前下沉",
+      "durationMs": 100
+    },
+    {
+      "id": "K3",
+      "phase": "一口气甩到身后",
+      "durationMs": 250
+    },
+    {
+      "id": "K4",
+      "phase": "后仰双手绷链，顶点轻微过冲回弹",
+      "durationMs": 400,
+      "allowedMs": [
+        300,
+        500
+      ],
+      "anchorPlacement": "身后远处近地；本版最低点距离地面4画布像素"
+    },
+    {
+      "id": "K5",
+      "phase": "前转踏步，从背后越顶挥斩",
+      "durationMs": 180,
+      "smearFrames": 2,
+      "arcTrail": true
+    },
+    {
+      "id": "K6",
+      "phase": "身前砸地，尘浪，镜头缩放冲击",
+      "hitstopMs": 80
+    },
+    {
+      "id": "K7",
+      "phase": "贴地横扫、刮地火花；到末端逐渐消失，不再砸地",
+      "durationMs": 350
+    },
+    {
+      "id": "recover",
+      "phase": "收势",
+      "durationMs": 850
+    }
+  ],
+  "chainLengthCanvasPixels": 288,
+  "physicalSegments": 12,
+  "segmentRestLengthCanvasPixels": 24,
+  "implementedMotionData": "motion-data.json",
+  "endpointRule": "到达横扫终点后固定锚位和朝向，立即逐渐消失；删除末端再砸与弹地"
+}

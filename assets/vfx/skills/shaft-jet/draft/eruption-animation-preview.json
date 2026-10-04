@@ -1,0 +1,622 @@
+{
+  "date": "2026-10-03",
+  "status": "user-approved",
+  "authorizedForCoreIntegration": true,
+  "canvas": [
+    1920,
+    1080
+  ],
+  "zoom": 0.48,
+  "scale": {
+    "numerator": 25,
+    "denominator": 12
+  },
+  "fixture": {
+    "centerX": 1162,
+    "topY": 385,
+    "sourceFloorY": 925,
+    "floorCrossingY": 565,
+    "nominalColumnWidthCanvasPx": 86
+  },
+  "timingMs": {
+    "rise": 90,
+    "hold": 1200,
+    "fade": 400,
+    "inspectionLead": 400,
+    "inspectionTail": 710.0
+  },
+  "frameCount": 168,
+  "durationMs": 2800.0,
+  "quarterDurationMs": 11200.0,
+  "normalFps": 60,
+  "quarterFps": 15,
+  "encoding": "VP8 high quality native1920x1080; quarter is stream copy with timestamps times4; PNG stills preserve exact native pixels",
+  "referenceFrameHashes": [
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "965f9fe39f41593454bad3bf90201f0b3c500dc54a1a2b44f114830f7b04016a",
+    "39cedab6ec846dd686f6cd5d2a4ba10728f13f40287029dc2e1906abfec2209b",
+    "ed6a9e9518862ef1c5f15d405f1b33dff5337db8dcb946a3551dc8bd0bf27496",
+    "6a8fca6c149ef71db0345a201e275a69b3950dc127d54c21cbe84fa970954bc1",
+    "fd8e89ed55893ab6df0cab65ac896785b99e802cc57e1e491e1359961e4080f1",
+    "e776bf1123a1d2205a5ab0f8c522a08fc9f1def6e496cc2669c123650867c561",
+    "f14ee6193bfa20c89d9e48d1f454a7cfe3672447fbcc5c69e60c93720a5f04d4",
+    "3232a41a361e108a0b3be793219e337eb774fc94620330d9298b0d3f346f2bc7",
+    "7b28d54e58cad02e3826acd062f7751ecc25567fac20c32f4df18a16491cf2c7",
+    "57f1c3c43381efa1dc55b9bb99cb105d48df9fe028f07c86711c731da058b027",
+    "3a52c70716e881e13760a67ea794ba2e535e2a009129dcc02f5bbf4c8e4d08b9",
+    "c73e6e9e829d1843a6f756ba6a2739be0feb5c99383360699691824966e750af",
+    "a40ef101e942b7e77f7c56f528eb619037dfc96710d962802d85a54327384ddf",
+    "7c47c0265f34b2401af3b7eb426f044dfb2f8b25ee6fe422880c4ebaff268b52",
+    "6e9d19d9452ac2c19cf052bd99a5844f36f57b9fbdf1163bfa24a4bc05d78605",
+    "a030b40be78583a04ba073eeb6d0f384d3074c883c745bb5ca8ebf6d5f4d5f72",
+    "03a7bd6862ac2ac322c6bff7f4832af04f100563f8695c42e999ec2be13487c4",
+    "cd375c16cdf350d3417dd32559af1545894812678803492ce0e766d93cfc5f27",
+    "4e7a0ff324c783d82e526cd37eb502298a5e940bf91bccfa305e6e4d6feb1700",
+    "1d0c0fb21bcbab9b5565206806a759d1e160c5ad7e9fd4dc20ef936f5b7d55cd",
+    "337c40de383278b2193bfd0bcd7428358eeb659370ca0426a43f959e6e028c5d",
+    "09f04aa661d19908976fd673c97e76bea184d14722b2ea5ef5f3ca7c0a91301a",
+    "199b29a13c6c8ec52ac9bc8098dd5e58b37e15ba1fbb92836822c61045065182",
+    "45eb979e0e921f6fa2022047fde2615fd1ba83d13d0030d6ddc8acd5b34c8a97",
+    "70ebaabe66d5396545ffd3ba2681d9cdc98731f92901a98199cac01a8ab32f4d",
+    "f7499d1d3d88faf622499bd4017b747f4a570d0095b263cd8f2880d997fef313",
+    "fe05ee12bf3d821a070cdb02b903b062e567f486f24447e164aa949cbbf3c5f6",
+    "706d8f3a5fc08772eef64085ab9031d06c1180c07943d7416e79ed9e831971a8",
+    "788e0caf45dd11167aee4aea218c29dcf8021752cd592949b3a59aacc9ad6a30",
+    "30898bfdc546eba32f4a92c0169b294ce2c46099d829d6786d93f7022fb410d9",
+    "ad27a2cc1861a5771aa333ccb2e9da73ae075e047019faeaacb2fbe3eea97846",
+    "149fa7a1d06c41fc04b12db5b4b98bb0fed24ff901385a927a97c145f0e62b77",
+    "fb413e1081843bf1d8d7cb5d6a96024d2614ee67ddf54d361908bc17f7bfc39c",
+    "0ad15741403b418eae77c8bd6bbe85e583db0cab2ff39c6ec965d84ccc4a437d",
+    "9a30e580709459dfa591c0f45eae1557c2a37e2338a71b546e5953a52c915bb3",
+    "388285ecb99815bbbd77bfef0ed199ebae7f07eab14053e06c6b35dfc4df781f",
+    "a5eb77406a024dbcbf571b57d029babd129593f88ca26ac360095f8b71ad652b",
+    "33cdb2f1ffddd417169bf469114d66528ff22e23d2f9ab69ed120d2da4fae927",
+    "93df145333222d36e9738fde1dc6203596994c83cbc03e2e27bb645795bb4812",
+    "67a0a6b057fa1ce320c0824a963d7c440a32c3421d178f97cdcf6a725755c896",
+    "7ee9ab28f6df3c9baed8850d827e10e344d435d94ed33428e7c72e299e79b5d3",
+    "c5ade037c130f2fdd63c7fb93d3a12d4faeaec9e81cd6893fbe6d2a06cf68d80",
+    "0fc1f29404d2bf1b4eb0f630c8e0ea374aaa53fd9fa04e272904c89abcea17ba",
+    "dfac35253221478f156aab06fea5c14af92b3d294b015211ffe0a3b705fb7dc8",
+    "57c3225190509a2e87cf91ddb73fe4fe1e26633696ab3002240f4b3a80945b0f",
+    "9a3e7f3dd16d23fea2177bd9750f4095bd84309978165c52e65aae99cfe37dc5",
+    "2b7cdeceed65be4bb33a87d1d034081110e67337cb768dac763a4d03b205c35b",
+    "256e1672209ab73967ad72bed6bfc4da24a61bad5157f88496cb410bab764264",
+    "9d8a23f3cda1816ca38c3ce7600e6b2b651a1457f9d24341e1d78bbd15acc852",
+    "4a27b22a6292fdc38e1e1296fa832dc5a01494b50b43ee1f4d96f08387428422",
+    "fb131b2d8be1605498fc0abe6b635822f3b4485a4cf9566b5516d793be118e4e",
+    "fe952f9821000eabbb12b246c88af4af7c53774d9c4e4822e43b6c838cece947",
+    "e3dcbc73f9c6e054f3ed9b2d2df3c57a22395c411d45cb6a2bf2710f88f969ea",
+    "d80ef45869d7d26dfabd24f799a38c6b0299f785f5505c099fed50c595aa7f7e",
+    "93cc4e0d4ca6f699316bbcee7f888a486b03ed1ceb579715dcf8b3266b7c5ba0",
+    "95c7ce297b62b7905e537449effa4644079592f7c442fde04ce0401c42d16566",
+    "f943b1da0aeb3a3eb28cc26a5f0a2f581c8f17f98eccfa8df62548a923dd97d9",
+    "0e9ba5f8febaf13c5c123e3bcd0510492d2e89b0c6deb1d5dbeb9f521d879087",
+    "eff626930ad0c350dd866b96bc351771c44dee54409fbdb5291527263814ab20",
+    "4335c7f1ae5ea98c7952ad26f410adcffc9ed660ec60f1f3ab2c3114d27d9b05",
+    "60bea2ec87437fc14ad884742aa0110d312f4ec92c21b49339e5915ff8536d0a",
+    "cf4f17d31a425f057c2d89e38a5f1295092a79913b9c9bf421316fd260a94f1e",
+    "580d943e231973d9091df2660ee4bb20a050fc72a2974d287b5cd4c3528702ae",
+    "87eeecba95dc7c9f01f49093d26b892452da0781ec659b5b2a9742a53b7eea84",
+    "ec7cf5a6fb6c52d3bade134a3a6b09828b2bc23e45f5bd7418619ce61e56596f",
+    "aae9a4b60a40ff7b5a1d11fa76b2f2b65caaf6973bc2764666bf38354b3e63cd",
+    "d63c5b19f7ac64098fd7670696f3604884eefede94a7410c6659c6f9a21c475c",
+    "de95a59be65978cc0b27818fdc6b1b05053ec44e5a4a827b45836bf007547ad3",
+    "79d6cb70bff154fd5c6fb8a902627f523a916ca11818f4d66cd0869b9a3e5dac",
+    "db81549eb1f38f450a035e6c94e1a43ec6fcbec98fb7ea31517ea29a4dbf6853",
+    "0ef0bb5d4a21da8f5b1a37c5467b84360b68de88dcb7deabd1ea6bbb92997144",
+    "72354cb9e36b9a283c0423a098ccb9cc5cbe533f6d473b16892e562514c4dcfa",
+    "47749e9501f38eb948f934dabde3f68c9d2fdaa0433edf8e09fba1ef9084559d",
+    "867a4e11c9782427d29c7495dcc812e2be7689782397dac2609a795a52b87634",
+    "3115a8c365460ee0ec0a21141f610c30e93765cbec6d069a815ae5c8fbd5ad9a",
+    "bd16ba29ea72e07ab551bde355cb5006a6a8c49187f1a9c5a7d2ff7a3fff3164",
+    "e63be79bd3cf0dbec890c8693a536ecf8edf1538a3dfe8551d51071da02b95e0",
+    "29d21a7984d6c47d8aae5bf2aa3d2e70aed38ad433285e72aa2917e3a75fc25f",
+    "68461f180ee00b89a9a4d4bc24c4118c59a2156cfde1d0fb126ff1d9f9587718",
+    "3ab23045df92391c095db3032c01cadbadc111b3c1093fc9d71a3007f0c84c8e",
+    "7bd9746a2e9078790941c20b6ad13deb059005eff133938937b54d78b903933a",
+    "6bc9a9d952ec852ac46614f61dfacd515ef6990e94831d5b57bdc19f71f1f693",
+    "33feca7308b5059a2fc7cce60612c8f311d76ff227d1465a3641075a87821610",
+    "b399f844bf95579711b36c9da2999ae1c5fc800f91c6f7e3a0d88409cf761095",
+    "dc48516a71e40e2b8666b29681cdbcab92b1e52d5064c56af7f212f7116683b4",
+    "08b712a13847c61e92515b2afb5b4cdbb4fbbc56ddde6631fe278d6a15452f48",
+    "a3d4da77cdc9a7f3ad68266fc7c3d86354cfdfd479fc1e4e0127651bb9021d64",
+    "22688df4fe5e5151827fb534fcd2427a53ca1ecf16bbf117f6fb2360e3bcd1d5",
+    "35a774b7477c10ed9700206b69981694e9941b745695f5f866dfa68d55264431",
+    "eb5469cbf52f946686051522725bd08ff4a4f7569818b2b68218a60bac5bfe0f",
+    "c220182c8a11402207b932d17a257b0b7efd015257429b5dd00908d410f46c21",
+    "3e0a3053aa3f030006528aaf1f63676f489f720eebbe2703ffc2e88500e4a04a",
+    "92d47a5852a7bb1ac32db73183e69daf0178dd1993ec4960cf47935d86f84922",
+    "45080e6423ccdb7bb5636a9ee9272085dc75aa92bd9acc3f4a5d9d91311ca3d4",
+    "fab9f7a3a452a99eddc475dbc48356faf145ac51a979dec82af2519fd3ccf9e2",
+    "d850e0b0af2cb7d00805a90bb7bcdc22bbea49eb3c78e1793dd8c109ad9a1c51",
+    "d972839583dfe519aee8d976615404f83cf07131430e1f59101e46acad07107c",
+    "27e0a41c713e424ef964fa8e86c0dc13ed1488ae4a5d06fc1ceb4d257597036a",
+    "a41606d87e1c6c003b63c5c8f0c4179261a8fbd09b65c7d5c754f406366c8147",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66",
+    "07d00438dda1e9df418393942022fedfb0478dfaeecea92148f04391a129cf66"
+  ],
+  "closeupCrops": {
+    "root": [
+      982,
+      790,
+      1342,
+      958
+    ],
+    "floor": [
+      982,
+      481,
+      1342,
+      625
+    ],
+    "middle": [
+      1078,
+      650,
+      1246,
+      798
+    ]
+  },
+  "source": "Approved static artwork + reference-edited cap loop + pixel-part animation; unedited old real-game screenshot background. Material composite recording, not newly integrated gameplay.",
+  "particleEmitters": 0,
+  "corePackage": {
+    "date": "2026-10-03",
+    "status": "implemented-awaiting-review",
+    "authorizedForCoreIntegration": false,
+    "head": {
+      "file": "draft/eruption-head-loop.png",
+      "frameSize": [
+        180,
+        96
+      ],
+      "columns": 4,
+      "rows": 2,
+      "frames": 8,
+      "bounds": [
+        {
+          "x": 34,
+          "y": 7,
+          "width": 110,
+          "height": 85
+        },
+        {
+          "x": 34,
+          "y": 4,
+          "width": 110,
+          "height": 88
+        },
+        {
+          "x": 34,
+          "y": 1,
+          "width": 110,
+          "height": 91
+        },
+        {
+          "x": 34,
+          "y": 0,
+          "width": 110,
+          "height": 92
+        },
+        {
+          "x": 34,
+          "y": 0,
+          "width": 110,
+          "height": 92
+        },
+        {
+          "x": 34,
+          "y": 4,
+          "width": 110,
+          "height": 88
+        },
+        {
+          "x": 34,
+          "y": 4,
+          "width": 110,
+          "height": 88
+        },
+        {
+          "x": 34,
+          "y": 4,
+          "width": 110,
+          "height": 88
+        }
+      ],
+      "pivot": [
+        90,
+        6
+      ],
+      "source": "modified",
+      "frameMs": 70
+    },
+    "outer": {
+      "file": "draft/eruption-outer-pulse.png",
+      "frameSize": [
+        120,
+        384
+      ],
+      "columns": 4,
+      "rows": 2,
+      "frames": 8,
+      "bounds": [
+        {
+          "x": 10,
+          "y": 0,
+          "width": 101,
+          "height": 384
+        },
+        {
+          "x": 10,
+          "y": 0,
+          "width": 101,
+          "height": 384
+        },
+        {
+          "x": 10,
+          "y": 0,
+          "width": 101,
+          "height": 384
+        },
+        {
+          "x": 10,
+          "y": 0,
+          "width": 101,
+          "height": 384
+        },
+        {
+          "x": 10,
+          "y": 0,
+          "width": 101,
+          "height": 384
+        },
+        {
+          "x": 10,
+          "y": 0,
+          "width": 101,
+          "height": 384
+        },
+        {
+          "x": 10,
+          "y": 0,
+          "width": 101,
+          "height": 384
+        },
+        {
+          "x": 10,
+          "y": 0,
+          "width": 101,
+          "height": 384
+        }
+      ],
+      "pivot": [
+        60,
+        192
+      ],
+      "source": "modified",
+      "frameMs": 70,
+      "uvPeriodPx": 384,
+      "pulse": "8 native opacity/contour phases shared by the entire column; no axis scale"
+    },
+    "core": {
+      "file": "draft/eruption-core-pulse.png",
+      "frameSize": [
+        120,
+        384
+      ],
+      "columns": 4,
+      "rows": 2,
+      "frames": 8,
+      "bounds": [
+        {
+          "x": 45,
+          "y": 0,
+          "width": 30,
+          "height": 384
+        },
+        {
+          "x": 45,
+          "y": 0,
+          "width": 30,
+          "height": 384
+        },
+        {
+          "x": 45,
+          "y": 0,
+          "width": 30,
+          "height": 384
+        },
+        {
+          "x": 45,
+          "y": 0,
+          "width": 30,
+          "height": 384
+        },
+        {
+          "x": 45,
+          "y": 0,
+          "width": 30,
+          "height": 384
+        },
+        {
+          "x": 45,
+          "y": 0,
+          "width": 30,
+          "height": 384
+        },
+        {
+          "x": 45,
+          "y": 0,
+          "width": 30,
+          "height": 384
+        },
+        {
+          "x": 45,
+          "y": 0,
+          "width": 30,
+          "height": 384
+        }
+      ],
+      "pivot": [
+        60,
+        192
+      ],
+      "source": "modified",
+      "frameMs": 70,
+      "uvPeriodPx": 384,
+      "pulse": "8 native opacity/contour phases shared by the entire column; no axis scale"
+    },
+    "scrollCanvasPxPerSec": {
+      "core": 1550,
+      "outer": 410
+    },
+    "scrollWorldUnitsPerSec": {
+      "core": 3229.1666666666665,
+      "outer": 854.1666666666666
+    },
+    "texturePeriodPx": 384,
+    "headBodyJoin": {
+      "headTopAtFrontMinus": 6,
+      "bodyBeginsAtHeadRow": 60,
+      "overlapRows": [
+        60,
+        96
+      ],
+      "headFadeRows": [
+        80,
+        96
+      ],
+      "bodyRevealRows": [
+        60,
+        80
+      ],
+      "uvReference": "absolute canvasY minus source floor; add positive speed*time for upward motion"
+    },
+    "pulseFrameMs": 70,
+    "particleEmitters": 0,
+    "checks": [
+      "static pixel hashes unchanged",
+      "core/outer first and last rows equal each pulse frame",
+      "all UV sampling uses one continuous field per layer",
+      "no draw geometry/lines or runtime axis stretch"
+    ],
+    "outerFade": {
+      "file": "draft/eruption-outer-fade.png",
+      "frameSize": [
+        120,
+        384
+      ],
+      "columns": 4,
+      "rows": 2,
+      "frames": 8,
+      "bounds": [
+        {
+          "x": 10,
+          "y": 0,
+          "width": 100,
+          "height": 384
+        },
+        {
+          "x": 16,
+          "y": 0,
+          "width": 88,
+          "height": 384
+        },
+        {
+          "x": 14,
+          "y": 0,
+          "width": 92,
+          "height": 384
+        },
+        {
+          "x": 22,
+          "y": 0,
+          "width": 76,
+          "height": 384
+        },
+        {
+          "x": 24,
+          "y": 0,
+          "width": 72,
+          "height": 384
+        },
+        {
+          "x": 28,
+          "y": 0,
+          "width": 64,
+          "height": 384
+        },
+        {
+          "x": 34,
+          "y": 0,
+          "width": 52,
+          "height": 384
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "pivot": [
+        60,
+        192
+      ],
+      "source": "modified",
+      "frameMs": 50,
+      "notes": "Existing source pixels cropped narrower and stepped alpha during400ms; no axis stretch"
+    },
+    "coreFade": {
+      "file": "draft/eruption-core-fade.png",
+      "frameSize": [
+        120,
+        384
+      ],
+      "columns": 4,
+      "rows": 2,
+      "frames": 8,
+      "bounds": [
+        {
+          "x": 45,
+          "y": 0,
+          "width": 30,
+          "height": 384
+        },
+        {
+          "x": 48,
+          "y": 0,
+          "width": 24,
+          "height": 384
+        },
+        {
+          "x": 47,
+          "y": 0,
+          "width": 26,
+          "height": 384
+        },
+        {
+          "x": 50,
+          "y": 0,
+          "width": 20,
+          "height": 384
+        },
+        {
+          "x": 49,
+          "y": 0,
+          "width": 22,
+          "height": 384
+        },
+        {
+          "x": 52,
+          "y": 0,
+          "width": 16,
+          "height": 384
+        },
+        {
+          "x": 54,
+          "y": 0,
+          "width": 12,
+          "height": 384
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "pivot": [
+        60,
+        192
+      ],
+      "source": "modified",
+      "frameMs": 50,
+      "notes": "Existing source pixels cropped narrower and stepped alpha during400ms; no axis stretch"
+    }
+  },
+  "missing": [
+    "Formal-scene runtime integration/player-operation acceptance",
+    "Remaining unshown shaft-jet effects/audio"
+  ],
+  "files": {
+    "eruption-animation.webm": 4276934,
+    "eruption-animation-quarter-speed.webm": 4276960
+  },
+  "checks": [
+    "Static image hashes locked",
+    "Approved pressure files and prior manifest entries unchanged; manifest extended with approved eruption group",
+    "No engine or gameplay edits",
+    "Continuous UV each layer, no stacked texture blocks",
+    "Quarter stream-copy: identical encoded video packets"
+  ],
+  "approval": {
+    "date": "2026-10-03",
+    "scope": "Current eruption-animation.webm and quarter-speed material preview: root grate open/hold/close and hot-mouth lateral vapor, seamless two-layer upward UV flow and shared pulse, floor grate/vapor crossings, rolling steam head, narrow intermittent fade;9 sheets80 frames. Authorized for core integration; excludes remaining ring/lift/player statuses and whole-skill runtime/balance.",
+    "authorization": "已授权交给核心接入",
+    "runtimeAcceptance": "pending"
+  }
+}

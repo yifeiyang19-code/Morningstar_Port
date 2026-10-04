@@ -1,0 +1,103 @@
+{
+  "date": "2026-09-29",
+  "status": "user-approved",
+  "scope": "普通路线：吃力慢举、挥击先慢后快、拖影与慢收势",
+  "animations": [
+    {
+      "id": "windup",
+      "sheet": "blue-anchor-windup",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        180,
+        300,
+        380,
+        280,
+        240,
+        220
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "sweep",
+      "sheet": "blue-anchor-sweep",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        150,
+        100,
+        50,
+        30,
+        10,
+        10
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "recover",
+      "sheet": "blue-anchor-recover",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        200,
+        100,
+        110,
+        130,
+        150,
+        160
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "sweep-smear",
+      "sheet": "blue-anchor-sweep-smear",
+      "frames": [
+        0,
+        1
+      ],
+      "durationsMs": [
+        30,
+        10
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": []
+    }
+  ],
+  "sha256": {
+    "windup-frames.png": "0446bb5f0e9b9b4539c05cdea1387ef479501b4d4c829799e5d154b0593f0e4a",
+    "sweep-frames.png": "10097ef6a57cb7a8ac8c95e163f138f1d486fe236a5bbfbe42792eba9a7145d3",
+    "recover-frames.png": "ff4031ad118054b229c95341fd6fc7e7bcc3f82e4e3ac34fb720826b9362b081",
+    "sweep-smear.png": "8751b4c4ccb3bf7299918a3a48fd1e92536b96561ed2e4c9cd6139a4ff6d8485",
+    "source/motion-preview.gif": "b05bec3621d63b06b348296be7fe1bf99c7d36c2b7ccc77309a1edaffc5f4a6f"
+  },
+  "excludes": [
+    "完整锚链特效",
+    "实机接入与表现",
+    "本轮未单独确认卡住拉扯节奏"
+  ]
+}

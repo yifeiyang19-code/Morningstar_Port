@@ -1,0 +1,552 @@
+{
+  "schemaVersion": 1,
+  "packageId": "skill.anchor-sweep.impact",
+  "kind": "skill",
+  "status": "incomplete",
+  "authorizedForCoreIntegration": false,
+  "sheets": [
+    {
+      "id": "crate-impact-sparks",
+      "file": "crate-impact-sparks.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 8,
+      "rows": 1,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 12,
+        "y": 24
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "core",
+      "stretch": "none",
+      "palette": "palettes/sparks.png"
+    },
+    {
+      "id": "crate-impact-dust",
+      "file": "crate-impact-dust.png",
+      "frameWidth": 192,
+      "frameHeight": 96,
+      "columns": 8,
+      "rows": 1,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 96,
+        "y": 80
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "smoke",
+      "stretch": "none",
+      "palette": "palettes/dust.png"
+    },
+    {
+      "id": "ground-impact",
+      "file": "ground-impact.png",
+      "frameWidth": 192,
+      "frameHeight": 96,
+      "columns": 8,
+      "rows": 1,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 96,
+        "y": 80
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "smoke",
+      "stretch": "none",
+      "palette": "palettes/dust.png"
+    },
+    {
+      "id": "ground-crack",
+      "file": "ground-crack.png",
+      "frameWidth": 192,
+      "frameHeight": 48,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 96,
+        "y": 12
+      },
+      "mirrorX": true,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "decal",
+      "stretch": "none",
+      "palette": "palettes/metal.png"
+    }
+  ],
+  "animations": [
+    {
+      "id": "crate-impact-sparks",
+      "sheet": "crate-impact-sparks",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "crate-impact-dust",
+      "sheet": "crate-impact-dust",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "ground-impact",
+      "sheet": "ground-impact",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "ground-crack",
+      "sheet": "ground-crack",
+      "frames": [
+        0
+      ],
+      "durationsMs": [
+        100
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    }
+  ],
+  "frameData": {
+    "crate-impact-sparks": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 7,
+          "y": 14,
+          "width": 9,
+          "height": 7
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 4,
+          "y": 9,
+          "width": 16,
+          "height": 13
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 3,
+          "y": 4,
+          "width": 18,
+          "height": 18
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 2,
+          "y": 8,
+          "width": 18,
+          "height": 13
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 4,
+          "y": 13,
+          "width": 14,
+          "height": 8
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 8,
+          "y": 9,
+          "width": 8,
+          "height": 12
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 8,
+          "y": 17,
+          "width": 7,
+          "height": 3
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 11,
+          "y": 18,
+          "width": 2,
+          "height": 2
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "crate-impact-dust": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 59,
+          "y": 41,
+          "width": 74,
+          "height": 38
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 14,
+          "y": 11,
+          "width": 162,
+          "height": 68
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 11,
+          "y": 5,
+          "width": 169,
+          "height": 74
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 17,
+          "y": 11,
+          "width": 156,
+          "height": 68
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 14,
+          "y": 8,
+          "width": 165,
+          "height": 71
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 20,
+          "y": 12,
+          "width": 149,
+          "height": 67
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 18,
+          "y": 22,
+          "width": 151,
+          "height": 57
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 35,
+          "y": 40,
+          "width": 125,
+          "height": 39
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "ground-impact": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 58,
+          "y": 52,
+          "width": 77,
+          "height": 29
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 29,
+          "y": 38,
+          "width": 138,
+          "height": 44
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 11,
+          "y": 24,
+          "width": 167,
+          "height": 58
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 8,
+          "y": 11,
+          "width": 176,
+          "height": 71
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 17,
+          "y": 24,
+          "width": 153,
+          "height": 57
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 21,
+          "y": 18,
+          "width": 152,
+          "height": 63
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 32,
+          "y": 25,
+          "width": 127,
+          "height": 60
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 60,
+          "y": 45,
+          "width": 70,
+          "height": 38
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "ground-crack": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 0,
+          "y": 12,
+          "width": 192,
+          "height": 25
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ]
+  },
+  "audio": [],
+  "sources": [
+    {
+      "files": [
+        "crate-impact-sparks.png"
+      ],
+      "classification": "modified",
+      "origin": "source/crate-sparks-expanded-source.png; imagegen with existing mech friction-sparks/impact-dust reference; original commit 09c36bd",
+      "license": "existing-project-reference and project-generated-art",
+      "changes": "Reused existing cleaned PNG byte-for-byte; no artwork changes in this delivery"
+    },
+    {
+      "files": [
+        "crate-impact-dust.png"
+      ],
+      "classification": "modified",
+      "origin": "source/crate-dust-expanded-source.png; imagegen with existing mech friction-sparks/impact-dust reference; original commit 09c36bd",
+      "license": "existing-project-reference and project-generated-art",
+      "changes": "Reused existing cleaned PNG byte-for-byte; no artwork changes in this delivery"
+    },
+    {
+      "files": [
+        "ground-impact.png"
+      ],
+      "classification": "new",
+      "origin": "source/ground-impact-source.png; imagegen with existing mech friction-sparks/impact-dust reference; original commit 68ce06f",
+      "license": "existing-project-reference and project-generated-art",
+      "changes": "Reused existing cleaned PNG byte-for-byte; no artwork changes in this delivery"
+    },
+    {
+      "files": [
+        "ground-crack.png"
+      ],
+      "classification": "new",
+      "origin": "source/ground-crack-source.png; imagegen with existing mech friction-sparks/impact-dust reference; original commit 68ce06f",
+      "license": "existing-project-reference and project-generated-art",
+      "changes": "Reused existing cleaned PNG byte-for-byte; no artwork changes in this delivery"
+    }
+  ],
+  "approvals": [],
+  "authorization": false,
+  "activeRequirement": false,
+  "cancelledByUser": true,
+  "cancellation": {
+    "date": "2026-09-30",
+    "source": "direct user instruction in skill VFX material thread",
+    "scope": [
+      "crate-impact-sparks",
+      "crate-impact-dust",
+      "ground-impact",
+      "ground-crack"
+    ],
+    "rule": "Cancel crate-launch sparks, crate-launch dust burst, anchor ground shockwave/debris and ground crack decal. Preserve actual crate radial launch gameplay.",
+    "preserve": [
+      "warning",
+      "crate-outline",
+      "wind-pressure",
+      "approved mech/anchor/chain presentation",
+      "separate A4 guard-break effects"
+    ],
+    "historicalAssetsRetained": true
+  }
+}

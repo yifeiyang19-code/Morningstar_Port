@@ -1,0 +1,132 @@
+{
+  "a0": {
+    "hip": [
+      77,
+      114
+    ],
+    "shoulder": [
+      93,
+      94
+    ],
+    "head": [
+      100,
+      85
+    ],
+    "feet": [
+      {
+        "x": 66,
+        "y": 128
+      },
+      {
+        "x": 116,
+        "y": 128
+      }
+    ],
+    "grip": [
+      120,
+      105
+    ],
+    "bodyLeanDegrees": 38.66,
+    "purpose": "Low crouch; rear-loaded hip; firm forward sole; torso probes right.",
+    "bounds": {
+      "x": 53,
+      "y": 76,
+      "width": 73,
+      "height": 52
+    },
+    "sourceGroundY": 128
+  },
+  "dash": {
+    "hip": [
+      91,
+      105
+    ],
+    "shoulder": [
+      112,
+      84
+    ],
+    "head": [
+      125,
+      74
+    ],
+    "feet": [
+      {
+        "x": 64,
+        "y": 128
+      }
+    ],
+    "raisedFootBottom": 124,
+    "grip": [
+      138,
+      99
+    ],
+    "bodyLeanDegrees": 45.0,
+    "leadingArmorX": 145,
+    "rearLegAxis": [
+      [
+        87,
+        102
+      ],
+      [
+        80,
+        106
+      ],
+      [
+        70,
+        113
+      ]
+    ],
+    "purpose": "45 degree forward drive; front shoulder/arm leads; trailing leg extends; back housing sweeps left.",
+    "bounds": {
+      "x": 51,
+      "y": 65,
+      "width": 94,
+      "height": 63
+    },
+    "sourceGroundY": 128
+  },
+  "brake": {
+    "hip": [
+      82,
+      105
+    ],
+    "shoulder": [
+      98,
+      83
+    ],
+    "head": [
+      103,
+      70
+    ],
+    "feet": [
+      {
+        "x": 68,
+        "y": 128
+      },
+      {
+        "x": 125,
+        "y": 128
+      }
+    ],
+    "grip": [
+      102,
+      99
+    ],
+    "bodyLeanDegrees": 36.03,
+    "frontFootAheadOfHip": 43,
+    "skidSpace": {
+      "x": 105,
+      "y": 128,
+      "width": 45,
+      "height": 24
+    },
+    "purpose": "Front leg reaches to brake; hip sits behind it; torso is carried forward before later recoil. Foot FX remain separate.",
+    "bounds": {
+      "x": 54,
+      "y": 61,
+      "width": 81,
+      "height": 67
+    },
+    "sourceGroundY": 128
+  }
+}

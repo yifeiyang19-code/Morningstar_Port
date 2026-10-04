@@ -1863,6 +1863,14 @@
         "lock-line-flash"
       ],
       "gameplayBoundary": "Uses existing actual lock/fire events; no change to targeting rules, lock window, projectile speed or launch sequence. Full integrated skill and other candidate effects still await acceptance."
+    },
+    {
+      "date": "2026-10-02",
+      "scope": "Existing item1 Boss-purple release ripple and items2/6 approved whole-crate purple visual integration; player collision is not a launched crate visual terminal. No new sheet, tint, launch-speed value, reflection artwork or whole-skill visual approval.",
+      "status": "user-approved",
+      "authorization": "已授权交给核心接入",
+      "source": "direct user: 特效允许技能接入紫色释放技能脉冲，紫光。但是技能侧现在需要让货箱命中玩家后继续飞行一段时间至最大飞行距离。因此和你同步。",
+      "interpretation": "purple release pulse uses existing approved magnetic-field eight-frame sheet; purple light uses approved native crate wrap/terrain-body variants."
     }
   ]
 }

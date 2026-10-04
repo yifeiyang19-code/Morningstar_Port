@@ -1,0 +1,63 @@
+{
+  "coordinateSystem": "worldpixels input, native texture sockets;25/12 fixedscale",
+  "wheel": {
+    "nominalWorldDiameter": 140,
+    "nativeDiameter": 67,
+    "nativeWorldDiameter": 139.58333333333334,
+    "pivot": [
+      36.5,
+      36.5
+    ],
+    "inputAnchor": "valve x,wheelCenterY=feet-70",
+    "clockwisePositive": true,
+    "degreesPerStepCandidate": 90,
+    "prepaintedAngleIncrement": 7.5,
+    "angleCount": 48,
+    "noRuntimeRotation": true
+  },
+  "indicator": {
+    "stepFrames": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "mountCandidateSocket": [
+      -26.5,
+      36.5
+    ],
+    "mapFinalAttachmentPending": true
+  },
+  "flow": {
+    "direction": "east/right",
+    "nativePeriod": 48,
+    "repeatX": true,
+    "tailCrop": true,
+    "noLineWidthScaling": true,
+    "clock": "worldMs",
+    "bindOnlyToActualMainTrunkGeometry": true
+  },
+  "turretBoost": {
+    "attachmentPending": true,
+    "allWorkingBoostedTurretsRequired": true,
+    "doNotInferAutoTurretOnly": true
+  },
+  "budgets": {
+    "independentEmitters": 0,
+    "eachTurningValveSprites": 3,
+    "fourValvesMaxSprites": 12,
+    "eachImpactBakedSparkClusters": 6,
+    "fourSimultaneousImpactsBakedClusters": 24
+  },
+  "notDefinedByArt": [
+    "collision",
+    "damage",
+    "jetdirection/range",
+    "turretpower",
+    "valveopen/decaytime"
+  ],
+  "sourcesSha256": {
+    "handwheel-imagegen.png": "d04b210e80b4f613da23384ad5807b1131427c1d4f5715af3b3ed3c55e7f20e2",
+    "indicator-imagegen.png": "051dac065409b742dfb215ba18449fd5a40b2c730d5a01fc8508331b1a8046ce"
+  }
+}

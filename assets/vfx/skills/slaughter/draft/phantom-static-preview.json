@@ -1,0 +1,130 @@
+{
+  "date": "2026-10-03",
+  "status": "implemented-awaiting-review",
+  "authorizedForCoreIntegration": false,
+  "canvas": [
+    1920,
+    1080
+  ],
+  "zoom": 0.48,
+  "scale": {
+    "numerator": 25,
+    "denominator": 12
+  },
+  "base": "C:\\Users\\yifei\\.codex\\worktrees\\boss-vfx-fx\\Morningstar_Port\\assets\\vfx\\skills\\slaughter\\source\\phantom-flight-live-reference.png",
+  "baseSha256": "76f8f58f2ef8decb0e6395490c84f2986be44e5fa4254dcedeacb7613bb63e61",
+  "kind": "Supplementary-effect static material composite on untouched historical actual-game screenshot. Shows multiple phases together; not a new integrated runtime screenshot.",
+  "files": [
+    "draft/phantom-static-composite.png",
+    "draft/phantom-static-gray.png"
+  ],
+  "placements": [
+    {
+      "id": "ghost-purple",
+      "pivotCanvas": [
+        594,
+        556
+      ],
+      "sourceFrame": 5,
+      "pivot": [
+        128,
+        224
+      ],
+      "opacity": 0.25098039215686274,
+      "source": "C:\\Users\\yifei\\.codex\\worktrees\\boss-vfx-fx\\Morningstar_Port\\assets\\images\\rework\\purple_melee_original_pixels_v1.png",
+      "sourceSha256": "9c0317b8ccc9115c286b19ac45403dd397fb566428f7a838d20e992ee9ca2622",
+      "sourceClassification": "direct-use",
+      "frameCount": 1
+    },
+    {
+      "id": "ghost-green",
+      "pivotCanvas": [
+        740,
+        556
+      ],
+      "sourceFrame": 5,
+      "pivot": [
+        128,
+        224
+      ],
+      "opacity": 0.3764705882352941,
+      "source": "C:\\Users\\yifei\\.codex\\worktrees\\boss-vfx-fx\\Morningstar_Port\\assets\\images\\rework\\green_melee_original_pixels_v1.png",
+      "sourceSha256": "5608c68e0806b075291fbb76b016c08578a61bd2a535d0130a8485cdece7752a",
+      "sourceClassification": "direct-use",
+      "frameCount": 1
+    },
+    {
+      "id": "speed-lines-green",
+      "pivotCanvas": [
+        398,
+        472
+      ],
+      "opacity": 0.65
+    },
+    {
+      "id": "speed-lines-purple",
+      "pivotCanvas": [
+        934,
+        473
+      ],
+      "opacity": 0.85
+    },
+    {
+      "id": "ground-dust",
+      "pivotCanvas": [
+        941,
+        557
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "ground-rain",
+      "pivotCanvas": [
+        938,
+        557
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "terrain-cut-purple",
+      "pivotCanvas": [
+        1796,
+        489
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "terrain-sparks",
+      "pivotCanvas": [
+        1796,
+        489
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "hit-slash-green",
+      "pivotCanvas": [
+        1836,
+        525
+      ],
+      "opacity": 1
+    },
+    {
+      "id": "parry-sparks",
+      "pivotCanvas": [
+        972,
+        529
+      ],
+      "opacity": 0.8
+    }
+  ],
+  "sourceSummary": {
+    "directUse": "Two one-frame ghosts derived from existing original mechs at integer2 canvas size",
+    "new": "Ten one-frame reference-edited supplementary textures; palette variants included"
+  },
+  "missing": [
+    "User static visual confirmation",
+    "Animation frames",
+    "Formal manifest and runtime integration authorization"
+  ]
+}

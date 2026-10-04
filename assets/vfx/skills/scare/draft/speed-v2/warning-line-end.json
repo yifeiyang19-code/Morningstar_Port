@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "packageId": "skills.scare",
+  "id": "warning-line-end",
+  "date": "2026-10-03",
+  "status": "implemented-awaiting-review",
+  "reviewState": "pending",
+  "authorizedForCoreIntegration": false,
+  "directionApproved": true,
+  "animationVisualApprovalPending": true,
+  "socketsPending": false,
+  "file": "draft/speed-v2/warning-line-end.png",
+  "frameWidth": 12,
+  "frameHeight": 8,
+  "columns": 5,
+  "rows": 1,
+  "frameCount": 5,
+  "margin": 0,
+  "spacing": 0,
+  "pivot": {
+    "x": 12,
+    "y": 4
+  },
+  "scale": {
+    "numerator": 25,
+    "denominator": 12
+  },
+  "mirrorX": true,
+  "stretch": "none",
+  "alphaMode": "binary",
+  "alphaLevels": [
+    0,
+    255
+  ],
+  "blendMode": "normal",
+  "layerRole": "warning",
+  "palette": "source/speed/warning-line-danger-palette.png",
+  "paletteSources": [
+    {
+      "file": "source/speed/warning-line-danger-palette.png",
+      "sha256": "c10f71cfe5f51ece142f6de824c36f8eb32ad9d0252d44b8ef201fcf92f33266",
+      "classification": "direct"
+    }
+  ],
+  "frameData": [
+    {
+      "frame": 0,
+      "bounds": {
+        "x": 0,
+        "y": 3,
+        "width": 12,
+        "height": 3
+      },
+      "sockets": {
+        "target": {
+          "x": 12,
+          "y": 4
+        }
+      },
+      "contacts": []
+    },
+    {
+      "frame": 1,
+      "bounds": {
+        "x": 0,
+        "y": 3,
+        "width": 12,
+        "height": 3
+      },
+      "sockets": {
+        "target": {
+          "x": 12,
+          "y": 4
+        }
+      },
+      "contacts": []
+    },
+    {
+      "frame": 2,
+      "bounds": {
+        "x": 0,
+        "y": 3,
+        "width": 12,
+        "height": 3
+      },
+      "sockets": {
+        "target": {
+          "x": 12,
+          "y": 4
+        }
+      },
+      "contacts": []
+    },
+    {
+      "frame": 3,
+      "bounds": {
+        "x": 0,
+        "y": 3,
+        "width": 12,
+        "height": 3
+      },
+      "sockets": {
+        "target": {
+          "x": 12,
+          "y": 4
+        }
+      },
+      "contacts": []
+    },
+    {
+      "frame": 4,
+      "bounds": {
+        "x": 0,
+        "y": 3,
+        "width": 12,
+        "height": 3
+      },
+      "sockets": {
+        "target": {
+          "x": 12,
+          "y": 4
+        }
+      },
+      "contacts": []
+    }
+  ],
+  "animations": [
+    {
+      "id": "warning-line-end-loop",
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "durationsMs": [
+        90,
+        90,
+        90,
+        90
+      ],
+      "loop": true,
+      "holdLast": false
+    },
+    {
+      "id": "warning-line-end-lock-flash",
+      "frames": [
+        4
+      ],
+      "durationsMs": [
+        50
+      ],
+      "loop": false,
+      "holdLast": false
+    }
+  ],
+  "source": {
+    "originalPackage": "skills.rail-tether",
+    "originalFiles": [
+      "assets/vfx/skills/rail-tether/lock-line-body.png",
+      "assets/vfx/skills/rail-tether/lock-line-flash.png"
+    ],
+    "sourceArtworkApproval": "2026-10-01 magnetic lock line approval; approval does not extend to this derived scare candidate",
+    "runtimeFilesAreLocal": true,
+    "localCopies": [
+      {
+        "file": "source/speed/warning-line-magnetic-body-reference.png",
+        "sha256": "9afc6732fe7d4cd11559339e0834f073d8df1855d71cc5691471efb6cfb12f25",
+        "classification": "direct"
+      },
+      {
+        "file": "source/speed/warning-line-magnetic-flash-reference.png",
+        "sha256": "d7a2da4f469b5184c2efe56da937b43724b9fa3fd384e83d9decdda0870e718f",
+        "classification": "direct"
+      }
+    ]
+  },
+  "derivation": {
+    "method": "Exact terminal-three-row crops from each approved bitmap frame; independent endpoint placement",
+    "originalRowRange": [
+      16,
+      19
+    ],
+    "originalXRange": [
+      108,
+      120
+    ]
+  },
+  "direction": "canonical right-facing; mirror bitmap and registration for left-facing",
+  "runtimeIntegrationProduced": false,
+  "gameCodeModified": false,
+  "formalManifestProduced": false,
+  "frameRgbaSha256": [
+    "be40ff2f6ac038f81511230bd04927db4751bfe20cfe48f10daad4bc71f093cc",
+    "ed70df04fd945132c7b6eb5fcae9a4eb473a29dbe567d0836ca0609ccbc83f20",
+    "2e0f4c51523067d0c106d4be9d672b45e83b5946098b7c06f276a1853f6b020f",
+    "23872441a477f3dd7330dab687f0e03dd545ae741f53c21dad01f3b5744f3c86",
+    "7cfc249a0d636165aae04884d6fdf0330e4adea0df670971698f1d5294b8dcce"
+  ],
+  "checks": {
+    "allFramesUnique": true,
+    "palettePixelsOutside": 0,
+    "alphaOutsidePolicy": [],
+    "noAxisStretch": true,
+    "noWholeFrameTranslation": true,
+    "nativeSheetMaximum2048": true,
+    "allFrameBoundsAndSockets": true
+  },
+  "centerLineNativeThicknessPixels": 3,
+  "visualFlashMs": 50,
+  "flashTrigger": "Actual lock completion / rush activation; does not add warning delay or change launch time",
+  "placement": {
+    "repeat": "Start at locked source with pivot0,4; repeat at25/12, crop final tile only",
+    "end": "Anchor pivot12,4 at actual locked endpoint, over terminal12 native pixels; crop when line shorter",
+    "mirroring": "Reverse tile order and mirror bitmap/pivot at same native thickness"
+  },
+  "timingRule": "Warning duration and progress come from real skill clock; loop/flash timing is visual only",
+  "pngSha256": "f951e9a5eba5802abd16afb1569b6f2e9e2c10e7bea9ca18b1393acfdd1a86ba"
+}
