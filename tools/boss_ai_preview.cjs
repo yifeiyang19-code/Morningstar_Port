@@ -41,7 +41,7 @@ import { installCunningGame } from './Systems/boss-ai/CunningBootstrap.js';
 installCunningGame(bossAiGame, bossAiDiagnostic?{phaseOverride:()=> 'II',diagnosticSinglePloy:bossAiSinglePloy,language:bossAiLanguage}:{language:bossAiLanguage});
 import { installCunningPreviewControls } from './Systems/boss-ai/CunningPreviewControls.js';
 window.__bossAiPreviewDependency = ${JSON.stringify(dependency)};
-if(bossAiDiagnostic)bossAiGame.events.on('poststep',()=>{const s=bossAiGame.scene.getScene('FullPortScene');if(s?.ready&&s.cunning&&!s.cunningControls){s.cunningControls=true;installCunningPreviewControls(s,{diagnosticSinglePloy:bossAiSinglePloy});s.events.once('shutdown',()=>{s.cunningControls=false;});}});
+if(bossAiDiagnostic)bossAiGame.events.on('poststep',()=>{const s=bossAiGame.scene.getScene('FullPortScene');if(s?.ready&&s.cunning?.e===s.encounter&&s.cunningControls?.e!==s.encounter){installCunningPreviewControls(s,{diagnosticSinglePloy:bossAiSinglePloy});}});
 window.__bossAi = { game:bossAiGame, scene:()=>bossAiGame.scene.getScene('FullPortScene') };`);
       }
       const type={'.js':'text/javascript','.mjs':'text/javascript','.html':'text/html','.png':'image/png','.jpg':'image/jpeg','.json':'application/json','.mp3':'audio/mpeg','.wav':'audio/wav','.ogg':'audio/ogg','.webm':'video/webm'};
