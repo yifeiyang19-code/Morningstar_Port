@@ -1,5 +1,66 @@
 import {buildDockBasementInterface} from './interfaces.js';
 
+// 2026-10-04: crop only after the approved large ship and its closed shell
+// actually exist in this layout. An older map-east checkout must keep its seal.
+const DOCK_TRIM_HULL=[[12100,4096],[20800,4096],[20800,7808],[20400,7900],[12500,7900],[12100,7808]];
+const DOCK_TRIM_SHELL=[
+ ['Ship outer wall lower',12100,6272,80,1628],
+ ['Ship outer wall lower',20720,6272,80,1628],
+ ['Ship keel',12180,7808,8540,92],
+];
+function cropDockBasement(d,dockSeal,exteriorSeal){
+ const original=[11384,7040,10632,1030];
+ const coordinatesMatch=(a,b)=>Array.isArray(a)&&a.length===b.length&&
+  a.every((value,index)=>Array.isArray(value)?coordinatesMatch(value,b[index]):value===b[index]);
+ const hullReady=coordinatesMatch(d.ship.interior,DOCK_TRIM_HULL);
+ const shell=DOCK_TRIM_SHELL.map(([name,...r])=>d.solids.find(o=>o.name===name&&
+  coordinatesMatch([o.x,o.y,o.w,o.h],r)));
+ const shellReady=shell.every(Boolean),ready=hullReady&&shellReady;
+ const cornerPolygons=[
+  [[12100,7808],[12500,7900],[12100,7900]],
+  [[20800,7808],[20800,7900],[20400,7900]],
+ ];
+ const retainedPolygons=[
+  [[11384,7040],[12100,7040],[12100,7808],[12500,7900],[11384,7900]],
+  [[20800,7040],[22016,7040],[22016,7900],[20400,7900],[20800,7808]],
+  [[11384,7900],[22016,7900],[22016,8070],[11384,8070]],
+ ];
+ const trim={status:ready?'applied':'pending',hullReady,shellReady,original,
+  sourceShipCommit:'9ab6f203cedbc7956cafb4707151ae977ec1a3b5',
+  hull:DOCK_TRIM_HULL.map(p=>[...p]),retainedPolygons,cornerPolygons,
+  legacyId:dockSeal.id,extraSolidIds:[],cornerArtIds:[],
+  collisionShellIds:ready?shell.map(o=>o.id):[],newEntrances:false,newPlatforms:false,
+  sharedRoofOwner:'map-art',sharedRoofPending:d.solids.some(o=>o.name==='Dock sealed basement roof'&&
+   coordinatesMatch([o.x,o.y,o.w,o.h],[11384,6976,10632,64])),
+  upperDrydockAirBand:{range:[11384,6320,10632,656],owner:'map-art / map-dock',outsideThisCrop:true},
+ };
+ if(!ready)return trim;
+ // Consume the same historical allocator ID. Only the first retained rectangle
+ // uses it; the extra pieces never advance the shared sequential allocator.
+ const left={x:11384,y:7040,w:716,h:860};
+ Object.assign(dockSeal,left,{dockBasementTrim:true});
+ Object.assign(d.art.find(o=>o.id===dockSeal.id),left,{dockBasementTrim:true});
+ for(const [id,name,x,y,w,h] of [
+  [-46001,'East control room closed Dock basement east',20800,7040,1216,860],
+  [-46002,'East control room closed Dock basement bottom',11384,7900,10632,170],
+ ]){
+  const r={id,name,x,y,w,h,graybox:true,region:'underEast',dockBasementTrim:true};
+  d.solids.push(r);d.art.push({...r,kind:'underEastBlock',fill:'#344854',layer:11});
+  exteriorSeal.push(r);trim.extraSolidIds.push(id);
+ }
+ // The exact two triangular corners are presentation only. Their entire area
+ // is already solid in the unchanged ship lower walls / keel above; creating
+ // hundreds of tiny staircase bodies would add no collision coverage.
+ cornerPolygons.forEach((poly,index)=>{
+  const id=-46003-index,x=index?20400:12100;
+  d.art.push({id,name:'East closed Dock basement cut corner '+(index+1),
+   kind:'underEastSealCorner',graybox:true,region:'underEast',x,y:7808,w:400,h:92,
+   poly,fill:'#344854',layer:11,collision:false,dockBasementTrim:true});
+  trim.cornerArtIds.push(id);
+ });
+ return trim;
+}
+
 export function buildUnderEast(ctx){
  const {d,rect,deck,solid}=ctx;
  const left=29376,right=32448,wallWidth=96,floorY=7808;
@@ -32,6 +93,7 @@ export function buildUnderEast(ctx){
   structure('East control room closed Dock basement',11384,7040,10632,1030,'#344854'),
   structure('East control room closed Defense basement',22016,6376,left-22016,1694,'#344854'),
  ];
+ const dockBasementTrim=cropDockBasement(d,exteriorSeal[0],exteriorSeal);
  const roofBacking=[],ceilings=[];
  for(const [x,w] of outsideShaft(left,right-left)){
   roofBacking.push(structure('East control room sealed roof backing',x,6376,w,ceilingY-6376,'#344854'));
@@ -97,7 +159,7 @@ export function buildUnderEast(ctx){
  d.underEastControlRoom={
   graybox:false,bounds:{x:left,y:ceilingY,w:right-left,h:floorY+80-ceilingY},interior,
   floor,ceiling:{y:ceilingY,bottom:ceilingBottom,thickness:64,segments:ceilings},clearHeight:interior.h,
-  sideWalls,roofBacking,floorBacking,exteriorSeal,console,screens,sceneryDoor,equipment,
+  sideWalls,roofBacking,floorBacking,exteriorSeal,dockBasementTrim,console,screens,sceneryDoor,equipment,
   bossSpace:{bounds:{...interior},frameHeight:400,minimumBodyClearance:400,cover:false},
   access:{only:'east-b2-lift',dockOpening:false,westUndergroundOpening:false},
   exit:{alternativeExit:null,blockedDuringBerserk:true},
