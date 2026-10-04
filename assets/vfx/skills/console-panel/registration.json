@@ -1,0 +1,288 @@
+{
+  "date": "2026-10-04",
+  "status": "implemented-awaiting-review",
+  "finalSlotConfirmed": false,
+  "uiScale": {
+    "numerator": 1,
+    "denominator": 1
+  },
+  "candidateFrame": [
+    250,
+    108
+  ],
+  "logicalSlot": [
+    249.6,
+    108
+  ],
+  "commonPivot": {
+    "x": 0,
+    "y": 0
+  },
+  "keyPositionsCanvas": [
+    [
+      48,
+      637
+    ],
+    [
+      48,
+      761
+    ],
+    [
+      48,
+      886
+    ],
+    [
+      1622,
+      637
+    ],
+    [
+      1622,
+      761
+    ],
+    [
+      1622,
+      886
+    ]
+  ],
+  "logicalPositionsCanvas": [
+    [
+      48,
+      637.2
+    ],
+    [
+      48,
+      761.4
+    ],
+    [
+      48,
+      885.6
+    ],
+    [
+      1622.4,
+      637.2
+    ],
+    [
+      1622.4,
+      761.4
+    ],
+    [
+      1622.4,
+      885.6
+    ]
+  ],
+  "rounding": "Preview rounds top-left for offline paste only; no runtime/layout change",
+  "candidateSafeTextRect": {
+    "x": 20,
+    "y": 20,
+    "width": 209,
+    "height": 68
+  },
+  "candidateIconRect": {
+    "x": 173,
+    "y": 26,
+    "width": 56,
+    "height": 56
+  },
+  "iconLocalCenter": {
+    "x": 201,
+    "y": 54
+  },
+  "text": "real UI owns English number/name/power/status; static preserves screenshot text",
+  "portPower": "three approved routes,5 each,total15; fourth stability route not enabled",
+  "emp": "Clear cyan-white ring function glyph only; hold contract remains bar, no active hold texture pending dimensions",
+  "unconfirmed": [
+    "User material/dynamic acceptance",
+    "Final E-stage texture keys/registration",
+    "Hold/drag expanded slots and dimensions; not preproduced",
+    "Final artwork palette/timing and formal integration"
+  ],
+  "sourceCrops": {
+    "frameCells": [
+      [
+        0,
+        324,
+        512,
+        556
+      ],
+      [
+        512,
+        324,
+        1024,
+        556
+      ],
+      [
+        0,
+        669,
+        512,
+        901
+      ],
+      [
+        512,
+        669,
+        1024,
+        901
+      ],
+      [
+        0,
+        1016,
+        512,
+        1248
+      ],
+      [
+        512,
+        1016,
+        1024,
+        1248
+      ]
+    ],
+    "frameCellSharedSize": [
+      512,
+      232
+    ],
+    "frameFit": "one ratio per equally sized cell; no single-frame visible-bound re-centering",
+    "turret": [
+      0,
+      0,
+      58,
+      72
+    ],
+    "power": [
+      214,
+      214,
+      445,
+      448
+    ],
+    "heat": [
+      248,
+      859,
+      411,
+      1024
+    ],
+    "emp": {
+      "file": "source/emp-ring-reference.png",
+      "sheetFrame": 4,
+      "frameRect": [
+        576,
+        576,
+        576,
+        576
+      ],
+      "visibleCrop": [
+        44,
+        62,
+        524,
+        505
+      ],
+      "role": "function glyph only; actual hold UI remains a bar",
+      "process": "uniform NN fit, exact constant background removal, discrete cyan-white remap"
+    },
+    "gate": {
+      "file": "source/gate-reference.png",
+      "role": "function glyph only",
+      "process": "same original halo shape and uniform NN fit; minimum cyan midtone, no stretch"
+    },
+    "decoy": "first original player idle frame visible crop"
+  },
+  "sourceHashes": {
+    "frame-reference.png": {
+      "original": "C:/Morningstar_Port/assets/images/rework/production-study-v1/engine-buttons-v1.png",
+      "sha256": "f26790e2639b273e0569b9f630de93275a86c291f482a9fcd75816e49efd7514"
+    },
+    "frame-first-reference.png": {
+      "original": "C:/Users/yifei/.codex/generated_images/01a0fe12-6b9d-7a62-b6d6-91959be6d61f/exec-1bc770d2-2b8a-492d-800d-be771da11a6b.png",
+      "sha256": "c3d210eb81ca3b10a24ba396267b47a51728287813e0acc2dbb7423a573394ce"
+    },
+    "frame-state-generated.png": {
+      "original": "C:/Users/yifei/.codex/generated_images/01a0fe12-6b9d-7a62-b6d6-91959be6d61f/exec-2aefe2d0-b86f-41ec-93fd-c7bbcb76d8a3.png",
+      "sha256": "8dcae5108b326da7ca5952adc01dbf7f2bc160d55fe3ed6f7d160b5fc48cbe49"
+    },
+    "turret-reference.png": {
+      "original": "C:/Morningstar_Port/assets/images/brothers/turret_attack.png",
+      "sha256": "bec60b72636f16c08cf30c39c62d636ad6bc4fc32515c5e18d2394fb3a43ba56"
+    },
+    "player-reference.png": {
+      "original": "C:/Morningstar_Port/assets/images/player/player_idle.png",
+      "sha256": "103207807dc6ff79b3ed9ae470c48d942c33fe794f9100ee34b82176e93daa86"
+    },
+    "gate-reference.png": {
+      "original": "C:/Morningstar_Port/assets/source-packs/craftpix/energy/original/2 Objects/6_2.png",
+      "sha256": "c54ff833f5d03b4343609c4e65f0dd4c6cce7fd8f29560d06dca06d467e73e62"
+    },
+    "controls-reference.png": {
+      "original": "C:/Morningstar_Port/tmp/handoff/console-keys-proposal.png",
+      "sha256": "424e5dcb062488778f5596d85648554745f3f3be4492da625317002e22f3ef44"
+    },
+    "emp-reference.png": {
+      "original": "C:/Users/yifei/.codex/worktrees/boss-vfx-fx/Morningstar_Port/assets/vfx/skills/scavenger/draft/afterbolt-sheet.png",
+      "sha256": "ffa261504670d42403763396c0c79d072f12f440f8c1073479cd24f5d5842c78"
+    },
+    "source-background.png": {
+      "original": "C:/Morningstar_Port/tmp/worktrees/console-ui/artifacts/acceptance/console-panel/2026-10-04T09-44-22-538Z/frame-defense-default.png",
+      "sha256": "32edf34ad8b7a571083a9133da86edf31fd06ec24678e4204b886b1e6206bd15",
+      "realSceneCapture": true,
+      "canvas": [
+        1920,
+        1080
+      ],
+      "newRuntimeEvidence": false
+    },
+    "emp-ring-reference.png": {
+      "original": "C:/Users/yifei/.codex/worktrees/boss-vfx-fx/Morningstar_Port/assets/vfx/skills/rail-tether/magnetic-field.png",
+      "sha256": "52048594d93a6bf416fe4c7d4e0be6fcf1bc19722a1c40850b1df35eb193286a"
+    }
+  },
+  "sourceClassification": {
+    "frame": "modified / built-in reference edit with pixel processing",
+    "icons": "modified existing project/purchased reference pixels",
+    "liveFeeds": "direct historical actual screenshot; not newly integrated UI"
+  },
+  "extraEmitterParticles": 0,
+  "offlinePreviewOnly": true,
+  "technicalPreviewAuthorized": false,
+  "runtimePreviewAuthorized": false,
+  "sourceSlotDataReceived": true,
+  "sourceSlotDataDate": "2026-10-04 10:07 UTC",
+  "sourceSlotDataFile": "source/console-texture-slot-data.md",
+  "sourceSlotDataSHA256": "0e9ecfac4343d019ae9b822130b1f236563ca05d4592758c3fa161b54fb169d7",
+  "candidateNativeSizeSuitableByUIData": true,
+  "borderPx": 2,
+  "logicalBorderPx": 1.92,
+  "safeZoneEndpoints": {
+    "x": [
+      20,
+      229
+    ],
+    "y": [
+      20,
+      88
+    ]
+  },
+  "actualTextPositions": {
+    "title": [
+      19.2,
+      19.2
+    ],
+    "status": [
+      19.2,
+      53.76
+    ],
+    "titleFontPx": 16.32,
+    "statusFontPx": 12.48
+  },
+  "widthDifferenceResolution": "250 vs249.6: crop or uniform fit only, no non-uniform stretch and no logical-slot change",
+  "liveFeedHoles": {
+    "main": [
+      336,
+      102.6,
+      1248,
+      480.6
+    ],
+    "room": [
+      643.2,
+      712.8,
+      633.6,
+      286.2
+    ]
+  },
+  "holdDragAssets": "No active hold/drag textures; prior source samples archived only; fixed expanded slots await UI contract"
+}
