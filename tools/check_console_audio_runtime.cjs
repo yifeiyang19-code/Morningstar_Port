@@ -8,9 +8,9 @@ const production=['src/Scenes/FullPortScene.js','src/Systems/audio/UnifiedAudioS
 const report={status:'FAIL',startedUtc:new Date().toISOString(),scope:'Formal FullPortScene native Console/audio; initial area=underEast at existing entry is a starting fixture, not travel. Only actual A/D, E, numeric keys, main-feed mouse, M, Escape and R. No forced skill, scene event, clock, battery, HP, targeting API or mock registration.',head:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),toolSha256:hash(fs.readFileSync(__filename)),sourceHashes:Object.fromEntries(production.map(p=>[p,hash(fs.readFileSync(path.resolve(__dirname,'..',p)))])),steps:[],errors:[]};
 const write=()=>fs.writeFileSync(file('runtime-check.json'),JSON.stringify(report,null,2)+'\n');
 (async()=>{
-const browser=await chromium.launch({headless:true,channel:'msedge'});
+const browser=await chromium.launch({headless:true,channel:'msedge'});let page;
 try{
- const page=await browser.newPage({viewport:{width:1920,height:1080}}),downloads=[],names=new Set();
+ page=await browser.newPage({viewport:{width:1920,height:1080}}),downloads=[],names=new Set();
  page.on('pageerror',e=>report.errors.push(e.message));
  page.on('download',d=>{names.add(d.suggestedFilename());const job=d.saveAs(file(d.suggestedFilename()));job.catch(()=>{});downloads.push(job);});
  await page.route('**/src/main.js*',async route=>{const response=await route.fetch(),source=await response.text(),marker='new Phaser.Game(config);';assert.equal(source.split(marker).length,2);await route.fulfill({response,body:source.replace(marker,'window.__consoleAudioGame=new Phaser.Game(config);')});});
@@ -29,6 +29,9 @@ try{
  });
  const read=()=>page.evaluate(()=>{const s=window.__consoleAudioGame.scene.getScene('FullPortScene');return {ready:s.ready,player:{x:s.player.body.center.x,feet:s.player.body.bottom,hp:s.encounter.hp},inspection:s.inspection,overview:s.overviewOpen,clocks:s.clocks.snapshot(),console:s.consoleRules.snapshot(),audio:s.audioSystem.state,bgm:s.bgm.snapshot(),events:window.__consoleAudioEvents,inputs:window.__consoleAudioInputs,panel:{open:s.consolePanel.open,region:s.consolePanel.region.id,main:{...s.consolePanel.view.layout.main},rect:(()=>{const r=s.game.canvas.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height};})()},owned:{count:s.consoleAudio.owned.size,loops:s.consoleAudio.orbitalLoops.size}};});
  const wait=(fn,arg,timeout=10000)=>page.waitForFunction(fn,arg,{timeout});
+ // Match the existing native Console harness: sample held input for two real game frames.
+ const frames=async()=>{const f=await page.evaluate(()=>window.__consoleAudioGame.loop.frame);await wait(f=>window.__consoleAudioGame.loop.frame>=f,f+2);};
+ const tap=async key=>{await page.keyboard.down(key);await frames();await page.keyboard.up(key);await frames();};
  const event=(state,type)=>state.events.filter(e=>e.type===type).at(-1);
  const uiCue=(e,type)=>{
   assert(e&&e.source==='core'&&e.previewData===false&&e.consoleId==='underEast-console','Actual authoritative Console event');
@@ -44,21 +47,22 @@ try{
   await page.keyboard.down('d');await page.waitForTimeout(100);await page.keyboard.up('d');const right=await read();assert(right.player.x>left.player.x+5);assert(Math.abs(right.player.feet-7808)<5);
  });
  await page.locator('[data-record]').click();
+ await page.locator('canvas').click({position:{x:1000,y:540}});
  await step('native-E-inspection-reject-and-UI-rate-in-real-bullet-time',async()=>{
-  await page.keyboard.press('e');await wait(()=>window.__consoleAudioGame.scene.getScene('FullPortScene').consoleRules.isOpen);
+  await tap('e');await wait(()=>window.__consoleAudioGame.scene.getScene('FullPortScene').consoleRules.isOpen);
   let state=await read();assert.equal(state.clocks.worldScale,.2);uiCue(event(state,'console-open'),'console-open');
-  await page.keyboard.press('1');state=await read();const reject=event(state,'console-key-reject');assert.equal(reject.reason,'busy');uiCue(reject,'console-key-reject');assert.equal(state.console.power,100);
-  await page.keyboard.press('e');await wait(()=>!window.__consoleAudioGame.scene.getScene('FullPortScene').consoleRules.isOpen);uiCue(event(await read(),'console-close'),'console-close');
+  await tap('1');state=await read();const reject=event(state,'console-key-reject');assert.equal(reject.reason,'busy');uiCue(reject,'console-key-reject');assert.equal(state.console.power,100);
+  await tap('e');await wait(()=>!window.__consoleAudioGame.scene.getScene('FullPortScene').consoleRules.isOpen);uiCue(event(await read(),'console-close'),'console-close');
  });
  await page.locator('[data-combat]').click();await page.locator('canvas').click({position:{x:1000,y:540}});
  await wait(()=>window.__consoleAudioGame.scene.getScene('FullPortScene').audioSystem.state.voices.some(v=>v.bus==='music'));
  await step('native-E-actual-world-slow-and-region-confirm-with-original-speed-music',async()=>{
-  await page.keyboard.press('e');await wait(()=>window.__consoleAudioGame.scene.getScene('FullPortScene').consoleRules.isOpen);
+  await tap('e');await wait(()=>window.__consoleAudioGame.scene.getScene('FullPortScene').consoleRules.isOpen);
   let state=await read();assert.equal(state.console.previewData,false);assert.equal(state.clocks.worldScale,.2);uiCue(event(state,'console-open'),'console-open');
   assert(state.audio.voices.some(v=>v.bus==='music'));for(const v of state.audio.voices.filter(v=>v.bus==='music')){assert.equal(v.clockDomain,'ui');assert.equal(v.rate,1);}
   const world=state.audio.voices.filter(v=>v.bus==='ambience');assert(world.length>0);for(const v of world){assert.equal(v.clockDomain,'world');assert(v.rate>0&&v.rate<=.2+1e-6);}
-  const expected=state.panel.region==='bridge'?'a':'d';await page.keyboard.press(expected);uiCue(event(await read(),'console-region'),'console-region');
-  await page.keyboard.press('m');state=await read();assert(state.console.isOpen&&!state.overview&&!state.audio.paused,'M follows native panel ownership');
+  const expected=state.panel.region==='bridge'?'a':'d';await tap(expected);uiCue(event(await read(),'console-region'),'console-region');
+  await tap('m');state=await read();assert(state.console.isOpen&&!state.overview&&!state.audio.paused,'M follows native panel ownership');
  });
  await step('main-feed-mouse-actual-orbital-warning-duck-and-natural-strike',async()=>{
   const state=await read(),r=state.panel.rect,m=state.panel.main;
@@ -77,24 +81,24 @@ try{
   report.orbital={lockWorldMs:lock.worldMs,strikeWorldMs:strike.worldMs,worldElapsedMs:strike.worldMs-lock.worldMs,uiElapsedMs:strike.uiMs-lock.uiMs,hitBoss:strike.hitBoss};
  });
  await step('actual-power-reject-without-specialist-EMP-body',async()=>{
-  await page.keyboard.press('2');const state=await read(),reject=event(state,'console-key-reject');assert.equal(reject.key,2);assert.equal(reject.reason,'power');uiCue(reject,'console-key-reject');
+  await tap('2');const state=await read(),reject=event(state,'console-key-reject');assert.equal(reject.key,2);assert.equal(reject.reason,'power');uiCue(reject,'console-key-reject');
  });
  await step('Escape-closes-native-panel-and-recovers-world-rate',async()=>{
-  await page.keyboard.press('Escape');await wait(()=>!window.__consoleAudioGame.scene.getScene('FullPortScene').consoleRules.isOpen);
+  await tap('Escape');await wait(()=>!window.__consoleAudioGame.scene.getScene('FullPortScene').consoleRules.isOpen);
   uiCue(event(await read(),'console-close'),'console-close');await wait(()=>window.__consoleAudioGame.scene.getScene('FullPortScene').clocks.worldScale===1);
   assert.equal((await read()).audio.paused,false);
  });
  await page.locator('[data-record]').click();await wait(()=>document.querySelectorAll('a[download]').length>=2);
  const deadline=Date.now()+20000;while(names.size<2){assert(Date.now()<deadline);await page.waitForTimeout(100);}await Promise.all(downloads);assert.deepEqual([...names].sort(),['audio-core-live.json','audio-core-live.webm']);
  await step('R-real-open-console-owned-shutdown-and-fresh-restart',async()=>{
-  await page.keyboard.press('e');await wait(()=>window.__consoleAudioGame.scene.getScene('FullPortScene').consoleRules.isOpen);
+  await tap('e');await wait(()=>window.__consoleAudioGame.scene.getScene('FullPortScene').consoleRules.isOpen);
   await page.evaluate(()=>{const s=window.__consoleAudioGame.scene.getScene('FullPortScene');window.__oldConsoleAudio=s.consoleAudio;window.__oldConsoleMixer=s.audioSystem;});
-  await page.keyboard.press('r');await wait(()=>{const s=window.__consoleAudioGame.scene.getScene('FullPortScene');return s.ready&&s.audioSystem!==window.__oldConsoleMixer;},null,20000);
+  await tap('r');await wait(()=>{const s=window.__consoleAudioGame.scene.getScene('FullPortScene');return s.ready&&s.audioSystem!==window.__oldConsoleMixer;},null,20000);
   const cleanup=await page.evaluate(()=>({adapterDestroyed:window.__oldConsoleAudio.destroyed,owned:window.__oldConsoleAudio.owned.size,loops:window.__oldConsoleAudio.orbitalLoops.size,listeners:window.__oldConsoleAudio.listeners.size,mixerDestroyed:window.__oldConsoleMixer.destroyed,voices:window.__oldConsoleMixer.state.voices.length}));
   assert.deepEqual(cleanup,{adapterDestroyed:true,owned:0,loops:0,listeners:0,mixerDestroyed:true,voices:0});report.cleanup=cleanup;
   const state=await read();assert(state.inspection&&!state.console.isOpen);assert.equal(state.audio.duckGain,1);assert(state.audio.voices.every(v=>v.bus==='ambience'));
  });
  assert.equal(execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),report.head);for(const [p,h]of Object.entries(report.sourceHashes))assert.equal(hash(fs.readFileSync(path.resolve(__dirname,'..',p))),h);
  report.status='PASS';report.endedUtc=new Date().toISOString();write();console.log('PASS native Console audio: '+report.steps.length+' steps; world x0.20, UI/music original rate, native orbital/duck/cleanup, real M/E/Escape/R');
-} catch(e){report.failure=String(e.stack||e);report.endedUtc=new Date().toISOString();write();throw e;} finally{await browser.close();}
+} catch(e){report.failure=String(e.stack||e);if(page)report.failureState=await page.evaluate(()=>{const s=window.__consoleAudioGame?.scene.getScene('FullPortScene');return {focus:document.activeElement?.tagName,inputs:window.__consoleAudioInputs,events:window.__consoleAudioEvents,nearConsole:s?.consoleRules?.nearConsole(),console:s?.consoleRules?.snapshot(),audio:s?.audioSystem?.state,clocks:s?.clocks?.snapshot(),keyE:s?.encounter?.keyE?{isDown:s.encounter.keyE.isDown,isUp:s.encounter.keyE.isUp,justDown:s.encounter.keyE._justDown}:null};}).catch(error=>({readError:String(error)}));report.endedUtc=new Date().toISOString();write();throw e;} finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
