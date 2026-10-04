@@ -1,0 +1,121 @@
+{
+  "date": "2026-10-03",
+  "status": "已实现待验收",
+  "nativeGap": "BR-G02",
+  "cause": "C3横臂扫过撕断",
+  "sweepWorldDirection": [
+    1,
+    0
+  ],
+  "collisionChanges": false,
+  "repairable": false,
+  "cargoProtectedX": [
+    3232,
+    7700
+  ],
+  "appearanceBounds": {
+    "west": [
+      7700,
+      195,
+      770,
+      500
+    ],
+    "east": [
+      12960,
+      330,
+      750,
+      500
+    ]
+  },
+  "deformationBounds": {
+    "west": [
+      7820,
+      320,
+      650,
+      80
+    ],
+    "east": [
+      12960,
+      480,
+      625,
+      80
+    ]
+  },
+  "modules": [
+    {
+      "side": "west",
+      "sourceCrop": [
+        0,
+        105,
+        1525,
+        893
+      ],
+      "uniformResizeWidth": 372,
+      "sourceDeckRow": 272,
+      "alignedDeckY": 60,
+      "frontPixels": [
+        372,
+        240
+      ],
+      "rearPixels": [
+        372,
+        48
+      ],
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "mirrored": false,
+      "deformationWorldLength": 650,
+      "rasterWorldWidth": 775.0,
+      "scopeWorldWidth": 770
+    },
+    {
+      "side": "east",
+      "sourceCrop": [
+        107,
+        81,
+        1586,
+        937
+      ],
+      "uniformResizeWidth": 360,
+      "sourceDeckRow": 370,
+      "alignedDeckY": 72,
+      "frontPixels": [
+        360,
+        240
+      ],
+      "rearPixels": [
+        360,
+        48
+      ],
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "mirrored": false,
+      "deformationWorldLength": 625,
+      "rasterWorldWidth": 750.0,
+      "scopeWorldWidth": 750
+    }
+  ],
+  "palette": "../cargo-hover/bridge-cargo-palette.png",
+  "source": "imagegen edits of existing A1 thick armor, cargo parapet and hover shell; offline uniform resize and exact palette quantization",
+  "note": "Whole thick armor RGB retained without stretch. AI-authored join Alpha transferred during native cleanup to avoid vertical replacement edges: original cargo material under west staggered entry; original deck/truss under east open tail. All new/old transition material clipped to live root, with no added physics. West pulls east/down, east pushes and folds east/up. Transparent rear prevents duplicate rails.",
+  "joinTransitions": {
+    "west": {
+      "world": [
+        7700,
+        7950
+      ],
+      "source": "same-phase cargo armor/parapet/conduit under AI-authored staggered entry Alpha"
+    },
+    "east": {
+      "world": [
+        13500,
+        13710
+      ],
+      "source": "original deck/truss under AI-authored open-tail Alpha"
+    }
+  }
+}
