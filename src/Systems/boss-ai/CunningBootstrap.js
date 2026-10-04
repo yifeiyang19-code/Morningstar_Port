@@ -2,13 +2,15 @@ import { installFullPortCunning } from './FullPortCunning.js';
 import { installBattleText } from './BattleText.js';
 import { installBattleTextTriggers } from './BattleTextTriggers.js';
 import { installBattleTextCanvas } from './BattleTextCanvas.js';
+import PloyScheduler from './PloyScheduler.js';
+import NativeBlinkBaitAdapter from './NativeBlinkBaitAdapter.js';
 export function installCunningGame(game,options={}){
   const attach=()=>{
     const scene=game.scene.getScene('FullPortScene');
     if(!scene?.ready||!scene.encounter)return;
-    installFullPortCunning(scene,options);
+    installFullPortCunning(scene,{adapterClass:NativeBlinkBaitAdapter,controllerClass:PloyScheduler,...options});
     if(!scene.battleText) {
-      scene.battleText=installBattleText(scene,{renderPanels:false,isHidden:()=>scene.inspection||scene.overviewOpen||scene.exporting});
+      scene.battleText=installBattleText(scene,{language:options.language??'zh',getLanguage:options.getLanguage,renderPanels:false,isHidden:()=>scene.inspection||scene.overviewOpen||scene.exporting});
       scene.events.once('shutdown',()=>{scene.battleText?.destroy();delete scene.battleText;});
     }
     if(!scene.battleTextCanvas&&scene.add?.container&&scene.cameras?.add) {

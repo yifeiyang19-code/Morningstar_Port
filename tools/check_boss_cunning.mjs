@@ -362,5 +362,23 @@ check('bootstrap attaches only to ready formal scene and unregisters its game po
   events.emit('poststep'); assert.equal(f.scene.cunning, first);
   stop(); assert.equal(events.listenerCount('poststep'), 0); first.destroy();
 });
+
+check('two cracks never invent a reverse direction from weak or unknown evidence', () => {
+  const f=ployFixture(); startPloy(f); f.controller.end('evaded','fixture'); f.tick(T.intervals.II);
+  startPloy(f); f.controller.end('countered','fixture'); f.tick(T.intervals.II);
+  for(const profile of [null,{left:1,right:0},{left:4,right:4},{left:0,right:12}]){
+    f.profile=profile; assert.equal(f.controller.select(16),null);
+  }
+  assert.equal(f.calls.length,2); assert.equal(f.controller.history.length,2);
+});
+check('strong actual opposite evidence can reverse a twice cracked herding ploy', () => {
+  const f=ployFixture(); startPloy(f); f.controller.end('evaded','fixture'); f.tick(T.intervals.II);
+  startPloy(f); f.controller.end('countered','fixture'); f.tick(T.intervals.II);
+  f.profile={left:12,right:0}; f.geometry.playerX=-300;
+  assert.equal(f.controller.select(16),true); assert.equal(f.controller.current.direction,-1);
+  assert.equal(f.controller.history.length,2); assert.equal(f.calls.at(-1).skill,'scare');
+  assert.equal(f.events.filter(v=>v.kind==='ploy-start').at(-1).direction,'left');
+});
+
 console.log(`${passed} passed, ${failed} failed; pure fixtures only, actual player acceptance required.`);
 if (failed) process.exitCode = 1;

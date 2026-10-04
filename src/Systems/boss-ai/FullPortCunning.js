@@ -4,7 +4,7 @@ import NativeCunningAdapter from './NativeCunningAdapter.js';
 export default class FullPortCunning {
   constructor(adapter,{tuning=CUNNING_TUNING,emit=()=>{}}={}) {
     this.a=adapter;this.t=tuning;this.emit=emit;this.current=null;this.serial=0;
-    this.failures=0;this.consecutiveBreaks=0;this.phase=null;this.nextAt=Infinity;
+    this.failures=0;this.consecutiveBreaks=0;this.lastBrokenDirection=null;this.phase=null;this.nextAt=Infinity;
     this.last=adapter.now();this.history=[];this.destroyed=false;
   }
   event(kind,data){this.emit(kind,{at:this.a.now(),...data});}
@@ -41,13 +41,13 @@ export default class FullPortCunning {
       if(!this.a.canSpring()){this.end('aborted','spring-unavailable');return null;}
       const target={x:g.playerX,y:g.playerY},cast=this.a.cast('shaftJet',target,q.sequenceId);
       if(!cast?.accepted){this.end('aborted',cast?.reason??'spring-rejected');return null;}
-      q.stage='spring';q.castId=cast.castId;q.hit=false;q.target=cast.lockedTarget??target;q.mode=cast.mode;
-      this.event('ploy-spring',{ployId:q.ployId,sequenceId:q.sequenceId,skill:'shaftJet',target:q.target,castId:q.castId,warningMs:cast.warningMs,mode:cast.mode});
+      q.stage='spring';q.castId=cast.castId;q.hit=false;q.target=cast.lockedTarget??null;q.lockedColumns=cast.lockedColumns??null;q.aimBase=cast.aimBase??target;q.mode=cast.mode;
+      this.event('ploy-spring',{ployId:q.ployId,sequenceId:q.sequenceId,skill:'shaftJet',target:q.target,aimBase:q.aimBase,lockedColumns:q.lockedColumns,castId:q.castId,warningMs:cast.warningMs,mode:cast.mode});
       return this.a.advance('shaftJet',delta);
     }
-    if(this.a.now()<this.nextAt||this.consecutiveBreaks>=2)return null;
+    if(this.a.now()<this.nextAt)return null;
     const choice=directionScore(this.a.profile(),this.failures*this.t.failurePenalty,this.t);
-    if(!choice||choice.score<this.t.minimumScore||!this.a.canSetup(choice.direction))return null;
+    if(!choice||choice.score<this.t.minimumScore||this.consecutiveBreaks>=2&&choice.direction===this.lastBrokenDirection||!this.a.canSetup(choice.direction))return null;
     const g=this.a.geometry(),sequenceId='ploy-'+(++this.serial),target={x:g.playerX,y:g.playerY};
     const cast=this.a.cast('scare',target,sequenceId);if(!cast?.accepted)return null;
     this.current={ployId:'shaft-herding',sequenceId,at:this.a.now(),originX:g.bossX,direction:choice.direction,
@@ -82,7 +82,7 @@ export default class FullPortCunning {
     const q=this.current;if(!q)return;
     this.current=null;
     const broken=result==='evaded'||result==='countered';
-    if(broken){this.failures++;this.consecutiveBreaks++;}
+    if(broken){this.failures++;this.consecutiveBreaks++;this.lastBrokenDirection=q.direction;}
     else if(result==='hit')this.consecutiveBreaks=0;
     const row={ployId:q.ployId,sequenceId:q.sequenceId,result,reason,direction:q.direction<0?'left':'right',
       castId:q.castId,mode:q.mode,consecutiveBreaks:this.consecutiveBreaks,failureWeight:this.failures,
@@ -90,26 +90,38 @@ export default class FullPortCunning {
     this.history.push({...row,at:this.a.now()});if(this.history.length>this.t.maxHistory)this.history.shift();
     this.event('ploy-result',row);
   }
-  snapshot(){return {phase:this.phase,nextAt:this.nextAt,failures:this.failures,consecutiveBreaks:this.consecutiveBreaks,current:this.current?{...this.current}:null,history:this.history.slice()};}
+  snapshot(){return {phase:this.phase,nextAt:this.nextAt,failures:this.failures,consecutiveBreaks:this.consecutiveBreaks,lastBrokenDirection:this.lastBrokenDirection,current:this.current?{...this.current}:null,history:this.history.slice()};}
   destroy(){if(this.destroyed)return;this.end('aborted','shutdown');this.destroyed=true;}
 }
 
 export function installFullPortCunning(scene,options={}){
   if(scene.cunning?.e===scene.encounter)return scene.cunning;
-  const adapter=new NativeCunningAdapter(scene,{...options,tuning:options.tuning??CUNNING_TUNING}),e=scene.encounter,p=e.pressure;
+  const Adapter=options.adapterClass??NativeCunningAdapter, Controller=options.controllerClass??FullPortCunning;
+  const adapter=new Adapter(scene,{...options,tuning:options.tuning??CUNNING_TUNING}),e=scene.encounter,p=e.pressure;
   const originalSelect=p.selectAttack,originalLog=e.log;
-  const controller=new FullPortCunning(adapter,{...options,emit:(kind,data)=>{
+  const controller=new Controller(adapter,{...options,emit:(kind,data)=>{
     originalLog.call(e,kind,data);scene.events.emit(kind,data);options.emit?.(kind,data);
   }});
-  const wrappedSelect=function(delta){const selected=controller.select(delta);return selected===null?(options.diagnosticSinglePloy?false:originalSelect.call(this,delta)):selected;};
-  const wrappedLog=function(kind,data){const result=originalLog.call(this,kind,data);controller.observe(kind,data);scene.events.emit('boss-ai-observation',{...data,kind,at:e.clock});return result;};
+  const wrappedSelect=function(delta){const selected=controller.select(delta);return selected===null?(controller.ownsSelection?.()||options.diagnosticSinglePloy?false:originalSelect.call(this,delta)):selected;};
+  const wrappedLog=function(kind,data){const result=originalLog.call(this,kind,data);adapter.observe?.(kind,data);controller.observe(kind,data);scene.events.emit('boss-ai-observation',{...data,kind,at:e.clock});return result;};
+  const traversal=scene.bossTraversal,originalPrepare=traversal?.prepareAttack,originalUpdate=traversal?.update;
+  const holding=()=>controller.awaitingBlink?.()&&!adapter.inactive()&&!adapter.paused();
+  const wrappedPrepare=function(...args){return holding()?false:originalPrepare.apply(this,args);};
+  const wrappedUpdate=function(...args){return holding()?undefined:originalUpdate.apply(this,args);};
+  if(originalPrepare)traversal.prepareAttack=wrappedPrepare;
+  if(originalUpdate)traversal.update=wrappedUpdate;
   p.selectAttack=wrappedSelect;e.log=wrappedLog;
   const tick=()=>controller.tick();scene.events.on('preupdate',tick);
+  let destroyed=false;
+  const shutdown=()=>installed.destroy();
   const installed={e,controller,adapter,snapshot:()=>controller.snapshot(),destroy(){
-    controller.destroy();scene.events.off('preupdate',tick);
+    if(destroyed)return;destroyed=true;
+    controller.destroy();adapter.destroy?.();scene.events.off('preupdate',tick);scene.events.off('shutdown',shutdown);
+    if(originalPrepare&&traversal.prepareAttack===wrappedPrepare)traversal.prepareAttack=originalPrepare;
+    if(originalUpdate&&traversal.update===wrappedUpdate)traversal.update=originalUpdate;
     if(p.selectAttack===wrappedSelect)p.selectAttack=originalSelect;
     if(e.log===wrappedLog)e.log=originalLog;
     if(scene.cunning===installed)delete scene.cunning;
   }};
-  scene.cunning=installed;scene.events.once('shutdown',()=>installed.destroy());return installed;
+  scene.cunning=installed;scene.events.once('shutdown',shutdown);return installed;
 }

@@ -6,13 +6,13 @@ export function installCunningPreviewControls(scene){
   Object.assign(host.style,{position:'fixed',right:'10px',top:'130px',zIndex:10000,width:'280px',padding:'8px',background:'#061520ee',color:'#e5f4ff',font:'12px monospace'});
   host.innerHTML='<summary>Boss AI 诊断 · 阶段 II</summary><p>只布置初始演员，后续用真实 A/D、Dash、Q。禁用无关单招，不改HP、技能或时钟。</p>';
   const output=document.createElement('output');output.setAttribute('aria-label','Boss AI 实时状态');output.style.whiteSpace='pre-wrap';
-  const inputs=[],samples=[];let recorder,chunks=[],videoSaved=null,scenario='herding',lastSample=-Infinity,captureSerial=0;
+  const inputs=[],samples=[];let recorder,chunks=[],videoSaved=null,scenario='herding',lastSample=-Infinity,captureSerial=0,pendingCapture=null;
   const e=scene.encounter,game=scene.game;game.canvas.tabIndex=0;
   const save=async(name,blob)=>{const r=await fetch('/__boss_ai_artifact/'+encodeURIComponent(name),{method:'POST',body:blob});if(!r.ok)throw Error(await r.text());const result=await r.json();output.dataset.lastSaved=result.path;};
-  const capture=()=>new Promise((resolve,reject)=>game.renderer.snapshot(frame=>{if(!(frame instanceof HTMLImageElement)){reject(Error('实机截帧未返回图像'));return;}fetch(frame.src).then(r=>r.blob()).then(resolve,reject);},'image/png'));
+  const capture=()=>{if(pendingCapture)return pendingCapture;const current=pendingCapture=new Promise((resolve,reject)=>game.renderer.snapshot(frame=>{if(!(frame instanceof HTMLImageElement)){reject(Error('实机截帧未返回图像'));return;}fetch(frame.src).then(r=>r.blob()).then(resolve,reject);},'image/png'));current.then(()=>{pendingCapture=null;},()=>{pendingCapture=null;});return current;};
   const button=(text,fn)=>{const b=document.createElement('button');b.textContent=text;b.onclick=()=>Promise.resolve().then(fn).catch(error=>{host.dataset.error=error.stack;output.textContent=error.stack;});host.append(b);};
   button('布置首局起点（仅定位）',()=>{
-    if(scene.cunning?.snapshot().current||inputs.some(i=>['a','d','q','f',' '].includes(i.key.toLowerCase())))throw Error('已有实际操作，请按R开始新的初始位置夹具');
+    if(scene.cunning?.snapshot().current||inputs.some(i=>(i.key&&['a','d','q','f',' '].includes(i.key.toLowerCase()))||i.type==='native-panel-click'))throw Error('已有实际操作，请按R开始新的初始位置夹具');
     scene.clearHeldKeys();game.loop.wake();scene.bossTraversal.cancelApproach('diagnostic-initial-position');scene.place(scene.player,1700,FLOORS.G);scene.place(scene.boss,1350,FLOORS.G-80);
     const traversal=scene.bossTraversal;
     if(traversal.blocked(scene.boss.body.center.x,scene.boss.body.center.y)){
@@ -41,6 +41,8 @@ export function installCunningPreviewControls(scene){
   const textCapture=item=>{if(!host.dataset.fixture)return;const name=scenario+'-'+(++captureSerial)+'-'+item.id;capture().then(blob=>save(name+'.png',blob)).catch(error=>{host.dataset.error=error.message;});};
   scene.events.on('battle-text-shown',textCapture);
   const key=event=>inputs.push({key:event.key,code:event.code,keyCode:event.keyCode,type:event.type,worldAt:e.clock,uiAt:performance.now()});
+  const pointer=event=>{const label=event.target?.textContent?.trim();if(['左行','右行','停止左行','停止右行','下穿斜坡','停止下穿斜坡'].includes(label))inputs.push({type:'native-panel-click',control:label,worldAt:e.clock,uiAt:performance.now()});};
+  document.addEventListener('click',pointer);
   window.addEventListener('keydown',key);window.addEventListener('keyup',key);
   const tick=()=>{
     const b=scene.player.body,snapshot=scene.cunning?.snapshot();
@@ -52,5 +54,5 @@ export function installCunningPreviewControls(scene){
     output.textContent='世界 '+(e.clock/1000).toFixed(1)+'s · HP '+Math.round(e.hp)+'\n玩家 '+Math.round(b.center.x)+' Boss '+Math.round(scene.boss.body.center.x)+'\n画像 ←'+(state.left??0).toFixed(2)+' →'+(state.right??0).toFixed(2)+'\n'+(snapshot?.current?.stage??'等待')+' · 下一局 '+Math.ceil(Math.max(0,(snapshot?.nextAt??0)-e.clock)/1000)+'s\n'+JSON.stringify(snapshot?.history?.at(-1)??{});
   };
   host.append(output);document.body.append(host);scene.events.on('postupdate',tick);
-  scene.events.once('shutdown',()=>{if(recorder?.state==='recording')recorder.stop();scene.events.off('battle-text-shown',textCapture);window.removeEventListener('keydown',key);window.removeEventListener('keyup',key);scene.events.off('postupdate',tick);host.remove();});
+  scene.events.once('shutdown',()=>{if(recorder?.state==='recording')recorder.stop();document.removeEventListener('click',pointer);scene.events.off('battle-text-shown',textCapture);window.removeEventListener('keydown',key);window.removeEventListener('keyup',key);scene.events.off('postupdate',tick);host.remove();});
 }

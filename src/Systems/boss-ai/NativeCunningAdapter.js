@@ -27,7 +27,7 @@ export default class NativeCunningAdapter {
     return {bossX:b.center.x,playerX:p.center.x,playerY:p.bottom,distance:Math.hypot(p.center.x-b.center.x,p.center.y-b.center.y),feetGap:Math.abs(p.bottom-b.bottom)};
   }
   inactive(){return !!(this.s.inspection||this.e.result||!this.e.energy.canAttack||this.s.encounter!==this.e);}
-  paused(){return !!(this.s.overviewOpen||this.s.exporting);}
+  paused(){return !!(this.s.overviewOpen||this.s.exporting||this.s.clocks?.worldPaused);}
   persistentBusy(){
     const p=this.p,f=this.s.facilities;
     return !!(p.skills.fields.length||p.barrier.barrier||p.airspace.occupied()||p.overpressure.occupied()||
@@ -49,7 +49,11 @@ export default class NativeCunningAdapter {
       if(['scare','shaftJet'].includes(skill))request.target=target;
       const response=this.core.requestSkill(request);if(!response?.accepted)return response;
       const action=skill==='scare'?(this.p.rush?.action??this.p.action):this.p[skill]?.action??this.p.arsenal?.action;
-      return {...response,actionAt:action?.at??this.now(),lockedTarget:response.target??null,
+      const columns=skill==='shaftJet'&&Array.isArray(action?.columns)?action.columns.map(c=>({...c})):null;
+      let lockedTarget=null;
+      if(skill==='scare'&&Number.isFinite(action?.targetX)&&Number.isFinite(action?.targetY))lockedTarget={x:action.targetX,y:action.targetY};
+      if(columns?.length&&columns.every(c=>Number.isFinite(c.x)&&Number.isFinite(c.bottomY)))lockedTarget={x:(Math.min(...columns.map(c=>c.x))+Math.max(...columns.map(c=>c.x)))/2,y:columns[0].bottomY};
+      return {...response,aimBase:response.target?{...response.target}:null,actionAt:action?.at??this.now(),lockedTarget,lockedColumns:columns,
         warningMs:action?.warningMs??null,mode:'core-guarded-request'};
     }
     const accepted=skill==='scare'?this.p.start('scare'):skill==='shaftJet'?this.p.shaftJet.start():false;
