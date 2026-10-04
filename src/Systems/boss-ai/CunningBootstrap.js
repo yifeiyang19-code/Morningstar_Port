@@ -10,7 +10,7 @@ export function installCunningGame(game,options={}){
     if(!scene?.ready||!scene.encounter)return;
     installFullPortCunning(scene,{adapterClass:NativeBlinkBaitAdapter,controllerClass:PloyScheduler,...options});
     if(!scene.battleText) {
-      scene.battleText=installBattleText(scene,{language:options.language??'zh',getLanguage:options.getLanguage,renderPanels:false,isHidden:()=>scene.inspection||scene.overviewOpen||scene.exporting});
+      scene.battleText=installBattleText(scene,{language:options.language??'zh',getLanguage:options.getLanguage,getUiNow:options.getUiNow,renderPanels:false,isHidden:()=>scene.inspection||scene.overviewOpen||scene.exporting});
       scene.events.once('shutdown',()=>{scene.battleText?.destroy();delete scene.battleText;});
     }
     if(!scene.battleTextCanvas&&scene.add?.container&&scene.cameras?.add) {

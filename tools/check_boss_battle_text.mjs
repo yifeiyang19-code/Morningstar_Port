@@ -3,6 +3,7 @@ import {EventEmitter} from 'node:events';
 import {readFileSync, existsSync} from 'node:fs';
 import {BATTLE_TEXT_CATALOG, BATTLE_TEXT_LINES, EXCLUDED_STORY_LINE_IDS, battleTextDuration, renderBattleText} from '../src/Systems/boss-ai/BattleTextCatalog.js';
 import {BattleTextQueue, installBattleText, BATTLE_TEXT_SETTINGS_KEY} from '../src/Systems/boss-ai/BattleText.js';
+import {installCunningGame} from '../src/Systems/boss-ai/CunningBootstrap.js';
 
 let checks = 0;
 function check(name, fn) { fn(); checks++; console.log('PASS ' + name); }
@@ -206,4 +207,118 @@ check('installation renders literal text, persists assist setting, resets and cl
   again.destroy();
 });
 
+
+// Contract fixtures advance the existing scene clocks only; no engine clock is installed.
+function withRealtime(run) {
+  const saved = Object.getOwnPropertyDescriptor(globalThis, 'performance');
+  let now = 70000;
+  Object.defineProperty(globalThis, 'performance', {configurable: true, value: {now: () => now}});
+  try { run({set(value) { now = value; }}); }
+  finally {
+    if (saved) Object.defineProperty(globalThis, 'performance', saved);
+    else delete globalThis.performance;
+  }
+}
+const textScene = clocks => ({events: new EventEmitter(), clocks, time: {now: 500000}});
+const installClockedScene = (scene, options = {}) => installBattleText(scene, {document: null, storage: null, random: () => 0, ...options});
+
+check('scene line events and update read the live central UI clock including zero', () => withRealtime(() => {
+  const scene = textScene({uiNow: 0, worldNow: 0, worldScale: 1, worldPaused: false});
+  const clocks = scene.clocks, api = installClockedScene(scene);
+  scene.events.emit('boss-line', {id: 'B-S-1'});
+  const line = api.queue.snapshot().active.boss;
+  assert.equal(line.shownAt, 0); assert.equal(line.queuedAt, 0); assert.equal(line.expiresAt, line.durationMs);
+  scene.clocks.uiNow = line.expiresAt - 1; scene.events.emit('update');
+  assert.equal(api.queue.snapshot().active.boss.id, 'B-S-1');
+  scene.clocks.uiNow = line.expiresAt; scene.events.emit('update');
+  assert.equal(api.queue.snapshot().active.boss, null); assert.equal(api.queue.now, line.expiresAt);
+  scene.events.emit('assist-line', {id: 'A-T-3'});
+  assert.equal(api.queue.snapshot().active.assist.shownAt, scene.clocks.uiNow);
+  assert.equal(scene.clocks, clocks); assert.equal(scene.time.now, 500000); api.destroy();
+}));
+check('world freeze does not freeze central UI expiration or the Boss stream interval', () => withRealtime(() => {
+  const scene = textScene({uiNow: 1000, worldNow: 20, worldScale: 0, worldPaused: true});
+  const api = installClockedScene(scene);
+  scene.events.emit('boss-line', {id: 'B-S-1'}); scene.events.emit('boss-line', {id: 'B-H-4'});
+  const first = api.queue.snapshot().active.boss;
+  scene.clocks.uiNow = first.expiresAt; scene.events.emit('update');
+  assert.equal(api.queue.snapshot().active.boss, null);
+  assert.deepEqual(api.queue.snapshot().pending.boss, ['B-H-4']);
+  scene.clocks.uiNow = 6999; scene.events.emit('update'); assert.equal(api.queue.snapshot().active.boss, null);
+  scene.clocks.uiNow = 7000; scene.events.emit('update');
+  assert.equal(api.queue.snapshot().active.boss.id, 'B-H-4'); assert.equal(api.queue.snapshot().active.boss.shownAt, 7000);
+  assert.equal(scene.clocks.worldNow, 20); assert.equal(scene.clocks.worldScale, 0); assert.equal(scene.clocks.worldPaused, true);
+  api.destroy();
+}));
+check('0.2 world speed leaves message duration both stream intervals and line cooldown on UI time', () => withRealtime(() => {
+  const scene = textScene({uiNow: 0, worldNow: 0, worldScale: .2, worldPaused: false});
+  const api = installClockedScene(scene);
+  const advance = ui => { scene.clocks.uiNow = ui; scene.clocks.worldNow = ui * .2; scene.events.emit('update'); };
+  scene.events.emit('boss-line', {id: 'B-S-1'}); scene.events.emit('boss-line', {id: 'B-H-4'});
+  scene.events.emit('assist-line', {id: 'A-T-3'}); scene.events.emit('assist-line', {id: 'A-T-1'});
+  const first = api.queue.snapshot().active.boss;
+  advance(first.expiresAt - 1); assert.equal(api.queue.snapshot().active.boss.id, 'B-S-1');
+  advance(first.expiresAt); assert.equal(api.queue.snapshot().active.boss, null);
+  assert.equal(scene.clocks.worldNow, first.durationMs * .2);
+  advance(5999); assert.equal(api.queue.snapshot().active.boss, null);
+  advance(6000); assert.equal(api.queue.snapshot().active.boss.id, 'B-H-4');
+  assert.equal(api.queue.snapshot().active.boss.shownAt, 6000); assert.equal(scene.clocks.worldNow, 1200);
+  advance(7999); assert.equal(api.queue.snapshot().active.assist, null);
+  advance(8000); assert.equal(api.queue.snapshot().active.assist.id, 'A-T-1');
+  assert.equal(api.queue.snapshot().active.assist.shownAt, 8000); assert.equal(scene.clocks.worldNow, 1600);
+  advance(29999); assert.equal(api.handleEvent('boss-line', {id: 'B-S-1'}), false);
+  advance(30000); assert.equal(api.handleEvent('boss-line', {id: 'B-S-1'}), true);
+  assert.equal(api.queue.snapshot().active.boss.shownAt, 30000); assert.equal(scene.clocks.worldNow, 6000);
+  assert.equal(scene.clocks.worldScale, .2); api.destroy();
+}));
+check('explicit UI provider overrides a finite central clock for events and scene updates', () => withRealtime(() => {
+  const scene = textScene({uiNow: 900000, worldNow: 10}), original = structuredClone(scene.clocks);
+  let ui = 100;
+  const provider = () => ui, api = installClockedScene(scene, {getUiNow: provider});
+  assert.equal(api.queue.getUiNow, provider);
+  scene.events.emit('boss-line', {id: 'B-S-1'});
+  assert.equal(api.queue.snapshot().active.boss.shownAt, 100);
+  scene.events.emit('update'); assert.equal(api.queue.snapshot().active.boss.id, 'B-S-1');
+  ui = 2100; scene.events.emit('update'); assert.equal(api.queue.snapshot().active.boss, null);
+  assert.deepEqual(scene.clocks, original); api.destroy();
+}));
+check('legacy scene and standalone queue retain the original realtime fallback', () => withRealtime(realtime => {
+  const scene = textScene(undefined), api = installClockedScene(scene), pure = new BattleTextQueue();
+  realtime.set(100);
+  scene.events.emit('boss-line', {id: 'B-S-1'}); pure.enqueue('B-S-1');
+  assert.equal(api.queue.snapshot().active.boss.shownAt, 100); assert.equal(pure.snapshot().active.boss.shownAt, 100);
+  realtime.set(2099); scene.events.emit('update'); pure.update();
+  assert.equal(api.queue.snapshot().active.boss.id, 'B-S-1'); assert.equal(pure.snapshot().active.boss.id, 'B-S-1');
+  realtime.set(2100); scene.events.emit('update'); pure.update();
+  assert.equal(api.queue.snapshot().active.boss, null); assert.equal(pure.snapshot().active.boss, null);
+  assert.equal(scene.clocks, undefined); assert.equal(scene.time.now, 500000); api.destroy(); pure.destroy();
+}));
+check('nonfinite central UI values fall back and a later valid scene clock is read live', () => withRealtime(realtime => {
+  for (const uiNow of [undefined, NaN, Infinity, -Infinity, '800']) {
+    realtime.set(800); const scene = textScene({uiNow}), api = installClockedScene(scene);
+    scene.events.emit('boss-line', {id: 'B-S-1'});
+    assert.equal(api.queue.snapshot().active.boss.shownAt, 800);
+    api.destroy();
+  }
+  realtime.set(800); const scene = textScene(undefined), api = installClockedScene(scene);
+  scene.events.emit('boss-line', {id: 'B-S-1'});
+  scene.clocks = {uiNow: 2800, worldNow: 0, worldPaused: true}; realtime.set(801);
+  scene.events.emit('update'); assert.equal(api.queue.snapshot().active.boss, null); assert.equal(api.queue.now, 2800);
+  api.destroy();
+}));
+check('game bootstrap forwards an explicit UI provider into the formal text installation', () => {
+  let ui = 100;
+  const scene = textScene({uiNow: 900000, worldNow: 0}); scene.ready = true;
+  scene.encounter = {energy: {canAttack: false}, pressure: {selectAttack: () => false}, log: () => {}};
+  class AdapterStub { destroy() {} }
+  class ControllerStub { tick() {} observe() {} destroy() {} }
+  const game = {events: new EventEmitter(), scene: {getScene: key => { assert.equal(key, 'FullPortScene'); return scene; }}};
+  const provider = () => ui;
+  const stop = installCunningGame(game, {getUiNow: provider, adapterClass: AdapterStub, controllerClass: ControllerStub});
+  game.events.emit('poststep'); assert.equal(scene.battleText.queue.getUiNow, provider);
+  scene.events.emit('boss-line', {id: 'B-S-1'});
+  assert.equal(scene.battleText.queue.snapshot().active.boss.shownAt, 100);
+  ui = 2100; scene.events.emit('update'); assert.equal(scene.battleText.queue.snapshot().active.boss, null);
+  scene.events.emit('shutdown'); stop(); assert.equal(game.events.listenerCount('poststep'), 0);
+});
 console.log(`Battle text: ${checks} checks passed.`);

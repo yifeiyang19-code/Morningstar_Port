@@ -213,7 +213,13 @@ export function installBattleText(scene, options = {}) {
   const panes = {};
   let settingInput = null, settingLabel = null, destroyed = false;
   const bound = [];
-  const queue = new BattleTextQueue({...options, assistEnabled,
+  // Formal scenes share the central interface clock; old cores keep real time.
+  // Read it on every event/update rather than accumulating another clock.
+  const getUiNow = options.getUiNow ?? (() => {
+    const now = scene?.clocks?.uiNow;
+    return Number.isFinite(now) ? now : defaultUiNow();
+  });
+  const queue = new BattleTextQueue({...options, getUiNow, assistEnabled,
     onShow(item) {
       if (panes[item.flow]) { panes[item.flow].textContent = item.text; panes[item.flow].hidden = false; }
       options.onShow?.(item);
