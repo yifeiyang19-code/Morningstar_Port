@@ -12,8 +12,8 @@ export const TOWER_TUNING = Object.freeze({
     chargeCooldownMs: 60000, // Recommended charging freeze after EMP.
     speedMin: 60, // Recommended world units/s.
     speedMax: 220,
-    jumpHeightMultiplier: 2, // Recommended clearer boost; height, not velocity.
-    jumpVelocityMultiplier: Math.sqrt(2),
+    jumpHeightMultiplier: 2.40, // 2026-10-03 target: boosted first jump + ordinary second clears 800.
+    jumpVelocityMultiplier: Math.sqrt(2.40),
     initialDirectionClearanceFraction: 0.25, // Prefer alternating starts with a usable runway.
     dropThroughMs: 900, // Match the existing S drop-through window.
     footTolerance: 8, // World-unit tolerance for actual platform contact.
