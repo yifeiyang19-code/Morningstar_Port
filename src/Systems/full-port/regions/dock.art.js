@@ -392,30 +392,42 @@ function installDockProduction(art,s,data){
   runtime.markers.push(marker(id,above.x-230,(top+below.y)/2-20,id+' · 人员口 '+(below.y-top)));
  }
  runtime.markers.push(marker('engine-room',spec.room.x+260,spec.room.y+80,'封闭主机舱 · 分区制热等待核心'));
- const captureButton=document.createElement('button');captureButton.dataset.dockCapture='';captureButton.textContent='导出码头爆炸灰盒（一屏）';
- s.panel.append(captureButton);
- captureButton.onclick=async()=>{
-  if(s.exporting||runtime.capturing||runtime.shuttingDown)return;
-  runtime.capturing=true;captureButton.disabled=true;
-  const width=1920,height=1080,center=[16020,5196],bounds=[center[0]-width/COMBAT_ZOOM/2,center[1]-height/COMBAT_ZOOM/2,width/COMBAT_ZOOM,height/COMBAT_ZOOM];
-  const filename='MorningstarPort-dock-explosion-'+spec.state+'-'+new Date().toISOString().replace(/[:.]/g,'-')+'.png';
-  try{
-   await captureFullPort(s,{bounds,zoom:COMBAT_ZOOM,filename});
-   if(runtime.shuttingDown)return;
-   const link=[...s.panel.querySelectorAll('a[data-capture-file]')].find(a=>a.dataset.captureFile===filename);
-   if(!link)throw new Error('未找到实机PNG下载链接');
-   runtime.lastCapture={filename,center,bounds,zoom:COMBAT_ZOOM,source:'Phaser renderer.snapshotArea'};
+ const captureViews=[
+  {id:'explosion',label:'导出码头爆炸灰盒（一屏）',center:[16020,5196]},
+  {id:'bow',label:'导出船头/码头（一屏）',center:[13460,6272]},
+  {id:'stern',label:'导出船尾/码头（一屏）',center:[20670,6272]},
+  {id:'cargo-interface',label:'导出Cargo/码头地下接口（一屏）',center:[11264,6272]},
+  {id:'stern-lower-hull',label:'导出船尾下壳（一屏）',center:[20800,7067]}
+ ];
+ const captureButtons=captureViews.map(view=>{
+  const captureButton=document.createElement('button');captureButton.dataset.dockCapture=view.id==='explosion'?'':view.id;
+  captureButton.dataset.dockCaptureView=view.id;captureButton.textContent=view.label;
+  s.panel.append(captureButton);
+  captureButton.onclick=async()=>{
+   if(s.exporting||runtime.capturing||runtime.shuttingDown)return;
+   runtime.capturing=true;captureButton.disabled=true;
+   const width=1920,height=1080,center=[...view.center],bounds=[center[0]-width/COMBAT_ZOOM/2,center[1]-height/COMBAT_ZOOM/2,width/COMBAT_ZOOM,height/COMBAT_ZOOM];
+   const filename='MorningstarPort-dock-explosion-'+spec.state+(view.id==='explosion'?'':'-'+view.id)+'-'+new Date().toISOString().replace(/[:.]/g,'-')+'.png';
    try{
-    const blob=await(await fetch(link.dataset.localArtifact||link.href)).blob();
+    await captureFullPort(s,{bounds,zoom:COMBAT_ZOOM,filename});
     if(runtime.shuttingDown)return;
-    const response=await fetch('/__dock_artifact/'+encodeURIComponent(filename),{method:'POST',headers:{'Content-Type':blob.type},body:blob});
-    if(!response.ok)throw new Error('HTTP '+response.status);
-    const saved=await response.json();if(typeof saved.saved!=='string'||!saved.saved)throw new Error('本地保存未返回路径');
-    link.dataset.localPath=saved.saved;runtime.lastCapture.localPath=saved.saved;
-   }catch(error){link.dataset.localSaveError=error.message;runtime.lastCapture.localSaveError=error.message;}
-  }catch(error){if(!runtime.shuttingDown)s.encounter.say('实机导出未完成，请重试。');console.error('Dock greybox capture:',error);}
-  finally{runtime.capturing=false;if(!runtime.shuttingDown)captureButton.disabled=false;}
- };
+    const link=[...s.panel.querySelectorAll('a[data-capture-file]')].find(a=>a.dataset.captureFile===filename);
+    if(!link)throw new Error('未找到实机PNG下载链接');
+    link.dataset.dockCaptureView=view.id;
+    runtime.lastCapture={filename,view:view.id,center,bounds,zoom:COMBAT_ZOOM,source:'Phaser renderer.snapshotArea'};
+    try{
+     const blob=await(await fetch(link.dataset.localArtifact||link.href)).blob();
+     if(runtime.shuttingDown)return;
+     const response=await fetch('/__dock_artifact/'+encodeURIComponent(filename),{method:'POST',headers:{'Content-Type':blob.type},body:blob});
+     if(!response.ok)throw new Error('HTTP '+response.status);
+     const saved=await response.json();if(typeof saved.saved!=='string'||!saved.saved)throw new Error('本地保存未返回路径');
+     link.dataset.localPath=saved.saved;runtime.lastCapture.localPath=saved.saved;
+    }catch(error){link.dataset.localSaveError=error.message;runtime.lastCapture.localSaveError=error.message;}
+   }catch(error){if(!runtime.shuttingDown)s.encounter.say('实机导出未完成，请重试。');console.error('Dock greybox capture:',error);}
+   finally{runtime.capturing=false;if(!runtime.shuttingDown)captureButton.disabled=false;}
+  };
+  return captureButton;
+ });
  const originalInteract=f.interact;
  function interactDock(node,...args){
   if(node!==terminal&&!ownNodes.includes(node))return originalInteract.call(this,node,...args);
@@ -453,7 +465,7 @@ function installDockProduction(art,s,data){
  }
  s.events.on('postupdate',update);update();
  s.events.once('shutdown',()=>{
-  runtime.shuttingDown=true;captureButton.onclick=null;captureButton.remove();
+  runtime.shuttingDown=true;for(const captureButton of captureButtons){captureButton.onclick=null;captureButton.remove();}
   s.events.off('postupdate',update);
   if(f.interact===interactDock)f.interact=originalInteract;
   if(s.gotoRegion===gotoDockRegion)s.gotoRegion=originalGoto;
