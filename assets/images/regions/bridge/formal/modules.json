@@ -16,11 +16,10 @@
   "activeFormalSpans": [
     "bridge-formal-sp03",
     "bridge-formal-sp04",
-    "bridge-formal-sp05"
-  ],
-  "plannedFormalSpans": [
+    "bridge-formal-sp05",
     "bridge-formal-sp06"
   ],
+  "plannedFormalSpans": [],
   "preserve": [
     "Cargo approved screen x3232..7700",
     "G02 scopes/alpha/deformation/direction",

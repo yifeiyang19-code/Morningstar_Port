@@ -261,7 +261,7 @@ A/D 移动｜仅空格 跳跃（可二段跳，W 不跳跃）｜W 向上输入�
 - [ ] **Cargo东下屏明暗收尾**（已实现待验收）：补墙、箱与梁腹层次，顶沿保持。`docs/map-rework/cargo-whole/east-live/`
 - [ ] **Cargo邻屏背景统一**（未完成）：四箱背景一屏已通过，待邻屏推广。`docs/map-rework/cargo-whole/east-gap-live/`
 - [ ] **全桥总构图剩项**（已实现待验收）：四缺口连续录像齐，完整绕行待验。[方案](docs/map-rework/bridge/repair-segments.md)
-- [ ] **全桥正式模块与材质**（已实现待验收）：SP03–05实机已交，明暗/观感待验；逐跨推进。[记录](docs/changelog.md)
+- [ ] **全桥正式模块与材质**（已实现待验收）：SP03–06及桥尾实机已交，明暗/修复联调待验。[记录](docs/changelog.md)
 - [ ] **Cargo侧断桥拼装**（已实现待验收）：A1桥头与分批粉碎已接，明暗/动态待确认。[清单](assets/images/regions/bridge/cargo-hover/modules.json)
 - [ ] **左塔两层镜头概念**（已批准待实现）：灰盒已锁定，待上下两屏概念与灰度对照。`docs/changelog.md`
 - [ ] **区域结构拆分**（已实现待验收）：八区模块与公共接口已分离，待用户确认。`docs/map-rework/region-boundaries.md`

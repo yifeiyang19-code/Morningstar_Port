@@ -269,7 +269,7 @@ function installCargo(art,s,data){
  });
 }
 // Enable one original span at a time; other spans retain their prior renderer.
-export const BRIDGE_FORMAL_ENABLED=Object.freeze(['bridge-formal-sp03','bridge-formal-sp04','bridge-formal-sp05']);
+export const BRIDGE_FORMAL_ENABLED=Object.freeze(['bridge-formal-sp03','bridge-formal-sp04','bridge-formal-sp05','bridge-formal-sp06']);
 function installFormal(art,s,data){
  if(art.reviewGrey||art.bridgeFormal)return;
  const original={object:art.object,bounds:art.bounds,invalidate:art.invalidate,update:art.update};
