@@ -78,4 +78,4 @@ Arcade自动UPDATE已由中央适配替代，仍使用原60Hz固定世界步与�
 
 2026-10-04 同步main（boss-core合并提交`8923105`）后复验：时钟35项、玩家计时9项、音频时钟检查全部PASS。本次定稿只改接口说明，未改时钟/音频实现与冻结数值；上述实机与帧率为2026-10-02历史证据，console-ui的第二镜头帧率仍需阶段A实测。
 
-2026-10-04 console-ui补充：完整A与缓存整改复验均已完成15/15及原1920×1080画布录像；整改后10秒闭台59.974、开台60.014 FPS，双feed20.038Hz、世界/UI比0.20。Claude003客观放行与证据见[控制台接口](FullPort-console-interface.md)及changelog；上述核心历史帧率不替代本次面板实机。固定dfa核心合入后的B与六键输入仍需新实机验证，观感与main合并仍由用户确认。
+2026-10-04 console-ui补充：完整A与缓存整改历史复验均已完成15/15及原1920×1080画布录像；整改后10秒闭台59.974、开台60.014 FPS，双feed20.038Hz、世界/UI比0.20，Claude003客观放行记录保持。当前完整22a源在固定b1be2e5同头新A15/B10独立实机通过：A开台59.978FPS/双feed20.026Hz，B开台59.905FPS/双feed19.968Hz，世界/UI=.20；真实M时UI633.26ms、world/audio0，原生R清理通过。世界音观察按真实clockDomain与min(worldScale,worldDelta/uiDelta)，生产时钟/音频未为测试修改；独立manual/auto/export音频暂停未另验，不向Phaser要求暂停时rate0。范围、原始媒体及浏览器lease交接限制见changelog和[控制台接口](FullPort-console-interface.md)；观感、听感与main合并仍由用户确认。
