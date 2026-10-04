@@ -4,7 +4,7 @@
 
 检索了 SFX_README_v4.md、sfx_manifest_v4.json、README.md、制作脚本及 Git 历史。39 个音频都出现在 baseline 导入提交 `08a8500`；仓库没有作者、原下载页、生成服务/套餐、购买凭证或许可文本。使用名称与已有实机确认不等于商用授权证明。
 
-**所有文件的许可目前都待用户确认。** 用户确认时应补原始下载/生成记录、授权文本及日期；未知项不能宣称 CC0、原创、AI 生成或可商用。本次只登记既存素材，没有引入任何新的未知许可音频。
+**上述既有40项的许可目前都待用户确认。** 用户确认时应补原始下载/生成记录、授权文本及日期；未知项不能宣称 CC0、原创、AI 生成或可商用。本次只登记既存素材，没有引入任何新的未知许可音频。
 
 | 文件 | 已知来源证据 | 许可 / 商用与修改 | 状态 |
 |---|---|---|---|
@@ -52,3 +52,18 @@
 每个文件的 SHA-256、原文件字节数和测量结果见 `audio-analysis.json`；用于后续将许可凭证绑定到准确素材版本。
 
 已通过锚链破防的声音听感确认只影响演出验收，不补足原声音文件的来源和版权依据。
+
+## 2026-10-04 新接入：Kenney 原始 CC0 声音
+
+以下6个文件从Kenney官方下载包按原字节提取，未裁切、转码、合成或修改音量；播放音量由混音器调整。作者Kenney Vleugels。包内原License.txt明确CC0、可用于个人/商业项目、署名非强制；原文保存在各行链接路径。CC0 1.0允许商业使用与修改；原有未知许可文件保持待用户确认，不继承这些许可。
+
+| 文件 | 官方来源 / 包内原路径 | 许可 / 原文 | 状态 |
+|---|---|---|---|
+| `assets/audio/cc0/kenney/digital-audio/lowThreeTone.ogg` | [Kenney digital-audio](https://kenney.nl/assets/digital-audio)；包内 `Audio/lowThreeTone.ogg` | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)；原许可 `assets/audio/cc0/licenses/digital-audio/LICENSE.txt` | 官方CC0；下载2026-10-04；音色待试听 |
+| `assets/audio/cc0/kenney/interface-sounds/error_007.ogg` | [Kenney interface-sounds](https://kenney.nl/assets/interface-sounds)；包内 `Audio/error_007.ogg` | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)；原许可 `assets/audio/cc0/licenses/interface-sounds/LICENSE.txt` | 官方CC0；下载2026-10-04；音色待试听 |
+| `assets/audio/cc0/kenney/impact-sounds/impactMetal_heavy_000.ogg` | [Kenney impact-sounds](https://kenney.nl/assets/impact-sounds)；包内 `Audio/impactMetal_heavy_000.ogg` | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)；原许可 `assets/audio/cc0/licenses/impact-sounds/LICENSE.txt` | 官方CC0；下载2026-10-04；音色待试听 |
+| `assets/audio/cc0/kenney/impact-sounds/impactMetal_medium_000.ogg` | [Kenney impact-sounds](https://kenney.nl/assets/impact-sounds)；包内 `Audio/impactMetal_medium_000.ogg` | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)；原许可 `assets/audio/cc0/licenses/impact-sounds/LICENSE.txt` | 官方CC0；下载2026-10-04；音色待试听 |
+| `assets/audio/cc0/kenney/interface-sounds/confirmation_001.ogg` | [Kenney interface-sounds](https://kenney.nl/assets/interface-sounds)；包内 `Audio/confirmation_001.ogg` | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)；原许可 `assets/audio/cc0/licenses/interface-sounds/LICENSE.txt` | 官方CC0；下载2026-10-04；音色待试听 |
+| `assets/audio/cc0/kenney/interface-sounds/error_001.ogg` | [Kenney interface-sounds](https://kenney.nl/assets/interface-sounds)；包内 `Audio/error_001.ogg` | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)；原许可 `assets/audio/cc0/licenses/interface-sounds/LICENSE.txt` | 官方CC0；下载2026-10-04；音色待试听 |
+
+逐文件/下载包/原许可SHA256、官方下载URL、下载时间和原始格式见 `src/Systems/audio/LicensedAudioCatalog.js`；响度测量见 `assets/audio/cc0-analysis.json`。没有替换已批准的A4破防声音。

@@ -1,11 +1,14 @@
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
+const {pathToFileURL}=require('node:url'),path=require('node:path');
 (async()=>{
+ const {LICENSED_AUDIO}=await import(pathToFileURL(path.resolve(__dirname,'../src/Systems/audio/LicensedAudioCatalog.js')));
+ const expectedRows=40+LICENSED_AUDIO.length;
  const browser=await chromium.launch({channel:'msedge',headless:true});
  try{
   const page=await browser.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(process.env.AUDIO_URL||'http://127.0.0.1:8010/tools/audio-audition.html');
-  await page.waitForFunction(()=>document.querySelectorAll('#files tr').length===40);
+  await page.waitForFunction(count=>document.querySelectorAll('#files tr').length===count,expectedRows);
   await page.locator('#unlock').click();
   await page.locator('#layers input').nth(0).check();
   await page.waitForFunction(()=>[...window.__audioAudition.state.voices.values()].some(v=>v.bus==='music'));
@@ -21,6 +24,6 @@ const assert=require('node:assert/strict');
   await page.locator('#filter').fill('player_dash');assert.equal(await page.locator('#files tr:visible').count(),1);
   await page.locator('#files tr:visible button').click();await page.waitForFunction(()=>window.__audioAudition.state.voices.size>0);assert.equal(errors.length,0,errors.join('\n'));
   await page.locator('#clear').click();
-  console.log('PASS: 40 playback rows, music and bed controls, -6dB music/ambience ducking, pause freezes time, reset clears voices/timers/checks, filtering and SFX playback; no page errors.');
+  console.log('PASS: original and CC0 playback rows, music and bed controls, -6dB music/ambience ducking, pause freezes time, reset clears voices/timers/checks, filtering and SFX playback; no page errors.');
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

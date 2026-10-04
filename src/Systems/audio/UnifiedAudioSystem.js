@@ -1,9 +1,12 @@
 import { COMBAT_ZOOM } from '../CombatView.js';
+import { LICENSED_AUDIO, resolveLicensedAudioKey } from './LicensedAudioCatalog.js';
 
 export const AUDIO_BUSES = Object.freeze(['music', 'sfx', 'ambience', 'ui', 'warning']);
 export const DUCK_GAIN = Math.pow(10, -6 / 20);
 const clamp = (n, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, Number(n) || 0));
 export function classifyAudio(key) {
+  const licensed = LICENSED_AUDIO.find(item => item.key === key);
+  if (licensed) return licensed.bus;
   if (/bgm|music/.test(key)) return 'music';
   if (/warning|charge|locking|lock-beep/.test(key)) return 'warning';
   if (/bed|rain|wave|ambient|ambience/.test(key)) return 'ambience';
@@ -78,7 +81,10 @@ export default class UnifiedAudioSystem {
   playKey(key, options = {}) {
     if (!this.enabled || this.destroyed || this.paused || !key) return null;
     const cache = this.scene.cache?.audio;
-    if (!(cache?.exists?.(key) || cache?.has?.(key))) return null;
+    // Keep logical identity for de-duplication, buses and limits; only select
+    // the decoded source here, after the shared skill gate has run.
+    const assetKey = resolveLicensedAudioKey(key, options.cueContext);
+    if (!(cache?.exists?.(assetKey) || cache?.has?.(assetKey))) return null;
     const bus = AUDIO_BUSES.includes(options.bus) ? options.bus : classifyAudio(key);
     // Music and interface feedback never inherit the world's rate or pitch.
     const clockDomain = bus === 'music' || bus === 'ui' ? 'ui' :
@@ -99,8 +105,8 @@ export default class UnifiedAudioSystem {
     const baseDetune = Number.isFinite(options.detune) ? options.detune : 0;
     const effectiveScale = clockDomain === 'world' ? this.worldRateScale : 1;
     const rate = baseRate * (effectiveScale > 0 ? effectiveScale : 1);
-    const sound = this.scene.sound.add(key, { volume: 0, loop: !!options.loop, rate, detune: baseDetune });
-    const track = { id: ++this.serial, sound, key, bus, category, loop: !!options.loop,
+    const sound = this.scene.sound.add(assetKey, { volume: 0, loop: !!options.loop, rate, detune: baseDetune });
+    const track = { id: ++this.serial, sound, key, assetKey, bus, category, loop: !!options.loop,
       clockDomain, baseRate, baseDetune, appliedRate: rate, effectiveRate: rate, transportPaused: false,
       baseVolume: clamp(options.volume ?? 1), position: options.position || (Number.isFinite(options.x) ? { x: options.x, y: options.y } : null), gain: 0, pan: 0 };
     this.tracks.set(sound, track);
@@ -191,7 +197,7 @@ export default class UnifiedAudioSystem {
     return { elapsedMs: this.elapsedMs, worldElapsedMs: this.worldElapsedMs,
       worldScale: this.worldScale, worldRateScale: this.worldRateScale, worldPaused: this.worldPaused, paused: this.paused, manualPaused: this.manualPaused, autoPaused: this.autoPaused, destroyed: this.destroyed,
       masterVolume: this.masterVolume, busVolumes: { ...this.busVolumes }, duckGain: this.duckGain,
-      voices: [...this.tracks.values()].map(t => ({ key: t.key, bus: t.bus, category: t.category,
+      voices: [...this.tracks.values()].map(t => ({ key: t.key, assetKey: t.assetKey, bus: t.bus, category: t.category,
         clockDomain: t.clockDomain, baseRate: t.baseRate, baseDetune: t.baseDetune,
         rate: t.effectiveRate, paused: t.transportPaused,
         baseVolume: t.baseVolume, outputVolume: t.outputVolume, pan: t.pan, loop: t.loop })) };

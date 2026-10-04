@@ -7,12 +7,21 @@ export default class PortAudioDirector {
     this.scene = scene; this.bgm = scene.bgm = new BossBgmManager(scene);
     this.ambience = scene.regionAmbience = new RegionAmbience(scene);
     this.lastPhase = null; this.lastEnding = null;
+    this.panel = null;
+    this.panelClick = event => {
+      const button = event.target?.closest?.('button[data-combat]');
+      if (button && this.panel?.contains(button)) this.scene.audioCues?.play('uiConfirm');
+    };
     this.listener = () => this.update();
     scene.events.on('update', this.listener);
     scene.events.once('shutdown', () => this.destroy());
   }
   update() {
     const s = this.scene, e = s.encounter;
+    if (s.panel && s.panel !== this.panel) {
+      this.panel?.removeEventListener('click', this.panelClick);
+      this.panel = s.panel; this.panel.addEventListener('click', this.panelClick);
+    }
     if (!s.ready || s.overviewOpen || s.exporting || !e) return;
     const p = s.player.body.center;
     const region = REGIONS.find(r => p.x >= r.bounds[0] && p.x <= r.bounds[0] + r.bounds[2] && p.y >= r.bounds[1] && p.y <= r.bounds[1] + r.bounds[3]);
@@ -30,5 +39,5 @@ export default class PortAudioDirector {
     this.bgm.start();
     if (phase !== this.lastPhase) { this.bgm.setPhase(phase); this.lastPhase = phase; }
   }
-  destroy() { this.scene.events.off('update', this.listener); this.bgm.destroy(); this.ambience.destroy(); }
+  destroy() { this.scene.events.off('update', this.listener); this.panel?.removeEventListener('click', this.panelClick); this.panel = null; this.bgm.destroy(); this.ambience.destroy(); }
 }

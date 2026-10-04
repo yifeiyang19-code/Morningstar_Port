@@ -2,6 +2,8 @@ import UnifiedAudioSystem from '../Systems/audio/UnifiedAudioSystem.js';
 const DISABLED_PLAYER_CUES = Object.freeze(new Set());
 
 const DEFAULT_DIRECT_CUES = Object.freeze({
+  uiConfirm: { key: 'cc0_ui_confirm', bus: 'ui', clockDomain: 'ui', volume: 0.32, cooldownMs: 100 },
+  abilityFail: { key: 'cc0_ui_error', bus: 'ui', clockDomain: 'ui', volume: 0.38, cooldownMs: 180 },
   playerDash: { key: "player_dash_clean", volume: 0.55, cooldownMs: 80, clockDomain: "world" },
   playerBlink: { key: "player_blink_clean", volume: 0.50, cooldownMs: 80, clockDomain: "world" },
   playerHurt: { key: "player_hurt_clean", volume: 0.65, cooldownMs: 150, clockDomain: "world" },

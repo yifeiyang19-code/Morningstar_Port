@@ -52,8 +52,12 @@ const capture=process.argv.includes('--capture');
   } catch(error) {fs.writeFileSync(path.join(out,'night-1004-input-failure.json'),JSON.stringify(await read(),null,2));throw error;}
   await page.keyboard.up('d');
   const dash=await read();assert(dash.audio.voices.some(v=>v.key==='player_dash_clean'),'real double-D dash feedback');
-  await page.keyboard.press('Space');await page.waitForTimeout(40);
-  await page.mouse.move(1100,540);await page.keyboard.press('q');await page.waitForTimeout(40);
+  await page.waitForFunction(()=>!window.__audioGame.scene.getScene('FullPortScene').playerController.directionalDash.isDashing);
+  await page.keyboard.down('Space');await page.waitForTimeout(50);await page.keyboard.up('Space');
+  await page.mouse.move(1100,540);await page.keyboard.down('q');
+  try {await page.waitForFunction(()=>window.__audioGame.scene.getScene('FullPortScene').audioSystem.state.voices.some(v=>v.key==='player_blink_clean'),null,{timeout:3000});}
+  catch(error){fs.writeFileSync(path.join(out,'night-1004-input-failure.json'),JSON.stringify(await read(),null,2));throw error;}
+  await page.keyboard.up('q');
   const blink=await read();assert(blink.audio.voices.some(v=>v.key==='player_blink_clean'),'real Q blink feedback');
   await page.keyboard.press('f');
   if(capture){await page.locator('[data-record]').click();await page.waitForFunction(()=>document.querySelectorAll('a[download]').length>=2);await Promise.all(downloads);}

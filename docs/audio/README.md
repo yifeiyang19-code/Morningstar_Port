@@ -64,9 +64,21 @@
 
 新增检查 `tools/check_audio_clocks.mjs`、`tools/check_audio_clock_edges.mjs`：20%慢时真实5秒/世界1秒、新旧声音rate/原detune、世界冻结与全局暂停叠加、各域冷却/淡出/停止、真实小节调度、低帧率封顶和当前底噪缺层补建。edge可用 `AUDIO_CLOCK_SOURCE` 指向boss-core正式FullPortTime进行接口检查；不复制中央时钟。相关core/bgm/skill/assets检查通过。main当前尚未接FullPortTime，正式控制台的真实开关与慢时间音频联调仍未完成，夹具不能替代该实机证据。
 
-今日材料：[`音效优先级与来源清单.md`](音效优先级与来源清单.md)列二十项关键声音、八项环境后续、已发事件/仅日志/待交接接口、官方免费来源与专属缺口；[`BGM阶段分层评估-1004.md`](BGM阶段分层评估-1004.md)明确成曲与真实stems的区别、现引擎限制、用户取回/生成分轨的具体交付与英文提示词。现有40个媒体SHA未变、来源许可仍待用户确认；没有下载、制作、购买或替换音频。整曲交叉淡入保底版仍未启用。
+今日材料：[`音效优先级与来源清单.md`](音效优先级与来源清单.md)列二十项关键声音、八项环境后续、已发事件/仅日志/待交接接口、官方免费来源与专属缺口；[`BGM阶段分层评估-1004.md`](BGM阶段分层评估-1004.md)明确成曲与真实stems的区别、现引擎限制、用户取回/生成分轨的具体交付与英文提示词。该双时钟切片的现有40个媒体SHA未变、来源许可仍待用户确认；切片本身未下载或制作音频。随后接入的六个CC0原文件见下节。整曲交叉淡入保底版仍未启用。
 
 信箱报告在工作树 `artifacts/mail/out/` 和主目录 `tmp/handoff/mail/audio-core/out/`；图与录像只留本地 `artifacts/audio/`。收件箱是主目录 `tmp/handoff/mail/audio-core/in/`，按今晚协议处理；没有明确“用户已确认合并”的来信，不并入main、不推送。
 2026-10-04 实机复验：`check_audio_runtime.cjs --capture` 通过真实双 D、Space、Q、F、M、R 输入，捕获自然预警 -6.000 dB、M 音轨和音乐传输冻结、R 旧系统销毁且新场景零声部；Dash/Blink 的共享别名确实创建 world 声部，浏览器零错误。`AUDIO_PHASER_CACHE` 可选项只在测试浏览器中提供官方同版本3.80.1文件，排除CDN加载超时，不改生产入口。`AudioReviewPanel` 的日期改为录制当天，并保留实际URL参数，去除旧固定日期和调试计时文案。新录像只覆盖上述短流程，阶段1/2/3转换仍见10月1日137秒录像。
 
 中央时钟在一帧中途改变时，已有世界声音最晚下一次 mixer.update 响应；M 通过setPaused立即响应。中央FullPortTime接口夹具通过不等于控制台联调完成；正式联调须保留boss-core清道夫hitstop迁移到clocks.pause的改动，旧main的sys.pause不提供该世界暂停信号。
+
+## 2026-10-04 CC0 核心音效接入
+
+按收件箱001继续已授权清单，新增Kenney原包六个声音：短锁定/循环预警、玩家受击、成功格挡、界面确认/失败。每个文件保留原字节，保存包内三份原许可、官方下载链接和文件/ZIP/许可SHA；六个OGG走LFS。40个旧媒体的SHA不变，A4破防声音保留。来源与测量见 `assets/audio/LICENSES.md`、`assets/audio/cc0-analysis.json`、`src/Systems/audio/LicensedAudioCatalog.js`。
+
+混音器保留逻辑key的分轨、并发、冷却和事件抑制，实际播放解析后的CC0 assetKey。技能文件没有改动；正式 `FullPortEncounter.sound()` 仅在同一世界时刻最新日志确为parry-success时，为借用tree_barrier_raise的成功格挡加cueContext，其他借用场景与A4保持原映射。巡览战斗按钮的确认音由音频director委托监听，销毁时释放原面板监听；能力失败音只走现有实际失败入口，不因技能冷却造新失败事件。控制台/字幕提示仍等正式消息接口，不宣称已接入。
+
+试听页现在列46个文件，可逐个播放并显示原件响度，音乐/机体底噪独立开关。新CC0短预警/受击/格挡/确认音已在自然战斗真实输入中播放；长预警循环和UI失败音有解码、试听与接口夹具验证，尚未录到自然触发。`check_audio_cc0.mjs` 验证原40的固定SHA、六个原件与原许可SHA、预加载和窄映射、分轨/并发/冷却、UI时钟与面板监听、暂停与重开清理。
+
+实际操作证据：`cc0-1004-runtime.json`记录聚焦画布、点击进入战斗、自然受击后的真实F防御、自然锁定预警、M暂停/恢复、R重开，再按自然突进前沿实际F格挡。没有传送、强制起招或改玩法状态。`cc0-1004-natural-audio-core-live.webm`为33.78秒1920×1080双声道实机录像，预警音乐/环境压低−6dB，整轨sample peak −8.16dBFS、RMS −26.34dBFS；`cc0-1004-parry-audio-core-live.webm`为6.42秒，记录一次实际成功格挡，sample peak −10.03dBFS、RMS −27.11dBFS。截图 `cc0-1004-natural-warning.png`、`cc0-1004-parry.png`均为同批实机画面，浏览器零错误。材料均在本工作树 `artifacts/audio/`，不提交录像。
+
+新原件 `error_007`估计真峰值+0.388dBTP，`error_001`解码采样/估计峰值+0.760dB，不能宣称原文件满音量无爆音。运行时保留合成增益上限0.8及各路音量；两段实机录音未达到满幅。完整测量及其限制写在响度报告，不把峰值检查当主观听感通过。新录像没有覆盖阶段2/3，阶段转换证据沿用上文10月1日录像；正式中央时钟/控制台联调仍未完成。环境五槽与同曲stems仍缺素材，保底版未启用。
