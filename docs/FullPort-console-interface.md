@@ -117,3 +117,5 @@ scene.consoleRules.close('hit');
 正式Scene创建 `FullPortConsole(scene,{provider:scene.consoleRules})`，唯一E链保留 Encounter→Facilities→Rules；Esc经核心代理关闭，M在面板打开时不进入全图。面板只监听真实core事件，七区、双画面、原UI域与R监听清理保持。固定核心 `dfa88c4829abf382e83cd23fad065cee1f78cef6` 已在console-ui私有分支合入；B与六键输入本轮接入中，尚未计为联调实机通过。
 
 初次完整A 15/15及原画布录像已由Claude003客观放行，证据 `C:/Morningstar_Port/tmp/worktrees/console-ui/artifacts/acceptance/console-panel/2026-10-04T10-14-52-414Z/result.json`。缓存整改后完整A再次15/15，0错误，真实A/D/E/D/S乘梯、七区、视框操作、倍率、电池、受伤、地形同帧与R均保留；证据 `C:/Morningstar_Port/tmp/worktrees/console-ui/artifacts/acceptance/console-panel/2026-10-04T10-54-27-044Z/result.json`。闭台59.974/开台60.014 FPS，两feed20.038Hz；40复制块实际canvas共27.432MiB（同世界足迹1:1基线640MiB；不代表GPU/进程总内存）。原canvas录像与trace已关闭完成，hash见changelog。缓存客观门槛已满足，按Claude003直接推进B与六键短按；观感仍用户判定，main未合并。
+
+2026-10-04 console-ui输入已接待实机：B_TAP_CORE通过主屏实际DynamicTexture.camera.getWorldPoint换算；点选/拖线以20 CSSpx阈值识别，1–5短按真实begin/fire默认参数，6先begin后选脚底点，选点优先且本阶段不发动诱饵路线。数字键按Phaser3.80.1真实ONE/TWO/THREE/FOUR/FIVE/SIX事件成对注册/解绑，25个自有监听在R清理；未发动操作随切区/缩放/右拖/resize/关闭取消，异pointer不会完成或取消另一pointer的手势。UI读真实可用状态/成本/世界剩余时间，拒绝灰显与抖动用UI钟；正式拒绝音映射待audio-core，不借用旧激光音。缓存与视框几何保持，成功效果的鼠标/键盘和新的完整A/B实机证据另验。

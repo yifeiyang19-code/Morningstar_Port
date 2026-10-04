@@ -997,3 +997,17 @@
 
 - 灰盒通过后的规定合并回归：map-art已同步main7019bd0，冲突仅喷流规则与验收采样字段；完整保留最新喷流v2以及westGreybox/blink/jumps字段。3f96b4b运行正式验收38项/29真实按键路线PASS、浏览器错误0，证据artifacts/acceptance/2026-10-02T21-48-03-800Z/；井道防入、Cargo/西塔契约、三梯行为及喷流v2的41模型场景均通过。喷流模型检查不作为自然Boss施放或动态美术通过。
 - 技能核心交接：正式天台梯为x580..880，下站832、上站128，货梯x400..880/1152与6272；喷流运行时按实际ys读取最高层，无固定立管。现有acceptance_shaft_jet.cjs仍含旧x2770天台梯实机夹具，需核心维护者同步；T128位于原west区域判定y224之外，是否应属断桥技能区需核心核对，不由美术改共享范围。
+
+### 2026-10-04 console-ui 固定效果核心实际合入（2026-10-04T11:11:21.130Z，已实现待验收）
+
+- 私有console-ui实际merge固定dfa88c4829abf382e83cd23fad065cee1f78cef6，提交0f0769d0bdc4e45ca20370ef7853e845f64d0406；11处conflict已解决，不是建议补丁。Scene保留现任UI双feed、唯一时钟与唯一E链、具名M/R/Esc清理及先UI后worldPause门控；正式Effects/Repair/Valves按worldframe一次更新。Encounter/Facilities的真实hit/offline、F、T与远程绘制沿固定core，正式类updateBoss/targetHit不被共享代理覆盖。
+- Core接口、cancelPending、最新参数、旧仪表盘退休及修复依赖完整合入；未带入dfa之后的高跳/阀门改动。FullPortRepairTerrain仅去除末尾冗余空行。接口文档保留现任A/缓存客观证据及Claude003推进范围，没有将旧A当新组合PASS。
+- 本树相关pure checks：Rules43、Time35、Player9、Sky13、Power34、Environment29、HeatApplication5、Decoy24、Rush29、RepairSquad41、Dock31、Bridge25、Terrain5均PASS；Scene语法及diff检查PASS，无未解决index。继承LFS媒体salvo2.96MB，LFS扫描1158项。
+- B与六键生产输入及新组合实机尚未完成，正式面板候选仍未加载。拒绝音当前无正式console-key-reject映射，沿真实事件留待音频owner；不借旧laser_charge_clean冒充拒绝音。
+- 回执两处029-fixed-core-merge-complete.md；已处理Claude003、IN035/037/038，不宣称解决了列车5fa+East八块源码，也不宣称列车原39组合PASS。一次跨聊天接口回执被自动审批拒绝（只授权文件信箱），未发送/未绕过，继续既定信箱。main516保持，无main合并或push。
+
+### 2026-10-04 console-ui B与六键生产接线（已实现待验收）
+
+- 三个UI模块接实际main DT worldPoint、20 CSSpx点/拖识别、1–5 begin/fire{}、6先begin再选脚底、真实取消及core拒绝灰显/抖动/日志；未改正式房间/视框/平台几何或栅格缓存。View originalVisible元数据改回实际保存的原值，并另列currentVisible；不改变相机所有权。
+- 源码审阅按固定Phaser3.80.1实际KeyboardPlugin/KeyMap发现数字绑定应为ONE…SIX，已修on/off；多pointer归属和touch CSS identifier匹配已修。修后构造器/真实事件/归属/repeat/真实核心身份/R清理10组纯复验PASS，原23契约组保持；正式可重跑checker由tools负责人纳入，未用这些pure替代实机。同行逐方法确认13个View缓存/路由/resize/flush方法保持，并只读解析固定0f核心闭包183 JS+9 JSON，语法/依赖零错误。
+- 正式拒绝音暂未映射，沿core console-key-reject交音频owner；不生成或借旧laser音。B与所有短按新的实机、15项A回归、原canvas录像仍待共享浏览器测试，不标用户通过、不合并main。

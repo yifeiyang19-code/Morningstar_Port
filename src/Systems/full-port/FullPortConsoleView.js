@@ -121,11 +121,12 @@ export default class FullPortConsoleView {
    this.text(k.x+u,k.y+u,`${k.key}  ${k.name}`,.85,'#96aeb3');
    this.keyTexts.set(k.key,this.text(k.x+u,k.y+u*2.8,`${k.costLabel}\n${k.state}`,.65,'#657a83'));
   }
-  this.text(l.main.x,l.height*.618,'A / D SWITCH REGION  |  WHEEL ZOOM  |  RMB PAN',.76);
+  this.inputHint=this.text(l.main.x,l.height*.618,'A/D REGION | WHEEL ZOOM | RMB PAN | LMB ORBITAL | DRAG PLATFORM | 1-5 TAP | 6 DECOY POINT',.62);
   this.text(l.width*.335,l.height*.956,'E / ESC CLOSE - PLAYER REMAINS EXPOSED',.75,'#a3b6ba');
   this.transitionGraphics=this.s.add.graphics();this.frontRoot.add(this.transitionGraphics);
   this.thumbnailTexture=this.s.textures.createCanvas(this.thumbnailTextureKey,1,1);this.thumbnailImage=this.s.add.image(0,0,this.thumbnailTextureKey).setOrigin(0);this.frontRoot.add(this.thumbnailImage);
   this.thumbnailBackground=this.s.add.graphics();this.frontRoot.addAt(this.thumbnailBackground,this.frontRoot.getIndex(this.thumbnailImage));this.thumbnailGraphics=this.s.add.graphics();this.frontRoot.add(this.thumbnailGraphics);this.thumbnailLabel=this.text(0,0,'AREA / VIEW',.58,'#9ecbd0').setOrigin(1,1);this.navigatorStart=this.text(0,0,'',.55,'#9ecbd0');this.navigatorEnd=this.text(0,0,'',.55,'#9ecbd0').setOrigin(1,0);this.miniMap=null;
+  this.interactionGraphics=this.s.add.graphics();this.frontRoot.add(this.interactionGraphics);
  }
  setVisible(visible){if(visible)this.showCameras();else{for(const c of this.cameras)c.setVisible(false);this.resumeCoveredCameras();}this.backRoot.setVisible(visible);this.frontRoot.setVisible(visible);if(!visible){this.clearChunks();this.clearFans();for(const f of Object.values(this.feedCache))f.viewSignature=null;}}
  owns(object){return this.objects.has(object)||this.uiObjects.has(object)||this.previewObjects.has(object);}
@@ -181,12 +182,36 @@ export default class FullPortConsoleView {
   this.tabTexts.forEach((t,i)=>t.setColor(i===model.regionIndex?'#d3fcf4':'#507682'));
   this.leftText.setText(model.regionIndex?`${CONSOLE_REGIONS[model.regionIndex-1].name}\n\nADJACENT FEED\nPREVIEW STRIP`:'WEST LIMIT');
   this.rightText.setText(model.regionIndex<6?`${CONSOLE_REGIONS[model.regionIndex+1].name}\n\nADJACENT FEED\nPREVIEW STRIP`:'EAST LIMIT');
-  this.mainLabel.setText(`${region.name} // LIVE`);
+  this.mainLabel.setText(`${region.name} // LIVE${model.interaction?.pendingAim?' // SELECT DECOY FOOT POINT':''}`);
   this.guardianText.setText(`REGION\n${model.bossRegion.name}\n\nPHASE ${model.state.phase}\nRAGE ${model.state.rage?'YES':'NO'}`);
   this.logText.setText(model.logs.slice(-5).map(x=>x.label).join('\n\n'));
   const p=model.transitionProgress;this.transitionGraphics.clear();
   if(p<1){this.transitionGraphics.fillStyle(0x09343e,(1-p)*.72).fillRect(l.main.x,l.main.y,l.main.width,l.main.height);this.feedCache.main.image.setAlpha(Math.max(.2,p));}else this.feedCache.main.image.setAlpha(1);
   this.updateThumbnail(region,model.mainView,model.playerPoint,model.bossPoint);
+  this.updateInteraction(uiNow,model);
+ }
+ updateInteraction(uiNow,model){
+  const l=this.baseLayout,r=l.main,u=l.unit,g=this.interactionGraphics,interaction=model.interaction||{},gesture=interaction.gesture,feedback=interaction.feedback;
+  const v=this.feedCache.main.texture.camera.worldView;
+  const project=p=>({x:r.x+(p.x-v.x)*r.width/v.width,y:r.y+(p.y-v.y)*r.height/v.height});
+  const cross=(p,color)=>{const q=project(p),arm=u*.35;g.lineStyle(Math.max(1,u*.08),color,1).lineBetween(Math.max(r.x,q.x-arm),q.y,Math.min(r.x+r.width,q.x+arm),q.y).lineBetween(q.x,Math.max(r.y,q.y-arm),q.x,Math.min(r.y+r.height,q.y+arm));};
+  g.clear();
+  for(const k of l.keys)this.keyTexts.get(k.key)?.setPosition(k.x+u,k.y+u*2.8);
+  this.inputHint.setPosition(l.main.x,l.height*.618).setColor('#8bcbd4').setText(interaction.pendingAim?'DECOY: CLICK A FOOT POINT | A/D, WHEEL, RMB OR CLOSE CANCEL':'A/D REGION | WHEEL ZOOM | RMB PAN | LMB ORBITAL | DRAG PLATFORM | 1-5 TAP | 6 DECOY POINT');
+  if(gesture){
+   if(gesture.mode==='platform'){
+    const a=project(gesture.from),b=project(gesture.to),line=gesture.platformLine,available=model.state.functionStates?.platform?.enabled;
+    g.lineStyle(Math.max(1,u*.1),line?(available?0x81d4b4:0x657a83):0xdf866f,.95).lineBetween(a.x,a.y,b.x,b.y);
+    if(line?.clipped){const end=project(line.to);g.lineStyle(Math.max(1,u*.1),0xdf866f,.95).lineBetween(end.x,end.y,b.x,b.y);}
+    cross(gesture.from,0x81d4b4);cross(line?.to||gesture.to,line?0x81d4b4:0xdf866f);
+    this.inputHint.setText(line?`PLATFORM: 10 POWER${line.clipped?' | END CLIPPED TO 800 WORLD UNITS':''}`:'PLATFORM: INVALID ANGLE OR ENDPOINT');
+   }else cross(gesture.to,gesture.mode==='decoy'?0x81d4b4:0xe2b271);
+  }
+  if(feedback){
+   const t=Math.max(0,Math.min(1,(uiNow-feedback.startedAt)/CONSOLE_UI.rejectUiMs)),shake=Math.sin(t*Math.PI*10)*u*.16*(1-t),key=l.keys.find(k=>k.key===feedback.key);
+   if(key){g.fillStyle(0x657a83,(1-t)*.25).fillRect(key.x,key.y,key.width,key.height);this.keyTexts.get(key.key)?.setPosition(key.x+u+shake,key.y+u*2.8).setColor('#657a83');}
+   this.inputHint.setPosition(l.main.x+shake,l.height*.618).setColor('#96aeb3').setText(`REJECT ${String(feedback.key).toUpperCase()} // ${String(feedback.reason).toUpperCase()}`);
+  }
  }
  updateThumbnail(region,view,player,boss){
   const actual=consoleThumbnailRect(region,this.layout.main),strip=consoleThumbnailStripRect(this.layout.main),sx=this.layout.width/this.baseLayout.width,sy=this.layout.height/this.baseLayout.height;
