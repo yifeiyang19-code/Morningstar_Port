@@ -21,6 +21,10 @@ export default class CargoRightEdgeArt{
    // This dedicated part reuses the upper mast's exact 152px period and bolted plate.
    this.image('cargo-right-edge-mast-lower',mast.x,MAST_START,-53);
   }
+  // The interface wall is real and unchanged. Tile the approved blue-steel
+  // raster only inside its footprint, leaving the 320-wide chute unobstructed.
+  const chuteWall=d.solids.find(r=>r.name==='Cargo chute right wall');
+  if(chuteWall)this.tile('cargo-final-post',chuteWall,chuteWall.x,chuteWall.y,-49);
   const ramp=d.stairs.find(r=>r.tag==='E');
   if(ramp){
    this.cuts.set(ramp.id,{ramp});
@@ -32,6 +36,10 @@ export default class CargoRightEdgeArt{
   if(landing){
    this.cuts.set(landing.id,landing);
    this.image(builder.texture('beam',Math.round(landing.w*Z),Math.round(landing.h*Z)),landing.x,landing.y,24);
+   // Reuse the approved native bolted plate; its outer edge meets the actual
+   // landing end. This is a cap, not a new ledge or a collision extension.
+   const capKey='cargo-east-lit-joint',cap=this.s.textures.get(capKey).getSourceImage();
+   this.image(capKey,landing.x+landing.w-cap.width*S,landing.y,25);
   }
   s.events.once('shutdown',()=>this.items.forEach(o=>o.destroy()));
  }

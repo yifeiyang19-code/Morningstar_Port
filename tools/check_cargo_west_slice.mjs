@@ -48,7 +48,7 @@ if(d.westGreybox){
  assert.equal(g.vent.y+g.vent.h,FLOORS.G);assert(g.vent.w>=70,'The vent admits the actual player body');
  assert.equal(g.vent.corePending,true,'Vent geometry does not pretend that the pending core airflow is implemented');
  assert(d.art.filter(o=>o.westFloorPipe).length>=6,'Every storey has declared floor-underside pipe appearance');
- assert(d.art.filter(o=>o.westFloorGrate).length>=6,'Every storey has declared floor grates without fixed spray columns');
+ assert.equal(d.art.filter(o=>o.westFloorGrate).length,0,'2026-10-03: no fixed shaft-jet grates in tower or west underground');
 }else{
 assert.equal(corridors.length,5,'Approved corridor standard continues through the west tower');
 const floors=['G','1F','2F','3F','4F','5F'];
