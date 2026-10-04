@@ -25,7 +25,7 @@ export default class FullPortConsole {
   this.onPointerUpOutside=pointer=>{if(this.ownsPointer(pointer))this.cancelInput('target-rejected');};
   this.onContextMenu=event=>{if(this.open)event.preventDefault();};
   this.onPostUpdate=()=>this.updateUI(this.uiNow(),0);
-  this.onPreRender=()=>{if(this.open&&!this.s.exporting&&!this.s.overviewOpen){this.view.maintainCoveredViews();const changed=this.view.flushTerrain();this.view.refreshThumbnailTerrain(this.region);this.view.refreshFeeds(changed);}};
+  this.onPreRender=()=>{this.view.refreshPendingTerrainSignature();if(this.open&&!this.s.exporting&&!this.s.overviewOpen){this.view.maintainCoveredViews();const changed=this.view.flushTerrain();this.view.refreshThumbnailTerrain(this.region);this.view.refreshFeeds(changed);}};
   this.onResize=()=>{this.cancelInput('resize');this.view.resize();this.mainView=clampConsoleView(this.region,this.view.layout.main,this.mainView);};
   this.onShutdown=()=>this.destroy();
   this.onCoreOpen=event=>{if(this.isCoreEvent(event))this.setUiOpen(true,event.reason);};

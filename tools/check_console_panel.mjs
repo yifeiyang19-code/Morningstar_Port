@@ -120,6 +120,32 @@ check('native chunk lifecycle preserves world geometry, shares a grid and destro
  view.ensureChunks([{x:0,y:0,width:1,height:1,pixelScale:1.2}]);assert.equal(view.rasterPixelSpan,2048);assert.equal(view.rasterScale,1,'Zoom above one retains native world resolution without growing buffers');const full=view.terrainCacheSnapshot();assert.equal(full.rasterCanvasBytes,full.worldCanvasBytes);
  view.clearChunks();assert.equal(view.chunks.size,0);assert.equal(view.objects.size,0);assert.equal(view.previewObjects.size,0);assert.equal(textures.size,0);assert(created.every(t=>t.destroyed));const empty=view.terrainCacheSnapshot();assert.equal(empty.rasterCanvasBytes,0);assert.equal(empty.readbackBytes,0);assert.equal(empty.worldCanvasBytes,0);assert.equal(empty.worldFootprint.bounds,null);
 });
+check('prerender consumes late art signatures once while preserving closed and capture draw guards',()=>{
+ const scene={game:{loop:{frame:40}},art:{d:{art:[]},invalidate(){return 'art';}},arena:{sync(){return 'arena';}},exporting:false,overviewOpen:false};
+ const panel={open:false,s:scene,region:{id:'dock'}},view=Object.create(FullPortConsoleView.prototype);panel.view=view;
+ Object.assign(view,{s:scene,panel,disposed:false,terrainRevision:0,renderedTerrainRevision:0,terrainDirty:false,terrainSignaturePending:false,terrainObservers:[],chunks:new Map([['back',{layer:'back',terrainRevision:0}],['front',{layer:'front',terrainRevision:0}]])});
+ const originals={invalidate:scene.art.invalidate,sync:scene.arena.sync},draws=[],feeds=[],thumbnails=[];let signatureReads=0,maintained=0;
+ const signature=FullPortConsoleView.prototype.staticTerrainSignature;
+ view.staticTerrainSignature=function(){signatureReads++;return signature.call(this);};
+ view.drawChunk=function(chunk,phase){assert.equal(phase,'prerender');draws.push({layer:chunk.layer,frame:scene.game.loop.frame,art:clone(scene.art.d.art)});chunk.terrainRevision=this.terrainRevision;};
+ view.maintainCoveredViews=()=>maintained++;view.refreshThumbnailTerrain=r=>thumbnails.push(r);view.refreshFeeds=changed=>feeds.push(changed);
+ // Execute the production callback itself, including its outer visibility guard.
+ const source=fs.readFileSync(path.join(root,'src/Systems/full-port/FullPortConsole.js'),'utf8'),callback=source.match(/this\.onPreRender=(\(\)=>\{[^\r\n]+\});/);assert(callback);
+ const prerender=vm.runInNewContext('(function(){return '+callback[1]+';})').call(panel);
+ view.observeTerrain();assert.equal(view.terrainObservers.length,2);assert.equal(signatureReads,1);
+ scene.art.d.art.push({id:'surface',layer:11});assert.equal(scene.arena.sync(),'arena');assert.equal(view.terrainRevision,1);assert(view.terrainSignaturePending);
+ scene.art.d.art.push({id:'late-support',layer:7});assert.notEqual(view.terrainSignature,JSON.stringify(scene.art.d.art));
+ prerender();assert.equal(view.terrainSignature,JSON.stringify(scene.art.d.art),'Closed-panel prerender captures art appended after the actual arena sync');assert.equal(signatureReads,3);assert(!view.terrainSignaturePending);assert(view.terrainDirty);assert.equal(view.renderedTerrainRevision,0);assert.equal(draws.length,0);assert.equal(maintained,0);assert.equal(feeds.length,0);assert.equal(thumbnails.length,0);
+ scene.game.loop.frame++;prerender();assert.equal(signatureReads,3,'Next closed frame performs no repeated JSON sampling');
+ scene.arena.sync();assert.equal(view.terrainRevision,1,'No changed static art means no extra terrain revision');assert(!view.terrainSignaturePending);prerender();assert.equal(signatureReads,4);
+ panel.open=true;prerender();assert.equal(draws.length,2);assert(draws.every(d=>d.frame===41&&d.art.some(a=>a.id==='late-support')),'Open dirty chunks redraw from the final source in this same actual prerender');assert(!view.terrainDirty);assert.equal(view.renderedTerrainRevision,1);assert.deepEqual(feeds,[true]);assert.equal(thumbnails.length,1);assert.equal(maintained,1);
+ scene.art.d.art.push({id:'another-surface',layer:11});scene.arena.sync();scene.art.d.art.push({id:'later-support',layer:7});scene.exporting=true;scene.game.loop.frame++;prerender();assert.equal(view.terrainSignature,JSON.stringify(scene.art.d.art));assert.equal(signatureReads,6);assert.equal(draws.length,2,'Export still protects all texture and camera work');assert.equal(maintained,1);assert(view.terrainDirty);
+ scene.exporting=false;scene.overviewOpen=true;prerender();assert.equal(signatureReads,6);assert.equal(draws.length,2,'Overview retains the original drawing protection');assert.equal(maintained,1);
+ scene.overviewOpen=false;prerender();assert.equal(draws.length,4);assert(draws.slice(2).every(d=>d.frame===42));assert.equal(view.renderedTerrainRevision,2);assert(!view.terrainDirty);assert.deepEqual(feeds,[true,true]);
+ scene.art.d.art.push({id:'event-only-without-observed-mutation',layer:7});prerender();assert.equal(signatureReads,6);assert.notEqual(view.terrainSignature,JSON.stringify(scene.art.d.art),'This contract still requires an observed sync/invalidate; event-only changes are not silently claimed as supported');
+ assert.equal(scene.art.invalidate(),'art');assert(view.terrainSignaturePending);view.stopObservingTerrain();assert.equal(scene.art.invalidate,originals.invalidate);assert.equal(scene.arena.sync,originals.sync);assert.equal(view.terrainObservers.length,0);assert.equal(view.terrainSignature,null);assert(!view.terrainSignaturePending);
+ view.disposed=true;const reads=signatureReads;assert.equal(view.refreshPendingTerrainSignature(),false);assert.equal(signatureReads,reads,'Destroyed observers do not sample or render again');
+});
 console.log(`PASS formal console structural checks: ${groups} groups.`);
 console.log('Real ×0.20 clock ratio, 200ms recovery, open/offline battery freeze, closed-world regeneration and unique core events require acceptance_console_panel.cjs.');
 console.log('Real E/D/S/A route, seven-region inputs, live feeds, actual hit close, cleanup, capture and ten-second ≥55 FPS remain in the acceptance harness.');
