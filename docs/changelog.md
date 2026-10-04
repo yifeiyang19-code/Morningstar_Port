@@ -1,4 +1,10 @@
 # Morningstar Port — 进度记录
+## 2026-10-04 console-ui：当前529 A完整通过、B热夹具待修（已实现待验收）
+
+- 签名修正后固定5291869，完整A15/15、errors0、exit0，实机 `C:/Morningstar_Port/tmp/worktrees/console-ui/artifacts/acceptance/console-panel/2026-10-04T12-20-58-666Z/`；10秒闭台60.002FPS、开台59.990FPS，两feed各201draw/20.030Hz、世界/UI0.20，源码SHA256 `0ce7d305a56f43f4a09c03f748eb38c40aadf19af02fc594da498873d2d8b667`、磁盘变化0。完整真实乘梯、七区、输入/电池、原生Rush125碰撞、同帧旧26码头修复/断桥与R清理通过；旧码头时序夹具不冒充新版六段/自然15秒。
+- 原canvas录像24,700,443字节/88655.3ms、正常stop/error=null/原画布保留，SHA256 `a08b65847f5fb17b8a27b57bb87c293a2e64320ef8118a005552bf915b9aac9f`；trace37,146,056字节SHA256 `26936dc5bc912e99e5c007b55d2e6c232b6ef8029fa864ea5c0f0f3014413576`。媒体/浏览器完整关闭后同源B执行，最终FAIL目录 `C:/Morningstar_Port/tmp/worktrees/console-ui/artifacts/acceptance/console-panel-b/2026-10-04T12-22-50-288Z/`，前五组实际通过，第六热量初始摆位失败、后续未执行，errors0、独立源哈希核对0变化。B录像22,005,413字节/SHA256 `aec1644c5982308fab30cca3ca9bdd384c6326ec4c9f63604cf14b7a3418086d`，trace23,693,049字节/SHA256 `62ad15bce62142260cd9728883118ddc31fc231e9c9f17b4061672067f191d70`。
+- 实际formal=false热判定用CABINpolygon x17080–19560/y5448–6432，工具误用粗bounds x13430–20730而把玩家/Boss放在13540/14040、feet6464；需要真实多边形内的native地面初始夹具，不改地图、时钟或热规则。此原因不与外部Core047旧underEast墙失败混为一谈，正式Dock/五区P仍待其新组合独立验收。热夹具已改为真实polygon/实际body净空/完整native floor支撑，实际回调离线正例与封闭负例通过、12组检查通过；本UI完整B待实机复验，不标用户通过，main未合未推。
+
 ## 2026-10-04 console-ui：B四组实际通过与后续修正（已实现待验收）
 
 - 固定1665dd61实际B完整运行最终FAIL/退出1，目录 `C:/Morningstar_Port/tmp/worktrees/console-ui/artifacts/acceptance/console-panel-b/2026-10-04T12-11-44-974Z/`。前四组实际通过：生产八功能注册与E/Esc/D/Space、鼠标天基炮/真实单跳落台及D走离、首次和复用自然八秒炮台（首次80枚火力0.5）、普通/狂暴EMP；第五三路供电断言停止，后续未执行，errors0，独立sourceHashes逐文件比对变化0。原生录像19,950,186字节/64811.4ms、stop/error=null/画布保留，SHA256 `18fa969f542d23cffbe87b3c9b7cf30841c53b711477cf984e5af6055362d733`；trace21,377,468字节，SHA256 `bdd18c3a9bcc19881df6c3c19a23262c093cde5885c12931b470132cdda93880`。原P1截住落地的首轮FAIL另保留，不改为通过。
