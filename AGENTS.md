@@ -33,6 +33,8 @@
 
 - （2026-10-04 用户授权：冲刺与夜间信箱）设计冻结、每项返工最多两轮；Claude可放行坐标/碰撞/通行/像素接缝/脚本帧率/文档，观感/方向/保底/合并仍由用户决定。map-east只负责右塔、Defense、总控室，面板交给console-ui。每完成一步写artifacts/mail/out并读主目录mail/map-east/in；无信继续下一项，全部完成后每5分钟检查，最长8小时。每天同步main；合回main或推送须收件箱明确“用户已确认合并”。
 
+- （2026-10-04 夜间信箱工作规则）浏览器实机/录像先原子占用 `tmp/handoff/mail/browser.lock`；已有锁未满12分钟每分钟复查，结束仅释放本人的锁。过载/排队超时不计返工轮次，不降低断言。
+
 ### 0.2 每轮汇报格式（保持简短）
 ```
 改了什么：（3–6 条）
@@ -240,30 +242,40 @@ A/D 移动｜仅空格 跳跃（可二段跳，W 不跳跃）｜W 向上输入�
 
 ---
 
+[shaft-jet]: docs/Boss-shaft-jet-integration.md
+[tower-clock]: docs/Right-tower-console-clock-plan.md
+[magnetic]: docs/Boss-magnetic-integration.md
+[cargo-west]: docs/map-rework/Cargo-west-slice-review.md
+[cargo-east]: docs/map-rework/cargo-whole/east-live/
+[bridge-parts]: assets/images/regions/bridge/cargo-hover/modules.json
+[region-split]: docs/map-rework/region-boundaries.md
+[full-map]: docs/map-rework/Full-map-art-and-traversal-review.md
+[boss-skills]: docs/Boss-skills-integration.md
+
 ## 5. 当前任务
 > 每项一行；详细过程和证据见链接或 `docs/changelog.md`。用户已通过的项目移到 changelog。
 
-- [ ] **井道喷流v2**（已实现待验收）：90ms前沿/多柱/状态/电梯已接，正式蒸汽待联调。`docs/Boss-shaft-jet-integration.md`
+- [ ] **井道喷流v2**（已实现待验收）：90ms前沿/多柱/状态/电梯已接，正式蒸汽待联调。[记录][shaft-jet]
 
-- [ ] **右塔全塔结构**（已实现待验收）：15台/六台上限已测，待全塔标高图判定。`docs/changelog.md`
-- [ ] **右塔全塔灰盒**（已实现待验收）：15浮台通行已测，待构图与美术。`docs/map-rework/east-greybox-plan.md`
-- [ ] **Defense差异结构**（未完成）：改法已交，待Claude客观确认。`docs/map-rework/east-greybox-plan.md`
-- [ ] **右塔悬浮平台充能**（已实现待验收）：高跳与弹速已通过，完整EMP/狂暴待实测。`docs/Right-tower-console-clock-plan.md`
+- [ ] **右塔全塔结构**（已实现待验收）：34段实测，构图与自然EMP待验。`docs/changelog.md`
+- [ ] **Defense差异结构**（已实现待验收）：维修17步通过，逆向/残板待复验。`docs/changelog.md`
+- [ ] **右塔G接口样板**（已实现待验收）：33版ROI20.97%，完整八步未完成。`docs/changelog.md`
+- [ ] **右塔悬浮平台充能**（已实现待验收）：高跳与弹速已通过，完整EMP/狂暴待实测。[记录][tower-clock]
 - [ ] **码头损毁与修复复验**（已实现待验收）：大断口、不可攀墙及施工闪烁已修，待实玩确认。`docs/changelog.md`
-- [ ] **总控室与双时钟**（已批准待实现）：接口已到，联调排在右塔后。`docs/Right-tower-console-clock-plan.md`
-- [ ] **面板小修**（已实现待验收）：标签/设施焦点/宽条/20Hz已接，实测59.36FPS。`docs/changelog.md`
-- [ ] **监控墙完整动态**（已实现待验收）：雪花/扫描/随机火花已接，待用户验收。[方案](docs/map-rework/east-greybox-plan.md)
+- [ ] **总控室与双时钟**（已批准待实现）：boss-core/console-ui负责联调。`docs/changelog.md`
+- [ ] **面板小修**（已实现待验收）：已移交console-ui；历史59.36FPS。`docs/changelog.md`
+- [ ] **监控墙完整动态**（已实现待验收）：8步动态实测，观感待用户。`docs/changelog.md`
 - [ ] **音频核心第一阶段**（已实现待验收）：混音/事件/音乐引擎已接，待环境素材与听感。`docs/audio/README.md`
-- [ ] **磁轨牵引v2**（已实现待验收）：全箱紫光/齐射后追踪已修，灰弧未复现，待体验。`docs/Boss-magnetic-integration.md`
+- [ ] **磁轨牵引v2**（已实现待验收）：全箱紫光/齐射后追踪已修，灰弧未复现，待体验。[记录][magnetic]
 - [ ] **Boss 能源与玩家炮台**（已实现待验收）：完整生存流程通过，待视觉/平衡验收。`docs/acceptance.md`
 - [ ] **Boss追击防卡位**（已实现待验收）：取消量子，出招前蓝光接近可站空位。`docs/Boss-skills-integration.md`
-- [ ] **Cargo—左塔同镜头材质概念**（已实现待验收）：等用户判定概念；通过后做模块清单。`docs/map-rework/Cargo-west-slice-review.md`
-- [ ] **Cargo东下屏明暗收尾**（已实现待验收）：补墙、箱与梁腹层次，顶沿保持。`docs/map-rework/cargo-whole/east-live/`
+- [ ] **Cargo—左塔同镜头材质概念**（已实现待验收）：等用户判定概念；通过后做模块清单。[记录][cargo-west]
+- [ ] **Cargo东下屏明暗收尾**（已实现待验收）：补墙、箱与梁腹层次，顶沿保持。[记录][cargo-east]
 - [ ] **左塔两层镜头概念**（已批准待实现）：灰盒已锁定，待上下两屏概念与灰度对照。`docs/changelog.md`
-- [ ] **Cargo侧断桥拼装**（已实现待验收）：实机与分批粉碎已接，明暗/动态待确认。[清单](assets/images/regions/bridge/cargo-hover/modules.json)
-- [ ] **区域结构拆分**（已实现待验收）：八区模块与公共接口已分离，待用户确认。`docs/map-rework/region-boundaries.md`
-- [ ] **全图精细美术与多状态通行**（未完成）：全图 8 类状态的去回程未完成。`docs/map-rework/Full-map-art-and-traversal-review.md`
-- [ ] **首组 Boss 技能接入**（已实现待验收）：清道夫/强光/飞弹待验收，幻影已通过。`docs/Boss-skills-integration.md`
+- [ ] **Cargo侧断桥拼装**（已实现待验收）：实机与分批粉碎已接，明暗/动态待确认。[清单][bridge-parts]
+- [ ] **区域结构拆分**（已实现待验收）：八区模块与公共接口已分离，待用户确认。[记录][region-split]
+- [ ] **全图精细美术与多状态通行**（未完成）：全图 8 类状态的去回程未完成。[记录][full-map]
+- [ ] **首组 Boss 技能接入**（已实现待验收）：清道夫/强光/飞弹待验收，幻影已通过。[记录][boss-skills]
 - [ ] **连斩导航修复**（已实现待验收）：`docs/map-rework/Full-port-pursuit-live-check.json`
 - [ ] **楼梯 / 斜坡**（已实现待验收）：还差全图连续通行、Dash/Blink 离坡、破坏状态去回程。
 - [ ] **电梯与 G 电源组合补测**（未完成）：补全各楼层、Dash进舱、在途断电、喷流推升组合；门体与速度已通过。
