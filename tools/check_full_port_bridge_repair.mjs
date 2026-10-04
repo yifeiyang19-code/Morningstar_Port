@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import FullPortArena from '../src/Systems/full-port/FullPortArena.js';
 import FullPortBridgeRepair,{missingBridgeIntervals} from '../src/Systems/full-port/FullPortBridgeRepair.js';
 import {bridgeTarget,cutBridge} from '../src/Systems/full-port/FullPortBridgeCut.js';
-import dockList,{temporary as dockTemporary} from '../src/Systems/full-port/regions/dock.repair.js';
+import dockList,{DOCK_REPAIR_SEGMENTS} from '../src/Systems/full-port/regions/dock.repair.js';
+import {resolveDockRepairList} from '../src/Systems/full-port/regions/dock.repair.compat.js';
 import * as bridgeModule from '../src/Systems/full-port/regions/bridge.repair.js';
 
 const bridgeList=bridgeModule.default;
@@ -22,13 +24,60 @@ const actor=(left,top,width=34,height=70)=>({active:true,body:{enable:true,left,
 const polygon=(left,right,y=480,h=80)=>[[left,y-120],[right,y-120],[right,y+h],[left,y+h]];
 
 check('dock retains its authorized temporary26 schema and bridge uses formal25 schema',()=>{
- const {s}=setup();assert(dockTemporary);assert(!bridgeModule.temporary);
- const dock=dockList(s.layout);assert.equal(dock.length,26);
+ const {s}=setup(),resolved=resolveDockRepairList(s.layout);assert(resolved.temporary);assert(!bridgeModule.temporary);
+ const dock=resolved.entries;assert.equal(dock.length,26);
  for(const [order,r] of dock.entries()){assert.deepEqual(Object.keys(r).sort(),['id','native','order','rect','seconds']);assert.equal(r.order,order);assert.equal(r.seconds,15);assert.equal(r.native,false);assert(r.rect.every(Number.isFinite));}
  assert(Array.isArray(bridgeList));assert.equal(bridgeList.length,25);
  assert.equal(bridgeList.filter(r=>!r.native).length,20);assert.equal(bridgeList.filter(r=>r.native).length,5);
  assert.equal(new Set(bridgeList.map(r=>r.id)).size,25);
  for(const [order,r] of bridgeList.entries()){assert.deepEqual(Object.keys(r).sort(),['id','native','order','rect','seconds']);assert.equal(r.order,order);assert.equal(r.seconds,r.native?0:20);assert(r.rect.every(Number.isFinite));assert(r.rect[2]>0&&r.rect[3]>0);}
+});
+check('formal dock default stays the six approved four-field rows without core dependencies',()=>{
+ assert.doesNotMatch(readFileSync(new URL('../src/Systems/full-port/regions/dock.repair.js',import.meta.url),'utf8'),/\bimport\s/,'Official list must remain data-only for branches without core repair modules');
+ assert.equal(dockList,DOCK_REPAIR_SEGMENTS);
+ assert.deepEqual(dockList,[
+  {id:'dock-long',rect:[15740,5880,640,48],order:1,seconds:8},
+  {id:'dock-r1',rect:[16680,5208,200,48],order:2,seconds:4},
+  {id:'dock-r3',rect:[16024,5120,160,48],order:3,seconds:4},
+  {id:'dock-r2',rect:[16480,5104,200,48],order:4,seconds:4},
+  {id:'dock-r4',rect:[15320,4740,320,48],order:5,seconds:6},
+  {id:'dock-r5',rect:[15640,4620,160,48],order:6,seconds:4}
+ ]);
+ for(const row of dockList)assert.deepEqual(Object.keys(row).sort(),['id','order','rect','seconds']);
+});
+check('explicit formal dock source keeps omitted native and wins over old targets',()=>{
+ const {s}=setup(),targets=s.layout.ship.dockGreybox.repair.targets;
+ const result=resolveDockRepairList({ship:{dockGreybox:{repairSegments:DOCK_REPAIR_SEGMENTS,repair:{targets}}}});
+ assert.equal(result.temporary,false);assert.deepEqual(result.entries,DOCK_REPAIR_SEGMENTS);assert.equal(result.entries.length,6);
+ assert(result.entries.every(row=>row.native===undefined),'Approved four-field entries are not silently rejected or rewritten');
+});
+check('formal dock native=false remains usable and explicit native=true is never repaired',()=>{
+ const missing={id:'missing-native',rect:[100,200,50,30],order:1,seconds:15};
+ const allowed={...missing,id:'explicit-false',order:2,native:false};
+ const rejected={...missing,id:'explicit-true',order:0,native:true};
+ const result=resolveDockRepairList({ship:{dockGreybox:{repairSegments:[rejected,allowed,missing]}}});
+ assert.deepEqual(result.entries.map(row=>row.id),['missing-native','explicit-false']);assert.equal(result.temporary,false);
+});
+check('empty formal dock source is authoritative and absent sources never infer geometry or default six',()=>{
+ const {s}=setup(),targets=s.layout.ship.dockGreybox.repair.targets;
+ assert.equal(targets.length,26);
+ assert.deepEqual(resolveDockRepairList({ship:{dockGreybox:{repairSegments:[],repair:{targets}}}}),{entries:[],temporary:false});
+ for(const data of [{},{ship:{}},{ship:{dockGreybox:{version:3,approved:false}}},{ship:{dockGreybox:{repair:{targets:[]}}}},
+  {platforms:[{id:'dock-long',x:15740,y:5880,w:640,h:48}],ship:{dockGreybox:{approved:true}}}]){
+  assert.deepEqual(resolveDockRepairList(data),{entries:[],temporary:false});
+ }
+});
+check('dock resolver sorts cloned formal rows and leaves official and temporary source data untouched',()=>{
+ const source=[...DOCK_REPAIR_SEGMENTS].reverse(),original=structuredClone(source);
+ const result=resolveDockRepairList({ship:{dockGreybox:{repairSegments:source}}});
+ assert.deepEqual(result.entries.map(r=>r.order),[1,2,3,4,5,6]);assert.deepEqual(source,original);
+ assert.notEqual(result.entries,source);
+ for(const row of result.entries){const input=source.find(r=>r.id===row.id);assert.notEqual(row,input);assert.notEqual(row.rect,input.rect);}
+ result.entries[0].rect[0]=-999;result.entries[0].id='modified';result.entries.push({id:'test-only'});
+ assert.deepEqual(source,original);assert.deepEqual(DOCK_REPAIR_SEGMENTS,[...original].reverse());
+ const {s}=setup(),legacy=s.layout.ship.dockGreybox.repair.targets,legacyOriginal=structuredClone(legacy);
+ const temporary=resolveDockRepairList(s.layout);assert(temporary.temporary);assert.equal(temporary.entries.length,26);
+ temporary.entries[0].rect[0]=-999;temporary.entries[0].id='modified';assert.deepEqual(legacy,legacyOriginal);
 });
 check('formal repair segments cover exactly the six existing bridge spans',()=>{
  const {a}=setup(),spans=[[3232,5184,128],[5510,8470,320],[12960,17140,480],[17500,21140,288],[21500,25596,128],[25956,29376,128]];

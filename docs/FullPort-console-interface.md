@@ -20,11 +20,28 @@
 | `selectRegion(from, to)` | console-ui完成合法七区域切换后调用；发通知，核心不控制镜头、切换动画或区域索引 |
 | `destroy()` | 关闭、清待操作与效果注册，移除关闭监听；重复调用安全 |
 
-电池容量 100，每世界秒回 1；打开面板和断电期间不恢复。状态切换先结算之前时间段，跨越断电结束的大间隔只计恢复供电后的部分，没有开关面板后补回电的积压。推荐值集中在 `CONSOLE_TUNING`：互动距离190、基线容差100、恢复1/s；键1–6默认耗电20/70/20/50/30/30，天基炮40、临时平台10，四路供电每路5，加热低/中/高30/50/70。恢复速度与功能耗电仍按任务书推荐值保留待用户调整。
+电池容量 100，每世界秒回 1；打开面板和断电期间不恢复。状态切换先结算之前时间段，跨越断电结束的大间隔只计恢复供电后的部分，没有开关面板后补回电的积压。推荐值集中在 `CONSOLE_TUNING`：互动距离190、基线容差100、恢复1/s；键1–6默认耗电20/70/15/50/30/30，天基炮40、临时平台10，供电每路5，加热低/中/高30/50/70。默认供电沿用已确认G/电梯/往返平台三路；任务书标明未确认的第四路“右塔平台稳定”暂不注册、不扣费，已通过信箱单独提交用户决定。恢复速度与功能耗电仍按任务书推荐值保留待用户调整。
 
 狂暴期拒绝3（PORT POWER）、5（GATE）和临时平台；武器功能保持可用。阶段 A 的 `pending` 不代表已有实际效果。地图面板不能绕过接口自行扣电、用本地预览代替真实作用或发送假 `fire`。
 
 后续功能通过 `registerEffect(key, {fire(params, rules), availability(params, rules)})` 接入已有机关。`key` 是数字1–6、`'orbital'`、`'platform'`。`availability` 可返回 `{enabled:false,remainingMs}` 表示设备运行或冷却；不设置控制台自身冷却。`fire` 必须同步，返回 `true` 或结果参数对象为成功，`false` / `null` 为拒绝；注册器返回取消注册函数。参数校验及实际机关操作由效果适配器完成，不应先产生副作用再返回失败。
+
+### 2026-10-04 后续效果参数定稿
+
+这是B–D共同接口合同；尚未安装效果时仍为pending，不以合同或UI预览假扣电。console-ui只调用同一begin/progress/fire，核心负责世界坐标校验、设备状态和实际结果。短按1–5可直接fire(key,{})；6先begin(6)，点击后fire(6,{target})，未点目标取消不扣电。
+
+| key | fire的params | 成功结果包含 |
+|---|---|---|
+| `orbital` | `{target:{x,y}}`，世界坐标 | `{commandId,target,radius,warningMs}`，1.5世界秒后判定贯穿柱，不伤玩家 |
+| `platform` | `{from:{x,y},to:{x,y}}`，世界端点 | `{platformId,from,to,durationMs,clipped}`；超过800部分裁掉，超过35度拒绝，无假平台 |
+| `1` | `{}` | `{turretId,durationMs}`，选真实可用炮台；指定炮台/方向的精细模式未接 |
+| `2` | `{}` | `{stunMs}`，短按3秒/狂暴1.5秒；蓄力未接 |
+| `3` | `{}`，或`{routes:['g','lifts','shuttle']}`的非空子集 | `{routes,durationMs}`，每路5电；未知/stabilize路拒绝，不重启忙碌设备 |
+| `4` | `{}`，或`{tier:'low'|'medium'|'high'}` | `{tier,peak,durationMs}`，缺省medium；滑杆输入归UI，时长按世界钟 |
+| `5` | `{}` | `{gateId,endpoints,durationMs}`，短按30秒；对环未接 |
+| `6` | `{target:{x,y}}` | `{decoyId,target,durationMs}`；静止诱饵，路线模式未接 |
+
+点必须是有限值且位于世界边界；UI使用mainView换算，不传屏幕/CSS坐标。`availability(key,params)`给出相同参数下的实际耗电和设备剩余世界毫秒；`snapshot()`无params展示短按默认状态。异步Promise或未实现精细参数拒绝，绝不先改设备后假成功。结果字段由console-key-fire.params传出，主事件只由rules.fire发送一次；效果专用事件后续补在同文档。现在正在接入实际效果，提交与实机证据通过信箱分别交付。
 
 ```js
 // console-ui adapter: only invoke open/close when this adapter owns the input.

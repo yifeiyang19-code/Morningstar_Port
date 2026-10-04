@@ -3,7 +3,7 @@ import captureFullPort from '../FullPortCapture.js';
 import {COMBAT_ZOOM} from '../../CombatView.js';
 import {CABIN,pointInPolygon} from './dock.js';
 import {refreshRepairTerrain} from '../FullPortRepairTerrain.js';
-import * as dockRepairList from './dock.repair.js';
+import {resolveDockRepairList} from './dock.repair.compat.js';
 
 import {REPAIR_TUNING} from '../FullPortRepairSquad.js';
 const EPS=.01;
@@ -160,21 +160,20 @@ function installDockRuntime(art,s,data){
  const runtime={active:false,index:0,elapsed:0,lastClock:s.encounter.clock,completed:[],bridgeState:'待桥梁恢复接口',waiting:null,renderChecks:[]};
  s.dockRuntime=runtime;
  repair.state='idle';repair.completed=runtime.completed;repair.bridgeState=runtime.bridgeState;
- const supplied=typeof dockRepairList.default==='function'?dockRepairList.default(data):dockRepairList.default;
- const entries=[...(supplied||[])].filter(r=>r.native===false&&Array.isArray(r.rect)&&r.rect.length===4&&r.rect.every(Number.isFinite)&&r.rect[2]>0&&r.rect[3]>0).sort((a,b)=>(a.order||0)-(b.order||0));
+ const {entries,temporary}=resolveDockRepairList(data);
  const targetById=new Map(targets.map(t=>[String(t.id),t]));
  const pending=entry=>{
   const t=targetById.get(String(entry.id));if(!t||!validTarget(t))return null;
   const row=(t.kind==='platform'?s.layout.platforms:s.layout.stairs).find(r=>r.id===t.id);
   if(row&&Object.entries(t.repaired).every(([key,value])=>Math.abs(row[key]-value)<EPS))return null;
   return {id:entry.id,region:'dock',bounds:[...entry.rect],order:entry.order,phase:t.phase,target:t,
-   necessary:true,nativeGap:false,temporary:!!dockRepairList.temporary,durationMs:Number.isFinite(entry.seconds)&&entry.seconds>0?entry.seconds*1000:REPAIR_TUNING.dockMs};
+   necessary:true,nativeGap:false,temporary,durationMs:Number.isFinite(entry.seconds)&&entry.seconds>0?entry.seconds*1000:REPAIR_TUNING.dockMs};
  };
  const provider={jobs:()=>entries.map(pending).filter(Boolean),
   occupied:job=>[s.player,s.boss].some(actor=>actor?.active&&actor.body?.enable!==false&&actor.body&&addedAreas(job.target).some(p=>overlapsPolygon(actor.body,p))),
   apply:job=>{if(!applyTarget(s,art,job.target))return false;if(!runtime.completed.includes(job.id))runtime.completed.push(job.id);return true;}};
  s.dockRepairProvider=provider;s.repairSquad.registerProvider('dock',provider);
- runtime.temporary=!!dockRepairList.temporary;
+ runtime.temporary=temporary;
  const objects=[terminal.up,terminal.down,terminal.lamp,terminal.label];
  const label=(x,y,text)=>{const o=f.label(x,y,text,24);objects.push(o);return o;};
  label(13910,5260,'C1 · 船舱出入口');

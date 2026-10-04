@@ -1,15 +1,12 @@
-// TEMPORARY, 2026-10-03 user-authorized compatibility list; not a new approved scope.
-// map-dock replaces this module with `export default [{id,rect,order,seconds,native}]`.
-import {REPAIR_TUNING} from '../FullPortRepairSquad.js';
-export const temporary=true;
-export default function dockRepairSegments(data){
- return [...(data.ship?.dockGreybox?.repair?.targets||[])].sort((a,b)=>a.phase===b.phase?0:a.phase==='A'?-1:1).map((t,order)=>{
-  const a=t.initial,b=t.repaired;
-  const x=t.kind==='platform'?Math.min(a.x,b.x):Math.min(a.x1,a.x2,b.x1,b.x2);
-  const y=t.kind==='platform'?Math.min(a.y,b.y):Math.min(a.y1,a.y2,b.y1,b.y2);
-  const right=t.kind==='platform'?Math.max(a.x+a.w,b.x+b.w):Math.max(a.x1,a.x2,b.x1,b.x2);
-  const bottom=t.kind==='platform'?Math.max(a.y+a.h,b.y+b.h):Math.max(a.y1,a.y2,b.y1,b.y2)+40;
-  // Crew works above the original structure; this does not change its collision.
-  return {id:t.id,rect:[x,y-REPAIR_TUNING.worksiteHeight,right-x,bottom-y+REPAIR_TUNING.worksiteHeight],order,seconds:REPAIR_TUNING.dockMs/1000,native:false};
- });
-}
+// Approved dock shortcut infill, in world coordinates. Construction itself is non-colliding.
+// Only a completed row may register its platform; the worker owns timing and occupancy handling.
+// Tread names R1-R5 follow the approved diagram; order follows height, so R3 precedes R2.
+export const DOCK_REPAIR_SEGMENTS = [
+ { id: 'dock-long', rect: [15740, 5880, 640, 48], order: 1, seconds: 8 },
+ { id: 'dock-r1', rect: [16680, 5208, 200, 48], order: 2, seconds: 4 },
+ { id: 'dock-r3', rect: [16024, 5120, 160, 48], order: 3, seconds: 4 },
+ { id: 'dock-r2', rect: [16480, 5104, 200, 48], order: 4, seconds: 4 },
+ { id: 'dock-r4', rect: [15320, 4740, 320, 48], order: 5, seconds: 6 },
+ { id: 'dock-r5', rect: [15640, 4620, 160, 48], order: 6, seconds: 4 }
+];
+export default DOCK_REPAIR_SEGMENTS;

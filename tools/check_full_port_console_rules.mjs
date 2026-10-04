@@ -22,7 +22,7 @@ function fixture(){
 check('centralized tuning retains capacity, costs and recommended ranges',()=>{
  assert.equal(CONSOLE_TUNING.capacity,100);assert.equal(CONSOLE_TUNING.regenPerSecond,1);
  assert.equal(CONSOLE_TUNING.interactionRange,190);assert.equal(CONSOLE_TUNING.interactionBaseTolerance,100);
- assert.deepEqual(CONSOLE_KEYS.map(row=>row.cost),[20,70,20,50,30,30]);
+ assert.deepEqual(CONSOLE_KEYS.map(row=>row.cost),[20,70,15,50,30,30]);
  assert.equal(CONSOLE_TUNING.costs.orbital,40);assert.equal(CONSOLE_TUNING.costs.platform,10);assert(Object.isFrozen(CONSOLE_TUNING.costs));
 });
 check('console proximity uses data anchor, horizontal range and player feet',()=>{
@@ -128,7 +128,7 @@ check('rejected device command retains power and has no fire event',()=>{
  const f=fixture();f.effect(1,{fire:()=>false});f.rules.open();assert(!f.rules.fire(1));equal(f.rules.power,100);assert(!f.rows.some(row=>row.name==='console-key-fire'));
 });
 check('precise power route selection and heat tiers compute documented costs',()=>{
- const f=fixture();assert.equal(f.rules.cost(3),20);assert.equal(f.rules.cost(3,{routes:['g','lifts','g']}),10);
+ const f=fixture();assert.equal(f.rules.cost(3),15);assert.equal(f.rules.cost(3,{routes:['g','lifts','shuttle']}),15);assert.equal(f.rules.cost(3,{routes:['g','lifts','g']}),10);
  assert.equal(f.rules.cost(4,{tier:'low'}),30);assert.equal(f.rules.cost(4,{tier:'medium'}),50);assert.equal(f.rules.cost(4,{tier:'high'}),70);
 });
 check('registration disposal restores Stage A pending state without cooldown',()=>{

@@ -1,15 +1,22 @@
 import {worldNow,uiNow} from './FullPortTime.js';
 
 const freeze=Object.freeze;
-// Recommended costs/ranges are centralized here; Stage A has no weapon effects.
+// Recommended costs/ranges are centralized here; effects register separately.
 export const CONSOLE_TUNING=freeze({
  capacity:100,regenPerSecond:1,interactionRange:190,interactionBaseTolerance:100,
- costs:freeze({'1':20,'2':70,'3':20,'4':50,'5':30,'6':30,orbital:40,platform:10}),
- powerRouteCost:5,powerRouteCount:4,heatCosts:freeze({low:30,medium:50,high:70})
+ costs:freeze({'1':20,'2':70,'3':15,'4':50,'5':30,'6':30,orbital:40,platform:10}),
+ powerRouteCost:5,powerRouteCount:3,heatCosts:freeze({low:30,medium:50,high:70}),
+ orbital:freeze({warningMs:1500,radius:300,energyFraction:.02}),
+ platform:freeze({maxLength:800,maxAngle:35*Math.PI/180,durationMs:60000,maxCount:3}),
+ emp:freeze({stunMs:3000,rageFactor:.5}),
+ portHeat:freeze({riseMs:8000,holdMs:6000,coolMs:10000,peaks:freeze({low:.5,medium:.7,high:.9}),highHoldMultiplier:2}),
+ gate:freeze({durationMs:30000,reentryMs:1000,width:120,height:180,
+  fallback:freeze({west:freeze({x:2210,y:6272}),east:freeze({x:30400,y:6272})})}),
+ decoy:freeze({firstMs:6000,minMs:2000,stepMs:1000,revealRadius:140})
 });
 export const CONSOLE_KEYS=freeze([
  freeze({key:1,name:'TURRET',cost:20}),freeze({key:2,name:'EMP PULSE',cost:70}),
- freeze({key:3,name:'PORT POWER',cost:20}),freeze({key:4,name:'PORT HEAT',cost:50}),
+ freeze({key:3,name:'PORT POWER',cost:15}),freeze({key:4,name:'PORT HEAT',cost:50}),
  freeze({key:5,name:'GATE',cost:30}),freeze({key:6,name:'DECOY',cost:30})
 ]);
 const knownKeys=[...CONSOLE_KEYS.map(row=>row.key),'orbital','platform'];
