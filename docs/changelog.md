@@ -1,4 +1,10 @@
 # Morningstar Port — 进度记录
+## 2026-10-04 console-ui：B八组实机通过、M观察器修正（已实现待验收）
+
+- 固定b5d50b9、生产529源不变，实际完整B停止于第九M采样断言，前八组PASS、errors0、exit1，证据 `C:/Morningstar_Port/tmp/worktrees/console-ui/artifacts/acceptance/console-panel-b/2026-10-04T12-35-29-923Z/`。真实数字/鼠标八功能、热量13秒单暴露/HP/减速、传送门真实A进入与850ms重入保护、分身原感知/天基炮命中不假学习已通过；第九完整M/R与第十手势仍待完成，原FAIL不回填。
+- 原UI真实时钟在M时继续推进、worldPaused/worldDelta0、原音频paused；测试观察器却把UI期望复用了overview时停止的audioDelta，从而错误比较UI与0。新增独立uiDelta无条件累计，世界/音频原暂停条件与全部断言保持，measure先保存期望/实值再断言。实际观察器纯回调验证暂停/恢复/销毁边界、12组与语法通过；无生产时钟/音频/UI源码修改，529 A15完整实机仍对应原生产集合。
+- 原canvas录像26,827,012字节/90862.4ms、正常stop/error=null/原画布保留，SHA256 `51032541fd05ddc131a72314713d7f420f61025133bf6c813193bbba975c6757`；trace29,032,363字节SHA256 `fdd4a705f5ec33daf275a31548266bcf8f71e95614f24c384dd654f2aae566b4`。完整B待重新执行，不删除失败断言或修改既定规则，main未合未推。
+
 ## 2026-10-04 console-ui：当前529 A完整通过、B热夹具待修（已实现待验收）
 
 - 签名修正后固定5291869，完整A15/15、errors0、exit0，实机 `C:/Morningstar_Port/tmp/worktrees/console-ui/artifacts/acceptance/console-panel/2026-10-04T12-20-58-666Z/`；10秒闭台60.002FPS、开台59.990FPS，两feed各201draw/20.030Hz、世界/UI0.20，源码SHA256 `0ce7d305a56f43f4a09c03f748eb38c40aadf19af02fc594da498873d2d8b667`、磁盘变化0。完整真实乘梯、七区、输入/电池、原生Rush125碰撞、同帧旧26码头修复/断桥与R清理通过；旧码头时序夹具不冒充新版六段/自然15秒。
