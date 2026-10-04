@@ -165,5 +165,14 @@ export function buildDock(ctx){
  block('Engine left upper seal',17700,6272,80,348);block('Engine left middle seal',17700,7040,80,348);block('Engine left bottom seal',17700,7808,80,92);
  floor('H2 west landing',17780,17902,7040);ramp('H2 engine-top access',[17902,7040,18400,6708]);
  floor('dock west rim',11264,12100,6272,true);floor('dock east rim',20800,22016,6272,true);
+ // 2026-10-04: fill only the closed exterior air below the G shores (Claude003).
+ // Fixed negative IDs preserve the shared positive allocator and every frozen route.
+ for(const [id,name,x,w] of [
+  [-38001,'Dock exterior bow foundation',11384,716],
+  [-38002,'Dock exterior stern foundation',20800,1080]
+ ]){
+  const row={id,name,x,y:6320,w,h:656,...grey,dockExteriorSeal:true};
+  d.solids.push(row);d.art.push({...row,kind:'roomBay',fill:'#202a32',layer:11});
+ }
  crate(11440,6272,224,1,{loose:true});crate(21120,6272,224,2,{loose:true});
 }

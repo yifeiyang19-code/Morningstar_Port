@@ -114,6 +114,32 @@ check(own,'six repair rectangles, order and duration remain fixed',()=>{
  return {segments:DOCK_REPAIR_SEGMENTS};
 });
 
+const exteriorSeals=[
+ {id:-38001,rect:[11384,6320,716,656]},
+ {id:-38002,rect:[20800,6320,1080,656]}
+];
+check(own,'two exterior shore seals use fixed negative IDs and matching dark foundation art',()=>{
+ const rows=data.solids.filter(row=>row.dockExteriorSeal);assert.equal(rows.length,2);
+ assert.deepEqual(rows.map(row=>({id:row.id,rect:[row.x,row.y,row.w,row.h]})),exteriorSeals);
+ for(const row of rows){
+  assert(row.id<0);assert.equal(row.region,'dock');assert.equal(row.graybox,true);
+  const art=data.art.filter(object=>object.id===row.id);assert.equal(art.length,1);
+  assert.equal(art[0].kind,'roomBay');assert.equal(art[0].fill,'#202a32');assert.equal(art[0].dockExteriorSeal,true);
+  assert.deepEqual([art[0].x,art[0].y,art[0].w,art[0].h],[row.x,row.y,row.w,row.h]);
+ }
+ return {seals:exteriorSeals};
+});
+for(const seal of exteriorSeals)check(own,'full 6320-to-6976 exterior range is solid for ID '+seal.id,()=>{
+ const empty=uncovered(seal.rect,ownRects);assert.deepEqual(empty,[],JSON.stringify({rect:seal.rect,empty}));
+ return seal;
+});
+check(own,'exterior seals do not duplicate the shared Dock/Defense riser',()=>{
+ const risers=data.solids.filter(row=>row.name==='Dock/Defense sealed riser');assert.equal(risers.length,1);
+ const riser=risers[0],rect=[riser.x,riser.y,riser.w,riser.h];assert.deepEqual(rect,[21880,6272,136,768]);
+ for(const seal of exteriorSeals)assert.equal(overlaps(seal.rect,rect),false,JSON.stringify({seal,riser:rect}));
+ return {riser:rect};
+});
+
 console.log('pending shared integration (full-map solidRects, not Dock-only rows)');
 const pending='pending shared integration';
 check(pending,'H2 full 420-high personnel opening is free of the old roof',()=>emptyArea([17683,6620,114,420],[[17740,7005]]));
@@ -128,7 +154,8 @@ for(const [id,x] of [['I1',spec.engineControls.start],['I2',spec.engineControls.
 check(pending,'entire engine 1700-by-480 lower passage is free of the old basement fill',()=>emptyArea([18400,7328,1700,480],[[18417,7568],[19250,7568],[20083,7568]]));
 for(const [id,center] of [
  ['bow below hull',[11900,8135]],['below keel',[12500,8135]],['stern below hull',[21100,8135]],
- ['bow below G shore',[11900,6650]],['stern below G shore',[21100,6650]]
+ ['bow below G shore',[11900,6650]],['stern below G shore',[21100,6650]],
+ ['bow lower shore band',[11900,6900]],['stern lower shore band',[21100,6900]]
 ])check(pending,id+' cannot hold a 34-by-70 body in an exterior sealed air pocket',()=>{
  const p=probe(center),b=p.body;
  assert(b[0]>=0&&b[1]>=0&&b[0]+b[2]<=data.width&&b[1]+b[3]<=data.height);

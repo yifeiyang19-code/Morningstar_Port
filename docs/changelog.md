@@ -1,5 +1,13 @@
 # Morningstar Port — 进度记录
 
+## 2026-10-04 map-dock：封闭岸基空带实体封堵（已实现待验收）
+
+- 按信箱003与map-art数据对齐，仅新增西/东两块dockExteriorSeal：[-38001:11384,6320,716,656]、[-38002:20800,6320,1080,656]；深灰地基灰盒，无新入口、路线或机制。共享右侧136封墙及6976顶板仍由map-art维护，原共享正ID与船内全部批准几何保持。
+- `check_dock_ship.mjs`补精确负ID与匹配美术、两块完整6320–6976覆盖、共享封墙不重复、6650/6900四探点断言；当前自身12 PASS/0 FAIL，共享7 PASS/5 FAIL，真实H2/H1/I1/I2/主机下廊占位失败仍保留。只在内存组合east2e76f0b与roof853d9cf后24 PASS/0 FAIL，未覆盖或合入他区生产文件。
+- core修复兼容f66fa98独立核查21 PASS：正式六段四字段同原blob，显式旧26转换保持，正式空数组不回退、native缺省接受及副本不共享、完整依赖图可链接。格式兼容不代表新版六段provider、T按E或20/40秒热场接入。
+- 证据仅留本地`artifacts/night-1004/dock-void-fill-result.json`、`.log`及`repair-compat-core-f66fa98.json`、`.log`；当前C1/C2真实往返与四点Q实测按共用浏览器队列等待，未据静态通过宣称实机验收。500历史侵入审计、E坡顶80重叠、观感与船楼后续确认均保持，不合并main。
+
+
 ## 2026-10-04 map-dock：正式修复清单与旧数据兼容约定（已实现待验收）
 
 - 按INTEGRATOR-010/012核查core5e05a1e：consumer实际支持default数组/函数，阻塞是native===false过滤与26旧target映射。与core约定正式dock.repair.js保持0a01251同blob604a021b08ae3d164276794547dd77d7e7660868，DOCK_REPAIR_SEGMENTS/default六段四字段、坐标/order/8-4-4-4-6-4秒试配不变。
