@@ -1,11 +1,46 @@
 # Morningstar Port — 进度记录
 
+## 2026-10-04 map-dock：既有822源的码头冲突合成（已实现待验收）
+
+- 按IN057既有一文件两块冲突，在自己的map-dock分支合成固定822e391（Core93/East完整/Art共享裁剪）。主目录/main516不动、不推；其他运行模块与素材仅沿用自动合并的已交源码，手动代码只解dock.art.js。新依赖FullPortRepairTerrain、dock.repair.compat及RepairSquad齐全，直接导入不再缺模块，没有复制核心机制或动态回退。
+- 进口保留双方并集；旧applyTarget继续调用Core共享refreshRepairTerrain，七个晚添承托仍使用原refreshDockTargetArt数组参数、真实backChunks和front/back/overview身份检查，不混传共享helper的对象参数。Core旧26兼容resolver/provider与正式v3六段委托均保留；自身七支撑实体验证/负ID/去重/Set清理与完整Q录像包装保持。refreshDockTargetArt/reveal/production/explosion四函数内容相对4ea归一换行后完全一致；dock.js/repair原字节不变。own-822-composition-invariants.json记录原源与合成art SHA256 cf72c8cd27aa3e6c9959bf2c11f07c4e4d0671128b90959b15f0f465fd49c674。
+- 自身13＋共享12占位检查25/25 PASS，原共享五FAIL因实际纳入已交裁剪而通过，未删除/改写原断言；旧失败日志保留。既有承托完整mock（错绑定/未完工/禁用/去重/身份/局部刷新/清理/四态）PASS；语法和真实import图链接PASS。check-dock-ship-own-822-composed.log、check-dock-supports-own-822-composed.log、own-822-dock-art-import-link.log仅本地，不代替E施工、路线或热態。自己暂存路径diff-check退出0；全合成继承5处外部文件EOF空行告警退出2，保留owner字节不擅修，own-822-inherited-whitespace.log记录。
+- 文档冲突仅保留最新自身码头状态与train其它owner既有处理；gaps24非码头段原样保留train，25/19说明核心及共享裁剪已合成本源、实际路线/次区仍待。自动合并的design3.5写“500是审阅者自行追加、不是用户要求”，与用户明确要求“从地面往上至少有500的净高”矛盾，已恢复原用户核查和侵入记录；沿夜间001/006不把它当本夜额外硬失败，不搬冻结几何、不宣称500通过。
+- owner050的P自然周期证据已只读独立核对：固定Core93＋East124，RAM三个Dock模块served hash逐一同e848（dock.js c4ba4e6…，并非本源d730/14b producer）；10PASS/errors0/sourceguard及204项src+index条目、10张1920×1080、真实E/A/D/M/R、66000世界ms与FPS均一致。P16×1.5s耗散＋.32、5281tick误差5.54e-17及R清理保持，I2/忙由原dock gate拦，不算Core拒绝事件实机证明。owner93-P-cycle-evidence-scope.json/log只记录其精确源，未复制53MB媒体、不转授本合成源。
+- 已处理IN057–060：Root822/1de8/8a各原39PASS仅其固定头；8a维护后的共享roof24真实旧船及缺hull负控PASS，旧828两FAIL/ENOENT保留。Core379＋RAMe848六段自然90秒、7承托和同帧签名的前10顶层事实通过，但第11existingGeometryUnchanged(platforms)原FAIL仍令整体退出1；动态横移差值待owner审计，未自行忽略全部平台或宣称机制全通过。long两端座被踏面遮挡的正式可见性风险仍保留；两屏概念各两轮已交，正式素材/船楼不启保底。
+
+## 2026-10-04 map-dock：Core93事件时间原点合同复核（已实现待验收）
+
+- 核心93a4e579（parent124）已针对本轮DATA先复现再修正直接press/drainEvents时间原点，推进事件不重复加offset。map-dock仅更新自己的素材JSON/md及边界事件合同，没有复制核心代码、修改热数值/几何或更换图像。
+- 固定Core93＋own14b生产类VM追加8/8 PASS，10个HeatState/Application/修复相关blob与4d一致；真实Facilities在shared起点5000时即时拒绝/I1/I2/warning/busy均5000，推进2000ms后heating/busy均7000，零起点0→2000保持，无双加/重复事件/推进。冻结producer身份、五区两层复制及只读采样保持，原修复六段blob604a021不变。core93-own14b-dock-clock-contract.json/log仅本地，旧4d条件性差异证据保留；不把这8项算成实际P热伤或Dock6施工。
+- 只读逐blob/字段delta确认四个公开热事件worldMs均共享原点，订阅者不得再加offset；heat.snapshot.worldMs及heat.sample/thermal.sample显式atMs仍模型本地，从事件时刻采样减thermal.offsetMs，省略atMs无需转换，时长不转换。offsetMs是Application实例属性，并非snapshot返回字段；kind/其余字段、snapshot/sample结构与原4d相同。93-dock-art-events-delta.json/log记录源码证据，未选择脉冲映射。
+- 已处理IN054–056精确范围：828完整East组合原39PASS/errors0，仅属于828；其dock_ship静态24及共享roof隔离15通过不替代键控通行，旧roof两负控FAIL及默认ENOENT保留。第一dock-long真实15世界秒完成及两承托已发生，但首段末UI签名FAIL、后五段未验；UI529缓存修正另由owner维护，不在地图重复补机制。新822原39、Core93自然P周期和本分支14b producer尚待各自实际证据，不转授旧头PASS。main516未合未推。
+
+## 2026-10-04 map-dock：冻结五区制热数据与正式事件合同（已实现待验收）
+
+- dock.js新增深冻结DOCK_HEAT_ZONES，正式buildDock将同一P/S1/S2/S3/S4数组传入layout.dockHeatZones；严格沿用10月2日通过、原图补录的5组7矩形，不改CABIN、任何碰撞、按钮、船楼或路线。其余完整ctx.d在default/intact/damaged/repaired四态与固定e848逐对象相等；相对098d975批准灰盒仍只排除003授权两块精确岸基。源SHA256 d730942d09642e6d2acb1eaba299bb5d0a3b996eff1cf4b210ffff324a9a6417，dock-heat-zones-result.json/log记录冻结、坐标、同一数组身份与固定Core helper复制检查全部PASS。
+- 新producer最终内存组合追加7/7 PASS：固定其余map图为e848，覆盖本轮dock.js原始SHA，真实Core4d Facilities构造器安装五区与Application；消费克隆、不回写冻结数组，显式producer优先、sample/snapshot均只读。证据core4d-own-dock-contract-producer-final.json/log，旧14项未重跑；没有实际Arcade物理、热伤或自然周期结论。
+- Core4d1453c已交五区HeatState、正式Facilities消费和Application，地图分支未合入核心；AGENTS、3.5、gaps19/25及边界接口同步为源码已实现待验收。自身check_dock_ship新增包络冻结/身份断言后13 PASS/0 FAIL；共享7 PASS/5 FAIL原失败保持，整体退出1，不把未合共享释放当通过。检查日志check-dock-ship-heat-metadata-019.log；语法、JSON和diff核对通过，不跑新UI、不转授120纯项或列车39原验收为新版热态验收。
+- 固定own e848＋Core4d的真实模块VM接口小检14 PASS/0 FAIL，44依赖来源固定，core4d-own-dock-contract.json/log；正式修复adapter、T及承托与先前e870/94af字节相同。数组／{zones}均读取复制，9种显式坏输入报错、不回退；sample/snapshot只读五区字段，未冒充真实碰撞或自然周期。非零shared初始世界时5000时，真实Facilities按钮/预警事件worldMs=0、后续heating=7000；零原点为0/2000一致。该条件性事件口径已作为DATA交核心，地图不修核心时间。
+- 素材JSON的thermalContract及D-E02/D-D04/D-L01输入引用同步真实scene.events四种事件：attempt、phase、end、实际接受耗散；payload不含kind。snapshot提供五区热量、部分阶段S2 frontY、环角度/速度与按钮状态；散热翼开合、管线连通、脉冲路径/参数/触发映射仍缺，不从踏面完工推断连通、不以cycleId去重全部尝试。core4d-dock-art-events.json/log只记录固定源码字段，无正式素材制作或新观感确认。
+- 推荐的全港/发动机按较高归一q选择整套profile仍未追加为用户批准：S1 q=1为speed=.4/热伤0，全港q=.9单独为.19/50每秒，组合取S1整套；仅交数值与推荐边界，不在地图决定新的仲裁策略。已处理IN050/051/052/053：第一轮炮台真实8秒及75–81弹事实成立，第二reuse原浮点失败、随后新容差工具不是实际通过；DockT6与66秒周期仍待对应实机证据。全部新增过程证据仅在本工作树artifacts/night-1004，未合并main或推送。
+
+## 2026-10-04 map-dock：正式完工事件与原灰盒承托适配（已实现待验收）
+
+- 固定core e8707b1的六段provider、T近邻委托和新机舱主热层已交接；码头四字段清单原blob不变。地图原T等待包装不阻挡核心interactNearest的正式分支，核心晚postupdate同步同一终端。清单8/4/4/4/6/4仅为authoredSeconds，实际规则每段15世界秒，六段共90；未把试配30秒当新平衡。
+- 提取静态repaired已有七个后景模板供动态完成复用；原坐标、颜色、层和正ID完全保持。地图收到dock修复terrain-changed后，再核对真实启用one-way平台及绑定矩形，才加对应无碰撞承托；负ID -38101..-38107、不重复、不提前造碰撞。仅刷新相交back/front及overview既有纹理，关场只退订和删除自己新增的七行，未修改核心、邻区或公共汇总。
+- 自身四态与批准098d975灰盒/美术/正ID逐对象比较PASS，仅排除Claude003授权的两块精确岸基；本地check-default-dock-supports-final.json。支撑mock覆盖缺失/未完工/禁用/错绑定/重复/未知/static去重、精确七模板、back/front和overview身份、旧front-only与关场清理，check-dock-repair-supports-001.log全PASS。d944爆炸巡览/Q整段不变；语法与diff检查PASS，LFS仍1155项，无媒体提交。
+- e870固定源码既有112项及覆盖d944地图的31项纯检查PASS；两方production/provider内存组合修正后16/16 PASS。初次失败保留在repair-provider-core-e8707b-own-d944ad5.json/log：假玩家被真实Dock初始化移回14500后未放到T，且JSON依赖误当JS；只修夹具初始位置/JSON读取，不改生产或删除断言。修正证据另存-corrected.json/log，精确发现动态完工原本缺七支撑，本次接图解决接口缺口。此证据使用假scene/renderer，不算真实E施工、全船路线、热态撤离或性能验收；新版组合实机仍排队。
+- 固定own94af0a0+core e870最终支撑组合24/24 PASS（23功能契约＋源码核对）：完成顺序承托数2→3→4→5→6→7，实际完工前0；重复事件不新增/重绘，T和标签同步、纹理/行身份及清理保持，六块完工碰撞关场不被承托清理删除。证据repair-support-core-e8707b-own-94af0a0-final-04.json/log；02/03的VM数组跨域原型比较及CRLF/LF元数据误报保留，只修夹具引用断言/规范化内容核对，未改生产。仍是假canvas/body后端执行真实core注册流程，不算实机动态或FPS通过。
+- 已按预授权将原通过dock-heat-zones.html的P/S1/S2/S3/S4 boxes交boss-core，并补录design-spec3.5；源SHA256 c5ba73d6277ce2ed1cf67d393105b30cc515432b499bd3459bd1fd32b5172b2a。功能包络不改碰撞/CABIN，S4塔框不授权新船楼实体；图示阶段非连续曲线公式。e870只适配主区几何，五区20/40热规则仍待实现。长板两端座可能被板面遮住，正式可见承梁/嵌接仍需素材，未宣称可见性或观感通过；未合并main/推送。
+
 ## 2026-10-04 map-dock：封闭岸基空带实体封堵（已实现待验收）
 
 - 按信箱003与map-art数据对齐，仅新增西/东两块dockExteriorSeal：[-38001:11384,6320,716,656]、[-38002:20800,6320,1080,656]；深灰地基灰盒，无新入口、路线或机制。共享右侧136封墙及6976顶板仍由map-art维护，原共享正ID与船内全部批准几何保持。
 - `check_dock_ship.mjs`补精确负ID与匹配美术、两块完整6320–6976覆盖、共享封墙不重复、6650/6900四探点断言；当前自身12 PASS/0 FAIL，共享7 PASS/5 FAIL，真实H2/H1/I1/I2/主机下廊占位失败仍保留。只在内存组合east2e76f0b与roof853d9cf后24 PASS/0 FAIL，未覆盖或合入他区生产文件。
 - core修复兼容f66fa98独立核查21 PASS：正式六段四字段同原blob，显式旧26转换保持，正式空数组不回退、native缺省接受及副本不共享、完整依赖图可链接。格式兼容不代表新版六段provider、T按E或20/40秒热场接入。
-- 证据仅留本地`artifacts/night-1004/dock-void-fill-result.json`、`.log`及`repair-compat-core-f66fa98.json`、`.log`；当前C1/C2真实往返与四点Q实测按共用浏览器队列等待，未据静态通过宣称实机验收。500历史侵入审计、E坡顶80重叠、观感与船楼后续确认均保持，不合并main。
+- 共用窗口09:52–09:57真实复测：C1从船内14500向西A至11936.76，D返12605.26；沿船D到21091.93穿C2，A返20319.26，均脚G6272且无跳跃/Dash/定位替代。Q安全点先成功；岸下[11900,6650/6900]、[21100,6650/6900]四次真实输入均消费且拒绝，位置/lastBlinkTime保持。原首轮安全点也未移动，不计负例通过；仅在opt-in灰盒工具补真实同帧KeyQ的既有FIFO及只读消费记录，不改正式Blink。两张1920×1080/0.48实机截图、DOM操作核对日志`dock-void-live-003.json`与四态基线`check-default-dock-003-q.json`仅留本地artifacts，浏览器错误0。
+- 静态组合与核心合同证据仍为本地`dock-void-fill-result.json/.log`、`repair-compat-core-f66fa98.json/.log`，最新ea211e9/35a3dad的碰撞builder blob与原受测两提交逐字节一致。自身预览尚有五共享占位失败，不宣称下舱已通；500历史侵入审计、E坡顶80重叠、观感与船楼后续确认均保持，不合并main。
 
 
 

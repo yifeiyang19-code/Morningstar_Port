@@ -1,4 +1,23 @@
 import { DOCK_REPAIR_SEGMENTS } from "./dock.repair.js";
+// Rear support art shared by the static repaired view and completed live repair rows.
+// Templates have no IDs or physics; each consumer owns its display-object identity.
+export const DOCK_REPAIR_SUPPORTS=Object.freeze([
+ {kind:'roomBay',graybox:true,region:'dock',rail:false,dockSupportId:'dock-long',x:15740,y:5880,w:24,h:48,fill:'#516d60',layer:7},
+ {kind:'roomBay',graybox:true,region:'dock',rail:false,dockSupportId:'dock-long',x:16356,y:5880,w:24,h:48,fill:'#516d60',layer:7},
+ {kind:'roomBay',graybox:true,region:'dock',rail:false,dockSupportId:'dock-r3',x:16168,y:5168,w:16,h:32,fill:'#516d60',layer:7},
+ {kind:'roomBay',graybox:true,region:'dock',rail:false,dockSupportId:'dock-r4',x:15544,y:4788,w:16,h:230,fill:'#516d60',layer:7},
+ {kind:'roomBay',graybox:true,region:'dock',rail:false,dockSupportId:'dock-r5',x:15640,y:4668,w:16,h:72,fill:'#516d60',layer:7},
+ {kind:'stairs',graybox:true,region:'dock',rail:false,dockSupportId:'dock-r1',x1:16840,y1:5256,x2:16920,y2:5354.6666666667,fill:'#516d60',layer:7},
+ {kind:'stairs',graybox:true,region:'dock',rail:false,dockSupportId:'dock-r2',x1:16620,y1:5152,x2:16680,y2:5256,fill:'#516d60',layer:7}
+].map(template=>Object.freeze(template)));
+// Approved functional heat envelopes; independent of collision and presentation.
+export const DOCK_HEAT_ZONES=Object.freeze([
+ {id:'P',boxes:[[17780,6336,2940,1472]]},
+ {id:'S1',boxes:[[17240,4144,3480,2128],[12180,6320,5540,1488]]},
+ {id:'S2',boxes:[[14680,4144,2560,2128]]},
+ {id:'S3',boxes:[[12180,4144,2500,2176]]},
+ {id:'S4',boxes:[[12180,3856,8540,240],[19400,2560,1000,1536]]}
+].map(zone=>Object.freeze({id:zone.id,boxes:Object.freeze(zone.boxes.map(rect=>Object.freeze(rect)))})));
 const dockReviewQuery=typeof location!=='undefined'?new URLSearchParams(location.search):new URLSearchParams();
 const DOCK_REVIEW_STATE=['intact','repaired'].includes(dockReviewQuery.get('dockState'))?dockReviewQuery.get('dockState'):'damaged';
 // The hull mask remains independent of the approved enclosed engine heat zone.
@@ -102,6 +121,7 @@ export function buildDock(ctx){
  const floor=(name,a,b,y,hard=false,fill=colors.floor)=>b>a?deck(name,a,y,b-a,48,hard,{...grey,fill}):null;
  const ramp=(name,a,fill=colors.stair)=>stair(name,...a,{...grey,fill});
  d.ship.interior=SHIP_HULL;
+ d.dockHeatZones=DOCK_HEAT_ZONES;
  d.ship.dockGreybox={approved:false,designApproved:true,version:3,state,routeEntry:[14500,6272],
   terminal:{x:16900,y:6272,activation:{x:16780,y:6152,w:240,h:120}},
   engineControls:{start:18000,safety:20600,feet:7808},room:{x:17780,y:6336,w:2940,h:1472},
@@ -152,11 +172,8 @@ export function buildDock(ctx){
     const row=floor('Repair '+segment.id,x,x+w,y,false,colors.repair);
     row.dockRepairId=segment.id;d.art.find(o=>o.id===row.id).dockRepairId=segment.id;
    }
-   // Review-only rear supports: visibly join surviving structure, with no new collision.
-   const brace=(id,x1,y1,x2,y2)=>d.art.push({id:nextId(),kind:'stairs',...grey,dockSupportId:id,x1,y1,x2,y2,fill:'#516d60',layer:7});
-   for(const [id,x,y,w,h] of [['dock-long',15740,5880,24,48],['dock-long',16356,5880,24,48],['dock-r3',16168,5168,16,32],['dock-r4',15544,4788,16,230],['dock-r5',15640,4668,16,72]])d.art.push({id:nextId(),kind:'roomBay',...grey,dockSupportId:id,x,y,w,h,fill:'#516d60',layer:7});
-   brace('dock-r1',16840,5256,16920,5354.6666666667);
-   brace('dock-r2',16620,5152,16680,5256);
+   // Rear supports visibly join surviving structure, with no new collision.
+   for(const template of DOCK_REPAIR_SUPPORTS)d.art.push({id:nextId(),...template});
 
   }
  }

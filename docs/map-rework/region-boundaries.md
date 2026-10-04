@@ -101,9 +101,16 @@
 
 （2026-10-03 用户已通过：码头破损／修复方案，授权交接boss-core）码头清单位于 `src/Systems/full-port/regions/dock.repair.js`，导出 `DOCK_REPAIR_SEGMENTS`（同时提供default）。每段仅 `{ id, rect:[x,y,w,h], order, seconds }`，rect是世界坐标的**完工后踏面碰撞矩形**，不是施工范围或装饰外包。码头不使用native字段；断桥自己的native约定由map-bridge维护，不在本轮改动。
 
-- （2026-10-04兼容约定）码头正式default保持六段数组；旧26targets转换由core独立`dock.repair.compat.js`读取原REPAIR_TUNING。消费端区分正式数组与旧临时targets、正式空数组不回退，Dock缺省native视false，不向正式清单加字段。core固定提交f66fa98已通过本分支21项独立合同核查；格式兼容不代替六新id的完工平台provider或T委托，实际机制待核心联调。
+- （2026-10-04兼容约定）码头正式default保持六段数组；旧26targets转换由core独立`dock.repair.compat.js`读取原REPAIR_TUNING。消费端区分正式数组与旧临时targets、正式空数组不回退，Dock缺省native视false，不向正式清单加字段。core固定提交f66fa98已通过本分支21项独立合同核查。后续e8707b1已提供六新id的完工平台provider与T委托，本分支现已合成Core93的provider，但源码不等于本组合实机施工通过。
 - 清单仅包含原破口捷径的6块补板；不填1720甲板破口、不改变机舱CABIN／C-D-H入口／T-I按钮，不添加跨区路线。id稳定且全图加dock前缀。
-- order按标高自下向上执行：长踏面 → R1 → R3 → R2 → R4 → R5；R3标高5120，比R2的5104更低，因此编号不等于施工顺序。暂配总工时30世界秒（8／4／4／4／6／4），具体节奏待核心联调，不是已通过的平衡数值。
+- order按标高自下向上执行：长踏面 → R1 → R3 → R2 → R4 → R5；R3标高5120，比R2的5104更低，因此编号不等于施工顺序。清单seconds保持原试配8／4／4／4／6／4，共30世界秒；core e8707b1只将其保存为authoredSeconds，实际施工沿用已定每段15世界秒（六段共90），不以试配字段覆盖施工规则。
 - 未开始／施工中的段**无碰撞**；施工过程只可显示后景工架或进度，完工才一次性注册48厚one-way踏面。不得用透明碰撞提前托住玩家；核心需处理完工时单位重叠，不将单位永久封在板内。世界暂停时工时冻结，已完成段永久保留。
-- （2026-10-04 默认灰盒落地）正式FullPortScene默认使用批准的大船和主破口；`dockState=intact/repaired`为完好/全部完工的静态对照，`dockReview=explosion`仅开启路线录像工具。清单交接不等于T按E／逐段核心已接入；施工由boss-core实现，接入时需委托或替换dock.art.js的T等待分支/标签。当前共享地下封板和underEast旧填块仍占用新船下舱，释放及边界联调由map-art协调，不据静态对照宣称H1/下舱已通。
+- （2026-10-04 默认灰盒落地）正式FullPortScene默认使用批准的大船和主破口；`dockState=intact/repaired`为完好/全部完工的静态对照，`dockReview=explosion`仅开启路线录像工具。本分支现已合成Core93机制；e8707b1的正式T近邻分支先于旧interact包装委托provider，晚于地图postupdate同步标签，地图无需替换核心或增加E监听。当前822组合已带共享封板及underEast填块的按船壳裁剪；边界仍由对应owner维护，不据静态占位或对照宣称H1/下舱实走已通。
+- （2026-10-04完工承托适配）码头仅订阅既有terrain-changed中region=dock、reason=repair、segmentId匹配清单的事件；还须实际启用one-way平台及rectBindings/platformRects均为该段精确矩形才显露承托，不凭事件提前生成碰撞。静态修复态与逐段完工共用七个原后景模板，动态ID为-38101..-38107，重复事件不重复添加；只局部刷新back/front，保持既有贴图、精灵和overview消费者。承托灰盒不等于正式可见性通过，长踏面端座仍可能被踏面遮住。
 - （500净高核查，2026-10-03）批准位置的X15740–17240/y5772–6272并非全净空：长踏面和原位下梯高段存在侵入；D2门楣在框右边界外、越门净高480，详见changelog本轮实测；本清单保留已通过位置，不能把其提交当作500净高验收通过。
+
+## 码头制热数据
+
+（2026-10-04已确认包络的数据交接）dock.js导出深冻结DOCK_HEAT_ZONES，正式buildDock将同一数组写入layout.dockHeatZones。每项仅{id,boxes}，id为P/S1/S2/S3/S4；boxes是世界矩形数组，允许S1/S4有多个框。精确坐标见design-spec3.5。功能包络不添加碰撞、不移动CABIN或按钮，不授权未来船楼实体。
+
+Core93a4e57沿用Core4d的数组消费并逐框克隆；兼容缺字段地图时才用批准范围，显式null／空／坏数据报错，不静默回退。地图只交范围，不规定连续曲线、全港热源取舍或气流控制。正式热事件由scene.events按事件名广播，payload不含kind；热量读取snapshot/sample副本。Core93将全部公开热事件worldMs统一为共享世界原点；snapshot.worldMs与sample显式atMs仍为模型本地时间，事件时刻取样减thermal.offsetMs，省略atMs无需转换；订阅者不再给事件加偏移。实际按钮与热态路线另验收，素材输入与缺项见dock/modules.json thermalContract。

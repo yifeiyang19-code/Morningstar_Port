@@ -1,7 +1,8 @@
 import {WALL_PARTS,RAMP_PARTS,SHARED_ASSETS} from '../FullPortArtShared.js';
 import captureFullPort from '../FullPortCapture.js';
 import {COMBAT_ZOOM} from '../../CombatView.js';
-import {CABIN,pointInPolygon} from './dock.js';
+import {CABIN,pointInPolygon,DOCK_REPAIR_SUPPORTS} from './dock.js';
+import {DOCK_REPAIR_SEGMENTS} from './dock.repair.js';
 import {refreshRepairTerrain} from '../FullPortRepairTerrain.js';
 import {resolveDockRepairList} from './dock.repair.compat.js';
 
@@ -43,6 +44,99 @@ function validTarget(t){
  if(Math.abs(a.x2-a.x1)<EPS||Math.abs(b.x2-b.x1)<EPS)return false;
  const y=x=>b.y1+(b.y2-b.y1)*(x-b.x1)/(b.x2-b.x1);
  return Math.min(b.x1,b.x2)<=Math.min(a.x1,a.x2)+EPS&&Math.max(b.x1,b.x2)>=Math.max(a.x1,a.x2)-EPS&&Math.abs(y(a.x1)-a.y1)<EPS&&Math.abs(y(a.x2)-a.y2)<EPS;
+}
+// Keep existing scene sprites and textures alive while repainting a local fragment.
+function refreshDockTargetArt(s,art,target,image,layers=['front']){
+ const a=art.bounds({...image,...target.initial}),b=art.bounds({...image,...target.repaired});
+ const dirty={x:Math.floor(Math.min(a.x,b.x)),y:Math.floor(Math.min(a.y,b.y))};
+ dirty.w=Math.ceil(Math.max(a.x+a.w,b.x+b.w))-dirty.x;
+ dirty.h=Math.ceil(Math.max(a.y+a.h,b.y+b.h))-dirty.y;
+ const intersects=(p,q)=>p.x+p.w>q.x&&p.x<q.x+q.w&&p.y+p.h>q.y&&p.y<q.y+q.h;
+ const before=[...art.chunks].map(([key,entry])=>({key,entry,sprite:entry.sprite,texture:s.textures.get(entry.key)}));
+ const overviewKey=art.overviewTexture;
+ const overviewBefore=s.textures.exists(overviewKey)?s.textures.get(overviewKey):null;
+ const consumers=[s.miniMap,...(s.overview?.list||[]).filter(o=>o.type==='Image'&&o.texture?.key===overviewKey)].filter(Boolean);
+ let frontChunks=0,backChunks=0;
+ const selectedLayers=new Set(layers.filter(layer=>layer==='back'||layer==='front'));
+ // Repaint only selected, intersecting CanvasTextures; retain their consumers.
+ for(const {key,entry,texture} of before){
+  const layer=key.endsWith('-back')?'back':key.endsWith('-front')?'front':null;
+  if(!selectedLayers.has(layer))continue;
+  const view={x:entry.sprite.x,y:entry.sprite.y,w:art.chunkSize,h:art.chunkSize};
+  if(!intersects(dirty,view))continue;
+  const c=texture.context;
+  c.save();
+  try{
+   c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';
+   c.clearRect(0,0,art.chunkSize,art.chunkSize);
+   c.translate(-view.x,-view.y);art.render(c,view,layer);
+  }finally{c.restore();}
+  texture.refresh();if(layer==='front')frontChunks++;else backChunks++;
+ }
+ let overviewUpdated=false;
+ if(overviewBefore?.context){
+  const t=overviewBefore,c=t.context,canvas=t.getSourceImage(),k=canvas.width/s.layout.width;
+  const px=Math.floor(dirty.x*k)-1,py=Math.floor(dirty.y*k)-1;
+  const pw=Math.ceil((dirty.x+dirty.w)*k)+1-px,ph=Math.ceil((dirty.y+dirty.h)*k)+1-py;
+  // Cover every world object which can contribute inside the rounded pixel mask.
+  const view={x:px/k,y:py/k,w:pw/k,h:ph/k};
+  const oldOverviewRendering=art.overviewRendering;
+  c.save();
+  try{
+   c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';
+   c.beginPath();c.rect(px,py,pw,ph);c.clip();c.clearRect(px,py,pw,ph);
+   c.fillStyle='#092a40';c.fillRect(px,py,pw,ph);c.scale(k,k);
+   art.overviewRendering=true;art.render(c,view,'back');
+   // Preserve makeOverview(true)'s established draw order and material bindings.
+   for(const box of art.d.crates){
+    if(!intersects(box,view))continue;
+    if(box.graybox){c.fillStyle='#a28d67';c.fillRect(box.x,box.y,box.w,box.h);}
+    else art.part(c,['boxBlue','boxRed','boxYellow'][box.color%3],box.x,box.y,box.h/275);
+   }
+   for(const object of s.children.list){
+    const key=object.texture?.key;
+    if(!object.active||!object.visible||!key||!(key.startsWith('port-part-')||key.startsWith('full-turret-')||key.startsWith('cargo-c3-')))continue;
+    c.save();
+    try{
+     c.translate(object.x,object.y);c.rotate(object.rotation);c.scale(object.scaleX,object.scaleY);
+     c.globalAlpha=object.alpha;c.drawImage(object.texture.getSourceImage(),-object.displayOriginX,-object.displayOriginY);
+    }finally{c.restore();}
+   }
+   art.render(c,view,'front');
+  }finally{art.overviewRendering=oldOverviewRendering;c.restore();}
+  t.refresh();overviewUpdated=true;
+ }
+ const check={target:target.id,frontChunks,backChunks,chunkCountBefore:before.length,chunkCountAfter:art.chunks.size,
+  chunkEntriesStable:before.every(q=>art.chunks.get(q.key)===q.entry),
+  chunkSpritesStable:before.every(q=>art.chunks.get(q.key)?.sprite===q.sprite&&q.sprite.active!==false),
+  chunkTexturesStable:before.every(q=>s.textures.exists(q.key)&&s.textures.get(q.key)===q.texture),
+  overviewTextureStable:!!overviewBefore&&s.textures.get(overviewKey)===overviewBefore,
+  overviewConsumersStable:consumers.every(o=>o.texture===overviewBefore),overviewUpdated};
+ if(s.dockRuntime)s.dockRuntime.lastRepairRender=check;
+ return check;
+}
+
+// Completion is proved by the core's live one-way surface, not by an event alone.
+function revealDockRepairSupports(s,art,data,runtime,change){
+ if(runtime.shuttingDown||data.ship?.dockGreybox?.state==='intact'||change?.region!=='dock'||change.reason!=='repair')return false;
+ const segment=DOCK_REPAIR_SEGMENTS.find(row=>row.id===change.segmentId);
+ if(!segment)return false;
+ const row=data.platforms.find(row=>row.region==='dock'&&row.dockRepairId===segment.id);
+ if(!row||![row.x,row.y,row.w,row.h].every((value,index)=>value===segment.rect[index]))return false;
+ const arena=s.arena,object=arena?.bindings?.get(row.id),rect=arena?.rectBindings?.get(row.id);
+ if(object?.active===false||object?.body?.enable!==true||object.collisionKind!=='platform'||object.oneWayPlatform!==true||
+  !Array.isArray(rect)||rect.length!==4||!arena.platformRects?.includes(rect)||!rect.every((value,index)=>value===segment.rect[index]))return false;
+ const added=[];
+ DOCK_REPAIR_SUPPORTS.forEach((template,index)=>{
+  if(template.dockSupportId!==segment.id)return;
+  const id=-38101-index;
+  if(data.art.some(image=>image.id===id||Object.entries(template).every(([key,value])=>image[key]===value)))return;
+  const image={id,...template};data.art.push(image);runtime.repairSupportRows.add(image);added.push(image);
+ });
+ if(!added.length)return false;
+ const renderChecks=added.map(image=>refreshDockTargetArt(s,art,{id:image.id,initial:image,repaired:image},image,['back','front']));
+ runtime.lastRepairSupportRender={segmentId:segment.id,supportIds:added.map(image=>image.id),renderChecks};
+ return true;
 }
 
 function applyTarget(s,art,target){
@@ -304,8 +398,10 @@ function installDockProduction(art,s,data){
  for(const object of s.children.list)if(oldEngineTextures.has(object.texture?.key))hide(object);
  hide(f.ring);hide(f.engineLabel);
  const runtime={version:3,state:spec.state,repair:'waiting-core',repairMechanismImplemented:false,
-  engineControls:{...controls},routeEntry:[...spec.routeEntry],initialEntryAdapted:false};
+  engineControls:{...controls},routeEntry:[...spec.routeEntry],initialEntryAdapted:false,repairSupportRows:new Set()};
  s.dockProduction=runtime;
+ const repairSupportChange=change=>revealDockRepairSupports(s,art,data,runtime,change);
+ s.events.on('terrain-changed',repairSupportChange);
  const marker=(id,x,y,text)=>{const object=f.label(x,y,text,24).setDepth(7);objects.push(object);return {id,x,y,text};};
  runtime.markers=[];
  const outerWalls=data.solids.filter(row=>row.name==='Ship outer wall upper').sort((a,b)=>a.x-b.x);
@@ -397,6 +493,9 @@ function installDockProduction(art,s,data){
  s.events.on('postupdate',update);update();
  s.events.once('shutdown',()=>{
   runtime.shuttingDown=true;for(const captureButton of captureButtons){captureButton.onclick=null;captureButton.remove();}
+  s.events.off('terrain-changed',repairSupportChange);
+  for(const image of runtime.repairSupportRows){const index=data.art.indexOf(image);if(index>=0)data.art.splice(index,1);}
+  runtime.repairSupportRows.clear();
   s.events.off('postupdate',update);
   if(f.interact===interactDock)f.interact=originalInteract;
   if(s.gotoRegion===gotoDockRegion)s.gotoRegion=originalGoto;
@@ -430,7 +529,7 @@ function installDockExplosionReview(art,s,data){
  const links=document.createElement('div');links.dataset.dockExplosionDownloads='';
  panel.append(heading,note,buttons,status,links);document.body.append(panel);
  const runtime={state,route,initialPoint,recording:false,virtualDirection:0,virtualSHeld:false,sPulseUntil:0,recorder:null,stream:null,startedAt:0,startedClock:0,
-  samples:[],events:[],lastSample:-Infinity,lastUi:-Infinity,lastInputFrame:-1,lastDashActive:false,initialPositionings:0,shuttingDown:false,urls:[]};
+  samples:[],events:[],lastSample:-Infinity,lastUi:-Infinity,lastInputFrame:-1,lastDashActive:false,lastBlinkInput:null,initialPositionings:0,shuttingDown:false,urls:[]};
  s.dockExplosionReview=runtime;art.dockExplosionReview=runtime;
  const rounded=v=>Number.isFinite(v)?Math.round(v*100)/100:null;
  const keyState=()=>Object.fromEntries(['A','D','W','S'].map(k=>[k,!!s['key'+k]?.isDown]));
@@ -441,6 +540,7 @@ function installDockExplosionReview(art,s,data){
    ground:!!(b.blocked.down||b.touching.down),blockedDown:!!b.blocked.down,touchingDown:!!b.touching.down,
    rampContact:contact?JSON.parse(JSON.stringify(contact)):null,keys:keyState(),route,virtualDirection:runtime.virtualDirection,virtualSHeld:runtime.virtualSHeld,sPulseMs:rounded(Math.max(0,runtime.sPulseUntil-s.time.now)),
    dashActive:!!s.playerController.directionalDash?.isDashing,inspection:s.inspection,
+   lastBlinkInput:runtime.lastBlinkInput,blinkLastTime:rounded(s.playerController.blinkAbility?.lastBlinkTime),blinkActive:!!s.playerController.blinkAbility?.isBlinking,
    engine:{phase:s.facilities.heat.phase,temperature:rounded(s.facilities.heat.temperature)}};
  }
  const event=(kind,fields={})=>{if(runtime.recording)runtime.events.push({kind,...sample(),...fields});};
@@ -598,8 +698,8 @@ function installDockExplosionReview(art,s,data){
    const down=pendingKeyboard.get(eventObject.code);pendingKeyboard.delete(eventObject.code);
    // Preserve only a real complete same-frame pulse; held/cross-frame keys remain ordinary Phaser input.
    // Deliver after Clock advances so a blocked render cannot expire the pulse before the next input poll.
-   if(down?.isTrusted&&eventObject.isTrusted&&down.frame===frame&&['Space','KeyA','KeyD','KeyW','KeyS'].includes(eventObject.code)){
-    const pulse={sequence:++shortKeySequence,source:'trusted-browser-keyboard / received short-tap FIFO',originalEvent:'keydown / keyup',code:eventObject.code,action:eventObject.code==='Space'?'jump':'dash:'+eventObject.code.slice(3),
+   if(down?.isTrusted&&eventObject.isTrusted&&down.frame===frame&&['Space','KeyA','KeyD','KeyW','KeyS','KeyQ'].includes(eventObject.code)){
+    const pulse={sequence:++shortKeySequence,source:'trusted-browser-keyboard / received short-tap FIFO',originalEvent:'keydown / keyup',code:eventObject.code,action:eventObject.code==='Space'?'jump':eventObject.code==='KeyQ'?'blink':'dash:'+eventObject.code.slice(3),
      keydownFrame:down.frame,keyupFrame:frame,originalKeydownPerformanceMs:down.at,originalKeyupPerformanceMs:at,
      originalKeydownWallMs:rounded(down.at-runtime.startedAt),originalKeyupWallMs:rounded(at-runtime.startedAt)};
     shortKeyQueue.push(pulse);
@@ -627,11 +727,13 @@ function installDockExplosionReview(art,s,data){
  function update(){
   if(runtime.shuttingDown)return;clearanceAudit?.refresh();
   const now=performance.now(),frame=s.game.loop.frame,input=s.inputState;
+  if(input?.blinkPressed)runtime.lastBlinkInput={frame,clock:rounded(s.time.now),source:deliveredShortKey?.deliveryFrame===frame&&deliveredShortKey.code==='KeyQ'?deliveredShortKey.source:'normal-phaser-input'};
   if(runtime.recording){
    if(frame!==runtime.lastInputFrame){
     runtime.lastInputFrame=frame;
     const sourceFor=code=>{if(deliveredShortKey?.deliveryFrame===frame&&deliveredShortKey.code===code)return deliveredShortKey.source;const last=lastKeyboard.get(code);return last&&now-last.at<250?last.source:'normal-phaser-input';};
     if(input?.jumpPressed)event('jump-input',{source:sourceFor('Space'),code:'Space',frame});
+    if(input?.blinkPressed)event('blink-input',{source:sourceFor('KeyQ'),code:'KeyQ',frame});
     for(const direction of ['A','D','W','S'])if(input?.dashTap?.[direction])event('dash-tap-input',{source:sourceFor('Key'+direction),direction,frame});
    }
    const dashActive=!!s.playerController.directionalDash?.isDashing;

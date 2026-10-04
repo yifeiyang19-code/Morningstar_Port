@@ -145,7 +145,7 @@
     ],
     "repairedMeaning": "六块指定踏面及承托永久接回已有捷径；1720甲板破口、批准残件和受损轮廓保留；不恢复整船完好",
     "construction": "按严格标高从下向上；按钮与热运行状态独立于三态",
-    "repairSystem": "T一次E自动施工；不要求开发动机；技能核心机制尚未接入",
+    "repairSystem": "T一次E自动施工；不要求开发动机；core e8707b1已有正式provider与T委托，本分支未合入且组合实机施工待验",
     "destroyed": "未批准的全船再摧毁态不列入生产；已有箱或桥规则由其owner处理",
     "constructionCollision": "施工中无碰撞；每段完工才登记该段踏面；承托外观始终无碰撞。",
     "futureModuleScope": "未来甲板、船楼、逃生舱和新龙门吊的几何／镜头概念及三态规则另确认；不得将左舱六块修复自动扩到这些模块。"
@@ -159,7 +159,7 @@
       "seconds"
     ],
     "nativeFieldForbidden": true,
-    "secondsStatus": "8/4/4/4/6/4秒为试配，共30秒；待核心联调，不声称正式机制验收",
+    "secondsStatus": "清单8/4/4/4/6/4秒为原试配，共30秒；core e8707b1保留为authoredSeconds，实际每段15世界秒、共90秒；组合实机施工待验",
     "supportMetadataLocation": "modules[].support；不得加入修复段id/rect/order/seconds四字段合同",
     "commitSHA": "06ae0bb748f64988f293d54a9422e172e890a5f2",
     "execution": {
@@ -1446,7 +1446,8 @@
         "heat phase"
       ],
       "motion": "旋转采用预绘角度帧或已验收方案；不得沿用旧任意缩放拼成新主机。所有状态和转速随世界暂停冻结。",
-      "sourceLabel": "现有素材改造"
+      "sourceLabel": "现有素材改造",
+      "runtimeContractRef": "thermalContract"
     },
     {
       "id": "D-I01",
@@ -1758,7 +1759,8 @@
         "damaged": false,
         "repaired": false
       },
-      "sourceLabel": "需要新画"
+      "sourceLabel": "需要新画",
+      "runtimeContractRef": "thermalContract"
     },
     {
       "id": "D-W01",
@@ -1967,7 +1969,8 @@
         "world clock"
       ],
       "heatZones": "CABIN仅主机净空；次区分别读取核心热量，船外不制热",
-      "sourceLabel": "需要新画"
+      "sourceLabel": "需要新画",
+      "runtimeContractRef": "thermalContract"
     },
     {
       "id": "D-C01",
@@ -2079,5 +2082,52 @@
     "existing adaptation": "现有素材改造",
     "purchased asset": "已购素材",
     "new": "需要新画"
+  },
+  "thermalContract": {
+    "sourceCommit": "93a4e5791a4d7464e3021ee57222cf78563b6a62",
+    "status": "源码接口已交；组合实机与正式素材未验收",
+    "mapProducer": "dock.js DOCK_HEAT_ZONES → layout.dockHeatZones，五组{id,boxes}深冻结数组，范围见design-spec3.5",
+    "sceneEvents": {
+      "engine-start-attempt": [
+        "cycleId",
+        "worldMs",
+        "controlId",
+        "control",
+        "accepted",
+        "reason"
+      ],
+      "engine-heat-phase": [
+        "cycleId",
+        "worldMs",
+        "phase"
+      ],
+      "engine-heat-end": [
+        "cycleId",
+        "worldMs",
+        "reason"
+      ],
+      "engine-boss-dissipation": [
+        "cycleId",
+        "worldMs",
+        "objectId",
+        "zoneId",
+        "intervalMs",
+        "addedRate",
+        "totalRate",
+        "remainderMs"
+      ]
+    },
+    "eventTransport": "scene.events.on(kind,payload)，payload不含kind；耗散事件只在Energy接受后广播",
+    "readOnlySnapshot": "scene.facilities.heat.snapshot()：enabled、cycleId、phase、zones(id/boxes/temperature/phase及部分阶段S2 frontY)、ringAngle/ringSpeed、startPressed/safetyPressed；副本不推进世界钟",
+    "readOnlySample": "heat.sample(body,{atMs,airborne,character})只读实际位置温度及有效区；inside不等于已热",
+    "missing": [
+      "散热翼开合进度／角度及响应映射",
+      "正式管线路径、连通状态和脉冲播放参数",
+      "独立attemptId/pulseId；不能只用cycleId去重全部I1或拒绝尝试",
+      "I1/I2启动事实到脉冲的具体映射待确认，本轮未选择"
+    ],
+    "boundary": "不新增热规则，不从踏面完工推断管线接通；全港有效profile与本地分区外观分开读取；不以源码事件冒充T6／66秒自然周期或新观感已通过",
+    "previousSourceCommit": "4d1453c6588807996001c3bb427d0670cba278cc",
+    "clockContract": "Core93即时press事件只加一次Application.offsetMs，推进事件不重复加；四种公开事件worldMs均为共享世界原点，订阅者不得再加offset。heat.snapshot.worldMs与heat.sample/thermal.sample显式atMs仍为模型本地原点；从事件时刻显式取样须减thermal.offsetMs，省略atMs无需换算。elapsedMs/remainingMs是时长，不转换；offsetMs是Application属性，不是snapshot返回字段。"
   }
 }
