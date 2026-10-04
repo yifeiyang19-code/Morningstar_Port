@@ -121,7 +121,7 @@ async function frozenWorldScreenshot(prefix) {
     await frames(2); await screenshot(prefix);
     report.images.at(-1).captureVisibility = { overviewHiddenForCapture: true, pauseSource: 'Real M key; overviewOpen stays true', scope: 'Only the full-map display is temporarily hidden; world, actors, timers and presentation remain frozen' };
   } finally {
-    await page.evaluate(visible => window.__eventGame.scene.getScene('FullPortScene').overview.setVisible(visible), visible);
+    await page.evaluate(visible => { window.__eventGame.scene.getScene('FullPortScene').overview.setVisible(visible); }, visible);
   }
   await frames(2); const after = await read(); assert(after.overview);
   assert.equal(after.clock, before.clock); assert.deepEqual(after.sprites, before.sprites); assert.deepEqual(after.vfx, before.vfx);
