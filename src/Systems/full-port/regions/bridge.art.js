@@ -421,7 +421,10 @@ function installFormal(art,s,data){
   const sprite=s.add.image(left,top,textureKey).setOrigin(0).setScale(S).setDepth(25),objects=[sprite],grains=[];
   const count=Math.min(18,Math.max(3,Math.ceil((right-left)/8)));
   for(let i=0;i<count;i++){
-   const p=opaque[Math.floor((i+.5)*opaque.length/count)%opaque.length],row=p[4]>p[2]+45&&p[3]>p[2]+30?1:i%3===0?2:0;
+   // Lit cyan cores stay distinct from brighter blue-steel armor.
+   const p=opaque[Math.floor((i+.5)*opaque.length/count)%opaque.length];
+   const cyan=p[4]>p[2]+45&&p[3]>p[2]+30&&(.2126*p[2]+.7152*p[3]+.0722*p[4])>=100;
+   const row=cyan?1:i%3===0?2:0;
    const o=s.add.image(left+p[0]*S-6*S,top+p[1]*S-6*S,key('material-grains'),'bridge-'+row+'-0').setOrigin(0).setScale(S).setDepth(26);
    objects.push(o);grains.push({o,row,x:o.x,y:o.y});
   }
