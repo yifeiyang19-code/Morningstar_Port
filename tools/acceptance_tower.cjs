@@ -123,6 +123,12 @@ window.__towerAcceptance={
  attach(){const s=this.scene(),observer=this.observer={events:[],jump:null,launches:[],lastJumpCount:0,physicsSeconds:0};s.physics.world.on('worldstep',dt=>{observer.physicsSeconds+=dt;});for(const name of ['tower-platform-state','tower-jump-ready','tower-platform-boost','tower-emp-progress','tower-emp-windup','tower-emp-fired','tower-emp-hit','tower-emp-end'])s.events.on(name,data=>observer.events.push({name,clock:s.encounter.clock,...data}));s.events.on('postupdate',()=>{const b=s.player?.body;if(!b)return;if(s.jumpCount>observer.lastJumpCount&&b.velocity.y<0)observer.launches.push({clock:s.encounter.clock,physicsSeconds:observer.physicsSeconds,jumps:s.jumpCount,y:b.bottom,bodyGravityY:b.gravity.y,jumpBurst:s.playerController?.movement?.jumpBurst?{...s.playerController.movement.jumpBurst}:null,vy:b.velocity.y,boostPending:!!s.towerCharge.snapshot().boostPending});observer.lastJumpCount=s.jumpCount;const m=observer.jump;if(!m||m.ended)return;const grounded=!!(b.blocked.down||b.touching.down);m.minY=Math.min(m.minY,b.bottom);m.minVy=Math.min(m.minVy,b.velocity.y);if(!grounded&&b.velocity.y<0)m.airborne=true;if(m.airborne&&grounded)m.ended=true;m.samples.push({clock:s.encounter.clock,physicsSeconds:observer.physicsSeconds,x:b.center.x,y:b.bottom,vy:b.velocity.y,grounded,jumps:s.jumpCount,bodyGravityY:b.gravity.y,worldGravityY:s.physics.world.gravity.y,allowGravity:b.allowGravity,jumpBurst:s.playerController?.movement?.jumpBurst?{...s.playerController.movement.jumpBurst}:null});});}
 };`)});
  });
+ const phaserCache=path.join(process.env.LOCALAPPDATA||'','Temp','morningstar-phaser-3.80.1.js');
+ if(fs.existsSync(phaserCache)){
+  const bytes=fs.readFileSync(phaserCache);assert(bytes.includes(Buffer.from('3.80.1')),'Pinned Phaser cache');
+  report.engine={version:'3.80.1',source:phaserCache,sha256:crypto.createHash('sha256').update(bytes).digest('hex')};
+  await page.route('https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js',route=>route.fulfill({status:200,contentType:'text/javascript',body:bytes}));
+ }
  await page.goto(`http://127.0.0.1:${server.address().port}/?scene=rework&area=east&combatLog=1`);await wait(()=>window.__towerAcceptance?.read().ready,null,60000);await frames(4);await page.evaluate(()=>window.__towerAcceptance.attach());
  if(eastRef){
   await step('fixed-fifteen-platforms-and-ordinary-jump',async()=>{
