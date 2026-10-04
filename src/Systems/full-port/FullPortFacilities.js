@@ -13,13 +13,14 @@ import FullPortPlayerTurret from './FullPortPlayerTurret.js';
 import {notifyBossAttack} from './RepairAttackGeometry.js';
 import {rayBox} from '../port-mechanisms/FireControl.js';
 import {LEARNING_TUNING} from './FullPortLearning.js';
+import WestLiftShaftGuard from './WestLiftShaftGuard.js';
 
 const overlap=(a,b)=>intersects({x:a.x,y:a.y,width:a.width??a.w,height:a.height??a.h},b);
 export default class FullPortFacilities {
  constructor(s){
   this.s=s;this.e=s.encounter;this.d=s.layout;this.renderer=s.art.parts;this.heat=new EngineHeatStudy();this.units=new Set();this.exposure=new Map();this.shots=[];this.beams=[];this.turrets=[];this.interactables=[];this.nextHijack=5000;this.defenseRegion=[22016,2400,7360,3872];this.gDone=false;this.nextPaint=0;
   this.fx=s.add.graphics().setDepth(55);this.cables=s.add.graphics().setDepth(-5);this.progress=s.add.graphics().setDepth(80);
-  this.createControls();this.createLifts();this.createCranes();this.createEngine();this.createTurrets();this.createShuttle();
+  this.createControls();this.createLifts();s.westLiftShaftGuard=new WestLiftShaftGuard(s,this.lifts);this.createCranes();this.createEngine();this.createTurrets();this.createShuttle();
   this.returnUnlocked=false;this.playerTurret=new FullPortPlayerTurret(this);
   this.registerUnit({actor:s.player,character:true});
   this.registerUnit({actor:s.boss,character:true});
@@ -171,6 +172,7 @@ export default class FullPortFacilities {
    if(l.floor){this.moveBody(l.floor,l.x,l.y,l.w,22);l.floorValues[1]=l.y;}
    l.view.update();
   }
+  this.s.westLiftShaftGuard?.update();
  }
  standingOnCrane(c){if(c.motion)return c.motion.standing();const p=this.s.player.body;return p.center.x>=c.x-10&&p.center.x<=c.x+c.loadW+10&&Math.abs(p.bottom-(c.cy+20))<25&&p.velocity.y>=-20;}
  updateCranes(){

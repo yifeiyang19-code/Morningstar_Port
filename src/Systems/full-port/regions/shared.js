@@ -1,5 +1,6 @@
 // 只读，修改须用户确认；由 map-art 统一维护。
-export const FLOORS={T:128,'5F':2560,'4F':3328,'3F':4096,'2F':4864,'1F':5568,G:6272,B1:7040,B2:7808};
+// 2026-10-02 用户确认：左塔六层均为1024，Cargo/其他区域固定接口不随层线移动。
+export const FLOORS={T:128,'5F':1152,'4F':2176,'3F':3200,'2F':4224,'1F':5248,G:6272,B1:7040,B2:7808};
 export const WORLD={width:32768,height:8192};
 export const REGIONS=[
  {id:'west',name:'左塔',bounds:[160,224,3072,6048],entry:[2210,6272]},

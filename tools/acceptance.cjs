@@ -69,7 +69,7 @@ window.__acceptance = {
  scene: () => acceptanceGame.scene.getScene('FullPortScene'),
  read() {
   const s=this.scene(), b=s?.player?.body, f=s?.facilities, e=s?.encounter;
-  return {ready:!!s?.ready,frame:acceptanceGame.loop.frame,clock:e?.clock,physicsStep:this.physicsStep||0,x:b?.center.x,left:b?.left,right:b?.right,vx:b?.velocity.x,statuses:{burns:e?.statuses?.burns?.size||0,slows:e?.statuses?.slows?.size||0,movementMultiplier:e?.statuses?.movementMultiplier??1},y:b?.bottom,grounded:!!(b?.blocked.down||b?.touching.down),vy:b?.velocity.y,jumps:s?.jumpCount,routeMinY:this.routeProbe?.minY,overview:s?.overviewOpen,paused:s?.physics?.world?.isPaused,inspection:s?.inspection,hp:e?.hp,parryStart:e?.parryStart,g:f?.gDone,gRemaining:f?.gRemaining,valves:s?.westValves?.snapshot(),controlsLocked:s?.controlsLocked,dashing:s?.playerController?.directionalDash?.isDashing,dashAt:s?.playerController?.directionalDash?.lastDash?.horizontal,zoom:s?.cameras?.main?.zoom,canvas:[acceptanceGame.canvas.width,acceptanceGame.canvas.height],logs:e?.audit?.slice(-30)};
+  return {ready:!!s?.ready,frame:acceptanceGame.loop.frame,clock:e?.clock,physicsStep:this.physicsStep||0,x:b?.center.x,left:b?.left,right:b?.right,vx:b?.velocity.x,statuses:{burns:e?.statuses?.burns?.size||0,slows:e?.statuses?.slows?.size||0,movementMultiplier:e?.statuses?.movementMultiplier??1},y:b?.bottom,grounded:!!(b?.blocked.down||b?.touching.down),vy:b?.velocity.y,jumps:s?.jumpCount,westGreybox:!!s?.layout?.westGreybox,routeMinY:this.routeProbe?.minY,overview:s?.overviewOpen,paused:s?.physics?.world?.isPaused,inspection:s?.inspection,hp:e?.hp,parryStart:e?.parryStart,g:f?.gDone,gRemaining:f?.gRemaining,valves:s?.westValves?.snapshot(),controlsLocked:s?.controlsLocked,dashing:s?.playerController?.directionalDash?.isDashing,dashAt:s?.playerController?.directionalDash?.lastDash?.horizontal,zoom:s?.cameras?.main?.zoom,canvas:[acceptanceGame.canvas.width,acceptanceGame.canvas.height],logs:e?.audit?.slice(-30)};
  },
  recordRoute(name) {
   this.routeProbe={name,samples:[],minY:this.scene().player.body.bottom};
@@ -78,7 +78,7 @@ window.__acceptance = {
    this.physicsStep=(this.physicsStep||0)+1;
    if(!this.routeProbe)return;const b=s.player.body,m=s.playerController.movement,r=s.ramps;
    this.routeProbe.minY=Math.min(this.routeProbe.minY,b.bottom);
-   this.routeProbe.samples.push({clock:s.encounter.clock,physicsStep:this.physicsStep,vx:b.velocity.x,left:b.left,right:b.right,x:b.center.x,y:b.bottom,vy:b.velocity.y,gravity:b.gravity.y,blocked:{...b.blocked},touching:{...b.touching},ramp:r.contact,previous:r.previous?{...r.previous}:null,excluded:[...r.excluded],jumpBurst:m.jumpBurst?{...m.jumpBurst}:null,dash:s.playerController.directionalDash.isDashing,keys:{A:s.keyA.isDown,D:s.keyD.isDown,S:s.keyS.isDown,Space:s.cursors.space.isDown}});
+   this.routeProbe.samples.push({clock:s.encounter.clock,physicsStep:this.physicsStep,vx:b.velocity.x,left:b.left,right:b.right,x:b.center.x,y:b.bottom,vy:b.velocity.y,gravity:b.gravity.y,blocked:{...b.blocked},touching:{...b.touching},ramp:r.contact,previous:r.previous?{...r.previous}:null,excluded:[...r.excluded],jumpBurst:m.jumpBurst?{...m.jumpBurst}:null,dash:s.playerController.directionalDash.isDashing,blink:s.playerController.blinkAbility.isBlinking,jumps:s.jumpCount,keys:{A:s.keyA.isDown,D:s.keyD.isDown,S:s.keyS.isDown,Space:s.cursors.space.isDown}});
    if(this.routeProbe.samples.length>1800)this.routeProbe.samples.shift();
   });
  }
@@ -89,9 +89,18 @@ window.__acceptance = {
   await step('boot',async()=>{await frames(5);const s=await read();assert.deepEqual(s.canvas,[1920,1080]);assert.equal(s.zoom,.48);assert.equal(s.g,false);assert(Math.abs(s.x-2210)<5);});
   if(process.argv.includes('--verify-failure'))await step('intentional-failure',async()=>assert.fail('Failure artifact self-check'));
   await step('map-pause-resume',async()=>{await tap('m');let s=await read();assert(s.overview&&s.paused);await frames(8);assert.equal((await read()).clock,s.clock);await tap('m');assert.equal((await read()).overview,false);});
+  const greyboxMode=(await read()).westGreybox;
+  if(greyboxMode)report.scope='Input-only whole west atrium / roof round trip; isolated dial and crane fixtures explicitly labelled.';
   // Fixed checkpoints are assertions, never assigned actor positions.
   const route=await page.evaluate(async()=>{
-   const west=(await import('/src/Systems/full-port/CargoWestSlice.js')).CARGO_WEST_ROUTE;
+   if(window.__acceptance.scene().layout.westGreybox){
+    const route=(await import('/src/Systems/full-port/WestTowerRoute.js')).westTowerRoute().map(p=>({...p}));
+    if(!route.length)throw new Error('West greybox has no input-only traversal route');
+    const last=route.at(-1);
+    if(last.x!==2210||last.y!==6272)route.push({name:'从中庭底部走回正常出生点',x:2210,y:6272});
+    return route;
+   }
+   const west=(await import('/src/Systems/full-port/CargoWestSlice.js')).CARGO_WEST_ROUTE.map(p=>({...p,inPlace:p.jump==='single'&&!!p.minRise}));
    if(!window.__acceptance.scene().layout.cargoMass)return west;
    const mass=(await import('/src/Systems/full-port/CargoMassBlockout.js')).CARGO_MASS_ROUTE;
    // The old two-box bay was replaced by solid racks. Keep the same input coverage
@@ -154,7 +163,7 @@ window.__acceptance = {
     await wait(()=>window.__acceptance.read().vy<0,null,remaining());
    };
    if(target.drop)await tap('s');
-   if(target.jump==='single'&&target.minRise){
+   if(target.jump==='single'&&target.inPlace){
     // This checkpoint is an in-place jump. Airborne A/D correction would
     // double-tap Dash and cease to test the single jump it claims to measure.
     await page.keyboard.up('a');await page.keyboard.up('d');await frames(2);
@@ -195,18 +204,30 @@ window.__acceptance = {
      if(target.jump==='around'&&jumped!==null&&s.y<=target.y-4)clearedEdge=true;
      const verticalOutsideRack=target.jump==='around'&&jumped!==null&&!clearedEdge;
      const longLipApproach=target.secondFallSpeed!=null&&jumped===null;
-     const aim=longLipApproach?target.takeoff:target.jump==='around'&&!clearedEdge?target.edge:target.x;
-     const keepDirectionAtLip=longLipApproach&&Math.abs(aim-s.x)<8;
-     const key=keepDirectionAtLip?(target.x>s.x?'d':'a'):!verticalOutsideRack&&Math.abs(aim-s.x)>8?(aim>s.x?'d':'a'):'';
-     if(key!==held){if(held)await page.keyboard.up(held);if(key)await page.keyboard.down(key);held=key;}
+     const stagedTakeoff=greyboxMode&&target.jump&&target.takeoff!=null&&jumped===null;
+     const aim=longLipApproach||stagedTakeoff?target.takeoff:target.jump==='around'&&!clearedEdge?target.edge:target.x;
+     const keepDirectionAtLip=(longLipApproach||stagedTakeoff)&&Math.abs(aim-s.x)<(stagedTakeoff?18:8);
+     const key=keepDirectionAtLip?(target.x>s.x?'d':'a'):!verticalOutsideRack&&Math.abs(aim-s.x)>(greyboxMode?18:8)?(aim>s.x?'d':'a'):'';
+     if(key!==held){if(held)await page.keyboard.up(held);if(key){if(greyboxMode)await wait(key=>{const s=window.__acceptance.scene(),d=s.playerController.directionalDash;return !d.isDashing&&s.time.now-d.lastTap[key.toUpperCase()]>d.config.dashDoubleTapWindow+25;},key);await page.keyboard.down(key);}held=key;}
      const takeoff=target.jump==='around'?Math.abs(s.x-target.edge)<8:s.grounded&&(target.takeoff==null||Math.abs(s.x-target.takeoff)<(longLipApproach?8:18));
      if(target.jump&&jumped===null&&takeoff){if(target.jump==='around'&&held){await page.keyboard.up(held);held='';await frames(2);}jumped=(await read()).clock;await tap('Space');}
      // Trigger near the real first apex. Fixed 500–800ms waits belong to the
      // old slower launch and can head-butt a rack or miss the second jump.
-     if(target.jump!=='single'&&jumped!==null&&!second&&s.jumps===1&&s.vy>=(target.secondFallSpeed??-120)&&!s.grounded){second=true;await tap('Space');}
+     const secondDue=greyboxMode&&target.doubleAfter!=null?s.clock-jumped>=target.doubleAfter:s.vy>=(target.secondFallSpeed??-120);
+     if(target.jump!=='single'&&jumped!==null&&!second&&s.jumps===1&&secondDue&&!s.grounded){second=true;await tap('Space');}
      await frames(1);
     }
    }finally{if(held)await page.keyboard.up(held);}
+   if(greyboxMode){
+    const probe=await page.evaluate(()=>window.__acceptance.routeProbe);
+    assert(probe.samples.length>1,'The route retains actual physics-step evidence');
+    assert(probe.samples.every(p=>!p.dash&&!p.blink),'Ordinary tower traversal never uses Dash or Blink');
+    if(target.jump==='single'){
+     assert(probe.samples.some(p=>p.jumps===1&&p.vy<0),'A single-jump platform climb launches a real first jump');
+     assert(probe.samples.every(p=>p.jumps<=1),'Single-jump stages do not silently use a second jump');
+     assert(startY-target.y>=-9&&startY-minY>=Math.max(0,startY-target.y-9),'The single jump clears the declared platform elevation, including the same-height roof gap');
+    }
+   }
   });
   await step('g-power-keyboard',async()=>{await tap('e');await wait(()=>window.__acceptance.read().g);assert((await read()).gRemaining>80);});
   await step('parry-input',async()=>{const before=(await read()).parryStart;await tap('f');assert((await read()).parryStart>before);});
