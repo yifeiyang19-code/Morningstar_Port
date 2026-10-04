@@ -1,6 +1,7 @@
 import { segmentRectFraction } from './FullPortArsenal.js';
 import { WORLD } from './regions/shared.js';
 import { repairBoxSweep, notifyBossAttack } from './RepairAttackGeometry.js';
+import {perceivedBossBody} from './FullPortConsoleDecoy.js';
 
 // User-recommended v2 values, 2026-10-03. Prediction uses only observed velocity.
 export const RUSH_TUNING = Object.freeze({
@@ -50,7 +51,7 @@ export default class FullPortRush {
  }
  warning(a){
   a.segment++;a.stage='warning';a.warningAt=this.e.clock;a.warningMs=a.segment===1?RUSH_TUNING.firstWarning:RUSH_TUNING.nextWarning;
-  Object.assign(a,rushPrediction(this.s.boss.body,this.s.player.body,a.warningMs,RUSH_TUNING,a.segment===1?a.firstTarget:undefined));
+  Object.assign(a,rushPrediction(this.s.boss.body,perceivedBossBody(this.s),a.warningMs,RUSH_TUNING,a.segment===1?a.firstTarget:undefined));
   a.dir=a.dx>=0?1:-1;a.hit=false;a.travel=0;a.grounded=this.s.bossTraversal.hasGroundSupport();
   this.s.boss.setVelocity(0,0).setFlipX(a.dir<0).play('boss_walk_attack_anim',true);
   this.s.bossTraversal.fx.clear();this.owner.label.setVisible(false);

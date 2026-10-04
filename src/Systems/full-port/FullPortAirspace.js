@@ -79,7 +79,7 @@ export default class FullPortAirspace {
    this.fx.lineStyle(triggered?5:3,color,.85).strokeCircle(m.x,m.y,r);m.label.setText(triggered?`${Math.max(0,(m.explodeAt-this.e.clock)/1000).toFixed(1)} 秒`:m.stage==='armed'?'警戒圈':'显形 · 未武装');
   }}
  cancel(reason='interrupted'){this.action=null;const clear=['shutdown','inactive','inspection','result','restart','encounter ended','escape-changed'].includes(reason);
-  for(const m of [...this.mines])if(clear||m.stage==='revealed')this.remove(m,reason);
+  for(const m of [...this.mines])if(clear||(m.stage==='revealed'&&reason!=='console-emp'))this.remove(m,reason);
   if(clear){for(const f of this.effects)f.sprite.destroy();this.effects=[];}this.cleanupCast();this.draw();
  }
 }

@@ -12,6 +12,7 @@ import FullPortFracture from './FullPortFracture.js';
 import FullPortOverpressure from './FullPortOverpressure.js';
 import FullPortRush from './FullPortRush.js';
 import {LEARNING_TUNING} from './FullPortLearning.js';
+import {perceivedBossBody} from './FullPortConsoleDecoy.js';
 
 export default class FullPortPressure extends ReworkBossPressure {
  constructor(e){
@@ -54,15 +55,16 @@ export default class FullPortPressure extends ReworkBossPressure {
  attackCandidates(delta){
   const e=this.e,b=this.scene.boss.body,p=this.scene.player.body,distance=Math.hypot(p.center.x-b.center.x,p.center.y-b.center.y);
   const clear=()=>this.clearLine(b.center,p.center),melee=()=>e.clock>=(this.meleeSafeUntil||0);
+  const aim=perceivedBossBody(this.scene),aimDistance=Math.hypot(aim.center.x-b.center.x,aim.center.y-b.center.y),aimClear=()=>this.clearLine(b.center,aim.center);
   const modules=['magnetic','shaftJet','anchorSweep','airspace','fracture','overpressure','prediction'];
   return [
-   ['scare',()=>melee()&&e.clock>=this.nextScare&&distance>270&&distance<850&&Math.abs(p.bottom-b.bottom)<140&&clear(),()=>this.start('scare'),()=>this.rush.update(delta)],
+   ['scare',()=>melee()&&e.clock>=this.nextScare&&aimDistance>270&&aimDistance<850&&Math.abs(aim.bottom-b.bottom)<140&&aimClear(),()=>this.start('scare'),()=>this.rush.update(delta)],
    ['slaughter',()=>melee()&&e.clock>=this.arsenal.ready.slaughter&&distance<800&&clear(),()=>this.arsenal.start('slaughter'),()=>this.arsenal.update(delta)],
    ...modules.map(name=>[name,()=>this[name].choose(),()=>this[name].start(),()=>this[name].update(delta)]),
    ['barrier',()=>!this.skills.fields.length&&!this.airspace.occupied()&&!this.overpressure.occupied()&&this.barrier.choose(),()=>this.barrier.start(),()=>this.barrier.update(delta)],
    ['skills',()=>this.skills.choose(),kind=>!(kind==='scavenger'&&(this.barrier.barrier||this.airspace.occupied()||this.overpressure.occupied()))&&this.skills.start(kind),()=>this.skills.update(delta)],
    ['support',()=>this.support.choose(),kind=>this.support.start(kind),()=>this.support.update(delta)],
-   ['missiles',()=>e.clock>=this.arsenal.ready.missiles&&distance<1250&&clear(),()=>this.arsenal.start('missiles'),()=>this.arsenal.update(delta)],
+   ['missiles',()=>e.clock>=this.arsenal.ready.missiles&&aimDistance<1250&&aimClear(),()=>this.arsenal.start('missiles'),()=>this.arsenal.update(delta)],
    ['gravity',()=>!this.skills.fields.length&&!this.barrier.barrier&&!this.airspace.occupied()&&!this.overpressure.occupied()&&e.clock>=this.nextGravity&&distance<700&&clear(),()=>this.start('gravity'),()=>super.update(delta)]
   ];
  }

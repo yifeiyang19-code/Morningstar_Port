@@ -29,8 +29,10 @@ import AnchorWarningPresentation from '../Systems/vfx/AnchorWarningPresentation.
 import ScavengerPresentation from '../Systems/vfx/ScavengerPresentation.js';
 import FullPortTime from '../Systems/full-port/FullPortTime.js';
 import FullPortConsoleRules from '../Systems/full-port/FullPortConsoleRules.js';
+import FullPortConsoleEffects from '../Systems/full-port/FullPortConsoleEffects.js';
 import FullPortRepairSquad from '../Systems/full-port/FullPortRepairSquad.js';
 import FullPortBridgeRepair from '../Systems/full-port/FullPortBridgeRepair.js';
+import FullPortDockRepair from '../Systems/full-port/FullPortDockRepair.js';
 import FullPortWestValves from '../Systems/full-port/FullPortWestValves.js';
 import {westValveData,WestValvePreview} from '../Systems/full-port/WestValveData.js';
 
@@ -54,7 +56,7 @@ export default class FullPortScene extends Phaser.Scene {
  }
  create(){
    this.ready=false;this.gameOver=false;this.controlsLocked=false;this.overviewOpen=false;this.inspection=true;this.facilities=null;this.stableMovementBody=true;this.playerLiftInvulnerable=false;this.tweens.resumeAll();this.physics.world.gravity.y=900;
-   this.terrainRevision=0;this.repairSquad=null;this.bridgeRepair=null;this.clocks=new FullPortTime(this);
+   this.terrainRevision=0;this.repairSquad=null;this.bridgeRepair=null;this.dockRepair=null;this.clocks=new FullPortTime(this);
    this.audioCues=new AudioCueManager(this).start();this.sfx=this.audioCues;this.skillAudio=new SkillAudioAdapter(this).start();this.audioDirector=new PortAudioDirector(this);
    this.arena=new FullPortArena(this).build();this.layout=this.arena.data;
    this.playerController=new PlayerController(this);this.player=this.playerController.create();this.playerController.blessingTreeAbility.destroy();this.playerController.blessingTreeAbility=null;
@@ -70,7 +72,8 @@ export default class FullPortScene extends Phaser.Scene {
    this.ramps=new RampTraversal(this);
    this.towerCharge=new FullPortTowerCharge(this);
    this.consoleRules=new FullPortConsoleRules(this);
-   this.repairSquad=new FullPortRepairSquad(this);this.bridgeRepair=new FullPortBridgeRepair(this);
+   this.consoleEffects=new FullPortConsoleEffects(this,this.consoleRules);
+   this.repairSquad=new FullPortRepairSquad(this);this.bridgeRepair=new FullPortBridgeRepair(this);this.dockRepair=new FullPortDockRepair(this);
    const valveData=westValveData(this.layout);this.westValves=new FullPortWestValves(this,valveData);this.westValvePreview=new WestValvePreview(this,valveData);
    if(this.art.reviewGrey)for(const o of this.children.list)if(o.type==='Text'||o.texture?.key?.startsWith('port-part-')||o.texture?.key?.startsWith('lift-'))o.setVisible(false);
    this.hud=this.add.text(18,18,'',{fontFamily:'Microsoft YaHei,sans-serif',fontSize:'17px',color:'#d6e7ec',backgroundColor:'#0b2230e8',padding:{x:12,y:10}}).setScrollFactor(0).setDepth(8000);
@@ -80,7 +83,7 @@ export default class FullPortScene extends Phaser.Scene {
    this.scavengerPresentation=new ScavengerPresentation(this);
    this.input.keyboard.on('keydown-M',()=>this.toggleOverview());this.input.keyboard.on('keydown-R',()=>{if(!this.exporting)this.scene.restart();});
    this.input.keyboard.on('keydown-ESC',()=>{if(this.consoleRules?.isOpen){this.consoleRules.close('manual');return;}if(!this.exporting)this.overviewOpen?this.toggleOverview():this.scene.start('MenuScene');});
-   const uiRoots=[this.hud,this.overview,this.miniMap,this.miniMarker,this.encounter.banner,this.encounter.energyView.root];this.uiCamera=this.cameras.add(0,0,this.scale.width,this.scale.height);this.cameras.main.ignore(uiRoots);const seen=new WeakSet();
+   const uiRoots=this.uiRoots=[this.hud,this.overview,this.miniMap,this.miniMarker,this.encounter.banner,this.encounter.energyView.root];this.uiCamera=this.cameras.add(0,0,this.scale.width,this.scale.height);this.cameras.main.ignore(uiRoots);const seen=new WeakSet();
    this.routeCameras=()=>{for(const o of this.children.list){if(seen.has(o))continue;seen.add(o);if(!uiRoots.includes(o))this.uiCamera.ignore(o);}};this.routeCameras();this.events.on('postupdate',this.routeCameras);
    this.events.once('shutdown',()=>{this.skillAudio?.destroy();this.audioCues?.stop();this.panel?.remove();this.events.off('postupdate',this.routeCameras);});
    this.ready=true;this.art.update(0);this.gotoRegion(new URLSearchParams(location.search).get('area')||'west');
@@ -153,6 +156,7 @@ export default class FullPortScene extends Phaser.Scene {
    this.consoleRules?.update();
    if(!this.ready||this.overviewOpen||this.exporting||this.clocks.worldPaused)return;this.walkReview?.update();
    const worldDelta=this.clocks.worldDelta;
+   this.consoleEffects?.update();
    this.playerController.update(this.clocks.worldNow,worldDelta);this.encounter.update(worldDelta);this.updateZoomPunch();this.westValves.update();this.westValvePreview.update();this.facilities?.update(worldDelta);this.towerCharge.update();this.art.update(this.clocks.worldNow);this.repairSquad.update();
    const p=this.player.body,region=REGIONS.find(r=>p.center.x>=r.bounds[0]&&p.center.x<=r.bounds[0]+r.bounds[2]&&p.center.y>=r.bounds[1]&&p.center.y<=r.bounds[1]+r.bounds[3]);
    const tower=this.towerCharge.snapshot();

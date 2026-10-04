@@ -1,6 +1,6 @@
 # FullPort 双时钟接口
 
-2026-10-04 接口定稿：boss-core负责时钟与规则，console-ui接手总控台面板界面、第二镜头和输入，map-east负责房间与设备几何。双时钟与阶段A电池/功能协议已实现；阶段B–D效果仍留空。沿用已批准的[实施方案](Right-tower-console-clock-plan.md)，本文件与[控制台接口](FullPort-console-interface.md)给出当前代码的正式调用和字段，不使用旧方案中的待实现事件字段。当前在boss-core验收，合并main须另行确认。
+2026-10-04 接口定稿：boss-core负责时钟与规则，console-ui接手总控台面板界面、第二镜头和输入，map-east负责房间与设备几何。双时钟与电池协议已实现；B–D核心鼠标功能及六键短按已注册，规则与接入边界见[控制台接口](FullPort-console-interface.md)。沿用已批准的[实施方案](Right-tower-console-clock-plan.md)，当前在boss-core验收，合并main须另行确认。
 
 ## 面板调用
 

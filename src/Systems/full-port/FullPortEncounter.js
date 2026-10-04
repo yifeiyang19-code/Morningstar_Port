@@ -52,6 +52,7 @@ export default class FullPortEncounter {
  environmentHit(source,context={}){
    if(this.result||this.scene.inspection||!this.energy.canAttack)return false;
    const accelerated=this.energy.environmentHit();this.hits++;
+   this.scene.consoleDecoy?.playerHit(source,context);
    this.log('environment-energy-hit',{source,accelerated,multiplier:this.energy.drainMultiplier,...context});return true;
  }
  damageBoss(amount,source,context={}){
@@ -62,9 +63,10 @@ export default class FullPortEncounter {
  }
  interruptBoss(source,stunMs=2300,context={}){
    if(this.result||this.scene.inspection||!this.energy.canAttack)return false;
+   const now=this.scene.clocks?.worldNow??this.clock;
    this.scene.bossTraversal.cancelApproach('environment hit');
-   this.learning.recordWeaponHit(source,context);this.scene.facilities?.cancelLink('environment hit');this.pressure.cancel('environment hit');
-   this.action=null;this.demolition=null;this.stunUntil=this.clock+stunMs;this.nextAttack=this.stunUntil+400;
+   this.learning.recordWeaponHit(source,context);this.scene.facilities?.cancelLink('environment hit');this.pressure.cancel(source==='console-emp'?'console-emp':'environment hit');
+   this.action=null;this.demolition=null;this.stunUntil=now+stunMs;this.nextAttack=this.stunUntil+400;
    this.scene.boss.setVelocity(0,0).play('boss_hurt_anim',false);this.sound('boss_landing_impact_clean');
    this.log('boss-interrupted',{source,stunMs,...context});return true;
  }
@@ -72,6 +74,7 @@ export default class FullPortEncounter {
    if(this.result||this.scene.inspection)return 0;
    const multiplier=(context.firepower??1)*(this.scene.westValves?.turretMultiplier()??1);
    const removed=this.energy.turretHit(multiplier);this.log('turret-energy-hit',{removed,multiplier,remaining:this.energy.remaining,...context});
+   if(removed>0||this.energy.phase==='berserk')this.scene.consoleDecoy?.playerHit('turret-hit',context);
    this.handleEnergyEvents(this.energy.drainEvents());return removed;
  }
  handleEnergyEvents(events){
