@@ -102,3 +102,9 @@ RegionAmbience默认雨远近独立loop，海浪按实际缓存解码时长双�
 本轮18源测量/试听通过；新的自然输入next2-1004录音与运行时检查已PASS：真实双D/Space/Q/F/M/R、自然预警−6dB、重开旧voice归零，6.36秒1920×1080双声道完整解码sample peak−10.41dBFS、RMS−30.28dBFS。原next-1004输入FAIL保留，当前原acceptance待窗口，不把第一批2e94的38步骤/29路线转授。控制台/新三技能/真实字幕的自然联合实机等待正式core/AI组合来源，未冒充已经播放。阶段转换另准备新实机短片，若用已有debugEnergySeconds=60入口，将明确标能源速度fixture，不能替12分钟正常战斗、路线/平衡或控制台证明。
 
 阶段新首轮phase-fixture-1004是既有debugEnergySeconds=60能源速度fixture，整体FAIL：两个实际阶段转换已记录误差12.063/9.563ms，随后HP0/defeat，第三底噪淡入与末尾存活未验完。录像/JSON保留FAIL，不删除或冒充自然12分钟平衡。第二轮仅真实A/D/Space移动防御、F/M输入，全部存活/小节/世界声层断言保留，换prefix不覆盖首轮。
+
+## 第二批最终客观证据（2026-10-04）
+
+冻结484dd9的第二次phase-fixture2-1004检查PASS：已有debugEnergySeconds=60，真实A/D/Space/F/M，HP944.13且未结束；配置120BPM/4/4的小节格2秒，实际两转换误差12.583/10.193ms，观察最大有效音乐步16.760ms（门禁该步＋1ms）。原纯检查16.894ms断言保持，不证明未知节拍原MP3的真实强拍对齐。三阶段机械床、远近雨及海浪世界域输出，音乐/过场UI域、warning压低−6dB、M运输/能源/声音暂停恢复、完整片fallback=false。46.14秒1920×1080双声道完整解码sample peak−6.559819dBFS，RMS−25.638189dBFS；录音抽样peak−8.798604仅诊断估计，整轨以完整解码值为准。新文件在artifacts/audio/phase-fixture2-1004-*；首轮HP0的FAIL全部保留。
+
+随后同一自有窗口串行原tools/acceptance.cjs，实际38步骤/29路线PASS、errors=[]、exit0，证据artifacts/acceptance/2026-10-04T11-30-42-393Z/result.json。该结果只属于本audio分支484dd9；dial A/B及crane release仍为明示夹具，不代表全图八设施状态、连续吊箱站稳、正式core/AI/Console组合或听感已过。trace.zip 329366570字节（约314MiB）本地验收取证，媒体/追踪保持本地。独立两文件源码数据见artifacts/audio/fixed-handoff-484dd9，后续组合须保留原core双时钟语义与默认false fallback。main516未合未推，合并决定继续USER信箱。

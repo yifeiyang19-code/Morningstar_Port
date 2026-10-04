@@ -136,3 +136,14 @@ BPM 候选来自 10ms RMS 正向起音的自相关，相关系数较弱，含半
 ac4782f窗口next2-1004实际通过，完整新录音6.36秒、1920×1080、双声道；整轨解码sample peak−10.4119678dBFS，RMS−30.2754578dBFS。真实双D/Space/Q/F/M/R及自然预警约−6dB，M运输与声音冻结/恢复、R旧系统销毁且旧voice0，浏览器错误0。记录在artifacts/audio/next2-1004-runtime-check.json和next2-1004-audio-core-live-check.json，原next-1004输入FAIL继续保留。只证明这一实际片段输出未满幅，不推断全长海浪、所有技能/Console/字幕组合或主观无点击。
 
 阶段首轮phase-fixture-1004保留为FAIL，虽然实际记录phase1→2/phase2→3及预警压低，末尾HP0、第三底噪淡入和存活检查未完成。它是明确能源速度fixture，不替代正常12分钟战斗和正式控制台。
+
+## 第二批阶段录像完整整轨测量
+
+| 新实机文件 | 秒数 | 完整解码sample peak dBFS | RMS dBFS | 实际范围 |
+|---|---:|---:|---:|---|
+| next2-1004-audio-core-live.webm | 6.36 | −10.411968 | −30.275458 | 自然warning、真实双D/Space/Q/F/M/R |
+| phase-fixture2-1004-audio-core-live.webm | 46.14 | −6.559819 | −25.638189 | 能源速度fixture、两阶段转换/过场/三机体床/三环境层、真实A/D/Space/F/M、存活 |
+
+两片均完整解码stereo、1920×1080、实际sample peak低于满幅；第二片状态PASS且无浏览器错误。phase2/3实际配置小节误差12.583333/10.193333ms，不等于原MP3未知节拍已匹配；fallback全程false。后者录音中的抽样peak−8.798604dBFS与编码后完整解码−6.559819不同，不能互换口径，以整轨测量填写最终值。原首轮phase-fixture-1004的HP0/defeat FAIL保持，不覆盖、不改变为PASS。
+
+这些结果不覆盖235秒海浪完整周期、所有技能/Console/字幕/世界减速联合输入；源材料79满幅/2超满幅的限制和原40许可未知均保留。没有未经用户确认的绝对LUFS区间，不把RMS当LUFS，也不把采样峰值检查当主观无爆音/无点击通过。
