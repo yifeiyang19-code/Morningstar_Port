@@ -1,9 +1,12 @@
 import { COMBAT_ZOOM } from '../CombatView.js';
+import { LICENSED_AUDIO, resolveLicensedAudioKey } from './LicensedAudioCatalog.js';
 
 export const AUDIO_BUSES = Object.freeze(['music', 'sfx', 'ambience', 'ui', 'warning']);
 export const DUCK_GAIN = Math.pow(10, -6 / 20);
 const clamp = (n, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, Number(n) || 0));
 export function classifyAudio(key) {
+  const licensed = LICENSED_AUDIO.find(item => item.key === key);
+  if (licensed) return licensed.bus;
   if (/bgm|music/.test(key)) return 'music';
   if (/warning|charge|locking|lock-beep/.test(key)) return 'warning';
   if (/bed|rain|wave|ambient|ambience/.test(key)) return 'ambience';
@@ -31,11 +34,11 @@ export default class UnifiedAudioSystem {
     this.busVolumes = { music: 0.8, sfx: 1, ambience: 0.65, ui: 0.7, warning: 1, ...(config.busVolumes || {}) };
     for (const bus of AUDIO_BUSES) this.busVolumes[bus] = clamp(this.busVolumes[bus]);
     this.tracks = new Map(); this.cooldowns = new Map(); this.elapsedMs = 0; this.worldElapsedMs = 0;
-    this.paused = false; this.destroyed = false; this.duckGain = 1; this.duckUntil = -Infinity;
+    this.paused = false; this.manualPaused = false; this.autoPaused = false; this.destroyed = false; this.duckGain = 1; this.duckUntil = -Infinity;
     this.duckReleaseUntil = { ui: -Infinity, world: -Infinity }; this.duckRecoveryDomain = 'world';
     this.maxVoices = config.maxVoices ?? 32; this.defaultMaxConcurrent = config.maxConcurrent ?? 3;
     this.headroom = clamp(config.headroom ?? 0.8); this.serial = 0;
-    this.updateListener = (_time, delta) => { if (this.autoPaused && !scene.overviewOpen && !scene.exporting) { this.autoPaused = false; this.setPaused(false); } this.update(delta); };
+    this.updateListener = (_time, delta) => this.update(delta);
     this.shutdownListener = () => this.destroy();
     scene.events?.on?.('update', this.updateListener);
     scene.events?.once?.('shutdown', this.shutdownListener);
@@ -50,10 +53,20 @@ export default class UnifiedAudioSystem {
     const scale = this.scene.clocks?.worldScale;
     return Number.isFinite(scale) ? Math.max(0, scale) : 1;
   }
-  get worldPaused() { return !!this.scene.clocks?.worldPaused || this.worldScale === 0; }
+  get worldRateScale() {
+    const clocks = this.scene.clocks;
+    if (clocks?.worldPaused || this.worldScale === 0) return 0;
+    // The central simulation caps long frames. Follow its actual progress,
+    // also respecting a scale lowered immediately between frame updates.
+    if (Number.isFinite(clocks?.uiDelta) && clocks.uiDelta > 0 && Number.isFinite(clocks?.worldDelta)) {
+      return Math.min(this.worldScale, Math.max(0, clocks.worldDelta / clocks.uiDelta));
+    }
+    return this.worldScale;
+  }
+  get worldPaused() { return this.worldRateScale === 0; }
   syncTrackClock(track) {
     const world = track.clockDomain === 'world';
-    const rate = track.baseRate * (world ? this.worldScale : 1);
+    const rate = track.baseRate * (world ? this.worldRateScale : 1);
     track.effectiveRate = rate;
     // Phaser cannot play at rate 0; a stopped world holds the voice instead.
     if (rate > 0 && rate !== track.appliedRate) {
@@ -68,7 +81,10 @@ export default class UnifiedAudioSystem {
   playKey(key, options = {}) {
     if (!this.enabled || this.destroyed || this.paused || !key) return null;
     const cache = this.scene.cache?.audio;
-    if (!(cache?.exists?.(key) || cache?.has?.(key))) return null;
+    // Keep logical identity for de-duplication, buses and limits; only select
+    // the decoded source here, after the shared skill gate has run.
+    const assetKey = resolveLicensedAudioKey(key, options.cueContext, options);
+    if (!(cache?.exists?.(assetKey) || cache?.has?.(assetKey))) return null;
     const bus = AUDIO_BUSES.includes(options.bus) ? options.bus : classifyAudio(key);
     // Music and interface feedback never inherit the world's rate or pitch.
     const clockDomain = bus === 'music' || bus === 'ui' ? 'ui' :
@@ -87,9 +103,10 @@ export default class UnifiedAudioSystem {
     if (now - (this.cooldowns.get(name) ?? -Infinity) < cooldown) return null;
     const baseRate = Number.isFinite(options.rate) && options.rate > 0 ? options.rate : 1;
     const baseDetune = Number.isFinite(options.detune) ? options.detune : 0;
-    const rate = baseRate * (clockDomain === 'world' && this.worldScale > 0 ? this.worldScale : 1);
-    const sound = this.scene.sound.add(key, { volume: 0, loop: !!options.loop, rate, detune: baseDetune });
-    const track = { id: ++this.serial, sound, key, bus, category, loop: !!options.loop,
+    const effectiveScale = clockDomain === 'world' ? this.worldRateScale : 1;
+    const rate = baseRate * (effectiveScale > 0 ? effectiveScale : 1);
+    const sound = this.scene.sound.add(assetKey, { volume: 0, loop: !!options.loop, rate, detune: baseDetune });
+    const track = { id: ++this.serial, sound, key, assetKey, bus, category, loop: !!options.loop,
       clockDomain, baseRate, baseDetune, appliedRate: rate, effectiveRate: rate, transportPaused: false,
       baseVolume: clamp(options.volume ?? 1), position: options.position || (Number.isFinite(options.x) ? { x: options.x, y: options.y } : null), gain: 0, pan: 0 };
     this.tracks.set(sound, track);
@@ -122,13 +139,21 @@ export default class UnifiedAudioSystem {
     const track = this.tracks.get(sound); if (track) track.stopAt = this.clockNow(track.clockDomain) + durationMs;
   }
   setPaused(paused) {
-    if (this.destroyed || this.paused === !!paused) return;
-    this.paused = !!paused;
+    if (this.destroyed) return;
+    this.manualPaused = !!paused;
+    this.syncPauseState();
+  }
+  syncPauseState() {
+    this.autoPaused = !!(this.scene.overviewOpen || this.scene.exporting);
+    const paused = this.manualPaused || this.autoPaused;
+    if (this.paused === paused) return;
+    this.paused = paused;
     for (const track of this.tracks.values()) this.syncTrackClock(track);
   }
   update(delta = 0) {
-    if (this.destroyed || this.paused) return;
-    if (this.scene.overviewOpen || this.scene.exporting) { this.autoPaused = true; this.setPaused(true); return; }
+    if (this.destroyed) return;
+    this.syncPauseState();
+    if (this.paused) return;
     const clocks = this.scene.clocks;
     const uiDelta = Math.max(0, Number.isFinite(clocks?.uiDelta) ? clocks.uiDelta : Number(delta) || 0);
     const worldDelta = this.worldPaused ? 0 : Math.max(0,
@@ -170,9 +195,9 @@ export default class UnifiedAudioSystem {
   }
   get state() {
     return { elapsedMs: this.elapsedMs, worldElapsedMs: this.worldElapsedMs,
-      worldScale: this.worldScale, worldPaused: this.worldPaused, paused: this.paused, destroyed: this.destroyed,
+      worldScale: this.worldScale, worldRateScale: this.worldRateScale, worldPaused: this.worldPaused, paused: this.paused, manualPaused: this.manualPaused, autoPaused: this.autoPaused, destroyed: this.destroyed,
       masterVolume: this.masterVolume, busVolumes: { ...this.busVolumes }, duckGain: this.duckGain,
-      voices: [...this.tracks.values()].map(t => ({ key: t.key, bus: t.bus, category: t.category,
+      voices: [...this.tracks.values()].map(t => ({ key: t.key, assetKey: t.assetKey, bus: t.bus, category: t.category,
         clockDomain: t.clockDomain, baseRate: t.baseRate, baseDetune: t.baseDetune,
         rate: t.effectiveRate, paused: t.transportPaused,
         baseVolume: t.baseVolume, outputVolume: t.outputVolume, pan: t.pan, loop: t.loop })) };

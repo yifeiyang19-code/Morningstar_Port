@@ -4,9 +4,10 @@ const http = require('http');
 const { chromium } = require('playwright');
 const root = path.resolve(__dirname, '..');
 const audioDir = path.join(root, 'assets/audio');
-const files = fs.readdirSync(audioDir).filter(n => /\.(wav|mp3)$/i.test(n)).sort().map(n => 'assets/audio/' + n);
-files.push('assets/vfx/anchor-guard-break/metal-break.wav');
-const types = { '.wav': 'audio/wav', '.mp3': 'audio/mpeg' };
+const licensedOnly = process.argv.includes('--cc0');
+const files = licensedOnly ? [] : fs.readdirSync(audioDir).filter(n => /\.(wav|mp3)$/i.test(n)).sort().map(n => 'assets/audio/' + n);
+if (!licensedOnly) files.push('assets/vfx/anchor-guard-break/metal-break.wav');
+const types = { '.wav': 'audio/wav', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg' };
 const server = http.createServer((req,res) => {
   if (req.url === '/') { res.setHeader('Content-Type','text/html'); res.end('<!doctype html><title>Audio analysis</title>'); return; }
   const target = path.resolve(root, '.' + decodeURIComponent(req.url));
@@ -14,6 +15,10 @@ const server = http.createServer((req,res) => {
   res.setHeader('Content-Type',types[path.extname(target)] || 'application/octet-stream'); fs.createReadStream(target).pipe(res);
 });
 (async()=>{
+ if (licensedOnly) {
+  const { LICENSED_AUDIO } = await import(require('node:url').pathToFileURL(path.join(root,'src/Systems/audio/LicensedAudioCatalog.js')));
+  files.push(...LICENSED_AUDIO.map(item => item.file));
+ }
  await new Promise(resolve => server.listen(0,'127.0.0.1',resolve));
  const port = server.address().port;
  const browser = await chromium.launch({ channel:'msedge',headless:true });
@@ -22,7 +27,7 @@ const server = http.createServer((req,res) => {
   const page = await browser.newPage(); await page.goto('http://127.0.0.1:' + port + '/');
   for (const file of files) {
    const result = await page.evaluate(async file => {
-    const bytes = await (await fetch('/' + file)).arrayBuffer();
+    const bytes = await (await fetch('/' + file.split('/').map(encodeURIComponent).join('/'))).arrayBuffer();
     const byteLength = bytes.byteLength; const ctx = new AudioContext({sampleRate:48000});
     const buffer = await ctx.decodeAudioData(bytes); const rate = buffer.sampleRate;
     const signals = Array.from({length:buffer.numberOfChannels},(_,c)=>buffer.getChannelData(c));
@@ -64,8 +69,8 @@ const server = http.createServer((req,res) => {
    results.push(result); console.log(file + ' LUFS ' + result.integratedLufs + ' peak ' + result.samplePeakDbfs + ' estimated TP ' + result.estimatedTruePeakDbtp);
   }
  } finally { await browser.close(); await new Promise(resolve=>server.close(resolve)); }
- const analysis={schemaVersion:1,date:'2026-10-01',scope:'Existing audio files; decoded/resampled to 48kHz by Microsoft Edge WebAudio. No media modified.',measurement:{loudness:'BS.1770 K-weight coefficients at 48kHz, 400ms blocks/100ms hop, -70LUFS absolute and -10LU relative gates; files under 400ms zero-pad the energy window.',truePeak:'4x 24-tap Blackman-windowed sinc reconstruction estimate; not a certified meter.',rms:'Unweighted channel-and-time mean square of entire decoded file; silence included.',disclaimer:'Source-file metrics do not prove the combined gameplay output is clipping-free or perceptually approved. The direction draft provides priorities and -6dB ducking but no absolute LUFS bands.'},files:results};
- fs.writeFileSync(path.join(audioDir,'audio-analysis.json'),JSON.stringify(analysis,null,2)+'\n');
+ const analysis={schemaVersion:1,date:licensedOnly?new Date().toISOString().slice(0,10):'2026-10-01',scope:licensedOnly?'Original CC0 source files; decoded/resampled to 48kHz for measurement only. No media modified.':'Existing audio files; decoded/resampled to 48kHz by Microsoft Edge WebAudio. No media modified.',measurement:{loudness:'BS.1770 K-weight coefficients at 48kHz, 400ms blocks/100ms hop, -70LUFS absolute and -10LU relative gates; files under 400ms zero-pad the energy window.',truePeak:'4x 24-tap Blackman-windowed sinc reconstruction estimate; not a certified meter.',rms:'Unweighted channel-and-time mean square of entire decoded file; silence included.',disclaimer:'Source-file metrics do not prove the combined gameplay output is clipping-free or perceptually approved. The direction draft provides priorities and -6dB ducking but no absolute LUFS bands.'},files:results};
+ fs.writeFileSync(path.join(audioDir,licensedOnly?'cc0-analysis.json':'audio-analysis.json'),JSON.stringify(analysis,null,2)+'\n');
  console.log('Analyzed ' + results.length + ' audio files');
 })().catch(e=>{console.error(e);server.close();process.exitCode=1;});
 

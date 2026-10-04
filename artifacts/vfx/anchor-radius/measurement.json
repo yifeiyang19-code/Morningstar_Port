@@ -1,0 +1,2261 @@
+{
+  "sourceCommit": "09f29c8",
+  "chainSourceLength": 288,
+  "chainScale": 4.166666666666667,
+  "chainWorldLength": 1200,
+  "anchorScale": 2.0833333333333335,
+  "anchorEyePivot": [
+    72,
+    72
+  ],
+  "mechPivot": [
+    96,
+    128
+  ],
+  "anchorEyeRadiusMax": 113.97566138824943,
+  "maximumReach": 1313.9659132862741,
+  "minReach": 1312.3575471216436,
+  "continuousAngleConservativeRadius": 1314,
+  "originalPreviewChainWorld": 600,
+  "originalPreviewRecommendedRadius": 714,
+  "unitDiscrepancy": "Approved preview uses 288 canvas pixels = 600 world; current task explicitly asks 288 source pixels *25/6 =1200 world. Measurement follows current task; this doubles the approved preview chain length.",
+  "frames": [
+    {
+      "frame": 0,
+      "angleDegrees": 0,
+      "anchorEyeRadius": 112.5771340508858,
+      "reach": 1312.5066137399504,
+      "farPixelOffset": [
+        54,
+        -2
+      ],
+      "originalPreviewReach": 712.5121831317069
+    },
+    {
+      "frame": 1,
+      "angleDegrees": 5,
+      "anchorEyeRadius": 112.98122385796874,
+      "reach": 1312.9799004546517,
+      "farPixelOffset": [
+        54,
+        5
+      ],
+      "originalPreviewReach": 712.9800053095289
+    },
+    {
+      "frame": 2,
+      "angleDegrees": 10,
+      "anchorEyeRadius": 112.36488800134833,
+      "reach": 1312.3575471216436,
+      "farPixelOffset": [
+        53,
+        10
+      ],
+      "originalPreviewReach": 712.3581260653564
+    },
+    {
+      "frame": 3,
+      "angleDegrees": 15,
+      "anchorEyeRadius": 112.75049273112342,
+      "reach": 1312.7318145108534,
+      "farPixelOffset": [
+        52,
+        15
+      ],
+      "originalPreviewReach": 712.7332917859488
+    },
+    {
+      "frame": 4,
+      "angleDegrees": 20,
+      "anchorEyeRadius": 113.38387353489816,
+      "reach": 1313.3809175917406,
+      "farPixelOffset": [
+        51,
+        19
+      ],
+      "originalPreviewReach": 713.3811524955998
+    },
+    {
+      "frame": 5,
+      "angleDegrees": 25,
+      "anchorEyeRadius": 112.76973835603631,
+      "reach": 1312.7694092311292,
+      "farPixelOffset": [
+        49,
+        23
+      ],
+      "originalPreviewReach": 712.7694352670916
+    },
+    {
+      "frame": 6,
+      "angleDegrees": 30,
+      "anchorEyeRadius": 112.9235852738971,
+      "reach": 1312.9233435355068,
+      "farPixelOffset": [
+        47,
+        27
+      ],
+      "originalPreviewReach": 712.9233626805777
+    },
+    {
+      "frame": 7,
+      "angleDegrees": 35,
+      "anchorEyeRadius": 112.67347735824967,
+      "reach": 1312.6465586431407,
+      "farPixelOffset": [
+        45,
+        30
+      ],
+      "originalPreviewReach": 712.6486863868059
+    },
+    {
+      "frame": 8,
+      "angleDegrees": 40,
+      "anchorEyeRadius": 112.5771340508858,
+      "reach": 1312.5611748839779,
+      "farPixelOffset": [
+        42,
+        34
+      ],
+      "originalPreviewReach": 712.5624354833474
+    },
+    {
+      "frame": 9,
+      "angleDegrees": 45,
+      "anchorEyeRadius": 113.44127825051652,
+      "reach": 1313.4325389482065,
+      "farPixelOffset": [
+        39,
+        38
+      ],
+      "originalPreviewReach": 713.433233729353
+    },
+    {
+      "frame": 10,
+      "angleDegrees": 50,
+      "anchorEyeRadius": 112.5771340508858,
+      "reach": 1312.5611748839779,
+      "farPixelOffset": [
+        34,
+        42
+      ],
+      "originalPreviewReach": 712.5624354833475
+    },
+    {
+      "frame": 11,
+      "angleDegrees": 55,
+      "anchorEyeRadius": 113.34558757279538,
+      "reach": 1313.328938911333,
+      "farPixelOffset": [
+        32,
+        44
+      ],
+      "originalPreviewReach": 713.3302615213341
+    },
+    {
+      "frame": 12,
+      "angleDegrees": 60,
+      "anchorEyeRadius": 112.9235852738971,
+      "reach": 1312.9233435355068,
+      "farPixelOffset": [
+        27,
+        47
+      ],
+      "originalPreviewReach": 712.9233626805778
+    },
+    {
+      "frame": 13,
+      "angleDegrees": 65,
+      "anchorEyeRadius": 113.67060721419784,
+      "reach": 1313.6516304474742,
+      "farPixelOffset": [
+        24,
+        49
+      ],
+      "originalPreviewReach": 713.6531416317565
+    },
+    {
+      "frame": 14,
+      "angleDegrees": 70,
+      "anchorEyeRadius": 113.38387353489816,
+      "reach": 1313.3809175917409,
+      "farPixelOffset": [
+        19,
+        51
+      ],
+      "originalPreviewReach": 713.3811524955998
+    },
+    {
+      "frame": 15,
+      "angleDegrees": 75,
+      "anchorEyeRadius": 112.75049273112342,
+      "reach": 1312.7318145108534,
+      "farPixelOffset": [
+        15,
+        52
+      ],
+      "originalPreviewReach": 712.7332917859488
+    },
+    {
+      "frame": 16,
+      "angleDegrees": 80,
+      "anchorEyeRadius": 112.76973835603631,
+      "reach": 1312.7230165609215,
+      "farPixelOffset": [
+        11,
+        53
+      ],
+      "originalPreviewReach": 712.7267120354385
+    },
+    {
+      "frame": 17,
+      "angleDegrees": 85,
+      "anchorEyeRadius": 113.19231422671771,
+      "reach": 1313.164018988946,
+      "farPixelOffset": [
+        6,
+        54
+      ],
+      "originalPreviewReach": 713.1662641934212
+    },
+    {
+      "frame": 18,
+      "angleDegrees": 90,
+      "anchorEyeRadius": 112.5771340508858,
+      "reach": 1312.5066137399504,
+      "farPixelOffset": [
+        2,
+        54
+      ],
+      "originalPreviewReach": 712.5121831317069
+    },
+    {
+      "frame": 19,
+      "angleDegrees": 95,
+      "anchorEyeRadius": 112.98122385796874,
+      "reach": 1312.9799004546517,
+      "farPixelOffset": [
+        -5,
+        54
+      ],
+      "originalPreviewReach": 712.9800053095289
+    },
+    {
+      "frame": 20,
+      "angleDegrees": 100,
+      "anchorEyeRadius": 112.36488800134833,
+      "reach": 1312.3575471216436,
+      "farPixelOffset": [
+        -10,
+        53
+      ],
+      "originalPreviewReach": 712.3581260653564
+    },
+    {
+      "frame": 21,
+      "angleDegrees": 105,
+      "anchorEyeRadius": 112.75049273112342,
+      "reach": 1312.7318145108534,
+      "farPixelOffset": [
+        -15,
+        52
+      ],
+      "originalPreviewReach": 712.7332917859488
+    },
+    {
+      "frame": 22,
+      "angleDegrees": 110,
+      "anchorEyeRadius": 113.38387353489816,
+      "reach": 1313.3809175917406,
+      "farPixelOffset": [
+        -19,
+        51
+      ],
+      "originalPreviewReach": 713.3811524955998
+    },
+    {
+      "frame": 23,
+      "angleDegrees": 115,
+      "anchorEyeRadius": 112.76973835603631,
+      "reach": 1312.7694092311294,
+      "farPixelOffset": [
+        -23,
+        49
+      ],
+      "originalPreviewReach": 712.7694352670917
+    },
+    {
+      "frame": 24,
+      "angleDegrees": 120,
+      "anchorEyeRadius": 112.9235852738971,
+      "reach": 1312.9233435355068,
+      "farPixelOffset": [
+        -27,
+        47
+      ],
+      "originalPreviewReach": 712.9233626805777
+    },
+    {
+      "frame": 25,
+      "angleDegrees": 125,
+      "anchorEyeRadius": 113.84230076928543,
+      "reach": 1313.8392698667062,
+      "farPixelOffset": [
+        -31,
+        45
+      ],
+      "originalPreviewReach": 713.8395115459512
+    },
+    {
+      "frame": 26,
+      "angleDegrees": 130,
+      "anchorEyeRadius": 113.89947444030538,
+      "reach": 1313.8988754953357,
+      "farPixelOffset": [
+        -35,
+        42
+      ],
+      "originalPreviewReach": 713.8989232747467
+    },
+    {
+      "frame": 27,
+      "angleDegrees": 135,
+      "anchorEyeRadius": 113.44127825051652,
+      "reach": 1313.4325389482065,
+      "farPixelOffset": [
+        -39,
+        38
+      ],
+      "originalPreviewReach": 713.4332337293529
+    },
+    {
+      "frame": 28,
+      "angleDegrees": 140,
+      "anchorEyeRadius": 113.67060721419784,
+      "reach": 1313.64450576532,
+      "farPixelOffset": [
+        -41,
+        36
+      ],
+      "originalPreviewReach": 713.6465842669803
+    },
+    {
+      "frame": 29,
+      "angleDegrees": 145,
+      "anchorEyeRadius": 113.34558757279538,
+      "reach": 1313.328938911333,
+      "farPixelOffset": [
+        -44,
+        32
+      ],
+      "originalPreviewReach": 713.3302615213341
+    },
+    {
+      "frame": 30,
+      "angleDegrees": 150,
+      "anchorEyeRadius": 113.97566138824943,
+      "reach": 1313.965913286274,
+      "farPixelOffset": [
+        -47,
+        28
+      ],
+      "originalPreviewReach": 713.9666913333986
+    },
+    {
+      "frame": 31,
+      "angleDegrees": 155,
+      "anchorEyeRadius": 113.67060721419784,
+      "reach": 1313.6516304474742,
+      "farPixelOffset": [
+        -49,
+        24
+      ],
+      "originalPreviewReach": 713.6531416317566
+    },
+    {
+      "frame": 32,
+      "angleDegrees": 160,
+      "anchorEyeRadius": 113.38387353489816,
+      "reach": 1313.3809175917409,
+      "farPixelOffset": [
+        -51,
+        19
+      ],
+      "originalPreviewReach": 713.3811524956
+    },
+    {
+      "frame": 33,
+      "angleDegrees": 165,
+      "anchorEyeRadius": 112.75049273112342,
+      "reach": 1312.7318145108534,
+      "farPixelOffset": [
+        -52,
+        15
+      ],
+      "originalPreviewReach": 712.733291785949
+    },
+    {
+      "frame": 34,
+      "angleDegrees": 170,
+      "anchorEyeRadius": 112.76973835603631,
+      "reach": 1312.7230165609212,
+      "farPixelOffset": [
+        -53,
+        11
+      ],
+      "originalPreviewReach": 712.7267120354385
+    },
+    {
+      "frame": 35,
+      "angleDegrees": 175,
+      "anchorEyeRadius": 113.19231422671771,
+      "reach": 1313.164018988946,
+      "farPixelOffset": [
+        -54,
+        6
+      ],
+      "originalPreviewReach": 713.1662641934212
+    },
+    {
+      "frame": 36,
+      "angleDegrees": 180,
+      "anchorEyeRadius": 112.5771340508858,
+      "reach": 1312.5066137399504,
+      "farPixelOffset": [
+        -54,
+        2
+      ],
+      "originalPreviewReach": 712.5121831317069
+    },
+    {
+      "frame": 37,
+      "angleDegrees": 185,
+      "anchorEyeRadius": 112.98122385796874,
+      "reach": 1312.9799004546517,
+      "farPixelOffset": [
+        -54,
+        -5
+      ],
+      "originalPreviewReach": 712.9800053095289
+    },
+    {
+      "frame": 38,
+      "angleDegrees": 190,
+      "anchorEyeRadius": 112.36488800134833,
+      "reach": 1312.3575471216436,
+      "farPixelOffset": [
+        -53,
+        -10
+      ],
+      "originalPreviewReach": 712.3581260653564
+    },
+    {
+      "frame": 39,
+      "angleDegrees": 195,
+      "anchorEyeRadius": 112.75049273112342,
+      "reach": 1312.7318145108534,
+      "farPixelOffset": [
+        -52,
+        -15
+      ],
+      "originalPreviewReach": 712.7332917859488
+    },
+    {
+      "frame": 40,
+      "angleDegrees": 200,
+      "anchorEyeRadius": 113.38387353489816,
+      "reach": 1313.3809175917406,
+      "farPixelOffset": [
+        -51,
+        -19
+      ],
+      "originalPreviewReach": 713.3811524955998
+    },
+    {
+      "frame": 41,
+      "angleDegrees": 205,
+      "anchorEyeRadius": 112.76973835603631,
+      "reach": 1312.7694092311294,
+      "farPixelOffset": [
+        -49,
+        -23
+      ],
+      "originalPreviewReach": 712.7694352670917
+    },
+    {
+      "frame": 42,
+      "angleDegrees": 210,
+      "anchorEyeRadius": 112.9235852738971,
+      "reach": 1312.9233435355068,
+      "farPixelOffset": [
+        -47,
+        -27
+      ],
+      "originalPreviewReach": 712.9233626805778
+    },
+    {
+      "frame": 43,
+      "angleDegrees": 215,
+      "anchorEyeRadius": 113.84230076928543,
+      "reach": 1313.8392698667064,
+      "farPixelOffset": [
+        -45,
+        -31
+      ],
+      "originalPreviewReach": 713.8395115459513
+    },
+    {
+      "frame": 44,
+      "angleDegrees": 220,
+      "anchorEyeRadius": 113.89947444030538,
+      "reach": 1313.8988754953357,
+      "farPixelOffset": [
+        -42,
+        -35
+      ],
+      "originalPreviewReach": 713.8989232747467
+    },
+    {
+      "frame": 45,
+      "angleDegrees": 225,
+      "anchorEyeRadius": 113.44127825051652,
+      "reach": 1313.4325389482065,
+      "farPixelOffset": [
+        -39,
+        -38
+      ],
+      "originalPreviewReach": 713.433233729353
+    },
+    {
+      "frame": 46,
+      "angleDegrees": 230,
+      "anchorEyeRadius": 113.67060721419784,
+      "reach": 1313.64450576532,
+      "farPixelOffset": [
+        -36,
+        -41
+      ],
+      "originalPreviewReach": 713.6465842669803
+    },
+    {
+      "frame": 47,
+      "angleDegrees": 235,
+      "anchorEyeRadius": 113.34558757279538,
+      "reach": 1313.328938911333,
+      "farPixelOffset": [
+        -32,
+        -44
+      ],
+      "originalPreviewReach": 713.3302615213343
+    },
+    {
+      "frame": 48,
+      "angleDegrees": 240,
+      "anchorEyeRadius": 113.97566138824943,
+      "reach": 1313.9659132862741,
+      "farPixelOffset": [
+        -28,
+        -47
+      ],
+      "originalPreviewReach": 713.9666913333986
+    },
+    {
+      "frame": 49,
+      "angleDegrees": 245,
+      "anchorEyeRadius": 113.67060721419784,
+      "reach": 1313.6516304474744,
+      "farPixelOffset": [
+        -24,
+        -49
+      ],
+      "originalPreviewReach": 713.6531416317567
+    },
+    {
+      "frame": 50,
+      "angleDegrees": 250,
+      "anchorEyeRadius": 113.38387353489816,
+      "reach": 1313.3809175917406,
+      "farPixelOffset": [
+        -19,
+        -51
+      ],
+      "originalPreviewReach": 713.3811524955998
+    },
+    {
+      "frame": 51,
+      "angleDegrees": 255,
+      "anchorEyeRadius": 113.34558757279538,
+      "reach": 1313.2758509412945,
+      "farPixelOffset": [
+        -16,
+        -52
+      ],
+      "originalPreviewReach": 713.2813900866207
+    },
+    {
+      "frame": 52,
+      "angleDegrees": 260,
+      "anchorEyeRadius": 112.76973835603631,
+      "reach": 1312.7230165609215,
+      "farPixelOffset": [
+        -11,
+        -53
+      ],
+      "originalPreviewReach": 712.7267120354385
+    },
+    {
+      "frame": 53,
+      "angleDegrees": 265,
+      "anchorEyeRadius": 113.19231422671771,
+      "reach": 1313.164018988946,
+      "farPixelOffset": [
+        -6,
+        -54
+      ],
+      "originalPreviewReach": 713.1662641934212
+    },
+    {
+      "frame": 54,
+      "angleDegrees": 270,
+      "anchorEyeRadius": 112.5771340508858,
+      "reach": 1312.5066137399504,
+      "farPixelOffset": [
+        -2,
+        -54
+      ],
+      "originalPreviewReach": 712.5121831317069
+    },
+    {
+      "frame": 55,
+      "angleDegrees": 275,
+      "anchorEyeRadius": 112.98122385796874,
+      "reach": 1312.9799004546517,
+      "farPixelOffset": [
+        5,
+        -54
+      ],
+      "originalPreviewReach": 712.9800053095289
+    },
+    {
+      "frame": 56,
+      "angleDegrees": 280,
+      "anchorEyeRadius": 112.36488800134833,
+      "reach": 1312.3575471216438,
+      "farPixelOffset": [
+        10,
+        -53
+      ],
+      "originalPreviewReach": 712.3581260653565
+    },
+    {
+      "frame": 57,
+      "angleDegrees": 285,
+      "anchorEyeRadius": 112.75049273112342,
+      "reach": 1312.7318145108534,
+      "farPixelOffset": [
+        15,
+        -52
+      ],
+      "originalPreviewReach": 712.733291785949
+    },
+    {
+      "frame": 58,
+      "angleDegrees": 290,
+      "anchorEyeRadius": 113.38387353489816,
+      "reach": 1313.3809175917409,
+      "farPixelOffset": [
+        19,
+        -51
+      ],
+      "originalPreviewReach": 713.3811524956
+    },
+    {
+      "frame": 59,
+      "angleDegrees": 295,
+      "anchorEyeRadius": 112.76973835603631,
+      "reach": 1312.7694092311294,
+      "farPixelOffset": [
+        23,
+        -49
+      ],
+      "originalPreviewReach": 712.7694352670917
+    },
+    {
+      "frame": 60,
+      "angleDegrees": 300,
+      "anchorEyeRadius": 112.9235852738971,
+      "reach": 1312.9233435355068,
+      "farPixelOffset": [
+        27,
+        -47
+      ],
+      "originalPreviewReach": 712.9233626805778
+    },
+    {
+      "frame": 61,
+      "angleDegrees": 305,
+      "anchorEyeRadius": 113.84230076928543,
+      "reach": 1313.8392698667064,
+      "farPixelOffset": [
+        31,
+        -45
+      ],
+      "originalPreviewReach": 713.8395115459512
+    },
+    {
+      "frame": 62,
+      "angleDegrees": 310,
+      "anchorEyeRadius": 113.89947444030538,
+      "reach": 1313.8988754953357,
+      "farPixelOffset": [
+        35,
+        -42
+      ],
+      "originalPreviewReach": 713.8989232747467
+    },
+    {
+      "frame": 63,
+      "angleDegrees": 315,
+      "anchorEyeRadius": 113.44127825051652,
+      "reach": 1313.4325389482065,
+      "farPixelOffset": [
+        38,
+        -39
+      ],
+      "originalPreviewReach": 713.4332337293529
+    },
+    {
+      "frame": 64,
+      "angleDegrees": 320,
+      "anchorEyeRadius": 113.67060721419784,
+      "reach": 1313.64450576532,
+      "farPixelOffset": [
+        41,
+        -36
+      ],
+      "originalPreviewReach": 713.6465842669802
+    },
+    {
+      "frame": 65,
+      "angleDegrees": 325,
+      "anchorEyeRadius": 113.34558757279538,
+      "reach": 1313.328938911333,
+      "farPixelOffset": [
+        44,
+        -32
+      ],
+      "originalPreviewReach": 713.3302615213343
+    },
+    {
+      "frame": 66,
+      "angleDegrees": 330,
+      "anchorEyeRadius": 112.9235852738971,
+      "reach": 1312.9233435355068,
+      "farPixelOffset": [
+        47,
+        -27
+      ],
+      "originalPreviewReach": 712.9233626805777
+    },
+    {
+      "frame": 67,
+      "angleDegrees": 335,
+      "anchorEyeRadius": 113.67060721419784,
+      "reach": 1313.6516304474742,
+      "farPixelOffset": [
+        49,
+        -24
+      ],
+      "originalPreviewReach": 713.6531416317566
+    },
+    {
+      "frame": 68,
+      "angleDegrees": 340,
+      "anchorEyeRadius": 113.38387353489816,
+      "reach": 1313.3809175917406,
+      "farPixelOffset": [
+        51,
+        -19
+      ],
+      "originalPreviewReach": 713.3811524955998
+    },
+    {
+      "frame": 69,
+      "angleDegrees": 345,
+      "anchorEyeRadius": 112.75049273112342,
+      "reach": 1312.7318145108534,
+      "farPixelOffset": [
+        52,
+        -15
+      ],
+      "originalPreviewReach": 712.7332917859488
+    },
+    {
+      "frame": 70,
+      "angleDegrees": 350,
+      "anchorEyeRadius": 112.76973835603631,
+      "reach": 1312.7230165609215,
+      "farPixelOffset": [
+        53,
+        -11
+      ],
+      "originalPreviewReach": 712.7267120354385
+    },
+    {
+      "frame": 71,
+      "angleDegrees": 355,
+      "anchorEyeRadius": 113.19231422671771,
+      "reach": 1313.164018988946,
+      "farPixelOffset": [
+        54,
+        -6
+      ],
+      "originalPreviewReach": 713.1662641934212
+    }
+  ],
+  "grips": [
+    {
+      "frame": 0,
+      "angleDegrees": -90,
+      "bounds": {
+        "x": 54,
+        "y": 64,
+        "width": 67,
+        "height": 64
+      },
+      "sockets": {
+        "grip": {
+          "x": 106,
+          "y": 75
+        },
+        "far-grip": {
+          "x": 106,
+          "y": 75
+        },
+        "near-grip": {
+          "x": 106,
+          "y": 69
+        }
+      },
+      "contacts": [
+        {
+          "x": 62,
+          "y": 128
+        },
+        {
+          "x": 109,
+          "y": 128
+        }
+      ]
+    },
+    {
+      "frame": 1,
+      "angleDegrees": -85,
+      "bounds": {
+        "x": 54,
+        "y": 64,
+        "width": 67,
+        "height": 64
+      },
+      "sockets": {
+        "grip": {
+          "x": 106,
+          "y": 75
+        },
+        "far-grip": {
+          "x": 106,
+          "y": 75
+        },
+        "near-grip": {
+          "x": 106.52293445648596,
+          "y": 69.02283181144952
+        }
+      },
+      "contacts": [
+        {
+          "x": 62,
+          "y": 128
+        },
+        {
+          "x": 109,
+          "y": 128
+        }
+      ]
+    },
+    {
+      "frame": 2,
+      "angleDegrees": -80,
+      "bounds": {
+        "x": 54,
+        "y": 64,
+        "width": 67,
+        "height": 64
+      },
+      "sockets": {
+        "grip": {
+          "x": 106,
+          "y": 75
+        },
+        "far-grip": {
+          "x": 106,
+          "y": 75
+        },
+        "near-grip": {
+          "x": 107.04188906600157,
+          "y": 69.09115348192675
+        }
+      },
+      "contacts": [
+        {
+          "x": 62,
+          "y": 128
+        },
+        {
+          "x": 109,
+          "y": 128
+        }
+      ]
+    },
+    {
+      "frame": 3,
+      "angleDegrees": -75,
+      "bounds": {
+        "x": 54,
+        "y": 64,
+        "width": 67,
+        "height": 64
+      },
+      "sockets": {
+        "grip": {
+          "x": 106,
+          "y": 75
+        },
+        "far-grip": {
+          "x": 106,
+          "y": 75
+        },
+        "near-grip": {
+          "x": 107.55291427061513,
+          "y": 69.20444504226559
+        }
+      },
+      "contacts": [
+        {
+          "x": 62,
+          "y": 128
+        },
+        {
+          "x": 109,
+          "y": 128
+        }
+      ]
+    },
+    {
+      "frame": 4,
+      "angleDegrees": -70,
+      "bounds": {
+        "x": 54,
+        "y": 64,
+        "width": 67,
+        "height": 64
+      },
+      "sockets": {
+        "grip": {
+          "x": 106,
+          "y": 75
+        },
+        "far-grip": {
+          "x": 106,
+          "y": 75
+        },
+        "near-grip": {
+          "x": 108.05212085995402,
+          "y": 69.36184427528455
+        }
+      },
+      "contacts": [
+        {
+          "x": 62,
+          "y": 128
+        },
+        {
+          "x": 109,
+          "y": 128
+        }
+      ]
+    },
+    {
+      "frame": 5,
+      "angleDegrees": -65,
+      "bounds": {
+        "x": 54,
+        "y": 64,
+        "width": 67,
+        "height": 64
+      },
+      "sockets": {
+        "grip": {
+          "x": 106,
+          "y": 75
+        },
+        "far-grip": {
+          "x": 106,
+          "y": 75
+        },
+        "near-grip": {
+          "x": 108.5357095704442,
+          "y": 69.5621532777801
+        }
+      },
+      "contacts": [
+        {
+          "x": 62,
+          "y": 128
+        },
+        {
+          "x": 109,
+          "y": 128
+        }
+      ]
+    },
+    {
+      "frame": 6,
+      "angleDegrees": -60,
+      "bounds": {
+        "x": 54,
+        "y": 65,
+        "width": 67,
+        "height": 63
+      },
+      "sockets": {
+        "grip": {
+          "x": 106,
+          "y": 75
+        },
+        "far-grip": {
+          "x": 106,
+          "y": 75
+        },
+        "near-grip": {
+          "x": 109,
+          "y": 69.80384757729337
+        }
+      },
+      "contacts": [
+        {
+          "x": 62,
+          "y": 128
+        },
+        {
+          "x": 109,
+          "y": 128
+        }
+      ]
+    },
+    {
+      "frame": 7,
+      "angleDegrees": -55,
+      "bounds": {
+        "x": 54,
+        "y": 65,
+        "width": 67,
+        "height": 63
+      },
+      "sockets": {
+        "grip": {
+          "x": 106,
+          "y": 75
+        },
+        "far-grip": {
+          "x": 106,
+          "y": 75
+        },
+        "near-grip": {
+          "x": 109.44145861810628,
+          "y": 70.08508773426604
+        }
+      },
+      "contacts": [
+        {
+          "x": 62,
+          "y": 128
+        },
+        {
+          "x": 109,
+          "y": 128
+        }
+      ]
+    },
+    {
+      "frame": 8,
+      "angleDegrees": -50,
+      "bounds": {
+        "x": 54,
+        "y": 65,
+        "width": 67,
+        "height": 63
+      },
+      "sockets": {
+        "grip": {
+          "x": 106,
+          "y": 75
+        },
+        "far-grip": {
+          "x": 106,
+          "y": 75
+        },
+        "near-grip": {
+          "x": 109.85672565811925,
+          "y": 70.40373334128614
+        }
+      },
+      "contacts": [
+        {
+          "x": 62,
+          "y": 128
+        },
+        {
+          "x": 109,
+          "y": 128
+        }
+      ]
+    },
+    {
+      "frame": 9,
+      "angleDegrees": -45,
+      "bounds": {
+        "x": 54,
+        "y": 66,
+        "width": 67,
+        "height": 62
+      },
+      "sockets": {
+        "grip": {
+          "x": 106,
+          "y": 75
+        },
+        "far-grip": {
+          "x": 106,
+          "y": 75
+        },
+        "near-grip": {
+          "x": 110.24264068711929,
+          "y": 70.75735931288071
+        }
+      },
+      "contacts": [
+        {
+          "x": 62,
+          "y": 128
+        },
+        {
+          "x": 109,
+          "y": 128
+        }
+      ]
+    },
+    {
+      "frame": 10,
+      "angleDegrees": -40,
+      "bounds": {
+        "x": 54,
+        "y": 66,
+        "width": 67,
+        "height": 62
+      },
+      "sockets": {
+        "grip": {
+          "x": 106,
+          "y": 75
+        },
+        "far-grip": {
+          "x": 106,
+          "y": 75
+        },
+        "near-grip": {
+          "x": 110.59626665871386,
+          "y": 71.14327434188075
+        }
+      },
+      "contacts": [
+        {
+          "x": 62,
+          "y": 128
+        },
+        {
+          "x": 109,
+          "y": 128
+        }
+      ]
+    },
+    {
+      "frame": 11,
+      "angleDegrees": -35,
+      "bounds": {
+        "x": 54,
+        "y": 67,
+        "width": 67,
+        "height": 61
+      },
+      "sockets": {
+        "grip": {
+          "x": 106,
+          "y": 75
+        },
+        "far-grip": {
+          "x": 106,
+          "y": 75
+        },
+        "near-grip": {
+          "x": 110.91491226573396,
+          "y": 71.55854138189372
+        }
+      },
+      "contacts": [
+        {
+          "x": 62,
+          "y": 128
+        },
+        {
+          "x": 109,
+          "y": 128
+        }
+      ]
+    },
+    {
+      "frame": 12,
+      "angleDegrees": -30,
+      "bounds": {
+        "x": 54,
+        "y": 67,
+        "width": 67,
+        "height": 61
+      },
+      "sockets": {
+        "grip": {
+          "x": 106,
+          "y": 75
+        },
+        "far-grip": {
+          "x": 106,
+          "y": 75
+        },
+        "near-grip": {
+          "x": 111.19615242270663,
+          "y": 72
+        }
+      },
+      "contacts": [
+        {
+          "x": 62,
+          "y": 128
+        },
+        {
+          "x": 109,
+          "y": 128
+        }
+      ]
+    },
+    {
+      "frame": 13,
+      "angleDegrees": -25,
+      "bounds": {
+        "x": 54,
+        "y": 67,
+        "width": 67,
+        "height": 61
+      },
+      "sockets": {
+        "grip": {
+          "x": 106,
+          "y": 75
+        },
+        "far-grip": {
+          "x": 106,
+          "y": 75
+        },
+        "near-grip": {
+          "x": 111.4378467222199,
+          "y": 72.4642904295558
+        }
+      },
+      "contacts": [
+        {
+          "x": 62,
+          "y": 128
+        },
+        {
+          "x": 109,
+          "y": 128
+        }
+      ]
+    },
+    {
+      "frame": 14,
+      "angleDegrees": -20,
+      "bounds": {
+        "x": 54,
+        "y": 68,
+        "width": 67,
+        "height": 60
+      },
+      "sockets": {
+        "grip": {
+          "x": 106,
+          "y": 75
+        },
+        "far-grip": {
+          "x": 106,
+          "y": 75
+        },
+        "near-grip": {
+          "x": 111.63815572471546,
+          "y": 72.94787914004598
+        }
+      },
+      "contacts": [
+        {
+          "x": 62,
+          "y": 128
+        },
+        {
+          "x": 109,
+          "y": 128
+        }
+      ]
+    },
+    {
+      "frame": 15,
+      "angleDegrees": -15,
+      "bounds": {
+        "x": 54,
+        "y": 68,
+        "width": 67,
+        "height": 60
+      },
+      "sockets": {
+        "grip": {
+          "x": 106,
+          "y": 75
+        },
+        "far-grip": {
+          "x": 106,
+          "y": 75
+        },
+        "near-grip": {
+          "x": 111.79555495773441,
+          "y": 73.44708572938487
+        }
+      },
+      "contacts": [
+        {
+          "x": 62,
+          "y": 128
+        },
+        {
+          "x": 109,
+          "y": 128
+        }
+      ]
+    },
+    {
+      "frame": 16,
+      "angleDegrees": -10,
+      "bounds": {
+        "x": 54,
+        "y": 68,
+        "width": 67,
+        "height": 60
+      },
+      "sockets": {
+        "grip": {
+          "x": 106,
+          "y": 75
+        },
+        "far-grip": {
+          "x": 106,
+          "y": 75
+        },
+        "near-grip": {
+          "x": 111.90884651807325,
+          "y": 73.95811093399843
+        }
+      },
+      "contacts": [
+        {
+          "x": 62,
+          "y": 128
+        },
+        {
+          "x": 109,
+          "y": 128
+        }
+      ]
+    },
+    {
+      "frame": 17,
+      "angleDegrees": -5,
+      "bounds": {
+        "x": 54,
+        "y": 67,
+        "width": 67,
+        "height": 61
+      },
+      "sockets": {
+        "grip": {
+          "x": 106,
+          "y": 75
+        },
+        "far-grip": {
+          "x": 106,
+          "y": 75
+        },
+        "near-grip": {
+          "x": 111.97716818855048,
+          "y": 74.47706554351404
+        }
+      },
+      "contacts": [
+        {
+          "x": 62,
+          "y": 128
+        },
+        {
+          "x": 109,
+          "y": 128
+        }
+      ]
+    },
+    {
+      "frame": 18,
+      "angleDegrees": 0,
+      "bounds": {
+        "x": 54,
+        "y": 66,
+        "width": 67,
+        "height": 62
+      },
+      "sockets": {
+        "grip": {
+          "x": 106,
+          "y": 75
+        },
+        "far-grip": {
+          "x": 106,
+          "y": 75
+        },
+        "near-grip": {
+          "x": 112,
+          "y": 75
+        }
+      },
+      "contacts": [
+        {
+          "x": 62,
+          "y": 128
+        },
+        {
+          "x": 109,
+          "y": 128
+        }
+      ]
+    },
+    {
+      "frame": 19,
+      "angleDegrees": 5,
+      "bounds": {
+        "x": 54,
+        "y": 67,
+        "width": 67,
+        "height": 61
+      },
+      "sockets": {
+        "grip": {
+          "x": 105.77777777777777,
+          "y": 75.83333333333334
+        },
+        "far-grip": {
+          "x": 105.77777777777777,
+          "y": 75.83333333333334
+        },
+        "near-grip": {
+          "x": 111.75494596632825,
+          "y": 76.35626778981928
+        }
+      },
+      "contacts": [
+        {
+          "x": 62,
+          "y": 128
+        },
+        {
+          "x": 109,
+          "y": 128
+        }
+      ]
+    },
+    {
+      "frame": 20,
+      "angleDegrees": 10,
+      "bounds": {
+        "x": 54,
+        "y": 67,
+        "width": 67,
+        "height": 61
+      },
+      "sockets": {
+        "grip": {
+          "x": 105.55555555555556,
+          "y": 76.66666666666666
+        },
+        "far-grip": {
+          "x": 105.55555555555556,
+          "y": 76.66666666666666
+        },
+        "near-grip": {
+          "x": 111.4644020736288,
+          "y": 77.70855573266824
+        }
+      },
+      "contacts": [
+        {
+          "x": 62,
+          "y": 128
+        },
+        {
+          "x": 109,
+          "y": 128
+        }
+      ]
+    },
+    {
+      "frame": 21,
+      "angleDegrees": 15,
+      "bounds": {
+        "x": 54,
+        "y": 67,
+        "width": 67,
+        "height": 61
+      },
+      "sockets": {
+        "grip": {
+          "x": 105.33333333333334,
+          "y": 77.5
+        },
+        "far-grip": {
+          "x": 105.33333333333334,
+          "y": 77.5
+        },
+        "near-grip": {
+          "x": 111.12888829106774,
+          "y": 79.05291427061513
+        }
+      },
+      "contacts": [
+        {
+          "x": 62,
+          "y": 128
+        },
+        {
+          "x": 109,
+          "y": 128
+        }
+      ]
+    },
+    {
+      "frame": 22,
+      "angleDegrees": 20,
+      "bounds": {
+        "x": 54,
+        "y": 68,
+        "width": 67,
+        "height": 60
+      },
+      "sockets": {
+        "grip": {
+          "x": 105.11111111111111,
+          "y": 78.33333333333334
+        },
+        "far-grip": {
+          "x": 105.11111111111111,
+          "y": 78.33333333333334
+        },
+        "near-grip": {
+          "x": 110.74926683582657,
+          "y": 80.38545419328734
+        }
+      },
+      "contacts": [
+        {
+          "x": 62,
+          "y": 128
+        },
+        {
+          "x": 109,
+          "y": 128
+        }
+      ]
+    },
+    {
+      "frame": 23,
+      "angleDegrees": 25,
+      "bounds": {
+        "x": 54,
+        "y": 68,
+        "width": 67,
+        "height": 60
+      },
+      "sockets": {
+        "grip": {
+          "x": 104.88888888888889,
+          "y": 79.16666666666666
+        },
+        "far-grip": {
+          "x": 104.88888888888889,
+          "y": 79.16666666666666
+        },
+        "near-grip": {
+          "x": 110.32673561110879,
+          "y": 81.70237623711085
+        }
+      },
+      "contacts": [
+        {
+          "x": 62,
+          "y": 128
+        },
+        {
+          "x": 109,
+          "y": 128
+        }
+      ]
+    },
+    {
+      "frame": 24,
+      "angleDegrees": 30,
+      "bounds": {
+        "x": 54,
+        "y": 68,
+        "width": 67,
+        "height": 60
+      },
+      "sockets": {
+        "grip": {
+          "x": 104.66666666666666,
+          "y": 80
+        },
+        "far-grip": {
+          "x": 104.66666666666666,
+          "y": 80
+        },
+        "near-grip": {
+          "x": 109.86281908937329,
+          "y": 83
+        }
+      },
+      "contacts": [
+        {
+          "x": 62,
+          "y": 128
+        },
+        {
+          "x": 109,
+          "y": 128
+        }
+      ]
+    },
+    {
+      "frame": 25,
+      "angleDegrees": 35,
+      "bounds": {
+        "x": 54,
+        "y": 68,
+        "width": 67,
+        "height": 60
+      },
+      "sockets": {
+        "grip": {
+          "x": 104.44444444444444,
+          "y": 80.83333333333334
+        },
+        "far-grip": {
+          "x": 104.44444444444444,
+          "y": 80.83333333333334
+        },
+        "near-grip": {
+          "x": 109.35935671017839,
+          "y": 84.27479195143961
+        }
+      },
+      "contacts": [
+        {
+          "x": 62,
+          "y": 128
+        },
+        {
+          "x": 109,
+          "y": 128
+        }
+      ]
+    },
+    {
+      "frame": 26,
+      "angleDegrees": 40,
+      "bounds": {
+        "x": 54,
+        "y": 68,
+        "width": 67,
+        "height": 60
+      },
+      "sockets": {
+        "grip": {
+          "x": 104.22222222222223,
+          "y": 81.66666666666666
+        },
+        "far-grip": {
+          "x": 104.22222222222223,
+          "y": 81.66666666666666
+        },
+        "near-grip": {
+          "x": 108.81848888093609,
+          "y": 85.5233923247859
+        }
+      },
+      "contacts": [
+        {
+          "x": 62,
+          "y": 128
+        },
+        {
+          "x": 109,
+          "y": 128
+        }
+      ]
+    },
+    {
+      "frame": 27,
+      "angleDegrees": 45,
+      "bounds": {
+        "x": 54,
+        "y": 68,
+        "width": 67,
+        "height": 60
+      },
+      "sockets": {
+        "grip": {
+          "x": 104,
+          "y": 82.5
+        },
+        "far-grip": {
+          "x": 104,
+          "y": 82.5
+        },
+        "near-grip": {
+          "x": 108.24264068711929,
+          "y": 86.74264068711929
+        }
+      },
+      "contacts": [
+        {
+          "x": 62,
+          "y": 128
+        },
+        {
+          "x": 109,
+          "y": 128
+        }
+      ]
+    },
+    {
+      "frame": 28,
+      "angleDegrees": 50,
+      "bounds": {
+        "x": 54,
+        "y": 68,
+        "width": 67,
+        "height": 60
+      },
+      "sockets": {
+        "grip": {
+          "x": 103.77777777777777,
+          "y": 83.33333333333334
+        },
+        "far-grip": {
+          "x": 103.77777777777777,
+          "y": 83.33333333333334
+        },
+        "near-grip": {
+          "x": 107.63450343589702,
+          "y": 87.9295999920472
+        }
+      },
+      "contacts": [
+        {
+          "x": 62,
+          "y": 128
+        },
+        {
+          "x": 109,
+          "y": 128
+        }
+      ]
+    },
+    {
+      "frame": 29,
+      "angleDegrees": 55,
+      "bounds": {
+        "x": 54,
+        "y": 68,
+        "width": 67,
+        "height": 60
+      },
+      "sockets": {
+        "grip": {
+          "x": 103.55555555555556,
+          "y": 84.16666666666667
+        },
+        "far-grip": {
+          "x": 103.55555555555556,
+          "y": 84.16666666666667
+        },
+        "near-grip": {
+          "x": 106.99701417366182,
+          "y": 89.08157893240062
+        }
+      },
+      "contacts": [
+        {
+          "x": 62,
+          "y": 128
+        },
+        {
+          "x": 109,
+          "y": 128
+        }
+      ]
+    },
+    {
+      "frame": 30,
+      "angleDegrees": 60,
+      "bounds": {
+        "x": 54,
+        "y": 68,
+        "width": 67,
+        "height": 60
+      },
+      "sockets": {
+        "grip": {
+          "x": 103.33333333333334,
+          "y": 85
+        },
+        "far-grip": {
+          "x": 103.33333333333334,
+          "y": 85
+        },
+        "near-grip": {
+          "x": 106.33333333333334,
+          "y": 90.19615242270663
+        }
+      },
+      "contacts": [
+        {
+          "x": 62,
+          "y": 128
+        },
+        {
+          "x": 109,
+          "y": 128
+        }
+      ]
+    },
+    {
+      "frame": 31,
+      "angleDegrees": 65,
+      "bounds": {
+        "x": 54,
+        "y": 68,
+        "width": 67,
+        "height": 60
+      },
+      "sockets": {
+        "grip": {
+          "x": 103.11111111111111,
+          "y": 85.83333333333334
+        },
+        "far-grip": {
+          "x": 103.11111111111111,
+          "y": 85.83333333333334
+        },
+        "near-grip": {
+          "x": 105.64682068155531,
+          "y": 91.27118005555323
+        }
+      },
+      "contacts": [
+        {
+          "x": 62,
+          "y": 128
+        },
+        {
+          "x": 109,
+          "y": 128
+        }
+      ]
+    },
+    {
+      "frame": 32,
+      "angleDegrees": 70,
+      "bounds": {
+        "x": 54,
+        "y": 68,
+        "width": 67,
+        "height": 60
+      },
+      "sockets": {
+        "grip": {
+          "x": 102.88888888888889,
+          "y": 86.66666666666666
+        },
+        "far-grip": {
+          "x": 102.88888888888889,
+          "y": 86.66666666666666
+        },
+        "near-grip": {
+          "x": 104.9410097488429,
+          "y": 92.30482239138212
+        }
+      },
+      "contacts": [
+        {
+          "x": 62,
+          "y": 128
+        },
+        {
+          "x": 109,
+          "y": 128
+        }
+      ]
+    },
+    {
+      "frame": 33,
+      "angleDegrees": 75,
+      "bounds": {
+        "x": 54,
+        "y": 68,
+        "width": 67,
+        "height": 60
+      },
+      "sockets": {
+        "grip": {
+          "x": 102.66666666666666,
+          "y": 87.5
+        },
+        "far-grip": {
+          "x": 102.66666666666666,
+          "y": 87.5
+        },
+        "near-grip": {
+          "x": 104.21958093728179,
+          "y": 93.29555495773441
+        }
+      },
+      "contacts": [
+        {
+          "x": 62,
+          "y": 128
+        },
+        {
+          "x": 109,
+          "y": 128
+        }
+      ]
+    },
+    {
+      "frame": 34,
+      "angleDegrees": 80,
+      "bounds": {
+        "x": 54,
+        "y": 68,
+        "width": 67,
+        "height": 60
+      },
+      "sockets": {
+        "grip": {
+          "x": 102.44444444444444,
+          "y": 88.33333333333333
+        },
+        "far-grip": {
+          "x": 102.44444444444444,
+          "y": 88.33333333333333
+        },
+        "near-grip": {
+          "x": 103.48633351044603,
+          "y": 94.24217985140658
+        }
+      },
+      "contacts": [
+        {
+          "x": 62,
+          "y": 128
+        },
+        {
+          "x": 109,
+          "y": 128
+        }
+      ]
+    },
+    {
+      "frame": 35,
+      "angleDegrees": 85,
+      "bounds": {
+        "x": 54,
+        "y": 68,
+        "width": 67,
+        "height": 60
+      },
+      "sockets": {
+        "grip": {
+          "x": 102.22222222222223,
+          "y": 89.16666666666666
+        },
+        "far-grip": {
+          "x": 102.22222222222223,
+          "y": 89.16666666666666
+        },
+        "near-grip": {
+          "x": 102.74515667870817,
+          "y": 95.14383485521714
+        }
+      },
+      "contacts": [
+        {
+          "x": 62,
+          "y": 128
+        },
+        {
+          "x": 109,
+          "y": 128
+        }
+      ]
+    },
+    {
+      "frame": 36,
+      "angleDegrees": 90,
+      "bounds": {
+        "x": 54,
+        "y": 68,
+        "width": 67,
+        "height": 60
+      },
+      "sockets": {
+        "grip": {
+          "x": 102,
+          "y": 90
+        },
+        "far-grip": {
+          "x": 102,
+          "y": 90
+        },
+        "near-grip": {
+          "x": 102,
+          "y": 96
+        }
+      },
+      "contacts": [
+        {
+          "x": 62,
+          "y": 128
+        },
+        {
+          "x": 109,
+          "y": 128
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "facing": 1,
+      "angle": -60,
+      "pose": 6,
+      "socket": {
+        "x": 106,
+        "y": 75
+      },
+      "grip": {
+        "x": 4041.6666666666665,
+        "y": 5529.166666666667
+      },
+      "eye": {
+        "x": 4641.666666666667,
+        "y": 4489.936182125341
+      },
+      "tip": {
+        "x": 4697.916666666667,
+        "y": 4392.019515458674
+      },
+      "chainDistance": 1200.0000000000002,
+      "tipDistance": 1312.9233435355075,
+      "tipToBoundaryCanvas": 0.5167951029564211,
+      "canvas": [
+        1920,
+        1080
+      ],
+      "zoom": 0.48,
+      "file": "right-up.png"
+    },
+    {
+      "facing": 1,
+      "angle": 0,
+      "pose": 18,
+      "socket": {
+        "x": 106,
+        "y": 75
+      },
+      "grip": {
+        "x": 4041.6666666666665,
+        "y": 5529.166666666667
+      },
+      "eye": {
+        "x": 5241.666666666666,
+        "y": 5529.166666666667
+      },
+      "tip": {
+        "x": 5354.166666666666,
+        "y": 5525
+      },
+      "chainDistance": 1199.9999999999995,
+      "tipDistance": 1312.50661373995,
+      "tipToBoundaryCanvas": 0.7168254048240488,
+      "canvas": [
+        1920,
+        1080
+      ],
+      "zoom": 0.48,
+      "file": "right-forward.png"
+    },
+    {
+      "facing": 1,
+      "angle": 60,
+      "pose": 30,
+      "socket": {
+        "x": 103.33333333333334,
+        "y": 85
+      },
+      "grip": {
+        "x": 4030.5555555555557,
+        "y": 5570.833333333333
+      },
+      "eye": {
+        "x": 4630.555555555556,
+        "y": 6610.063817874659
+      },
+      "tip": {
+        "x": 4686.805555555556,
+        "y": 6707.980484541326
+      },
+      "chainDistance": 1200,
+      "tipDistance": 1312.9233435355068,
+      "tipToBoundaryCanvas": 0.5167951029567485,
+      "canvas": [
+        1920,
+        1080
+      ],
+      "zoom": 0.48,
+      "file": "right-down.png"
+    },
+    {
+      "facing": -1,
+      "angle": -60,
+      "pose": 6,
+      "socket": {
+        "x": 106,
+        "y": 75
+      },
+      "grip": {
+        "x": 3958.3333333333335,
+        "y": 5529.166666666667
+      },
+      "eye": {
+        "x": 3358.3333333333335,
+        "y": 4489.936182125341
+      },
+      "tip": {
+        "x": 3302.0833333333335,
+        "y": 4392.019515458674
+      },
+      "chainDistance": 1200,
+      "tipDistance": 1312.9233435355068,
+      "tipToBoundaryCanvas": 0.5167951029567485,
+      "canvas": [
+        1920,
+        1080
+      ],
+      "zoom": 0.48,
+      "file": "left-up.png"
+    },
+    {
+      "facing": -1,
+      "angle": 0,
+      "pose": 18,
+      "socket": {
+        "x": 106,
+        "y": 75
+      },
+      "grip": {
+        "x": 3958.3333333333335,
+        "y": 5529.166666666667
+      },
+      "eye": {
+        "x": 2758.3333333333335,
+        "y": 5529.166666666667
+      },
+      "tip": {
+        "x": 2645.8333333333335,
+        "y": 5525
+      },
+      "chainDistance": 1200,
+      "tipDistance": 1312.5066137399504,
+      "tipToBoundaryCanvas": 0.7168254048238304,
+      "canvas": [
+        1920,
+        1080
+      ],
+      "zoom": 0.48,
+      "file": "left-forward.png"
+    },
+    {
+      "facing": -1,
+      "angle": 60,
+      "pose": 30,
+      "socket": {
+        "x": 103.33333333333334,
+        "y": 85
+      },
+      "grip": {
+        "x": 3969.4444444444443,
+        "y": 5570.833333333333
+      },
+      "eye": {
+        "x": 3369.4444444444443,
+        "y": 6610.063817874659
+      },
+      "tip": {
+        "x": 3313.1944444444443,
+        "y": 6707.980484541326
+      },
+      "chainDistance": 1200,
+      "tipDistance": 1312.9233435355068,
+      "tipToBoundaryCanvas": 0.5167951029567485,
+      "canvas": [
+        1920,
+        1080
+      ],
+      "zoom": 0.48,
+      "file": "left-down.png"
+    }
+  ],
+  "errors": [],
+  "fixture": "Actual FullPortScene renderer. Pose/position/camera frozen for measurement, not natural skill or traversal acceptance.",
+  "recommendedRadius": 1314
+}

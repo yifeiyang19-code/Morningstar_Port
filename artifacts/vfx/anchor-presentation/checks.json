@@ -1,0 +1,22 @@
+{
+  "errors": [],
+  "pause": {
+    "before": {
+      "clock": 19977.10666666659,
+      "open": true,
+      "frame": 0
+    },
+    "after": {
+      "clock": 19977.10666666659,
+      "open": true,
+      "frame": 0
+    }
+  },
+  "restart": true,
+  "scope": "Actual FullPortScene rendering, manually triggered seven-event presentation fixture; no natural AI/damage acceptance.",
+  "canvas": [
+    1920,
+    1080
+  ],
+  "zoom": 0.48
+}

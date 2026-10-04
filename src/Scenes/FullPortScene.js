@@ -4,6 +4,10 @@ import SkillAudioAdapter from '../Systems/audio/SkillAudioAdapter.js';
 import PortAudioDirector from '../Systems/audio/PortAudioDirector.js';
 import MagneticEffects from '../Systems/vfx/MagneticEffects.js';
 import MagneticPresentation from '../Systems/vfx/MagneticPresentation.js';
+import BossVfx from '../Systems/vfx/BossVfx.js';
+import ShaftJetWarningEffects from '../Systems/vfx/ShaftJetWarningEffects.js';
+import ShaftJetSteamPresentation from '../Systems/vfx/ShaftJetSteamPresentation.js';
+import SpeedEventPresentation from '../Systems/vfx/SpeedEventPresentation.js';
 import AnchorPresentation from '../Systems/vfx/AnchorPresentation.js';
 import AnchorSkillEffects from '../Systems/vfx/AnchorSkillEffects.js';
 import MissileTargetWindow from '../Systems/vfx/MissileTargetWindow.js';
@@ -40,6 +44,7 @@ import {westValveData,WestValvePreview} from '../Systems/full-port/WestValveData
 export default class FullPortScene extends Phaser.Scene {
  constructor(){super('FullPortScene');}
  preload(){
+   if(new URLSearchParams(location.search).get('speedPreview')==='1')SpeedEventPresentation.preload(this);
    MagneticEffects.preload(this);
    MissileTargetWindow.preload(this);
    AnchorGuardBreakVfx.preload(this);
@@ -47,8 +52,11 @@ export default class FullPortScene extends Phaser.Scene {
    AnchorPresentation.preload(this);
    AnchorSkillEffects.preload(this);
    ScavengerPresentation.preload(this);
+   ShaftJetWarningEffects.preload(this);
+   if(new URLSearchParams(location.search).get('shaftSteamPreview')==='1')ShaftJetSteamPresentation.preload(this);
    FullPortPlayerTurret.preload(this);
    FullPortArt.preload(this);
+   if(new URLSearchParams(location.search).get('missileVfxPreview')==='1')BossVfx.preload(this);
    this.load.spritesheet('fullport_steam','assets/images/rework/full-port/steam-smoke.png',{frameWidth:48,frameHeight:48});
    this.load.image('fullport_steam_nozzle','assets/images/rework/full-port/steam-nozzle.png');
    this.load.image('rework_arsenal','assets/images/rework/boss_arsenal_v1.png');this.load.image('rework_projectile_frames','assets/images/rework/missile_current_frames_v1.png');
@@ -80,6 +88,10 @@ export default class FullPortScene extends Phaser.Scene {
    this.hud=this.add.text(18,18,'',{fontFamily:'Microsoft YaHei,sans-serif',fontSize:'17px',color:'#d6e7ec',backgroundColor:'#0b2230e8',padding:{x:12,y:10}}).setScrollFactor(0).setDepth(8000);
    this.cameras.main.removeBounds().setZoom(COMBAT_ZOOM).startFollow(this.player.body.center,false,1,1);this.cameras.main.shake=()=>this.cameras.main;
    this.art.makeOverview(true);this.createOverview();this.createPanel();if(new URLSearchParams(location.search).get('audioReview')==='1')this.audioReview=new AudioReviewPanel(this);
+   if(new URLSearchParams(location.search).get('missileVfxPreview')==='1')this.vfx=new BossVfx(this);
+   this.shaftJetWarningVfx=new ShaftJetWarningEffects(this);
+   if(new URLSearchParams(location.search).get('shaftSteamPreview')==='1')this.shaftJetPresentation=new ShaftJetSteamPresentation(this);
+   if(new URLSearchParams(location.search).get('speedPreview')==='1')this.speedPreviewPresentation=new SpeedEventPresentation(this,{range:1800});
    this.walkReview=new FullPortWalkReview(this);
    this.scavengerPresentation=new ScavengerPresentation(this);
    this.onMapKey=()=>{if(!this.consoleRules?.isOpen)this.toggleOverview();};

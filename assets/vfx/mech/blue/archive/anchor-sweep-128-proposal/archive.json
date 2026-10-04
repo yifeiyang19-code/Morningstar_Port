@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "67d2348f405f6990d62ce5961a25e810b5a413ba",
+  "status": "unapproved-historical-proposal",
+  "runtimeUse": false,
+  "approvedForIntegration": false,
+  "actorFrame": {
+    "width": 128,
+    "height": 128,
+    "pivot": {
+      "x": 64,
+      "y": 112
+    }
+  },
+  "reason": "Retain the complete early proposal before synchronizing the approved 192px historical package. Current runtime remains anchor-overhead-strike. All archived files match the original Git blobs; text checkout CRLF differences are recorded. No pose, contact, approval or timing is edited.",
+  "files": [
+    {
+      "sourcePath": "assets/vfx/mech/blue/anchor-sweep/README.md",
+      "archivePath": "assets/vfx/mech/blue/archive/anchor-sweep-128-proposal/anchor-sweep/README.md",
+      "sha256": "921e29c2e0fe0b5c402af94bababb9d81b50f42edacb7435627c2f9f03d4ac2c",
+      "bytes": 1121,
+      "physicalCheckoutSHA256": "7d37fd5885b37dc343880943cece97c81da7d940771b304dc162e458d65ca97f",
+      "textCheckoutLineEndingsOnly": true
+    },
+    {
+      "sourcePath": "assets/vfx/mech/blue/anchor-sweep/keyposes.png",
+      "archivePath": "assets/vfx/mech/blue/archive/anchor-sweep-128-proposal/anchor-sweep/keyposes.png",
+      "sha256": "2fd75ea357f11b35859edbd9fde4eda21a46a3d95841412b07426c2183769108",
+      "bytes": 4922,
+      "physicalCheckoutSHA256": "2fd75ea357f11b35859edbd9fde4eda21a46a3d95841412b07426c2183769108",
+      "textCheckoutLineEndingsOnly": false
+    },
+    {
+      "sourcePath": "assets/vfx/mech/blue/anchor-sweep/manifest.json",
+      "archivePath": "assets/vfx/mech/blue/archive/anchor-sweep-128-proposal/anchor-sweep/manifest.json",
+      "sha256": "f618c751a64379d5c835ab0116f1731297258563154bac2ff7cc48aec520315c",
+      "bytes": 3327,
+      "physicalCheckoutSHA256": "ebc10cc95968829f4c53aa875ee1480144427eefbc67b61eab49834b584b8cd9",
+      "textCheckoutLineEndingsOnly": true
+    },
+    {
+      "sourcePath": "assets/vfx/mech/blue/anchor-sweep/palettes/blue.png",
+      "archivePath": "assets/vfx/mech/blue/archive/anchor-sweep-128-proposal/anchor-sweep/palettes/blue.png",
+      "sha256": "50a0168629b99e0f109cfc6b9ca766f8729fec82dd56b7a9dbf8206fb06b94b0",
+      "bytes": 107,
+      "physicalCheckoutSHA256": "50a0168629b99e0f109cfc6b9ca766f8729fec82dd56b7a9dbf8206fb06b94b0",
+      "textCheckoutLineEndingsOnly": false
+    },
+    {
+      "sourcePath": "assets/vfx/mech/blue/anchor-sweep/poses.json",
+      "archivePath": "assets/vfx/mech/blue/archive/anchor-sweep-128-proposal/anchor-sweep/poses.json",
+      "sha256": "ff20ac1684664757a1679f864df9f36f9fa0c9a358a12e9cdfe9fb8e3d337e74",
+      "bytes": 3080,
+      "physicalCheckoutSHA256": "eb8b707cc60fe145ea72d93fe924ae20b41c22fd116d1f4823c983db46458783",
+      "textCheckoutLineEndingsOnly": true
+    },
+    {
+      "sourcePath": "assets/vfx/mech/blue/anchor-sweep/pull.png",
+      "archivePath": "assets/vfx/mech/blue/archive/anchor-sweep-128-proposal/anchor-sweep/pull.png",
+      "sha256": "620febd3e9bca88437f03c6c99e1ca0b66a5ca1ebf6e41f1517effd0aca562ea",
+      "bytes": 2345,
+      "physicalCheckoutSHA256": "620febd3e9bca88437f03c6c99e1ca0b66a5ca1ebf6e41f1517effd0aca562ea",
+      "textCheckoutLineEndingsOnly": false
+    },
+    {
+      "sourcePath": "assets/vfx/mech/blue/anchor-sweep/swing.png",
+      "archivePath": "assets/vfx/mech/blue/archive/anchor-sweep-128-proposal/anchor-sweep/swing.png",
+      "sha256": "260d4e6d7038f8049d7f15d1ad4441f5931beb2f849caf1447a4f61a2a9fa352",
+      "bytes": 2366,
+      "physicalCheckoutSHA256": "260d4e6d7038f8049d7f15d1ad4441f5931beb2f849caf1447a4f61a2a9fa352",
+      "textCheckoutLineEndingsOnly": false
+    },
+    {
+      "sourcePath": "assets/vfx/mech/blue/anchor-sweep/windup.png",
+      "archivePath": "assets/vfx/mech/blue/archive/anchor-sweep-128-proposal/anchor-sweep/windup.png",
+      "sha256": "c379000c57bf46e6cd49baf4fea89e1333e971226285d8be5a59a9bce8dfe6db",
+      "bytes": 2347,
+      "physicalCheckoutSHA256": "c379000c57bf46e6cd49baf4fea89e1333e971226285d8be5a59a9bce8dfe6db",
+      "textCheckoutLineEndingsOnly": false
+    },
+    {
+      "sourcePath": "assets/vfx/mech/blue/checks.json",
+      "archivePath": "assets/vfx/mech/blue/archive/anchor-sweep-128-proposal/checks.json",
+      "sha256": "024520c11d0f8975fe852fab3509924f97ccdc62f06937e9cf69fc8b5ab6aa81",
+      "bytes": 284,
+      "physicalCheckoutSHA256": "1240d4c66965a7aaba3fec8c8ab69fe32ec440995a2a1457cac0ef51ad528c23",
+      "textCheckoutLineEndingsOnly": true
+    },
+    {
+      "sourcePath": "assets/vfx/mech/blue/keyposes-game-scale.png",
+      "archivePath": "assets/vfx/mech/blue/archive/anchor-sweep-128-proposal/keyposes-game-scale.png",
+      "sha256": "8c5240a5aac6cc4990d86ba18e36d6c2220ad157c7cd97f9d772264c017fe56c",
+      "bytes": 41546,
+      "physicalCheckoutSHA256": "8c5240a5aac6cc4990d86ba18e36d6c2220ad157c7cd97f9d772264c017fe56c",
+      "textCheckoutLineEndingsOnly": false
+    }
+  ]
+}

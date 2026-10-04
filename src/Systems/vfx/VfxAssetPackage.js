@@ -1,6 +1,10 @@
 /** Delivery-contract v1 loader. Timing is sampled from the encounter clock, never Phaser timers. */
 export const packageKey=id=>'vfx-package:'+id;
 export const sheetKey=(id,sheet)=>packageKey(id)+':'+sheet;
+const preloadQueues=new WeakMap();
+function preloadQueue(loader){
+ let pending=preloadQueues.get(loader);if(!pending){pending=new Set();preloadQueues.set(loader,pending);loader.once('complete',()=>preloadQueues.delete(loader));}return pending;
+}
 const localPath=p=>typeof p==='string'&&p.length>0&&!p.includes('\\')&&!p.split('/').some(x=>x==='..'||x==='.'||!x)&&!p.includes(':');
 export function validatePackage(m){
  const fail=message=>{throw new Error(`VFX package ${m?.packageId||'?'}: ${message}`);};
@@ -30,10 +34,27 @@ export function animationSample(animation,age){
  return {frame:animation.frames.at(-1),ended,visible:!!animation.holdLast};
 }
 export default class VfxAssetPackage {
- static preload(scene,id,base){
-  const key=packageKey(id),enqueue=data=>{const m=validatePackage(data);if(m.packageId!==id)throw new Error('VFX package id mismatch');for(const s of m.sheets)if(!scene.textures.exists(sheetKey(id,s.id)))scene.load.spritesheet(sheetKey(id,s.id),base+'/'+s.file,{frameWidth:s.frameWidth,frameHeight:s.frameHeight,startFrame:0,endFrame:s.frameCount-1});for(const a of m.audio||[])if(!scene.cache.audio.exists(sheetKey(id,a.id)))scene.load.audio(sheetKey(id,a.id),base+'/'+a.file);};
-  if(scene.cache.json.exists(key))enqueue(scene.cache.json.get(key));else{scene.load.once('filecomplete-json-'+key,(_key,_type,data)=>enqueue(data));scene.load.json(key,base+'/manifest.json');}
+ static preload(scene,id,base,{sheets}={}){
+  if(sheets!==undefined&&(!Array.isArray(sheets)||!sheets.length||new Set(sheets).size!==sheets.length))throw new Error('Invalid VFX preload sheet selection');
+  const selection=sheets===undefined?null:new Set(sheets),pending=preloadQueue(scene.load);
+  const key=packageKey(id),enqueue=data=>{
+   const m=validatePackage(data);if(m.packageId!==id)throw new Error('VFX package id mismatch');
+   if(selection&&[...selection].some(id=>!m.sheets.some(s=>s.id===id)))throw new Error('Unknown VFX preload sheet selection');
+   for(const s of m.sheets.filter(s=>!selection||selection.has(s.id))){
+    const texture=sheetKey(id,s.id),queued='sheet:'+texture;
+    if(!scene.textures.exists(texture)&&!pending.has(queued)){pending.add(queued);scene.load.spritesheet(texture,base+'/'+s.file,{frameWidth:s.frameWidth,frameHeight:s.frameHeight,startFrame:0,endFrame:s.frameCount-1});}
+   }
+   for(const a of m.audio||[]){
+    const audio=sheetKey(id,a.id),queued='audio:'+audio;
+    if(!scene.cache.audio.exists(audio)&&!pending.has(queued)){pending.add(queued);scene.load.audio(audio,base+'/'+a.file);}
+   }
+  };
+  if(scene.cache.json.exists(key))enqueue(scene.cache.json.get(key));else{
+   scene.load.once('filecomplete-json-'+key,(_key,_type,data)=>enqueue(data));
+   if(!pending.has('json:'+key)){pending.add('json:'+key);scene.load.json(key,base+'/manifest.json');}
+  }
  }
+
  constructor(scene,id){this.s=scene;this.manifest=validatePackage(scene.cache.json.get(packageKey(id)));this.id=id;this.sheets=new Map(this.manifest.sheets.map(s=>[s.id,s]));this.animations=new Map(this.manifest.animations.map(a=>[a.id,a]));}
  create(id,x,y,depth=440){const s=this.sheets.get(id);if(!s)throw new Error('Missing VFX sheet '+id);const sprite=this.s.add.sprite(x,y,sheetKey(this.id,id),0).setScale(s.scale.numerator/s.scale.denominator).setDepth(depth).setOrigin(s.pivot.x/s.frameWidth,s.pivot.y/s.frameHeight);if(s.blendMode!=='normal')sprite.setBlendMode(s.blendMode==='add'?Phaser.BlendModes.ADD:Phaser.BlendModes.MULTIPLY);this.s.uiCamera?.ignore(sprite);return sprite;}
  place(sprite,id,x,y,flip=false){const s=this.sheets.get(id);if(flip&&!s.mirrorX)throw new Error('Sheet cannot mirror '+id);sprite.setPosition(x,y).setFlipX(flip).setOrigin((flip?s.frameWidth-s.pivot.x:s.pivot.x)/s.frameWidth,s.pivot.y/s.frameHeight);return sprite;}

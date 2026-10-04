@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "packageId": "mech.blue.anchor-sweep",
+  "kind": "mech",
+  "status": "implemented-awaiting-review",
+  "sheets": [
+    {
+      "id": "blue-anchor-keys",
+      "file": "keyposes.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "columns": 3,
+      "rows": 1,
+      "frameCount": 3,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 6
+      },
+      "pivot": {
+        "x": 64,
+        "y": 112
+      },
+      "mirrorX": true,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "actor",
+      "stretch": "none",
+      "palette": "palettes/blue.png"
+    }
+  ],
+  "animations": [
+    {
+      "id": "windup-key",
+      "sheet": "blue-anchor-keys",
+      "frames": [
+        0
+      ],
+      "durationsMs": [
+        1000
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "swing-key",
+      "sheet": "blue-anchor-keys",
+      "frames": [
+        1
+      ],
+      "durationsMs": [
+        1000
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "pull-key",
+      "sheet": "blue-anchor-keys",
+      "frames": [
+        2
+      ],
+      "durationsMs": [
+        1000
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    }
+  ],
+  "frameData": {
+    "blue-anchor-keys": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 21,
+          "y": 38,
+          "width": 51,
+          "height": 74
+        },
+        "sockets": {
+          "grip": {
+            "x": 44.601,
+            "y": 45.944
+          },
+          "back": {
+            "x": 34,
+            "y": 70
+          }
+        },
+        "contacts": [
+          {
+            "x": 36,
+            "y": 112
+          },
+          {
+            "x": 64,
+            "y": 112
+          }
+        ]
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 23,
+          "y": 49,
+          "width": 63,
+          "height": 63
+        },
+        "sockets": {
+          "grip": {
+            "x": 72.326,
+            "y": 86.16
+          },
+          "back": {
+            "x": 36,
+            "y": 70
+          }
+        },
+        "contacts": [
+          {
+            "x": 36,
+            "y": 112
+          },
+          {
+            "x": 64,
+            "y": 112
+          }
+        ]
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 16,
+          "y": 49,
+          "width": 64,
+          "height": 63
+        },
+        "sockets": {
+          "grip": {
+            "x": 69.305,
+            "y": 71.237
+          },
+          "back": {
+            "x": 29,
+            "y": 70
+          }
+        },
+        "contacts": [
+          {
+            "x": 36,
+            "y": 112
+          },
+          {
+            "x": 64,
+            "y": 112
+          }
+        ]
+      }
+    ]
+  },
+  "audio": [],
+  "sources": [
+    {
+      "files": [
+        "keyposes.png"
+      ],
+      "classification": "modified",
+      "origin": "assets/images/boss/blue_idle.png frame 0; existing-project rig from commit 00518ff",
+      "license": "existing-project-asset",
+      "changes": "Original-pixel articulation, Scale2x x3 RotSprite, original locked palette. No AI redraw."
+    }
+  ],
+  "approvals": []
+}
