@@ -350,13 +350,15 @@ check('old4040 event compatibility is explicitly separated from new4000 exact-or
   assert.deepEqual(shaftJetWarningOrigin(column, points), { x: 5000, y: 4000 });
   assert.equal(shaftJetWarningOrigin(column, [points[1]]), null, 'No shifting outlet to an upper slab');
   const legacy = { ...column, bottomY: 4040 }, origin = shaftJetWarningOrigin(legacy, points);
-  if (SHAFT_JET_TUNING.bottomOffset === 40) {
+  const bottomOffset = SHAFT_JET_TUNING.bottomOffset ?? 0;
+  if (bottomOffset === 40) {
     assert.deepEqual(origin, { x: 5000, y: 4000 });
     assert.notEqual(origin.y, legacy.bottomY, 'Old event lies40world units below its corrected visual origin');
     assert.notEqual(shaftSteamUV(4000, legacy.bottomY, 0, 410), shaftSteamUV(4000, origin.y, 0, 410));
-  } else if (SHAFT_JET_TUNING.bottomOffset === 0) assert.equal(origin, null, 'New zero-offset interface rejects old4040');
+  } else if (bottomOffset === 0) assert.equal(origin, null, 'New zero-offset interface rejects old4040');
   else assert.fail('Unexpected core bottom offset; compatibility audit required');
-  console.log('NOTE current imported core bottomOffset=' + SHAFT_JET_TUNING.bottomOffset +
+  console.log('NOTE current imported core bottomOffset fieldPresent=' + Object.hasOwn(SHAFT_JET_TUNING, 'bottomOffset') +
+    ', raw=' + SHAFT_JET_TUNING.bottomOffset + ', effective=' + bottomOffset +
     '; new bottomY=4000 tests are explicit Node event fixtures, not new-core real-play evidence.');
 });
 runtime('M freezes actual phase,UV,frames and pixels solely on the authoritative world clock', f => {

@@ -99,7 +99,7 @@ export function shaftJetWarningFloorRows(arena) {
 export function shaftJetWarningOrigin(column, points = []) {
   if (!column || !finite(column.x, column.bottomY)) return null;
   const surface = points.find(p => finite(p.x, p.y) && Math.abs(p.x - column.x) <= 1e-6 &&
-    column.bottomY >= p.y && column.bottomY - p.y <= SHAFT_JET_TUNING.bottomOffset + 1);
+    column.bottomY >= p.y && column.bottomY - p.y <= (SHAFT_JET_TUNING.bottomOffset ?? 0) + 1);
   return surface ? { x: column.x, y: surface.y } : null;
 }
 /** Approved pressure-warning textures; this object never controls the real front or damage. */
