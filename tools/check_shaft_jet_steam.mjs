@@ -11,7 +11,7 @@ import ShaftJetSteamPresentation, {
   SHAFT_JET_STEAM_SPEC, shaftSteamGeometry, shaftSteamUV, shaftSteamPulse, shaftSteamField, shaftSteamFloorRows
 } from '../src/Systems/vfx/ShaftJetSteamPresentation.js';
 
-// Real delivery pixels and read-only runtime. Input/real screenshots are separately required.
+// Approved source pixels and read-only preview runtime; whole steam performance is not visually approved. Input/real screenshots require explicit shaftSteamPreview=1.
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DIR = resolve(ROOT, 'assets/vfx/skills/shaft-jet');
 const ID = 'skill.shaft-jet', SCALE = 25 / 12, WARNING_BASELINE = 'a92adf8';
@@ -380,9 +380,18 @@ runtime('unrelated/malformed events allocate nothing and cannot replace locked v
   f.events.emit('shaft-jet-front',{castId:'cast-a',columnId:'column-0',frontY:NaN});
   f.events.emit('shaft-jet-end',{castId:'else',reason:'cancel'});assert.deepEqual(visualSnapshot(f),before);
 });
-check('formal scene loads only the approved steam adapter,without common old columns or unrelated candidates',()=>{
+check('formal scene defaults to approved pressure warning; steam adapter is explicit preview only,without old columns or unrelated candidates',()=>{
   const scene=readFileSync(resolve(ROOT,'src/Scenes/FullPortScene.js'),'utf8');
   assert.match(scene,/ShaftJetSteamPresentation\.preload\(this\)/);assert.match(scene,/new ShaftJetSteamPresentation\(this\)/);
+  // Material handoff authorization does not approve the whole steam performance or enable it by default.
+  const steamPreloads=scene.match(/ShaftJetSteamPresentation\.preload\(this\)/g)||[];
+  const steamConstructors=scene.match(/new ShaftJetSteamPresentation\(this\)/g)||[];
+  assert.equal(steamPreloads.length,1,'Exactly one preview preload path');
+  assert.equal(steamConstructors.length,1,'Exactly one preview constructor path');
+  assert.match(scene,/^\s*if\s*\(new URLSearchParams\(location\.search\)\.get\('shaftSteamPreview'\)\s*===\s*'1'\)\s*ShaftJetSteamPresentation\.preload\(this\);\s*$/m,'Steam preload requires shaftSteamPreview=1');
+  assert.match(scene,/^\s*if\s*\(new URLSearchParams\(location\.search\)\.get\('shaftSteamPreview'\)\s*===\s*'1'\)\s*this\.shaftJetPresentation\s*=\s*new ShaftJetSteamPresentation\(this\);\s*$/m,'Steam constructor requires shaftSteamPreview=1');
+  assert.match(scene,/^\s*ShaftJetWarningEffects\.preload\(this\);\s*$/m,'Approved pressure warning preload remains unconditional');
+  assert.match(scene,/^\s*this\.shaftJetWarningVfx\s*=\s*new ShaftJetWarningEffects\(this\);\s*$/m,'Approved pressure warning remains enabled by default');
   assert.doesNotMatch(scene,/ShaftJet(?:Runtime)?Presentation\.preload\(this\)|new ShaftJet(?:Runtime)?Presentation\(this\)/);
   const source=readFileSync(resolve(ROOT,'src/Systems/vfx/ShaftJetSteamPresentation.js'),'utf8');
   assert.doesNotMatch(source,/assets\/vfx\/common\/steam|assets\/vfx\/skills\/(?:slaughter|scare)/);

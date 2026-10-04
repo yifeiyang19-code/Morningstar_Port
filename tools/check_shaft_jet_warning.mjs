@@ -3,6 +3,7 @@ import { EventEmitter } from 'node:events';
 import { inflateSync } from 'node:zlib';
 import { readFileSync } from 'node:fs';
 import ShaftJetWarningEffects, { shaftJetWarningPhase, shaftJetWarningFloors, shaftJetWarningOrigin, shaftJetWarningRecolor, SHAFT_JET_WARNING_VARIANTS } from '../src/Systems/vfx/ShaftJetWarningEffects.js';
+import ShaftJetSteamPresentation from '../src/Systems/vfx/ShaftJetSteamPresentation.js';
 import VfxAssetPackage, { packageKey, sheetKey, validatePackage } from '../src/Systems/vfx/VfxAssetPackage.js';
 
 // This is a presentation fixture. Formal-map player input and screenshots are
@@ -10,6 +11,12 @@ import VfxAssetPackage, { packageKey, sheetKey, validatePackage } from '../src/S
 const ID = 'skill.shaft-jet', SCALE = 25 / 12, ROOT = 'assets/vfx/skills/shaft-jet', NOZZLE = 'generated-nozzle-warning-static';
 const manifest = validatePackage(JSON.parse(readFileSync(new URL('../' + ROOT + '/manifest.json', import.meta.url), 'utf8')));
 const sheets = new Map(manifest.sheets.map(s => [sheetKey(ID, s.id), s]));
+// Exact runtime warning scope: old pressure-base-grate is archived; only the
+// generated warning mouth is used. Steam/hot/cold states remain opt-in.
+const WARNING_SHEETS = [NOZZLE, 'pressure-base-ripple', 'pressure-front-line',
+  'pressure-graphic-edge-left', 'pressure-graphic-arrow-up', 'pressure-graphic-edge-dashed',
+  'pressure-graphic-corner-top-left', 'pressure-steam-front', 'pressure-steam-leak', 'pressure-steam-fragments'];
+const warningKeys = new Set(WARNING_SHEETS.map(id => sheetKey(ID, id)));
 const variants = new Map(Object.keys(SHAFT_JET_WARNING_VARIANTS).map(id => [id, packageKey(ID) + ':variant:' + id]));
 const textureSpecs = new Map([...sheets, ...Object.entries(SHAFT_JET_WARNING_VARIANTS).map(([id, definition]) => [variants.get(id), manifest.sheets.find(s => s.id === definition.sheet)])]);
 const near = (a, b, label = '') => assert(Math.abs(a - b) < 1e-6, `${label}: ${a} != ${b}`);
@@ -20,7 +27,7 @@ const failed = [];
 globalThis.Phaser = { BlendModes: { ADD: 'add', MULTIPLY: 'multiply' } };
 
 function fixture(options = {}) {
-  const events = new EventEmitter(), cache = new Map([[packageKey(ID), structuredClone(options.manifest ?? manifest)]]);
+  const events = new EventEmitter(), loadEvents = new EventEmitter(), cache = new Map([[packageKey(ID), structuredClone(options.manifest ?? manifest)]]);
   const log = { sprites: [], loads: [], ignored: [], forbidden: [] };
   const forbid = name => (...args) => { log.forbidden.push({ name, args }); throw Error('Forbidden presentation operation: ' + name); };
   const solids = freeze(options.solids || [[4500, 2750, 1000, 60], [4500, 3300, 1000, 60], [4500, 4000, 1000, 60]]);
@@ -31,7 +38,7 @@ function fixture(options = {}) {
     arena: { solidRects: solids, platformRects: freeze([[4400, 3100, 1200, 40]]) },
     cache: { json: { exists: key => cache.has(key), get: key => cache.get(key) }, audio: { exists: () => false } },
     textures: { exists: key => sheets.has(key) },
-    load: { spritesheet(key, file, grid) { log.loads.push({ key, file, grid }); }, json: forbid('load.json'), once: forbid('load.once'), audio: forbid('load.audio') },
+    load: { spritesheet(key, file, grid) { log.loads.push({ key, file, grid }); }, json: forbid('load.json'), once(key, fn) { assert.equal(key, 'complete', 'Cached loading only subscribes the actual Loader complete event'); loadEvents.once(key, fn); }, audio: forbid('load.audio') },
     uiCamera: { ignore: sprite => log.ignored.push(sprite) },
     add: {
       sprite(x, y, key, frame = 0) {
@@ -108,12 +115,51 @@ check('the formal package is approved/authorized and excludes rejected rectangle
     assert.equal(png.readUInt32BE(16), s.frameWidth * s.columns); assert.equal(png.readUInt32BE(20), s.frameHeight * s.rows);
   }
 });
-check('preload queues the ten preserved warning sheets,nine steam sheets and three authorized nozzle states', f => {
+check('cached default preload queues only the ten used warning sheets,without eruption/hot/cold/archive metal', f => {
   f.scene.textures.exists = () => false;
   ShaftJetWarningEffects.preload(f.scene);
-  assert.equal(f.log.loads.length, 22);
-  assert.deepEqual(new Set(f.log.loads.map(v => v.key)), new Set(sheets.keys()));
-  for (const entry of f.log.loads) assert.equal(entry.file, ROOT + '/' + sheets.get(entry.key).file);
+  assertWarningLoads(f.log.loads);
+});
+
+function assertWarningLoads(loads) {
+  assert.equal(loads.length, 10); assert.deepEqual(new Set(loads.map(v => v.key)), warningKeys);
+  for (const entry of loads) {
+    const sheet = sheets.get(entry.key); assert(sheet); assert.equal(entry.file, ROOT + '/' + sheet.file);
+    assert.deepEqual(entry.grid, {frameWidth:sheet.frameWidth,frameHeight:sheet.frameHeight,startFrame:0,endFrame:sheet.frameCount-1});
+    assert(!/eruption-|generated-nozzle-(?:cool-)?static|pressure-base-grate/.test(entry.file), 'Default warning cannot load disabled steam states or archived metal');
+  }
+}
+function loadingFixture(cached = false) {
+  const json = new Map(cached ? [[packageKey(ID), manifest]] : []), textures = new Set();
+  const loads = [], jsonLoads = [], load = new EventEmitter();
+  load.spritesheet = (key, file, grid) => {assert(!loads.some(v => v.key === key), 'One native sheet request per Loader batch');loads.push({key,file,grid});};
+  load.json = (key, file) => {assert(!jsonLoads.some(v => v.key === key), 'One manifest request per Loader batch');jsonLoads.push({key,file});};
+  load.audio = () => {throw Error('This package has no audio requests');};
+  const scene = {load, textures:{exists:key=>textures.has(key)},cache:{json:{exists:key=>json.has(key),get:key=>json.get(key)},audio:{exists:()=>false}}};
+  return {scene,loads,jsonLoads,load,textures,
+    deliver(){json.set(packageKey(ID),manifest);load.emit('filecomplete-json-'+packageKey(ID),packageKey(ID),'json',manifest);},
+    complete(){for(const entry of loads)textures.add(entry.key);load.emit('complete');}
+  };
+}
+check('cold default preload validates JSON then queues exactly the same ten authorized warning textures', () => {
+  const f = loadingFixture(); ShaftJetWarningEffects.preload(f.scene);
+  assert.equal(f.loads.length,0); assert.deepEqual(f.jsonLoads,[{key:packageKey(ID),file:ROOT+'/manifest.json'}]);
+  f.deliver();assertWarningLoads(f.loads);assert.equal(f.load.listenerCount('filecomplete-json-'+packageKey(ID)),0);f.complete();
+  assert.equal(f.load.listenerCount('complete'),0);
+});
+check('cold default plus explicit Steam opt-in shares one manifest and expands to22 native sheets without duplicate requests', () => {
+  const f = loadingFixture(); ShaftJetWarningEffects.preload(f.scene); ShaftJetSteamPresentation.preload(f.scene);
+  assert.equal(f.jsonLoads.length,1); assert.equal(f.loads.length,0);f.deliver();
+  assert.equal(f.loads.length,22);assert.deepEqual(new Set(f.loads.map(v=>v.key)),new Set(sheets.keys()));
+  assert.deepEqual(new Set(f.loads.slice(0,10).map(v=>v.key)),warningKeys);
+  ShaftJetWarningEffects.preload(f.scene);ShaftJetSteamPresentation.preload(f.scene);assert.equal(f.loads.length,22);
+  f.complete();ShaftJetWarningEffects.preload(f.scene);ShaftJetSteamPresentation.preload(f.scene);assert.equal(f.loads.length,22);
+});
+check('cached default expands to22 only after explicit Steam opt-in and loaded textures are never requeued', () => {
+  const f = loadingFixture(true);ShaftJetWarningEffects.preload(f.scene);assertWarningLoads(f.loads);
+  f.complete();ShaftJetSteamPresentation.preload(f.scene);assert.equal(f.jsonLoads.length,0);assert.equal(f.loads.length,22);
+  assert.deepEqual(new Set(f.loads.map(v=>v.key)),new Set(sheets.keys()));f.complete();
+  ShaftJetWarningEffects.preload(f.scene);ShaftJetSteamPresentation.preload(f.scene);assert.equal(f.loads.length,22);
 });
 check('three heights and mixed widths render with native scale and valid tail crops', f => {
   f.warning([column('short', { x: 4500, width: 180, topY: 3250 }), column('mid', { x: 5000, width: 200, topY: 2875 }), column('tall', { x: 5500, width: 180, topY: 2500 })]);

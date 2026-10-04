@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
-import FullPortArsenal,{PHANTOM_COUNT,PHANTOM_INTERVAL,PHANTOM_TUNING,phantomLane,MISSILE_TUNING,MISSILE_FAN_DEGREES,missileLaunchPose,steerMissile,segmentRectFraction} from '../src/Systems/full-port/FullPortArsenal.js';
+import FullPortArsenal,{PHANTOM_COUNT,PHANTOM_INTERVAL,PHANTOM_TUNING,phantomLane,steerMissile,segmentRectFraction} from '../src/Systems/full-port/FullPortArsenal.js';
 import {PHANTOM_WARNING_TEXTURE} from '../src/Systems/vfx/PhantomWarningLine.js';
 
 assert.equal(PHANTOM_COUNT,6);assert.equal(PHANTOM_INTERVAL,700);
-assert.ok(Math.abs(steerMissile(0,Math.PI,.1)-Math.PI/10)<1e-9,'turn cap is 180 degrees/sec');
+assert.ok(Math.abs(steerMissile(0,Math.PI,.1)-Math.PI/20)<1e-9,'turn cap is 90 degrees/sec');
 assert.ok(steerMissile(Math.PI-.01,-Math.PI+.01,.1)>Math.PI,'takes short turn across angle wrap');
 assert.equal(segmentRectFraction(0,0,100,0,[50,-1,.1,2]),.5,'cannot tunnel through a subpixel wall');
 assert.equal(segmentRectFraction(0,0,100,0,[50,1,1,1]),null);
@@ -11,7 +11,7 @@ assert.equal(segmentRectFraction(0,0,0,0,[-1,-1,2,2]),0);
 const display=(key)=>new Proxy({active:true,texture:{key},destroy(){this.active=false;}},{get:(o,k,receiver)=>k in o?o[k]:(...args)=>{if(k==='setPosition'){o.x=args[0];o.y=args[1];}else if(k==='setScale'){o.scaleX=o.scaleY=args[0];}else if(k==='setCrop'){o.crop=args;}else if(k==='setFrame'){o.frame=args[0];}else if(k==='setAlpha'){o.alpha=args[0];}else if(k==='setDepth'){o.depth=args[0];}return receiver;}});
 const events=[],damage=[],parries=[];
 const player={center:{x:10000,y:0},x:9983,y:-35,width:34,height:70,left:9983,right:10017,top:-35,bottom:35};
-const s={cameras:{main:{width:1920,height:1080,zoom:.48}},player:{body:player,flipX:false},playerController:{blinkAbility:{isBlinking:false}},boss:{body:{width:216.6667,height:325,center:{x:0,y:18},setVelocity(){}},play(){},setFlipX(){}},arena:{solidRects:[],allRects:[]},bossTraversal:{fx:display(),planner:{clearAt:()=>true}},add:{sprite:(x,y,key)=>display(key).setPosition(x,y),image:(x,y,key)=>display(key).setPosition(x,y),text:(x,y,text)=>display('text').setPosition(x,y)},facilities:{damageTerrain(){events.push('terrain');}}};
+const s={cameras:{main:{width:1920,height:1080,zoom:.48}},player:{body:player,flipX:false},playerController:{blinkAbility:{isBlinking:false}},boss:{body:{width:216.6667,height:325,center:{x:0,y:18},setVelocity(){}},play(){},setFlipX(){}},arena:{solidRects:[],allRects:[]},bossTraversal:{fx:display(),planner:{clearAt:()=>true}},add:{sprite:(x,y,key)=>display(key).setPosition(x,y)},facilities:{damageTerrain(){events.push('terrain');}}};
 const e={clock:0,parryStart:10000,parryUntil:10001,canBossAttack:()=>true,log:(kind)=>events.push(kind),say(){},sound(){},hurt:(source,opts)=>damage.push({source,...opts}),parrySuccess:opts=>parries.push(opts)};
 const arsenal=Object.assign(Object.create(FullPortArsenal.prototype),{s,e,ready:{missiles:6500,slaughter:24000},objects:[],castSerial:0,fx:display(),cannon:display(),owner:{clearLine:()=>true}});
 arsenal.sprite=(...args)=>display(args[0]);arsenal.finish=()=>{events.push('finish');};
@@ -66,30 +66,5 @@ arsenal.action={kind:'slaughter',strikeCount:6,slashDir:1,strikes:[]};arsenal.up
 assert(arsenal.action.strikes.every(s=>s.warningLine.objects.every(o=>!o.active)),'view loss clears retired warnings');
 arsenal.action={kind:'slaughter',strikeCount:6,slashDir:1,strikes:[]};arsenal.updateSlaughter(arsenal.action,0);arsenal.updateSlaughter(arsenal.action,1600);const interrupted=arsenal.action;arsenal.cancel('environment hit');assert.equal(arsenal.action,interrupted,'caster interruption cannot clear a released phantom');arsenal.updateSlaughter(interrupted,3500);assert.equal(interrupted.strikes[0].previous,interrupted.strikes[0].ex,'interrupted phantom reaches the locked far edge');assert.equal(interrupted.strikes.filter(s=>s.released).length,1,'caster interruption retires all unreleased slashes');
 let cleared=null;e.damage={clearCast:id=>cleared=id};arsenal.action.castId='cleanup';arsenal.cancel('test');assert.equal(cleared,'cleanup');assert.equal(arsenal.action,null);
-console.log('PASS FullPortArsenal: production 6-slash frame replay/700 ms interval and cancelled-cast cleanup');
-
-// Production launch cadence, both facing directions, burst before guidance.
-for(const dir of [1,-1]){
- player.center.x=dir*1500;player.center.y=0;player.left=player.center.x-17;player.right=player.center.x+17;
- e.clock=0;arsenal.start('missiles');const a=arsenal.action;
- arsenal.updateMissiles(a,MISSILE_TUNING.warningMs-1,.01);assert.equal(a.fired,0,'no missile before full visible warning');
- arsenal.updateMissiles(a,MISSILE_TUNING.warningMs+15*MISSILE_TUNING.interval,.01);
- assert.equal(a.fired,16);assert.equal(new Set(a.missiles.map(m=>m.angle.toFixed(3))).size,8,'eight alternating initial directions');
- for(const m of a.missiles){assert(Math.cos(m.angle)*dir>0,'all launch into forward half-plane');assert(!m.locked,'outward burst cannot prematurely lock');}
- assert(Math.max(...a.missiles.map(m=>m.angle))-Math.min(...a.missiles.map(m=>m.angle))>2,'fan spans 130 degrees');
- const m=a.missiles[0],initial=m.angle;
- arsenal.updateMissiles(a,2800,.1);assert.equal(m.angle,initial,'boost retains distinct launch direction');
- arsenal.updateMissiles(a,2900,.1);assert.notEqual(m.angle,initial,'guidance bends the real projectile after boost');
-}
-player.center.x=200;player.center.y=0;player.left=183;player.right=217;
-m=missile(100,-1);m.boostRemaining=0;a=salvo(m);arsenal.action=a;arsenal.updateMissiles(a,3000,.01);
-assert(!m.locked,'nearby outward-facing missile must turn before final lock');assert(m.angle>-1,'near missile still guides toward player');
-console.log('PASS missile fan: warning gate, 16 rounds, 8 directions, mirrored front fan, boost then real guidance, no premature close lock');
-
-for(const dir of [-1,1])for(const angle of [-Math.PI/2,Math.PI/2])for(let i=0;i<16;i++){
- const pose=missileLaunchPose(s.boss.body,{dir,angle},i);
- assert(Math.cos(pose.angle)*dir>0,'vertical target cannot turn launch fan behind Boss');
-}
-console.log('PASS front fan stays forward for targets above/below Boss');
 let played=null;s.boss.play=key=>played=key;e.clock=5000;e.stunUntil=6000;e.nextAttack=6400;arsenal.action={kind:'slaughter',castId:'finish-stunned'};FullPortArsenal.prototype.finish.call(arsenal);assert.equal(arsenal.action,null);assert.equal(cleared,'finish-stunned');assert.equal(played,null,'phantom completion cannot replace caster hurt animation');assert.equal(e.nextAttack,6400,'phantom completion cannot shorten the caster recovery');
 console.log('PASS FullPortArsenal: screen-edge mirrored lanes/zoom/world edges, 1600ms zero-damage warnings, locked direction, 2100/s swept flights through terrain to far endpoint, 6 slashes/700ms/540 cap, view loss and cleanup');

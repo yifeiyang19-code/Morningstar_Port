@@ -14,6 +14,7 @@ export function layerOpacity(layer,layers,player){
  const limit=player&&overlaps(layer,player)?(impact?READABILITY.playerImpactAlpha:READABILITY.playerSmokeAlpha):(impact?READABILITY.impactAlpha:READABILITY.smokeAlpha);
  return layer.weight*Math.min(1,limit/Math.max(weight,.00001));
 }
+let hitstopSerial=0;
 const SHEETS={explosion:[288,160,10,24,25/6],core:[288,160,10,24,25/6],charge:[96,54,8,14,VFX_SCALE],smoke:[48,48,6,12,VFX_SCALE],dust:[128,128,8,12,VFX_SCALE],fireball:[96,96,8,24,25/6],debris:[6,6,4,12,VFX_SCALE],muzzle:[72,40,8,24,VFX_SCALE]};
 export default class BossVfx {
  static preload(s){
@@ -23,18 +24,25 @@ export default class BossVfx {
   s.load.image('vfx-white','assets/vfx/white.png');
  }
  constructor(s){
-  this.s=s;this.effects=[];this.missiles=new Map();this.budgets=new Map();this.now=0;this.lastImpact=-Infinity;this.metrics={peak:0,impacts:0,flashes:0,hitstops:0};
+  this.s=s;this.effects=[];this.missiles=new Map();this.budgets=new Map();this.now=0;this.syncNow();this.lastUpdateWorld=this.now;this.hitstopReason='boss-hitstop:vfx:'+(++hitstopSerial);this.lastImpact=-Infinity;this.metrics={peak:0,impacts:0,flashes:0,hitstops:0,hitstopUnavailable:0};
   this.tick=this.update.bind(this);s.events.on('postupdate',this.tick);installVfxCapture(s,this);installPoseReview(s);
   s.events.once('shutdown',()=>this.destroy());
  }
+ // Presentation age follows the same world clock as physical missiles.
+ // Older main builds have only encounter.clock; no separate raw postupdate clock.
+ syncNow(delta=0){
+  const world=this.s.clocks?.worldNow??this.s.encounter?.clock;
+  this.now=Number.isFinite(world)?world:this.now+Math.min(Math.max(Number(delta)||0,0),50);return this.now;
+ }
  spawn(name,x,y,{castId='standalone',depth=440,life,alpha=1,vx=0,vy=0,gravity=0,delay=0,frame=null,add=false,group=null}={}){
-  const used=this.budgets.get(castId)||0;if(used>=VFX_LIMITS.perCast||this.effects.length+this.missiles.size>=VFX_LIMITS.screen)return null;
+  this.syncNow();const used=this.budgets.get(castId)||0;if(used>=VFX_LIMITS.perCast||this.effects.length+this.missiles.size>=VFX_LIMITS.screen)return null;
   this.budgets.set(castId,used+1);const spec=SHEETS[name];
   const sprite=this.s.add.sprite(x,y,'vfx-'+name,frame??0).setScale(spec[4]).setDepth(depth).setAlpha(alpha);
   if(add)sprite.setBlendMode(Phaser.BlendModes.ADD);
-  const fx={sprite,name,at:this.now+delay,life:life??spec[2]/spec[3]*1000,alpha,vx,vy,gravity,frame,castId,group};this.effects.push(fx);if(delay)sprite.setVisible(false);return fx;
+  const fx={sprite,name,at:this.now+delay,motionAt:this.now+delay,life:life??spec[2]/spec[3]*1000,alpha,vx,vy,gravity,frame,castId,group};this.effects.push(fx);if(delay)sprite.setVisible(false);return fx;
  }
  play(name,p={}){
+  this.syncNow();
   if(name.startsWith('scavenger.')){this.s.scavengerPresentation?.play(name,p);return;}
   const {castId='standalone',x=0,y=0,angle=0}=p;
   if(name==='missile.charge'){
@@ -73,18 +81,22 @@ export default class BossVfx {
  sound(key,volume){if(this.s.cache.audio.exists(key))this.s.sound.play(key,{volume});}
  accent({hitstop=VFX_LIMITS.hitstop}={}){
   const s=this.s,c=s.cameras.main;if(s.overviewOpen||s.exporting||!s.sys.isActive())return;
-  this.zoomBase??=c.zoom;this.zoomAt=this.now;c.setZoom(this.zoomBase*VFX_LIMITS.zoom);
+  this.syncNow();this.zoomBase??=c.zoom;this.zoomAt=this.now;c.setZoom(this.zoomBase*VFX_LIMITS.zoom);
   const p=s.player.body.center;
   const flash=s.add.image(p.x,p.y,'vfx-white').setDisplaySize(c.width/c.zoom,c.height/c.zoom).setDepth(7999).setAlpha(VFX_LIMITS.flashAlpha);
   // Warning graphics live above impact layers; white overlay remains below the UI.
   s.uiCamera?.ignore(flash);this.metrics.flashes++;
   const hide=()=>{flash.destroy();};s.game.events.once('postrender',hide);
   this.flashCleanup=()=>{s.game.events.off('postrender',hide);if(flash.active)flash.destroy();};
-  this.metrics.hitstops++;s.sys.pause();
-  this.resumeTimer=setTimeout(()=>{this.resumeTimer=null;if(!this.dead&&s.sys.isPaused())s.sys.resume();},hitstop);
+  // UI, music and the scene keep running; the clock owns the finite world pause.
+  // Each adapter owns one reason, so shutdown cannot release a panel/map pause.
+  if(s.clocks?.pause&&s.clocks?.resume){
+   this.hitstopClock=s.clocks;this.hitstopClock.pause(this.hitstopReason,{durationMs:hitstop});this.metrics.hitstops++;
+  }else this.metrics.hitstopUnavailable++; // Historical preview cannot pause the entire scene.
  }
  update(time,delta){
-  const s=this.s;if(s.overviewOpen||s.exporting)return;const dt=Math.min(delta,50);this.now+=dt;
+  const s=this.s;if(s.overviewOpen||s.exporting)return;this.syncNow(delta);
+  const dt=Math.min(50,Math.max(0,this.now-this.lastUpdateWorld));this.lastUpdateWorld=this.now;
   if(this.zoomBase!==undefined){const t=Math.min(1,(this.now-this.zoomAt)/VFX_LIMITS.rebound);s.cameras.main.setZoom(this.zoomBase*(1+.02*(1-t)*(1-t)));if(t===1)this.zoomBase=undefined;}
   if(this.arsenal?.action?.kind==='missiles')this.arsenal.cannon.setVisible(false);
   const q=this.charge;
@@ -99,7 +111,9 @@ export default class BossVfx {
    const age=this.now-f.at;if(!f.sprite.active)continue;if(age<0)continue;
    if(age>=f.life){f.sprite.destroy();continue;}
    const spec=SHEETS[f.name];f.sprite.setVisible(true).setFrame(f.frame??Math.min(spec[2]-1,Math.floor(age*spec[3]/1000)));
-   f.vy+=f.gravity*dt/1000;f.sprite.x+=f.vx*dt/1000;f.sprite.y+=f.vy*dt/1000;
+   // A sprite born before this postupdate must not move through time before its birth.
+   const moveDt=Math.min(dt,Math.max(0,this.now-f.motionAt));f.motionAt=this.now;
+   f.vy+=f.gravity*moveDt/1000;f.sprite.x+=f.vx*moveDt/1000;f.sprite.y+=f.vy*moveDt/1000;
    f.weight=f.alpha*Math.min(1,(f.life-age)/Math.min(250,f.life));
    f.sprite.setAlpha(f.weight);
   }
@@ -109,5 +123,5 @@ export default class BossVfx {
   for(const layer of layers)layer.f.sprite.setAlpha(layerOpacity(layer,layers,player));this.metrics.peak=Math.max(this.metrics.peak,this.effects.length+this.missiles.size);
   for(const key of this.budgets.keys())if(!this.effects.some(f=>f.castId===key)&&![...this.missiles.values()].some(m=>m.castId===key)&&this.charge?.castId!==key)this.budgets.delete(key);
  }
- destroy(){this.dead=true;this.warning?.destroy();clearTimeout(this.resumeTimer);this.flashCleanup?.();this.s.events.off('postupdate',this.tick);if(this.zoomBase!==undefined)this.s.cameras.main.setZoom(this.zoomBase);for(const f of this.effects)f.sprite.destroy();for(const v of this.missiles.values())v.sprite.destroy();this.effects=[];this.missiles.clear();this.budgets.clear();}
+ destroy(){this.dead=true;this.warning?.destroy();this.hitstopClock?.resume(this.hitstopReason);this.flashCleanup?.();this.s.events.off('postupdate',this.tick);if(this.zoomBase!==undefined)this.s.cameras.main.setZoom(this.zoomBase);for(const f of this.effects)f.sprite.destroy();for(const v of this.missiles.values())v.sprite.destroy();this.effects=[];this.missiles.clear();this.budgets.clear();}
 }

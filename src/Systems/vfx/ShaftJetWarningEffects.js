@@ -104,7 +104,7 @@ export function shaftJetWarningOrigin(column, points = []) {
 }
 /** Approved pressure-warning textures; this object never controls the real front or damage. */
 export default class ShaftJetWarningEffects {
-  static preload(scene) { VfxAssetPackage.preload(scene, ID, BASE); }
+  static preload(scene) { VfxAssetPackage.preload(scene, ID, BASE, { sheets: SHEETS }); }
 
   constructor(scene, { assets, review = false, variants } = {}) {
     this.s = scene;

@@ -6,16 +6,16 @@ const root = path.resolve(__dirname, '..'), out = path.join(root, 'artifacts/vfx
 fs.mkdirSync(out, { recursive: true });
 if (fs.existsSync(path.join(out, 'checks.json'))) {
   const attemptId = Date.now(); fs.copyFileSync(path.join(out, 'checks.json'), path.join(out, 'previous-attempt-' + attemptId + '.json'));
-  for (const image of ['manual-diagonal-warning-live.png', 'manual-diagonal-warning-gray.png']) if (fs.existsSync(path.join(out, image))) fs.copyFileSync(path.join(out, image), path.join(out, 'previous-attempt-' + attemptId + '-' + image));
+  for (const image of ['manual-diagonal-warning-live.png', 'manual-diagonal-warning-gray.png', 'manual-phantom-interaction-live.png', 'manual-phantom-interaction-gray.png']) if (fs.existsSync(path.join(out, image))) fs.copyFileSync(path.join(out, image), path.join(out, 'previous-attempt-' + attemptId + '-' + image));
 }
 const bundled = path.join(process.env.USERPROFILE, '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/package.json');
 const { chromium } = createRequire(bundled)('playwright');
 const names = ['rush-warning', 'rush-dash', 'rush-stop', 'rush-hit', 'rush-end', 'phantom-release', 'phantom-pass-terrain', 'phantom-hit', 'phantom-parried'];
 const files = ['src/Scenes/FullPortScene.js', 'src/Systems/vfx/SpeedEventPresentation.js', 'src/Systems/vfx/SpeedPreviewPresentation.js',
-  'src/Systems/full-port/FullPortPressure.js', 'src/Systems/full-port/FullPortArsenal.js', 'assets/vfx/skills/scare/manifest.json', 'assets/vfx/skills/slaughter/manifest.json', 'src/Systems/vfx/PhantomInteractionPreview.js', 'assets/vfx/skills/slaughter/interaction/manifest.json'];
+  'src/Systems/full-port/FullPortPressure.js', 'src/Systems/full-port/FullPortArsenal.js', 'assets/vfx/skills/scare/manifest.json', 'assets/vfx/skills/slaughter/manifest.json', 'src/Systems/vfx/PhantomInteractionPreview.js', 'assets/vfx/skills/slaughter/interaction/manifest.json', 'src/Systems/vfx/BossVfx.js', 'src/Systems/vfx/MissileWarning.js', 'src/Systems/vfx/ShaftJetSteamPresentation.js', 'src/Systems/vfx/ShaftJetWarningEffects.js', 'src/Systems/vfx/VfxAssetPackage.js'];
 const sha = name => crypto.createHash('sha256').update(fs.readFileSync(path.join(root, name))).digest('hex');
 const report = { status: 'FAIL', started: new Date().toISOString(), checks: [], errors: [], fixtures: [], images: [], events: [],
-  scope: 'Real 1920x1080 FullPortScene/COMBAT_ZOOM event rehearsal on explicit speedPreview=1 only. Rush events are manual presentation fixtures: no new rush action, motion, collision, hit, damage, range or chained-skill acceptance is claimed. Boss coordinates remain its real body; rush payload speed is read from the current unmodified production getter. Phantom uses the real current slaughter action, actual motion and observed releases, then manually emits observation events. Initial actor positioning and isolation of unrelated navigation/skill selection are explicit fixtures; no geometry, damage, energy, velocity parameters, world clock, production source or material contract edits.',
+  scope: 'Real 1920x1080 FullPortScene/COMBAT_ZOOM: normal URL defaults and separate shaftSteamPreview=1 / missileVfxPreview=1 initialization gates, followed by speed event rehearsal on explicit speedPreview=1. Pressure warning remains enabled by default; steam dynamics and the historical missile library are not approved default performance. Rush events are manual presentation fixtures: no new rush action, motion, collision, hit, damage, range or chained-skill acceptance is claimed. Boss coordinates remain its real body; rush payload speed is read from the current unmodified production getter. Phantom uses the real current slaughter action, actual motion and observed releases, then manually emits observation events. Initial actor positioning and isolation of unrelated navigation/skill selection are explicit fixtures; no geometry, damage, energy, velocity parameters, world clock, production source or material contract edits.',
   sourceHashes: Object.fromEntries(files.map(n => [n, sha(n)])), knownGaps: ['New boss-core rush/phantom events have not been merged; native new-event integration remains pending.',
     'Rush event rehearsal does not prove 2600/s,1800 swept travel, damage125/cap250, prediction, walls, learning or Parry interruption rules.',
     'FX remain animation candidates with formal integration and dynamic visual approval false.', 'Phantom contact artwork is delivered and technical-preview-authorized only; manual contact events do not prove real terrain/hit/Parry triggers. Rush-hit/caster-separation slots remain empty.'], outputDirectory: out };
@@ -38,8 +38,8 @@ async function installRoute() {
     assert.equal(source.split(marker).length, 2); await route.fulfill({ response, body: source.replace(marker, 'window.__eventGame=new Phaser.Game(config);') });
   });
 }
-async function open(preview) {
-  await page.goto('http://127.0.0.1:8004/?scene=rework&area=underWest&combatLog=1' + (preview ? '&speedPreview=1' : ''), { waitUntil: 'domcontentloaded', timeout: 55000 });
+async function open(preview, extra = '') {
+  await page.goto('http://127.0.0.1:8004/?scene=rework&area=underWest&combatLog=1' + (preview ? '&speedPreview=1' : '') + extra, { waitUntil: 'domcontentloaded', timeout: 55000 });
   await wait(preview => { const s = window.__eventGame?.scene.getScene('FullPortScene'); return s?.ready && (!preview || s.speedPreviewPresentation?.ready); }, preview, 55000);
   await page.evaluate(() => {
     window.__eventRead = () => {
@@ -117,8 +117,22 @@ async function screenshot(prefix = 'manual-diagonal-warning') {
     await installRoute(); await open(false);
     await step('normal-URL-does-not-create-or-subscribe-preview', async () => {
       const state = await page.evaluate(names => { const s = window.__eventGame.scene.getScene('FullPortScene'); return { preview: !!s.speedPreviewPresentation,
-        subscriptions: Object.fromEntries(names.map(n => [n, s.events.listenerCount(n)])), previewTextures: s.textures.getTextureKeys().filter(k => k.startsWith('vfx-package:skills.scare:') || k.startsWith('vfx-package:skills.slaughter:') || k.startsWith('vfx-package:skills.slaughter.interaction:')) }; }, names);
-      assert.equal(state.preview, false); assert.deepEqual(Object.values(state.subscriptions), names.map(() => 0)); assert.equal(state.previewTextures.length, 0); report.normalURL = state;
+        steam: !!s.shaftJetPresentation, missile: !!s.vfx, pressureWarning: !!s.shaftJetWarningVfx?.ready, alternateMissileTexture: s.textures.exists('vfx-explosion'), steamOnlyTextures:s.textures.getTextureKeys().filter(k=>k.startsWith('vfx-package:skill.shaft-jet:eruption-')||k==='vfx-package:skill.shaft-jet:generated-nozzle-static'||k==='vfx-package:skill.shaft-jet:generated-nozzle-cool-static'), subscriptions: Object.fromEntries(names.map(n => [n, s.events.listenerCount(n)])), previewTextures: s.textures.getTextureKeys().filter(k => k.startsWith('vfx-package:skills.scare:') || k.startsWith('vfx-package:skills.slaughter:') || k.startsWith('vfx-package:skills.slaughter.interaction:')) }; }, names);
+      assert.equal(state.preview, false); assert.equal(state.steam,false); assert.equal(state.missile,false); assert.equal(state.pressureWarning,true); assert.equal(state.alternateMissileTexture,false); assert.equal(state.steamOnlyTextures.length,0); assert.deepEqual(Object.values(state.subscriptions), names.map(() => 0)); assert.equal(state.previewTextures.length, 0); report.normalURL = state;
+    });
+    await open(false, '&shaftSteamPreview=1');
+    await step('explicit-steam-preview-keeps-default-approved-pressure-warning', async () => {
+      const state = await page.evaluate(() => { const s = window.__eventGame.scene.getScene('FullPortScene');
+        return { steam:!!s.shaftJetPresentation?.ready, pressure:!!s.shaftJetWarningVfx?.ready,
+          missile:!!s.vfx, speed:!!s.speedPreviewPresentation, owned:s.shaftJetPresentation?.ownedSprites.length }; });
+      assert(state.steam && state.pressure); assert(!state.missile && !state.speed); assert.equal(state.owned,0); report.steamPreviewGate=state;
+    });
+    await open(false, '&missileVfxPreview=1');
+    await step('explicit-old-missile-library-preview-does-not-change-production-skill', async () => {
+      const state = await page.evaluate(() => { const s = window.__eventGame.scene.getScene('FullPortScene');
+        return { missile:!!s.vfx, texture:s.textures.exists('vfx-explosion'), steam:!!s.shaftJetPresentation,
+          speed:!!s.speedPreviewPresentation, effects:s.vfx?.effects.length, warning:!!s.vfx?.warning }; });
+      assert(state.missile && state.texture); assert(!state.steam && !state.speed); assert.equal(state.effects,0); assert(!state.warning); report.missileLibraryGate=state;
     });
     await open(true); await setup();
     await step('real-D-moves-player-with-unchanged-physics', async () => {

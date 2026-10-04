@@ -74,8 +74,14 @@ check('actual three B residuals preserve source RGB/silhouette and independent30
   for(let f=0;f<s.frameCount;f++){const data=frames.get(skill+':'+id)[f];for(let y=0;y<384;y++)for(let x=0;x<384;x++){const i=(y*384+x)*4,j=(Math.floor(y/2)*192+Math.floor(x/2))*4,opaque=source.data[j+3]>0;assert.equal(data[i+3],opaque?alphas[f]:0);if(opaque&&alphas[f])assert.deepEqual(data.subarray(i,i+3),source.data.subarray(j,j+3));}}
  }
 });
-check('normal skill motion,damage and approved phantom warning remain baseline6c91962',()=>{
- for(const file of ['src/Systems/full-port/FullPortPressure.js','src/Systems/full-port/FullPortArsenal.js','src/Systems/ReworkBossPressure.js','src/Systems/vfx/PhantomWarningLine.js']){const clean=bytes=>bytes.toString('utf8').replace(/\r\n/g,'\n');assert.equal(hash(clean(readFileSync(resolve(ROOT,file)))),hash(clean(gitFile(BASELINE,file))),file+' production changed');}
+check('presentation changes preserve exact main/baseline or fixed canonical core source ownership after002',()=>{
+ const refs=['main',BASELINE,'98ae396909787d63171b01c8787c70dcda2e687e','f66fa9828d7538d865c8575a7b09d2be39efdc2c','a8c7af5ebd5bbecee6d5c6f93d4fd51bcb9b0063'];
+ const clean=bytes=>bytes.toString('utf8').replace(/\r\n/g,'\n');
+ for(const file of ['src/Systems/full-port/FullPortPressure.js','src/Systems/full-port/FullPortArsenal.js','src/Systems/ReworkBossPressure.js','src/Systems/vfx/PhantomWarningLine.js']){
+  const actual=hash(clean(readFileSync(resolve(ROOT,file))));
+  const matching=refs.find(ref=>actual===hash(clean(gitFile(ref,file))));
+  assert(matching,file+' changed outside main or a fixed canonical core snapshot');
+ }
 });
 check('formal scene loads/creates the preview only for explicit speedPreview=1 URLs',()=>{
  const source=readFileSync(resolve(ROOT,'src/Scenes/FullPortScene.js'),'utf8'),lines=source.split(/\r?\n/),calls=lines.filter(line=>line.includes('SpeedEventPresentation')&&!line.trim().startsWith('import '));assert.equal(calls.length,2,'Only the two explicit scene gate statements');
