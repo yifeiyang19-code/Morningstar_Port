@@ -36,4 +36,4 @@ const profile = scene.bossCore.playerProfile();
 
 画像协议见[FullPort-player-profile-interface.md](FullPort-player-profile-interface.md)。所有记忆按世界时间60秒半衰期；无证据返回unknown，不能读取未来输入、鼠标目标或隐藏玩家意图。读画像不消耗随机种子，不触发布局或技能。
 
-本接口属于代码已实现待验收。今日合并main条件与证据通过信箱单独交付；不代表布局层、文字、后续切段目标或自由战斗平衡已完成。
+本接口属于已实现待验收。2026-10-04开发自测：BossAPI19项、画像23项专项PASS；`tools/acceptance_rush.cjs` 10步实机PASS、0浏览器错误，其中公共`scene.bossCore.requestSkill`验证申请结果、castId、目标仅影响首段及后续恢复真实玩家预判，真实F验证画像成功结算。证据在本地`artifacts/acceptance/rush-v2/2026-10-04T08-58-53-267Z/result.json`，未修改原技能冷却。今日合并main条件与证据通过信箱单独交付；不代表布局层、文字、其他目标能力或自由战斗平衡已完成。

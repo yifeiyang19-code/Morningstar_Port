@@ -52,4 +52,4 @@ const rate = profile.parry.successRate; // 缺乏已结算的真实尝试时为n
 
 ## 验证
 
-`node tools/check_full_port_player_profile.mjs`：2026-10-04，23项PASS，覆盖实际证据与未知值、阶段延迟、60世界秒衰减、方向/设施边界、真实格挡分母与双事件去重、不可见过滤、相关日志前置过滤、未来日志时间不推进采样、读数不修改随机种子、深拷贝、容量上限和清理。本轮未启动浏览器，实机与Boss调用桥接由核心总验收完成；检查通过不代表布局系统或自由战斗已获用户通过。
+`node tools/check_full_port_player_profile.mjs`：2026-10-04，23项PASS，覆盖实际证据与未知值、阶段延迟、60世界秒衰减、方向/设施边界、真实格挡分母与双事件去重、不可见过滤、相关日志前置过滤、未来日志时间不推进采样、读数不修改随机种子、深拷贝、容量上限和清理。实机`tools/acceptance_rush.cjs` 10步PASS、0浏览器错误，公共接口读取四指标并验证真实F结算1次成功/1次已结算；未在该场景产生的Blink和设施记录仍为unknown，不注入假证据。证据在本地`artifacts/acceptance/rush-v2/2026-10-04T08-58-53-267Z/result.json`。检查通过不代表布局系统或自由战斗已获用户通过。
