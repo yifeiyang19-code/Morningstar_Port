@@ -36,8 +36,8 @@ export function installBattleTextCanvas(scene, options = {}) {
   let destroyed = false;
   for (const flow of FLOWS) {
     const boss = flow === 'boss';
-    const text = scene.add.text(0, 0, '', {fontFamily: boss ? 'Microsoft YaHei, monospace' : 'Microsoft YaHei, sans-serif',
-      fontSize: layout.fontSize + 'px', color: COLORS[flow], backgroundColor: BACKGROUNDS[flow],
+    const text = scene.add.text(0, 0, '', {fontFamily: boss ? 'Consolas, Microsoft YaHei, monospace' : 'Microsoft YaHei, sans-serif',
+      fontSize: layout.fontSize + 'px', fontStyle: boss ? 'bold' : 'normal', color: COLORS[flow], backgroundColor: BACKGROUNDS[flow],
       lineSpacing: Math.round(layout.fontSize * 0.4), wordWrap: {width: layout.wrapWidth, useAdvancedWrap: true},
       padding: {x: layout.paddingX, y: layout.paddingY}});
     text.setOrigin(boss ? 0 : 1, 1).setScrollFactor(0).setVisible(false);

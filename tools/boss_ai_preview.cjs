@@ -20,15 +20,17 @@ function startPreview(port=8012){
         if(source.split(marker).length!==2){res.writeHead(500).end('Preview bootstrap marker changed');return;}
         data=source.replace(marker,`const bossAiParams = new URLSearchParams(location.search);
 const bossAiDiagnostic = bossAiParams.get('debug')==='1' && bossAiParams.get('cunningPhase')==='II';
+const bossAiSinglePloy = bossAiParams.get('cunningMode')!=='core-live';
+const bossAiLanguage = bossAiParams.get('lang')==='en'?'en':'zh';
 if(bossAiDiagnostic)config.fps={...config.fps,forceSetTimeOut:true};
 const bossAiGame = new Phaser.Game(config);
 import { installCunningGame } from './Systems/boss-ai/CunningBootstrap.js';
-installCunningGame(bossAiGame, bossAiDiagnostic?{phaseOverride:()=> 'II',diagnosticSinglePloy:true}:{});
+installCunningGame(bossAiGame, bossAiDiagnostic?{phaseOverride:()=> 'II',diagnosticSinglePloy:bossAiSinglePloy,language:bossAiLanguage}:{language:bossAiLanguage});
 import { installCunningPreviewControls } from './Systems/boss-ai/CunningPreviewControls.js';
-if(bossAiDiagnostic)bossAiGame.events.on('poststep',()=>{const s=bossAiGame.scene.getScene('FullPortScene');if(s?.ready&&s.cunning&&!s.cunningControls){s.cunningControls=true;installCunningPreviewControls(s);s.events.once('shutdown',()=>{s.cunningControls=false;});}});
+if(bossAiDiagnostic)bossAiGame.events.on('poststep',()=>{const s=bossAiGame.scene.getScene('FullPortScene');if(s?.ready&&s.cunning&&!s.cunningControls){s.cunningControls=true;installCunningPreviewControls(s,{diagnosticSinglePloy:bossAiSinglePloy});s.events.once('shutdown',()=>{s.cunningControls=false;});}});
 window.__bossAi = { game:bossAiGame, scene:()=>bossAiGame.scene.getScene('FullPortScene') };`);
       }
-      const type={'.js':'text/javascript','.mjs':'text/javascript','.html':'text/html','.png':'image/png','.jpg':'image/jpeg','.json':'application/json','.mp3':'audio/mpeg','.wav':'audio/wav','.ogg':'audio/ogg'};
+      const type={'.js':'text/javascript','.mjs':'text/javascript','.html':'text/html','.png':'image/png','.jpg':'image/jpeg','.json':'application/json','.mp3':'audio/mpeg','.wav':'audio/wav','.ogg':'audio/ogg','.webm':'video/webm'};
       res.writeHead(200,{'Content-Type':type[path.extname(file)]||'application/octet-stream','Cache-Control':'no-store'});res.end(data);
     });
   });

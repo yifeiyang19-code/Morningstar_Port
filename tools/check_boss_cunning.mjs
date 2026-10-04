@@ -14,7 +14,8 @@ function check(name, test) {
 function ployFixture(phase = 'II') {
   const f = { now: 0, phase, region: 'west', inactive: false, paused: false,
     profile: { left: 0, right: 6 }, geometry: { bossX: 100, playerX: 500, playerY: 100 },
-    setupAllowed: true, springAllowed: true, accepted: true, calls: [], advances: [], events: [] };
+    setupAllowed: true, springAllowed: true, accepted: true, calls: [], advances: [], events: [],
+    setupActor: null, ownedSetupActor: null, setupCastId: null, castMode: 'legacy-current-position' };
   const adapter = {
     now: () => f.now, phase: () => f.phase, region: () => f.region,
     inactive: () => f.inactive, paused: () => f.paused, profile: () => f.profile,
@@ -22,12 +23,24 @@ function ployFixture(phase = 'II') {
     canSpring: () => f.springAllowed,
     cast(skill, target, sequenceId) {
       f.calls.push({ skill, target: { ...target }, sequenceId });
-      return f.accepted ? { accepted: true, castId: skill === 'shaftJet' ? `shaft-native-${f.calls.length}` : null,
+      if (f.accepted && skill === 'scare') {
+        f.setupActor = { kind: 'scare', at: f.now, castId: f.setupCastId };
+        f.ownedSetupActor = f.setupActor;
+      }
+      return f.accepted ? { accepted: true, castId: skill === 'shaftJet' ? `shaft-native-${f.calls.length}` : f.setupCastId,
         actionAt: f.now, warningMs: skill === 'shaftJet' ? 1800 : 900,
-        lockedTarget: { ...target }, mode: 'legacy-current-position' } : { accepted: false, reason: 'native-rejected' };
+        lockedTarget: { ...target }, mode: f.castMode } : { accepted: false, reason: 'native-rejected' };
     },
-    advance(skill, delta) { f.advances.push({ skill, delta }); return true; }
+    advance(skill, delta) { f.advances.push({ skill, delta }); return true; },
+    // Fixture actor exists only after an accepted native setup. Same time/kind
+    // on a replacement object never proves ownership of that original action.
+    matchesSetupEvent(q, data) {
+      return q.mode === 'legacy-current-position' && data.castId == null && data.attack === 'scare' &&
+        !!f.ownedSetupActor && f.setupActor === f.ownedSetupActor &&
+        f.ownedSetupActor.kind === 'scare' && f.ownedSetupActor.at === q.setupAt;
+    }
   };
+  f.adapter = adapter;
   f.controller = new FullPortCunning(adapter, { emit: (kind, data) => f.events.push({ kind, ...data }) });
   f.tick = (ms = 0) => { f.now += ms; f.controller.tick(); };
   return f;
@@ -157,6 +170,112 @@ check('setup must complete before spring, with locked target and native warning 
   const q = springPloy(f), event = f.events.find(v => v.kind === 'ploy-spring');
   assert.equal(q.castId, 'shaft-native-2'); assert.equal(event.warningMs, 1800);
   assert.deepEqual(event.target, { x: 500, y: 100 }); assert.equal(f.calls.length, 2);
+});
+check('modern setup foreign ended and cancelled cannot advance or teach a break', () => {
+  const f = ployFixture(); f.castMode = 'core-guarded-request'; f.setupCastId = 'rush-actual-1';
+  const q = startPloy(f); assert.equal(q.setupCastId, 'rush-actual-1');
+  f.controller.observe('pressure-ended', { attack: 'scare', castId: 'rush-foreign' });
+  f.controller.observe('pressure-cancelled', { attack: 'scare', castId: 'rush-foreign', reason: 'parried' });
+  f.tick(); assert.equal(f.controller.current, q); assert.equal(q.stage, 'setup'); assert.equal(q.setupEnded, false);
+  assert.equal(f.controller.history.length, 0); assert.equal(f.controller.failures, 0);
+  assert.equal(f.calls.length, 1);
+});
+check('modern setup rejects missing cast IDs even with its original actor still present', () => {
+  const f = ployFixture(); f.castMode = 'core-guarded-request'; f.setupCastId = 'rush-actual-1';
+  const q = startPloy(f);
+  for (const data of [{ attack: 'scare' }, { attack: 'scare', castId: null }]) {
+    f.controller.observe('pressure-ended', data);
+    f.controller.observe('pressure-cancelled', { ...data, reason: 'parried' });
+  }
+  f.tick(); assert.equal(f.controller.current, q); assert.equal(q.stage, 'setup'); assert.equal(q.setupEnded, false);
+  assert.equal(f.controller.history.length, 0); assert.equal(f.controller.consecutiveBreaks, 0);
+});
+check('core accepted setup without ID cannot fall back to a legacy identity guess', () => {
+  const f = ployFixture(); f.castMode = 'core-guarded-request'; let guessed = 0;
+  f.adapter.matchesSetupEvent = () => { guessed++; return true; };
+  const q = startPloy(f); assert.equal(q.setupCastId, null);
+  f.controller.observe('pressure-ended', { attack: 'scare' });
+  f.controller.observe('pressure-cancelled', { attack: 'scare', reason: 'parried' });
+  f.tick(); assert.equal(f.controller.current, q); assert.equal(q.setupEnded, false);
+  assert.equal(f.controller.history.length, 0); assert.equal(guessed, 0);
+});
+check('modern matching setup ID alone authorizes ended and cancellation', () => {
+  for (const kind of ['pressure-ended', 'pressure-cancelled']) {
+    const f = ployFixture(); f.castMode = 'core-guarded-request'; f.setupCastId = 'rush-actual-1';
+    f.adapter.matchesSetupEvent = () => assert.fail('modern cast must not need legacy matcher');
+    const q = startPloy(f);
+    f.controller.observe(kind, { attack: 'scare', castId: q.setupCastId, reason: 'parried' });
+    if (kind === 'pressure-ended') {
+      f.tick(); assert.equal(q.stage, 'waiting'); assert.equal(f.controller.select(16), true);
+      assert.equal(f.calls.at(-1).skill, 'shaftJet'); assert.equal(f.controller.history.length, 0);
+    } else {
+      assert.equal(f.controller.current, null); assert.equal(f.controller.history.at(-1).result, 'countered');
+      assert.equal(f.controller.history.length, 1);
+    }
+  }
+});
+check('legacy replacement actor at the same native time cannot authorize castless setup results', () => {
+  const f = ployFixture(), q = startPloy(f), owned = f.ownedSetupActor;
+  f.setupActor = { ...owned };
+  f.controller.observe('pressure-ended', { attack: 'scare' });
+  f.controller.observe('pressure-cancelled', { attack: 'scare', reason: 'parried' });
+  f.tick(); assert.equal(f.controller.current, q); assert.equal(q.setupEnded, false);
+  assert.equal(f.controller.history.length, 0); assert.equal(f.controller.failures, 0);
+  f.setupActor = owned; f.controller.observe('pressure-ended', { attack: 'scare' }); f.tick();
+  assert.equal(q.stage, 'waiting');
+});
+check('legacy explicit foreign ID is rejected despite the correct current actor', () => {
+  const f = ployFixture(), q = startPloy(f);
+  f.controller.observe('pressure-ended', { attack: 'scare', castId: 'rush-foreign' });
+  f.controller.observe('pressure-cancelled', { attack: 'scare', castId: 'rush-foreign', reason: 'parried' });
+  f.tick(); assert.equal(f.controller.current, q); assert.equal(q.setupEnded, false);
+  assert.equal(f.controller.history.length, 0); assert.equal(f.controller.consecutiveBreaks, 0);
+});
+check('legacy exact owned action authorizes correct castless ended and ordinary cancelled', () => {
+  for (const kind of ['pressure-ended', 'pressure-cancelled']) {
+    const f = ployFixture(), q = startPloy(f);
+    f.controller.observe(kind, { attack: 'scare', reason: 'interrupted' });
+    if (kind === 'pressure-ended') { f.tick(); assert.equal(q.stage, 'waiting'); assert.equal(q.setupEnded, true); }
+    else { assert.equal(f.controller.current, null); assert.equal(f.controller.history.at(-1).result, 'aborted'); }
+    assert.equal(f.controller.failures, 0); assert.equal(f.controller.consecutiveBreaks, 0);
+  }
+});
+check('legacy matcher absence and actor disappearance never authorize setup completion', () => {
+  for (const mode of ['no-matcher', 'cleared-actor', 'wrong-time']) {
+    const f = ployFixture(), q = startPloy(f);
+    if (mode === 'no-matcher') delete f.adapter.matchesSetupEvent;
+    if (mode === 'cleared-actor') f.setupActor = null;
+    if (mode === 'wrong-time') f.setupActor.at++;
+    f.controller.observe('pressure-ended', { attack: 'scare' });
+    f.controller.observe('pressure-cancelled', { attack: 'scare', reason: 'parried' });
+    f.tick(); assert.equal(f.controller.current, q, mode); assert.equal(q.setupEnded, false, mode);
+    assert.equal(f.controller.history.length, 0, mode);
+  }
+});
+check('native legacy matcher keeps real actor identity, setup time, attack and no-ID boundaries', () => {
+  const f = nativeFixture(), cast = f.adapter.cast('scare', { x: 500, y: 200 }, 'identity');
+  const q = { mode: cast.mode, setupAt: cast.actionAt, setupCastId: cast.castId }, actor = f.p.action;
+  assert.equal(f.adapter.matchesSetupEvent(q, { attack: 'scare' }), true);
+  assert.equal(f.adapter.matchesSetupEvent(q, { attack: 'gravity' }), false);
+  assert.equal(f.adapter.matchesSetupEvent(q, { attack: 'scare', castId: 'foreign' }), false);
+  assert.equal(f.adapter.matchesSetupEvent({ ...q, setupAt: q.setupAt + 1 }, { attack: 'scare' }), false);
+  assert.equal(f.adapter.matchesSetupEvent({ ...q, mode: 'core-guarded-request' }, { attack: 'scare' }), false);
+  f.p.action = { ...actor }; assert.equal(f.adapter.matchesSetupEvent(q, { attack: 'scare' }), false);
+  f.p.action = actor; assert.equal(f.adapter.matchesSetupEvent(q, { attack: 'scare' }), true);
+  f.p.action = null; assert.equal(f.adapter.matchesSetupEvent(q, { attack: 'scare' }), false);
+});
+check('actual installer associates legacy setup result only before native action clears', () => {
+  for (const kind of ['pressure-ended', 'pressure-cancelled']) {
+    const f = nativeFixture(), installed = installFullPortCunning(f.scene);
+    f.scene.events.emit('preupdate'); f.e.clock = installed.controller.nextAt; assert.equal(f.p.selectAttack(16), true);
+    const q = installed.controller.current, actor = f.p.action;
+    f.p.action = { ...actor }; f.e.log(kind, { attack: 'scare', reason: 'interrupted' });
+    assert.equal(installed.controller.current, q); assert.equal(q.setupEnded, false);
+    f.p.action = actor; f.e.log(kind, { attack: 'scare', reason: 'interrupted' });
+    if (kind === 'pressure-ended') { assert.equal(q.setupEnded, true); f.p.action = null; f.scene.events.emit('preupdate'); assert.equal(q.stage, 'waiting'); }
+    else { assert.equal(installed.controller.current, null); assert.equal(installed.controller.history.at(-1).result, 'aborted'); }
+    assert.equal(installed.controller.failures, 0); installed.destroy();
+  }
 });
 check('wrong cast logs cannot finish or hit the current spring', () => {
   const f = ployFixture(); startPloy(f); springPloy(f);
@@ -313,6 +432,10 @@ check('legacy casting preserves current-point targeting, native warnings and nat
   const jet = f.adapter.cast('shaftJet', { x: 99999, y: -99999 }, 'ploy-test');
   assert.equal(jet.warningMs, 1800); assert.equal(jet.castId, 'shaft-native-1');
   assert.equal(f.p.shaftJet.action.columns[0].x, 500);
+  assert.deepEqual(jet.lockedTarget,{x:500,y:200});
+  assert.deepEqual(jet.lockedColumns,f.p.shaftJet.action.columns);
+  assert.notEqual(jet.lockedColumns[0],f.p.shaftJet.action.columns[0]);
+  jet.lockedColumns[0].x=800; assert.equal(f.p.shaftJet.action.columns[0].x,500);
   assert.equal(JSON.stringify({ player: f.scene.player, boss: f.scene.boss }), beforeActors);
   assert.deepEqual({ nextScare: f.p.nextScare, readyAt: f.p.shaftJet.readyAt, nextAttack: f.e.nextAttack }, { nextScare: f.e.clock + 8000, readyAt: f.e.clock + 30000, nextAttack: restBefore });
 });

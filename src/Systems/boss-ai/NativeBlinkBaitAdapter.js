@@ -140,5 +140,5 @@ export default class NativeBlinkBaitAdapter extends NativeCunningAdapter {
     return { known, status: known ? row.status : 'unknown', active, dangerous: !!dangerous,
       castId: id, reason: row.reason ?? null };
   }
-  destroy() { if (this.dead) return; this.dead = true; this.casts.clear(); this.pending = null; this.lastArsenalTerminal = null; }
+  destroy() { if (this.dead) return; this.dead = true; this.casts.clear(); this.pending = null; this.lastArsenalTerminal = null; super.destroy(); }
 }

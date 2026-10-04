@@ -91,7 +91,7 @@ check('region changes abort one sequence without starting another or rearming gl
 });
 check('shaft spring uses the same budget and preserves target/normal skill call', () => {
   const f = fixture(); f.due(); const next = f.s.snapshot().nextAt;
-  f.s.observe('pressure-ended', {attack: 'scare'}); f.s.tick();
+  f.s.observe('pressure-ended', {attack: 'scare',castId:f.s.current.setupCastId}); f.s.tick();
   assert.equal(f.s.current.stage, 'waiting'); assert.equal(f.s.select(16), true);
   assert.equal(f.casts[1].skill, 'shaftJet'); assert.deepEqual(f.casts[1].target, {x: 1100, y: 80});
   assert.equal(f.s.snapshot().nextAt, next); assert.equal(f.s.current.stage, 'spring');

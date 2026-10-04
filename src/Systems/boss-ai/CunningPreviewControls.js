@@ -1,10 +1,11 @@
 // Explicit debug-only initial-position fixture and evidence capture.
 // Movement after setup is always the player's real input; no sample injection.
 import { FLOORS } from '../full-port/FullPortLayout.js';
-export function installCunningPreviewControls(scene){
+export function installCunningPreviewControls(scene,options={}){
+  const isolated=options.diagnosticSinglePloy??true;
   const host=document.createElement('details');host.open=true;
   Object.assign(host.style,{position:'fixed',right:'10px',top:'130px',zIndex:10000,width:'280px',padding:'8px',background:'#061520ee',color:'#e5f4ff',font:'12px monospace'});
-  host.innerHTML='<summary>Boss AI 诊断 · 阶段 II</summary><p>只布置初始演员，后续用真实 A/D、Dash、Q。禁用无关单招，不改HP、技能或时钟。</p>';
+  host.innerHTML='<summary>Boss AI 诊断 · 阶段 II</summary><p>只布置初始演员，后续用真实 A/D、Dash、Q。'+(isolated?'隔离无关单招。':'保留原生单招，供真实威胁画像验收。')+'不改HP、技能或时钟。</p>';
   const output=document.createElement('output');output.setAttribute('aria-label','Boss AI 实时状态');output.style.whiteSpace='pre-wrap';
   const inputs=[],samples=[];let recorder,chunks=[],videoSaved=null,scenario='herding',lastSample=-Infinity,captureSerial=0,pendingCapture=null;
   const e=scene.encounter,game=scene.game;game.canvas.tabIndex=0;
@@ -20,7 +21,7 @@ export function installCunningPreviewControls(scene){
     }
     // Keep the native traversal and attack preparation; only unrelated selection is isolated.
     inputs.length=0;samples.length=0;scenario='herding-'+Date.now();
-    host.dataset.fixture=JSON.stringify({playerX:1700,bossX:scene.boss.body.center.x,bossFeet:scene.boss.body.bottom,floor:FLOORS.G,phase:'II',nativeFallback:false,initialPositionOnly:true});
+    host.dataset.fixture=JSON.stringify({playerX:1700,bossX:scene.boss.body.center.x,bossFeet:scene.boss.body.bottom,floor:FLOORS.G,phase:'II',nativeFallback:!isolated,ordinarySingleAttacksEnabled:!isolated,coreInstalled:!!scene.cunning?.adapter.core?.playerProfile,profileSource:scene.cunning?.adapter.core?.playerProfile?'core-observed-events':'legacy-learning',initialPositionOnly:true});
   });
   button('开始实机录像',()=>{
     if(recorder?.state==='recording')throw Error('录像已在进行');
@@ -42,7 +43,7 @@ export function installCunningPreviewControls(scene){
   scene.events.on('battle-text-shown',textCapture);
   const key=event=>inputs.push({key:event.key,code:event.code,keyCode:event.keyCode,type:event.type,worldAt:e.clock,uiAt:performance.now()});
   const pointer=event=>{const label=event.target?.textContent?.trim();if(['左行','右行','停止左行','停止右行','下穿斜坡','停止下穿斜坡'].includes(label))inputs.push({type:'native-panel-click',control:label,worldAt:e.clock,uiAt:performance.now()});};
-  document.addEventListener('click',pointer);
+  document.addEventListener('click',pointer,true);
   window.addEventListener('keydown',key);window.addEventListener('keyup',key);
   const tick=()=>{
     const b=scene.player.body,snapshot=scene.cunning?.snapshot();
@@ -54,5 +55,5 @@ export function installCunningPreviewControls(scene){
     output.textContent='世界 '+(e.clock/1000).toFixed(1)+'s · HP '+Math.round(e.hp)+'\n玩家 '+Math.round(b.center.x)+' Boss '+Math.round(scene.boss.body.center.x)+'\n画像 ←'+(state.left??0).toFixed(2)+' →'+(state.right??0).toFixed(2)+'\n'+(snapshot?.current?.stage??'等待')+' · 下一局 '+Math.ceil(Math.max(0,(snapshot?.nextAt??0)-e.clock)/1000)+'s\n'+JSON.stringify(snapshot?.history?.at(-1)??{});
   };
   host.append(output);document.body.append(host);scene.events.on('postupdate',tick);
-  scene.events.once('shutdown',()=>{if(recorder?.state==='recording')recorder.stop();document.removeEventListener('click',pointer);scene.events.off('battle-text-shown',textCapture);window.removeEventListener('keydown',key);window.removeEventListener('keyup',key);scene.events.off('postupdate',tick);host.remove();});
+  scene.events.once('shutdown',()=>{if(recorder?.state==='recording')recorder.stop();document.removeEventListener('click',pointer,true);scene.events.off('battle-text-shown',textCapture);window.removeEventListener('keydown',key);window.removeEventListener('keyup',key);scene.events.off('postupdate',tick);host.remove();});
 }

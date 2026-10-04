@@ -51,7 +51,7 @@ export default class FullPortCunning {
     const g=this.a.geometry(),sequenceId='ploy-'+(++this.serial),target={x:g.playerX,y:g.playerY};
     const cast=this.a.cast('scare',target,sequenceId);if(!cast?.accepted)return null;
     this.current={ployId:'shaft-herding',sequenceId,at:this.a.now(),originX:g.bossX,direction:choice.direction,
-      score:choice.score,stage:'setup',setupAt:cast.actionAt,setupEnded:false,hit:false,castId:null,mode:cast.mode};
+      score:choice.score,stage:'setup',setupAt:cast.actionAt,setupCastId:cast.castId??null,setupEnded:false,hit:false,castId:null,mode:cast.mode};
     this.nextAt=this.a.now()+this.t.intervals[this.phase];
     this.event('ploy-start',{ployId:'shaft-herding',sequenceId,region:'west',setupSkill:'scare',
       direction:choice.direction<0?'left':'right',score:choice.score,effectiveSamples:choice.effectiveSamples,
@@ -65,7 +65,7 @@ export default class FullPortCunning {
       this.end('countered','environment-counter');return;
     }
     if(kind==='parry-success'&&q.stage==='setup'){this.end('countered','setup-parried');return;}
-    if(q.stage==='setup'&&data.attack==='scare'){
+    if(q.stage==='setup'&&data.attack==='scare'&&(q.setupCastId!==null?data.castId===q.setupCastId:q.mode==='legacy-current-position'&&this.a.matchesSetupEvent?.(q,data)===true)){
       if(kind==='pressure-ended')q.setupEnded=true;
       if(kind==='pressure-cancelled')this.end(data.reason==='parried'?'countered':'aborted',data.reason??'setup-cancelled');
     }

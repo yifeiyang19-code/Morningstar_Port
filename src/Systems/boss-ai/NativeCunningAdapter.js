@@ -5,7 +5,7 @@ import { REGIONS } from '../full-port/FullPortLayout.js';
 export default class NativeCunningAdapter {
   constructor(scene,{coreAdapter=null,phaseOverride=null,tuning}={}) {
     this.s=scene;this.e=scene.encounter;this.p=this.e.pressure;
-    this.core=coreAdapter??scene.bossCore??this.e.bossAPI??null;this.phaseOverride=phaseOverride;this.tuning=tuning;
+    this.core=coreAdapter??scene.bossCore??this.e.bossAPI??null;this.phaseOverride=phaseOverride;this.tuning=tuning;this.legacySetupActor=null;
   }
   now(){return this.e.clock;}
   phase(){return this.core?.getBossCombatPhase?.()??this.phaseOverride?.()??cunningPhase(this.e.energy,this.tuning);}
@@ -59,10 +59,16 @@ export default class NativeCunningAdapter {
     const accepted=skill==='scare'?this.p.start('scare'):skill==='shaftJet'?this.p.shaftJet.start():false;
     if(!accepted)return {accepted:false,reason:'native-rejected'};
     const action=skill==='scare'?this.p.action:this.p.shaftJet.action;
+    if(skill==='scare')this.legacySetupActor=action;
+    const columns=skill==='shaftJet'&&Array.isArray(action?.columns)?action.columns.map(c=>({...c})):null;
+    let lockedTarget=skill==='scare'&&Number.isFinite(action?.x)&&Number.isFinite(action?.y)?{x:action.x,y:action.y}:null;
+    if(columns?.length&&columns.every(c=>Number.isFinite(c.x)&&Number.isFinite(c.bottomY)))lockedTarget={x:(Math.min(...columns.map(c=>c.x))+Math.max(...columns.map(c=>c.x)))/2,y:columns[0].bottomY};
     return {accepted:true,castId:action?.id??action?.castId??null,
       actionAt:action.at,warningMs:action.warningMs??900,
-      lockedTarget:{x:action.x??action.columns?.[0]?.x,y:action.y??this.s.player.body.center.y},
+      lockedTarget,lockedColumns:columns,
       mode:'legacy-current-position'};
   }
+  matchesSetupEvent(q,data){return q.mode==='legacy-current-position'&&q.setupCastId===null&&data.castId==null&&data.attack==='scare'&&this.p.action===this.legacySetupActor&&this.legacySetupActor?.kind==='scare'&&this.legacySetupActor.at===q.setupAt;}
+  destroy(){this.legacySetupActor=null;}
   advance(skill,delta){return skill==='scare'?this.p.updateAction(delta):this.p.shaftJet.update(delta);}
 }
