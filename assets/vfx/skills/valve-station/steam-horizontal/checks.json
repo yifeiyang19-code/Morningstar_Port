@@ -1,0 +1,161 @@
+{
+  "status": "implemented-awaiting-review",
+  "authorizedForCoreIntegration": false,
+  "runtimePreviewAuthorized": false,
+  "technicalPreviewAuthorized": false,
+  "dynamicVisualApproved": false,
+  "offlinePreviewOnly": true,
+  "counts": {
+    "sheets": 7,
+    "frames": 50,
+    "animations": 7
+  },
+  "sourceVerticalUnchanged": true,
+  "sourceVerticalManifestHash": "52994150b9f241e2928ec032e4e4b9c5fc082f48c0231013e3cda163f2a3a353",
+  "sourceHashes": {
+    "boss-vent-outer-loop": "1f67b55e763bcb472fcb66099ed547c2242a14790dfc4e5578b793e33a2454b9",
+    "boss-vent-core-loop": "c1b69308bc5a23a6670839815dc799a7c7664f1338cf82f1371a07abf5a78f01",
+    "boss-vent-root-loop": "e32bc72fd2471a414cfe81cc0d12f36b23c768b29ac9459cf3b09341b64ce0f5",
+    "boss-vent-head-loop": "c33fc71b7e008eff1666308572bda0d33538b010ddc3191d9f34f329a61ebef9",
+    "boss-leak-open": "c615377fe0a277fee1f69b7ec995473c89e5a883098a0c28d8e274765d0e1de1",
+    "boss-leak-close": "b164d9f1aed697556e4087c9638c4d1feeea4e08a415b2622821298aef6b769b",
+    "boss-residue": "dbf1b90d1ca566e1d0bd6f6d5492a0ae50e2c75585f08e179ee0d23706934462"
+  },
+  "transposeProof": [
+    {
+      "id": "boss-vent-outer-loop-right",
+      "frameSize": [
+        192,
+        72
+      ],
+      "pivot": {
+        "x": 96,
+        "y": 36
+      },
+      "mirrorPivot": {
+        "x": 96,
+        "y": 36
+      },
+      "rotateBackPixelMismatch": 0,
+      "frames": 8,
+      "sourceHash": "1f67b55e763bcb472fcb66099ed547c2242a14790dfc4e5578b793e33a2454b9"
+    },
+    {
+      "id": "boss-vent-core-loop-right",
+      "frameSize": [
+        192,
+        72
+      ],
+      "pivot": {
+        "x": 96,
+        "y": 36
+      },
+      "mirrorPivot": {
+        "x": 96,
+        "y": 36
+      },
+      "rotateBackPixelMismatch": 0,
+      "frames": 8,
+      "sourceHash": "c1b69308bc5a23a6670839815dc799a7c7664f1338cf82f1371a07abf5a78f01"
+    },
+    {
+      "id": "boss-vent-root-loop-right",
+      "frameSize": [
+        72,
+        168
+      ],
+      "pivot": {
+        "x": 12,
+        "y": 84
+      },
+      "mirrorPivot": {
+        "x": 60,
+        "y": 84
+      },
+      "rotateBackPixelMismatch": 0,
+      "frames": 8,
+      "sourceHash": "e32bc72fd2471a414cfe81cc0d12f36b23c768b29ac9459cf3b09341b64ce0f5"
+    },
+    {
+      "id": "boss-vent-head-loop-right",
+      "frameSize": [
+        48,
+        96
+      ],
+      "pivot": {
+        "x": 45,
+        "y": 48
+      },
+      "mirrorPivot": {
+        "x": 3,
+        "y": 48
+      },
+      "rotateBackPixelMismatch": 0,
+      "frames": 8,
+      "sourceHash": "c33fc71b7e008eff1666308572bda0d33538b010ddc3191d9f34f329a61ebef9"
+    },
+    {
+      "id": "boss-leak-open-right",
+      "frameSize": [
+        24,
+        72
+      ],
+      "pivot": {
+        "x": 6,
+        "y": 36
+      },
+      "mirrorPivot": {
+        "x": 18,
+        "y": 36
+      },
+      "rotateBackPixelMismatch": 0,
+      "frames": 6,
+      "sourceHash": "c615377fe0a277fee1f69b7ec995473c89e5a883098a0c28d8e274765d0e1de1"
+    },
+    {
+      "id": "boss-leak-close-right",
+      "frameSize": [
+        24,
+        72
+      ],
+      "pivot": {
+        "x": 6,
+        "y": 36
+      },
+      "mirrorPivot": {
+        "x": 18,
+        "y": 36
+      },
+      "rotateBackPixelMismatch": 0,
+      "frames": 6,
+      "sourceHash": "b164d9f1aed697556e4087c9638c4d1feeea4e08a415b2622821298aef6b769b"
+    },
+    {
+      "id": "boss-residue-right",
+      "frameSize": [
+        72,
+        168
+      ],
+      "pivot": {
+        "x": 36,
+        "y": 84
+      },
+      "mirrorPivot": {
+        "x": 36,
+        "y": 84
+      },
+      "rotateBackPixelMismatch": 0,
+      "frames": 6,
+      "sourceHash": "dbf1b90d1ca566e1d0bd6f6d5492a0ae50e2c75585f08e179ee0d23706934462"
+    }
+  ],
+  "backgroundUnchangedHash": "69d0d51c455c275b671c984dbbd28d1814ac47c5223d33a9436af553a2c77bff",
+  "gif": {
+    "decodedFrames": 122,
+    "normalDurationMs": 9760,
+    "quarterDurationMs": 39040,
+    "decodedPixelsEqual": true
+  },
+  "coreDataProvenance": "6b8a27a22f43e84451abd3c13570b96a5e6eb9ad",
+  "maxFileBytes": 1044984
+}
