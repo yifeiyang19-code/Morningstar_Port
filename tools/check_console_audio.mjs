@@ -232,6 +232,33 @@ mapped.emit('console-orbital-strike', { ...lock('missing-mapped'), hitBoss: fals
 assert.equal(mapped.sounds.length, mappedCount, 'catalogued but uncached mappings skip cleanly');
 closeFixture(mapped);
 
+// A fired warning must retire when the real combat panel returns to inspection.
+// Closing the console preserves the active world effect, inspection does not.
+const inspection = fixture();
+const inspectionExternal = inspection.mixer.playKey('cc0_warning_lock', { bus: 'sfx', loop: true });
+inspection.emit('console-orbital-lock', lock('inspection-live'));
+const inspectionWarning = lastTrack(inspection).sound;
+inspection.emit('console-close', { reason: 'manual' });
+assert(!inspectionWarning.dead, 'closing the panel preserves the fired warning');
+inspection.scene.inspection = true; inspection.step(50);
+assert(inspectionWarning.dead, 'returning to inspection must retire the orbital warning');
+assert.equal(inspection.adapter.orbitalLoops.size, 0);
+assert(!inspectionExternal.dead, 'inspection cleanup must preserve other mixer owners');
+const inspectionCount = inspection.sounds.length;
+inspection.emit('console-orbital-lock', lock('inspection-late'));
+inspection.emit('console-orbital-strike', { ...lock('inspection-late'), hitBoss: false });
+assert.equal(inspection.sounds.length, inspectionCount, 'inspection cannot start world console audio');
+inspection.emit('console-key-reject', { key: 1, reason: 'busy' });
+const inspectionUi = lastTrack(inspection).sound; inspection.step(50);
+assert(!inspectionUi.dead, 'actual console UI feedback remains available in inspection');
+inspection.scene.inspection = false; inspection.step(50);
+const resumedCount = inspection.sounds.length;
+inspection.emit('console-orbital-lock', lock('inspection-live'));
+assert.equal(inspection.sounds.length, resumedCount, 'retired warning replay must not resurrect');
+inspection.emit('console-orbital-lock', lock('new-battle-command'));
+assert(inspection.adapter.orbitalLoops.has('new-battle-command'));
+closeFixture(inspection);
+
 // Explicit stop/shutdown/retry destroy only this adapter's voices and listeners.
 const cleanup = fixture();
 const external = cleanup.mixer.playKey('cc0_warning_lock', { bus: 'sfx', loop: true, rate: 1.25, detune: -100 });

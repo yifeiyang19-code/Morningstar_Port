@@ -1589,3 +1589,9 @@
 - 正式West真实E/G及四步Cargo→V1路线通过，两次原生Rush各转V1一格；第三次18秒等待FAIL，完整原件在 `artifacts/acceptance/west-valves-formal-production/2026-10-04T13-53-36-553Z-boss-rush/`。合法静态ready点与Rush独立LOS在单招隔离夹具下不一致；只读复核见062/064，不据此改掩体、技能视线或宣称自由战斗死局。
 - S2真实E/D/E、相同定位冷/热Space、M双钟冻结、R清理8/8实际通过，页面错误0/208来源前后相同；66/80真实prePhysics及72/79原生worldstep检验托升cap和正残余重力，升高251.25→266.5333仅辅助。实际静止Boss每3000ms+.01总账通过；证据 `artifacts/acceptance/engine-S2-airflow/2026-10-04T14-06-01-933Z/`、063。三个公开setup不算S2通行或飞行Boss证明。
 - 自然右塔记录中发现固定世界落点在横移P6边缘逐帧失效；仅改Pursuit内部保存同一真实支撑的相对落点，原完整机体/支撑/入镜/近玩家复核、撤销条件及原计时保持。新生产15回归、旧Pursuit10组、诱饵24项通过。未改Tower、技能、地图或素材；新头实机待独立运行，811旧证据不自动转授。三共享规则文档本次不改，main不合不推。
+
+
+### 2026-10-04 audio-core：巡览切换清理切片
+- 完整5184fe父源上，仅ConsoleAudioAdapter六行补本适配器轨道循环退役和巡览world事件拒绝；原Console断言保留，加一组回归，Console/Mixer/双钟/边界四检查通过。AGENTS音频状态仍已实现待验收，不新增用户通过条目。
+- 隔离源码d1b29bf的真实E/主屏点击/关闭/返回巡览/busy1/R切片首轮PASS；玩家初始定位明确不算路线，AI、HP、注册与时钟未改。原39只属于父源5184fe。
+- 第二轮额外全ambience对象断言FAIL（3!=4）保留：原三条天气对象存活，bgm:machine按既有巡览规则停播。只读核对原件，不追加第三场、不改失败状态、不启保底。图/录像与两轮原result均为本地artifacts/audio/console-inspection-live*/，回执根信箱030。
