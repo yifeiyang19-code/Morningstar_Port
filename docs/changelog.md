@@ -1405,3 +1405,9 @@
 - Core811提供静态包络DATA后，桥侧仅在匿名deck dirty footprint中按原桥面y320/480及x交集补G02作者scope；legacy和有id/style/span/root的物件保持原bounds路径，Core接口、几何、清单与素材不动。East真实front-metal最高alpha y334.1667，旧概览clip top358.4风险补为307.2；没有把静态风险称作实机已发生故障。
 - 独立实际导入FullPortArtRenderer.bounds、当前集成4a69a2a的refreshRepairTerrain和BridgeRepair.restore，8/8坐标/外包专项通过；Canvas只记录裁剪而不栅格化，未证明自然20秒施工位图。首轮legacy高度字面475与实际475.00000000000006的fixture浮点失败已保留，改用冻结原公式精确比较，未删断言；原12项生命周期结果独立保留。当前集成三方运行文件merge exit0，语法/diff通过。
 - G02东端日常实机控件往返13500→13741→13544、脚点480且输入释放，1920×1080/0.48正式PNG及灰度留本地artifacts/bridge-source-compat。下载事件监听超时，但native Downloads原PNG与所见blob UUID一致，实际图已读；原机位JSON未下载，不伪造为原导出记录。正式图仍是完好默认素材，不宣称修复后的overview实机通过，观感及自然施工保持待验。
+
+### 2026-10-04 boss-core：完整811实际证据与移动支撑兼容修补
+- 固定完整811/正式Dock4f42，原未改验收39/39、P完整自然热周期10/10、正式六段各15世界秒施工11/11、右塔真实P1→P6充能/EMP11/11、真实控制台B10/10均实际运行；来源和定位/AI隔离边界见本地 `artifacts/mail/out/055`–`059`。B旧远程发动机夹具FAIL完整保留，修正为真实E/D/E及显式控制台定位；不声称全船路线、500净高、自然狂暴或观感已通过。
+- 正式West真实E/G及四步Cargo→V1路线通过，两次原生Rush各转V1一格；第三次18秒等待FAIL，完整原件在 `artifacts/acceptance/west-valves-formal-production/2026-10-04T13-53-36-553Z-boss-rush/`。合法静态ready点与Rush独立LOS在单招隔离夹具下不一致；只读复核见062/064，不据此改掩体、技能视线或宣称自由战斗死局。
+- S2真实E/D/E、相同定位冷/热Space、M双钟冻结、R清理8/8实际通过，页面错误0/208来源前后相同；66/80真实prePhysics及72/79原生worldstep检验托升cap和正残余重力，升高251.25→266.5333仅辅助。实际静止Boss每3000ms+.01总账通过；证据 `artifacts/acceptance/engine-S2-airflow/2026-10-04T14-06-01-933Z/`、063。三个公开setup不算S2通行或飞行Boss证明。
+- 自然右塔记录中发现固定世界落点在横移P6边缘逐帧失效；仅改Pursuit内部保存同一真实支撑的相对落点，原完整机体/支撑/入镜/近玩家复核、撤销条件及原计时保持。新生产15回归、旧Pursuit10组、诱饵24项通过。未改Tower、技能、地图或素材；新头实机待独立运行，811旧证据不自动转授。三共享规则文档本次不改，main不合不推。
