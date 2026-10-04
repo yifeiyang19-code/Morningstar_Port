@@ -136,3 +136,7 @@ metadata见`draft/eruption-column-animation.json`、`eruption-root-animation.jso
 接入：三态共享pivot(48,32)，对齐事件的起始楼板顶面，仅此处创建1口。预警显示warning，喷发显示hot并叠已批准eruption-root-vapor循环，热口是最亮源头；上层只叠eruption-floor-vapor。喷发衰减后切cool，按真实核心时钟冷却1–2秒后清除，地板恢复原样；cancel/R/shutdown立即清。每个单帧动画100ms/holdLast只表明保持一张图，不能当阶段或冷却时长。普通normal混合，新口在根汽下方；预警仍在蒸汽上方。
 
 当前授权是临时喷口静态方向、三口态正式素材与已有喷流接入。生成/冷却逐帧动画未制作，实机联调及整招玩家操作验收待核心交付。没有修改游戏代码，没有合并main。
+
+## 10/04整柱播放交付
+
+本轮指令的单张整柱纵向映射采用独立包[column/README.md](column/README.md)，8表43帧，原22表及批准记录不改。新柱身明确Y伸展专属例外，head/root/floor/nozzle保持原生；仅核心自有分支临时联调录制，新动态与正式接入仍待验收。素材合成证据放本地artifacts/1010/shaft-column/。
