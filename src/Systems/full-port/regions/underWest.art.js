@@ -9,7 +9,7 @@ export default {
   // Preview presentation only: do not set aDone/bDone or implement valve rules.
   const hideLegacy=()=>{
    const f=s.facilities;if(!f)return;
-   f.dark.setVisible(false);
+   f.dark?.setVisible?.(false);
    for(const n of f.interactables)if(n.kind==='dial'&&['A','B'].includes(n.id))
     for(const o of [n.up,n.down,n.lamp,n.label])o?.setVisible(false);
    for(const b of s.crateSprites||[])if(b.x>=160&&b.x<10844&&b.y>=6376){
