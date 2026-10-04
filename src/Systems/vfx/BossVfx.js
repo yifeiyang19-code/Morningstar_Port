@@ -71,14 +71,14 @@ export default class BossVfx {
    this.spawn('dust',x,y,{castId,depth:439,life:1200,delay:100,vy:-40,alpha:.32,group:'smoke'});
    for(let i=0;i<4;i++)this.spawn('debris',x,y,{castId,depth:443,life:700+i*80,frame:i,vx:(i-1.5)*115,vy:-150-(i%2)*100,gravity:600});
    // Dense salvos share a single impact accent; never chain a full-screen flash per missile.
-   if(this.now-this.lastImpact>=450){this.lastImpact=this.now;this.accent();this.sound('drone_bomb_explosion_clean',.24);this.sound('tumie_aftershock_clean',.1);}
+   if(this.now-this.lastImpact>=450){this.lastImpact=this.now;this.accent();this.sound('drone_bomb_explosion_clean',.24,{x,y});this.sound('tumie_aftershock_clean',.1,{x,y});}
   }else if(name==='missile.cancel'){
    if(this.charge?.castId===castId){this.charge.fx?.sprite.destroy();this.warning?.destroy();this.charge=null;}
    for(const [m,v] of this.missiles)if(v.castId===castId){v.sprite.destroy();this.missiles.delete(m);}
    // Completed explosions keep their own decay. Cancel only attached charge/projectile visuals.
   }
  }
- sound(key,volume){if(this.s.cache.audio.exists(key))this.s.sound.play(key,{volume});}
+ sound(key,volume,position){if(this.s.cache.audio.exists(key))return this.s.audioSystem?.playKey(key,{volume,position});}
  accent({hitstop=VFX_LIMITS.hitstop}={}){
   const s=this.s,c=s.cameras.main;if(s.overviewOpen||s.exporting||!s.sys.isActive())return;
   this.syncNow();this.zoomBase??=c.zoom;this.zoomAt=this.now;c.setZoom(this.zoomBase*VFX_LIMITS.zoom);
