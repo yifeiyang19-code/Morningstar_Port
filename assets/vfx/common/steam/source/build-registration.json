@@ -1,0 +1,59 @@
+{
+  "front": {
+    "sourceCrop": [
+      48,
+      43,
+      219,
+      255
+    ],
+    "targetSize": [
+      66,
+      82
+    ],
+    "targetOffset": [
+      15,
+      12
+    ],
+    "sharedAcrossFrames": true,
+    "sampling": "nearest",
+    "perFrameRecentering": false
+  },
+  "body": {
+    "sourceCrop": [
+      60,
+      21,
+      194,
+      244
+    ],
+    "targetSize": [
+      55,
+      92
+    ],
+    "targetOffset": [
+      20,
+      2
+    ],
+    "sharedAcrossFrames": true,
+    "sampling": "nearest",
+    "perFrameRecentering": false
+  },
+  "base": {
+    "sourceCrop": [
+      38,
+      32,
+      220,
+      215
+    ],
+    "targetSize": [
+      81,
+      82
+    ],
+    "targetOffset": [
+      7,
+      2
+    ],
+    "sharedAcrossFrames": true,
+    "sampling": "nearest",
+    "perFrameRecentering": false
+  }
+}
