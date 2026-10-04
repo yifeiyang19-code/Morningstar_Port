@@ -1,8 +1,13 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{createRequire}=require('node:module');
-const root=path.resolve(__dirname,'..'),out=path.join(root,'artifacts/acceptance/underwest-valve-revised-20261004');fs.mkdirSync(out,{recursive:true});
+const root=path.resolve(__dirname,'..'),acceptanceRoot=path.join(root,'artifacts/acceptance');
+const outOption=process.argv.find(v=>v.startsWith('--out='));assert(!outOption||outOption.slice(6).trim(),'--out requires a directory');
+const out=path.resolve(root,outOption?outOption.slice(6):'artifacts/acceptance/underwest-valve-revised-20261004');
+const assertInside=(base,target)=>{const relative=path.relative(base,target);assert(relative&&relative!=='..'&&!relative.startsWith('..'+path.sep)&&!path.isAbsolute(relative),'Output directory must stay inside this worktree artifacts/acceptance');};
+const realDirectory=directory=>{const suffix=[];let existing=directory;while(!fs.existsSync(existing)){suffix.unshift(path.basename(existing));existing=path.dirname(existing);}return path.resolve(fs.realpathSync(existing),...suffix);};
+assertInside(acceptanceRoot,out);assertInside(realDirectory(acceptanceRoot),realDirectory(out));fs.mkdirSync(out,{recursive:true});
 const pw=createRequire(path.join(process.env.USERPROFILE,'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/package.json'))('playwright');
 const connectionOnly=process.argv.includes('--connections-only'),photoOnly=process.argv.includes('--photos-only');
-const report={status:'FAIL',routes:[],captures:[],errors:[],scope:'Four independent continuous A/D + Space routes from Cargo G shaft lip, including descent. One initial local placement and G-on fixture per route; no Dash/Blink/intermediate positioning.'};
+const report={status:'FAIL',outputDirectory:out,routes:[],captures:[],errors:[],scope:'Four independent continuous A/D + Space routes from Cargo G shaft lip, including descent. One initial local placement and G-on fixture per route; no Dash/Blink/intermediate positioning.'};
 const save=()=>fs.writeFileSync(path.join(out,connectionOnly?'result-connections.json':photoOnly?'capture-only.json':'result.json'),JSON.stringify(report,null,2));
 (async()=>{const browser=await pw.chromium.launch({headless:true,channel:'msedge'});let page;try{
  page=await browser.newPage({viewport:{width:1920,height:1080},deviceScaleFactor:1});await page.route('**/*phaser.min.js',r=>r.fulfill({contentType:'text/javascript',body:fs.readFileSync(path.join(root,'artifacts/acceptance/c3-impact-20261004/phaser-3.80.1.min.js'))}));page.on('pageerror',e=>report.errors.push(String(e)));page.on('requestfailed',r=>report.errors.push(r.url()+':'+r.failure()?.errorText));
