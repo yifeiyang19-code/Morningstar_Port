@@ -132,6 +132,10 @@ export default class ConsoleAudioAdapter {
     if (sound) { this.owned.delete(sound); this.system.stopSound(sound); }
   }
 
+  stopOrbitalLoops() {
+    for (const id of this.orbitalLoops.keys()) this.endOrbital(id);
+  }
+
   own(sound) {
     if (!sound) return null;
     this.owned.add(sound);
@@ -150,6 +154,7 @@ export default class ConsoleAudioAdapter {
       if (!this.validUi(name, p) || !remember(this.seen, this.eventIdentity(name, p))) return false;
       return !!this.play(name, p);
     }
+    if (this.scene.inspection === true) { this.stopOrbitalLoops(); return false; }
     if (name === 'console-orbital-lock') {
       if (!identity(p.commandId) || !point(p.target) || !Number.isFinite(p.radius) || p.radius <= 0 ||
           !Number.isFinite(p.warningMs) || p.warningMs < 0 || this.orbitalLoops.has(p.commandId) ||
@@ -168,6 +173,7 @@ export default class ConsoleAudioAdapter {
     if (this.destroyed) return;
     this.syncIdentity();
     if (this.scene.gameOver || this.scene.encounter?.result || this.scene.consoleRules?.destroyed) this.stop();
+    else if (this.scene.inspection === true) this.stopOrbitalLoops();
     // worldMs is the central absolute clock; mixer clocks are relative.
     // Warning duration is owned by core and ends on its actual strike/end event.
   }

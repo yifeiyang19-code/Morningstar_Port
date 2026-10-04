@@ -2,7 +2,7 @@
 // not accept the new chained rush physics/rules: those are not in this checkout.
 const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict'), crypto = require('node:crypto');
 const { createRequire } = require('node:module');
-const root = path.resolve(__dirname, '..'), out = path.join(root, 'artifacts/vfx/speed-events-1004');
+const root = path.resolve(__dirname, '..'), out = path.join(root, 'artifacts/vfx/speed-events-1004', new Date().toISOString().replace(/[:.]/g, '-'));
 fs.mkdirSync(out, { recursive: true });
 if (fs.existsSync(path.join(out, 'checks.json'))) {
   const attemptId = Date.now(); fs.copyFileSync(path.join(out, 'checks.json'), path.join(out, 'previous-attempt-' + attemptId + '.json'));
@@ -11,7 +11,7 @@ if (fs.existsSync(path.join(out, 'checks.json'))) {
 const bundled = path.join(process.env.USERPROFILE, '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/package.json');
 const { chromium } = createRequire(bundled)('playwright');
 const names = ['rush-warning', 'rush-dash', 'rush-stop', 'rush-hit', 'rush-end', 'phantom-release', 'phantom-pass-terrain', 'phantom-hit', 'phantom-parried'];
-const files = ['src/Scenes/FullPortScene.js', 'src/Systems/vfx/SpeedEventPresentation.js', 'src/Systems/vfx/SpeedPreviewPresentation.js',
+const files = ['tools/check_speed_events_live.cjs', 'src/Scenes/FullPortScene.js', 'src/Systems/vfx/SpeedEventPresentation.js', 'src/Systems/vfx/SpeedPreviewPresentation.js',
   'src/Systems/full-port/FullPortPressure.js', 'src/Systems/full-port/FullPortArsenal.js', 'assets/vfx/skills/scare/manifest.json', 'assets/vfx/skills/slaughter/manifest.json', 'src/Systems/vfx/PhantomInteractionPreview.js', 'assets/vfx/skills/slaughter/interaction/manifest.json', 'src/Systems/vfx/BossVfx.js', 'src/Systems/vfx/MissileWarning.js', 'src/Systems/vfx/ShaftJetSteamPresentation.js', 'src/Systems/vfx/ShaftJetWarningEffects.js', 'src/Systems/vfx/VfxAssetPackage.js'];
 const sha = name => crypto.createHash('sha256').update(fs.readFileSync(path.join(root, name))).digest('hex');
 const report = { status: 'FAIL', started: new Date().toISOString(), checks: [], errors: [], fixtures: [], images: [], events: [],
@@ -246,7 +246,11 @@ async function frozenWorldScreenshot(prefix) {
       const frozenContacts = await read(); await frames(14);
       assert.deepEqual((await read()).vfx.interactionPreview.interactions, frozenContacts.vfx.interactionPreview.interactions);
       await tap('m');
+      // Wait for an actual endpoint before exercising hard cancellation. An
+      // endedAt on one slash must not turn interruption into whole-cast completion.
+      await wait(() => window.__eventRead().phantom?.strikes.some(q => Number.isFinite(q.endedAt)), null, 12000);
       await tap('m'); const pausedBeforeCancel = await read(); assert(pausedBeforeCancel.overview); assert(pausedBeforeCancel.sprites.length > 0);
+      assert(pausedBeforeCancel.phantom.strikes.some(q => Number.isFinite(q.endedAt)), 'Hard-cancel fixture reached an actual native endpoint');
       await page.evaluate(() => { const s = window.__eventGame.scene.getScene('FullPortScene'); s.encounter.pressure.cancel('event-rehearsal-cancel'); window.__restorePhantomObserver(); });
       await frames(4); const pausedAfterCancel = await read(); assert.equal(pausedAfterCancel.clock, pausedBeforeCancel.clock);
       assert.equal(pausedAfterCancel.sprites.length, 0, 'A true destroyed-source cancellation must clear presentation even while M freezes world time');
