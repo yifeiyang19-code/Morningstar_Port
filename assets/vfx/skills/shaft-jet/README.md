@@ -142,6 +142,8 @@ metadata见`draft/eruption-column-animation.json`、`eruption-root-animation.jso
 
 ## 10/04连续柱身滚动契约
 
+接口版本说明：前文 `bottomOffset=40` 记录的是旧 main 的兼容路径，本分支旧判定快照仍按其实际 tuning 查起始楼板；10/04新版 `shaft-jet-warning` 的每柱 `bottomY` 已是楼板顶面，配套核心 tuning 为0，特效直接对齐这个顶面，不再加40。两者都只锁定事件X所在的起始楼板，不对齐地图格栅、不改楼板实体碰撞；此说明不代表新版核心已在本分支实机联调通过。
+
 信箱001要求任意柱高无等距接缝、纹理连续上流、内外两层速度不同；与核心对齐沿原批准的原生连续UV重复采样，头/根/穿层/临时喷口独立。明确数据在[continuous-uv-contract.json](continuous-uv-contract.json)：外汽410/白芯1550源px/s，周期384，所有裁切共用起始楼板UV原点，所有帧全柱同相；原22表PNG/manifest未改。新事件bottomY为实际起始楼板顶面。当前整招实机动态仍待验收，不等于main获合并授权。
 
 此前column/的单速度整高映射准备保留为停用候选，授权已置false，不作为本轮交付；未启用单层蒸汽保底版。
