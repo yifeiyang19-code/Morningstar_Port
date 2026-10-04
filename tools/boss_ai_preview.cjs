@@ -2,11 +2,11 @@
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const {execFileSync}=require('node:child_process');
-function startPreview(port=8012,{nativeRoot=null}={}){
+function startPreview(port=8012,{nativeRoot=null,nativeRef='HEAD'}={}){
   let base=root,nativeRevision=null,nativeCode=null;
   if(nativeRoot){
     base=path.resolve(nativeRoot);
-    nativeRevision=execFileSync('git',['rev-parse','HEAD'],{cwd:base,encoding:'utf8'}).trim();
+    nativeRevision=execFileSync('git',['rev-parse','--verify','--end-of-options',nativeRef+'^{commit}'],{cwd:base,encoding:'utf8'}).trim();
     const tracked=execFileSync('git',['ls-tree','-r','--name-only',nativeRevision,'src','index.html'],{cwd:base,encoding:'utf8'}).trim().split(/\r?\n/);
     nativeCode=new Map(tracked.filter(name=>name==='index.html'||name.endsWith('.js')||name.endsWith('.mjs')).map(name=>[name,execFileSync('git',['show',nativeRevision+':'+name],{cwd:base,maxBuffer:8*1024*1024})]));
     if(!nativeCode.has('src/Systems/full-port/FullPortBossAPI.js'))throw Error('Native preview requires the committed public Boss API.');
@@ -56,4 +56,4 @@ window.__bossAi = { game:bossAiGame, scene:()=>bossAiGame.scene.getScene('FullPo
   return new Promise((resolve,reject)=>{server.once('error',reject);server.listen(port,'127.0.0.1',()=>resolve(server));});
 }
 module.exports={startPreview};
-if(require.main===module)startPreview(Number(process.argv[2])||8012,{nativeRoot:process.argv[3]||null}).then(s=>console.log('Formal Boss AI preview: http://127.0.0.1:'+s.address().port+'/?scene=rework&area=west')).catch(e=>{console.error(e);process.exitCode=1;});
+if(require.main===module)startPreview(Number(process.argv[2])||8012,{nativeRoot:process.argv[3]||null,nativeRef:process.argv[4]||'HEAD'}).then(s=>console.log('Formal Boss AI preview: http://127.0.0.1:'+s.address().port+'/?scene=rework&area=west')).catch(e=>{console.error(e);process.exitCode=1;});
