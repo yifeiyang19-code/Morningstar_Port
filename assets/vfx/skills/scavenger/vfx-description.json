@@ -96,6 +96,93 @@
       "status": "approved-to-implement"
     }
   ],
+  "signalDelivery": {
+    "status": "implemented-awaiting-review",
+    "directionApproval": "88035ca / 2026-09-29",
+    "body": {
+      "sheet": "signal-flare-loop",
+      "animation": "signal-flare-loop",
+      "file": "signal-flare-loop.png",
+      "frameSize": [
+        96,
+        144
+      ],
+      "pivot": {
+        "x": 48,
+        "y": 48
+      },
+      "durationsMs": [
+        80,
+        80,
+        80,
+        80
+      ],
+      "loop": true
+    },
+    "smoke": {
+      "sheet": "signal-smoke-puff",
+      "animation": "signal-smoke-puff",
+      "file": "signal-smoke-puff.png",
+      "frameSize": [
+        48,
+        48
+      ],
+      "pivot": {
+        "x": 24,
+        "y": 24
+      },
+      "durationsMs": [
+        100,
+        140,
+        180,
+        220,
+        260,
+        300
+      ],
+      "loop": false,
+      "alphaMaxByFrame": [
+        144,
+        112,
+        104,
+        80,
+        48,
+        24
+      ]
+    },
+    "scale": {
+      "numerator": 25,
+      "denominator": 12
+    },
+    "preview": "draft/signal-separated.gif",
+    "runtimeImplementedHere": false,
+    "placement": "Core samples actual projectile path; no baked flight path in either sheet",
+    "reviewScope": "Approved direction preserved; new split frames and gameplay integration not yet visually accepted",
+    "integrationAuthorization": {
+      "date": "2026-09-29",
+      "status": "approved-to-implement",
+      "assetCommit": "5d2a8b2",
+      "owner": "vfx-core",
+      "runtimeVerified": false
+    }
+  },
+  "runtimeIntegration": {
+    "status": "implemented-awaiting-review",
+    "module": "src/Systems/vfx/ScavengerAftermath.js",
+    "scope": [
+      "sky-response",
+      "afterbolt",
+      "current-spread",
+      "surface-flat-loop",
+      "lightning-scorch"
+    ],
+    "surfaceSupport": "horizontal only; ramps retain core cue",
+    "geometry": "authoritative live surfaceSpan; no invented contour",
+    "scorchLifetimeAssumptionMs": [
+      10000,
+      1000
+    ],
+    "signalSmokeMultiplier": 0.9
+  },
   "contourCoverageHandoff": {
     "status": "approved-to-implement",
     "totalArcLengthWorld": 900,
@@ -175,75 +262,6 @@
       "cancel": "core follows skill cancellation event; no lifetime restart"
     },
     "runtimeImplementedHere": false
-  },
-  "signalDelivery": {
-    "status": "implemented-awaiting-review",
-    "directionApproval": "88035ca / 2026-09-29",
-    "body": {
-      "sheet": "signal-flare-loop",
-      "animation": "signal-flare-loop",
-      "file": "signal-flare-loop.png",
-      "frameSize": [
-        96,
-        144
-      ],
-      "pivot": {
-        "x": 48,
-        "y": 48
-      },
-      "durationsMs": [
-        80,
-        80,
-        80,
-        80
-      ],
-      "loop": true
-    },
-    "smoke": {
-      "sheet": "signal-smoke-puff",
-      "animation": "signal-smoke-puff",
-      "file": "signal-smoke-puff.png",
-      "frameSize": [
-        48,
-        48
-      ],
-      "pivot": {
-        "x": 24,
-        "y": 24
-      },
-      "durationsMs": [
-        100,
-        140,
-        180,
-        220,
-        260,
-        300
-      ],
-      "loop": false,
-      "alphaMaxByFrame": [
-        144,
-        112,
-        104,
-        80,
-        48,
-        24
-      ]
-    },
-    "scale": {
-      "numerator": 25,
-      "denominator": 12
-    },
-    "preview": "draft/signal-separated.gif",
-    "runtimeImplementedHere": false,
-    "placement": "Core samples actual projectile path; no baked flight path in either sheet",
-    "reviewScope": "Approved direction preserved; new split frames and gameplay integration not yet visually accepted",
-    "integrationAuthorization": {
-      "date": "2026-09-29",
-      "status": "approved-to-implement",
-      "assetCommit": "5d2a8b2",
-      "owner": "vfx-core",
-      "runtimeVerified": false
-    }
   },
   "authorizedDeliveryBatch": {
     "date": "2026-09-29",

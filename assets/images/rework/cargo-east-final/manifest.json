@@ -1,0 +1,328 @@
+{
+  "status": "用户已通过",
+  "approval": "2026-09-30 approved current east lower live structure/material; lighting refinement requested separately; this screen only",
+  "approvedConcept": "docs/map-rework/cargo-whole/east-concept/Cargo-east-material-concept.png",
+  "scope": [
+    7232,
+    4096,
+    4000,
+    2250
+  ],
+  "pixelScale": "25/12",
+  "palette": "assets/palettes/cargo-concept.png",
+  "newModules": [
+    {
+      "name": "crate-blue-tall",
+      "file": "crate-blue-tall.png",
+      "pixels": [
+        264,
+        184
+      ],
+      "source": "assets/images/rework/cargo-lower-final/crate-blue.png",
+      "method": "source raster copy; insert body rows 40..100 at y70; preserve original complete top/bottom 13px; no draw/resize",
+      "states": [
+        "intact"
+      ],
+      "movingParts": [],
+      "runtimeUse": "crate height 384 world units (184 canvas pixels); framed width repetition only"
+    },
+    {
+      "name": "crate-red-tall",
+      "file": "crate-red-tall.png",
+      "pixels": [
+        265,
+        184
+      ],
+      "source": "assets/images/rework/cargo-lower-final/crate-red.png",
+      "method": "source raster copy; insert body rows 40..100 at y70; preserve original complete top/bottom 13px; no draw/resize",
+      "states": [
+        "intact"
+      ],
+      "movingParts": [],
+      "runtimeUse": "crate height 384 world units (184 canvas pixels); framed width repetition only"
+    },
+    {
+      "name": "crate-yellow-tall",
+      "file": "crate-yellow-tall.png",
+      "pixels": [
+        268,
+        184
+      ],
+      "source": "assets/images/rework/cargo-lower-final/crate-yellow.png",
+      "method": "source raster copy; insert body rows 40..100 at y70; preserve original complete top/bottom 13px; no draw/resize",
+      "states": [
+        "intact"
+      ],
+      "movingParts": [],
+      "runtimeUse": "crate height 384 world units (184 canvas pixels); framed width repetition only"
+    },
+    {
+      "name": "crate-damaged-tall",
+      "file": "crate-damaged-tall.png",
+      "pixels": [
+        267,
+        184
+      ],
+      "source": "assets/images/rework/cargo-lower-final/crate-damaged.png",
+      "method": "source raster copy; insert body rows 40..100 at y70; preserve original complete top/bottom 13px; no draw/resize",
+      "states": [
+        "damaged"
+      ],
+      "movingParts": [],
+      "runtimeUse": "crate height 384 world units (184 canvas pixels); framed width repetition only"
+    },
+    {
+      "name": "east-wall",
+      "file": "east-wall.png",
+      "pixels": [
+        157,
+        145
+      ],
+      "source": "docs/map-rework/cargo-whole/east-concept/Cargo-east-material-concept.png",
+      "crop": [
+        260,
+        35,
+        417,
+        180
+      ],
+      "method": "unobstructed approved concept crop at original pixel pitch; palette quantize only; no painting/resize",
+      "states": [
+        "intact"
+      ],
+      "movingParts": []
+    }
+  ],
+  "reuse": {
+    "cargo-lower-final": [
+      "crate-blue",
+      "crate-red",
+      "crate-yellow",
+      "crate-damaged",
+      "beam",
+      "joint",
+      "post",
+      "foot",
+      "lamp",
+      "halo"
+    ]
+  },
+  "wall": {
+    "source": "assets/images/rework/cargo-east-final/east-wall.png",
+    "pixels": [
+      157,
+      145
+    ],
+    "crop": [
+      260,
+      35,
+      417,
+      180
+    ],
+    "anchor": [
+      7773.666666666667,
+      4168.916666666667
+    ],
+    "method": "tile original-scale unobstructed quiet thick-frame ribbed wall; never bake rear cargo into the wall",
+    "reason": "Live review required replacing dense faint rear-crate silhouettes with a more legible quiet ribbed wall matching the approved concept."
+  },
+  "colorMapping": [
+    {
+      "x": 7250,
+      "y": 6096,
+      "color": "yellow"
+    },
+    {
+      "x": 7250,
+      "y": 5920,
+      "color": "blue"
+    },
+    {
+      "x": 7750,
+      "y": 5888,
+      "color": "blue"
+    },
+    {
+      "x": 8850,
+      "y": 6016,
+      "color": "yellow"
+    },
+    {
+      "x": 8850,
+      "y": 5760,
+      "color": "red"
+    },
+    {
+      "x": 8850,
+      "y": 5584,
+      "color": "yellow"
+    },
+    {
+      "x": 9300,
+      "y": 5888,
+      "color": "yellow"
+    },
+    {
+      "x": 9364,
+      "y": 5632,
+      "color": "red"
+    },
+    {
+      "x": 10200,
+      "y": 5888,
+      "color": "red"
+    },
+    {
+      "x": 10744,
+      "y": 6016,
+      "color": "yellow"
+    },
+    {
+      "x": 7450,
+      "y": 5584,
+      "color": "red"
+    },
+    {
+      "x": 7570,
+      "y": 5328,
+      "color": "red"
+    },
+    {
+      "x": 8100,
+      "y": 5504,
+      "color": "blue"
+    },
+    {
+      "x": 8100,
+      "y": 5328,
+      "color": "yellow"
+    },
+    {
+      "x": 10050,
+      "y": 5584,
+      "color": "blue"
+    },
+    {
+      "x": 10670,
+      "y": 5584,
+      "color": "red"
+    },
+    {
+      "x": 8700,
+      "y": 5200,
+      "color": "yellow"
+    },
+    {
+      "x": 9300,
+      "y": 5200,
+      "color": "red"
+    },
+    {
+      "x": 10000,
+      "y": 5200,
+      "color": "yellow"
+    },
+    {
+      "x": 10720,
+      "y": 5200,
+      "color": "yellow"
+    },
+    {
+      "x": 7450,
+      "y": 4736,
+      "color": "yellow"
+    },
+    {
+      "x": 7570,
+      "y": 4560,
+      "color": "blue"
+    },
+    {
+      "x": 8100,
+      "y": 4736,
+      "color": "yellow"
+    },
+    {
+      "x": 8100,
+      "y": 4480,
+      "color": "red"
+    },
+    {
+      "x": 8720,
+      "y": 4816,
+      "color": "yellow"
+    },
+    {
+      "x": 9340,
+      "y": 4816,
+      "color": "red"
+    },
+    {
+      "x": 10030,
+      "y": 4736,
+      "color": "blue"
+    },
+    {
+      "x": 10170,
+      "y": 4480,
+      "color": "yellow"
+    },
+    {
+      "x": 10680,
+      "y": 4736,
+      "color": "yellow"
+    },
+    {
+      "x": 10680,
+      "y": 4560,
+      "color": "red"
+    },
+    {
+      "x": 8810,
+      "y": 4096,
+      "color": "yellow"
+    }
+  ],
+  "preservedC2": {
+    "bounds": [
+      9100,
+      3350,
+      2214,
+      1180
+    ],
+    "scope": "existing approved wall, posts and four crates unchanged"
+  },
+  "states": {
+    "crate": [
+      "intact",
+      "existing damaged"
+    ],
+    "structure": [
+      "intact"
+    ],
+    "destroyed": "existing runtime disappearance, no new deformation art"
+  },
+  "movingParts": "Existing loose crates only; no new mechanism",
+  "sourceHashes": {
+    "crate-blue.png": "839f010aa7e4186228f9e0f99ac41993a84e984b0143bfb9a32beaf4fd23970b",
+    "crate-red.png": "5c83ef4a73b06cf30390afce212f97834f265b548619c113438b90d59283c4a3",
+    "crate-yellow.png": "20a14a51bc908d1174bbd94f0b728487a6bfeb5c51b02dfca593f4e779416341",
+    "crate-damaged.png": "6a05eedc1aa8eb9abe54f10a3f422c13c1775078a2b779c1ace21009be8fbfc6"
+  },
+  "checks": {
+    "paletteValid": true,
+    "topBottomFrameUnchanged": true,
+    "noInternalFrameCopied": true,
+    "noScaling": true
+  },
+  "lighting": {
+    "file": "lighting/manifest.json",
+    "status": "已实现待验收",
+    "sourceModulesUnchanged": true,
+    "scope": [
+      7232,
+      4096,
+      4000,
+      2250
+    ]
+  }
+}

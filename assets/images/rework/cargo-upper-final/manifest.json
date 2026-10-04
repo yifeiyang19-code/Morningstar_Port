@@ -1,0 +1,146 @@
+{
+  "status": "å·²å®žçŽ°å¾…éªŒæ”¶",
+  "approvedConcept": "2026-09-29 Cargo upper adjusted concept",
+  "scope": [
+    3232,
+    1856,
+    4000,
+    2240
+  ],
+  "pixelScale": "25/12",
+  "reuse": "../cargo-lower-final/manifest.json",
+  "reusedModules": [
+    "crate-blue",
+    "crate-red",
+    "crate-yellow",
+    "crate-damaged",
+    "beam",
+    "joint",
+    "post",
+    "foot",
+    "lamp",
+    "halo"
+  ],
+  "modules": [
+    {
+      "name": "portal-beam",
+      "file": "portal-beam.png",
+      "pixels": [
+        408,
+        38
+      ],
+      "source": "docs/map-rework/cargo-whole/upper-art/Cargo-upper-material-concept-adjusted.png",
+      "crop": [
+        777,
+        208,
+        1185,
+        246
+      ],
+      "method": "approved-image crop, no stretching or line drawing",
+      "states": [
+        "intact"
+      ],
+      "movingParts": []
+    },
+    {
+      "name": "portal-left",
+      "file": "portal-left.png",
+      "pixels": [
+        31,
+        330
+      ],
+      "source": "docs/map-rework/cargo-whole/upper-art/Cargo-upper-material-concept-adjusted.png",
+      "crop": [
+        777,
+        254,
+        808,
+        584
+      ],
+      "method": "approved-image crop, no stretching or line drawing",
+      "states": [
+        "intact"
+      ],
+      "movingParts": []
+    },
+    {
+      "name": "portal-right",
+      "file": "portal-right.png",
+      "pixels": [
+        31,
+        330
+      ],
+      "source": "docs/map-rework/cargo-whole/upper-art/Cargo-upper-material-concept-adjusted.png",
+      "crop": [
+        1151,
+        254,
+        1182,
+        584
+      ],
+      "method": "approved-image crop, no stretching or line drawing",
+      "states": [
+        "intact"
+      ],
+      "movingParts": []
+    },
+    {
+      "name": "upper-wall",
+      "file": "upper-wall.png",
+      "pixels": [
+        530,
+        968
+      ],
+      "source": "docs/map-rework/cargo-whole/upper-art/Cargo-upper-material-concept-adjusted.png",
+      "crop": [
+        0,
+        0,
+        530,
+        968
+      ],
+      "method": "approved-image crop, no stretching or line drawing",
+      "states": [
+        "intact"
+      ],
+      "movingParts": []
+    },
+    {
+      "name": "upper-post",
+      "file": "upper-post.png",
+      "pixels": [
+        31,
+        240
+      ],
+      "source": "docs/map-rework/cargo-whole/upper-art/Cargo-upper-material-concept-adjusted.png",
+      "crop": [
+        777,
+        315,
+        808,
+        555
+      ],
+      "method": "approved-image crop, no stretching or line drawing",
+      "states": [
+        "intact"
+      ],
+      "movingParts": []
+    },
+    {
+      "name": "upper-yellow-large",
+      "file": "upper-yellow-large.png",
+      "pixels": [
+        244,
+        242
+      ],
+      "source": "docs/map-rework/cargo-whole/upper-art/Cargo-upper-material-concept-adjusted.png",
+      "crop": [
+        1423,
+        340,
+        1667,
+        582
+      ],
+      "method": "approved-image crop, no stretching or line drawing",
+      "states": [
+        "intact"
+      ],
+      "movingParts": []
+    }
+  ]
+}

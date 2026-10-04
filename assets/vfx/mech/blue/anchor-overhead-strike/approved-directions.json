@@ -1,0 +1,21 @@
+{
+  "date": "2026-09-29",
+  "status": "user-approved",
+  "scope": "方向示例：-60度上斩、0度平斩、+60度下斩；机体不整体旋转、前方180度连续瞄准与手臂方向帧适配；终点锁定碎散的方向预演",
+  "excludes": [
+    "正式场景与地形碰撞接入",
+    "全37方向逐一实机验收",
+    "地面连段新版完整GIF的单独验收"
+  ],
+  "sha256": {
+    "directional-release.png": "0d5777907620e01d3ca9bf2d4dcffcd4a7277e694251e7864b459bf5ff8fa7cd",
+    "source/directional-aim.json": "5c676202f807c817c1b4ce1f97e5905b418f3d88f46d12b615576db4f31ab8fb",
+    "source/directional-review.png": "989d2eacf04c668880bfbad1e08c76e0c1877b48ff09b1c37fe4b3ba298ab34c",
+    "source/direction-up.gif": "075b140123a7f7bbe1fcc4e43fb2a178bb821549edfecb9547674fee53136472",
+    "source/direction-up-quarter-speed.gif": "ab60f8c73a713301b0daea5c63d1b8b714b41c3fa914e96866aa73f642896b61",
+    "source/direction-forward.gif": "92de6a1a84c723b9ad0168ef0c0ff07915341d601bca1b3d92db2b6fb2e9be0d",
+    "source/direction-forward-quarter-speed.gif": "bc5b4e3eb1595a24d7c2e83735c4b228cfba7e3f18419be025a2b2cd3d22eb06",
+    "source/direction-down.gif": "54beeb815a8e95d13e4a3d2531240aaab24db603dca08bdf67a50de70ad3c594",
+    "source/direction-down-quarter-speed.gif": "e29585f430c7c7e9170c24150168e2b83cc1d84eee76b9b7e5ea029236513733"
+  }
+}

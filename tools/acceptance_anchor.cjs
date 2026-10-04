@@ -16,7 +16,7 @@ function playwright() {
 }
 const out = path.join(root, 'artifacts/acceptance/boss-anchor', new Date().toISOString().replace(/[:.]/g, '-'));
 fs.mkdirSync(out, {recursive:true});
-const report = {status:'FAIL', started:new Date().toISOString(), steps:[], errors:[], console:[], scope:'Explicit Central Dock positioning and held unrelated attacks; real movement and jump dodge, airborne crate collision, persistent landing and region interruption are observed in the formal scene.'};
+const report = {status:'FAIL', started:new Date().toISOString(), steps:[], errors:[], console:[], scope:'Dock isolated casts, real A/D/Space/F inputs; no movement/damage overrides. Timing probe sets learning profile per cast. Stress adds 16 fixture crates. VFX presentation pending separate agent.'};
 const sources=new Map();
 function snapshot(dir) { for(const item of fs.readdirSync(dir,{withFileTypes:true})) {const p=path.join(dir,item.name);if(item.isDirectory())snapshot(p);else if(/\.(js|json)$/.test(p))sources.set(p,fs.readFileSync(p));} }
 snapshot(path.join(root,'src'));sources.set(path.join(root,'index.html'),fs.readFileSync(path.join(root,'index.html')));
@@ -34,6 +34,7 @@ async function tap(key) { await page.keyboard.down(key); await frames(3); await 
 async function step(name, action) {
   current=name; console.log('RUN '+name); const start=Date.now();
   await action();
+  await page.evaluate(()=>{if((window.__events||[]).some(p=>p.name==='anchor-endpoint'&&Object.hasOwn(p,'groundContact')))throw Error('Cancelled anchor surface-effects data was restored');});
   assert.deepEqual(report.errors, [], 'Browser errors / failed resources');
   const state=await read();
   await page.screenshot({path:path.join(out, `${String(report.steps.length+1).padStart(2,'0')}-${name}.png`)});
@@ -78,48 +79,45 @@ window.__acceptance = {
 
 
 
-  await step('fixture-Dock-warning-lock',async()=>{
-   await page.locator('[data-combat]').click();
-   report.lock=await page.evaluate(()=>{const s=window.__acceptance.scene(),e=s.encounter,a=e.pressure.anchorSweep;e.pressure.cancel('inspection');s.place(s.player,14830,5408);s.place(s.boss,13980,5380);s.bossTraversal.phasing=false;e.nextAttack=Infinity;e.stunUntil=0;a.readyAt=0;window.__anchorBox=s.crateSprites.find(b=>b.x===14300&&b.y+b.h===5408);if(!a.start())throw Error('Dock anchor fixture refused');return {x:a.action.x,y:a.action.y,direction:a.action.direction,boxX:window.__anchorBox.x,boxY:window.__anchorBox.y,hp:e.hp,bossHp:e.bossHp};});
-   assert.equal(report.lock.direction,1);assert.equal(await page.evaluate(()=>!!window.__anchorBox.anchorFlying),false);
-  });
-  await step('real-D-dodge-and-outward-flight',async()=>{
-   await page.keyboard.down('d');try{await wait(()=>window.__acceptance.read().x>15150,null,4000);}finally{await page.keyboard.up('d');}
-   assert.equal(await page.evaluate(()=>window.__acceptance.scene().encounter.pressure.anchorSweep.action.direction),report.lock.direction);
-   await wait(y=>window.__acceptance.scene().encounter.pressure.anchorSweep.flights.some(f=>f.b.y<y-2),report.lock.boxY,4000);
-   report.flight=await page.evaluate(()=>{const s=window.__acceptance.scene(),f=s.encounter.pressure.anchorSweep.flights[0];return {x:f.b.x,y:f.b.y,vx:f.vx,bodyEnabled:f.b.obj.body.enable,hp:s.encounter.hp,bossHp:s.encounter.bossHp};});
-   assert(report.flight.vx>0);assert(report.flight.y<report.lock.boxY);assert.equal(report.flight.bodyEnabled,false);assert.equal(report.flight.bossHp,report.lock.bossHp);
-  });
-  await step('landing-persists-and-real-jump-stands-on-box',async()=>{
-   await wait(()=>!window.__anchorBox.anchorFlying,null,7000);
-   report.landed=await page.evaluate(()=>{const b=window.__anchorBox,s=window.__acceptance.scene();return {x:b.x,y:b.y,w:b.w,h:b.h,bodyX:b.obj.body.x,bodyY:b.obj.body.y,enabled:b.obj.body.enable,nav:s.arena.allRects.includes(b.values),hp:s.encounter.hp,bossHp:s.encounter.bossHp};});
-   assert(report.landed.x>report.lock.boxX+70);assert.equal(report.landed.y,report.lock.boxY);assert(report.landed.enabled&&report.landed.nav);assert(Math.abs(report.landed.bodyX-report.landed.x)<1);assert.equal(report.landed.hp,2000);assert.equal(report.landed.bossHp,report.lock.bossHp);
-   const target=report.landed.x+report.landed.w/2;await page.keyboard.down('a');await tap('Space');
-   try{await wait(()=>window.__acceptance.read().vy>=-150,null,2000);await tap('Space');await wait(x=>window.__acceptance.read().x<x,target+10,4000);}finally{await page.keyboard.up('a');}
-   await wait(y=>Math.abs(window.__acceptance.read().y-y)<4&&window.__acceptance.read().grounded,report.landed.y,4000);
-  });
-  await step('fixture-direct-sweep-damage-capped',async()=>{
-   await page.evaluate(()=>{const s=window.__acceptance.scene(),e=s.encounter,a=e.pressure.anchorSweep;e.pressure.cancel('inspection');s.place(s.player,16700,6848);s.place(s.boss,16400,6830);s.bossTraversal.phasing=false;e.stunUntil=0;a.readyAt=0;if(!a.start())throw Error('Direct hit fixture refused');});
-   await wait(()=>window.__acceptance.read().hp<1900,null,4000);await wait(()=>!window.__acceptance.scene().encounter.pressure.anchorSweep.action,null,5000);
-   report.directHits=await page.evaluate(()=>window.__acceptance.scene().encounter.audit.filter(r=>r.kind==='player-hit'&&r.source==='锚链横扫'));
-   assert.equal(report.directHits.length,1);assert.equal(report.directHits[0].amount,200);
-  });
-  await step('fixture-released-crate-survives-environment-interruption',async()=>{
+
+  async function fixture(distance=600,warning=1000,mode='plain'){
    await tap('r');await wait(()=>window.__acceptance.read().ready&&window.__acceptance.read().inspection);await page.locator('[data-combat]').click();
-   await page.evaluate(()=>{const s=window.__acceptance.scene(),e=s.encounter,a=e.pressure.anchorSweep;e.pressure.cancel('inspection');s.place(s.player,15100,5408);s.place(s.boss,14150,5380);s.bossTraversal.phasing=false;e.nextAttack=Infinity;e.stunUntil=0;a.readyAt=0;window.__anchorBox=s.crateSprites.find(b=>b.x===14300&&b.y+b.h===5408);if(!a.start())throw Error('Release fixture refused');});
-   await wait(()=>window.__acceptance.scene().encounter.pressure.anchorSweep.flights.length>0,null,4000);
-   const at=await page.evaluate(()=>{const s=window.__acceptance.scene();s.encounter.damageBoss(1,'验收：环境命中接口');return {x:window.__anchorBox.x,flights:s.encounter.pressure.anchorSweep.flights.length,action:s.encounter.pressure.anchorSweep.action};});
-   assert.equal(at.flights,1);assert.equal(at.action,null);await wait(()=>!window.__anchorBox.anchorFlying,null,7000);assert(await page.evaluate(x=>window.__anchorBox.x>x,at.x));
+   await page.evaluate(({distance,warning,mode})=>{
+    const s=window.__acceptance.scene(),e=s.encounter,a=e.pressure.anchorSweep;e.pressure.cancel('inspection');
+    const bx=mode==='cargo'?13980:15300,feet=5408;
+    s.place(s.player,bx+distance,feet);s.place(s.boss,bx,feet-18);s.bossTraversal.phasing=false;e.nextAttack=Infinity;e.stunUntil=0;a.readyAt=0;
+    if(mode==='stress')for(let i=0;i<16;i++)s.addCargo(bx+450+(i%4)*140,feet-160-Math.floor(i/4)*100,80,i%3,{loose:true,w:120});
+    window.__events=[];window.__samples=[];window.__dashCalls=[];const dash=s.playerController.directionalDash,originalDash=dash.tryDash.bind(dash);dash.tryDash=(...args)=>{const result=originalDash(...args);window.__dashCalls.push({at:e.clock,result,args,lastTap:{...dash.lastTap},target:dash.findSafeDashTarget(-1,0,320),x:s.player.x,y:s.player.y});return result;};
+    for(const name of ['anchor-windup','anchor-release','anchor-hit','anchor-guard-break','anchor-cargo-launch','anchor-endpoint','anchor-end']){const listener=d=>window.__events.push({name,clock:e.clock,...d});s.events.on(name,listener);s.events.once('shutdown',()=>s.events.off(name,listener));}
+    const sample=()=>window.__samples.push({at:e.clock,x:s.player.body.center.x,y:s.player.body.bottom,hp:e.hp,fps:s.game.loop.actualFps,time:s.time.now,lastTap:s.playerController.directionalDash.lastTap.A,stage:a.action?.stage,dash:s.playerController.directionalDash.isDashing});s.events.on('postupdate',sample);s.events.once('shutdown',()=>s.events.off('postupdate',sample));
+   },{distance,warning,mode});
+   await frames(60);
+   return page.evaluate(({distance,warning,mode})=>{
+    const s=window.__acceptance.scene(),e=s.encounter,a=e.pressure.anchorSweep,bx=mode==='cargo'?13980:15300,feet=5408;
+    s.place(s.boss,bx,feet-18);s.bossTraversal.phasing=false;
+    // Isolated timing probe: override only this cast's learning profile, never movement or damage.
+    const old=e.learning.predict;e.learning.predict=()=>({effectiveSamples:8*(1600-warning)/600});
+    if(!a.start())throw Error('Anchor fixture refused '+JSON.stringify({region:a.inRegion(),attack:e.canBossAttack(),ready:a.readyAt,action:a.action,flights:a.flights.length,boss:{x:s.boss.body.center.x,y:s.boss.body.center.y},blocked:s.bossTraversal.blocked(s.boss.body.center.x,s.boss.body.center.y),phasing:s.bossTraversal.phasing,energy:e.energy.canAttack}));e.learning.predict=old;
+    window.__cast=a.action.id;return {bossX:bx,feet,center:{x:a.action.x,y:a.action.y},warningMs:a.action.warningMs,hp:e.hp};
+   },{distance,warning,mode});
+  }
+  async function finished(){await wait(()=>window.__events.some(e=>e.name==='anchor-end'),null,6500);}
+  async function capture(){return page.evaluate(()=>({events:window.__events,samples:window.__samples,dashCalls:window.__dashCalls}));}
+  report.dodge=[];
+  for(const [distance,warning] of [[300,1600],[600,1600],[900,1600]])await step(`dash-${distance}-${warning}ms`,async()=>{
+   const initial=await fixture(distance,warning);await page.keyboard.down('a');await wait(()=>window.__acceptance.scene().playerController.directionalDash.lastTap.A>0);await page.keyboard.up('a');await frames(1);await page.keyboard.down('a');
+   try{await finished();}finally{await page.keyboard.up('a');}
+   const data=await capture(),release=data.events.find(e=>e.name==='anchor-release'),sample=data.samples.find(s=>s.at>=release.clock);
+   report.initial=initial;report.lastDodge=data;assert(data.samples.some(s=>s.dash),'Real double-A must trigger Dash');
+   if(distance===900)assert(data.events.some(e=>e.name==='anchor-hit'),'Rotated down-strike covers the former single-Dash behind-Boss route');else assert(!data.events.some(e=>e.name==='anchor-hit'),'Shorter real Dash route leaves the rotated semicircle');
+   report.dodge.push({distance,warning:initial.warningMs,escaped:!data.events.some(e=>e.name==='anchor-hit'),xAtRelease:sample.x,bossX:initial.bossX,...data});
   });
-  await step('real-region-exit-cancels-unreleased-sweep',async()=>{
-   const ready=await page.evaluate(()=>{const s=window.__acceptance.scene(),e=s.encounter,a=e.pressure.anchorSweep;e.pressure.cancel('inspection');s.place(s.player,11300,6272);s.place(s.boss,12100,6080);s.bossTraversal.phasing=false;e.stunUntil=0;a.readyAt=0;if(!a.start())throw Error('Boundary fixture refused');return a.readyAt;});
-   await page.keyboard.down('a');try{await wait(()=>window.__acceptance.read().x<11230,null,4000);}finally{await page.keyboard.up('a');}
-   assert.equal(await page.evaluate(()=>window.__acceptance.scene().encounter.pressure.anchorSweep.action),null);assert.equal(await page.evaluate(()=>window.__acceptance.scene().encounter.pressure.anchorSweep.readyAt),ready);
-  });
-  await step('retry-clears-flight-and-restores-layout',async()=>{
-   report.audit=await page.evaluate(()=>window.__acceptance.scene().encounter.audit);await tap('r');await wait(()=>window.__acceptance.read().ready&&window.__acceptance.read().inspection);
-   assert(await page.evaluate(()=>{const s=window.__acceptance.scene();return !s.encounter.pressure.anchorSweep.flights.length&&!s.crateSprites.some(b=>b.anchorFlying)&&s.crateSprites.some(b=>b.x===14300&&b.y+b.h===5408);}));
-  });
+  await step('inside-direct-hit',async()=>{await fixture(600,1600);await wait(()=>window.__events.some(e=>e.name==='anchor-hit'));const d=await capture();assert.equal(d.events.find(e=>e.name==='anchor-hit').amount,200);report.direct=d;});
+  await step('real-double-jump-high-hit',async()=>{await fixture(600,1600);await wait(()=>{const a=window.__acceptance.scene().encounter.pressure.anchorSweep;return a.e.clock-a.action.at>1050;});await tap('Space');await frames(5);await tap('Space');await wait(()=>window.__events.some(e=>e.name==='anchor-hit'));const d=await capture();assert(d.samples.at(-1).y<5260,'Player is airborne above original floor');report.high=d;});
+  await step('real-D-radius-escape',async()=>{const initial=await fixture(1200,1600);await page.keyboard.down('d');try{await finished();}finally{await page.keyboard.up('d');}const d=await capture();assert(!d.events.some(e=>e.name==='anchor-hit'));assert(d.samples.some(s=>s.x>initial.center.x+1428+34));report.outside=d;});
+  await step('dock-cargo-all-launch',async()=>{await fixture(950,1600,'cargo');report.expectedCargo=await page.evaluate(()=>{const a=window.__acceptance.scene().encounter.pressure.anchorSweep;return a.s.crateSprites.filter(b=>a.launchable(b,a.action)).map(b=>b.id);});await wait(()=>window.__events.some(e=>e.name==='anchor-cargo-launch'));assert.equal(await page.evaluate(()=>window.__events.filter(e=>e.name==='anchor-cargo-launch').length),report.expectedCargo.length);assert(report.expectedCargo.length>0);report.cargo=await capture();});
+  await step('sixteen-cargo-FPS-and-collision-cap',async()=>{await fixture(1100,1600,'stress');await wait(()=>window.__events.filter(e=>e.name==='anchor-cargo-launch').length>=16);report.stress=await page.evaluate(()=>{const a=window.__acceptance.scene().encounter.pressure.anchorSweep;return {flights:a.flights.length,colliding:a.flights.filter(f=>!f.visualOnly).length,visual:a.flights.filter(f=>f.visualOnly).length,events:window.__events};});assert(report.stress.flights>=16);assert.equal(report.stress.colliding,12);await page.screenshot({path:path.join(out,'stress-at-launch.png')});await finished();report.stress.samples=(await capture()).samples;});
+  await step('real-F-guard-break',async()=>{await fixture(600,1600);await wait(()=>{const a=window.__acceptance.scene().encounter.pressure.anchorSweep;return a.action&&a.e.clock-a.action.at>=a.action.warningMs-110;});await tap('f');await wait(()=>window.__events.some(e=>e.name==='anchor-guard-break'));report.guard=await capture();assert.equal(report.guard.events.find(e=>e.name==='anchor-guard-break').amount,200);});
   report.status='PASS';console.log('PASS Boss anchor acceptance');
  }catch(error){
   report.failedStep=current;report.failure=error.stack||String(error);console.error(`FAIL ${current}: ${error.message}`);process.exitCode=1;

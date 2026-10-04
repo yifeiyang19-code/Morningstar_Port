@@ -190,6 +190,10 @@ export default class PlayerController {
     if (!this.player || !this.player.active) return;
 
     this.sampleInput();
+    scene.facilities?.handleLiftInput?.(this);
+    scene.facilities?.handleCraneInput?.();
+    scene.towerCharge?.handleInput();
+    this.movement?.refreshJumpBurst();
 
     this.animationStateMachine?.update();
     this.ghostTrail?.update(time);
@@ -338,6 +342,7 @@ export default class PlayerController {
 
     this.directionalDash?.interrupt?.();
     this.blinkAbility?.interrupt?.();
+    this.movement?.cancelJumpBurst();
 
     
     

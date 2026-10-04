@@ -1,0 +1,68 @@
+{
+  "probe": [
+    {
+      "distance": 300,
+      "warning": 1000,
+      "escaped": true,
+      "xAtRelease": 14971.333333333303,
+      "bossX": 15300
+    },
+    {
+      "distance": 600,
+      "warning": 1000,
+      "escaped": true,
+      "xAtRelease": 15252.333333333301,
+      "bossX": 15300
+    },
+    {
+      "distance": 900,
+      "warning": 1000,
+      "escaped": false,
+      "xAtRelease": 15552.333333333301,
+      "bossX": 15300
+    },
+    {
+      "distance": 900,
+      "warning": 1600,
+      "escaped": true,
+      "xAtRelease": 15311.666666666611,
+      "bossX": 15300
+    }
+  ],
+  "final": [
+    {
+      "distance": 300,
+      "warning": 1600,
+      "escaped": true,
+      "xAtRelease": 14783.913890909089,
+      "bossX": 15300
+    },
+    {
+      "distance": 600,
+      "warning": 1600,
+      "escaped": true,
+      "xAtRelease": 15017.999999999945,
+      "bossX": 15300
+    },
+    {
+      "distance": 900,
+      "warning": 1600,
+      "escaped": true,
+      "xAtRelease": 15317.999999999945,
+      "bossX": 15300
+    }
+  ],
+  "stress": {
+    "flights": 17,
+    "colliding": 12,
+    "visual": 5
+  },
+  "fps": {
+    "min": 53.93636146121053,
+    "mean": 55.62166446150957,
+    "max": 57.64502749144819
+  },
+  "scope": "Dock isolated casts, real A/D/Space/F inputs; no movement/damage overrides. Timing probe sets learning profile per cast. Stress adds 16 fixture crates. VFX presentation pending separate agent.",
+  "status": "PASS",
+  "evidence": "artifacts\\acceptance\\boss-anchor\\2026-09-29T23-15-53-278Z"
+}

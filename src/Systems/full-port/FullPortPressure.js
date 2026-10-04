@@ -38,8 +38,8 @@ export default class FullPortPressure extends ReworkBossPressure {
  get berserk(){return this.e.energy?.phase==='berserk';}
  get rushSpeed(){return this.berserk?2600:1400;}
  cooldownSlots(){return [[this,'nextScare'],[this,'nextGravity'],[this.arsenal.ready,'slaughter'],[this.arsenal.ready,'missiles'],[this.skills.ready,'scavenger'],[this.support.ready,'drones'],[this.support.ready,'suppression'],[this.prediction,'ready'],[this.barrier,'ready'],...[this.magnetic,this.anchorSweep,this.airspace,this.fracture,this.overpressure].map(module=>[module,'readyAt'])];}
- onBerserk(){for(const [object,key] of this.cooldownSlots())if(object[key]>this.e.clock)object[key]=this.e.clock+(object[key]-this.e.clock)*.4;}
- busy(){return Boolean(this.support.action||this.support.bombs.length||this.support.bullets.length||this.action||this.arsenal.action||this.skills.action||this.prediction.action||this.prediction.projectile||this.magnetic.action||this.shaftJet.action||this.anchorSweep.action||this.anchorSweep.hasDangerousFlights()||this.airspace.action||this.fracture.action||this.overpressure.action||this.barrier.action);}
+ onBerserk(){for(const [object,key] of this.cooldownSlots())if(object!==this.magnetic&&object[key]>this.e.clock)object[key]=this.e.clock+(object[key]-this.e.clock)*.4;}
+ busy(){return Boolean(this.support.action||this.support.bombs.length||this.support.bullets.length||this.action||this.arsenal.action||this.skills.action||this.prediction.action||this.prediction.projectile||this.magnetic.action||this.magnetic.hasDangerousFlights()||this.shaftJet.action||this.anchorSweep.action||this.anchorSweep.hasDangerousFlights()||this.airspace.action||this.fracture.action||this.overpressure.action||this.barrier.action);}
  update(delta){
   const before=this.busy();
   if(this.wasBusy&&!before)this.setAttackRest();
@@ -67,7 +67,7 @@ export default class FullPortPressure extends ReworkBossPressure {
    const index=((this.rotation||0)+i)%candidates.length,[name,eligible,start,update]=candidates[index],choice=eligible();if(!choice)continue;
    const slots=this.cooldownSlots().map(([object,key])=>({object,key,previous:object[key]}));
    if(!start(choice))continue;
-   for(const {object,key,previous} of slots)if(object[key]>previous&&object[key]>e.clock&&!(object===this&&key==='nextScare'))object[key]=e.clock+(object[key]-e.clock)*(this.berserk?.35:.75);
+   for(const {object,key,previous} of slots)if(object[key]>previous&&object[key]>e.clock&&!(object===this&&key==='nextScare')&&object!==this.magnetic)object[key]=e.clock+(object[key]-e.clock)*(this.berserk?.35:.75);
    if(name==='slaughter')this.arsenal.ready.slaughter=e.clock+(this.berserk?7000:14000);
    this.rotation=(index+1)%candidates.length;e.log('boss-active-selection',{attack:name,berserk:this.berserk});return update();
   }
@@ -80,6 +80,7 @@ export default class FullPortPressure extends ReworkBossPressure {
   if(this.prediction?.action)return this.prediction.update(delta);
   if(this.prediction?.projectile)return true;
   if(this.magnetic?.action)return this.magnetic.update(delta);
+  if(this.magnetic?.hasDangerousFlights())return true;
   if(this.shaftJet?.action)return this.shaftJet.update(delta);
   if(this.anchorSweep?.action)return this.anchorSweep.update(delta);
   if(this.anchorSweep?.hasDangerousFlights())return true;

@@ -1,0 +1,135 @@
+{
+  "status": "用户已通过",
+  "approvedDirection": "2026-09-29 Cargo lower material concept",
+  "pixelScale": "25/12",
+  "scope": [
+    3232,
+    4096,
+    4000,
+    2250
+  ],
+  "modules": [
+    {
+      "name": "crate-blue",
+      "file": "crate-blue.png",
+      "pixels": [
+        264,
+        123
+      ],
+      "source": "production cargo atlas: boxBlue",
+      "method": "existing image crop / uniform offline downscale / repeat; no line drawing",
+      "states": "intact"
+    },
+    {
+      "name": "crate-red",
+      "file": "crate-red.png",
+      "pixels": [
+        265,
+        123
+      ],
+      "source": "production cargo atlas: boxRed",
+      "method": "existing image crop / uniform offline downscale / repeat; no line drawing",
+      "states": "intact"
+    },
+    {
+      "name": "crate-yellow",
+      "file": "crate-yellow.png",
+      "pixels": [
+        268,
+        123
+      ],
+      "source": "production cargo atlas: boxYellow",
+      "method": "existing image crop / uniform offline downscale / repeat; no line drawing",
+      "states": "intact"
+    },
+    {
+      "name": "crate-damaged",
+      "file": "crate-damaged.png",
+      "pixels": [
+        267,
+        123
+      ],
+      "source": "production cargo atlas: boxDamaged",
+      "method": "existing image crop / uniform offline downscale / repeat; no line drawing",
+      "states": "damaged"
+    },
+    {
+      "name": "beam",
+      "file": "beam.png",
+      "pixels": [
+        226,
+        34
+      ],
+      "source": "docs/map-rework/cargo-whole/art-direction/Cargo-lower-material-concept.png beam web and lip",
+      "method": "existing image crop / uniform offline downscale / repeat; no line drawing",
+      "states": "intact"
+    },
+    {
+      "name": "joint",
+      "file": "joint.png",
+      "pixels": [
+        46,
+        33
+      ],
+      "source": "docs/map-rework/cargo-whole/art-direction/Cargo-lower-material-concept.png beam/column joint",
+      "method": "existing image crop / uniform offline downscale / repeat; no line drawing",
+      "states": "intact"
+    },
+    {
+      "name": "wall",
+      "file": "wall.png",
+      "pixels": [
+        120,
+        106
+      ],
+      "source": "docs/map-rework/cargo-whole/art-direction/Cargo-lower-material-concept.png quiet wall panel",
+      "method": "existing image crop / uniform offline downscale / repeat; no line drawing",
+      "states": "intact"
+    },
+    {
+      "name": "post",
+      "file": "post.png",
+      "pixels": [
+        31,
+        77
+      ],
+      "source": "assets/images/rework/full-port/west-cargo-kit-v2.png shaft, uniformly reduced",
+      "method": "existing image crop / uniform offline downscale / repeat; no line drawing",
+      "states": "intact"
+    },
+    {
+      "name": "foot",
+      "file": "foot.png",
+      "pixels": [
+        42,
+        7
+      ],
+      "source": "assets/images/rework/full-port/west-cargo-kit-v2.png foot, uniformly reduced",
+      "method": "existing image crop / uniform offline downscale / repeat; no line drawing",
+      "states": "intact"
+    },
+    {
+      "name": "lamp",
+      "file": "lamp.png",
+      "pixels": [
+        30,
+        30
+      ],
+      "source": "interior-kit-v1 lamp",
+      "method": "existing image crop / uniform offline downscale / repeat; no line drawing",
+      "states": "intact"
+    },
+    {
+      "name": "halo",
+      "file": "halo.png",
+      "pixels": [
+        128,
+        128
+      ],
+      "source": "imagegen: round amber transparent halo derived from approved concept",
+      "method": "existing image crop / uniform offline downscale / repeat; no line drawing",
+      "states": "intact"
+    }
+  ],
+  "approvedLiveArt": "2026-09-29: lower Cargo slice only; retain delivered material and lighting"
+}

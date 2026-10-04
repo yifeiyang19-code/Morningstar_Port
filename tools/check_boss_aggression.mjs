@@ -10,7 +10,7 @@ function fixture(){
  pressure.e={clock:60000,energy:{phase:'primary'},nextAttack:0,stunUntil:0,canBossAttack:()=>true,log:(event,data)=>{if(event==='boss-active-selection')selected.push(data.attack);}};
  pressure.scene={boss:{body:{center:{x:0,y:800},bottom:1000}},player:{body:{center:{x:600,y:965},bottom:1000}}};
  pressure.clearLine=()=>true;pressure.rotation=0;pressure.nextScare=0;pressure.nextGravity=0;pressure.meleeSafeUntil=0;
- const module=()=>({readyAt:0,ready:0,action:null,choose:()=>true,start:()=>true,update:()=>true,occupied:()=>false});
+ const module=()=>({readyAt:0,ready:0,action:null,choose:()=>true,start:()=>true,update:()=>true,occupied:()=>false,hasDangerousFlights:()=>false});
  for(const name of ['magnetic','shaftJet','anchorSweep','airspace','fracture','overpressure','prediction','barrier'])pressure[name]=module();
  pressure.skills={...module(),fields:[],ready:{scavenger:0,piercing:95000},choose:()=> 'scavenger'};
  pressure.support={...module(),ready:{drones:0,suppression:0},bombs:[],bullets:[],choose:()=> 'drones'};
@@ -49,5 +49,10 @@ try{
  s.action={kind:'scare'};s.e.energy.phase='berserk';s.e.nextAttack=s.e.clock+9000;s.update(16);
  assert.equal(s.e.nextAttack-s.e.clock,200);
  console.log('PASS completed action normalizes long inherited rest through update');
+ const {pressure:t}=fixture();let selections=0;t.selectAttack=()=>{selections++;return true;};
+ t.magnetic.hasDangerousFlights=()=>true;assert(t.busy());t.updateAction(16);assert.equal(selections,0,'Released magnetic crates keep the active attack slot after Boss recovery');
+ t.magnetic.hasDangerousFlights=()=>false;t.updateAction(16);assert.equal(selections,1,'Attack selection resumes when released hazards end');
+ t.magnetic.readyAt=t.e.clock+26000;t.e.energy.phase='berserk';t.onBerserk();assert.equal(t.magnetic.readyAt-t.e.clock,26000,'Confirmed magnetic cooldown is not shortened by generic rage scaling');
+ console.log('PASS released magnetic hazards retain attack slot and fixed26s cooldown');
  console.log('PASS boss aggression checks');
 }finally{ReworkBossPressure.prototype.update=originalUpdate;}

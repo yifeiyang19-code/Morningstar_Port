@@ -1,0 +1,35 @@
+{
+  "craneId": "C1",
+  "t": 160.03333333335283,
+  "phase": "suspended",
+  "progress": 0,
+  "releaseSeconds": 15,
+  "angle": -0.10893862656048629,
+  "standing": true,
+  "footError": 0,
+  "player": [
+    8381.196503932446,
+    2202.422985408634
+  ],
+  "surface": [
+    7911.232730668287,
+    8674.680068029002,
+    2202.422985408634
+  ],
+  "holdingE": false,
+  "controlsLocked": false,
+  "emptyStandable": true,
+  "playerHp": 2000,
+  "bossHp": 120,
+  "hurtUntil": 0,
+  "encounterTime": 160041.9900000004,
+  "hitPlayer": false,
+  "hitBoss": false,
+  "stats": {
+    "maxContactError": 0,
+    "contacts": 9511,
+    "jumpDepartures": 1,
+    "relands": 1,
+    "interruptions": 0
+  }
+}

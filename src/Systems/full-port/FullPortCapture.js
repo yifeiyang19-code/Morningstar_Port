@@ -10,7 +10,7 @@ export function captureFacilityState(s){
   turrets:f.turrets.map(t=>({id:t.id,powerRemaining:Math.max(0,(t.powerUntil-clock)/1000),owner:t.model.owner,nativePower:t.model.nativePower,state:t.model.state})),
   lifts:f.lifts.map(l=>({id:l.id,y:l.y,phase:l.phase,door:l.door})),
   crates:s.crateSprites.map(b=>({id:b.id,x:b.x,y:b.y,hp:b.hp})),
-  cranes:f.cranes.map(c=>({id:c.id,phase:c.phase,progress:c.progress,x:c.x,y:c.y})),
+  cranes:f.cranes.map(c=>({id:c.id,phase:c.phase,progress:c.progress,x:c.x,y:c.y,motion:c.motion?.snapshot()})),
   shuttle:{active:f.shuttle.active,x:f.shuttle.x},
   disabledSurfaces:[...s.arena.bindings].filter(([,o])=>!o.body?.enable).map(([id])=>id),
   removedSurfaces:[...s.layout.solids,...s.layout.platforms].filter(r=>!r.requiresB&&!s.arena.bindings.has(r.id)).map(r=>r.id)};
@@ -37,6 +37,7 @@ export default async function captureFullPort(s,options={}){
  const bounds=options.bounds||[0,0,WORLD.width,WORLD.height],zoom=options.zoom||.5;
  const views=options.fixedViews?fixedPortViews(camera.width,camera.height):[{id:'full',name:options.bounds?'样段':'完整地图',bounds,zoom,width:Math.round(bounds[2]*zoom),height:Math.round(bounds[3]*zoom),center:[bounds[0]+bounds[2]/2,bounds[1]+bounds[3]/2]}];
  const old={zoom:camera.zoom,scrollX:camera.scrollX,scrollY:camera.scrollY,ui:s.uiCamera.visible,overview:s.overview.visible,physics:s.physics.world.isPaused,clock:s.time.paused,anims:s.anims.paused};
+ const reviewHidden=s.children.list.filter(o=>o.visible&&(o.type==='Text'||o===s.facilities?.progress||s.art.reviewGrey&&(o.texture?.key?.startsWith('port-part-')||o.texture?.key?.startsWith('lift-'))));reviewHidden.forEach(o=>o.setVisible(false));
  const runningTweens=s.tweens.getTweens().filter(t=>!t.paused);
  const frozenTime=s.time.now,facilities=captureFacilityState(s),records=[];
  const slot=options.fixedViews?'fixed':'full';s.panel.querySelector(`[data-capture-group="${slot}"]`)?.remove();
@@ -51,7 +52,7 @@ export default async function captureFullPort(s,options={}){
  }
  const status=document.createElement('output');status.setAttribute('aria-label','实机导出状态');group.append(status);
  const buttons=[...s.panel.querySelectorAll('button')].map(b=>[b,b.disabled]);buttons.forEach(([b])=>b.disabled=true);
- s.exporting=true;s.physics.world.pause();s.time.paused=true;runningTweens.forEach(t=>t.pause());s.anims.pauseAll();s.uiCamera.setVisible(false);s.overview.setVisible(false);camera.stopFollow();
+ s.exporting=true;s.art.invalidate();s.physics.world.pause();s.time.paused=true;runningTweens.forEach(t=>t.pause());s.anims.pauseAll();s.uiCamera.setVisible(false);s.overview.setVisible(false);camera.stopFollow();
  try{
   for(const view of views){
    const {width,height,zoom,bounds:[ox,oy,ww,wh]}=view,output=document.createElement('canvas');output.width=width;output.height=height;
@@ -74,8 +75,8 @@ export default async function captureFullPort(s,options={}){
   status.textContent=`实机导出完成：${records.length} 张，画布 ${canvas.width} × ${canvas.height}。`;
  }catch(error){status.textContent=`导出失败：${error.message}`;console.error('Full-port capture',error);}
  finally{
-  camera.setZoom(old.zoom).setScroll(old.scrollX,old.scrollY).startFollow(s.player.body.center,false,1,1);camera.preRender();
+  s.exporting=false;s.art.invalidate();camera.setZoom(old.zoom).setScroll(old.scrollX,old.scrollY).startFollow(s.player.body.center,false,1,1);camera.preRender();
   s.uiCamera.setVisible(old.ui);s.overview.setVisible(old.overview);s.art.nextChunks=0;s.art.update(frozenTime);
-  s.time.paused=old.clock;if(!old.physics)s.physics.world.resume();runningTweens.forEach(t=>t.resume());if(!old.anims)s.anims.resumeAll();s.exporting=false;buttons.forEach(([b,disabled])=>b.disabled=disabled);
+  s.time.paused=old.clock;if(!old.physics)s.physics.world.resume();runningTweens.forEach(t=>t.resume());if(!old.anims)s.anims.resumeAll();reviewHidden.forEach(o=>o.setVisible(true));s.exporting=false;buttons.forEach(([b,disabled])=>b.disabled=disabled);
  }
 }

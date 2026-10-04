@@ -1,0 +1,293 @@
+{
+  "status": "已实现待验收",
+  "scope": [
+    7232,
+    4096,
+    4000,
+    2250
+  ],
+  "palette": "assets/palettes/cargo-concept.png",
+  "paletteAdded": [
+    "#984b38",
+    "#994c39",
+    "#7d5a11"
+  ],
+  "method": "offline role-limited color mapping to Cargo palette; source pixels retained for deep outline and specular; no redraw, resize or geometry change",
+  "target": {
+    "wall": [
+      22,
+      25
+    ],
+    "boxMidtone": 36,
+    "steelMidtone": 50,
+    "standingLip": [
+      70,
+      90
+    ],
+    "crateToBeam": 0.72
+  },
+  "modules": [
+    {
+      "name": "crate-blue",
+      "file": "crate-blue.png",
+      "source": "assets/images/rework/cargo-lower-final/crate-blue.png",
+      "pixels": [
+        264,
+        123
+      ],
+      "midGain": 1.13,
+      "rawMedianBefore": 26.469,
+      "rawMedianAfter": 30.302,
+      "roleMedianBefore": 31.935,
+      "roleMedianAfter": 36.169,
+      "roleMask": "fixed source region; alpha>240; source Y>15 and <60; border inset 13px",
+      "unchanged": {
+        "alpha": true,
+        "size": true,
+        "darkOutline": true,
+        "highlights": true
+      },
+      "paletteValid": true,
+      "sourceSha256": "839f010aa7e4186228f9e0f99ac41993a84e984b0143bfb9a32beaf4fd23970b"
+    },
+    {
+      "name": "crate-red",
+      "file": "crate-red.png",
+      "source": "assets/images/rework/cargo-lower-final/crate-red.png",
+      "pixels": [
+        265,
+        123
+      ],
+      "midGain": 1.07,
+      "rawMedianBefore": 28.627,
+      "rawMedianAfter": 30.227,
+      "roleMedianBefore": 33.53,
+      "roleMedianAfter": 35.686,
+      "roleMask": "fixed source region; alpha>240; source Y>15 and <60; border inset 13px",
+      "unchanged": {
+        "alpha": true,
+        "size": true,
+        "darkOutline": true,
+        "highlights": true
+      },
+      "paletteValid": true,
+      "sourceSha256": "5c83ef4a73b06cf30390afce212f97834f265b548619c113438b90d59283c4a3"
+    },
+    {
+      "name": "crate-yellow",
+      "file": "crate-yellow.png",
+      "source": "assets/images/rework/cargo-lower-final/crate-yellow.png",
+      "pixels": [
+        268,
+        123
+      ],
+      "midGain": 0.965,
+      "rawMedianBefore": 37.322,
+      "rawMedianAfter": 36.145,
+      "roleMedianBefore": 37.752,
+      "roleMedianAfter": 37.752,
+      "roleMask": "fixed source region; alpha>240; source Y>15 and <60; border inset 13px",
+      "unchanged": {
+        "alpha": true,
+        "size": true,
+        "darkOutline": true,
+        "highlights": true
+      },
+      "paletteValid": true,
+      "sourceSha256": "20a14a51bc908d1174bbd94f0b728487a6bfeb5c51b02dfca593f4e779416341"
+    },
+    {
+      "name": "crate-damaged",
+      "file": "crate-damaged.png",
+      "source": "assets/images/rework/cargo-lower-final/crate-damaged.png",
+      "pixels": [
+        267,
+        123
+      ],
+      "midGain": 1.13,
+      "rawMedianBefore": 20.401,
+      "rawMedianAfter": 22.307,
+      "roleMedianBefore": 31.935,
+      "roleMedianAfter": 36.017,
+      "roleMask": "fixed source region; alpha>240; source Y>15 and <60; border inset 13px",
+      "unchanged": {
+        "alpha": true,
+        "size": true,
+        "darkOutline": true,
+        "highlights": true
+      },
+      "paletteValid": true,
+      "sourceSha256": "6a05eedc1aa8eb9abe54f10a3f422c13c1775078a2b779c1ace21009be8fbfc6"
+    },
+    {
+      "name": "crate-blue-tall",
+      "file": "crate-blue-tall.png",
+      "source": "assets/images/rework/cargo-east-final/crate-blue-tall.png",
+      "pixels": [
+        264,
+        184
+      ],
+      "midGain": 1.13,
+      "rawMedianBefore": 27.568,
+      "rawMedianAfter": 31.935,
+      "roleMedianBefore": 32.86,
+      "roleMedianAfter": 37.172,
+      "roleMask": "fixed source region; alpha>240; source Y>15 and <60; border inset 13px",
+      "unchanged": {
+        "alpha": true,
+        "size": true,
+        "darkOutline": true,
+        "highlights": true
+      },
+      "paletteValid": true,
+      "sourceSha256": "16f9ce7986f103edb104f4c561ee6be11f84e22e79e50fb8a11287bc26895f2f"
+    },
+    {
+      "name": "crate-red-tall",
+      "file": "crate-red-tall.png",
+      "source": "assets/images/rework/cargo-east-final/crate-red-tall.png",
+      "pixels": [
+        265,
+        184
+      ],
+      "midGain": 1.07,
+      "rawMedianBefore": 28.627,
+      "rawMedianAfter": 30.227,
+      "roleMedianBefore": 33.53,
+      "roleMedianAfter": 35.686,
+      "roleMask": "fixed source region; alpha>240; source Y>15 and <60; border inset 13px",
+      "unchanged": {
+        "alpha": true,
+        "size": true,
+        "darkOutline": true,
+        "highlights": true
+      },
+      "paletteValid": true,
+      "sourceSha256": "341ab23f46839fecf60ac9cceb5d295b14e884038149a3c287fc4ce40645ca89"
+    },
+    {
+      "name": "crate-yellow-tall",
+      "file": "crate-yellow-tall.png",
+      "source": "assets/images/rework/cargo-east-final/crate-yellow-tall.png",
+      "pixels": [
+        268,
+        184
+      ],
+      "midGain": 0.965,
+      "rawMedianBefore": 37.322,
+      "rawMedianAfter": 36.145,
+      "roleMedianBefore": 42.358,
+      "roleMedianAfter": 41.045,
+      "roleMask": "fixed source region; alpha>240; source Y>15 and <60; border inset 13px",
+      "unchanged": {
+        "alpha": true,
+        "size": true,
+        "darkOutline": true,
+        "highlights": true
+      },
+      "paletteValid": true,
+      "sourceSha256": "23bba8c59779835bcd5d78c763c757abc9a5ccd525d9ca0dbfd9a0f569551584"
+    },
+    {
+      "name": "crate-damaged-tall",
+      "file": "crate-damaged-tall.png",
+      "source": "assets/images/rework/cargo-east-final/crate-damaged-tall.png",
+      "pixels": [
+        267,
+        184
+      ],
+      "midGain": 1.13,
+      "rawMedianBefore": 20.401,
+      "rawMedianAfter": 22.307,
+      "roleMedianBefore": 31.935,
+      "roleMedianAfter": 36.017,
+      "roleMask": "fixed source region; alpha>240; source Y>15 and <60; border inset 13px",
+      "unchanged": {
+        "alpha": true,
+        "size": true,
+        "darkOutline": true,
+        "highlights": true
+      },
+      "paletteValid": true,
+      "sourceSha256": "0839f1438f8b2ed8b239b1e7e382d4536fe08404e3522548f0f8bfb2c789363b"
+    },
+    {
+      "name": "beam",
+      "file": "beam.png",
+      "source": "assets/images/rework/cargo-lower-final/beam.png",
+      "pixels": [
+        226,
+        34
+      ],
+      "midGain": 1.345,
+      "rawMedianBefore": 37.172,
+      "rawMedianAfter": 50.604,
+      "roleMedianBefore": 37.172,
+      "roleMedianAfter": 50.604,
+      "roleMask": "fixed source region; alpha>240; source Y>15 and <60; rows4..28,cols3..width-4",
+      "unchanged": {
+        "alpha": true,
+        "size": true,
+        "darkOutline": true,
+        "highlights": true
+      },
+      "paletteValid": true,
+      "sourceSha256": "dab61950b0e6e4ccc4f8f5dc511cd637d0ddc55556585b29341d8e925e4d730e",
+      "standingLipBeforeAfter": [
+        77.898,
+        77.898
+      ],
+      "specularBeforeAfter": [
+        96.581,
+        96.581
+      ]
+    },
+    {
+      "name": "joint",
+      "file": "joint.png",
+      "source": "assets/images/rework/cargo-lower-final/joint.png",
+      "pixels": [
+        46,
+        33
+      ],
+      "midGain": 1.345,
+      "rawMedianBefore": 37.172,
+      "rawMedianAfter": 50.604,
+      "roleMedianBefore": 37.172,
+      "roleMedianAfter": 50.604,
+      "roleMask": "fixed source region; alpha>240; source Y>15 and <60; border inset 3px",
+      "unchanged": {
+        "alpha": true,
+        "size": true,
+        "darkOutline": true,
+        "highlights": true
+      },
+      "paletteValid": true,
+      "sourceSha256": "ba93585b0d1f95fe75e14f398463d4dc750367f9c5c232f24281ead239590549"
+    },
+    {
+      "name": "east-wall",
+      "file": "east-wall.png",
+      "source": "assets/images/rework/cargo-east-final/east-wall.png",
+      "pixels": [
+        157,
+        145
+      ],
+      "midGain": 1.4,
+      "rawMedianBefore": 17.114,
+      "rawMedianAfter": 24.673,
+      "roleMedianBefore": 17.114,
+      "roleMedianAfter": 24.673,
+      "roleMask": "fixed source region; alpha>240; source Y>8 and <60; border inset 0px",
+      "unchanged": {
+        "alpha": true,
+        "size": true,
+        "darkOutline": true,
+        "highlights": true
+      },
+      "paletteValid": true,
+      "sourceSha256": "b4037cd685fac0168e40bdb67ffcccda577190cc0403692be089cff5ec33a7a3"
+    }
+  ],
+  "exceptions": "Burned charcoal on damaged crates and specular highlights are retained."
+}
