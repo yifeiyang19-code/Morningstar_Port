@@ -351,6 +351,123 @@ X15740–17240 / Y5772–6272`);
  refresh();return {objects,data,refresh,setVisible};
 }
 
+// The default greybox keeps normal scene controls and delegates construction to the core.
+function installDockProduction(art,s,data){
+ const spec=data.ship?.dockGreybox,f=s.facilities;
+ if(spec?.version!==3||!f||s.dockProduction)return;
+ const controls=spec.engineControls,ownNodes=f.interactables.filter(n=>n.kind==='start'||n.kind==='safety');
+ const engineReady=ownNodes.some(n=>n.kind==='start')&&ownNodes.some(n=>n.kind==='safety');
+ if(!engineReady)s.encounter.log('dock-runtime-unavailable',{reason:'engine nodes missing',available:ownNodes.map(n=>n.kind)});
+ const nodeSnapshots=ownNodes.map(node=>({node,x:node.x,y:node.y,id:node.id,name:node.name,
+  objects:[node.up,node.down,node.lamp,node.label].filter(Boolean).map(object=>({object,x:object.x,y:object.y,text:object.text,visible:object.visible}))}));
+ for(const node of ownNodes){
+  const dx=controls[node.kind]-(node.x+45),dy=controls.feet-(node.y+100);
+  node.x+=dx;node.y+=dy;node.id=node.name=node.kind==='start'?'I1 · 启动':'I2 · 保险';
+  for(const object of [node.up,node.down,node.lamp,node.label])if(object)object.setPosition(object.x+dx,object.y+dy);
+ }
+ const terminal=f.node('dockRepair','T · 修复小队（等待核心）',spec.terminal.x,spec.terminal.y,'engineStartUp',.2);
+ terminal.down=f.renderer.sprite('engineStartDown',spec.terminal.x-45,spec.terminal.y-90,.2,15).setVisible(false);
+ const objects=[terminal.up,terminal.down,terminal.lamp,terminal.label],hidden=new Map();
+ const hide=object=>{if(object&&!hidden.has(object)){hidden.set(object,object.visible);object.setVisible(false);}};
+ const oldEngineTextures=new Set(['port-part-enginePipes','port-part-engineBody','port-part-engineFoundation','port-part-engineStator','port-part-engineRing','port-part-engineGauge']);
+ for(const object of s.children.list)if(oldEngineTextures.has(object.texture?.key))hide(object);
+ hide(f.ring);hide(f.engineLabel);
+ const runtime={version:3,state:spec.state,repair:'waiting-core',repairMechanismImplemented:false,
+  engineControls:{...controls},routeEntry:[...spec.routeEntry],initialEntryAdapted:false};
+ s.dockProduction=runtime;
+ const marker=(id,x,y,text)=>{const object=f.label(x,y,text,24).setDepth(7);objects.push(object);return {id,x,y,text};};
+ runtime.markers=[];
+ const outerWalls=data.solids.filter(row=>row.name==='Ship outer wall upper').sort((a,b)=>a.x-b.x);
+ outerWalls.forEach((row,index)=>{
+  const id=index===0?'C1':'C2',bottom=row.y+row.h;
+  runtime.markers.push(marker(id,row.x+(index===0?100:-250),bottom+180,id+' · 船侧入口 '+(spec.terminal.y-bottom)));
+ });
+ for(const row of data.solids){
+  const match=/^(D[1-4]) lintel (\d+)$/.exec(row.name);
+  if(match)runtime.markers.push(marker(match[1],row.x+row.w+20,row.y+row.h+210,match[1]+' · 门洞 480'));
+ }
+ const upperSeal=data.solids.find(row=>row.name==='Engine left upper seal'),middleSeal=data.solids.find(row=>row.name==='Engine left middle seal'),bottomSeal=data.solids.find(row=>row.name==='Engine left bottom seal');
+ for(const [id,above,below] of [['H2',upperSeal,middleSeal],['H1',middleSeal,bottomSeal]])if(above&&below){
+  const top=above.y+above.h;
+  runtime.markers.push(marker(id,above.x-230,(top+below.y)/2-20,id+' · 人员口 '+(below.y-top)));
+ }
+ runtime.markers.push(marker('engine-room',spec.room.x+260,spec.room.y+80,'封闭主机舱 · 分区制热等待核心'));
+ const captureButton=document.createElement('button');captureButton.dataset.dockCapture='';captureButton.textContent='导出码头爆炸灰盒（一屏）';
+ s.panel.append(captureButton);
+ captureButton.onclick=async()=>{
+  if(s.exporting||runtime.capturing||runtime.shuttingDown)return;
+  runtime.capturing=true;captureButton.disabled=true;
+  const width=1920,height=1080,center=[16020,5196],bounds=[center[0]-width/COMBAT_ZOOM/2,center[1]-height/COMBAT_ZOOM/2,width/COMBAT_ZOOM,height/COMBAT_ZOOM];
+  const filename='MorningstarPort-dock-explosion-'+spec.state+'-'+new Date().toISOString().replace(/[:.]/g,'-')+'.png';
+  try{
+   await captureFullPort(s,{bounds,zoom:COMBAT_ZOOM,filename});
+   if(runtime.shuttingDown)return;
+   const link=[...s.panel.querySelectorAll('a[data-capture-file]')].find(a=>a.dataset.captureFile===filename);
+   if(!link)throw new Error('未找到实机PNG下载链接');
+   runtime.lastCapture={filename,center,bounds,zoom:COMBAT_ZOOM,source:'Phaser renderer.snapshotArea'};
+   try{
+    const blob=await(await fetch(link.dataset.localArtifact||link.href)).blob();
+    if(runtime.shuttingDown)return;
+    const response=await fetch('/__dock_artifact/'+encodeURIComponent(filename),{method:'POST',headers:{'Content-Type':blob.type},body:blob});
+    if(!response.ok)throw new Error('HTTP '+response.status);
+    const saved=await response.json();if(typeof saved.saved!=='string'||!saved.saved)throw new Error('本地保存未返回路径');
+    link.dataset.localPath=saved.saved;runtime.lastCapture.localPath=saved.saved;
+   }catch(error){link.dataset.localSaveError=error.message;runtime.lastCapture.localSaveError=error.message;}
+  }catch(error){if(!runtime.shuttingDown)s.encounter.say('实机导出未完成，请重试。');console.error('Dock greybox capture:',error);}
+  finally{runtime.capturing=false;if(!runtime.shuttingDown)captureButton.disabled=false;}
+ };
+ const originalInteract=f.interact;
+ function interactDock(node,...args){
+  if(node!==terminal&&!ownNodes.includes(node))return originalInteract.call(this,node,...args);
+  if(!s.ready||s.exporting||s.overviewOpen||s.encounter.result||s.controlsLocked||s.encounter.clock<(s.encounter.guardBreakUntil||0))return;
+  const body=s.player.body;
+  if(!s.encounter.nearby(node,190))return;
+  if(node===terminal){
+   if(!inside(body,spec.terminal.activation)||Math.abs(body.bottom-spec.terminal.y)>18||!(body.blocked.down||body.touching.down))return;
+   s.encounter.say('修复小队等待核心接入，当前踏面不会开始施工。');
+   return;
+  }
+  if(!engineReady){s.encounter.say('主机按钮尚未就绪。');return;}
+  if(!pointInPolygon(body.center.x,body.center.y,CABIN)||Math.abs(body.bottom-controls.feet)>18||!(body.blocked.down||body.touching.down))return;
+  if(f.heat.phase!=='idle'){s.encounter.say('主机正在运行或冷却，请等待。');return;}
+  if(node.kind==='safety'&&!f.heat.startPressed){s.encounter.say('请先按启动按钮，再按保险按钮。');return;}
+  return originalInteract.call(this,node,...args);
+ }
+ f.interact=interactDock;
+ const originalGoto=s.gotoRegion;
+ function gotoDockRegion(id,...args){
+  const result=originalGoto.call(this,id,...args);
+  if(id==='dock'&&this.inspection){this.place(this.player,...spec.routeEntry);art.nextChunks=0;}
+  return result;
+ }
+ s.gotoRegion=gotoDockRegion;
+ // Scene creation already selected its requested area before the art ready callback.
+ const area=typeof location!=='undefined'?new URLSearchParams(location.search).get('area'):null;
+ if(area==='dock'&&s.inspection){s.gotoRegion('dock');runtime.initialEntryAdapted=true;}
+ function update(){
+  for(const node of ownNodes){
+   const on=!!f.heat[node.kind+'Pressed'];node.up.setVisible(!on);node.down?.setVisible(on);node.lamp.setTint(on?0x83ffbf:0x8b919c);
+   node.label.setText(node.id+' · '+(on?'已按下':'E'));
+  }
+  terminal.label.setText('T · 修复小队（等待核心）');
+ }
+ s.events.on('postupdate',update);update();
+ s.events.once('shutdown',()=>{
+  runtime.shuttingDown=true;captureButton.onclick=null;captureButton.remove();
+  s.events.off('postupdate',update);
+  if(f.interact===interactDock)f.interact=originalInteract;
+  if(s.gotoRegion===gotoDockRegion)s.gotoRegion=originalGoto;
+  f.interactables=f.interactables.filter(node=>node!==terminal);
+  for(const snapshot of nodeSnapshots){
+   Object.assign(snapshot.node,{x:snapshot.x,y:snapshot.y,id:snapshot.id,name:snapshot.name});
+   for(const {object,x,y,text,visible} of snapshot.objects)if(object.active){object.setPosition(x,y).setVisible(visible);if(text!==undefined)object.setText(text);}
+  }
+  for(const [object,visible] of hidden)if(object.active)object.setVisible(visible);
+  for(const object of objects)if(object.active)object.destroy();
+  if(s.dockProduction===runtime)delete s.dockProduction;
+ });
+}
+
 // Opt-in route evidence only: static geometry states, live renderer and ordinary input.
 function installDockExplosionReview(art,s,data){
  const spec=data.ship.dockGreybox,query=new URLSearchParams(location.search);
@@ -637,6 +754,10 @@ export default {
   const explosionReview=data.ship?.dockGreybox?.version===3&&typeof location!=='undefined'&&new URLSearchParams(location.search).get('dockReview')==='explosion';
   if(explosionReview){
    const ready=()=>{if(!s.ready||!s.facilities||!s.panel)return;s.events.off('postupdate',ready);installDockExplosionReview(art,s,data);};
+   s.events.on('postupdate',ready);s.events.once('shutdown',()=>s.events.off('postupdate',ready));return;
+  }
+  if(data.ship?.dockGreybox?.version===3){
+   const ready=()=>{if(!s.ready||!s.facilities)return;s.events.off('postupdate',ready);installDockProduction(art,s,data);};
    s.events.on('postupdate',ready);s.events.once('shutdown',()=>s.events.off('postupdate',ready));return;
   }
   if(!data.ship?.dockGreybox?.approved)return;

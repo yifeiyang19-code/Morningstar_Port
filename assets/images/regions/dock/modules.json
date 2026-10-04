@@ -248,6 +248,172 @@
     "wheelhouseConceptApproval": false,
     "futureDeckGeometryApproval": false
   },
+  "productionPreparation": {
+    "recordedDate": "2026-10-04",
+    "status": "正式制作准备；候选机位未实机截取；镜头概念未通过",
+    "scope": "下一屏仅三层货舱主破口、批准残件与六块修复踏面及可见承托",
+    "candidateCamera": {
+      "centerWorld": [
+        16020,
+        5196
+      ],
+      "canvasSize": [
+        1920,
+        1080
+      ],
+      "zoom": 0.48,
+      "runtimeZoomSource": "COMBAT_ZOOM",
+      "boundsWorld": [
+        14020,
+        4071,
+        4000,
+        2250
+      ],
+      "use": "冻结物理和动画、隐藏UI的实机概念底图导出；不作为通行验证",
+      "conceptApproved": false,
+      "captureVerified": false,
+      "framingNote": "甲板站立线在画布Y12，G站立线Y1056.48，48厚G板下沿Y1079.52；主破口及六段均在候选框内，上下留白紧，仍须实机核对"
+    },
+    "nativeTreadSpecifications": [
+      {
+        "id": "dock-long",
+        "nativeSize": [
+          307,
+          23
+        ]
+      },
+      {
+        "id": "dock-r1",
+        "nativeSize": [
+          96,
+          23
+        ]
+      },
+      {
+        "id": "dock-r3",
+        "nativeSize": [
+          77,
+          23
+        ]
+      },
+      {
+        "id": "dock-r2",
+        "nativeSize": [
+          96,
+          23
+        ]
+      },
+      {
+        "id": "dock-r4",
+        "nativeSize": [
+          154,
+          23
+        ]
+      },
+      {
+        "id": "dock-r5",
+        "nativeSize": [
+          77,
+          23
+        ]
+      }
+    ],
+    "nativeSpecificationNote": "复核现有D-R模块plannedAssets与pixelCheck，固定25/12，最大尺寸误差0.834世界单位以内；不修改原rect、承托坐标或碰撞",
+    "referenceCrops": {
+      "atlas": "assets/images/rework/production-study-v1/steel-atlas.png",
+      "atlasSize": [
+        1536,
+        1024
+      ],
+      "coordinateSource": "assets/images/rework/production-study-v1/parts.json",
+      "coordinateSystem": "源图像素rect:[x,y,w,h]；只作离线改造参考，不按原裁区直接填灰盒尺寸",
+      "parts": [
+        {
+          "id": "beam",
+          "rect": [
+            15,
+            60,
+            737,
+            147
+          ],
+          "use": "窄亮顶沿、暗腹板"
+        },
+        {
+          "id": "brace",
+          "rect": [
+            914,
+            232,
+            464,
+            422
+          ],
+          "use": "后侧斜托与嵌接结构"
+        },
+        {
+          "id": "corner",
+          "rect": [
+            98,
+            680,
+            494,
+            301
+          ],
+          "use": "端座和角件"
+        },
+        {
+          "id": "dockWall",
+          "rect": [
+            707,
+            690,
+            799,
+            291
+          ],
+          "use": "蓝钢舱壁板缝与金属明暗"
+        }
+      ]
+    },
+    "otherVerifiedReferences": [
+      {
+        "path": "assets/images/rework/full-port/interior-kit-v1.png",
+        "size": [
+          1536,
+          1024
+        ],
+        "use": "舱壁板缝、嵌入管线和灯具壳参考；不照搬旧栏杆与道具"
+      },
+      {
+        "path": "assets/images/rework/full-port/ramp-kit-v2.png",
+        "size": [
+          1536,
+          1024
+        ],
+        "use": "踏面、托架和端部连接参考；离线缩到原生网格，不运行时拉伸"
+      },
+      {
+        "path": "assets/images/rework/cargo-sample/bridge.png",
+        "size": [
+          544,
+          352
+        ],
+        "provenance": "assets/images/rework/cargo-sample/manifest.json：已购CraftPix周年bundle的Bridge Constructor",
+        "use": "承梁和断端参考；砖墙与栏杆不直接进入船舱"
+      }
+    ],
+    "visibilityRisks": [
+      {
+        "moduleId": "D-R-dock-long",
+        "risk": "两个24x48灰盒端座投影均完全包含在640x48长踏面内；沿用后层绘制时可能被踏面遮住，尚未实机验证正式承托可见性",
+        "requiredTreatment": "镜头概念和正式模块必须露出两端嵌接及承梁受力轮廓；仅有被遮住的端座不能视为可见承托",
+        "boundary": "不移动原踏面、残梯或承托锚点，不加落地柱、可攀面或新的站点"
+      }
+    ],
+    "paletteStatus": "assets/palettes/dock.png尚未制作；参考图不等于已完成dock调色板量化",
+    "productionGate": "一屏实机灰盒镜头概念完成客观检查并获用户观感确认后，才制作和接入正式新素材；本准备不代表概念或承托视觉通过",
+    "exclusions": [
+      "不生成新图或铺素材",
+      "不启用船楼保底",
+      "不改已批准几何",
+      "不把旧舱内概念的多处墙洞、箱子和栏杆带入冻结设计"
+    ]
+  },
   "modules": [
     {
       "id": "D-H01",

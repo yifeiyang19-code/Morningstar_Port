@@ -1,13 +1,12 @@
 import { DOCK_REPAIR_SEGMENTS } from "./dock.repair.js";
 const dockReviewQuery=typeof location!=='undefined'?new URLSearchParams(location.search):new URLSearchParams();
-const DOCK_EXPLOSION_REVIEW=dockReviewQuery.get('dockReview')==='explosion';
 const DOCK_REVIEW_STATE=['intact','repaired'].includes(dockReviewQuery.get('dockState'))?dockReviewQuery.get('dockState'):'damaged';
 // The hull mask remains independent of the approved enclosed engine heat zone.
 const LEGACY_SHIP_HULL=[[13460,5408],[16420,5408],[16420,5512],[17040,5512],[17040,5408],[20670,5408],[20670,5840],[20575,6170],[20320,6380],[19920,6464],[14200,6464],[13860,6350],[13640,6140],[13530,5840]];
 const LEGACY_CABIN=[[17080,5448],[19560,5448],[19560,6432],[17080,6432]];
-export const SHIP_HULL=DOCK_EXPLOSION_REVIEW?[[12100,4096],[20800,4096],[20800,7808],[20400,7900],[12500,7900],[12100,7808]]:LEGACY_SHIP_HULL;
-// Review mode uses the already-approved engine rectangle; default core remains unchanged.
-export const CABIN=DOCK_EXPLOSION_REVIEW?[[17780,6336],[20720,6336],[20720,7808],[17780,7808]]:LEGACY_CABIN;
+export const SHIP_HULL=[[12100,4096],[20800,4096],[20800,7808],[20400,7900],[12500,7900],[12100,7808]];
+// The approved engine rectangle also applies to the default large-ship greybox.
+export const CABIN=[[17780,6336],[20720,6336],[20720,7808],[17780,7808]];
 export function pointInPolygon(x,y,points){let inside=false;for(let i=0,j=points.length-1;i<points.length;j=i++){const a=points[i],b=points[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])inside=!inside;}return inside;}
 export function bodyInCabin(b){
  // Clip the cabin polygon against the body; positive area excludes mere edge contact.
@@ -93,9 +92,8 @@ function buildDockLegacy(ctx){
  crate(11440,6272,224,1,{loose:true});crate(21120,6272,224,2,{loose:true});
 }
 
-// Local review of the approved large ship, without changing shared interfaces.
+// Default approved large-ship geometry. Explicit states remain static comparisons.
 export function buildDock(ctx){
- if(!DOCK_EXPLOSION_REVIEW)return buildDockLegacy(ctx);
  const {d,deck,stair,solid,crate,nextId}=ctx;
  const state=DOCK_REVIEW_STATE, repaired=state==='repaired', intact=state==='intact';
  const grey={graybox:true,region:'dock',rail:false};
@@ -166,6 +164,6 @@ export function buildDock(ctx){
  block('Engine housing upper',18400,6708,1700,620,colors.floor);
  block('Engine left upper seal',17700,6272,80,348);block('Engine left middle seal',17700,7040,80,348);block('Engine left bottom seal',17700,7808,80,92);
  floor('H2 west landing',17780,17902,7040);ramp('H2 engine-top access',[17902,7040,18400,6708]);
- floor('Dock west rim',11264,12100,6272,true);floor('Dock east rim',20800,22016,6272,true);
+ floor('dock west rim',11264,12100,6272,true);floor('dock east rim',20800,22016,6272,true);
  crate(11440,6272,224,1,{loose:true});crate(21120,6272,224,2,{loose:true});
 }
