@@ -21,7 +21,7 @@ export function installCunningPreviewControls(scene,options={}){
     }
     // Keep the native traversal and attack preparation; only unrelated selection is isolated.
     inputs.length=0;samples.length=0;scenario='herding-'+Date.now();
-    host.dataset.fixture=JSON.stringify({playerX:1700,bossX:scene.boss.body.center.x,bossFeet:scene.boss.body.bottom,floor:FLOORS.G,phase:'II',nativeFallback:!isolated,ordinarySingleAttacksEnabled:!isolated,coreInstalled:!!scene.cunning?.adapter.core?.playerProfile,profileSource:scene.cunning?.adapter.core?.playerProfile?'core-observed-events':'legacy-learning',initialPositionOnly:true});
+    host.dataset.fixture=JSON.stringify({playerX:1700,bossX:scene.boss.body.center.x,bossFeet:scene.boss.body.bottom,floor:FLOORS.G,phase:'II',nativeFallback:!isolated,ordinarySingleAttacksEnabled:!isolated,coreInstalled:!!scene.cunning?.adapter.core?.playerProfile,profileSource:scene.cunning?.adapter.core?.playerProfile?'core-observed-events':'legacy-learning',dependency:window.__bossAiPreviewDependency??null,initialPositionOnly:true});
   });
   button('开始实机录像',()=>{
     if(recorder?.state==='recording')throw Error('录像已在进行');
