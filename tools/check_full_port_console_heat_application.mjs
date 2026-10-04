@@ -1,15 +1,19 @@
 import assert from 'node:assert/strict';
 import FullPortFacilities from '../src/Systems/full-port/FullPortFacilities.js';
-import {bodyInCabin,CABIN} from '../src/Systems/full-port/FullPortLayout.js';
+import {bodyInCabin,CABIN,buildFullPort} from '../src/Systems/full-port/FullPortLayout.js';
+import {engineHeatGeometry,bodyInEngineRegion} from '../src/Systems/full-port/FullPortEngineRegion.js';
 let passed=0;
 const check=(name,run)=>{try{run();passed++;console.log('PASS '+name);}catch(error){console.error('FAIL '+name);throw error;}};
 const close=(a,b)=>assert(Math.abs(a-b)<1e-7,`${a} != ${b}`);
 function fixture(engine=.7,port=.7,inside=true){
- const actor=()=>({active:true,body:{x:inside?17800:6000,y:inside?5700:6100,width:34,height:70,center:{x:inside?17817:6017,y:inside?5735:6135},velocity:{x:100,y:100}}});
- const player=actor(),boss=actor(),hits=[],s={player,boss,inspection:false,consoleEffects:{temperatureAt:()=>port}};
+ const layout=buildFullPort(),geometry=engineHeatGeometry(layout),polygon=geometry.polygon;
+ const cx=polygon.reduce((sum,p)=>sum+p[0],0)/polygon.length,cy=polygon.reduce((sum,p)=>sum+p[1],0)/polygon.length;
+ const actor=()=>{const x=inside?cx-17:6000,y=inside?cy-35:6100;return {active:true,body:{x,y,width:34,height:70,center:{x:x+17,y:y+35},velocity:{x:100,y:100}}};};
+ const player=actor(),boss=actor(),hits=[],s={player,boss,layout,inspection:false,consoleEffects:{temperatureAt:()=>port}};
  const f=Object.create(FullPortFacilities.prototype);Object.assign(f,{s,e:{energy:{canAttack:true},environmentHit:(source,context)=>hits.push({source,...context,boss:true}),hurt:(source,context)=>hits.push({source,...context,boss:false})},
-  heat:{temperature:engine,ringAngle:0,ringSpeed:0,phase:'hot',update(){}},ring:{},engineLabel:{setText(){}},units:new Set([{actor:player,character:true},{actor:boss,character:true}]),exposure:new Map()});
+  heatGeometry:geometry,heat:{temperature:engine,ringAngle:0,ringSpeed:0,phase:'hot',update(){}},ring:{},engineLabel:{setText(){}},units:new Set([{actor:player,character:true},{actor:boss,character:true}]),exposure:new Map()});
  assert.equal(bodyInCabin(player.body),inside,`fixture must use current cabin ${JSON.stringify(CABIN)}`);
+ assert.equal(bodyInEngineRegion(player.body,geometry),inside,`fixture must use actual engine room ${JSON.stringify(geometry.bounds)}`);
  return {f,s,hits,player,boss};
 }
 check('overlapping sources use their maximum and one existing player damage stream',()=>{
