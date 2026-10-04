@@ -1399,3 +1399,9 @@
 - 本轮runtime实际三方merge为0冲突。生命周期harness真实导入source共12/12，但Canvas／body为壳mock，只证明该harness的对象与清理合同，不是实玩；此兼容记录不提供新的通行、帧率、观感或修复联调通过结论。
 
 - 日常局部实机另行补证：SP03使用现有A/D巡览控件，定位后连续14000→14538→14057，脚点y480，双向输入结束均已释放。先前一次持键过久越界记录保留且不计通过；记录只有界面坐标和时刻，不宣称原生键盘或逐帧输入遥测。1920×1080/0.48正式截图桥体带与原素材取证逐像素一致；未在此8009头接入自然20秒核心修复。过程JSON和图均仅artifacts/bridge-source-compat/。
+
+### 2026-10-04 map-bridge：G02复原概览刷新范围补足
+
+- Core811提供静态包络DATA后，桥侧仅在匿名deck dirty footprint中按原桥面y320/480及x交集补G02作者scope；legacy和有id/style/span/root的物件保持原bounds路径，Core接口、几何、清单与素材不动。East真实front-metal最高alpha y334.1667，旧概览clip top358.4风险补为307.2；没有把静态风险称作实机已发生故障。
+- 独立实际导入FullPortArtRenderer.bounds、当前集成4a69a2a的refreshRepairTerrain和BridgeRepair.restore，8/8坐标/外包专项通过；Canvas只记录裁剪而不栅格化，未证明自然20秒施工位图。首轮legacy高度字面475与实际475.00000000000006的fixture浮点失败已保留，改用冻结原公式精确比较，未删断言；原12项生命周期结果独立保留。当前集成三方运行文件merge exit0，语法/diff通过。
+- G02东端日常实机控件往返13500→13741→13544、脚点480且输入释放，1920×1080/0.48正式PNG及灰度留本地artifacts/bridge-source-compat。下载事件监听超时，但native Downloads原PNG与所见blob UUID一致，实际图已读；原机位JSON未下载，不伪造为原导出记录。正式图仍是完好默认素材，不宣称修复后的overview实机通过，观感及自然施工保持待验。
