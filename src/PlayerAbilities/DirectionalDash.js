@@ -1,3 +1,6 @@
+import { uiNow, worldNow } from "../Systems/full-port/FullPortTime.js";
+import {repairBoxSweep} from '../Systems/full-port/RepairAttackGeometry.js';
+
 export default class DirectionalDash {
   constructor(scene, player, config, flash) {
     this.scene = scene;
@@ -26,6 +29,7 @@ export default class DirectionalDash {
     };
 
     this.isDashing = false;
+    this.castSequence = 0;
     this.dashStopPadding = 30;
     this.dashScanStep = 12;
   }
@@ -56,7 +60,8 @@ export default class DirectionalDash {
 
     if (!tappedThisFrame) return;
 
-    const now = scene.time.now;
+    // Double taps describe the player's physical input rhythm, even in slow motion.
+    const now = uiNow(scene);
 
     const tappedFastEnough =
       now - this.lastTap[keyName] <= this.config.dashDoubleTapWindow;
@@ -71,7 +76,7 @@ export default class DirectionalDash {
   tryDash(dirX, dirY, cooldownGroup) {
     const scene = this.scene;
     const player = this.player;
-    const now = scene.time.now;
+    const now = worldNow(scene);
 
     if (!player || !player.active || !player.body) return false;
     if (now < (scene.gravityMovementLockUntil || scene.gravityDebuffUntil || 0)) return false;
@@ -101,6 +106,19 @@ export default class DirectionalDash {
 
     const startX = player.x;
     const startY = player.y;
+    const dashId = `dash-${++this.castSequence}`;
+    const initialBox = [player.body.x,player.body.y,player.body.width,player.body.height];
+    let sampledX=startX,sampledY=startY;
+    // Only completed movement counts, including the immediate part of Dash.
+    // Never test the future target: interrupting the tween must not turn a valve.
+    const notifyTraversal=()=>{
+      const dx=player.x-sampledX,dy=player.y-sampledY;
+      if(!dx&&!dy)return;
+      scene.westValves?.dashHit({dashId,geometry:repairBoxSweep([
+        initialBox[0]+sampledX-startX,initialBox[1]+sampledY-startY,initialBox[2],initialBox[3]
+      ],dx,dy)});
+      sampledX=player.x;sampledY=player.y;
+    };
     const immediateRatio = Phaser.Math.Clamp(
       this.config.dashImmediateRatio ?? 0.38,
       0,
@@ -122,6 +140,7 @@ export default class DirectionalDash {
     
     
     player.setPosition(instantX, instantY);
+    notifyTraversal();
     if (player.body) {
       player.body.reset(instantX, instantY);
       player.body.allowGravity = false;
@@ -134,9 +153,11 @@ export default class DirectionalDash {
       duration: remainingDuration,
       ease: "Linear",
       onUpdate: () => {
-        scene.playerGhostTrail?.update?.(scene.time.now);
+        notifyTraversal();
+        scene.playerGhostTrail?.update?.(worldNow(scene));
       },
       onComplete: () => {
+        notifyTraversal();
         if (player && player.active && player.body) {
           player.body.reset(target.x, target.y);
           player.body.allowGravity = true;

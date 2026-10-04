@@ -49,7 +49,7 @@
 
 ## 我做的假设与边界
 
-已确认的伤害、次数、6秒电面和700ms斩击间隔按设计执行。未确认的试配参数集中在 SKILL_TUNING / MISSILE_TUNING：清道夫预警1600ms、坠落450ms；强光预警900ms、束间300ms；飞弹16枚、80ms间隔、每秒90度转向、500距离内锁定。它们不是新增的用户已确认标准。
+已确认的伤害、次数、6秒电面和700ms斩击间隔按设计执行。未确认的试配参数集中在 SKILL_TUNING / MISSILE_TUNING：清道夫预警1600ms、坠落450ms；强光预警900ms、束间300ms；飞弹16枚、4组×4连发（组内50ms/组间200ms，2026-10-03）、上侧扇形起飞、200ms无制导+120ms 360°/s点火收束（不锁定）、出膛500→920/s、之后每秒90度转向、500距离内锁定。它们不是新增的用户已确认标准。
 
 本轮完成四个技能的执行与基础调度，不接入未确认的 Utility AI 草案。玩家停留判据暂用8秒累计移动不足400世界单位，遮挡判据6秒；新招冷却和收招空档仍是试配值。
 
@@ -81,3 +81,67 @@ node tools/acceptance_boss.cjs
 以上为开发自测证据，状态仍为已实现待验收，未标记用户已通过。
 
 正式目录合入后复验：在 C:\Morningstar_Port 当前地图上重新运行 Boss 浏览器验收，9步骤全部PASS（2026-09-28T19-14-56-161Z）。报告为 boss-skills/integrated-result.json；两张实机PNG已更新为此次组合运行的截图。地图美术及共享设计文档的其他未提交工作保留。
+
+## 2026-10-03 幻影事件接口
+
+只补观察事件，保持已通过的6斩、700ms间隔、1600ms预警、2100/s、逐斩90/总540、逐斩Parry及释放后贯穿至锁定屏幕端规则。所有事件同时写入战斗日志并由 `scene.events` 发出，公共字段 `{castId,index,unit:'purple'|'green',worldMs}`；`index` 从0开始。
+
+| 事件 | 专用字段与时机 |
+|---|---|
+| `phantom-release` | `{x,y,spawnX,spawnY,endX,facing,speed}`，该斩真正释放时一次；x/y是Boss本体中心，spawnX/spawnY是实际屏幕端出生的脚底锚点，事件不把幻影改成从Boss身边生成 |
+| `phantom-pass-terrain` | `{x,y,terrain:[x,y,w,h]}`，按真实锁定路线扫过实体矩形的进入位置发送，每斩每个实体只一次；不截断轨迹、不改实体碰撞 |
+| `phantom-hit` | `{x,y,amount}`，玩家实际受到正值伤害后发送；闪烁、无敌或预算耗尽不假报命中 |
+| `phantom-parried` | `{x,y}`，该斩实际被Parry时发送；仍继续飞到终点，且不取消其余斩 |
+
+规则与事件检查 `node tools/check_full_port_arsenal.mjs` 全部PASS；`node tools/acceptance_phantom.cjs` 8步实机PASS、0错误（本地 `artifacts/acceptance/boss-phantom/2026-10-03T19-43-23-990Z/`），含实际F逐斩格挡、空格跳跃、M暂停、左右镜像、Cargo实际地形穿越事件、施法者环境击晕与离屏后已释放幻影继续、R清理。指定起招和初始位置是隔离夹具，不算全图通行或整招平衡新验收。
+
+2026-10-04 同步main并迁入集束飞弹表现后开发复验：上述幻影规则和四事件保持，专项断言与8步实机再次PASS、0浏览器错误；本地证据 `artifacts/acceptance/boss-phantom/2026-10-04T08-59-59-489Z/`，`right-warning.png` 为实机橙红路线预警。验收初始脚底/跳避阈值读取共享 `FLOORS`，game handle仅在私有验收服务器的main.js响应中暴露，生产入口未改；本轮未改变幻影机制或宣布新的观感通过。
+
+## 2026-10-03 连续威吓突进接口
+
+正式场景使用 `FullPortRush`，仍占用 `pressure.action.kind === 'scare'`，保留主动轮转、通用出招间隔、8秒普通/3秒狂暴技能冷却及旧战斗日志。用户推荐数值集中在 `RUSH_TUNING`：普通默认3段/学习2–4/狂暴5，首段800ms/后段350ms预警、2600/s/1800最远、段间250ms、末段后900ms收招、每段125/总250。薄墙先于玩家碰撞截断，撞墙只停当前段，Parry停止整套并沿用2300ms硬直；原危险箱/承重环境模块保持，不新增爆炸箱或破坏规则。货箱/结构与突进之间原本未有专属主动撞击破坏绑定，此次也不添加，不能据此宣称环境组合验收通过。
+
+推荐假设：每段用起手时玩家当前速度线性预判，提前量为「本段预警时间＋按当前距离估算的冲刺到达时间」（距离上限1800），参数可调。方向用Boss和玩家脚底坐标推算，避免同层玩家较矮导致Boss直接撞入地板；锁定后不修正。（2026-10-03 确认：威吓突进锁定线）细锁定线改为统一危险预警的橙红色，旧推荐表中的蓝色锁定线作废；`RUSH_TUNING.warningColor = 0xff4c20`沿用已通过锚链/磁轨预警色板的共同主色。蓝残影复用现有机体帧，不带物理/伤害。实体移动同步Phaser3.80.1的帧位置，避免POST_UPDATE再加一遍位移；所有时长和残影消散走世界钟。
+
+事件同时写入战斗日志并由 `scene.events` 发出，公共字段 `{castId,segment,count,worldMs}`，`segment` 从1开始、`count` 为本次锁定段数。
+
+| 事件 | 专用字段与时机 |
+|---|---|
+| `rush-warning` | `{x,y,targetX,targetY,dx,dy,warningMs}`，每段锁定时一次；x/y是Boss脚底出发点，targetX/targetY是预判玩家脚底；dx/dy为锁定单位方向 |
+| `rush-dash` | `{x,y,dx,dy,speed}`，每段真正出手时一次；x/y为实际脚底起点，speed单位世界单位/秒 |
+| `rush-stop` | `{reason,x,y}`，当前冲刺停止时；常规原因 `wall` / `range` / `edge`，被打断时保留实际中断原因，例如 `parry`、`stagger`、`environment hit` |
+| `rush-hit` | `{x,y,amount}`，玩家实际受到正值伤害时；每段最多一次，预算耗尽、无敌或闪烁不假报伤害 |
+| `rush-end` | `{reason:'complete'|'cancel'|'parry'}`，整套仅一次；未出手阶段被取消也发，末段收招结束才发complete，Parry先stop后end |
+
+验收入口：`node tools/check_full_port_rush.mjs` 与 `node tools/acceptance_rush.cjs`。阶段状态为已实现待用户体验；推荐数值不视为平衡已通过。
+
+27条专项断言PASS；实机9步PASS、0浏览器错误，证据在本地 `artifacts/acceptance/rush-v2/2026-10-03T19-50-43-889Z/`。真实D建立速度预判，F中断整套，M冻结预警/冲刺/残影，R清理；观测实体与精灵均为2600/s、首段1800距离、125×2共用250、350/250/900ms时间轴和现有西边界撞墙后继续下一段。实测发现的半宽舍入误取消已修：停止点留1世界单位间隙，并增加小数体宽回归。此前FAIL日志/截图保留在19-47-26-637Z目录；初始定位和指定起招是隔离夹具，不算通行或自由战斗验收。
+
+2026-10-04 同步main后开发复验：29条专项和10步实机PASS、0浏览器错误，原数值、学习2–4段和橙红预警保持，未启用固定3段保底。新增的布局目标接口只覆盖首段预判基点，仍使用真实玩家速度，锁定后不变，第二段起重瞄准真实玩家，不改玩家位置；实机通过公共 `scene.bossCore.requestSkill({skill:'rush',target,requestId})` 验证accepted/castId及该行为。该项等待原技能冷却到期，仅把隔离AI使用的 `nextAttack=Infinity` 恢复为当前世界钟，未重置技能冷却。公共四指标画像如实保留unknown，真实F成功另验证记录1次成功/1次已结算。证据 `artifacts/acceptance/rush-v2/2026-10-04T08-58-53-267Z/`；两次机器过载/就绪等待FAIL证据保留在08-22-28-354Z和08-24-02-555Z目录，串行取得全机浏览器锁后复测通过，未放宽玩法断言。
+
+## 2026-10-03 常驻修复小队
+
+`scene.repairSquad`统一世界钟施工和事件；船舱终端一次E激活，与总控台无关，完成后仍待命。船舱优先；正在修的桥段不被新船舱任务抢占；桥缺口按到玩家的最近边界排序，一次只修一段。默认船舱15/桥20世界秒在`REPAIR_TUNING`，清单`seconds`可覆盖。Boss攻击真正到达施工区域时重新计时；狂暴禁通路期间及新增结构尚被角色占据时暂停且不补账。桥梁恢复只取真实原结构与已毁区间，连续切出的同一缺口扩大当前工单，仍按一整段计时；再次被切自动重排，原生缺口不补。
+
+数据模块为`src/Systems/full-port/regions/dock.repair.js`、`bridge.repair.js`，正式模块`export default [...]`。Dock按最新交接使用`{id,rect:[x,y,w,h],order,seconds}`四字段；桥梁另带`native`。2026-10-03接入map-bridge正式清单（来源提交`d3c9eaba251e2aaff8d42db081b2cb931517b1bb`，只取清单）：20个可修段各20世界秒，5个`native:true`永久原生缺口只作排除数据。修复仅恢复真实原桥面与其附属结构，不新增屋顶/步道/C3/已删除平台；一个清单段中的所有分离切口、跨旧几何根的切口合成一个任务，一次完工全部恢复。同段新增切口保持当前任务身份，再次被切自动进入新施工周期；`order`透传，选段仍由核心按离玩家最近的真实缺口排序。清单rect是最终可恢复桥面，施工受击包络由每处真实缺口另向上延伸120世界单位（推荐假设），占位检查与恢复碰撞只取原桥矩形，完好桥面之间的空白包络不算施工位置。2026-10-04接收map-dock正式6段清单，数据模块与其提交0a01251同blob，无核心运行时依赖；8/4/4/4/6/4秒为对方试配数据，尚未在新船逐段施工。旧26目标转换独立保留在`dock.repair.compat.js`，只对显式`repair.targets`使用15秒与原恢复包络，返回`temporary:true`；显式`repairSegments`优先（含空数组），缺少来源不猜范围，四字段缺native可用、native:true排除，不把新段坐标套进旧船。当前旧provider仍依赖旧targetById；新船6段provider、T接管和真实完工补板排明日联调，不把正式数据交付当施工已完成。
+
+核心接口：`activate(source)`幂等常驻、`snapshot()`返回当前段/进度/待修队列/地形版本、`registerProvider(region,{jobs,apply,occupied})`让地图侧提供实际恢复、`bossHit({source:'boss',castId,attackId,geometry})`接真实攻击几何。几何支持rect/circle/line/polygon、锚链circle.halfPlane以及爆炸occlusion；仅通知施工，绝不借用破坏方法给其它技能增加地形伤害。全招通知回归覆盖未击中玩家仍能命中工地、预警/无伤尾段/反弹不打断、地形遮挡和零世界增量。
+
+| 事件 | 字段与时机 |
+|---|---|
+| `repair-activate` | `{activationSource}`，首次船舱终端激活一次 |
+| `repair-segment-start` | `{region,segmentId,durationMs,bounds}`，真实开始一段 |
+| `repair-segment-done` | 同start，恢复碰撞/导航/美术成功后一次 |
+| `repair-interrupted` | 同start＋`{reason:'boss-hit',attackSource,castId,attackId}`，实际攻击范围碰到当前施工区、该段进度清零 |
+| `repair-idle` | `{reason:'empty'|'unavailable'}`，仅进入待命/不可执行状态时；永久激活保持 |
+| `terrain-changed` | `{version,region,bounds,reason:'repair'|'cut'}`，完工另含segmentId，切桥另含rootId；只在实际地形变化后通知面板刷新，`consoleRules.snapshot().terrainRevision`提供补漏版本 |
+
+所有事件由`scene.events`发出，修复五类事件共同含`{source:'core',worldMs}`并进入战斗日志。`bounds`为世界坐标[x,y,w,h]。已通过的船舱局部重绘复用并抽出共用函数；桥恢复刷新前后层及总览，不销毁纹理/精灵，并立即同步既有断桥粉碎缓存以保留再次被切的表现。map-east只需监听terrain-changed并使相交的主屏复制块失效，面板与输入仍归map-east。
+
+检查入口：`node tools/check_full_port_repair_squad.mjs`、`node tools/check_full_port_bridge_repair.mjs`、`node tools/check_full_port_repair_terrain.mjs`、`node tools/check_boss_repair_attacks.mjs`；实机入口`node tools/acceptance_repair_squad.cjs`。历史实机是旧船临时范围与正式断桥的规则联调，不代表新船通行或用户体验通过。
+
+2026-10-04正式船舱规则适配：场景创建`scene.dockRepair`（`FullPortDockRepair`），仅在地图显式提供`ship.dockGreybox.repairSegments`时注册六段provider，不抢旧26目标provider。`FullPortFacilities.interactNearest()`把正式`dockRepair`节点交给`dockRepair.interact(node)`，按地图T激活区、脚底、站立和现有控制锁校验，一次E永久激活；晚于地图postupdate回调同步节点标签、按钮帧及灯，地图不用再改等待分支。清单rect仅用于完工one-way踏面，施工包络单独向上120；每段保持已确认15世界秒，清单8/4/4/4/6/4试配值仅作为authoredSeconds保留，不自动采用。完工同步layout/arena碰撞、局部画布和terrain-changed；占位不强推角色，原生缺口不补。新adapter31、调度41、断桥25、重绘5，共102专项PASS；新船T和真实六段完工尚待固定地图联调，旧录像不转授。
+
+本轮规则41、桥恢复12、分层重绘5、攻击通知19条全部PASS；原断层16、桥切6、控制台33及其余技能回归也PASS。实机8/8 PASS、0浏览器错误，证据留本地`artifacts/acceptance/repair-squad/2026-10-03T20-04-05-548Z/`：真实E一次激活与重复E、M暂停、总控台真实E下世界/真实时间比0.200000、真实Rush打断后重新施工15014.87ms、真实Fracture两次切桥后分别施工20004.34ms/20016.08ms、3工单完成后常驻、原生缺口不补、纹理/碰撞同步及R清理。实机仅筛选一个现有船舱目标和一个桥根，保留原恢复逻辑/15与20秒；定位及自然AI隔离单独标明，不当作正式范围或全图通行。首轮测试AI隔离不足的FAIL证据保留于20-02-21-305Z；只修测试隔离后完整重跑。控制台B–D效果未实现或验收。
+
+2026-10-03正式断桥清单联调：桥恢复20、调度41、分层重绘5、攻击通知19、桥切6、断层16条共107条PASS；正式BR-07隔离实机8/8 PASS、0浏览器错误，证据在本地`artifacts/acceptance/repair-squad/2026-10-03T21-12-40-217Z/`。两次真实Fracture均锁定14105–14805（700世界宽），最后真实切割打断后分别用时20000.7/20007.95世界ms恢复；同段一次完工、全部5个原生缺口保持、真实物理板与恢复数据一致，再切自动重排。真实E/M/总控台0.20/Rush重启15秒/R清理保持通过。仅隔离正式BR-07和旧船一个临时目标，未缩短工时或技能冷却，不代表新船或全桥通行；源文件快照与最终源码hash一致。共享design-spec里的清单交付状态在后续合并时做最小事实补丁，现有已确认修复规则保持。

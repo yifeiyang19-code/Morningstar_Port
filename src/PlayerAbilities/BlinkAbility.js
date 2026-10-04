@@ -1,3 +1,5 @@
+import { worldNow } from "../Systems/full-port/FullPortTime.js";
+
 export default class BlinkAbility {
   constructor(scene, player, config, flash) {
     this.scene = scene;
@@ -17,7 +19,7 @@ export default class BlinkAbility {
   tryBlink() {
     const scene = this.scene;
     const player = this.player;
-    const now = scene.time.now;
+    const now = worldNow(scene);
 
     if (!player || !player.active || !player.body) return false;
     if (now < (scene.gravityMovementLockUntil || scene.gravityDebuffUntil || 0)) return false;

@@ -263,12 +263,13 @@ check('event payloads keep the agreed protocol and exact world timestamps', () =
     assert.equal(events.at(-1).payload.progress, 0);
 });
 
-check('recommended double height uses sqrt(2) velocity and all EMP tuning is centralized', () => {
+check('charged skip height uses sqrt(2.40) velocity and all EMP tuning is centralized', () => {
     const baseSpeed = 680, gravity = 900;
     const originalHeight = baseSpeed ** 2 / (2 * gravity);
     const boostedSpeed = baseSpeed * TOWER_TUNING.jumpVelocityMultiplier;
-    close(boostedSpeed ** 2 / (2 * gravity) / originalHeight, 2);
-    close(boostedSpeed, 961.6652224137047);
+    close(TOWER_TUNING.jumpHeightMultiplier, 2.40);
+    close(boostedSpeed ** 2 / (2 * gravity) / originalHeight, 2.40);
+    close(boostedSpeed, 1053.4514701684175);
     const { tower } = fixture(6, { jumpHeightMultiplier: 1.5, origin: { x: 10 } });
     close(tower.tuning.jumpVelocityMultiplier, Math.sqrt(1.5));
     assert.deepEqual(tower.tuning.origin, { x: 10, y: 128 });

@@ -101,7 +101,7 @@ window.__acceptance = {
    report.animation=await page.evaluate(()=>({samples:window.__targetSamples,phase:window.__monitor.phase,offset:Math.hypot(window.__monitor.reticle.x-window.__monitor.frame.x,window.__monitor.reticle.y-window.__monitor.frame.y)}));
    assert(report.animation.samples.some(s=>s.phase==='search'));assert(report.animation.samples.some(s=>s.phase==='align'));assert.equal(report.animation.phase,'locked');assert(report.animation.offset<.01);assert(new Set(report.animation.samples.map(s=>Math.round(s.sy-s.y))).size>10,'Scan line visibly travels');
   });
-  await step('salvo-start-hides-monitor',async()=>{await wait(()=>window.__acceptance.scene().encounter.audit.some(e=>e.kind==='missile-fired'));assert(await page.evaluate(()=>window.__monitor.objects.every(o=>!o.visible)));report.fired=await page.evaluate(()=>window.__acceptance.scene().encounter.audit.filter(e=>e.kind==='missile-fired'));});
+  await step('salvo-start-hides-monitor',async()=>{await wait(()=>window.__acceptance.scene().encounter.audit.some(e=>e.kind==='missile-fired'));assert.equal(await page.evaluate(()=>window.__monitor.phase),'launch','monitor snaps shut as the salvo starts');await wait(()=>window.__monitor.objects.every(o=>!o.visible),null,1000);report.fired=await page.evaluate(()=>window.__acceptance.scene().encounter.audit.filter(e=>e.kind==='missile-fired'));});
   await step('retry-cleans-monitor',async()=>{await tap('r');await wait(()=>window.__acceptance.read().ready&&window.__acceptance.read().inspection);assert(await page.evaluate(()=>window.__monitor.objects.every(o=>!o.active)));});
   report.status='PASS';console.log('PASS Missile target window acceptance');
  }catch(error){

@@ -1,5 +1,7 @@
 import { REGIONS } from './FullPortLayout.js';
+import {worldNow} from './FullPortTime.js';
 import FullPortAnchorSweep, { anchorSweepFraction } from './FullPortAnchorSweep.js';
+import { repairBoxSweep, notifyBossAttack } from './RepairAttackGeometry.js';
 
 export const MAGNETIC_TUNING=Object.freeze({gather:800,count:Object.freeze([4,6]),radius:1200,orbitSpeed:.6,lockMs:Object.freeze([400,600]),interval:500,speed:3200,damage:120,cap:480,reflectSpeed:1800,maxRange:2400,ignoreTerrain:true,recover:800,cooldown:26000,magnetize:Object.freeze({duration:3000,radius:900,minDistance:300,maxCrates:4,windup:400,shake:Object.freeze([2,10]),speed:700,damage:100,hitImmunity:400}),rage:Object.freeze({count:6,interval:350})});
 const rect=b=>[b.left??b.x,b.top??b.y,b.width,b.height];
@@ -19,7 +21,7 @@ export default class FullPortMagnetic {
  profile(){return this.e.learning?.railTetherProfile?.()??{strength:0,count:5,reflectRate:0,blinkUses:0,prediction:null};}
  choose(){this.pending=null;if(this.action||this.hasDangerousFlights()||this.magnetized||this.e.clock<this.readyAt||!this.inCargo()||!this.e.canBossAttack())return false;
   const profile=this.profile(),blink=this.s.playerController?.blinkAbility;
-  if(profile.blinkUses>=2&&blink&&this.s.time&&this.s.time.now-blink.lastBlinkTime>=(this.s.playerController.config?.blinkCooldown??6500)-MAGNETIC_TUNING.gather-600)return false;
+  if(profile.blinkUses>=2&&blink&&worldNow(this.s)-blink.lastBlinkTime>=(this.s.playerController.config?.blinkCooldown??6500)-MAGNETIC_TUNING.gather-600)return false;
   const crates=magneticCandidates(this.s,this.s.boss.body.center,MAGNETIC_TUNING.radius);if(crates.length<2)return false;this.pending={crates,profile};return true;
  }
  start(plan=this.pending){if(this.action||this.hasDangerousFlights()||this.magnetized||this.e.clock<this.readyAt||!this.inCargo()||!this.e.canBossAttack())return false;
@@ -109,7 +111,7 @@ export default class FullPortMagnetic {
     const speed=Math.hypot(f.vx,f.vy),rangeLeft=Math.max(0,t.maxRange-f.travel),distance=Math.min(speed*dt,rangeLeft),dx=speed?f.vx/speed*distance:0,dy=speed?f.vy/speed*distance:0;
     const ph=f.playerHit||f.phase==='reflect'||this.s.playerController.blinkAbility.isBlinking?null:anchorSweepFraction(b.values,dx,dy,rect(this.s.player.body));
     const bh=['reflect','home'].includes(f.phase)?anchorSweepFraction(b.values,dx,dy,rect(this.s.boss.body)):null;
-    const first=Math.min(1,ph??Infinity,bh??Infinity);this.move(f,b.x+dx*first,b.y+dy*first);f.travel+=distance*first;
+    const first=Math.min(1,ph??Infinity,bh??Infinity);if(distance>0&&['shot','home'].includes(f.phase))notifyBossAttack(this.s,{source:'boss',castId:f.id,attackId:`magnetic-${b.id}`,geometry:repairBoxSweep(b.values,dx*first,dy*first)});this.move(f,b.x+dx*first,b.y+dy*first);f.travel+=distance*first;
     if(bh!==null&&bh<=first){this.hitBoss(f);continue;}if(ph!==null&&ph<=first){this.hitPlayer(f);continue;}
     if(f.travel>=t.maxRange-.001){this.emit('magnetic-hit',{castId:f.id,crateId:f.b.id,...center(b),target:'range-end',explosive:false});this.drop(f);}
    }

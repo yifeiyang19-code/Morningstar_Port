@@ -1,4 +1,7 @@
 import {centeredCombatView,bossInsideCombatView} from '../CombatView.js';
+import {perceivedBossBody} from './FullPortConsoleDecoy.js';
+import {worldNow} from './FullPortTime.js';
+import {WORLD} from './regions/shared.js';
 export const APPROACH_TUNING=Object.freeze({speed:5600,minMs:180,maxMs:1000,settleMs:350,trailMs:180,preferredDistance:480});
 export default class FullPortPursuit {
  constructor(s){this.s=s;this.phasing=false;this.canDrop=true;this.fx=s.add.graphics().setDepth(29);this.cue=s.add.text(0,0,'',{fontSize:'22px',color:'#a4e7fc',backgroundColor:'#152635'}).setOrigin(.5,1).setDepth(5100);s.boss.body.allowGravity=false;
@@ -25,7 +28,7 @@ export default class FullPortPursuit {
    const crate=this.s.crateSprites?.find(q=>q.values===rect);
    return !crate||(crate.hp>0&&!crate.anchorFlying&&!crate.magneticLocked&&Math.abs(crate.vy||0)<1);
  }
- nearPlayer(point){const p=this.s.player.body;return Math.hypot(point.x-p.center.x,point.feet-p.bottom)<=1500&&Math.abs(point.feet-p.bottom)<=1000;}
+ nearPlayer(point){const p=perceivedBossBody(this.s);return Math.hypot(point.x-p.center.x,point.feet-p.bottom)<=1500&&Math.abs(point.feet-p.bottom)<=1000;}
  standingAt(point){
    const b=this.s.boss.body,feet=point.feet??point.y+b.height/2,left=point.x-b.width/2,right=point.x+b.width/2,top=feet-b.height;
    if(![point.x,feet].every(Number.isFinite)||!this.visibleAt({x:point.x,y:feet-b.height/2}))return false;
@@ -35,7 +38,7 @@ export default class FullPortPursuit {
    let end=left;for(const [a,c] of spans){if(a>end+.1)break;if(c>=end)end=c;if(end>=right-.1)return true;}return false;
  }
  attackPosition(){
-   const b=this.s.boss.body,p=this.s.player.body,options=[],seen=new Set(),half=b.width/2;
+   const b=this.s.boss.body,p=perceivedBossBody(this.s),options=[],seen=new Set(),half=b.width/2;
    const surfaces=[];
    for(const r of [...(this.s.arena.allRects||[])].filter(q=>this.stableSurface(q)).sort((a,c)=>a[1]-c[1]||a[0]-c[0])){
      const previous=surfaces.at(-1);
@@ -62,7 +65,7 @@ export default class FullPortPursuit {
      }
      }
    }
-   const score=q=>Math.abs(Math.abs(q.x-p.center.x)-APPROACH_TUNING.preferredDistance)+Math.abs(q.feet-p.bottom)*1.4+Math.hypot(q.x-b.center.x,q.y-b.center.y)*.08;
+   const score=q=>Math.abs(Math.abs(q.x-p.center.x)-APPROACH_TUNING.preferredDistance)+Math.abs(q.feet-p.bottom)*1.4+Math.hypot(q.x-b.center.x,q.y-b.center.y)*.08+(this.s.encounter?.learning?.valveAvoidanceAt?.(q)??0);
    return options.sort((a,c)=>score(a)-score(c))[0]||null;
  }
  blueSprite(alpha=1){
@@ -110,8 +113,8 @@ export default class FullPortPursuit {
    s.encounter.log('boss-approach-arrived',{...a.to,settlingUntil:this.settlingUntil});return false;
  }
  pursuitTarget(){
-   const b=this.s.boss.body,p=this.s.player.body,target={x:p.center.x,y:p.bottom-b.height/2};
-   if(!this.blocked(target.x,target.y))return {...target,staging:false};
+   const b=this.s.boss.body,p=perceivedBossBody(this.s),target={x:p.center.x,y:p.bottom-b.height/2};
+   if(!this.blocked(target.x,target.y))return {...target,staging:!!p.decoyId};
    // A large body cannot materialize inside a player's narrow cargo gap.
    // Find a nearby full-body-clear position; never shrink the body or attack phased.
    const options=[];
@@ -122,10 +125,13 @@ export default class FullPortPursuit {
    return options.sort((a,c)=>Math.hypot(a.x-b.center.x,a.y-b.center.y)-Math.hypot(c.x-b.center.x,c.y-b.center.y))[0]||{...target,staging:false};
  }
  update(delta=1000/60){
+   if(this.evadeOrbital(delta))return;
    // Idle pursuit can evade a sustained visible aim ray; active casts never enter here.
    const turret=this.s.facilities?.playerTurret,boss=this.s.boss.body;
-   if(turret?.aimLockMs>1000&&turret.ray){
-    const [dx,dy]=turret.ray.unit;
+   const automatic=this.s.westValves?.turretMultiplier()>1?this.s.facilities?.turrets.find(t=>t.automatic&&t.automaticRay?.hitBoss):null;
+   const evadeRay=automatic?.automaticRay??(turret?.aimLockMs>1000?turret.ray:null);
+   if(evadeRay){
+    const [dx,dy]=evadeRay.unit;
     for(const side of [-1,1]){const target={x:boss.center.x-dy*side*140,y:boss.center.y+dx*side*140};if(this.planner.clearSegment(boss.center,target)){boss.setVelocity(-dy*side*420,dx*side*420);this.phasing=false;this.s.boss.setAlpha(1).play('blue_fly_up_anim',true);this.cue.setPosition(boss.center.x,boss.top-25).setText('规避火线');return;}}
    }
    // Match feet; normal pursuit crosses obstacles without changing form.
@@ -139,5 +145,21 @@ export default class FullPortPursuit {
     b.setVelocity(approach(b.velocity.x,vx),approach(b.velocity.y,vy));s.boss.setFlipX(dx<0).play(this.hasGroundSupport()?'boss_walk_anim':'blue_fly_up_anim',true);
    }
    s.boss.setAlpha(1);this.cue.setPosition(b.center.x,b.top-25).setText('追踪');
+ }
+ evadeOrbital(delta){
+   const s=this.s,e=s.encounter,b=s.boss.body;
+   // Only idle movement may evade. No warning, release, recovery or stun is shortened.
+   if(delta<=0||s.inspection||s.clocks?.worldPaused||e?.result||e?.pressure?.busy?.()||e?.action||e?.demolition||e?.clock<e?.stunUntil||this.approach||this.readyPoint||s.facilities?.turrets?.some(t=>t.model?.state==='linking'))return false;
+   const now=worldNow(s),hazards=(s.consoleEffects?.orbitalHazards?.()??[]).filter(h=>h.until>now&&Math.abs(b.center.x-h.target.x)<=h.radius+b.width/2);
+   for(const h of hazards){
+    const points=[-1,1].map(side=>({x:h.target.x+side*(h.radius+b.width/2+1),y:b.center.y})).sort((a,c)=>Math.abs(a.x-b.center.x)-Math.abs(c.x-b.center.x));
+    for(const p of points)if(p.x>=b.width/2&&p.x<=WORLD.width-b.width/2&&this.planner.clearSegment(b.center,p)){
+     const dir=Math.sign(p.x-b.center.x),speed=e?.energy?.phase==='berserk'?2400:1050;
+     // Stop at the safe point rather than overshooting through a nearby wall.
+     b.setVelocity(dir*Math.min(speed,Math.abs(p.x-b.center.x)/(delta/1000)),0);this.phasing=false;
+     s.boss.setAlpha(1).setFlipX(dir<0).play('blue_fly_up_anim',true);this.cue.setPosition(b.center.x,b.top-25).setText('规避天基锁定');return true;
+    }
+   }
+   return false;
  }
 }

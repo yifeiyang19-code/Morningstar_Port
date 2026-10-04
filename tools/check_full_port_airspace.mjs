@@ -35,6 +35,14 @@ check('unsafe airborne entry disarms mine instead of trapping',()=>{const q=setu
 check('destroyed floor and new wall revoke hazards even during countdown',()=>{for(const mode of ['floor','wall']){const q=setup();q.skill.start();advance(q,1700);if(mode==='floor')q.s.arena.allRects=[];else q.s.arena.allRects.push([31200,6170,20,102]);q.skill.tick();assert.equal(q.skill.mines.length,0);assert.equal(q.skill.action,null);assert.equal(q.e.damage.hp,2000);}});
 check('region exit cancels future arming but released fixed explosion resolves',()=>{const q=setup();q.skill.start();advance(q,1700);const ready=q.skill.readyAt;q.s.player.body=body(28000);q.skill.tick();assert.equal(q.skill.mines.length,1);assert.equal(q.skill.mines[0].stage,'triggered');advance(q,2500);assert.equal(q.skill.mines.length,0);assert(q.logs.some(l=>l.kind==='airspace-exploded'));q.s.player.body=body();assert.equal(q.skill.start(),false);assert.equal(q.skill.readyAt,ready);});
 check('ordinary stagger stops pending batches, keeps released mines',()=>{const q=setup();q.skill.start();advance(q,1700);q.skill.cancel('environment hit');assert.deepEqual(q.skill.mines.map(m=>m.stage),['armed','triggered']);assert.equal(q.skill.action,null);});
+check('console EMP interrupt preserves already-placed revealed, armed and triggered mines',()=>{
+ const q=setup();q.skill.start();advance(q,1700);const mines=[...q.skill.mines],readyAt=q.skill.readyAt,cast=q.skill.cast;
+ Object.assign(q.e,{scene:q.s,energy:{canAttack:true},learning:{recordWeaponHit(){}},pressure:{cancel:reason=>q.skill.cancel(reason)}});q.s.bossTraversal.cancelApproach=()=>{};
+ assert.equal(FullPortEncounter.prototype.interruptBoss.call(q.e,'console-emp',3000,{playerAttack:true}),true);
+ assert.deepEqual(q.skill.mines,mines);assert.equal(q.skill.cast,cast);assert.equal(q.skill.readyAt,readyAt);assert.equal(q.skill.action,null);
+ assert(mines.every(m=>!m.sprite.destroyed));assert.deepEqual(mines.map(m=>m.stage),['armed','triggered','revealed']);assert.equal(q.e.stunUntil,q.e.clock+3000);
+ q.e.clock+=500;q.skill.tick();assert.equal(mines[2].stage,'armed','Retained revealed mine arms on its original deadline');
+});
 check('untriggered mines expire and release persistent slot',()=>{const q=setup();q.skill.start();q.s.player.body=body(31550);advance(q,2200);advance(q,12000);assert.equal(q.skill.occupied(),false);assert.equal(q.skill.cast,null);});
 check('restart and encounter end destroy sprites and budgets immediately',()=>{for(const reason of ['restart','encounter ended','shutdown']){const q=setup();q.skill.start();const sprites=q.skill.mines.map(m=>m.sprite);q.skill.cancel(reason);assert.equal(q.skill.occupied(),false);assert.equal(q.e.damage.casts.size,0);assert(sprites.every(s=>s.destroyed));}});
 check('persistent mines exclude another blockade but allow a direct attack',()=>{

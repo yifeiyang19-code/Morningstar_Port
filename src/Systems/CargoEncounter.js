@@ -1,4 +1,5 @@
 import BossTraversalPlanner from "./BossTraversalPlanner.js";
+import {worldNow} from './full-port/FullPortTime.js';
 
 const intersects = (a,b) => a.x < b.x+b.width && a.x+a.width > b.x && a.y < b.y+b.height && a.y+a.height > b.y;
 export default class CargoEncounter {
@@ -56,7 +57,7 @@ export default class CargoEncounter {
     }
     if(key){
       if(fsm.actionLayer!==key)fsm.requestAction(key,{lockMs:remaining,ignoreIfPlaying:false});
-      else fsm.actionLockedUntil=s.time.now+remaining;
+      else fsm.actionLockedUntil=worldNow(s)+remaining;
       if(key.startsWith("p3_parry")&&!s.playerController.directionalDash.isDashing&&!s.playerController.blinkAbility.isBlinking)s.player.setVelocityX(s.player.body.velocity.x*0.35);
     }
   }

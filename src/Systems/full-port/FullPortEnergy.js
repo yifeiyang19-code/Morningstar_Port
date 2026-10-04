@@ -9,6 +9,7 @@ export default class FullPortEnergy {
         this.max = 1;
         this.remaining = this.max;
         this.environmentHits = 0;
+        this.heatDrainBonus = 0;
         this.turretHits = 0;
         this.phase = 'primary';
         this.phaseElapsed = 0;
@@ -20,7 +21,7 @@ export default class FullPortEnergy {
         this.events = [];
     }
 
-    get drainMultiplier() { return 1 + this.environmentHits * 0.025; }
+    get drainMultiplier() { return 1 + this.environmentHits * 0.025 + this.heatDrainBonus; }
     get drainPerMs() { return this.max / this.primaryMs * this.drainMultiplier; }
     get primaryRemainingMs() { return this.remaining / this.drainPerMs; }
     get emergencyRemaining() {
@@ -36,12 +37,31 @@ export default class FullPortEnergy {
         return true;
     }
 
-    turretHit() {
+    // Confirmed P/S2/S3 heat bonuses add against the original primary rate.
+    // They are not environment hits, instant damage, interrupts or learning.
+    addHeatDrainBonus(amount) {
+        if (!Number.isFinite(amount) || amount <= 0) throw new TypeError('heat rate bonus must be positive and finite');
+        if (this.phase !== 'primary') return false;
+        this.heatDrainBonus += amount;
+        return true;
+    }
+
+    turretHit(multiplier = 1) {
+        if (!Number.isFinite(multiplier) || multiplier <= 0) throw new TypeError('turret multiplier must be positive and finite');
         if (this.phase !== 'primary') return 0;
         this.turretHits++;
-        const removed = Math.min(this.remaining, this.max * 0.0003);
+        const removed = Math.min(this.remaining, this.max * 0.0003 * multiplier);
         this.remaining = Math.max(0, this.remaining - removed);
         if (this.remaining === 0) this.enter('transition', 'turret');
+        return removed;
+    }
+
+    consumePrimaryFraction(fraction, reason = 'environment') {
+        if (!Number.isFinite(fraction) || fraction <= 0 || fraction > 1) throw new TypeError('primary fraction must be in (0, 1]');
+        if (this.phase !== 'primary') return 0;
+        const removed = Math.min(this.remaining, this.max * fraction);
+        this.remaining = Math.max(0, this.remaining - removed);
+        if (this.remaining === 0) this.enter('transition', reason);
         return removed;
     }
 

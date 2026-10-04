@@ -23,6 +23,8 @@
 - **默认不产出**设计稿 v1/v2/v3、HTML 预览页、录像、imagegen 提示词记录、审阅报告、验收报告文档。只有用户要求时才做。验收要求的截图照常交付，放在汇报里即可。
 - （2026-10-01 确认：区域并行施工）map-art 负责 west / underWest / cargo 及全部跨区接口（8002）；map-dock 负责 dock（8007）；map-east 负责 defense / east / underEast（8008）；map-bridge 负责 bridge（端口由用户指定）。只改各自区域模块，公共常量与汇总入口只读，须用户确认后由 map-art 修改。新环境素材放 `assets/images/regions/<id>/`，旧目录兼容保留；边界约定见 `docs/map-rework/region-boundaries.md`。
 
+- （2026-10-03 用户已通过：面板A骨架与取景修正）锁定七区独立取景范围、切区/输入及地形即时刷新；负责人维护取景文档，不改REGIONS。本轮先同步main，小修隐藏面板调试标签/设施主体取景/主屏下方宽缩略条/两画面约20Hz缓存（目标≥55FPS），再做右塔全塔结构实机；Defense先提方案。核心接口联调排在右塔后，B–E仍待完整A验收，只交本分支、不合并main。
+
 - （2026-10-02 确认：map-art职责与越区提醒）map-art施工区域为Cargo、左塔、西地下；左船舱属于map-dock。收到负责区域之外的任务，开工前先提醒用户归属；用户明确调整分工前不修改该区域。跨区接口仍按既有确认处理。
 
 - （2026-10-01 确认：Git LFS）新的音频、视频、GIF和源文件自动走LFS，提交前检查 `git lfs ls-files`；单个文件超过50 MB先告诉用户。只转换当前及后续匹配文件，不改写历史、不强制推送；运行时小PNG保留普通Git。
@@ -30,6 +32,10 @@
 - （2026-10-01 确认：map-east过程证据）东区结构施工截图与输入记录仅留本地artifacts/，不提交；实机截图仍交用户验收。
 
 - （2026-10-03 用户指定：码头／断桥修复清单）三态示意通过后先交各自 `regions/<dock|bridge>.repair.js`，码头每段 `{ id, rect:[x,y,w,h], order, seconds }`（2026-10-03 最新确认：不含native）；说明同步 region-boundaries.md「修复段」，提交后通知boss-core，再交素材清单；（2026-10-03 用户已通过：破损／修复方案）提交前补录破口直落G与船头保底上行，施工中无碰撞、完工才恢复；过程证据仅留本地artifacts，不合并main。
+
+- （2026-10-04 用户授权：冲刺与夜间信箱）设计冻结、每项返工最多两轮；Claude可放行坐标/碰撞/通行/像素接缝/脚本帧率/文档，观感/方向/保底/合并仍由用户决定。map-east只负责右塔、Defense、总控室，面板交给console-ui。每完成一步写artifacts/mail/out并读主目录mail/map-east/in；无信继续下一项，全部完成后每5分钟检查，最长8小时。每天同步main；合回main或推送须收件箱明确“用户已确认合并”。
+
+- （2026-10-04 夜间信箱工作规则）浏览器实机/录像先原子占用 `tmp/handoff/mail/browser.lock`；已有锁未满12分钟每分钟复查，结束仅释放本人的锁。过载/排队超时不计返工轮次，不降低断言。
 
 ### 0.2 每轮汇报格式（保持简短）
 ```
@@ -139,6 +145,10 @@ A/D 移动｜仅空格 跳跃（可二段跳，W 不跳跃）｜W 向上输入�
 
 （2026-10-02 用户已通过：总控室—B2电梯房间侧衔接）锁定当前压暗一档的分缝井道后墙、延伸的天花/墙/地面、厚外墙、门框/门楣楼层灯/门槛/井口收边及按钮墙板；轿厢向门外的纹理投光随真实B2到站与开门状态，指示灯和投光跟随世界钟。全部房间侧新增装饰无碰撞，三部共用电梯素材、门体/停靠/互动与通行保持；本次通过范围为这一处接口美术。
 
+- （2026-10-03 用户已通过：左塔材质与结构收口）锁定Cargo同色板蓝钢前沿、分层内墙与管线；四处固定站门、六杆删除、W21保留碰撞并补墙托架及格栅删除已通过。其余灰盒保持，本范围获准合并；西地下另验收。
+
+（2026-10-03 用户确认：右塔全塔重新灰盒）允许重排下五台及每屏上限改为6；约15台、升差约400，普通二段到顶、最高速实测录像，强化跳越台作奖励。先全塔标高实机图，再做正式模块；仅方案授权，实机未通过。
+
 ### 2.3 比例
 - 人物相对货箱要小：一个货箱约三个人高，以突出港口机械的尺度。
 
@@ -182,7 +192,7 @@ A/D 移动｜仅空格 跳跃（可二段跳，W 不跳跃）｜W 向上输入�
 ### 2.6 楼梯
 - 楼梯使用自制素材，以最小楼梯单位沿对角线拼接；也可以直接用斜坡代替。
 - 画面、碰撞和出入口使用同一套位置数据。
-- 楼内不设栏杆和扶手；（2026-10-02 左塔重做确认）取消左塔固定层间楼梯，采用固定中庭挑台、夹层及两处集中塌板，先全塔灰盒再做两层镜头样板。楼板下管道与楼板上成排格栅为环境外观，不指定喷流立管位置；不加故事元素。
+- 楼内不设栏杆和扶手；（2026-10-02 左塔重做确认）取消左塔固定层间楼梯，采用固定中庭挑台、夹层及两处集中塌板，先全塔灰盒再做两层镜头样板。（2026-10-03 修正）保留楼板下管道外观；左塔和西地下均不铺固定井道喷流格栅，已铺的删除，不指定喷流立管位置；不加故事元素。
 
 ### 2.7 美术流程（必须按顺序，每阶段通过后锁定）
 1. **灰盒**：尺寸、碰撞、路线、机制位置。通过后锁定，之后的美术不得改动几何；需要改几何时先回到这一步。
@@ -237,29 +247,43 @@ A/D 移动｜仅空格 跳跃（可二段跳，W 不跳跃）｜W 向上输入�
 
 ---
 
+[shaft-jet]: docs/Boss-shaft-jet-integration.md
+[tower-clock]: docs/Right-tower-console-clock-plan.md
+[magnetic]: docs/Boss-magnetic-integration.md
+[cargo-west]: docs/map-rework/Cargo-west-slice-review.md
+[cargo-east]: docs/map-rework/cargo-whole/east-live/
+[bridge-parts]: assets/images/regions/bridge/cargo-hover/modules.json
+[region-split]: docs/map-rework/region-boundaries.md
+[full-map]: docs/map-rework/Full-map-art-and-traversal-review.md
+[boss-skills]: docs/Boss-skills-integration.md
+
 ## 5. 当前任务
 > 每项一行；详细过程和证据见链接或 `docs/changelog.md`。用户已通过的项目移到 changelog。
 
-- [ ] **井道喷流v2**（已实现待验收）：90ms前沿/多柱/状态/电梯已接，正式蒸汽待联调。`docs/Boss-shaft-jet-integration.md`
+- [ ] **井道喷流v2**（已实现待验收）：90ms前沿/多柱/状态/电梯已接，正式蒸汽待联调。[记录][shaft-jet]
 
-- [ ] **右塔悬浮平台充能**（已实现待验收）：高跳与弹速已通过，完整EMP/狂暴待实测。`docs/Right-tower-console-clock-plan.md`
+- [ ] **右塔全塔结构**（已实现待验收）：34段实测，构图与自然EMP待验。`docs/changelog.md`
+- [ ] **Defense差异结构**（已实现待验收）：维修17/落地18步通过；逆向/下板待验。`docs/changelog.md`
+- [ ] **右塔G接口样板**（已实现待验收）：33版八步通过，观感待用户。`docs/changelog.md`
+- [ ] **右塔悬浮平台充能**（已实现待验收）：高跳与弹速已通过，完整EMP/狂暴待实测。[记录][tower-clock]
+- [ ] **码头损毁与修复复验**（已实现待验收）：大断口、不可攀墙及施工闪烁已修，待实玩确认。`docs/changelog.md`
+- [ ] **总控室与双时钟**（已批准待实现）：boss-core/console-ui负责联调。`docs/changelog.md`
+- [ ] **面板小修**（已实现待验收）：已移交console-ui；历史59.36FPS。`docs/changelog.md`
+- [ ] **监控墙完整动态**（已实现待验收）：8步动态实测，观感待用户。`docs/changelog.md`
 - [ ] **巨轮灰盒落地**（已实现待验收）：默认破口已接；待共享下舱释放、核心热区与路线复验。`docs/changelog.md`
 - [ ] **码头修复清单交接**（已实现待验收）：清单及完工承托已接，待实机施工；500侵入未改。`docs/changelog.md`
 - [ ] **码头船楼尺度返工**（已批准待实现）：8700新尺度列清单；待船楼镜头概念及素材。`docs/design-spec.md`
-- [ ] **分区制热接入**（已实现待验收）：Core4d五区已交，待合成实机66秒周期与撤离。`docs/changelog.md`
-- [ ] **总控室与双时钟**（已批准待实现）：方案通过，待远控/音效接入。`docs/Right-tower-console-clock-plan.md`
-- [ ] **监控墙完整动态**（已实现待验收）：雪花/扫描/随机火花已接，待用户验收。[方案](docs/map-rework/east-greybox-plan.md)
+- [ ] **分区制热接入**（已实现待验收）：Core93与五区已合，待本源热态及次区实机。`docs/changelog.md`
 - [ ] **音频核心第一阶段**（已实现待验收）：混音/事件/音乐引擎已接，待环境素材与听感。`docs/audio/README.md`
-- [ ] **磁轨牵引v2**（已实现待验收）：全箱紫光/齐射后追踪已修，灰弧未复现，待体验。`docs/Boss-magnetic-integration.md`
+- [ ] **磁轨牵引v2**（已实现待验收）：全箱紫光/齐射后追踪已修，灰弧未复现，待体验。[记录][magnetic]
 - [ ] **Boss 能源与玩家炮台**（已实现待验收）：完整生存流程通过，待视觉/平衡验收。`docs/acceptance.md`
 - [ ] **Boss追击防卡位**（已实现待验收）：取消量子，出招前蓝光接近可站空位。`docs/Boss-skills-integration.md`
-- [ ] **Cargo—左塔同镜头材质概念**（已实现待验收）：等用户判定概念；通过后做模块清单。`docs/map-rework/Cargo-west-slice-review.md`
-- [ ] **Cargo东下屏明暗收尾**（已实现待验收）：补墙、箱与梁腹层次，顶沿保持。`docs/map-rework/cargo-whole/east-live/`
-- [ ] **左塔两层镜头概念**（已批准待实现）：灰盒已锁定，待上下两屏概念与灰度对照。`docs/changelog.md`
-- [ ] **Cargo侧断桥拼装**（已实现待验收）：实机与分批粉碎已接，明暗/动态待确认。[清单](assets/images/regions/bridge/cargo-hover/modules.json)
-- [ ] **区域结构拆分**（已实现待验收）：八区模块与公共接口已分离，待用户确认。`docs/map-rework/region-boundaries.md`
-- [ ] **全图精细美术与多状态通行**（未完成）：全图 8 类状态的去回程未完成。`docs/map-rework/Full-map-art-and-traversal-review.md`
-- [ ] **首组 Boss 技能接入**（已实现待验收）：清道夫/强光/飞弹待验收，幻影已通过。`docs/Boss-skills-integration.md`
+- [ ] **Cargo—左塔同镜头材质概念**（已实现待验收）：等用户判定概念；通过后做模块清单。[记录][cargo-west]
+- [ ] **Cargo东下屏明暗收尾**（已实现待验收）：补墙、箱与梁腹层次，顶沿保持。[记录][cargo-east]
+- [ ] **Cargo侧断桥拼装**（已实现待验收）：实机与分批粉碎已接，明暗/动态待确认。[清单][bridge-parts]
+- [ ] **区域结构拆分**（已实现待验收）：八区模块与公共接口已分离，待用户确认。[记录][region-split]
+- [ ] **全图精细美术与多状态通行**（未完成）：全图 8 类状态的去回程未完成。[记录][full-map]
+- [ ] **首组 Boss 技能接入**（已实现待验收）：清道夫/强光/飞弹待验收，幻影已通过。[记录][boss-skills]
 - [ ] **连斩导航修复**（已实现待验收）：`docs/map-rework/Full-port-pursuit-live-check.json`
 - [ ] **楼梯 / 斜坡**（已实现待验收）：还差全图连续通行、Dash/Blink 离坡、破坏状态去回程。
 - [ ] **电梯与 G 电源组合补测**（未完成）：补全各楼层、Dash进舱、在途断电、喷流推升组合；门体与速度已通过。
