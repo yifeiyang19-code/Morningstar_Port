@@ -240,8 +240,26 @@ window.__acceptance = {
   // Valve impacts need combat rules; isolate unrelated AI, then restore its methods.
   await page.evaluate(()=>{const s=window.__acceptance.scene(),t=s.bossTraversal;window.__acceptance.valveAI={nextAttack:s.encounter.nextAttack,select:s.encounter.pressure.selectAttack,prepare:t.prepareAttack,update:t.update};s.encounter.nextAttack=Infinity;s.encounter.pressure.selectAttack=()=>false;t.cancelApproach('inspection');t.prepareAttack=()=>false;t.update=()=>s.boss.setVelocity(0,0);});
   await page.locator('[data-combat]').click();
-  for(const id of ['west-branch-1','west-branch-2','west-branch-3'])await step(`fixture-valve-${id}`,async()=>{
-   const fixture=await page.evaluate(id=>{const s=window.__acceptance.scene(),v=s.westValves.state(id);s.place(s.player,v.x-105,v.y+v.height);s.place(s.boss,v.x+1100,v.y+v.height);return {valve:v,initialPositionOnly:true,routeVerification:false};},id);(report.valveFixtures??=[]).push(fixture);await frames(5);await wait(()=>window.__acceptance.read().grounded);
+  // Read the production adapter used by this exact layout. A formal station
+  // supplies V1..V4; a legacy layout keeps its own real branch IDs.
+  const valveFixtureData=await page.evaluate(async()=>{
+   const s=window.__acceptance.scene(),{westValveData}=await import('/src/Systems/full-port/WestValveData.js'),data=westValveData(s.layout);
+   const branches=data.valves.filter(v=>v.type==='branch');
+   if(branches.length!==3||new Set(branches.map(v=>v.id)).size!==3)throw new Error('Production valve provider must expose exactly three distinct branches');
+   for(const v of branches){const live=s.westValves.state(v.id);if(!live||['id','type','x','y','width','height','groupId'].some(k=>live[k]!==v[k]))throw new Error('Live valve does not match production provider: '+v.id);}
+   return {source:data.source||(data.temporary?'legacy-provider':'layout.westValves'),temporary:data.temporary,branches};
+  });report.valveFixtureProvider=valveFixtureData;
+  for(const declaredValve of valveFixtureData.branches){const id=declaredValve.id;await step(`fixture-valve-${id}`,async()=>{
+   const fixture=await page.evaluate(declared=>{
+    const s=window.__acceptance.scene(),v=s.westValves.state(declared.id),b=s.player.body,feet=v.y+v.height;
+    const overlaps=(x,r)=>x+b.width/2>r[0]&&x-b.width/2<r[0]+r[2]&&feet>r[1]&&feet-b.height<r[1]+r[3];
+    // This is the one declared initial fixture, never a mid-route reposition.
+    // Pick an empty left approach before placing; keep every live box intact.
+    const offsets=[105,117,129,141,153],startX=offsets.map(n=>v.x-n).find(x=>!s.arena.solidRects.some(r=>overlaps(x,r)));
+    if(startX===undefined)throw new Error('No empty initial valve fixture; an actual A/D/Space approach must be supplied for '+v.id);
+    s.place(s.player,startX,feet);s.place(s.boss,v.x+1100,feet);
+    return {valve:v,initial:{x:startX,feet},route:{keys:['d','a','d'],midRouteReposition:false},initialPositionOnly:true,routeVerification:false};
+   },declaredValve);(report.valveFixtures??=[]).push(fixture);await frames(5);await wait(()=>window.__acceptance.read().grounded);
    for(let index=0;index<3;index++){
     const key=index===1?'a':'d';await wait(key=>{const s=window.__acceptance.scene(),d=s.playerController.directionalDash,c=s.playerController.config;return s.clocks.worldNow-d.lastDash.horizontal>=c.dashCooldownHorizontal+30&&s.clocks.uiNow-d.lastTap[key.toUpperCase()]>c.dashDoubleTapWindow+30;},key);
     const before=await read();
@@ -250,11 +268,11 @@ window.__acceptance = {
     // key edges, using the same two-down/one-up rhythm as the valve acceptance.
     await page.keyboard.down(key);await frames(2);await page.keyboard.up(key);await frames(1);
     await page.keyboard.down(key);try{await wait(previous=>window.__acceptance.read().dashAt>previous,before.dashAt,2000);}finally{await page.keyboard.up(key);}await wait(()=>!window.__acceptance.read().dashing);await frames(3);
-    const state=await read();assert.equal(state.valves.valves.find(v=>v.id===id).steps,index+1,'One real Dash turns one step');assert(Math.abs(state.x-before.x)>200,'Dash actually passes the valve');assert.equal(state.controlsLocked,false);
+    const state=await read();assert.equal(state.valves.valves.find(v=>v.id===id).steps,index+1,'One real Dash turns one step');assert(Math.abs(state.x-before.x)>=48,'Real Dash has at least 48 units of completed movement');assert(Math.abs(state.x-before.x)>200,'Dash actually passes the valve');assert.equal(state.controlsLocked,false);
     if(index===0){await tap('e');assert.equal((await read()).valves.valves.find(v=>v.id===id).steps,1,'No E command or QTE resets the partial valve');await frames(20);const start=(await read()).x;await page.keyboard.down('d');await frames(8);await page.keyboard.up('d');await frames(3);assert((await read()).x>start+10,'Partial valve leaves ordinary movement available');await page.keyboard.down('a');await frames(8);await page.keyboard.up('a');await frames(3);assert.equal((await read()).valves.valves.find(v=>v.id===id).steps,1,'Ordinary movement preserves the partial valve');}
    }
    await wait(id=>window.__acceptance.read().valves.valves.find(v=>v.id===id).open,id);assert(!(await page.evaluate(()=>window.__acceptance.scene().westValves.bossGroups().map(g=>g.id))).includes(fixture.valve.groupId));
-  });
+  });}
   assert((await read()).valves.stairsUnlocked,'Opening all branches unlocks the return stair');
   await page.locator('[data-combat]').click();await page.evaluate(()=>{const s=window.__acceptance.scene(),a=window.__acceptance.valveAI;s.encounter.nextAttack=a.nextAttack;s.encounter.pressure.selectAttack=a.select;s.bossTraversal.prepareAttack=a.prepare;s.bossTraversal.update=a.update;});
   await step('combat-toggle',async()=>{await page.locator('[data-combat]').click();await frames();assert.equal((await read()).inspection,false);await page.locator('[data-combat]').click();assert.equal((await read()).inspection,true);});
