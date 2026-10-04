@@ -7,6 +7,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import BossVfx, { VFX_LIMITS } from '../src/Systems/vfx/BossVfx.js';
 import { COMBAT_ZOOM } from '../src/Systems/CombatView.js';
+import UnifiedAudioSystem from '../src/Systems/audio/UnifiedAudioSystem.js';
 
 // Read the actual immutable core implementation without copying it into this worktree.
 // This exercises a manually enabled historical VFX library, not missile or visual approval.
@@ -256,6 +257,62 @@ check('historical encounter.clock freezes/advances without clocks,and unavailabl
   f.advanceUi(250); near(f.vfx.now, 525); near(fx.sprite.x, 12.5); near(f.camera.zoom, COMBAT_ZOOM * 1.02);
   f.scene.encounter.clock = 600; f.advance(50); assert(!fx.sprite.active); near(f.vfx.now, 600);
   f.scene.encounter.clock = 675; f.advance(50); near(f.camera.zoom, COMBAT_ZOOM); f.finish();
+});
+
+
+// Candidate-library accents must obey the actual shared mixer rather than a
+// duplicated VFX volume implementation. Only the Phaser output device is mocked.
+function audioFixture(overrides = {}) {
+  const f = fixture(), voices = [];
+  f.scene.cache.audio.exists = () => true;
+  f.scene.sound = {
+    play() { throw Error('VFX may not bypass the unified mixer through SoundManager.play'); },
+    add(key, options) {
+      const sound = new EventEmitter();
+      Object.assign(sound, { key, options, volume: options.volume, pan: 0, playing: false, paused: false, destroyed: false,
+        play() { this.playing = true; return true; }, setVolume(v) { this.volume = v; }, setPan(v) { this.pan = v; },
+        pause() { this.paused = true; }, resume() { this.paused = false; }, stop() { this.playing = false; },
+        destroy() { assert(!this.destroyed); this.destroyed = true; this.emit('destroy'); }
+      });
+      voices.push(sound); return sound;
+    }
+  };
+  const audio = new UnifiedAudioSystem(f.scene, overrides); f.scene.audioSystem = audio;
+  const impact = (point = { x: 1200, y: 600 }) => f.vfx.play('missile.impact', { castId: 'audio-candidate', ...point });
+  const finish = () => { audio.destroy(); f.finish(); assert.equal(audio.tracks.size, 0); assert(voices.every(s => s.destroyed)); };
+  return { ...f, audio, voices, impact, finish };
+}
+check('candidate impact uses actual shared sfx mixer with original two gains and the true impact source', () => {
+  const f = audioFixture(); const point = { x: 1200, y: 600 }; f.impact(point);
+  const tracks = [...f.audio.tracks.values()]; assert.equal(tracks.length, 2);
+  assert.deepEqual(tracks.map(t => [t.key, t.bus, t.baseVolume]), [['drone_bomb_explosion_clean', 'sfx', .24], ['tumie_aftershock_clean', 'sfx', .1]]);
+  for (const t of tracks) { assert.deepEqual(t.position, point); assert(t.outputVolume > 0 && t.outputVolume < t.baseVolume); }
+  assert.equal(f.voices.length, 2); f.finish();
+});
+check('master and sfx mute actually silence both existing candidate accents without a raw-play fallback', () => {
+  for (const options of [{ masterVolume: 0 }, { busVolumes: { sfx: 0 } }]) {
+    const f = audioFixture(options); f.impact(); assert.equal(f.voices.length, 2); assert(f.voices.every(s => s.volume === 0)); f.finish();
+  }
+});
+check('shared mixer pause freezes existing candidate voices and rejects new impact accents until resume', () => {
+  const f = audioFixture(); f.impact(); f.audio.setPaused(true); assert(f.voices.every(s => s.paused));
+  f.advanceUi(600, { render: true }); f.impact(); assert.equal(f.voices.length, 2, 'Paused mixer cannot be bypassed by a new visual accent');
+  f.audio.setPaused(false); assert(f.voices.every(s => !s.paused)); f.finish();
+});
+check('real shared per-category voice limit applies after the unchanged450ms VFX impact cadence', () => {
+  const f = audioFixture({ maxConcurrent: 1 }); f.impact(); assert.equal(f.voices.length, 2);
+  f.advanceUi(600, { render: true }); f.audio.update(600); assert(f.vfx.now >= 450); f.impact();
+  assert.equal(f.vfx.metrics.flashes, 2, 'Second visual accent really ran after450 world ms');
+  assert.equal(f.voices.length, 2, 'Mixer rejection cannot fall back to direct playback'); f.finish();
+});
+check('candidate accents share mixer shutdown ownership and cannot start after shutdown', () => {
+  const f = audioFixture(); f.impact(); f.scene.events.emit('shutdown');
+  assert(f.audio.destroyed && f.vfx.dead); assert.equal(f.audio.tracks.size, 0); assert(f.voices.every(s => s.destroyed && !s.playing));
+  f.vfx.sound('drone_bomb_explosion_clean', .24, { x: 1200, y: 600 }); assert.equal(f.voices.length, 2); f.finish();
+});
+check('missing shared mixer or missing decoded audio never falls back to the Phaser sound entrance', () => {
+  const f = audioFixture(); delete f.scene.audioSystem; f.impact(); assert.equal(f.voices.length, 0); f.finish();
+  const missing = audioFixture(); missing.scene.cache.audio.exists = () => false; missing.impact(); assert.equal(missing.voices.length, 0); missing.finish();
 });
 
 assert.equal(sha256(readFileSync(visualPath, 'utf8')), provenance.vfxSha256, 'Runtime remained unchanged during all tests');
