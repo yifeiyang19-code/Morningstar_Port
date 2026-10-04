@@ -1,4 +1,8 @@
 # Morningstar Port — 进度记录
+## 2026-10-04 console-ui：固定核心与六键接线后的A完整复验（已实现待验收）
+
+- 固定0f0769d核心dfa与aaaf3bb输入源码，f65f1a8工具，完整15/15、errors0、退出0；实机目录 `C:/Morningstar_Port/tmp/worktrees/console-ui/artifacts/acceptance/console-panel/2026-10-04T11-46-40-137Z/`。真实G→电梯E/D/S→B2台前A/E，闭台10s60.050FPS、开台59.994FPS，两路各201次/19.998Hz、402复用帧、世界/UI0.20；原生Rush首警800ms、实际125碰撞关闭、旧码头修复frame5119/断桥frame5228同帧像素与真实碰撞、静态sync负控及R全部清理通过。当前码头为明示temporary-26-target-compatibility；真实T/E启动生产队列，crew.elapsedMs专项仅验证同帧，不能当作新版六段或真实15秒施工通过。
+- 源码集合SHA256 `3892cc73c7d22ed9ae46435287eb5ab6682be86e4e4b66030fb1cdc46a0fce06`，A工具 `7bf1a66e57dbe43427ad7e2968d2fde93a504ce8e85c8f4c53daad8723395b78`，磁盘源码变化0。原game.canvas录像1920×1080/20fpsVP8、24,793,638字节/89417.5ms，正常stop/error=null/原画布保留，SHA256 `7955a55f153ba3cf24ddf5bf74372d6e5f8191e5c20d7dafd6396e577e6507de`；trace37,353,378字节、SHA256 `fef4b468805d1a2cbcab830c74ade828c897b51847c7cbb7c7a97f1f6eba9eda`。旧737ce1b的11-38-36-465Z仍FAIL：13前项及Rush125真实命中后，工具错误要求旧几何具备formal供方；未回填旧状态、不改地图，保留正式六段断言并适配真实旧供方后重跑。B10未跑、正式素材/拒绝音/观感仍另验，不标用户通过、未合并main。
 
 ## 2026-10-04 console-ui：真实阶段A接线（已实现待验收）
 
