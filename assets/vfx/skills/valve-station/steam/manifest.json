@@ -1,0 +1,2719 @@
+{
+  "schemaVersion": 1,
+  "packageId": "skill.valve-station.steam",
+  "kind": "skill",
+  "date": "2026-10-04",
+  "status": "implemented-awaiting-review",
+  "authorizedForCoreIntegration": false,
+  "runtimeVisualApproved": false,
+  "runtimePreviewAuthorized": false,
+  "offlinePreviewOnly": true,
+  "review": {
+    "technicalPreviewAuthorized": false,
+    "dynamicVisualApproved": false,
+    "scope": "offline-material-preview-only",
+    "authority": "002 authorizes asset production and offline composition only, no core runtime integration and no reuse of001 skill scope; 002-start-next-batch.md; west-underground-valve-brief.md section5. Candidate player cyan-white and Boss orange-red follow recommended colors; no color approval asserted."
+  },
+  "sheets": [
+    {
+      "id": "player-vent-outer-loop",
+      "file": "player-vent-outer-loop.png",
+      "frameWidth": 72,
+      "frameHeight": 192,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 36,
+        "y": 96
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/player-steam.png",
+      "alphaLevels": [
+        0,
+        32,
+        64,
+        96,
+        128,
+        160
+      ],
+      "pngSha256": "c6edd14a1fa3ce5c0fe3078ad8d91901da48c5e0164777b6d6b80ebf3cc42324",
+      "uvPeriodSourcePx": 192,
+      "scrollCandidate": {
+        "unit": "source-px-per-second",
+        "speed": 205
+      }
+    },
+    {
+      "id": "player-vent-core-loop",
+      "file": "player-vent-core-loop.png",
+      "frameWidth": 72,
+      "frameHeight": 192,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 36,
+        "y": 96
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "core",
+      "stretch": "none",
+      "palette": "palettes/player-steam.png",
+      "alphaLevels": [
+        0,
+        224,
+        240
+      ],
+      "pngSha256": "aed1baffde507f2d10b8d3d723ef88986d7b8ce077f098f2565c5fc3a6eab6d4",
+      "uvPeriodSourcePx": 192,
+      "scrollCandidate": {
+        "unit": "source-px-per-second",
+        "speed": 775
+      }
+    },
+    {
+      "id": "player-vent-root-loop",
+      "file": "player-vent-root-loop.png",
+      "frameWidth": 168,
+      "frameHeight": 72,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 84,
+        "y": 60
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "smoke",
+      "stretch": "none",
+      "palette": "palettes/player-steam.png",
+      "alphaLevels": [
+        0,
+        32,
+        64,
+        96,
+        128,
+        160,
+        192
+      ],
+      "pngSha256": "1808d10c086194fc09040de26c44c627d4525fe3ecbbf63b54780678f9fac652"
+    },
+    {
+      "id": "player-vent-head-loop",
+      "file": "player-vent-head-loop.png",
+      "frameWidth": 96,
+      "frameHeight": 48,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 48,
+        "y": 3
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "smoke",
+      "stretch": "none",
+      "palette": "palettes/player-steam.png",
+      "alphaLevels": [
+        0,
+        32,
+        64,
+        96,
+        128,
+        160,
+        192
+      ],
+      "pngSha256": "7a80bc1826da05ed5cc1a178d8e9d37ae12bb1b077b87fceb464cfbc11f7f039"
+    },
+    {
+      "id": "player-leak-open",
+      "file": "player-leak-open.png",
+      "frameWidth": 72,
+      "frameHeight": 24,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 6,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 36,
+        "y": 18
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "smoke",
+      "stretch": "none",
+      "palette": "palettes/player-steam.png",
+      "alphaLevels": [
+        0,
+        32,
+        64,
+        96,
+        128
+      ],
+      "pngSha256": "d8346ed611ce41f2c838fdcb2048518b0827ce04cd7112eb32ca357d49f196fa"
+    },
+    {
+      "id": "player-leak-close",
+      "file": "player-leak-close.png",
+      "frameWidth": 72,
+      "frameHeight": 24,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 6,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 36,
+        "y": 18
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "smoke",
+      "stretch": "none",
+      "palette": "palettes/player-steam.png",
+      "alphaLevels": [
+        0,
+        32,
+        64,
+        96,
+        128
+      ],
+      "pngSha256": "4d39644e415885f3bf5f29f2fce971489216195a1c9edcff90a7e983b26d37ed"
+    },
+    {
+      "id": "player-residue",
+      "file": "player-residue.png",
+      "frameWidth": 168,
+      "frameHeight": 72,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 6,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 84,
+        "y": 36
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "smoke",
+      "stretch": "none",
+      "palette": "palettes/player-steam.png",
+      "alphaLevels": [
+        0,
+        32,
+        64,
+        96
+      ],
+      "pngSha256": "f1797ddec66724f03860d9dd72e6259982edf3bcb35b8c8140f330424587aaba"
+    },
+    {
+      "id": "boss-vent-outer-loop",
+      "file": "boss-vent-outer-loop.png",
+      "frameWidth": 72,
+      "frameHeight": 192,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 36,
+        "y": 96
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/boss-steam.png",
+      "alphaLevels": [
+        0,
+        32,
+        64,
+        96,
+        128,
+        160
+      ],
+      "pngSha256": "1f67b55e763bcb472fcb66099ed547c2242a14790dfc4e5578b793e33a2454b9",
+      "uvPeriodSourcePx": 192,
+      "scrollCandidate": {
+        "unit": "source-px-per-second",
+        "speed": 205
+      }
+    },
+    {
+      "id": "boss-vent-core-loop",
+      "file": "boss-vent-core-loop.png",
+      "frameWidth": 72,
+      "frameHeight": 192,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 36,
+        "y": 96
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "core",
+      "stretch": "none",
+      "palette": "palettes/boss-steam.png",
+      "alphaLevels": [
+        0,
+        224,
+        240
+      ],
+      "pngSha256": "c1b69308bc5a23a6670839815dc799a7c7664f1338cf82f1371a07abf5a78f01",
+      "uvPeriodSourcePx": 192,
+      "scrollCandidate": {
+        "unit": "source-px-per-second",
+        "speed": 775
+      }
+    },
+    {
+      "id": "boss-vent-root-loop",
+      "file": "boss-vent-root-loop.png",
+      "frameWidth": 168,
+      "frameHeight": 72,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 84,
+        "y": 60
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "smoke",
+      "stretch": "none",
+      "palette": "palettes/boss-steam.png",
+      "alphaLevels": [
+        0,
+        32,
+        64,
+        96,
+        128,
+        160,
+        192
+      ],
+      "pngSha256": "e32bc72fd2471a414cfe81cc0d12f36b23c768b29ac9459cf3b09341b64ce0f5"
+    },
+    {
+      "id": "boss-vent-head-loop",
+      "file": "boss-vent-head-loop.png",
+      "frameWidth": 96,
+      "frameHeight": 48,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 48,
+        "y": 3
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "smoke",
+      "stretch": "none",
+      "palette": "palettes/boss-steam.png",
+      "alphaLevels": [
+        0,
+        32,
+        64,
+        96,
+        128,
+        160,
+        192
+      ],
+      "pngSha256": "c33fc71b7e008eff1666308572bda0d33538b010ddc3191d9f34f329a61ebef9"
+    },
+    {
+      "id": "boss-leak-open",
+      "file": "boss-leak-open.png",
+      "frameWidth": 72,
+      "frameHeight": 24,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 6,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 36,
+        "y": 18
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "smoke",
+      "stretch": "none",
+      "palette": "palettes/boss-steam.png",
+      "alphaLevels": [
+        0,
+        32,
+        64,
+        96,
+        128
+      ],
+      "pngSha256": "c615377fe0a277fee1f69b7ec995473c89e5a883098a0c28d8e274765d0e1de1"
+    },
+    {
+      "id": "boss-leak-close",
+      "file": "boss-leak-close.png",
+      "frameWidth": 72,
+      "frameHeight": 24,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 6,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 36,
+        "y": 18
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "smoke",
+      "stretch": "none",
+      "palette": "palettes/boss-steam.png",
+      "alphaLevels": [
+        0,
+        32,
+        64,
+        96,
+        128
+      ],
+      "pngSha256": "b164d9f1aed697556e4087c9638c4d1feeea4e08a415b2622821298aef6b769b"
+    },
+    {
+      "id": "boss-residue",
+      "file": "boss-residue.png",
+      "frameWidth": 168,
+      "frameHeight": 72,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 6,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 84,
+        "y": 36
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "smoke",
+      "stretch": "none",
+      "palette": "palettes/boss-steam.png",
+      "alphaLevels": [
+        0,
+        32,
+        64,
+        96
+      ],
+      "pngSha256": "dbf1b90d1ca566e1d0bd6f6d5492a0ae50e2c75585f08e179ee0d23706934462"
+    }
+  ],
+  "animations": [
+    {
+      "id": "player-vent-outer-loop",
+      "sheet": "player-vent-outer-loop",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "player-vent-core-loop",
+      "sheet": "player-vent-core-loop",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "player-vent-root-loop",
+      "sheet": "player-vent-root-loop",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "player-vent-head-loop",
+      "sheet": "player-vent-head-loop",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "player-leak-open",
+      "sheet": "player-leak-open",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "player-leak-close",
+      "sheet": "player-leak-close",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "player-residue",
+      "sheet": "player-residue",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        400,
+        400,
+        400,
+        400,
+        200,
+        200
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "boss-vent-outer-loop",
+      "sheet": "boss-vent-outer-loop",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "boss-vent-core-loop",
+      "sheet": "boss-vent-core-loop",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "boss-vent-root-loop",
+      "sheet": "boss-vent-root-loop",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "boss-vent-head-loop",
+      "sheet": "boss-vent-head-loop",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "boss-leak-open",
+      "sheet": "boss-leak-open",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "boss-leak-close",
+      "sheet": "boss-leak-close",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "boss-residue",
+      "sheet": "boss-residue",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        400,
+        400,
+        400,
+        400,
+        200,
+        200
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": []
+    }
+  ],
+  "frameData": {
+    "player-vent-outer-loop": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 11,
+          "y": 0,
+          "width": 50,
+          "height": 192
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 11,
+          "y": 0,
+          "width": 50,
+          "height": 192
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 11,
+          "y": 0,
+          "width": 50,
+          "height": 192
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 11,
+          "y": 0,
+          "width": 50,
+          "height": 192
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 11,
+          "y": 0,
+          "width": 50,
+          "height": 192
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 11,
+          "y": 0,
+          "width": 50,
+          "height": 192
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 11,
+          "y": 0,
+          "width": 50,
+          "height": 192
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 11,
+          "y": 0,
+          "width": 50,
+          "height": 192
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 96
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "player-vent-core-loop": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 28,
+          "y": 0,
+          "width": 15,
+          "height": 192
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 28,
+          "y": 0,
+          "width": 15,
+          "height": 192
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 28,
+          "y": 0,
+          "width": 15,
+          "height": 192
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 28,
+          "y": 0,
+          "width": 15,
+          "height": 192
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 28,
+          "y": 0,
+          "width": 15,
+          "height": 192
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 28,
+          "y": 0,
+          "width": 15,
+          "height": 192
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 28,
+          "y": 0,
+          "width": 15,
+          "height": 192
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 28,
+          "y": 0,
+          "width": 15,
+          "height": 192
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 96
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "player-vent-root-loop": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 4,
+          "y": 0,
+          "width": 161,
+          "height": 64
+        },
+        "sockets": {
+          "origin": {
+            "x": 84,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 4,
+          "y": 0,
+          "width": 161,
+          "height": 64
+        },
+        "sockets": {
+          "origin": {
+            "x": 84,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 4,
+          "y": 0,
+          "width": 161,
+          "height": 64
+        },
+        "sockets": {
+          "origin": {
+            "x": 84,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 4,
+          "y": 0,
+          "width": 161,
+          "height": 64
+        },
+        "sockets": {
+          "origin": {
+            "x": 84,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 4,
+          "y": 0,
+          "width": 161,
+          "height": 64
+        },
+        "sockets": {
+          "origin": {
+            "x": 84,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 4,
+          "y": 0,
+          "width": 161,
+          "height": 64
+        },
+        "sockets": {
+          "origin": {
+            "x": 84,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 4,
+          "y": 0,
+          "width": 161,
+          "height": 64
+        },
+        "sockets": {
+          "origin": {
+            "x": 84,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 4,
+          "y": 0,
+          "width": 161,
+          "height": 64
+        },
+        "sockets": {
+          "origin": {
+            "x": 84,
+            "y": 60
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "player-vent-head-loop": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 20,
+          "y": 3,
+          "width": 55,
+          "height": 43
+        },
+        "sockets": {
+          "origin": {
+            "x": 48,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 20,
+          "y": 2,
+          "width": 55,
+          "height": 44
+        },
+        "sockets": {
+          "origin": {
+            "x": 48,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 20,
+          "y": 0,
+          "width": 55,
+          "height": 46
+        },
+        "sockets": {
+          "origin": {
+            "x": 48,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 20,
+          "y": 0,
+          "width": 55,
+          "height": 46
+        },
+        "sockets": {
+          "origin": {
+            "x": 48,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 20,
+          "y": 0,
+          "width": 55,
+          "height": 46
+        },
+        "sockets": {
+          "origin": {
+            "x": 48,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 20,
+          "y": 2,
+          "width": 55,
+          "height": 44
+        },
+        "sockets": {
+          "origin": {
+            "x": 48,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 20,
+          "y": 2,
+          "width": 55,
+          "height": 44
+        },
+        "sockets": {
+          "origin": {
+            "x": 48,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 20,
+          "y": 2,
+          "width": 55,
+          "height": 44
+        },
+        "sockets": {
+          "origin": {
+            "x": 48,
+            "y": 3
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "player-leak-open": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 5,
+          "y": 8,
+          "width": 62,
+          "height": 8
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 18
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 5,
+          "y": 9,
+          "width": 63,
+          "height": 6
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 18
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 4,
+          "y": 10,
+          "width": 63,
+          "height": 4
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 18
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 3,
+          "y": 10,
+          "width": 65,
+          "height": 3
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 18
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 3,
+          "y": 9,
+          "width": 63,
+          "height": 7
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 18
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 6,
+          "y": 9,
+          "width": 63,
+          "height": 7
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 18
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "player-leak-close": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 5,
+          "y": 8,
+          "width": 62,
+          "height": 8
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 18
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 5,
+          "y": 9,
+          "width": 63,
+          "height": 6
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 18
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 4,
+          "y": 10,
+          "width": 63,
+          "height": 4
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 18
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 3,
+          "y": 10,
+          "width": 65,
+          "height": 3
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 18
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 3,
+          "y": 9,
+          "width": 63,
+          "height": 7
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 18
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 18
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "player-residue": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 6,
+          "y": 10,
+          "width": 156,
+          "height": 23
+        },
+        "sockets": {
+          "origin": {
+            "x": 84,
+            "y": 36
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 5,
+          "y": 10,
+          "width": 154,
+          "height": 23
+        },
+        "sockets": {
+          "origin": {
+            "x": 84,
+            "y": 36
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 6,
+          "y": 8,
+          "width": 157,
+          "height": 25
+        },
+        "sockets": {
+          "origin": {
+            "x": 84,
+            "y": 36
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 4,
+          "y": 8,
+          "width": 157,
+          "height": 25
+        },
+        "sockets": {
+          "origin": {
+            "x": 84,
+            "y": 36
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 9,
+          "y": 11,
+          "width": 144,
+          "height": 22
+        },
+        "sockets": {
+          "origin": {
+            "x": 84,
+            "y": 36
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {
+          "origin": {
+            "x": 84,
+            "y": 36
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "boss-vent-outer-loop": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 11,
+          "y": 0,
+          "width": 50,
+          "height": 192
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 11,
+          "y": 0,
+          "width": 50,
+          "height": 192
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 11,
+          "y": 0,
+          "width": 50,
+          "height": 192
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 11,
+          "y": 0,
+          "width": 50,
+          "height": 192
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 11,
+          "y": 0,
+          "width": 50,
+          "height": 192
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 11,
+          "y": 0,
+          "width": 50,
+          "height": 192
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 11,
+          "y": 0,
+          "width": 50,
+          "height": 192
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 11,
+          "y": 0,
+          "width": 50,
+          "height": 192
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 96
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "boss-vent-core-loop": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 28,
+          "y": 0,
+          "width": 15,
+          "height": 192
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 28,
+          "y": 0,
+          "width": 15,
+          "height": 192
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 28,
+          "y": 0,
+          "width": 15,
+          "height": 192
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 28,
+          "y": 0,
+          "width": 15,
+          "height": 192
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 28,
+          "y": 0,
+          "width": 15,
+          "height": 192
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 28,
+          "y": 0,
+          "width": 15,
+          "height": 192
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 28,
+          "y": 0,
+          "width": 15,
+          "height": 192
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 96
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 28,
+          "y": 0,
+          "width": 15,
+          "height": 192
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 96
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "boss-vent-root-loop": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 4,
+          "y": 0,
+          "width": 161,
+          "height": 64
+        },
+        "sockets": {
+          "origin": {
+            "x": 84,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 4,
+          "y": 0,
+          "width": 161,
+          "height": 64
+        },
+        "sockets": {
+          "origin": {
+            "x": 84,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 4,
+          "y": 0,
+          "width": 161,
+          "height": 64
+        },
+        "sockets": {
+          "origin": {
+            "x": 84,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 4,
+          "y": 0,
+          "width": 161,
+          "height": 64
+        },
+        "sockets": {
+          "origin": {
+            "x": 84,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 4,
+          "y": 0,
+          "width": 161,
+          "height": 64
+        },
+        "sockets": {
+          "origin": {
+            "x": 84,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 4,
+          "y": 0,
+          "width": 161,
+          "height": 64
+        },
+        "sockets": {
+          "origin": {
+            "x": 84,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 4,
+          "y": 0,
+          "width": 161,
+          "height": 64
+        },
+        "sockets": {
+          "origin": {
+            "x": 84,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 4,
+          "y": 0,
+          "width": 161,
+          "height": 64
+        },
+        "sockets": {
+          "origin": {
+            "x": 84,
+            "y": 60
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "boss-vent-head-loop": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 20,
+          "y": 3,
+          "width": 55,
+          "height": 43
+        },
+        "sockets": {
+          "origin": {
+            "x": 48,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 20,
+          "y": 2,
+          "width": 55,
+          "height": 44
+        },
+        "sockets": {
+          "origin": {
+            "x": 48,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 20,
+          "y": 0,
+          "width": 55,
+          "height": 46
+        },
+        "sockets": {
+          "origin": {
+            "x": 48,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 20,
+          "y": 0,
+          "width": 55,
+          "height": 46
+        },
+        "sockets": {
+          "origin": {
+            "x": 48,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 20,
+          "y": 0,
+          "width": 55,
+          "height": 46
+        },
+        "sockets": {
+          "origin": {
+            "x": 48,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 20,
+          "y": 2,
+          "width": 55,
+          "height": 44
+        },
+        "sockets": {
+          "origin": {
+            "x": 48,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 20,
+          "y": 2,
+          "width": 55,
+          "height": 44
+        },
+        "sockets": {
+          "origin": {
+            "x": 48,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 20,
+          "y": 2,
+          "width": 55,
+          "height": 44
+        },
+        "sockets": {
+          "origin": {
+            "x": 48,
+            "y": 3
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "boss-leak-open": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 5,
+          "y": 8,
+          "width": 62,
+          "height": 8
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 18
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 5,
+          "y": 9,
+          "width": 63,
+          "height": 6
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 18
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 4,
+          "y": 10,
+          "width": 63,
+          "height": 4
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 18
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 3,
+          "y": 10,
+          "width": 65,
+          "height": 3
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 18
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 3,
+          "y": 9,
+          "width": 63,
+          "height": 7
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 18
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 6,
+          "y": 9,
+          "width": 63,
+          "height": 7
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 18
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "boss-leak-close": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 5,
+          "y": 8,
+          "width": 62,
+          "height": 8
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 18
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 5,
+          "y": 9,
+          "width": 63,
+          "height": 6
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 18
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 4,
+          "y": 10,
+          "width": 63,
+          "height": 4
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 18
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 3,
+          "y": 10,
+          "width": 65,
+          "height": 3
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 18
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 3,
+          "y": 9,
+          "width": 63,
+          "height": 7
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 18
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {
+          "origin": {
+            "x": 36,
+            "y": 18
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "boss-residue": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 6,
+          "y": 10,
+          "width": 156,
+          "height": 23
+        },
+        "sockets": {
+          "origin": {
+            "x": 84,
+            "y": 36
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 5,
+          "y": 10,
+          "width": 154,
+          "height": 23
+        },
+        "sockets": {
+          "origin": {
+            "x": 84,
+            "y": 36
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 6,
+          "y": 8,
+          "width": 157,
+          "height": 25
+        },
+        "sockets": {
+          "origin": {
+            "x": 84,
+            "y": 36
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 4,
+          "y": 8,
+          "width": 157,
+          "height": 25
+        },
+        "sockets": {
+          "origin": {
+            "x": 84,
+            "y": 36
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 9,
+          "y": 11,
+          "width": 144,
+          "height": 22
+        },
+        "sockets": {
+          "origin": {
+            "x": 84,
+            "y": 36
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {
+          "origin": {
+            "x": 84,
+            "y": 36
+          }
+        },
+        "contacts": []
+      }
+    ]
+  },
+  "sources": [
+    {
+      "files": [
+        "player-vent-outer-loop.png"
+      ],
+      "classification": "modified",
+      "origin": [
+        {
+          "file": "source/eruption-outer-pulse.png",
+          "originalPackage": "skill.shaft-jet",
+          "sha256": "28e2aca75eca8de4a472aed4ccba024fcb2144e63db3488df8afb7ff5fb948f9"
+        }
+      ],
+      "license": "existing-approved-project-art",
+      "changes": "Uniform nearest-neighbor 0.5 offline scale:120x384 to60x192; transparent6px left/right padding; repeat existing first row at last row; direct palette bin mapping and discrete alpha. No geometry drawn.",
+      "note": "Source artwork approval does not approve this recolored/downsampled valve candidate."
+    },
+    {
+      "files": [
+        "player-vent-core-loop.png"
+      ],
+      "classification": "modified",
+      "origin": [
+        {
+          "file": "source/eruption-core-pulse.png",
+          "originalPackage": "skill.shaft-jet",
+          "sha256": "3c6b664037c62e8d46bd81ba4d11188edb286205a32dbd8488bbab3c35529192"
+        }
+      ],
+      "license": "existing-approved-project-art",
+      "changes": "Uniform nearest-neighbor 0.5 offline scale:120x384 to60x192; transparent6px left/right padding; repeat existing first row at last row; direct palette bin mapping and discrete alpha. No geometry drawn.",
+      "note": "Source artwork approval does not approve this recolored/downsampled valve candidate."
+    },
+    {
+      "files": [
+        "player-vent-root-loop.png"
+      ],
+      "classification": "modified",
+      "origin": [
+        {
+          "file": "source/eruption-root-vapor-loop.png",
+          "originalPackage": "skill.shaft-jet",
+          "sha256": "a1def866ec5f8d5cde9c8e64b66145e0e2af58de880e0bbb1fae74d11753c2cb"
+        }
+      ],
+      "license": "existing-approved-project-art",
+      "changes": "Uniform nearest-neighbor0.5 and candidate color mapping. Approved root vapor only; no separate grate, permanent nozzle or molten-floor hardware copied.",
+      "note": "Source artwork approval does not approve this recolored/downsampled valve candidate."
+    },
+    {
+      "files": [
+        "player-vent-head-loop.png"
+      ],
+      "classification": "modified",
+      "origin": [
+        {
+          "file": "source/eruption-head-loop.png",
+          "originalPackage": "skill.shaft-jet",
+          "sha256": "27a2a27645f7a58d451f77c3d0b8ff657cb0f99fe946390c4e57310d166de5b1"
+        }
+      ],
+      "license": "existing-approved-project-art",
+      "changes": "Uniform nearest-neighbor0.5:180x96 to90x48; transparent3px horizontal padding; same6px-front and60px-body socket coordinates scaled0.5.",
+      "note": "Source artwork approval does not approve this recolored/downsampled valve candidate."
+    },
+    {
+      "files": [
+        "player-leak-open.png"
+      ],
+      "classification": "modified",
+      "origin": [
+        {
+          "file": "source/pressure-steam-leak.png",
+          "originalPackage": "skill.shaft-jet",
+          "sha256": "d902705b27473c4050662f5effa14801be94c9d036b9ba89a5612d404e9fd615"
+        }
+      ],
+      "license": "existing-approved-project-art",
+      "changes": "Uniform nearest-neighbor0.5 and discrete-alpha ramp of original weak-leak phases. 300ms is inspection-only timing, not valve timing.",
+      "note": "Source artwork approval does not approve this recolored/downsampled valve candidate."
+    },
+    {
+      "files": [
+        "player-leak-close.png"
+      ],
+      "classification": "modified",
+      "origin": [
+        {
+          "file": "source/pressure-steam-leak.png",
+          "originalPackage": "skill.shaft-jet",
+          "sha256": "d902705b27473c4050662f5effa14801be94c9d036b9ba89a5612d404e9fd615"
+        }
+      ],
+      "license": "existing-approved-project-art",
+      "changes": "Uniform nearest-neighbor0.5 and discrete-alpha ramp of original weak-leak phases. 300ms is inspection-only timing, not valve timing.",
+      "note": "Source artwork approval does not approve this recolored/downsampled valve candidate."
+    },
+    {
+      "files": [
+        "player-residue.png"
+      ],
+      "classification": "modified",
+      "origin": [
+        {
+          "file": "source/eruption-floor-vapor-loop.png",
+          "originalPackage": "skill.shaft-jet",
+          "sha256": "d7844e6712b0b888522cc0793fce9fd1a18185d16ac567b522ae13b30b23f426"
+        }
+      ],
+      "license": "existing-approved-project-art",
+      "changes": "Crop existing upper cloud rows0..66 to omit floor seam; uniform0.5 resize and fixed transparent lower padding. Existing raster only; fade6 phases. 2s is brief recommended cosmetic duration, not gameplay rule.",
+      "note": "Source artwork approval does not approve this recolored/downsampled valve candidate."
+    },
+    {
+      "files": [
+        "boss-vent-outer-loop.png"
+      ],
+      "classification": "modified",
+      "origin": [
+        {
+          "file": "source/eruption-outer-pulse.png",
+          "originalPackage": "skill.shaft-jet",
+          "sha256": "28e2aca75eca8de4a472aed4ccba024fcb2144e63db3488df8afb7ff5fb948f9"
+        }
+      ],
+      "license": "existing-approved-project-art",
+      "changes": "Uniform nearest-neighbor 0.5 offline scale:120x384 to60x192; transparent6px left/right padding; repeat existing first row at last row; direct palette bin mapping and discrete alpha. No geometry drawn.",
+      "note": "Source artwork approval does not approve this recolored/downsampled valve candidate."
+    },
+    {
+      "files": [
+        "boss-vent-core-loop.png"
+      ],
+      "classification": "modified",
+      "origin": [
+        {
+          "file": "source/eruption-core-pulse.png",
+          "originalPackage": "skill.shaft-jet",
+          "sha256": "3c6b664037c62e8d46bd81ba4d11188edb286205a32dbd8488bbab3c35529192"
+        }
+      ],
+      "license": "existing-approved-project-art",
+      "changes": "Uniform nearest-neighbor 0.5 offline scale:120x384 to60x192; transparent6px left/right padding; repeat existing first row at last row; direct palette bin mapping and discrete alpha. No geometry drawn.",
+      "note": "Source artwork approval does not approve this recolored/downsampled valve candidate."
+    },
+    {
+      "files": [
+        "boss-vent-root-loop.png"
+      ],
+      "classification": "modified",
+      "origin": [
+        {
+          "file": "source/eruption-root-vapor-loop.png",
+          "originalPackage": "skill.shaft-jet",
+          "sha256": "a1def866ec5f8d5cde9c8e64b66145e0e2af58de880e0bbb1fae74d11753c2cb"
+        }
+      ],
+      "license": "existing-approved-project-art",
+      "changes": "Uniform nearest-neighbor0.5 and candidate color mapping. Approved root vapor only; no separate grate, permanent nozzle or molten-floor hardware copied.",
+      "note": "Source artwork approval does not approve this recolored/downsampled valve candidate."
+    },
+    {
+      "files": [
+        "boss-vent-head-loop.png"
+      ],
+      "classification": "modified",
+      "origin": [
+        {
+          "file": "source/eruption-head-loop.png",
+          "originalPackage": "skill.shaft-jet",
+          "sha256": "27a2a27645f7a58d451f77c3d0b8ff657cb0f99fe946390c4e57310d166de5b1"
+        }
+      ],
+      "license": "existing-approved-project-art",
+      "changes": "Uniform nearest-neighbor0.5:180x96 to90x48; transparent3px horizontal padding; same6px-front and60px-body socket coordinates scaled0.5.",
+      "note": "Source artwork approval does not approve this recolored/downsampled valve candidate."
+    },
+    {
+      "files": [
+        "boss-leak-open.png"
+      ],
+      "classification": "modified",
+      "origin": [
+        {
+          "file": "source/pressure-steam-leak.png",
+          "originalPackage": "skill.shaft-jet",
+          "sha256": "d902705b27473c4050662f5effa14801be94c9d036b9ba89a5612d404e9fd615"
+        }
+      ],
+      "license": "existing-approved-project-art",
+      "changes": "Uniform nearest-neighbor0.5 and discrete-alpha ramp of original weak-leak phases. 300ms is inspection-only timing, not valve timing.",
+      "note": "Source artwork approval does not approve this recolored/downsampled valve candidate."
+    },
+    {
+      "files": [
+        "boss-leak-close.png"
+      ],
+      "classification": "modified",
+      "origin": [
+        {
+          "file": "source/pressure-steam-leak.png",
+          "originalPackage": "skill.shaft-jet",
+          "sha256": "d902705b27473c4050662f5effa14801be94c9d036b9ba89a5612d404e9fd615"
+        }
+      ],
+      "license": "existing-approved-project-art",
+      "changes": "Uniform nearest-neighbor0.5 and discrete-alpha ramp of original weak-leak phases. 300ms is inspection-only timing, not valve timing.",
+      "note": "Source artwork approval does not approve this recolored/downsampled valve candidate."
+    },
+    {
+      "files": [
+        "boss-residue.png"
+      ],
+      "classification": "modified",
+      "origin": [
+        {
+          "file": "source/eruption-floor-vapor-loop.png",
+          "originalPackage": "skill.shaft-jet",
+          "sha256": "d7844e6712b0b888522cc0793fce9fd1a18185d16ac567b522ae13b30b23f426"
+        }
+      ],
+      "license": "existing-approved-project-art",
+      "changes": "Crop existing upper cloud rows0..66 to omit floor seam; uniform0.5 resize and fixed transparent lower padding. Existing raster only; fade6 phases. 2s is brief recommended cosmetic duration, not gameplay rule.",
+      "note": "Source artwork approval does not approve this recolored/downsampled valve candidate."
+    }
+  ],
+  "audio": [],
+  "approvals": []
+}

@@ -1,0 +1,323 @@
+{
+  "scope": "candidate bitmap readback; not user visual approval or runtime FPS",
+  "counts": {
+    "sheets": 14,
+    "frames": 100,
+    "animations": 14
+  },
+  "assets": [
+    {
+      "id": "player-vent-outer-loop",
+      "visibleWidths": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "uniquePhaseBitmaps": 5,
+      "paletteAndAlphaOK": true,
+      "fixedPivot": {
+        "x": 36,
+        "y": 96
+      }
+    },
+    {
+      "id": "player-vent-core-loop",
+      "visibleWidths": [
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15
+      ],
+      "uniquePhaseBitmaps": 2,
+      "paletteAndAlphaOK": true,
+      "fixedPivot": {
+        "x": 36,
+        "y": 96
+      }
+    },
+    {
+      "id": "player-vent-root-loop",
+      "visibleWidths": [
+        161,
+        161,
+        161,
+        161,
+        161,
+        161,
+        161,
+        161
+      ],
+      "uniquePhaseBitmaps": 8,
+      "paletteAndAlphaOK": true,
+      "fixedPivot": {
+        "x": 84,
+        "y": 60
+      }
+    },
+    {
+      "id": "player-vent-head-loop",
+      "visibleWidths": [
+        55,
+        55,
+        55,
+        55,
+        55,
+        55,
+        55,
+        55
+      ],
+      "uniquePhaseBitmaps": 8,
+      "paletteAndAlphaOK": true,
+      "fixedPivot": {
+        "x": 48,
+        "y": 3
+      }
+    },
+    {
+      "id": "player-leak-open",
+      "visibleWidths": [
+        62,
+        63,
+        63,
+        65,
+        63,
+        63
+      ],
+      "uniquePhaseBitmaps": 6,
+      "paletteAndAlphaOK": true,
+      "fixedPivot": {
+        "x": 36,
+        "y": 18
+      }
+    },
+    {
+      "id": "player-leak-close",
+      "visibleWidths": [
+        62,
+        63,
+        63,
+        65,
+        63,
+        0
+      ],
+      "uniquePhaseBitmaps": 6,
+      "paletteAndAlphaOK": true,
+      "fixedPivot": {
+        "x": 36,
+        "y": 18
+      }
+    },
+    {
+      "id": "player-residue",
+      "visibleWidths": [
+        156,
+        154,
+        157,
+        157,
+        144,
+        0
+      ],
+      "uniquePhaseBitmaps": 6,
+      "paletteAndAlphaOK": true,
+      "fixedPivot": {
+        "x": 84,
+        "y": 36
+      }
+    },
+    {
+      "id": "boss-vent-outer-loop",
+      "visibleWidths": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "uniquePhaseBitmaps": 5,
+      "paletteAndAlphaOK": true,
+      "fixedPivot": {
+        "x": 36,
+        "y": 96
+      }
+    },
+    {
+      "id": "boss-vent-core-loop",
+      "visibleWidths": [
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15
+      ],
+      "uniquePhaseBitmaps": 2,
+      "paletteAndAlphaOK": true,
+      "fixedPivot": {
+        "x": 36,
+        "y": 96
+      }
+    },
+    {
+      "id": "boss-vent-root-loop",
+      "visibleWidths": [
+        161,
+        161,
+        161,
+        161,
+        161,
+        161,
+        161,
+        161
+      ],
+      "uniquePhaseBitmaps": 8,
+      "paletteAndAlphaOK": true,
+      "fixedPivot": {
+        "x": 84,
+        "y": 60
+      }
+    },
+    {
+      "id": "boss-vent-head-loop",
+      "visibleWidths": [
+        55,
+        55,
+        55,
+        55,
+        55,
+        55,
+        55,
+        55
+      ],
+      "uniquePhaseBitmaps": 8,
+      "paletteAndAlphaOK": true,
+      "fixedPivot": {
+        "x": 48,
+        "y": 3
+      }
+    },
+    {
+      "id": "boss-leak-open",
+      "visibleWidths": [
+        62,
+        63,
+        63,
+        65,
+        63,
+        63
+      ],
+      "uniquePhaseBitmaps": 6,
+      "paletteAndAlphaOK": true,
+      "fixedPivot": {
+        "x": 36,
+        "y": 18
+      }
+    },
+    {
+      "id": "boss-leak-close",
+      "visibleWidths": [
+        62,
+        63,
+        63,
+        65,
+        63,
+        0
+      ],
+      "uniquePhaseBitmaps": 6,
+      "paletteAndAlphaOK": true,
+      "fixedPivot": {
+        "x": 36,
+        "y": 18
+      }
+    },
+    {
+      "id": "boss-residue",
+      "visibleWidths": [
+        156,
+        154,
+        157,
+        157,
+        144,
+        0
+      ],
+      "uniquePhaseBitmaps": 6,
+      "paletteAndAlphaOK": true,
+      "fixedPivot": {
+        "x": 84,
+        "y": 36
+      }
+    }
+  ],
+  "sourceHashesUnchanged": true,
+  "authorization": {
+    "authorizedForCoreIntegration": false,
+    "runtimePreviewAuthorized": false,
+    "technicalPreviewAuthorized": false,
+    "offlinePreviewOnly": true
+  },
+  "bodyReadback": {
+    "player": {
+      "samePhaseOuterCoreMaskOverlapPixels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "firstLastRowRGBAAbsoluteDifferenceMax": 0,
+      "NNExistingSourceMaskMismatchMax": 0,
+      "headRootNNMaskMismatchPixels": 0,
+      "closedAndResidueLastFramesEmpty": true
+    },
+    "boss": {
+      "samePhaseOuterCoreMaskOverlapPixels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "firstLastRowRGBAAbsoluteDifferenceMax": 0,
+      "NNExistingSourceMaskMismatchMax": 0,
+      "headRootNNMaskMismatchPixels": 0,
+      "closedAndResidueLastFramesEmpty": true
+    }
+  },
+  "cameraAndPlayback": {
+    "sourceBackgroundHashUnchanged": true,
+    "worldView": [
+      6050,
+      5880,
+      4000,
+      2250
+    ],
+    "center": [
+      8050,
+      7005
+    ],
+    "normalDurationMs": 3600,
+    "quarterDurationMs": 14400,
+    "decodedFrames": 38,
+    "quarterSamePixels": true
+  },
+  "maxFileBytes": 722853
+}
