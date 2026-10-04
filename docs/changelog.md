@@ -1,4 +1,11 @@
 # Morningstar Port — 进度记录
+## 2026-10-04 console-ui：同源完整A15与B10交付（已实现待验收）
+
+- 当前生产529源不变，02cdbc9工具完整B10/10 `PASS_B_CORE`、errors0、exit0，12:44:26.336Z–12:46:10.638Z；证据 `C:/Morningstar_Port/tmp/worktrees/console-ui/artifacts/acceptance/console-panel-b/2026-10-04T12-44-26-335Z/`。真实数字1–6、LMB点天基炮/拖临时平台与Space上穿落台/D走离、首次和复用两次自然八秒炮台（首次80枚0.5）、普通/狂暴EMP、三路G/电梯/摆渡、真实CABIN内13秒热量单暴露/HP/减速、真实A进传送门/重入保护/Boss排除、分身实际感知/玩家武器击Boss后不假学习、M世界冻结及R全部清理通过。初始摆位/规划隔离/原生按钮夹具均明示，不是全图通行或新版五区热/正式Dock六段证明。
+- 真实CSS19/21分别只发orbital/platform，八种取消（切区/缩放/右拖/resize/关闭/受击/断电/无效目标）恰一事件且不收费；6选点优先、repeat不重复、无电七次拒绝/灰闪反馈、pending后R清理通过。16次测试观察器清理均通过，旧core/effects销毁、pending=null、旧UI listener/object=0、原canvas保持。开台十秒59.976FPS、两feed约20Hz、世界/UI0.20；M短窗UI推进649.85ms、原生delta633.24ms（差16.61一帧），世界/音频0，保留原暂停规则，未用世界停止的音频计数替代UI。
+- 源码集合SHA256 `0ce7d305a56f43f4a09c03f748eb38c40aadf19af02fc594da498873d2d8b667`、diskSourceChanges=[]，与529 A15实机目录 `C:/Morningstar_Port/tmp/worktrees/console-ui/artifacts/acceptance/console-panel/2026-10-04T12-20-58-666Z/` 同源（A开台59.990FPS、双feed20.030Hz）；A原工具SHA7bf1a66，B本次宿主A工具SHA29722748/B1eb6d8b1/checker2975729d，原历史证明哈希不回填。全阶段原canvas录像1920×1080/20fpsVP8/audio=false，29,715,860字节/98389.2ms、stop/error=null/原画布保留，SHA256 `39ee498ab26fb7f283f12259b07c8e52c5a5b180e20abdf763fb0bc3b0afcf7a`；trace33,544,087字节SHA256 `010de07f0e3b52f2d5d2f3ec0f1a31f289d13037945124398657ac93e739e3af`。媒体/browser关闭后释放自有锁，旧FAIL与局部PASS均保留。
+- 12组结构检查/语法/时序正负控通过，无新素材或音视频提交；LFS已检查，本次最终提交仅状态文档。main仍516为当前分支祖先，未合未推；组合版须按现任UI七文件精确来源（Console/View/checker529、Layout aaaf、Frames原、A02、Bb5d50）保留新核心/地图后独立复验，不用私有DFA依赖回盖新列车。观感、正式素材、拒绝音/听感及自由战斗仍另验，任务不标用户通过；后续C/D未放行，按信箱值守。
+
 ## 2026-10-04 console-ui：B八组实机通过、M观察器修正（已实现待验收）
 
 - 固定b5d50b9、生产529源不变，实际完整B停止于第九M采样断言，前八组PASS、errors0、exit1，证据 `C:/Morningstar_Port/tmp/worktrees/console-ui/artifacts/acceptance/console-panel-b/2026-10-04T12-35-29-923Z/`。真实数字/鼠标八功能、热量13秒单暴露/HP/减速、传送门真实A进入与850ms重入保护、分身原感知/天基炮命中不假学习已通过；第九完整M/R与第十手势仍待完成，原FAIL不回填。
