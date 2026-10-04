@@ -126,3 +126,11 @@ ConsoleAudioAdapter 在返回巡览时仅结束自身轨道预警循环，并拒
 本次实际加载d1b29bf的正式FullPortScene（共享媒体只读复用，18个CC0实体逐SHA/长度同本提交LFS pointer）；仅玩家初始定位到真实总控台为明示夹具，保留AI/HP/时钟与设备注册。真实E打开、主屏左键发动orbital、E关闭仍有循环、返回巡览在strike之前清循环、巡览E/1产生busy UI声、R旧声音归零，首轮PASS、pageerrors0。两张PNG与实际WebAudio录制留本地 C:/Morningstar_Port/artifacts/audio/console-inspection-live/。
 
 第二轮新增全部ambience对象必须保留的断言FAIL（3!=4），原件完整保留，不进行第三次实机。该新增断言过宽：第四对象为现有Director在巡览应停止的bgm:machine；记录中原三条weather声音对象仍存活、轨道循环已清。只读核对在 C:/Morningstar_Port/artifacts/audio/console-inspection-evidence-audit.json；不将第二轮整体状态回填为PASS，也不把此切片叫完整轨道发射/命中、正式字幕、全招战斗或听感验收。录音旁车峰值仅分析器抽样，不能代替完整解码峰值或LUFS。默认整曲保底false，main未合未推。
+
+### 2026-10-04 本完整来源实际验收与Console独立实机两轮记录
+
+完整音频合成5184fe的原封acceptance39/39、29路线点、errors0（2026-10-04T15:33:17.393Z—15:35:03.339Z），241个运行源码快照逐字节保全。本源另拍自然威吓预警−6dB及真实双D/Space/Q/F/M/R片段：6.6秒1920×1080立体声、采样峰值−12.90dBFS、RMS−35.44dBFS；F仅证明输入。新clip不含阶段转换或全声音；既有能源速度阶段夹具不得冒新Console/字幕覆盖。详见本地125报告及artifacts/audio/merge-82f-owner/。
+
+原生Console新增实机工具只执行真实输入与只读事件/音轨观察。首轮f88897c在E打开面板超时（A/D已过）；第二轮b779cc2在初始D位移断言失败，尚未进入Console，无新Console录音PASS。两轮原FAIL及工具来源保留，不改游戏或删声音断言；工具维护仅使用既有官方两真实game帧按键采样、焦点和只读失败诊断。达到本项两轮上限，后续策略写USER-audio-core-console-two-rounds-128.md，未自行启用任何保底。当前状态仍已实现待验收。
+
+Root后续cbc/64b原39为其独立头与范围；专项world到期帧暂停失败不由本源原39清除。正式AI Bootstrap未启用，字幕与所有招式完整自然声音覆盖/听感/原40许可及main仍待。
