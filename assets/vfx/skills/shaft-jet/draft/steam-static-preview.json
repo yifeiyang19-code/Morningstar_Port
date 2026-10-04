@@ -1,0 +1,160 @@
+{
+  "date": "2026-10-02",
+  "status": "user-approved-static-only",
+  "authorizedForCoreIntegration": false,
+  "deliveryStage": "Static artwork locked; animation now authorized to produce for visual review",
+  "formalCamera": {
+    "canvas": [
+      1920,
+      1080
+    ],
+    "zoom": 0.48
+  },
+  "scale": {
+    "numerator": 25,
+    "denominator": 12
+  },
+  "fixture": {
+    "centerX": 1162,
+    "topY": 385,
+    "bottomY": 925,
+    "floorY": 565,
+    "nominalColumnWidth": 86,
+    "rootFlareWidthApprox": 129
+  },
+  "source": "Reference-edited raster art; old unedited scene PTS3.015s background. Composite is not new runtime acceptance.",
+  "parts": [
+    {
+      "file": "draft/steam-root-static.png",
+      "source": "new",
+      "frames": 1,
+      "pivot": [
+        168,
+        120
+      ],
+      "frameSize": [
+        336,
+        144
+      ],
+      "bounds": [
+        5,
+        0,
+        331,
+        129
+      ]
+    },
+    {
+      "file": "draft/steam-floor-static.png",
+      "source": "new",
+      "frames": 1,
+      "pivot": [
+        168,
+        72
+      ],
+      "frameSize": [
+        336,
+        144
+      ],
+      "bounds": [
+        5,
+        21,
+        331,
+        107
+      ]
+    },
+    {
+      "file": "draft/steam-head-static.png",
+      "source": "modified",
+      "frames": 1,
+      "pivot": [
+        90,
+        6
+      ],
+      "frameSize": [
+        180,
+        96
+      ],
+      "bounds": [
+        34,
+        7,
+        144,
+        96
+      ]
+    },
+    {
+      "file": "draft/steam-column-static-outer.png",
+      "source": "modified",
+      "frames": 1,
+      "pivot": [
+        60,
+        192
+      ],
+      "frameSize": [
+        120,
+        384
+      ],
+      "bounds": [
+        10,
+        0,
+        111,
+        384
+      ]
+    },
+    {
+      "file": "draft/steam-column-static-core.png",
+      "source": "modified",
+      "frames": 1,
+      "pivot": [
+        60,
+        192
+      ],
+      "frameSize": [
+        120,
+        384
+      ],
+      "bounds": [
+        45,
+        0,
+        75,
+        384
+      ]
+    }
+  ],
+  "textureLayout": "One continuous384px periodic Y field per layer, no independent chunks; top/base/floor are separate assets. No mirror closure. Animation/tilePosition and whole-column pulse deferred to next approved stage.",
+  "coreWidthCanvasPx": {
+    "min": 25,
+    "median": 30.0,
+    "max": 30
+  },
+  "coreAlpha": 240,
+  "coreOuterOverlapPixels": 0,
+  "particleEmitters": 0,
+  "gameplay": "Read only; no judgment, damage, time or collision edits",
+  "checks": [
+    "1920x1080 formal canvas",
+    "same native texture rows in head/body",
+    "body outer/core repeated boundary equal",
+    "limited palette and alpha grades",
+    "approved pressure assets/manifest hashes unchanged"
+  ],
+  "missing": [
+    "Grate lift/hold/return animations",
+    "Fast core/slow vapor scroll and coherent whole-column pulse",
+    "Formal-camera recording and0.25slow plus three requested closeups",
+    "Runtime packaging/authorization and integration"
+  ],
+  "confirmation": {
+    "date": "2026-10-03",
+    "scope": "Single-column static artwork, grate to head crossing one floor at1920x1080/0.48; animation and runtime not approved"
+  },
+  "lockedStaticHashes": {
+    "draft\\steam-column-static-core.png": "46e7de53184d93156ffa461f471a2630f6b7a2a94d8a9a4f820410f051fb4ad0",
+    "draft\\steam-column-static-outer.png": "d16a0061ae7c873c6300ad566fe25387a9c8a33337321799c334e5bc2c7d46cc",
+    "draft\\steam-floor-static.png": "a5ff5cffd18294e9b8764c63363e19e8e7249833b68e35e989929a48aa16760d",
+    "draft\\steam-head-static.png": "688a78fdd306d1b7ebeb653e96a05ad8f93733092ec7f25c6b5e26ad186e72c3",
+    "draft\\steam-jet-static-reference.png": "9efe9e880be313b500e9e5077a0f1d492475ac48c3fde59997376caf7ccbb883",
+    "draft\\steam-root-static.png": "eb849350dcaf94723c441d8ff106c964803d47ba334c3d8c26825f2825e1d580",
+    "draft\\steam-static-composite.png": "8b09dfae309327d7cb81cde6c03aa0c900270991c923e50e0158c5a9fdc2c669",
+    "draft\\steam-static-gray.png": "abb9fc9c3a79822b2de731a6c4ada5427605e9401a087e3b9691ed293188a2c6"
+  }
+}

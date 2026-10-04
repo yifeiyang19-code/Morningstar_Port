@@ -1,0 +1,3209 @@
+{
+  "schemaVersion": 1,
+  "packageId": "skill.shaft-jet",
+  "kind": "skill",
+  "status": "user-approved",
+  "authorization": "已授权交给核心接入",
+  "authorizedForCoreIntegration": true,
+  "sheets": [
+    {
+      "id": "pressure-base-grate",
+      "file": "pressure-base-grate.png",
+      "frameWidth": 96,
+      "frameHeight": 24,
+      "columns": 4,
+      "rows": 1,
+      "frameCount": 4,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 48,
+        "y": 8
+      },
+      "mirrorX": true,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "warning",
+      "stretch": "none",
+      "palette": "palettes/pressure-base.png"
+    },
+    {
+      "id": "pressure-base-ripple",
+      "file": "pressure-base-ripple.png",
+      "frameWidth": 144,
+      "frameHeight": 48,
+      "columns": 6,
+      "rows": 1,
+      "frameCount": 6,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 72,
+        "y": 24
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "warning",
+      "stretch": "none",
+      "palette": "palettes/pressure-heat.png"
+    },
+    {
+      "id": "pressure-front-line",
+      "file": "pressure-front-line.png",
+      "frameWidth": 96,
+      "frameHeight": 2,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 48,
+        "y": 0
+      },
+      "mirrorX": true,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "warning",
+      "stretch": "none",
+      "palette": "palettes/pressure-heat.png"
+    },
+    {
+      "id": "pressure-graphic-edge-left",
+      "file": "pressure-graphic-edge-left.png",
+      "frameWidth": 12,
+      "frameHeight": 96,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 0,
+        "y": 96
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "warning",
+      "stretch": "none",
+      "palette": "palettes/pressure-heat.png"
+    },
+    {
+      "id": "pressure-graphic-arrow-up",
+      "file": "pressure-graphic-arrow-up.png",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 24,
+        "y": 24
+      },
+      "mirrorX": true,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "warning",
+      "stretch": "none",
+      "palette": "palettes/pressure-heat.png"
+    },
+    {
+      "id": "pressure-graphic-edge-dashed",
+      "file": "pressure-graphic-edge-dashed.png",
+      "frameWidth": 6,
+      "frameHeight": 96,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 0,
+        "y": 96
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "warning",
+      "stretch": "none",
+      "palette": "palettes/pressure-heat.png"
+    },
+    {
+      "id": "pressure-graphic-corner-top-left",
+      "file": "pressure-graphic-corner-top-left.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "mirrorX": true,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "warning",
+      "stretch": "none",
+      "palette": "palettes/pressure-heat.png"
+    },
+    {
+      "id": "pressure-steam-front",
+      "file": "pressure-steam-front.png",
+      "frameWidth": 96,
+      "frameHeight": 36,
+      "columns": 6,
+      "rows": 1,
+      "frameCount": 6,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 48,
+        "y": 30
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "smoke",
+      "stretch": "none",
+      "palette": "palettes/steam.png"
+    },
+    {
+      "id": "pressure-steam-leak",
+      "file": "pressure-steam-leak.png",
+      "frameWidth": 144,
+      "frameHeight": 48,
+      "columns": 6,
+      "rows": 1,
+      "frameCount": 6,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 72,
+        "y": 36
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "smoke",
+      "stretch": "none",
+      "palette": "palettes/steam.png"
+    },
+    {
+      "id": "pressure-steam-fragments",
+      "file": "pressure-steam-fragments.png",
+      "frameWidth": 48,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 1,
+      "frameCount": 6,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 24,
+        "y": 96
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "debris",
+      "stretch": "none",
+      "palette": "palettes/steam.png"
+    },
+    {
+      "id": "eruption-root-grate",
+      "file": "eruption-root-grate.png",
+      "frameWidth": 336,
+      "frameHeight": 144,
+      "columns": 4,
+      "rows": 4,
+      "frameCount": 16,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 168,
+        "y": 120
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "actor",
+      "stretch": "none",
+      "palette": "palettes/steam-and-metal.png"
+    },
+    {
+      "id": "eruption-root-vapor-loop",
+      "file": "eruption-root-vapor-loop.png",
+      "frameWidth": 336,
+      "frameHeight": 144,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 168,
+        "y": 120
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "smoke",
+      "stretch": "none",
+      "palette": "palettes/steam-and-metal.png"
+    },
+    {
+      "id": "eruption-floor-grate",
+      "file": "eruption-floor-grate.png",
+      "frameWidth": 336,
+      "frameHeight": 144,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 168,
+        "y": 72
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "actor",
+      "stretch": "none",
+      "palette": "palettes/steam-and-metal.png"
+    },
+    {
+      "id": "eruption-floor-vapor-loop",
+      "file": "eruption-floor-vapor-loop.png",
+      "frameWidth": 336,
+      "frameHeight": 144,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 168,
+        "y": 72
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "smoke",
+      "stretch": "none",
+      "palette": "palettes/steam-and-metal.png"
+    },
+    {
+      "id": "eruption-head-loop",
+      "file": "eruption-head-loop.png",
+      "frameWidth": 180,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 90,
+        "y": 6
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "smoke",
+      "stretch": "none",
+      "palette": "palettes/steam-and-metal.png"
+    },
+    {
+      "id": "eruption-outer-pulse",
+      "file": "eruption-outer-pulse.png",
+      "frameWidth": 120,
+      "frameHeight": 384,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 60,
+        "y": 192
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/steam-and-metal.png"
+    },
+    {
+      "id": "eruption-outer-fade",
+      "file": "eruption-outer-fade.png",
+      "frameWidth": 120,
+      "frameHeight": 384,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 60,
+        "y": 192
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/steam-and-metal.png"
+    },
+    {
+      "id": "eruption-core-pulse",
+      "file": "eruption-core-pulse.png",
+      "frameWidth": 120,
+      "frameHeight": 384,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 60,
+        "y": 192
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "core",
+      "stretch": "none",
+      "palette": "palettes/steam-and-metal.png"
+    },
+    {
+      "id": "eruption-core-fade",
+      "file": "eruption-core-fade.png",
+      "frameWidth": 120,
+      "frameHeight": 384,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 60,
+        "y": 192
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "core",
+      "stretch": "none",
+      "palette": "palettes/steam-and-metal.png"
+    },
+    {
+      "id": "generated-nozzle-warning-static",
+      "file": "generated-nozzle-warning-static.png",
+      "frameWidth": 96,
+      "frameHeight": 48,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 48,
+        "y": 32
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "actor",
+      "stretch": "none",
+      "palette": "palettes/steam-and-metal.png"
+    },
+    {
+      "id": "generated-nozzle-static",
+      "file": "generated-nozzle-static.png",
+      "frameWidth": 96,
+      "frameHeight": 48,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 48,
+        "y": 32
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "actor",
+      "stretch": "none",
+      "palette": "palettes/steam-and-metal.png"
+    },
+    {
+      "id": "generated-nozzle-cool-static",
+      "file": "generated-nozzle-cool-static.png",
+      "frameWidth": 96,
+      "frameHeight": 48,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 48,
+        "y": 32
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "actor",
+      "stretch": "none",
+      "palette": "palettes/steam-and-metal.png"
+    }
+  ],
+  "animations": [
+    {
+      "id": "pressure-base-low",
+      "sheet": "pressure-base-grate",
+      "frames": [
+        0
+      ],
+      "durationsMs": [
+        100
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "pressure-base-amber",
+      "sheet": "pressure-base-grate",
+      "frames": [
+        1
+      ],
+      "durationsMs": [
+        100
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "pressure-base-yellow",
+      "sheet": "pressure-base-grate",
+      "frames": [
+        2
+      ],
+      "durationsMs": [
+        100
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "pressure-base-white-hot",
+      "sheet": "pressure-base-grate",
+      "frames": [
+        3
+      ],
+      "durationsMs": [
+        100
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "pressure-base-ripple-loop",
+      "sheet": "pressure-base-ripple",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        90,
+        90,
+        90,
+        90,
+        90,
+        90
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "pressure-front-line-static",
+      "sheet": "pressure-front-line",
+      "frames": [
+        0
+      ],
+      "durationsMs": [
+        100
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "pressure-graphic-edge-left-static",
+      "sheet": "pressure-graphic-edge-left",
+      "frames": [
+        0
+      ],
+      "durationsMs": [
+        100
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "pressure-graphic-arrow-up-static",
+      "sheet": "pressure-graphic-arrow-up",
+      "frames": [
+        0
+      ],
+      "durationsMs": [
+        100
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "pressure-graphic-edge-dashed-static",
+      "sheet": "pressure-graphic-edge-dashed",
+      "frames": [
+        0
+      ],
+      "durationsMs": [
+        100
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "pressure-graphic-corner-top-left-static",
+      "sheet": "pressure-graphic-corner-top-left",
+      "frames": [
+        0
+      ],
+      "durationsMs": [
+        100
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "pressure-steam-front-loop",
+      "sheet": "pressure-steam-front",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "pressure-steam-leak-loop",
+      "sheet": "pressure-steam-leak",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "pressure-steam-fragments-loop",
+      "sheet": "pressure-steam-fragments",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        60,
+        60,
+        60,
+        60,
+        60,
+        60
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "eruption-root-open",
+      "sheet": "eruption-root-grate",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        15,
+        15
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "eruption-root-close",
+      "sheet": "eruption-root-grate",
+      "frames": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "durationsMs": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "eruption-root-vapor",
+      "sheet": "eruption-root-vapor-loop",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "eruption-floor-open",
+      "sheet": "eruption-floor-grate",
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "durationsMs": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "eruption-floor-close",
+      "sheet": "eruption-floor-grate",
+      "frames": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "eruption-floor-vapor",
+      "sheet": "eruption-floor-vapor-loop",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "eruption-head",
+      "sheet": "eruption-head-loop",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "eruption-outer-pulse",
+      "sheet": "eruption-outer-pulse",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "eruption-outer-fade",
+      "sheet": "eruption-outer-fade",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "eruption-core-pulse",
+      "sheet": "eruption-core-pulse",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "eruption-core-fade",
+      "sheet": "eruption-core-fade",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "generated-nozzle-warning-static",
+      "sheet": "generated-nozzle-warning-static",
+      "frames": [
+        0
+      ],
+      "durationsMs": [
+        100
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "generated-nozzle-static",
+      "sheet": "generated-nozzle-static",
+      "frames": [
+        0
+      ],
+      "durationsMs": [
+        100
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "generated-nozzle-cool-static",
+      "sheet": "generated-nozzle-cool-static",
+      "frames": [
+        0
+      ],
+      "durationsMs": [
+        100
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    }
+  ],
+  "frameData": {
+    "pressure-base-grate": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 4,
+          "y": 2,
+          "width": 88,
+          "height": 20
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 4,
+          "y": 2,
+          "width": 88,
+          "height": 20
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 4,
+          "y": 2,
+          "width": 88,
+          "height": 20
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 4,
+          "y": 2,
+          "width": 88,
+          "height": 20
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "pressure-base-ripple": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 59,
+          "y": 17,
+          "width": 26,
+          "height": 12
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 45,
+          "y": 15,
+          "width": 55,
+          "height": 18
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 23,
+          "y": 9,
+          "width": 95,
+          "height": 29
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 15,
+          "y": 2,
+          "width": 113,
+          "height": 36
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 11,
+          "y": 1,
+          "width": 122,
+          "height": 38
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 13,
+          "y": 1,
+          "width": 116,
+          "height": 39
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "pressure-front-line": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 96,
+          "height": 2
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "pressure-graphic-edge-left": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 10,
+          "height": 96
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "pressure-graphic-arrow-up": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 6,
+          "y": 14,
+          "width": 36,
+          "height": 19
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "pressure-graphic-edge-dashed": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 6,
+          "height": 84
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "pressure-graphic-corner-top-left": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 24,
+          "height": 24
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "pressure-steam-front": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 29,
+          "y": 11,
+          "width": 41,
+          "height": 19
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 26,
+          "y": 9,
+          "width": 46,
+          "height": 21
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 25,
+          "y": 11,
+          "width": 47,
+          "height": 19
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 26,
+          "y": 2,
+          "width": 45,
+          "height": 20
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 26,
+          "y": 3,
+          "width": 46,
+          "height": 19
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 25,
+          "y": 7,
+          "width": 46,
+          "height": 15
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "pressure-steam-leak": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 8,
+          "y": 17,
+          "width": 128,
+          "height": 16
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 8,
+          "y": 18,
+          "width": 128,
+          "height": 13
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 9,
+          "y": 20,
+          "width": 126,
+          "height": 9
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 7,
+          "y": 18,
+          "width": 130,
+          "height": 11
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 7,
+          "y": 19,
+          "width": 130,
+          "height": 13
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 6,
+          "y": 19,
+          "width": 132,
+          "height": 14
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "pressure-steam-fragments": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 13,
+          "y": 16,
+          "width": 20,
+          "height": 57
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 12,
+          "y": 4,
+          "width": 21,
+          "height": 60
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 11,
+          "y": 2,
+          "width": 22,
+          "height": 52
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 10,
+          "y": 7,
+          "width": 23,
+          "height": 37
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 8,
+          "y": 1,
+          "width": 23,
+          "height": 74
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 7,
+          "y": 10,
+          "width": 16,
+          "height": 56
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "eruption-root-grate": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 105,
+          "y": 110,
+          "width": 127,
+          "height": 20
+        },
+        "sockets": {
+          "outlet": {
+            "x": 168,
+            "y": 120
+          },
+          "leftHinge": {
+            "x": 137,
+            "y": 118
+          },
+          "rightHinge": {
+            "x": 199,
+            "y": 118
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 105,
+          "y": 92,
+          "width": 127,
+          "height": 37
+        },
+        "sockets": {
+          "outlet": {
+            "x": 168,
+            "y": 120
+          },
+          "leftHinge": {
+            "x": 137,
+            "y": 118
+          },
+          "rightHinge": {
+            "x": 199,
+            "y": 118
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 105,
+          "y": 86,
+          "width": 127,
+          "height": 43
+        },
+        "sockets": {
+          "outlet": {
+            "x": 168,
+            "y": 120
+          },
+          "leftHinge": {
+            "x": 137,
+            "y": 118
+          },
+          "rightHinge": {
+            "x": 199,
+            "y": 118
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 105,
+          "y": 78,
+          "width": 127,
+          "height": 51
+        },
+        "sockets": {
+          "outlet": {
+            "x": 168,
+            "y": 120
+          },
+          "leftHinge": {
+            "x": 137,
+            "y": 118
+          },
+          "rightHinge": {
+            "x": 199,
+            "y": 118
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 105,
+          "y": 74,
+          "width": 127,
+          "height": 55
+        },
+        "sockets": {
+          "outlet": {
+            "x": 168,
+            "y": 120
+          },
+          "leftHinge": {
+            "x": 137,
+            "y": 118
+          },
+          "rightHinge": {
+            "x": 199,
+            "y": 118
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 105,
+          "y": 78,
+          "width": 127,
+          "height": 51
+        },
+        "sockets": {
+          "outlet": {
+            "x": 168,
+            "y": 120
+          },
+          "leftHinge": {
+            "x": 137,
+            "y": 118
+          },
+          "rightHinge": {
+            "x": 199,
+            "y": 118
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 105,
+          "y": 84,
+          "width": 127,
+          "height": 45
+        },
+        "sockets": {
+          "outlet": {
+            "x": 168,
+            "y": 120
+          },
+          "leftHinge": {
+            "x": 137,
+            "y": 118
+          },
+          "rightHinge": {
+            "x": 199,
+            "y": 118
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 105,
+          "y": 88,
+          "width": 127,
+          "height": 41
+        },
+        "sockets": {
+          "outlet": {
+            "x": 168,
+            "y": 120
+          },
+          "leftHinge": {
+            "x": 137,
+            "y": 118
+          },
+          "rightHinge": {
+            "x": 199,
+            "y": 118
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 8,
+        "bounds": {
+          "x": 105,
+          "y": 88,
+          "width": 127,
+          "height": 41
+        },
+        "sockets": {
+          "outlet": {
+            "x": 168,
+            "y": 120
+          },
+          "leftHinge": {
+            "x": 137,
+            "y": 118
+          },
+          "rightHinge": {
+            "x": 199,
+            "y": 118
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 9,
+        "bounds": {
+          "x": 105,
+          "y": 84,
+          "width": 127,
+          "height": 45
+        },
+        "sockets": {
+          "outlet": {
+            "x": 168,
+            "y": 120
+          },
+          "leftHinge": {
+            "x": 137,
+            "y": 118
+          },
+          "rightHinge": {
+            "x": 199,
+            "y": 118
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 10,
+        "bounds": {
+          "x": 105,
+          "y": 78,
+          "width": 127,
+          "height": 51
+        },
+        "sockets": {
+          "outlet": {
+            "x": 168,
+            "y": 120
+          },
+          "leftHinge": {
+            "x": 137,
+            "y": 118
+          },
+          "rightHinge": {
+            "x": 199,
+            "y": 118
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 11,
+        "bounds": {
+          "x": 105,
+          "y": 74,
+          "width": 127,
+          "height": 55
+        },
+        "sockets": {
+          "outlet": {
+            "x": 168,
+            "y": 120
+          },
+          "leftHinge": {
+            "x": 137,
+            "y": 118
+          },
+          "rightHinge": {
+            "x": 199,
+            "y": 118
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 12,
+        "bounds": {
+          "x": 105,
+          "y": 78,
+          "width": 127,
+          "height": 51
+        },
+        "sockets": {
+          "outlet": {
+            "x": 168,
+            "y": 120
+          },
+          "leftHinge": {
+            "x": 137,
+            "y": 118
+          },
+          "rightHinge": {
+            "x": 199,
+            "y": 118
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 13,
+        "bounds": {
+          "x": 105,
+          "y": 86,
+          "width": 127,
+          "height": 43
+        },
+        "sockets": {
+          "outlet": {
+            "x": 168,
+            "y": 120
+          },
+          "leftHinge": {
+            "x": 137,
+            "y": 118
+          },
+          "rightHinge": {
+            "x": 199,
+            "y": 118
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 14,
+        "bounds": {
+          "x": 105,
+          "y": 92,
+          "width": 127,
+          "height": 37
+        },
+        "sockets": {
+          "outlet": {
+            "x": 168,
+            "y": 120
+          },
+          "leftHinge": {
+            "x": 137,
+            "y": 118
+          },
+          "rightHinge": {
+            "x": 199,
+            "y": 118
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 15,
+        "bounds": {
+          "x": 105,
+          "y": 110,
+          "width": 127,
+          "height": 20
+        },
+        "sockets": {
+          "outlet": {
+            "x": 168,
+            "y": 120
+          },
+          "leftHinge": {
+            "x": 137,
+            "y": 118
+          },
+          "rightHinge": {
+            "x": 199,
+            "y": 118
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "eruption-root-vapor-loop": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 5,
+          "y": 0,
+          "width": 326,
+          "height": 129
+        },
+        "sockets": {
+          "outlet": {
+            "x": 168,
+            "y": 120
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 5,
+          "y": 0,
+          "width": 326,
+          "height": 129
+        },
+        "sockets": {
+          "outlet": {
+            "x": 168,
+            "y": 120
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 5,
+          "y": 0,
+          "width": 326,
+          "height": 129
+        },
+        "sockets": {
+          "outlet": {
+            "x": 168,
+            "y": 120
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 5,
+          "y": 0,
+          "width": 326,
+          "height": 129
+        },
+        "sockets": {
+          "outlet": {
+            "x": 168,
+            "y": 120
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 5,
+          "y": 0,
+          "width": 326,
+          "height": 129
+        },
+        "sockets": {
+          "outlet": {
+            "x": 168,
+            "y": 120
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 5,
+          "y": 0,
+          "width": 326,
+          "height": 129
+        },
+        "sockets": {
+          "outlet": {
+            "x": 168,
+            "y": 120
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 5,
+          "y": 0,
+          "width": 326,
+          "height": 129
+        },
+        "sockets": {
+          "outlet": {
+            "x": 168,
+            "y": 120
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 5,
+          "y": 0,
+          "width": 326,
+          "height": 129
+        },
+        "sockets": {
+          "outlet": {
+            "x": 168,
+            "y": 120
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "eruption-floor-grate": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 81,
+          "y": 65,
+          "width": 175,
+          "height": 12
+        },
+        "sockets": {
+          "flowCenter": {
+            "x": 168,
+            "y": 72
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 81,
+          "y": 48,
+          "width": 175,
+          "height": 29
+        },
+        "sockets": {
+          "flowCenter": {
+            "x": 168,
+            "y": 72
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 81,
+          "y": 47,
+          "width": 175,
+          "height": 30
+        },
+        "sockets": {
+          "flowCenter": {
+            "x": 168,
+            "y": 72
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 81,
+          "y": 58,
+          "width": 175,
+          "height": 19
+        },
+        "sockets": {
+          "flowCenter": {
+            "x": 168,
+            "y": 72
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 81,
+          "y": 55,
+          "width": 175,
+          "height": 22
+        },
+        "sockets": {
+          "flowCenter": {
+            "x": 168,
+            "y": 72
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 81,
+          "y": 46,
+          "width": 175,
+          "height": 31
+        },
+        "sockets": {
+          "flowCenter": {
+            "x": 168,
+            "y": 72
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 81,
+          "y": 48,
+          "width": 175,
+          "height": 29
+        },
+        "sockets": {
+          "flowCenter": {
+            "x": 168,
+            "y": 72
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 81,
+          "y": 65,
+          "width": 175,
+          "height": 12
+        },
+        "sockets": {
+          "flowCenter": {
+            "x": 168,
+            "y": 72
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "eruption-floor-vapor-loop": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 12,
+          "y": 20,
+          "width": 312,
+          "height": 85
+        },
+        "sockets": {
+          "flowCenter": {
+            "x": 168,
+            "y": 72
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 10,
+          "y": 20,
+          "width": 308,
+          "height": 85
+        },
+        "sockets": {
+          "flowCenter": {
+            "x": 168,
+            "y": 72
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 13,
+          "y": 17,
+          "width": 314,
+          "height": 86
+        },
+        "sockets": {
+          "flowCenter": {
+            "x": 168,
+            "y": 72
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 8,
+          "y": 17,
+          "width": 315,
+          "height": 89
+        },
+        "sockets": {
+          "flowCenter": {
+            "x": 168,
+            "y": 72
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 12,
+          "y": 17,
+          "width": 318,
+          "height": 87
+        },
+        "sockets": {
+          "flowCenter": {
+            "x": 168,
+            "y": 72
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 11,
+          "y": 17,
+          "width": 313,
+          "height": 87
+        },
+        "sockets": {
+          "flowCenter": {
+            "x": 168,
+            "y": 72
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 18,
+          "y": 17,
+          "width": 310,
+          "height": 87
+        },
+        "sockets": {
+          "flowCenter": {
+            "x": 168,
+            "y": 72
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 12,
+          "y": 15,
+          "width": 311,
+          "height": 89
+        },
+        "sockets": {
+          "flowCenter": {
+            "x": 168,
+            "y": 72
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "eruption-head-loop": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 34,
+          "y": 7,
+          "width": 110,
+          "height": 85
+        },
+        "sockets": {
+          "front": {
+            "x": 90,
+            "y": 6
+          },
+          "bodyStart": {
+            "x": 90,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 34,
+          "y": 4,
+          "width": 110,
+          "height": 88
+        },
+        "sockets": {
+          "front": {
+            "x": 90,
+            "y": 6
+          },
+          "bodyStart": {
+            "x": 90,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 34,
+          "y": 1,
+          "width": 110,
+          "height": 91
+        },
+        "sockets": {
+          "front": {
+            "x": 90,
+            "y": 6
+          },
+          "bodyStart": {
+            "x": 90,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 34,
+          "y": 0,
+          "width": 110,
+          "height": 92
+        },
+        "sockets": {
+          "front": {
+            "x": 90,
+            "y": 6
+          },
+          "bodyStart": {
+            "x": 90,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 34,
+          "y": 0,
+          "width": 110,
+          "height": 92
+        },
+        "sockets": {
+          "front": {
+            "x": 90,
+            "y": 6
+          },
+          "bodyStart": {
+            "x": 90,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 34,
+          "y": 4,
+          "width": 110,
+          "height": 88
+        },
+        "sockets": {
+          "front": {
+            "x": 90,
+            "y": 6
+          },
+          "bodyStart": {
+            "x": 90,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 34,
+          "y": 4,
+          "width": 110,
+          "height": 88
+        },
+        "sockets": {
+          "front": {
+            "x": 90,
+            "y": 6
+          },
+          "bodyStart": {
+            "x": 90,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 34,
+          "y": 4,
+          "width": 110,
+          "height": 88
+        },
+        "sockets": {
+          "front": {
+            "x": 90,
+            "y": 6
+          },
+          "bodyStart": {
+            "x": 90,
+            "y": 60
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "eruption-outer-pulse": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 10,
+          "y": 0,
+          "width": 101,
+          "height": 384
+        },
+        "sockets": {
+          "uvOrigin": {
+            "x": 60,
+            "y": 192
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 10,
+          "y": 0,
+          "width": 101,
+          "height": 384
+        },
+        "sockets": {
+          "uvOrigin": {
+            "x": 60,
+            "y": 192
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 10,
+          "y": 0,
+          "width": 101,
+          "height": 384
+        },
+        "sockets": {
+          "uvOrigin": {
+            "x": 60,
+            "y": 192
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 10,
+          "y": 0,
+          "width": 101,
+          "height": 384
+        },
+        "sockets": {
+          "uvOrigin": {
+            "x": 60,
+            "y": 192
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 10,
+          "y": 0,
+          "width": 101,
+          "height": 384
+        },
+        "sockets": {
+          "uvOrigin": {
+            "x": 60,
+            "y": 192
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 10,
+          "y": 0,
+          "width": 101,
+          "height": 384
+        },
+        "sockets": {
+          "uvOrigin": {
+            "x": 60,
+            "y": 192
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 10,
+          "y": 0,
+          "width": 101,
+          "height": 384
+        },
+        "sockets": {
+          "uvOrigin": {
+            "x": 60,
+            "y": 192
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 10,
+          "y": 0,
+          "width": 101,
+          "height": 384
+        },
+        "sockets": {
+          "uvOrigin": {
+            "x": 60,
+            "y": 192
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "eruption-outer-fade": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 10,
+          "y": 0,
+          "width": 100,
+          "height": 384
+        },
+        "sockets": {
+          "uvOrigin": {
+            "x": 60,
+            "y": 192
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 16,
+          "y": 0,
+          "width": 88,
+          "height": 384
+        },
+        "sockets": {
+          "uvOrigin": {
+            "x": 60,
+            "y": 192
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 14,
+          "y": 0,
+          "width": 92,
+          "height": 384
+        },
+        "sockets": {
+          "uvOrigin": {
+            "x": 60,
+            "y": 192
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 22,
+          "y": 0,
+          "width": 76,
+          "height": 384
+        },
+        "sockets": {
+          "uvOrigin": {
+            "x": 60,
+            "y": 192
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 24,
+          "y": 0,
+          "width": 72,
+          "height": 384
+        },
+        "sockets": {
+          "uvOrigin": {
+            "x": 60,
+            "y": 192
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 28,
+          "y": 0,
+          "width": 64,
+          "height": 384
+        },
+        "sockets": {
+          "uvOrigin": {
+            "x": 60,
+            "y": 192
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 34,
+          "y": 0,
+          "width": 52,
+          "height": 384
+        },
+        "sockets": {
+          "uvOrigin": {
+            "x": 60,
+            "y": 192
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {
+          "uvOrigin": {
+            "x": 60,
+            "y": 192
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "eruption-core-pulse": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 45,
+          "y": 0,
+          "width": 30,
+          "height": 384
+        },
+        "sockets": {
+          "uvOrigin": {
+            "x": 60,
+            "y": 192
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 45,
+          "y": 0,
+          "width": 30,
+          "height": 384
+        },
+        "sockets": {
+          "uvOrigin": {
+            "x": 60,
+            "y": 192
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 45,
+          "y": 0,
+          "width": 30,
+          "height": 384
+        },
+        "sockets": {
+          "uvOrigin": {
+            "x": 60,
+            "y": 192
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 45,
+          "y": 0,
+          "width": 30,
+          "height": 384
+        },
+        "sockets": {
+          "uvOrigin": {
+            "x": 60,
+            "y": 192
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 45,
+          "y": 0,
+          "width": 30,
+          "height": 384
+        },
+        "sockets": {
+          "uvOrigin": {
+            "x": 60,
+            "y": 192
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 45,
+          "y": 0,
+          "width": 30,
+          "height": 384
+        },
+        "sockets": {
+          "uvOrigin": {
+            "x": 60,
+            "y": 192
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 45,
+          "y": 0,
+          "width": 30,
+          "height": 384
+        },
+        "sockets": {
+          "uvOrigin": {
+            "x": 60,
+            "y": 192
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 45,
+          "y": 0,
+          "width": 30,
+          "height": 384
+        },
+        "sockets": {
+          "uvOrigin": {
+            "x": 60,
+            "y": 192
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "eruption-core-fade": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 45,
+          "y": 0,
+          "width": 30,
+          "height": 384
+        },
+        "sockets": {
+          "uvOrigin": {
+            "x": 60,
+            "y": 192
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 48,
+          "y": 0,
+          "width": 24,
+          "height": 384
+        },
+        "sockets": {
+          "uvOrigin": {
+            "x": 60,
+            "y": 192
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 47,
+          "y": 0,
+          "width": 26,
+          "height": 384
+        },
+        "sockets": {
+          "uvOrigin": {
+            "x": 60,
+            "y": 192
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 50,
+          "y": 0,
+          "width": 20,
+          "height": 384
+        },
+        "sockets": {
+          "uvOrigin": {
+            "x": 60,
+            "y": 192
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 49,
+          "y": 0,
+          "width": 22,
+          "height": 384
+        },
+        "sockets": {
+          "uvOrigin": {
+            "x": 60,
+            "y": 192
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 52,
+          "y": 0,
+          "width": 16,
+          "height": 384
+        },
+        "sockets": {
+          "uvOrigin": {
+            "x": 60,
+            "y": 192
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 54,
+          "y": 0,
+          "width": 12,
+          "height": 384
+        },
+        "sockets": {
+          "uvOrigin": {
+            "x": 60,
+            "y": 192
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "sockets": {
+          "uvOrigin": {
+            "x": 60,
+            "y": 192
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "generated-nozzle-warning-static": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 0,
+          "y": 21,
+          "width": 96,
+          "height": 17
+        },
+        "sockets": {
+          "outlet": {
+            "x": 48,
+            "y": 32
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "generated-nozzle-static": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 0,
+          "y": 21,
+          "width": 96,
+          "height": 17
+        },
+        "sockets": {
+          "outlet": {
+            "x": 48,
+            "y": 32
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "generated-nozzle-cool-static": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 0,
+          "y": 21,
+          "width": 96,
+          "height": 17
+        },
+        "sockets": {
+          "outlet": {
+            "x": 48,
+            "y": 32
+          }
+        },
+        "contacts": []
+      }
+    ]
+  },
+  "audio": [],
+  "sources": [
+    {
+      "files": [
+        "pressure-base-grate.png"
+      ],
+      "classification": "new",
+      "origin": "source/warning-source-generated.png; source/nozzle-reference.png; source/pressure-base-hot-generated.png",
+      "license": "existing-project-reference-and-generated-derivative",
+      "changes": "Built-in imagegen reference edits of the existing project steam grate/nozzle; uniform offline contain, west metal palette retained, four heat palettes applied only to authored hot slots."
+    },
+    {
+      "files": [
+        "pressure-base-ripple.png"
+      ],
+      "classification": "new",
+      "origin": "source/pressure-base-ripple-generated.png",
+      "license": "existing-project-reference-and-generated-derivative",
+      "changes": "Built-in imagegen reference edit of the existing magnetic accelerator ring rhythm into a thin thermal-pressure ellipse; shared cell crop and uniform offline shrink; pressure-heat RGB and discrete alpha; no purple."
+    },
+    {
+      "files": [
+        "pressure-front-line.png"
+      ],
+      "classification": "modified",
+      "origin": "source/edge-reference.png",
+      "license": "existing-project-asset",
+      "changes": "Existing steam-warning rim crop, exact 90-degree bitmap turn and 96x2 native crop; pressure-heat palette. Repeat/crop width; no generated drawing primitives."
+    },
+    {
+      "files": [
+        "pressure-graphic-edge-left.png"
+      ],
+      "classification": "new",
+      "origin": "source/pressure-graphic-edge-generated.png; source/pressure-graphic-steam-reference.png",
+      "license": "existing-project-reference-and-generated-derivative",
+      "changes": "Built-in imagegen reference edit; existing inward dither cropped and uniformly reduced 5x; discrete alpha bands; exact mirrored half for seamless 96px vertical repetition."
+    },
+    {
+      "files": [
+        "pressure-graphic-arrow-up.png"
+      ],
+      "classification": "new",
+      "origin": "source/pressure-graphic-arrow-generated.png; source/pressure-graphic-danger-reference.png",
+      "license": "existing-project-reference-and-generated-derivative",
+      "changes": "Built-in imagegen reference edit of the existing danger texture; uniform contain of authored open chevron, warning palette, centered in fixed 48x48 transparent cell."
+    },
+    {
+      "files": [
+        "pressure-graphic-edge-dashed.png"
+      ],
+      "classification": "modified",
+      "origin": "source/pressure-graphic-steam-reference.png",
+      "license": "existing-project-asset",
+      "changes": "Native crop of the existing steam-warning edge; twelve-pixel bitmap segments with twelve-pixel gaps; warning palette, alpha128; no stretch."
+    },
+    {
+      "files": [
+        "pressure-graphic-corner-top-left.png"
+      ],
+      "classification": "modified",
+      "origin": "source/pressure-graphic-steam-reference.png",
+      "license": "existing-project-asset",
+      "changes": "Native two-pixel rim crop with exact 90-degree turn and overlap; fixed line width and empty corner interior; warning palette."
+    },
+    {
+      "files": [
+        "pressure-steam-front.png"
+      ],
+      "classification": "new",
+      "origin": "source/pressure-steam-front-source.png",
+      "license": "existing-project-reference-and-generated-derivative",
+      "changes": "Built-in imagegen reference edit of existing steam-front; six equal source cells, shared crop and uniform offline shrink; fixed 96x36 registration, locked steam palette and alpha tiers."
+    },
+    {
+      "files": [
+        "pressure-steam-leak.png"
+      ],
+      "classification": "modified",
+      "origin": "source/pressure-steam-leak-reference.png",
+      "license": "existing-project-asset",
+      "changes": "Existing purchased-project steam-smoke six-frame art; complete frames uniformly reduced, pixel rotation and mirroring offline; thin lateral wisps, empty center, steam palette and alpha capped128."
+    },
+    {
+      "files": [
+        "pressure-steam-fragments.png"
+      ],
+      "classification": "modified",
+      "origin": "source/pressure-steam-fragments-reference.png",
+      "license": "existing-project-asset",
+      "changes": "Existing blue anchor-overhead-strike friction-sparks frames; exact90-degree pixel turns, steam palette, translated authored clusters; three clusters max per frame, no emitters."
+    },
+    {
+      "files": [
+        "eruption-root-grate.png"
+      ],
+      "classification": "modified",
+      "origin": "draft/steam-root-static.png; pressure-base-grate.png frame0",
+      "license": "existing-project-asset; builtin-imagegen-reference-edit",
+      "changes": "Original steel split into hinged leaves;8x nearest pixel rotation; cold source grate quantized to locked west palette; approved draft bytes copied exactly, no repixelation during packaging"
+    },
+    {
+      "files": [
+        "eruption-root-vapor-loop.png"
+      ],
+      "classification": "modified",
+      "origin": "draft/steam-root-static.png; draft/steam-column-static-outer.png; draft/steam-column-static-core.png",
+      "license": "existing-project-asset; builtin-imagegen-reference-edit",
+      "changes": "Existing approved root fog pixels advected outward and upward; hottest mouth stays fixed; approved draft bytes copied exactly, no repixelation during packaging"
+    },
+    {
+      "files": [
+        "eruption-floor-grate.png"
+      ],
+      "classification": "modified",
+      "origin": "draft/steam-floor-static.png; source/eruption-floor-grate-base.png; source/eruption-floor-grate-left.png; source/eruption-floor-grate-right.png",
+      "license": "existing-project-asset; builtin-imagegen-reference-edit",
+      "changes": "Approved steel parts pixel rotation and native state assembly; approved draft bytes copied exactly, no repixelation during packaging"
+    },
+    {
+      "files": [
+        "eruption-floor-vapor-loop.png"
+      ],
+      "classification": "new",
+      "origin": "source/eruption-floor-vapor-generated.png; source/eruption-floor-approved-reference.png",
+      "license": "existing-project-asset; builtin-imagegen-reference-edit",
+      "changes": "Builtin reference edit creates8 independent fog phases; uniform offline reduction, quantized palette and discrete alpha; central core passage transparent; approved draft bytes copied exactly, no repixelation during packaging"
+    },
+    {
+      "files": [
+        "eruption-head-loop.png"
+      ],
+      "classification": "modified",
+      "origin": "source/eruption-head-loop-generated.png; draft/steam-head-static.png",
+      "license": "existing-project-asset; builtin-imagegen-reference-edit",
+      "changes": "Approved cap reference edit; uniform fixed crop; original core and lower joining pixels retained; approved draft bytes copied exactly, no repixelation during packaging"
+    },
+    {
+      "files": [
+        "eruption-outer-pulse.png"
+      ],
+      "classification": "modified",
+      "origin": "draft/steam-column-static-outer.png",
+      "license": "existing-project-asset; builtin-imagegen-reference-edit",
+      "changes": "Approved continuous UV texture native opacity/outline variants, shared whole-column phase, no axis stretch; approved draft bytes copied exactly, no repixelation during packaging"
+    },
+    {
+      "files": [
+        "eruption-outer-fade.png"
+      ],
+      "classification": "modified",
+      "origin": "draft/steam-column-static-outer.png",
+      "license": "existing-project-asset; builtin-imagegen-reference-edit",
+      "changes": "Existing raster crop and discrete alpha for three weakening pulses; final frame intentionally empty; approved draft bytes copied exactly, no repixelation during packaging"
+    },
+    {
+      "files": [
+        "eruption-core-pulse.png"
+      ],
+      "classification": "modified",
+      "origin": "draft/steam-column-static-core.png",
+      "license": "existing-project-asset; builtin-imagegen-reference-edit",
+      "changes": "Approved continuous UV texture native opacity/outline variants, shared whole-column phase, no axis stretch; approved draft bytes copied exactly, no repixelation during packaging"
+    },
+    {
+      "files": [
+        "eruption-core-fade.png"
+      ],
+      "classification": "modified",
+      "origin": "draft/steam-column-static-core.png",
+      "license": "existing-project-asset; builtin-imagegen-reference-edit",
+      "changes": "Existing raster crop and discrete alpha for three weakening pulses; final frame intentionally empty; approved draft bytes copied exactly, no repixelation during packaging"
+    },
+    {
+      "files": [
+        "generated-nozzle-warning-static.png"
+      ],
+      "classification": "modified",
+      "origin": "draft/generated-nozzle-warning-static.png; source/generated-nozzle-source.png; see draft/generated-nozzle-static.json",
+      "license": "existing-project-asset; builtin-imagegen-reference-edit",
+      "changes": "Existing approved hot nozzle pixels mapped to locked orange-red tiers and discrete alpha; approved candidate bytes copied exactly; one-frame state held by real phase, no independent clock",
+      "sha256": "6b3c37903328c5ab88c57f0d41bd794911369ac45f92dda399b520538831c6c8"
+    },
+    {
+      "files": [
+        "generated-nozzle-static.png"
+      ],
+      "classification": "new",
+      "origin": "draft/generated-nozzle-static.png; source/generated-nozzle-source.png; see draft/generated-nozzle-static.json",
+      "license": "existing-project-asset; builtin-imagegen-reference-edit",
+      "changes": "Builtin imagegen reference edit of approved pressure grate and root; uniform offline resize, native86px opening, west/steam-heat quantization and discrete alpha; approved candidate bytes copied exactly; one-frame state held by real phase, no independent clock",
+      "sha256": "ecc26aacec73429d244b9f4bc633196b57cf89f60e9a2238f5ed98798c0b45c2"
+    },
+    {
+      "files": [
+        "generated-nozzle-cool-static.png"
+      ],
+      "classification": "modified",
+      "origin": "draft/generated-nozzle-cool-static.png; source/generated-nozzle-source.png; see draft/generated-nozzle-static.json",
+      "license": "existing-project-asset; builtin-imagegen-reference-edit",
+      "changes": "Existing approved nozzle geometry mapped to cold west steel palette and discrete alpha; approved candidate bytes copied exactly; one-frame state held by real phase, no independent clock",
+      "sha256": "e2e02da568947056c0452ebe9bc364825f518d714e2d6c1ccc807678d40dc1d7"
+    }
+  ],
+  "approvals": [
+    {
+      "date": "2026-10-02",
+      "scope": "用户确认当前 pressure-warning.gif 的分层压力预警：白热格栅、压力波纹、两侧光边、上滚箭头、压力前锋与小蒸汽、顶角、楼板格栅微震/弱漏气、末200ms白闪内收、零星碎屑，以及三种高度的正式镜头预览。仅本预警素材已授权交给核心接入；不含喷发/强漏气/格栅掀回/灼烧/减速/禁疗、整招实机或平衡。",
+      "status": "user-approved"
+    },
+    {
+      "date": "2026-10-03",
+      "scope": "Current eruption-animation.webm and quarter-speed material preview: root grate open/hold/close and hot-mouth lateral vapor, seamless two-layer upward UV flow and shared pulse, floor grate/vapor crossings, rolling steam head, narrow intermittent fade;9 sheets80 frames. Authorized for core integration; excludes remaining ring/lift/player statuses and whole-skill runtime/balance.",
+      "status": "user-approved"
+    },
+    {
+      "date": "2026-10-03",
+      "scope": "2026-10-03 用户确认 generated-nozzle-composite.png 临时喷口：每柱仅起始楼板一口，橙红预警、白热喷发与根汽一体、冷却暗口、消失后恢复地板；已授权交给核心接入当前三种单帧口态及已有喷流。根部组合仅为静态拼接参考；不含新增生成/冷却逐帧动画、未展示状态特效或整招实机验收。",
+      "status": "user-approved"
+    }
+  ]
+}

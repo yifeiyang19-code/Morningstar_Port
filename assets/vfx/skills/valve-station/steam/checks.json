@@ -1,0 +1,1838 @@
+{
+  "date": "2026-10-04",
+  "status": "implemented-awaiting-review",
+  "authorizedForCoreIntegration": false,
+  "technicalPreviewAuthorized": false,
+  "counts": {
+    "sheets": 14,
+    "frames": 100,
+    "animations": 14
+  },
+  "sourceHashes": {
+    "eruption-root-vapor-loop": "a1def866ec5f8d5cde9c8e64b66145e0e2af58de880e0bbb1fae74d11753c2cb",
+    "eruption-floor-vapor-loop": "d7844e6712b0b888522cc0793fce9fd1a18185d16ac567b522ae13b30b23f426",
+    "eruption-head-loop": "27a2a27645f7a58d451f77c3d0b8ff657cb0f99fe946390c4e57310d166de5b1",
+    "eruption-outer-pulse": "28e2aca75eca8de4a472aed4ccba024fcb2144e63db3488df8afb7ff5fb948f9",
+    "eruption-core-pulse": "3c6b664037c62e8d46bd81ba4d11188edb286205a32dbd8488bbab3c35529192",
+    "pressure-steam-leak": "d902705b27473c4050662f5effa14801be94c9d036b9ba89a5612d404e9fd615"
+  },
+  "approvedSourcesUnchanged": true,
+  "background": {
+    "source": "C:\\Users\\yifei\\Documents\\Codex\\Morningstar_Port-worktrees\\map-art\\artifacts\\acceptance\\underwest-valve-revised-20261004\\V3-formal-camera.png",
+    "sha256": "69d0d51c455c275b671c984dbbd28d1814ac47c5223d33a9436af553a2c77bff",
+    "nativeSize": [
+      1920,
+      1080
+    ],
+    "cameraZoom": 0.48,
+    "cameraWorldView": [
+      6050,
+      5880,
+      4000,
+      2250
+    ],
+    "cameraCenter": [
+      8050,
+      7005
+    ],
+    "cameraMetadataSource": "C:\\Users\\yifei\\Documents\\Codex\\Morningstar_Port-worktrees\\map-art\\artifacts\\acceptance\\underwest-valve-revised-20261004\\capture-only.json",
+    "backgroundPixelsUnedited": true,
+    "notRuntimeAcceptance": true
+  },
+  "gif": {
+    "decodedFrames": 38,
+    "normalDurationMs": 3600,
+    "quarterDurationMs": 14400,
+    "normalAndQuarterFramesIdentical": true,
+    "fileBytes": {
+      "valve-steam.gif": 722853,
+      "valve-steam-quarter-speed.gif": 722853
+    }
+  },
+  "budgets": {
+    "maxVents": 9,
+    "activeSpritesPerVent": 4,
+    "peakActiveSprites": 36,
+    "residueOverlapExtraMax": 9,
+    "peakIncludingResidue": 45,
+    "codeParticleEmitters": 0,
+    "independentParticleObjects": 0,
+    "note": "Candidate object budget; not runtime fps evidence."
+  },
+  "assets": [
+    {
+      "id": "player-vent-outer-loop",
+      "dimensions": [
+        288,
+        384
+      ],
+      "paletteOK": true,
+      "alphaOK": true,
+      "terminalEmpty": false,
+      "frameBounds": [
+        {
+          "frame": 0,
+          "bounds": {
+            "x": 11,
+            "y": 0,
+            "width": 50,
+            "height": 192
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 96
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 1,
+          "bounds": {
+            "x": 11,
+            "y": 0,
+            "width": 50,
+            "height": 192
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 96
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 2,
+          "bounds": {
+            "x": 11,
+            "y": 0,
+            "width": 50,
+            "height": 192
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 96
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 3,
+          "bounds": {
+            "x": 11,
+            "y": 0,
+            "width": 50,
+            "height": 192
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 96
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 4,
+          "bounds": {
+            "x": 11,
+            "y": 0,
+            "width": 50,
+            "height": 192
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 96
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 5,
+          "bounds": {
+            "x": 11,
+            "y": 0,
+            "width": 50,
+            "height": 192
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 96
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 6,
+          "bounds": {
+            "x": 11,
+            "y": 0,
+            "width": 50,
+            "height": 192
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 96
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 7,
+          "bounds": {
+            "x": 11,
+            "y": 0,
+            "width": 50,
+            "height": 192
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 96
+            }
+          },
+          "contacts": []
+        }
+      ]
+    },
+    {
+      "id": "player-vent-core-loop",
+      "dimensions": [
+        288,
+        384
+      ],
+      "paletteOK": true,
+      "alphaOK": true,
+      "terminalEmpty": false,
+      "frameBounds": [
+        {
+          "frame": 0,
+          "bounds": {
+            "x": 28,
+            "y": 0,
+            "width": 15,
+            "height": 192
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 96
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 1,
+          "bounds": {
+            "x": 28,
+            "y": 0,
+            "width": 15,
+            "height": 192
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 96
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 2,
+          "bounds": {
+            "x": 28,
+            "y": 0,
+            "width": 15,
+            "height": 192
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 96
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 3,
+          "bounds": {
+            "x": 28,
+            "y": 0,
+            "width": 15,
+            "height": 192
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 96
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 4,
+          "bounds": {
+            "x": 28,
+            "y": 0,
+            "width": 15,
+            "height": 192
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 96
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 5,
+          "bounds": {
+            "x": 28,
+            "y": 0,
+            "width": 15,
+            "height": 192
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 96
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 6,
+          "bounds": {
+            "x": 28,
+            "y": 0,
+            "width": 15,
+            "height": 192
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 96
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 7,
+          "bounds": {
+            "x": 28,
+            "y": 0,
+            "width": 15,
+            "height": 192
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 96
+            }
+          },
+          "contacts": []
+        }
+      ]
+    },
+    {
+      "id": "player-vent-root-loop",
+      "dimensions": [
+        672,
+        144
+      ],
+      "paletteOK": true,
+      "alphaOK": true,
+      "terminalEmpty": false,
+      "frameBounds": [
+        {
+          "frame": 0,
+          "bounds": {
+            "x": 4,
+            "y": 0,
+            "width": 161,
+            "height": 64
+          },
+          "sockets": {
+            "origin": {
+              "x": 84,
+              "y": 60
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 1,
+          "bounds": {
+            "x": 4,
+            "y": 0,
+            "width": 161,
+            "height": 64
+          },
+          "sockets": {
+            "origin": {
+              "x": 84,
+              "y": 60
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 2,
+          "bounds": {
+            "x": 4,
+            "y": 0,
+            "width": 161,
+            "height": 64
+          },
+          "sockets": {
+            "origin": {
+              "x": 84,
+              "y": 60
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 3,
+          "bounds": {
+            "x": 4,
+            "y": 0,
+            "width": 161,
+            "height": 64
+          },
+          "sockets": {
+            "origin": {
+              "x": 84,
+              "y": 60
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 4,
+          "bounds": {
+            "x": 4,
+            "y": 0,
+            "width": 161,
+            "height": 64
+          },
+          "sockets": {
+            "origin": {
+              "x": 84,
+              "y": 60
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 5,
+          "bounds": {
+            "x": 4,
+            "y": 0,
+            "width": 161,
+            "height": 64
+          },
+          "sockets": {
+            "origin": {
+              "x": 84,
+              "y": 60
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 6,
+          "bounds": {
+            "x": 4,
+            "y": 0,
+            "width": 161,
+            "height": 64
+          },
+          "sockets": {
+            "origin": {
+              "x": 84,
+              "y": 60
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 7,
+          "bounds": {
+            "x": 4,
+            "y": 0,
+            "width": 161,
+            "height": 64
+          },
+          "sockets": {
+            "origin": {
+              "x": 84,
+              "y": 60
+            }
+          },
+          "contacts": []
+        }
+      ]
+    },
+    {
+      "id": "player-vent-head-loop",
+      "dimensions": [
+        384,
+        96
+      ],
+      "paletteOK": true,
+      "alphaOK": true,
+      "terminalEmpty": false,
+      "frameBounds": [
+        {
+          "frame": 0,
+          "bounds": {
+            "x": 20,
+            "y": 3,
+            "width": 55,
+            "height": 43
+          },
+          "sockets": {
+            "origin": {
+              "x": 48,
+              "y": 3
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 1,
+          "bounds": {
+            "x": 20,
+            "y": 2,
+            "width": 55,
+            "height": 44
+          },
+          "sockets": {
+            "origin": {
+              "x": 48,
+              "y": 3
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 2,
+          "bounds": {
+            "x": 20,
+            "y": 0,
+            "width": 55,
+            "height": 46
+          },
+          "sockets": {
+            "origin": {
+              "x": 48,
+              "y": 3
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 3,
+          "bounds": {
+            "x": 20,
+            "y": 0,
+            "width": 55,
+            "height": 46
+          },
+          "sockets": {
+            "origin": {
+              "x": 48,
+              "y": 3
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 4,
+          "bounds": {
+            "x": 20,
+            "y": 0,
+            "width": 55,
+            "height": 46
+          },
+          "sockets": {
+            "origin": {
+              "x": 48,
+              "y": 3
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 5,
+          "bounds": {
+            "x": 20,
+            "y": 2,
+            "width": 55,
+            "height": 44
+          },
+          "sockets": {
+            "origin": {
+              "x": 48,
+              "y": 3
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 6,
+          "bounds": {
+            "x": 20,
+            "y": 2,
+            "width": 55,
+            "height": 44
+          },
+          "sockets": {
+            "origin": {
+              "x": 48,
+              "y": 3
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 7,
+          "bounds": {
+            "x": 20,
+            "y": 2,
+            "width": 55,
+            "height": 44
+          },
+          "sockets": {
+            "origin": {
+              "x": 48,
+              "y": 3
+            }
+          },
+          "contacts": []
+        }
+      ]
+    },
+    {
+      "id": "player-leak-open",
+      "dimensions": [
+        288,
+        48
+      ],
+      "paletteOK": true,
+      "alphaOK": true,
+      "terminalEmpty": false,
+      "frameBounds": [
+        {
+          "frame": 0,
+          "bounds": {
+            "x": 5,
+            "y": 8,
+            "width": 62,
+            "height": 8
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 18
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 1,
+          "bounds": {
+            "x": 5,
+            "y": 9,
+            "width": 63,
+            "height": 6
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 18
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 2,
+          "bounds": {
+            "x": 4,
+            "y": 10,
+            "width": 63,
+            "height": 4
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 18
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 3,
+          "bounds": {
+            "x": 3,
+            "y": 10,
+            "width": 65,
+            "height": 3
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 18
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 4,
+          "bounds": {
+            "x": 3,
+            "y": 9,
+            "width": 63,
+            "height": 7
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 18
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 5,
+          "bounds": {
+            "x": 6,
+            "y": 9,
+            "width": 63,
+            "height": 7
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 18
+            }
+          },
+          "contacts": []
+        }
+      ]
+    },
+    {
+      "id": "player-leak-close",
+      "dimensions": [
+        288,
+        48
+      ],
+      "paletteOK": true,
+      "alphaOK": true,
+      "terminalEmpty": true,
+      "frameBounds": [
+        {
+          "frame": 0,
+          "bounds": {
+            "x": 5,
+            "y": 8,
+            "width": 62,
+            "height": 8
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 18
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 1,
+          "bounds": {
+            "x": 5,
+            "y": 9,
+            "width": 63,
+            "height": 6
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 18
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 2,
+          "bounds": {
+            "x": 4,
+            "y": 10,
+            "width": 63,
+            "height": 4
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 18
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 3,
+          "bounds": {
+            "x": 3,
+            "y": 10,
+            "width": 65,
+            "height": 3
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 18
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 4,
+          "bounds": {
+            "x": 3,
+            "y": 9,
+            "width": 63,
+            "height": 7
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 18
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 5,
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 18
+            }
+          },
+          "contacts": []
+        }
+      ]
+    },
+    {
+      "id": "player-residue",
+      "dimensions": [
+        672,
+        144
+      ],
+      "paletteOK": true,
+      "alphaOK": true,
+      "terminalEmpty": true,
+      "frameBounds": [
+        {
+          "frame": 0,
+          "bounds": {
+            "x": 6,
+            "y": 10,
+            "width": 156,
+            "height": 23
+          },
+          "sockets": {
+            "origin": {
+              "x": 84,
+              "y": 36
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 1,
+          "bounds": {
+            "x": 5,
+            "y": 10,
+            "width": 154,
+            "height": 23
+          },
+          "sockets": {
+            "origin": {
+              "x": 84,
+              "y": 36
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 2,
+          "bounds": {
+            "x": 6,
+            "y": 8,
+            "width": 157,
+            "height": 25
+          },
+          "sockets": {
+            "origin": {
+              "x": 84,
+              "y": 36
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 3,
+          "bounds": {
+            "x": 4,
+            "y": 8,
+            "width": 157,
+            "height": 25
+          },
+          "sockets": {
+            "origin": {
+              "x": 84,
+              "y": 36
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 4,
+          "bounds": {
+            "x": 9,
+            "y": 11,
+            "width": 144,
+            "height": 22
+          },
+          "sockets": {
+            "origin": {
+              "x": 84,
+              "y": 36
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 5,
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "sockets": {
+            "origin": {
+              "x": 84,
+              "y": 36
+            }
+          },
+          "contacts": []
+        }
+      ]
+    },
+    {
+      "id": "boss-vent-outer-loop",
+      "dimensions": [
+        288,
+        384
+      ],
+      "paletteOK": true,
+      "alphaOK": true,
+      "terminalEmpty": false,
+      "frameBounds": [
+        {
+          "frame": 0,
+          "bounds": {
+            "x": 11,
+            "y": 0,
+            "width": 50,
+            "height": 192
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 96
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 1,
+          "bounds": {
+            "x": 11,
+            "y": 0,
+            "width": 50,
+            "height": 192
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 96
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 2,
+          "bounds": {
+            "x": 11,
+            "y": 0,
+            "width": 50,
+            "height": 192
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 96
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 3,
+          "bounds": {
+            "x": 11,
+            "y": 0,
+            "width": 50,
+            "height": 192
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 96
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 4,
+          "bounds": {
+            "x": 11,
+            "y": 0,
+            "width": 50,
+            "height": 192
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 96
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 5,
+          "bounds": {
+            "x": 11,
+            "y": 0,
+            "width": 50,
+            "height": 192
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 96
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 6,
+          "bounds": {
+            "x": 11,
+            "y": 0,
+            "width": 50,
+            "height": 192
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 96
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 7,
+          "bounds": {
+            "x": 11,
+            "y": 0,
+            "width": 50,
+            "height": 192
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 96
+            }
+          },
+          "contacts": []
+        }
+      ]
+    },
+    {
+      "id": "boss-vent-core-loop",
+      "dimensions": [
+        288,
+        384
+      ],
+      "paletteOK": true,
+      "alphaOK": true,
+      "terminalEmpty": false,
+      "frameBounds": [
+        {
+          "frame": 0,
+          "bounds": {
+            "x": 28,
+            "y": 0,
+            "width": 15,
+            "height": 192
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 96
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 1,
+          "bounds": {
+            "x": 28,
+            "y": 0,
+            "width": 15,
+            "height": 192
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 96
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 2,
+          "bounds": {
+            "x": 28,
+            "y": 0,
+            "width": 15,
+            "height": 192
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 96
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 3,
+          "bounds": {
+            "x": 28,
+            "y": 0,
+            "width": 15,
+            "height": 192
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 96
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 4,
+          "bounds": {
+            "x": 28,
+            "y": 0,
+            "width": 15,
+            "height": 192
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 96
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 5,
+          "bounds": {
+            "x": 28,
+            "y": 0,
+            "width": 15,
+            "height": 192
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 96
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 6,
+          "bounds": {
+            "x": 28,
+            "y": 0,
+            "width": 15,
+            "height": 192
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 96
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 7,
+          "bounds": {
+            "x": 28,
+            "y": 0,
+            "width": 15,
+            "height": 192
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 96
+            }
+          },
+          "contacts": []
+        }
+      ]
+    },
+    {
+      "id": "boss-vent-root-loop",
+      "dimensions": [
+        672,
+        144
+      ],
+      "paletteOK": true,
+      "alphaOK": true,
+      "terminalEmpty": false,
+      "frameBounds": [
+        {
+          "frame": 0,
+          "bounds": {
+            "x": 4,
+            "y": 0,
+            "width": 161,
+            "height": 64
+          },
+          "sockets": {
+            "origin": {
+              "x": 84,
+              "y": 60
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 1,
+          "bounds": {
+            "x": 4,
+            "y": 0,
+            "width": 161,
+            "height": 64
+          },
+          "sockets": {
+            "origin": {
+              "x": 84,
+              "y": 60
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 2,
+          "bounds": {
+            "x": 4,
+            "y": 0,
+            "width": 161,
+            "height": 64
+          },
+          "sockets": {
+            "origin": {
+              "x": 84,
+              "y": 60
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 3,
+          "bounds": {
+            "x": 4,
+            "y": 0,
+            "width": 161,
+            "height": 64
+          },
+          "sockets": {
+            "origin": {
+              "x": 84,
+              "y": 60
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 4,
+          "bounds": {
+            "x": 4,
+            "y": 0,
+            "width": 161,
+            "height": 64
+          },
+          "sockets": {
+            "origin": {
+              "x": 84,
+              "y": 60
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 5,
+          "bounds": {
+            "x": 4,
+            "y": 0,
+            "width": 161,
+            "height": 64
+          },
+          "sockets": {
+            "origin": {
+              "x": 84,
+              "y": 60
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 6,
+          "bounds": {
+            "x": 4,
+            "y": 0,
+            "width": 161,
+            "height": 64
+          },
+          "sockets": {
+            "origin": {
+              "x": 84,
+              "y": 60
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 7,
+          "bounds": {
+            "x": 4,
+            "y": 0,
+            "width": 161,
+            "height": 64
+          },
+          "sockets": {
+            "origin": {
+              "x": 84,
+              "y": 60
+            }
+          },
+          "contacts": []
+        }
+      ]
+    },
+    {
+      "id": "boss-vent-head-loop",
+      "dimensions": [
+        384,
+        96
+      ],
+      "paletteOK": true,
+      "alphaOK": true,
+      "terminalEmpty": false,
+      "frameBounds": [
+        {
+          "frame": 0,
+          "bounds": {
+            "x": 20,
+            "y": 3,
+            "width": 55,
+            "height": 43
+          },
+          "sockets": {
+            "origin": {
+              "x": 48,
+              "y": 3
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 1,
+          "bounds": {
+            "x": 20,
+            "y": 2,
+            "width": 55,
+            "height": 44
+          },
+          "sockets": {
+            "origin": {
+              "x": 48,
+              "y": 3
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 2,
+          "bounds": {
+            "x": 20,
+            "y": 0,
+            "width": 55,
+            "height": 46
+          },
+          "sockets": {
+            "origin": {
+              "x": 48,
+              "y": 3
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 3,
+          "bounds": {
+            "x": 20,
+            "y": 0,
+            "width": 55,
+            "height": 46
+          },
+          "sockets": {
+            "origin": {
+              "x": 48,
+              "y": 3
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 4,
+          "bounds": {
+            "x": 20,
+            "y": 0,
+            "width": 55,
+            "height": 46
+          },
+          "sockets": {
+            "origin": {
+              "x": 48,
+              "y": 3
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 5,
+          "bounds": {
+            "x": 20,
+            "y": 2,
+            "width": 55,
+            "height": 44
+          },
+          "sockets": {
+            "origin": {
+              "x": 48,
+              "y": 3
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 6,
+          "bounds": {
+            "x": 20,
+            "y": 2,
+            "width": 55,
+            "height": 44
+          },
+          "sockets": {
+            "origin": {
+              "x": 48,
+              "y": 3
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 7,
+          "bounds": {
+            "x": 20,
+            "y": 2,
+            "width": 55,
+            "height": 44
+          },
+          "sockets": {
+            "origin": {
+              "x": 48,
+              "y": 3
+            }
+          },
+          "contacts": []
+        }
+      ]
+    },
+    {
+      "id": "boss-leak-open",
+      "dimensions": [
+        288,
+        48
+      ],
+      "paletteOK": true,
+      "alphaOK": true,
+      "terminalEmpty": false,
+      "frameBounds": [
+        {
+          "frame": 0,
+          "bounds": {
+            "x": 5,
+            "y": 8,
+            "width": 62,
+            "height": 8
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 18
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 1,
+          "bounds": {
+            "x": 5,
+            "y": 9,
+            "width": 63,
+            "height": 6
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 18
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 2,
+          "bounds": {
+            "x": 4,
+            "y": 10,
+            "width": 63,
+            "height": 4
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 18
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 3,
+          "bounds": {
+            "x": 3,
+            "y": 10,
+            "width": 65,
+            "height": 3
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 18
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 4,
+          "bounds": {
+            "x": 3,
+            "y": 9,
+            "width": 63,
+            "height": 7
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 18
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 5,
+          "bounds": {
+            "x": 6,
+            "y": 9,
+            "width": 63,
+            "height": 7
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 18
+            }
+          },
+          "contacts": []
+        }
+      ]
+    },
+    {
+      "id": "boss-leak-close",
+      "dimensions": [
+        288,
+        48
+      ],
+      "paletteOK": true,
+      "alphaOK": true,
+      "terminalEmpty": true,
+      "frameBounds": [
+        {
+          "frame": 0,
+          "bounds": {
+            "x": 5,
+            "y": 8,
+            "width": 62,
+            "height": 8
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 18
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 1,
+          "bounds": {
+            "x": 5,
+            "y": 9,
+            "width": 63,
+            "height": 6
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 18
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 2,
+          "bounds": {
+            "x": 4,
+            "y": 10,
+            "width": 63,
+            "height": 4
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 18
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 3,
+          "bounds": {
+            "x": 3,
+            "y": 10,
+            "width": 65,
+            "height": 3
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 18
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 4,
+          "bounds": {
+            "x": 3,
+            "y": 9,
+            "width": 63,
+            "height": 7
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 18
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 5,
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "sockets": {
+            "origin": {
+              "x": 36,
+              "y": 18
+            }
+          },
+          "contacts": []
+        }
+      ]
+    },
+    {
+      "id": "boss-residue",
+      "dimensions": [
+        672,
+        144
+      ],
+      "paletteOK": true,
+      "alphaOK": true,
+      "terminalEmpty": true,
+      "frameBounds": [
+        {
+          "frame": 0,
+          "bounds": {
+            "x": 6,
+            "y": 10,
+            "width": 156,
+            "height": 23
+          },
+          "sockets": {
+            "origin": {
+              "x": 84,
+              "y": 36
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 1,
+          "bounds": {
+            "x": 5,
+            "y": 10,
+            "width": 154,
+            "height": 23
+          },
+          "sockets": {
+            "origin": {
+              "x": 84,
+              "y": 36
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 2,
+          "bounds": {
+            "x": 6,
+            "y": 8,
+            "width": 157,
+            "height": 25
+          },
+          "sockets": {
+            "origin": {
+              "x": 84,
+              "y": 36
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 3,
+          "bounds": {
+            "x": 4,
+            "y": 8,
+            "width": 157,
+            "height": 25
+          },
+          "sockets": {
+            "origin": {
+              "x": 84,
+              "y": 36
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 4,
+          "bounds": {
+            "x": 9,
+            "y": 11,
+            "width": 144,
+            "height": 22
+          },
+          "sockets": {
+            "origin": {
+              "x": 84,
+              "y": 36
+            }
+          },
+          "contacts": []
+        },
+        {
+          "frame": 5,
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "sockets": {
+            "origin": {
+              "x": 84,
+              "y": 36
+            }
+          },
+          "contacts": []
+        }
+      ]
+    }
+  ],
+  "missing": [
+    "Actual vent-burst direction and damage-width/length/front or range geometry",
+    "Actual opening/closing/stop timing and ownership state snapshot",
+    "Map nozzle artwork and exact mouth socket",
+    "Formal scene integration and user dynamic/color visual review"
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "date": "2026-10-03",
+  "id": "dash-smear-strip",
+  "scope": "single blue static propulsion smear candidate",
+  "status": "implemented-awaiting-review",
+  "reviewState": "pending",
+  "authorizedForCoreIntegration": false,
+  "socketsPending": true,
+  "classification": "new",
+  "sourceClassification": "new",
+  "file": "draft/propulsion/dash-smear-strip.png",
+  "frameCount": 1,
+  "frameWidth": 600,
+  "frameHeight": 120,
+  "columns": 1,
+  "rows": 1,
+  "pivot": {
+    "x": 576,
+    "y": 60
+  },
+  "bounds": {
+    "x": 12,
+    "y": 17,
+    "width": 576,
+    "height": 87
+  },
+  "scale": {
+    "numerator": 25,
+    "denominator": 12
+  },
+  "direction": "right",
+  "mirrorX": true,
+  "stretch": "none",
+  "blendMode": "normal",
+  "alphaMode": "blended",
+  "alphaLevels": [
+    0,
+    64,
+    128,
+    192,
+    255
+  ],
+  "palette": "palettes/blue-energy.png",
+  "frames": [
+    {
+      "frame": 0,
+      "bounds": {
+        "x": 12,
+        "y": 17,
+        "width": 576,
+        "height": 87
+      },
+      "sockets": {},
+      "contacts": []
+    }
+  ],
+  "source": {
+    "file": "source/propulsion/dash-smear-generated.png",
+    "sha256": "03aa9d5dad991a76c9417f4b3b662061ace0b9e0dc08e193f23261205ae5c7e1",
+    "reference": "layers/blue-trail-light.png",
+    "referenceSha256": "3b4cf18ea9b4de0f40af210e64060429d55f0ec7a11c848270391518e5f0276b",
+    "generator": "builtin image_gen reference edit",
+    "promptSummary": "Thick layered blue horizontal dash smear, white-blue right attachment, two to three broad ribbons fading and fragmenting left; transparent pixel industrial artwork, no mech/no nozzle/no thin ray field."
+  },
+  "cleanup": {
+    "sourceSize": [
+      2172,
+      724
+    ],
+    "sourceCrop": [
+      15,
+      214,
+      2158,
+      536
+    ],
+    "uniformOfflineScale": 0.268782081194587,
+    "nativeVisibleSize": [
+      576,
+      87
+    ],
+    "canvasOffset": [
+      12,
+      17
+    ],
+    "method": "uniform offline Lanczos reduction; existing RGB quantized to blue-energy; existing alpha faded left and snapped to five levels; no geometric artwork drawing"
+  },
+  "registration": "Provisional right attachment pivot; parent must align to final thruster socket before runtime. No confirmed socket inferred from standalone artwork.",
+  "animationProduced": false,
+  "gameCodeModified": false,
+  "runtimeIntegrationProduced": false,
+  "checks": {
+    "singleFrame": true,
+    "paletteLocked": true,
+    "alphaDiscrete": true,
+    "transparentBackground": true,
+    "nativeSizeExact": true,
+    "noAxisStretch": true
+  },
+  "pngSha256": "aeac01c6c50b2c840c5e2570601e5351f1d1025d088927c3e6c3b891653ba4eb"
+}

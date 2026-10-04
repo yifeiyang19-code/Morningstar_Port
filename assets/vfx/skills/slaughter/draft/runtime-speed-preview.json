@@ -1,0 +1,437 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-03",
+  "status": "implemented-awaiting-review",
+  "runtimePreviewAuthorized": true,
+  "dynamicVisualApproved": false,
+  "authorizedForCoreIntegration": false,
+  "mergeToMain": false,
+  "scope": "Core-owned branch temporary runtime integration and actual camera recording only",
+  "origin": {
+    "branch": "boss-vfx",
+    "directory": "C:\\Users\\yifei\\Documents\\Codex\\Morningstar_Port-worktrees\\boss-vfx\\artifacts\\vfx\\speed-preview",
+    "sourceReport": "C:\\Users\\yifei\\Documents\\Codex\\Morningstar_Port-worktrees\\boss-vfx\\artifacts\\vfx\\speed-preview\\checks.json",
+    "sourceReportSha256": "eebc11dec00e0b2b93212bc9f5f458ffd0c0c097486af19e611b0e7037c39458",
+    "captureFinished": "2026-10-03T21:48:58.870Z",
+    "assetCommit": "cda4224b44f571aa0293c0fe4632a323c93a41b5"
+  },
+  "capture": "Actual FullPortScene game canvas; no offline composition, overlays, geometry or collision edits",
+  "formalCamera": {
+    "width": 1920,
+    "height": 1080,
+    "zoom": 0.48
+  },
+  "slowMotion": "Encoded pictures unchanged; packet timestamps and duration exactly multiplied by4, gameplay itself not slowed",
+  "checks": [
+    "real-A-D-Space-before-capture",
+    "M-freezes-warning-and-released-sprites",
+    "cancel-clears-live-preview",
+    "phantom-M-freezes-flight-and-cancel-clears-preview",
+    "R-destroys-active-preview-and-recreates-clean",
+    "scare-blue-dark-left",
+    "scare-blue-hover-right",
+    "phantom-dark-right",
+    "phantom-dark-left",
+    "phantom-bright-right",
+    "phantom-bright-left",
+    "scare-blue-dark-right",
+    "scare-blue-bright-right"
+  ],
+  "browserErrors": [],
+  "materials": [
+    {
+      "id": "thruster-dash-purple",
+      "frames": 8,
+      "sourceClassification": "modified",
+      "sourceLabel": "改造"
+    },
+    {
+      "id": "thruster-brake-purple",
+      "frames": 8,
+      "sourceClassification": "modified",
+      "sourceLabel": "改造"
+    },
+    {
+      "id": "startup-ring-purple",
+      "frames": 6,
+      "sourceClassification": "modified",
+      "sourceLabel": "改造"
+    },
+    {
+      "id": "afterimage-purple",
+      "frames": 6,
+      "sourceClassification": "modified",
+      "sourceLabel": "改造"
+    },
+    {
+      "id": "dash-smear-purple",
+      "frames": 8,
+      "sourceClassification": "modified",
+      "sourceLabel": "改造"
+    },
+    {
+      "id": "directional-speed-lines-purple",
+      "frames": 8,
+      "sourceClassification": "modified",
+      "sourceLabel": "改造"
+    },
+    {
+      "id": "thruster-dash-green",
+      "frames": 8,
+      "sourceClassification": "modified",
+      "sourceLabel": "改造"
+    },
+    {
+      "id": "thruster-brake-green",
+      "frames": 8,
+      "sourceClassification": "modified",
+      "sourceLabel": "改造"
+    },
+    {
+      "id": "startup-ring-green",
+      "frames": 6,
+      "sourceClassification": "modified",
+      "sourceLabel": "改造"
+    },
+    {
+      "id": "afterimage-green",
+      "frames": 6,
+      "sourceClassification": "modified",
+      "sourceLabel": "改造"
+    },
+    {
+      "id": "dash-smear-green",
+      "frames": 8,
+      "sourceClassification": "modified",
+      "sourceLabel": "改造"
+    },
+    {
+      "id": "directional-speed-lines-green",
+      "frames": 8,
+      "sourceClassification": "modified",
+      "sourceLabel": "改造"
+    },
+    {
+      "id": "ground-skid-sparks",
+      "frames": 8,
+      "sourceClassification": "direct",
+      "sourceLabel": "直接使用"
+    },
+    {
+      "id": "ground-dust",
+      "frames": 8,
+      "sourceClassification": "direct",
+      "sourceLabel": "直接使用"
+    },
+    {
+      "id": "ground-rain",
+      "frames": 8,
+      "sourceClassification": "direct",
+      "sourceLabel": "直接使用"
+    }
+  ],
+  "cases": [
+    {
+      "name": "phantom-dark-right",
+      "media": {
+        "normal": {
+          "file": "runtime-phantom-dark-right-normal.webm",
+          "sha256": "4bd73f92c3f12a89b061d7c4026a01180d86ed53965aed399c731c226e5617a5",
+          "bytes": 9590788,
+          "durationMs": 7028.5
+        },
+        "quarter": {
+          "file": "runtime-phantom-dark-right-quarter.webm",
+          "sha256": "763187a8d8616490e5b5138cd384aeb8ba245e62bafb17518cb45ef8d82fe38d",
+          "bytes": 9590830,
+          "durationMs": 28114
+        }
+      },
+      "screenshots": [
+        {
+          "file": "runtime-phantom-dark-right-brake-green-gray.png",
+          "sha256": "34263a69afaac4b0301a1fb3210a1ac3690e282772c2c2f94a59dfc9622656dc",
+          "gray": true
+        },
+        {
+          "file": "runtime-phantom-dark-right-brake-green.png",
+          "sha256": "e92700f29a30bc5243c33597bdcf2130fc9dc5c4e18fce52db72fc785e42a9b2",
+          "gray": false
+        },
+        {
+          "file": "runtime-phantom-dark-right-peak-green-gray.png",
+          "sha256": "d2f957838e62d8f949d7a7d680b6e3baa96dd51df68d6b1abce504b92618276b",
+          "gray": true
+        },
+        {
+          "file": "runtime-phantom-dark-right-peak-green.png",
+          "sha256": "d3389d1c7d64a85a3a360f63a4d6d8f48dc564d95867c204955911c6ad27c9ae",
+          "gray": false
+        },
+        {
+          "file": "runtime-phantom-dark-right-peak-purple-gray.png",
+          "sha256": "5c9753915e52afab8e470caaf73824dd0ffa5e010f4859a5589b9cb6b407e8bd",
+          "gray": true
+        },
+        {
+          "file": "runtime-phantom-dark-right-peak-purple.png",
+          "sha256": "927e53a81072ff27f8a6ed99373b1a8e57d9047e1aeb072764890ee1687577e4",
+          "gray": false
+        }
+      ],
+      "packetValidation": {
+        "packetCount": 421,
+        "normalDurationMs": 7028.5,
+        "quarterDurationMs": 28114,
+        "normalEffectiveAverageFps": 59.89898271323896,
+        "quarterEffectiveAverageFps": 14.97474567830974,
+        "normalPacketGapMs": {
+          "min": 4,
+          "median": 17,
+          "max": 32
+        },
+        "normalDefaultDurationNs": null,
+        "quarterDefaultDurationNs": null,
+        "variableFrameRate": true,
+        "maxPtsErrorMs": 0,
+        "payloadHash": "32453704a829ad9679925a85145770e74940b3a1552cc2d421d319a10f23d600",
+        "allEncodedPacketsIdentical": true,
+        "metadataFix": "Same-length EBML Void for bogus DefaultDuration, Duration from native/actual recorder wall time; VFR follows actualPTS. QuarterPTS4×. No packet or picture changed."
+      },
+      "actualSkillNumbers": {},
+      "camera": {
+        "width": 1920,
+        "height": 1080,
+        "zoom": 0.48
+      }
+    },
+    {
+      "name": "phantom-dark-left",
+      "media": {
+        "normal": {
+          "file": "runtime-phantom-dark-left-normal.webm",
+          "sha256": "e0a3311fdd91aa7459d7461d0b22f215d86eb4709baf0d5447a18f2384b2d459",
+          "bytes": 9632397,
+          "durationMs": 7137.9000000059605
+        },
+        "quarter": {
+          "file": "runtime-phantom-dark-left-quarter.webm",
+          "sha256": "2f84edc0f38632946dbb48da161c54bb9876c199468c0d97f2548fd9cbc9ed5e",
+          "bytes": 9632439,
+          "durationMs": 28551.600000023842
+        }
+      },
+      "screenshots": [],
+      "packetValidation": {
+        "packetCount": 422,
+        "normalDurationMs": 7137.9000000059605,
+        "quarterDurationMs": 28551.600000023842,
+        "normalEffectiveAverageFps": 59.121029994767035,
+        "quarterEffectiveAverageFps": 14.780257498691759,
+        "normalPacketGapMs": {
+          "min": 5,
+          "median": 17,
+          "max": 110
+        },
+        "normalDefaultDurationNs": null,
+        "quarterDefaultDurationNs": null,
+        "variableFrameRate": true,
+        "maxPtsErrorMs": 0,
+        "payloadHash": "b8544553dfae76bd1552c5c4547b97067474fbe27b433df58a1402ca94fee7ba",
+        "allEncodedPacketsIdentical": true,
+        "metadataFix": "Same-length EBML Void for bogus DefaultDuration, Duration from native/actual recorder wall time; VFR follows actualPTS. QuarterPTS4×. No packet or picture changed."
+      },
+      "actualSkillNumbers": {},
+      "camera": {
+        "width": 1920,
+        "height": 1080,
+        "zoom": 0.48
+      }
+    },
+    {
+      "name": "phantom-bright-right",
+      "media": {
+        "normal": {
+          "file": "runtime-phantom-bright-right-normal.webm",
+          "sha256": "e2518ab0386b831f2ae235fef9cdd1768574b6fa68174a8eb10612ac23333e48",
+          "bytes": 9092710,
+          "durationMs": 7275.29999999702
+        },
+        "quarter": {
+          "file": "runtime-phantom-bright-right-quarter.webm",
+          "sha256": "40f90a3a50e5433509cdbf011618fb03c8dfc6e1ffd3bcafd5b79b39675439fb",
+          "bytes": 9092753,
+          "durationMs": 29101.19999998808
+        }
+      },
+      "screenshots": [
+        {
+          "file": "runtime-phantom-bright-right-peak-green-gray.png",
+          "sha256": "c99bf7cf4906b15d2d253f42bdcdcf131d21b22aed98e9ac21b0589136520a6b",
+          "gray": true
+        },
+        {
+          "file": "runtime-phantom-bright-right-peak-green.png",
+          "sha256": "058f8120621b62fce529b56cad3070c547ce5094c9dcc85d0c21303744bdc499",
+          "gray": false
+        },
+        {
+          "file": "runtime-phantom-bright-right-peak-purple-gray.png",
+          "sha256": "7ee6da4d0dadb3a7ce83e16312cfda6ab0945fccf225d2f76cfa675c8a93b612",
+          "gray": true
+        },
+        {
+          "file": "runtime-phantom-bright-right-peak-purple.png",
+          "sha256": "abb0571f67d590c2bbf55f98dae077721132cd1d4b743e1847a2cfda709c58fa",
+          "gray": false
+        }
+      ],
+      "packetValidation": {
+        "packetCount": 422,
+        "normalDurationMs": 7275.29999999702,
+        "quarterDurationMs": 29101.19999998808,
+        "normalEffectiveAverageFps": 58.00448091490012,
+        "quarterEffectiveAverageFps": 14.50112022872503,
+        "normalPacketGapMs": {
+          "min": 7,
+          "median": 17,
+          "max": 254
+        },
+        "normalDefaultDurationNs": null,
+        "quarterDefaultDurationNs": null,
+        "variableFrameRate": true,
+        "maxPtsErrorMs": 0,
+        "payloadHash": "c38d24672f5e2cd418bafb5c907623ea6cafcf136690dc98b5a8cd46d4db42ca",
+        "allEncodedPacketsIdentical": true,
+        "metadataFix": "Same-length EBML Void for bogus DefaultDuration, Duration from native/actual recorder wall time; VFR follows actualPTS. QuarterPTS4×. No packet or picture changed."
+      },
+      "actualSkillNumbers": {},
+      "camera": {
+        "width": 1920,
+        "height": 1080,
+        "zoom": 0.48
+      }
+    },
+    {
+      "name": "phantom-bright-left",
+      "media": {
+        "normal": {
+          "file": "runtime-phantom-bright-left-normal.webm",
+          "sha256": "7cd581243ab93e23bee60b0562894ced5843a14f6173b56fcef6b4db0d567507",
+          "bytes": 9265131,
+          "durationMs": 7165.199999988079
+        },
+        "quarter": {
+          "file": "runtime-phantom-bright-left-quarter.webm",
+          "sha256": "b6c5cf41584b48abbf89b4783c45cdde981d9c6afcfd9376306e67ebe633663b",
+          "bytes": 9265173,
+          "durationMs": 28660.799999952316
+        }
+      },
+      "screenshots": [],
+      "packetValidation": {
+        "packetCount": 423,
+        "normalDurationMs": 7165.199999988079,
+        "quarterDurationMs": 28660.799999952316,
+        "normalEffectiveAverageFps": 59.03533746450954,
+        "quarterEffectiveAverageFps": 14.758834366127385,
+        "normalPacketGapMs": {
+          "min": 8,
+          "median": 17,
+          "max": 136
+        },
+        "normalDefaultDurationNs": null,
+        "quarterDefaultDurationNs": null,
+        "variableFrameRate": true,
+        "maxPtsErrorMs": 0,
+        "payloadHash": "9a8bfcf3e3ba07ee7183826f8bbe52022bdbc16e1a732cacce9077ba8e96cee1",
+        "allEncodedPacketsIdentical": true,
+        "metadataFix": "Same-length EBML Void for bogus DefaultDuration, Duration from native/actual recorder wall time; VFR follows actualPTS. QuarterPTS4×. No packet or picture changed."
+      },
+      "actualSkillNumbers": {},
+      "camera": {
+        "width": 1920,
+        "height": 1080,
+        "zoom": 0.48
+      }
+    }
+  ],
+  "scareRecordingFixture": {
+    "speed": 2600,
+    "maxDistance": 1800,
+    "implementation": "Object.defineProperty(pressure,rushSpeed,get2600) in recording fixture; production start then distance=Math.min(1800,actual locked target difference+160). No production file changes."
+  },
+  "parameterConformance": [
+    {
+      "clipName": "scare-blue-dark-right",
+      "name": "requested-max1800-actual-body-travel",
+      "status": "FAIL",
+      "actualTravel": 1819.9999999999873,
+      "rushMs": 694.4099999999985,
+      "message": "Actual body overshoots requested1800 maximum",
+      "scope": "Untouched production discrete-step stop; preview footage cannot claim parameter conformance."
+    },
+    {
+      "clipName": "scare-blue-dark-right",
+      "name": "requested-rush-at-most700ms",
+      "status": "PASS",
+      "actualTravel": 1819.9999999999873,
+      "rushMs": 694.4099999999985
+    },
+    {
+      "clipName": "scare-blue-dark-left",
+      "name": "requested-max1800-actual-body-travel",
+      "status": "FAIL",
+      "actualTravel": 1819.9999999999873,
+      "rushMs": 695.2300000000014,
+      "message": "Actual body overshoots requested1800 maximum",
+      "scope": "Untouched production discrete-step stop; preview footage cannot claim parameter conformance."
+    },
+    {
+      "clipName": "scare-blue-dark-left",
+      "name": "requested-rush-at-most700ms",
+      "status": "PASS",
+      "actualTravel": 1819.9999999999873,
+      "rushMs": 695.2300000000014
+    },
+    {
+      "clipName": "scare-blue-hover-right",
+      "name": "requested-max1800-actual-body-travel",
+      "status": "FAIL",
+      "actualTravel": 1819.9999999999873,
+      "rushMs": 686.3799999999987,
+      "message": "Actual body overshoots requested1800 maximum",
+      "scope": "Untouched production discrete-step stop; preview footage cannot claim parameter conformance."
+    },
+    {
+      "clipName": "scare-blue-hover-right",
+      "name": "requested-rush-at-most700ms",
+      "status": "PASS",
+      "actualTravel": 1819.9999999999873,
+      "rushMs": 686.3799999999987
+    },
+    {
+      "clipName": "scare-blue-bright-right",
+      "name": "requested-max1800-actual-body-travel",
+      "status": "FAIL",
+      "actualTravel": 1820.0000000000255,
+      "rushMs": 693.6599999999992,
+      "message": "Actual body overshoots requested1800 maximum",
+      "scope": "Untouched production discrete-step stop; preview footage cannot claim parameter conformance."
+    },
+    {
+      "clipName": "scare-blue-bright-right",
+      "name": "requested-rush-at-most700ms",
+      "status": "PASS",
+      "actualTravel": 1820.0000000000255,
+      "rushMs": 693.6599999999992
+    }
+  ],
+  "knownLimitations": [
+    "Temporary URLpreview only; FX still awaiting dynamic user approval; no formal integration authorization or main merge.",
+    "Production scare numbers unchanged: ordinary1400/1100, berserk2600/1600;2600/1800 footage uses explicitly authorized recording fixtures.",
+    "No real wet/rain interface exists; rain interactions are not covered.",
+    "All current dash actor contacts are empty; no foot skid/rain is manufactured. Any dust must come from finite real jet-to-floor intersections; whole ground/wet interaction is not fully covered."
+  ],
+  "realPlayerActions": "A/D/Space, M pause/resume, cancellation and R restart actually tested by core; no teleport or area button used as route acceptance"
+}

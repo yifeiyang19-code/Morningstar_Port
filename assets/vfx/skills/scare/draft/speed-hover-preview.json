@@ -1,0 +1,579 @@
+{
+  "date": "2026-10-03",
+  "status": "implemented-awaiting-review",
+  "authorizedForCoreIntegration": false,
+  "priority": "First skill VFX task after shaft-jet",
+  "reviewImage": "draft/speed-hover-composite.png",
+  "grayImage": "draft/speed-hover-gray.png",
+  "canvas": [
+    1920,
+    1080
+  ],
+  "combatZoom": 0.48,
+  "vfxScale": {
+    "numerator": 25,
+    "denominator": 12
+  },
+  "mechScale": {
+    "numerator": 25,
+    "denominator": 6
+  },
+  "kind": "Four native-size camera excerpts composed for static material direction review; not a new integrated gameplay screenshot",
+  "backgroundSourceSha256": "9bcaefa27f6711ad6b6a01ae7da6d6a32120f5a52cf7338876c3656f1499fcad",
+  "nativeSceneCrop": [
+    800,
+    180,
+    1760,
+    660
+  ],
+  "originalActorPoseChanges": false,
+  "nozzleSocketsPending": true,
+  "animationsProduced": false,
+  "runtimeEmitters": 0,
+  "speedPrimaryVfx": [
+    "Fading original-hover afterimage chain",
+    "Startup ring",
+    "Long thruster flame",
+    "Rear smear strip",
+    "Directional bitmap speed lines",
+    "Reverse brake flame",
+    "Contact-only ground skid"
+  ],
+  "sourceSummary": {
+    "direct": "Existing original hover/flight frames, current reference-edit ring/flames/smear/skid textures",
+    "modified": "Blue hover afterimage recolour and blue speed-line recolour; purple/green exact existing flight afterimages"
+  },
+  "phases": "Dash and braking are shown separately, no simultaneous long/reverse thrust; skid is a later real-contact layer",
+  "panels": [
+    {
+      "color": "blue",
+      "phase": "dash",
+      "panelOrigin": [
+        0,
+        76
+      ],
+      "panelSize": [
+        960,
+        480
+      ],
+      "actor": {
+        "file": "source/propulsion/approved-hover-gather-reference.png",
+        "sourceFrame": 0,
+        "sourceFrameSize": [
+          192,
+          192
+        ],
+        "pivot": [
+          192,
+          256
+        ],
+        "sourceStatus": "user-approved",
+        "sourceApprovalDate": "2026-09-30",
+        "sourceSha256": "4b19dfc5dc6f66ba895ae3fa589330f8b5b9ea6cb447a68dd6c4bc8ac8279edd",
+        "canvasScale": 2,
+        "poseChanges": false
+      },
+      "actorPivotCanvas": [
+        805,
+        458
+      ],
+      "unchangedForegroundPixels": 10068,
+      "foregroundDifferentPixels": 0,
+      "nozzlePlacement": "illustrative-back/front-placement-only",
+      "finalNozzleSocket": null,
+      "groundContactTiming": "skid-only-on-real-contact-after-hover-braking",
+      "placements": [
+        {
+          "name": "startup-ring",
+          "file": "C:/Users/yifei/.codex/worktrees/boss-vfx-fx/Morningstar_Port/assets/vfx/skills/scare/draft/propulsion/startup-ring.png",
+          "pivotCanvas": [
+            220,
+            348
+          ],
+          "opacity": 0.65,
+          "mirrorX": false,
+          "scale": {
+            "numerator": 25,
+            "denominator": 12
+          }
+        },
+        {
+          "name": "directional-speed-lines",
+          "file": "C:/Users/yifei/.codex/worktrees/boss-vfx-fx/Morningstar_Port/assets/vfx/skills/scare/draft/propulsion/directional-speed-lines.png",
+          "pivotCanvas": [
+            505,
+            297
+          ],
+          "opacity": 0.45,
+          "mirrorX": false,
+          "scale": {
+            "numerator": 25,
+            "denominator": 12
+          }
+        },
+        {
+          "name": "directional-speed-lines",
+          "file": "C:/Users/yifei/.codex/worktrees/boss-vfx-fx/Morningstar_Port/assets/vfx/skills/scare/draft/propulsion/directional-speed-lines.png",
+          "pivotCanvas": [
+            761,
+            402
+          ],
+          "opacity": 0.48,
+          "mirrorX": false,
+          "scale": {
+            "numerator": 25,
+            "denominator": 12
+          }
+        },
+        {
+          "name": "hover-afterimage",
+          "color": "blue",
+          "pivotCanvas": [
+            300,
+            458
+          ],
+          "opacity": 0.1,
+          "poseChanges": false
+        },
+        {
+          "name": "hover-afterimage",
+          "color": "blue",
+          "pivotCanvas": [
+            416,
+            458
+          ],
+          "opacity": 0.17,
+          "poseChanges": false
+        },
+        {
+          "name": "hover-afterimage",
+          "color": "blue",
+          "pivotCanvas": [
+            541,
+            458
+          ],
+          "opacity": 0.27,
+          "poseChanges": false
+        },
+        {
+          "name": "hover-afterimage",
+          "color": "blue",
+          "pivotCanvas": [
+            670,
+            458
+          ],
+          "opacity": 0.4,
+          "poseChanges": false
+        },
+        {
+          "name": "dash-smear-strip",
+          "file": "C:/Users/yifei/.codex/worktrees/boss-vfx-fx/Morningstar_Port/assets/vfx/skills/scare/draft/propulsion/dash-smear-strip.png",
+          "pivotCanvas": [
+            782,
+            348
+          ],
+          "opacity": 0.44,
+          "mirrorX": false,
+          "scale": {
+            "numerator": 25,
+            "denominator": 12
+          }
+        },
+        {
+          "name": "thruster-dash",
+          "file": "C:/Users/yifei/.codex/worktrees/boss-vfx-fx/Morningstar_Port/assets/vfx/skills/scare/draft/propulsion/thruster-dash.png",
+          "pivotCanvas": [
+            729,
+            348
+          ],
+          "opacity": 0.96,
+          "mirrorX": false,
+          "scale": {
+            "numerator": 25,
+            "denominator": 12
+          }
+        }
+      ]
+    },
+    {
+      "color": "blue",
+      "phase": "brake",
+      "panelOrigin": [
+        960,
+        76
+      ],
+      "panelSize": [
+        960,
+        480
+      ],
+      "actor": {
+        "file": "source/propulsion/approved-hover-gather-reference.png",
+        "sourceFrame": 0,
+        "sourceFrameSize": [
+          192,
+          192
+        ],
+        "pivot": [
+          192,
+          256
+        ],
+        "sourceStatus": "user-approved",
+        "sourceApprovalDate": "2026-09-30",
+        "sourceSha256": "4b19dfc5dc6f66ba895ae3fa589330f8b5b9ea6cb447a68dd6c4bc8ac8279edd",
+        "canvasScale": 2,
+        "poseChanges": false
+      },
+      "actorPivotCanvas": [
+        1655,
+        458
+      ],
+      "unchangedForegroundPixels": 10068,
+      "foregroundDifferentPixels": 0,
+      "nozzlePlacement": "illustrative-back/front-placement-only",
+      "finalNozzleSocket": null,
+      "groundContactTiming": "skid-only-on-real-contact-after-hover-braking",
+      "placements": [
+        {
+          "name": "hover-afterimage",
+          "color": "blue",
+          "pivotCanvas": [
+            1415,
+            458
+          ],
+          "opacity": 0.1,
+          "poseChanges": false
+        },
+        {
+          "name": "hover-afterimage",
+          "color": "blue",
+          "pivotCanvas": [
+            1534,
+            458
+          ],
+          "opacity": 0.2,
+          "poseChanges": false
+        },
+        {
+          "name": "dash-smear-strip",
+          "file": "C:/Users/yifei/.codex/worktrees/boss-vfx-fx/Morningstar_Port/assets/vfx/skills/scare/draft/propulsion/dash-smear-strip.png",
+          "pivotCanvas": [
+            1627,
+            348
+          ],
+          "opacity": 0.19,
+          "mirrorX": false,
+          "scale": {
+            "numerator": 25,
+            "denominator": 12
+          }
+        },
+        {
+          "name": "thruster-brake",
+          "file": "C:/Users/yifei/.codex/worktrees/boss-vfx-fx/Morningstar_Port/assets/vfx/skills/scare/draft/propulsion/thruster-brake.png",
+          "pivotCanvas": [
+            1669,
+            352
+          ],
+          "opacity": 0.95,
+          "mirrorX": false,
+          "scale": {
+            "numerator": 25,
+            "denominator": 12
+          }
+        },
+        {
+          "name": "ground-skid-sparks",
+          "file": "C:/Users/yifei/.codex/worktrees/boss-vfx-fx/Morningstar_Port/assets/vfx/skills/scare/layers/ground-skid-sparks.png",
+          "pivotCanvas": [
+            1652,
+            456
+          ],
+          "opacity": 0.96,
+          "mirrorX": false,
+          "scale": {
+            "numerator": 25,
+            "denominator": 12
+          }
+        }
+      ]
+    },
+    {
+      "color": "purple",
+      "phase": "dash",
+      "panelOrigin": [
+        0,
+        584
+      ],
+      "panelSize": [
+        960,
+        480
+      ],
+      "actor": {
+        "file": "source/propulsion/purple-current-flight-reference.png",
+        "sourceFrame": 5,
+        "sourceFrameSize": [
+          128,
+          128
+        ],
+        "pivot": [
+          128,
+          224
+        ],
+        "sourceStatus": "current-user-approved-phantom-flight",
+        "sourceApprovalDate": "2026-10-01",
+        "sourceSha256": "9c0317b8ccc9115c286b19ac45403dd397fb566428f7a838d20e992ee9ca2622",
+        "canvasScale": 2,
+        "poseChanges": false
+      },
+      "actorPivotCanvas": [
+        805,
+        937
+      ],
+      "unchangedForegroundPixels": 8328,
+      "foregroundDifferentPixels": 0,
+      "nozzlePlacement": "illustrative-back/front-placement-only",
+      "finalNozzleSocket": null,
+      "groundContactTiming": "skid-only-on-real-contact-after-hover-braking",
+      "placements": [
+        {
+          "name": "startup-ring",
+          "file": "C:/Users/yifei/.codex/worktrees/boss-vfx-fx/Morningstar_Port/assets/vfx/skills/slaughter/draft/propulsion/startup-ring-purple.png",
+          "pivotCanvas": [
+            220,
+            836
+          ],
+          "opacity": 0.65,
+          "mirrorX": false,
+          "scale": {
+            "numerator": 25,
+            "denominator": 12
+          }
+        },
+        {
+          "name": "directional-speed-lines",
+          "file": "C:/Users/yifei/.codex/worktrees/boss-vfx-fx/Morningstar_Port/assets/vfx/skills/slaughter/draft/speed-lines-purple.png",
+          "pivotCanvas": [
+            505,
+            785
+          ],
+          "opacity": 0.45,
+          "mirrorX": false,
+          "scale": {
+            "numerator": 25,
+            "denominator": 12
+          }
+        },
+        {
+          "name": "directional-speed-lines",
+          "file": "C:/Users/yifei/.codex/worktrees/boss-vfx-fx/Morningstar_Port/assets/vfx/skills/slaughter/draft/speed-lines-purple.png",
+          "pivotCanvas": [
+            761,
+            890
+          ],
+          "opacity": 0.48,
+          "mirrorX": false,
+          "scale": {
+            "numerator": 25,
+            "denominator": 12
+          }
+        },
+        {
+          "name": "hover-afterimage",
+          "color": "purple",
+          "pivotCanvas": [
+            300,
+            937
+          ],
+          "opacity": 0.1,
+          "poseChanges": false
+        },
+        {
+          "name": "hover-afterimage",
+          "color": "purple",
+          "pivotCanvas": [
+            416,
+            937
+          ],
+          "opacity": 0.17,
+          "poseChanges": false
+        },
+        {
+          "name": "hover-afterimage",
+          "color": "purple",
+          "pivotCanvas": [
+            541,
+            937
+          ],
+          "opacity": 0.27,
+          "poseChanges": false
+        },
+        {
+          "name": "hover-afterimage",
+          "color": "purple",
+          "pivotCanvas": [
+            670,
+            937
+          ],
+          "opacity": 0.4,
+          "poseChanges": false
+        },
+        {
+          "name": "dash-smear-strip",
+          "file": "C:/Users/yifei/.codex/worktrees/boss-vfx-fx/Morningstar_Port/assets/vfx/skills/slaughter/draft/propulsion/dash-smear-strip-purple.png",
+          "pivotCanvas": [
+            782,
+            836
+          ],
+          "opacity": 0.44,
+          "mirrorX": false,
+          "scale": {
+            "numerator": 25,
+            "denominator": 12
+          }
+        },
+        {
+          "name": "thruster-dash",
+          "file": "C:/Users/yifei/.codex/worktrees/boss-vfx-fx/Morningstar_Port/assets/vfx/skills/slaughter/draft/propulsion/thruster-dash-purple.png",
+          "pivotCanvas": [
+            767,
+            837
+          ],
+          "opacity": 0.96,
+          "mirrorX": false,
+          "scale": {
+            "numerator": 25,
+            "denominator": 12
+          }
+        }
+      ]
+    },
+    {
+      "color": "green",
+      "phase": "brake",
+      "panelOrigin": [
+        960,
+        584
+      ],
+      "panelSize": [
+        960,
+        480
+      ],
+      "actor": {
+        "file": "source/propulsion/green-current-flight-reference.png",
+        "sourceFrame": 5,
+        "sourceFrameSize": [
+          128,
+          128
+        ],
+        "pivot": [
+          128,
+          224
+        ],
+        "sourceStatus": "current-user-approved-phantom-flight",
+        "sourceApprovalDate": "2026-10-01",
+        "sourceSha256": "5608c68e0806b075291fbb76b016c08578a61bd2a535d0130a8485cdece7752a",
+        "canvasScale": 2,
+        "poseChanges": false
+      },
+      "actorPivotCanvas": [
+        1655,
+        937
+      ],
+      "unchangedForegroundPixels": 12720,
+      "foregroundDifferentPixels": 0,
+      "nozzlePlacement": "illustrative-back/front-placement-only",
+      "finalNozzleSocket": null,
+      "groundContactTiming": "skid-only-on-real-contact-after-hover-braking",
+      "placements": [
+        {
+          "name": "hover-afterimage",
+          "color": "green",
+          "pivotCanvas": [
+            1415,
+            937
+          ],
+          "opacity": 0.1,
+          "poseChanges": false
+        },
+        {
+          "name": "hover-afterimage",
+          "color": "green",
+          "pivotCanvas": [
+            1534,
+            937
+          ],
+          "opacity": 0.2,
+          "poseChanges": false
+        },
+        {
+          "name": "dash-smear-strip",
+          "file": "C:/Users/yifei/.codex/worktrees/boss-vfx-fx/Morningstar_Port/assets/vfx/skills/slaughter/draft/propulsion/dash-smear-strip-green.png",
+          "pivotCanvas": [
+            1627,
+            836
+          ],
+          "opacity": 0.19,
+          "mirrorX": false,
+          "scale": {
+            "numerator": 25,
+            "denominator": 12
+          }
+        },
+        {
+          "name": "thruster-brake",
+          "file": "C:/Users/yifei/.codex/worktrees/boss-vfx-fx/Morningstar_Port/assets/vfx/skills/slaughter/draft/propulsion/thruster-brake-green.png",
+          "pivotCanvas": [
+            1695,
+            835
+          ],
+          "opacity": 0.95,
+          "mirrorX": false,
+          "scale": {
+            "numerator": 25,
+            "denominator": 12
+          }
+        },
+        {
+          "name": "ground-skid-sparks",
+          "file": "C:/Users/yifei/.codex/worktrees/boss-vfx-fx/Morningstar_Port/assets/vfx/skills/scare/layers/ground-skid-sparks.png",
+          "pivotCanvas": [
+            1652,
+            964
+          ],
+          "opacity": 0.96,
+          "mirrorX": false,
+          "scale": {
+            "numerator": 25,
+            "denominator": 12
+          }
+        }
+      ]
+    }
+  ],
+  "missing": [
+    "Apply required nozzle/braking/spacing/contrast/downwash/warning revisions",
+    "Final nozzle sockets/alignment from mech data",
+    "Animations and formal real-game video plus quarter-speed; runtime approval pending"
+  ],
+  "directionApproval": {
+    "date": "2026-10-03",
+    "scope": "Existing hover frame unchanged; VFX can carry speed. Apply required revisions then make animation directly, no additional static review. This is not approval of current uncorrected material geometry or runtime.",
+    "status": "user-approved",
+    "authorizedForAnimationProduction": true
+  },
+  "requiredRevisions": [
+    "Thruster long flame uses mech-supplied nozzle position/direction, never shoulder/head origin",
+    "Reverse brake flame from leg/foot nozzle, short and small, front-down direction, length<=mech width, not projectile-like",
+    "Afterimage spacing dense near actor, sparser/fainter farther behind",
+    "Blue/green afterimage contrast matches purple clarity; check darkest and brightest backgrounds",
+    "Add contact-aware downwash dust and rainwater along dash; retain braking skid/sparks",
+    "Scare lock line orange-red thin raster with white flash at lock completion",
+    "Scare2600 world/s, max1800 world, duration<0.7s; afterimage lifetime about300ms; deliver real1920x1080/0.48 runtime video and quarter-speed"
+  ],
+  "requiredScareMotion": {
+    "speedWorldPerSecond": 2600,
+    "maxDistanceWorld": 1800,
+    "maxDurationMs": 692.3076923076923,
+    "afterimageLifetimeMs": 300
+  }
+}

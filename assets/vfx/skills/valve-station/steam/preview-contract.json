@@ -1,0 +1,125 @@
+{
+  "date": "2026-10-04",
+  "status": "implemented-awaiting-review",
+  "authorizedForCoreIntegration": false,
+  "runtimeVisualApproved": false,
+  "runtimePreviewAuthorized": false,
+  "offlinePreviewOnly": true,
+  "technicalPreviewAuthorized": false,
+  "packageId": "skill.valve-station.steam",
+  "scale": {
+    "numerator": 25,
+    "denominator": 12
+  },
+  "nominalPort": {
+    "world": [
+      112,
+      32
+    ],
+    "canvasExact": [
+      53.76,
+      15.36
+    ],
+    "roundedNative": [
+      54,
+      15
+    ]
+  },
+  "body": {
+    "frameSize": [
+      72,
+      192
+    ],
+    "sourceUniformScale": {
+      "numerator": 1,
+      "denominator": 2
+    },
+    "rawResizedWidth": 60,
+    "horizontalPaddingEach": 6,
+    "visibleOuterWidthMaxPx": 50,
+    "visibleCoreWidthMaxPx": 15,
+    "sourcePeriodPx": 192,
+    "speedsSourcePxPerSecond": {
+      "outer": 205,
+      "core": 775
+    },
+    "origin": "authoritative vent mouth; one shared origin for both layers; absolute worldY/scale + sourceSpeed*worldAge. No reset at floors/front/camera."
+  },
+  "head": {
+    "frameSize": [
+      96,
+      48
+    ],
+    "pivot": [
+      48,
+      3
+    ],
+    "bodyJoin": [
+      48,
+      30
+    ],
+    "nominalOverlapRows": [
+      30,
+      48
+    ]
+  },
+  "root": {
+    "frameSize": [
+      168,
+      72
+    ],
+    "pivot": [
+      84,
+      60
+    ],
+    "join": [
+      84,
+      60
+    ]
+  },
+  "leak": {
+    "frameSize": [
+      72,
+      24
+    ],
+    "pivot": [
+      36,
+      18
+    ]
+  },
+  "residue": {
+    "frameSize": [
+      168,
+      72
+    ],
+    "pivot": [
+      84,
+      36
+    ],
+    "recommendationMs": 2000
+  },
+  "color": {
+    "player": "cyan-white candidate",
+    "boss": "orange-red candidate",
+    "approved": false,
+    "paletteMapping": "Discrete source-luma bins to project steam/warning palette colors. No smooth RGB interpolation."
+  },
+  "timing": "All actual live phases and state durations belong to core worldMs; GIF is material montage only. Examples300ms open,1000ms jet,300ms close,2000ms residue.",
+  "missing": [
+    "Actual vent-burst direction and damage-width/length/front or range geometry",
+    "Actual opening/closing/stop timing and ownership state snapshot",
+    "Map nozzle artwork and exact mouth socket",
+    "Formal scene integration and user dynamic/color visual review"
+  ],
+  "budget": {
+    "maxVents": 9,
+    "activeSpritesPerVent": 4,
+    "peakActiveSprites": 36,
+    "residueOverlapExtraMax": 9,
+    "peakIncludingResidue": 45,
+    "codeParticleEmitters": 0,
+    "independentParticleObjects": 0,
+    "note": "Candidate object budget; not runtime fps evidence."
+  },
+  "nozzleSource": "Map-art owns fixed112x32world flat nozzle. No nozzle hardware exists in this steam package. Do not use old16x30 nozzle or shaft temporary molten opening."
+}

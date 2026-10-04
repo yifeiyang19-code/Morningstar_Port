@@ -1,0 +1,182 @@
+{
+  "date": "2026-10-03",
+  "status": "implemented-awaiting-review",
+  "authorizedForCoreIntegration": false,
+  "actualBSourcePixelMatching": {
+    "blue": 0,
+    "purple": 0,
+    "green": 0,
+    "metric": "Different visible RGB or silhouette pixels after exact2x source expansion, excluding intentionally replaced lifetime alpha"
+  },
+  "checks": {
+    "blue": {
+      "sourceHashMatches": true,
+      "sourceAlphaLevels": [
+        0,
+        255
+      ],
+      "visibleSourcePixels": 9860,
+      "actualBMatching": {
+        "rgbDifferentVisiblePixels": 0,
+        "silhouetteDifferentPixels": 0,
+        "differentPixelsIgnoringLifetimeAlpha": 0,
+        "sourceCopyHashEqualsMechB": true
+      },
+      "initialRgbDifferentFromOriginalVisiblePixels": 0,
+      "nonterminalSilhouetteDifferentPixels": 0,
+      "frameOffsetsChanged": false,
+      "nativePixelBlocks": "2x2 exactly; no resampling besides integer nearest-neighbour source expansion",
+      "alphaLevels": [
+        128,
+        96,
+        64,
+        48,
+        32,
+        0
+      ],
+      "visibleRgbCount": 10,
+      "atlasMaximumDimension": 1152,
+      "pngBytes": 14455
+    },
+    "purple": {
+      "sourceHashMatches": true,
+      "sourceAlphaLevels": [
+        0,
+        255
+      ],
+      "visibleSourcePixels": 8848,
+      "actualBMatching": {
+        "rgbDifferentVisiblePixels": 0,
+        "silhouetteDifferentPixels": 0,
+        "differentPixelsIgnoringLifetimeAlpha": 0,
+        "sourceCopyHashEqualsMechB": true
+      },
+      "initialRgbDifferentFromOriginalVisiblePixels": 0,
+      "nonterminalSilhouetteDifferentPixels": 0,
+      "frameOffsetsChanged": false,
+      "nativePixelBlocks": "2x2 exactly; no resampling besides integer nearest-neighbour source expansion",
+      "alphaLevels": [
+        128,
+        96,
+        64,
+        48,
+        32,
+        0
+      ],
+      "visibleRgbCount": 9,
+      "atlasMaximumDimension": 1152,
+      "pngBytes": 11552
+    },
+    "green": {
+      "sourceHashMatches": true,
+      "sourceAlphaLevels": [
+        0,
+        255
+      ],
+      "visibleSourcePixels": 12888,
+      "actualBMatching": {
+        "rgbDifferentVisiblePixels": 0,
+        "silhouetteDifferentPixels": 0,
+        "differentPixelsIgnoringLifetimeAlpha": 0,
+        "sourceCopyHashEqualsMechB": true
+      },
+      "initialRgbDifferentFromOriginalVisiblePixels": 0,
+      "nonterminalSilhouetteDifferentPixels": 0,
+      "frameOffsetsChanged": false,
+      "nativePixelBlocks": "2x2 exactly; no resampling besides integer nearest-neighbour source expansion",
+      "alphaLevels": [
+        144,
+        112,
+        80,
+        56,
+        32,
+        0
+      ],
+      "visibleRgbCount": 10,
+      "atlasMaximumDimension": 1152,
+      "pngBytes": 12811
+    }
+  },
+  "referenceFile": "../speed-hover-composite.png",
+  "referenceBaseline": "Original purple flight frame at opacity0.4, as used by the existing purple dash panel",
+  "backgroundSource": {
+    "file": "source/actual-scene.png",
+    "sha256": "9bcaefa27f6711ad6b6a01ae7da6d6a32120f5a52cf7338876c3656f1499fcad",
+    "kind": "Byte-copied real1920x1080/.48 game capture; no AI background"
+  },
+  "backgroundSelection": "Minimum/maximum median Rec.709 luma of safe192x192 real room patches sampled16px apart (x480..1608/y150..508), excluding the original actor, player and HUD. These are regional practical background extremes, not isolated pixel extremes.",
+  "contrastMethod": "RGBA NORMAL composite at native1:1; per-visible-source-pixel Euclidean RGB delta and absolute Rec.709 luma delta compared with the unchanged source background. Quantitative visibility check only; user review remains pending.",
+  "contrast": [
+    {
+      "background": "darkest-safe-room",
+      "actualSceneCrop": {
+        "x": 672,
+        "y": 150,
+        "width": 192,
+        "height": 192
+      },
+      "medianBackgroundLuma": 21.4516,
+      "metrics": {
+        "blue": {
+          "meanRgbDistance": 68.2251,
+          "meanAbsoluteLumaDifference": 36.5694,
+          "p75RgbDistance": 108.8853,
+          "ratioToExistingPurpleReference": 1.3084
+        },
+        "purple": {
+          "meanRgbDistance": 65.2137,
+          "meanAbsoluteLumaDifference": 25.9748,
+          "p75RgbDistance": 97.7548,
+          "ratioToExistingPurpleReference": 1.2507
+        },
+        "green": {
+          "meanRgbDistance": 68.2496,
+          "meanAbsoluteLumaDifference": 38.6577,
+          "p75RgbDistance": 102.4939,
+          "ratioToExistingPurpleReference": 1.3089
+        },
+        "purple-static-reference": {
+          "meanRgbDistance": 52.1428,
+          "meanAbsoluteLumaDifference": 20.7909,
+          "p75RgbDistance": 78.3199
+        }
+      }
+    },
+    {
+      "background": "brightest-safe-room",
+      "actualSceneCrop": {
+        "x": 992,
+        "y": 422,
+        "width": 192,
+        "height": 192
+      },
+      "medianBackgroundLuma": 91.9766,
+      "metrics": {
+        "blue": {
+          "meanRgbDistance": 65.7704,
+          "meanAbsoluteLumaDifference": 38.0893,
+          "p75RgbDistance": 84.6227,
+          "ratioToExistingPurpleReference": 1.2665
+        },
+        "purple": {
+          "meanRgbDistance": 63.583,
+          "meanAbsoluteLumaDifference": 27.9677,
+          "p75RgbDistance": 81.3449,
+          "ratioToExistingPurpleReference": 1.2244
+        },
+        "green": {
+          "meanRgbDistance": 57.5438,
+          "meanAbsoluteLumaDifference": 33.3513,
+          "p75RgbDistance": 77.55,
+          "ratioToExistingPurpleReference": 1.1081
+        },
+        "purple-static-reference": {
+          "meanRgbDistance": 51.9319,
+          "meanAbsoluteLumaDifference": 22.858,
+          "p75RgbDistance": 64.8768
+        }
+      }
+    }
+  ],
+  "protectedSourceAndReferenceHashesUnchanged": true
+}

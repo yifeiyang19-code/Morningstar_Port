@@ -1,0 +1,193 @@
+{
+  "status": "incomplete",
+  "camera": {
+    "canvas": [
+      1920,
+      1080
+    ],
+    "zoom": 0.48,
+    "vfxScale": "25/12",
+    "offlinePreview": true
+  },
+  "crateLaunch": {
+    "source": "modified from mech reference via imagegen; expanded visible footprint",
+    "frames": 8,
+    "instancesPerCrate": 4,
+    "instancesAt12Crates": 48,
+    "extraEmitterParticles": 0,
+    "maxDustWidthBefore": 64,
+    "maxDustWidthAfter": 169,
+    "status": "incomplete",
+    "activeRequirement": false,
+    "cancelledByUser": true,
+    "cancellation": {
+      "date": "2026-09-30",
+      "source": "direct user instruction in skill VFX material thread",
+      "scope": [
+        "crate-impact-sparks",
+        "crate-impact-dust",
+        "ground-impact",
+        "ground-crack"
+      ],
+      "rule": "Cancel crate-launch sparks, crate-launch dust burst, anchor ground shockwave/debris and ground crack decal. Preserve actual crate radial launch gameplay.",
+      "preserve": [
+        "warning",
+        "crate-outline",
+        "wind-pressure",
+        "approved mech/anchor/chain presentation",
+        "separate A4 guard-break effects"
+      ],
+      "historicalAssetsRetained": true
+    },
+    "authorizedForCoreIntegration": false,
+    "authorization": false,
+    "gameplayLaunchCancelled": false
+  },
+  "groundImpact": {
+    "source": "reference-edited new art",
+    "frames": 8,
+    "frameSize": [
+      192,
+      96
+    ],
+    "pivot": [
+      96,
+      80
+    ],
+    "durationsMs": [
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60,
+      60
+    ],
+    "status": "incomplete",
+    "activeRequirement": false,
+    "cancelledByUser": true,
+    "cancellation": {
+      "date": "2026-09-30",
+      "source": "direct user instruction in skill VFX material thread",
+      "scope": [
+        "crate-impact-sparks",
+        "crate-impact-dust",
+        "ground-impact",
+        "ground-crack"
+      ],
+      "rule": "Cancel crate-launch sparks, crate-launch dust burst, anchor ground shockwave/debris and ground crack decal. Preserve actual crate radial launch gameplay.",
+      "preserve": [
+        "warning",
+        "crate-outline",
+        "wind-pressure",
+        "approved mech/anchor/chain presentation",
+        "separate A4 guard-break effects"
+      ],
+      "historicalAssetsRetained": true
+    },
+    "authorizedForCoreIntegration": false,
+    "authorization": false
+  },
+  "groundCrack": {
+    "source": "reference-edited new art",
+    "frames": 1,
+    "frameSize": [
+      192,
+      48
+    ],
+    "pivot": [
+      96,
+      12
+    ],
+    "holdMs": 8000,
+    "fadeMsAssumption": 1000,
+    "status": "incomplete",
+    "activeRequirement": false,
+    "cancelledByUser": true,
+    "cancellation": {
+      "date": "2026-09-30",
+      "source": "direct user instruction in skill VFX material thread",
+      "scope": [
+        "crate-impact-sparks",
+        "crate-impact-dust",
+        "ground-impact",
+        "ground-crack"
+      ],
+      "rule": "Cancel crate-launch sparks, crate-launch dust burst, anchor ground shockwave/debris and ground crack decal. Preserve actual crate radial launch gameplay.",
+      "preserve": [
+        "warning",
+        "crate-outline",
+        "wind-pressure",
+        "approved mech/anchor/chain presentation",
+        "separate A4 guard-break effects"
+      ],
+      "historicalAssetsRetained": true
+    },
+    "authorizedForCoreIntegration": false,
+    "authorization": false
+  },
+  "windPressure": {
+    "source": "reference-edited new art",
+    "frames": 6,
+    "frameSize": [
+      384,
+      384
+    ],
+    "pivot": [
+      192,
+      192
+    ],
+    "durationsMs": [
+      30,
+      30,
+      30,
+      30,
+      30,
+      30
+    ],
+    "previewsDegrees": [
+      -60,
+      0,
+      60
+    ],
+    "radiusIsGameplayAuthority": false,
+    "supersededBy": "draft/anchor-v2-batch2-preview.json"
+  },
+  "layerOrder": [
+    "crack",
+    "warning/outline",
+    "anchor/chain",
+    "sparks/dust",
+    "white-flash"
+  ],
+  "warningProtection": "core must protect warning boundary through effect alpha/mask; no new warning art in batch1",
+  "authorizedForCoreIntegration": false,
+  "pending": [],
+  "cancelledEffects": [
+    "crate-impact-sparks",
+    "crate-impact-dust",
+    "ground-impact",
+    "ground-crack"
+  ],
+  "cancellation": {
+    "date": "2026-09-30",
+    "source": "direct user instruction in skill VFX material thread",
+    "scope": [
+      "crate-impact-sparks",
+      "crate-impact-dust",
+      "ground-impact",
+      "ground-crack"
+    ],
+    "rule": "Cancel crate-launch sparks, crate-launch dust burst, anchor ground shockwave/debris and ground crack decal. Preserve actual crate radial launch gameplay.",
+    "preserve": [
+      "warning",
+      "crate-outline",
+      "wind-pressure",
+      "approved mech/anchor/chain presentation",
+      "separate A4 guard-break effects"
+    ],
+    "historicalAssetsRetained": true
+  },
+  "historicalPreviewOnly": true
+}

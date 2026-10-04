@@ -1,0 +1,654 @@
+{
+  "status": "implemented-awaiting-review",
+  "scope": "Actual FullPortScene capture preview; no user approval of the integrated skill is implied.",
+  "source": {
+    "date": "2026-10-01",
+    "provenance": "Actual FullPortScene renderer with true magnetic choose/start, positions, events and encounter clock. Initial legal actor placement and isolated other AI are preview fixtures; no fake VFX events, no added crate, no camera reframing, no geometry, trajectory, timing or asset changes.",
+    "sourceRoot": "C:\\Users\\yifei\\Documents\\Codex\\Morningstar_Port-worktrees\\boss-vfx",
+    "sourceCommit": "850035495071deacc22cf9537cab77d34579f7ac",
+    "sourceHashes": {
+      "src/Scenes/FullPortScene.js": "628ba541f50b633cbaaf2c887f1a5f7a9a3b86ad17f2e6d473ed65527e48f0cc",
+      "src/Systems/full-port/FullPortMagnetic.js": "d344a8e74ed28d295b47f7e2a1ed7d15f5a26d305554cdca0ad57c75894f4926",
+      "src/Systems/vfx/MagneticPresentation.js": "646fd650683e0a733e0411ada06ed13d8582fe748bebe12e2b13fd18b60a2656",
+      "src/Systems/vfx/MagneticEffects.js": "d6bb37f7c711cf8e3bbbf728a60c30f4300066a0b81d8baa37d5a724a4ccd5c0",
+      "src/Systems/vfx/MagneticLockEffects.js": "daa4e4f09ed54a1d34dd5d4edafa834223b650b121b479755868ff75715eeb4c",
+      "assets/vfx/skills/rail-tether/manifest.json": "284d1eb7a62fdf900bfe6ded53da4cd53ab351eed31095a35f56b4da88eaba7b"
+    },
+    "fixture": {
+      "label": "R2 Cargo aisle, actual scene fixtures",
+      "player": {
+        "x": 4920,
+        "feet": 5376
+      },
+      "boss": {
+        "x": 5920,
+        "feet": 5085.5
+      },
+      "candidates": [
+        {
+          "id": 114,
+          "x": 6120,
+          "y": 4944,
+          "w": 256,
+          "h": 176,
+          "texture": "cargo-final-built-crate-yellow-123-84-frame"
+        },
+        {
+          "id": 82,
+          "x": 5300,
+          "y": 4816,
+          "w": 256,
+          "h": 176,
+          "texture": "cargo-final-built-crate-blue-123-84-frame"
+        },
+        {
+          "id": 121,
+          "x": 6040,
+          "y": 4256,
+          "w": 256,
+          "h": 176,
+          "texture": "cargo-final-built-crate-blue-123-84-frame"
+        },
+        {
+          "id": 115,
+          "x": 5050,
+          "y": 5200,
+          "w": 384,
+          "h": 176,
+          "texture": "cargo-final-built-crate-blue-184-84-frame"
+        },
+        {
+          "id": 119,
+          "x": 4990,
+          "y": 4432,
+          "w": 384,
+          "h": 176,
+          "texture": "cargo-final-built-crate-red-184-84-frame"
+        },
+        {
+          "id": 103,
+          "x": 5934,
+          "y": 5632,
+          "w": 256,
+          "h": 256,
+          "texture": "cargo-final-built-crate-blue-123-123-frame"
+        },
+        {
+          "id": 118,
+          "x": 4900,
+          "y": 4816,
+          "w": 256,
+          "h": 176,
+          "texture": "cargo-final-built-crate-blue-123-84-frame"
+        },
+        {
+          "id": 80,
+          "x": 5300,
+          "y": 5584,
+          "w": 256,
+          "h": 176,
+          "texture": "cargo-final-built-crate-red-123-84-frame"
+        },
+        {
+          "id": 123,
+          "x": 5830,
+          "y": 3920,
+          "w": 384,
+          "h": 176,
+          "texture": "cargo-final-built-crate-yellow-184-84-frame"
+        },
+        {
+          "id": 122,
+          "x": 5000,
+          "y": 3920,
+          "w": 512,
+          "h": 176,
+          "texture": "cargo-final-built-crate-red-246-84-frame"
+        },
+        {
+          "id": 84,
+          "x": 6500,
+          "y": 3840,
+          "w": 256,
+          "h": 256,
+          "texture": "cargo-final-built-crate-yellow-123-123-frame"
+        },
+        {
+          "id": 104,
+          "x": 6500,
+          "y": 5760,
+          "w": 256,
+          "h": 256,
+          "texture": "cargo-final-built-crate-red-123-123-frame"
+        }
+      ]
+    },
+    "cast": {
+      "castId": "magnetic-1",
+      "at": 343.0533333333348,
+      "count": 5,
+      "lockMs": 600
+    },
+    "codec": "Native game canvas captureStream30, VP9 12Mbps; decoded at25fps, no resize/crop/overlay or gameplay time changes.",
+    "decoderNote": "Only the leading fully transparent video-decoder bootstrap frame at0ms was excluded; actual recorded images start at40ms. No game frame was repainted or replaced."
+  },
+  "captureManifest": {
+    "file": "C:\\Users\\yifei\\AppData\\Local\\Temp\\morningstar-lock-frames-d9z5cd\\capture.json",
+    "sha256": "0497dc8ec3f1f61a895d385926c51ddd9ad65b3d7328877fd9a99c0a719d6e7d"
+  },
+  "camera": {
+    "canvas": [
+      1920,
+      1080
+    ],
+    "zoom": 0.48,
+    "reframed": false,
+    "redrawn": false
+  },
+  "capturedFrameCount": 112,
+  "selectedFrameCount": 42,
+  "encodedFrameCount": 34,
+  "actualFlashFrameCount": 9,
+  "retainedFlashFrameCount": 9,
+  "timing": {
+    "source": "actual recorded media timestamps, with encounter-clock observations in capture metadata",
+    "samplingMinimumMs": 100,
+    "allFlashFramesRetained": true,
+    "rounding": "each actual selected frame interval rounded half-up to 10ms; slow holds are exactly four times normal",
+    "actualSelectedIntervalsMs": [
+      120,
+      120,
+      120,
+      120,
+      120,
+      120,
+      120,
+      120,
+      120,
+      120,
+      80,
+      40,
+      120,
+      120,
+      120,
+      120,
+      40,
+      40,
+      120,
+      120,
+      120,
+      120,
+      120,
+      120,
+      120,
+      80,
+      40,
+      120,
+      120,
+      120,
+      120,
+      40,
+      120,
+      120,
+      120,
+      120,
+      120,
+      120,
+      120,
+      120,
+      120,
+      111.90000009536743
+    ],
+    "normalDurationMs": 4550,
+    "quarterSpeedDurationMs": 18200
+  },
+  "encodedFrames": [
+    {
+      "sourceIndices": [
+        1
+      ],
+      "at": 40,
+      "elapsed": 40,
+      "normalDurationMs": 120,
+      "quarterSpeedDurationMs": 480,
+      "hasActualFlashRecord": false
+    },
+    {
+      "sourceIndices": [
+        4
+      ],
+      "at": 160,
+      "elapsed": 160,
+      "normalDurationMs": 120,
+      "quarterSpeedDurationMs": 480,
+      "hasActualFlashRecord": false
+    },
+    {
+      "sourceIndices": [
+        7,
+        10
+      ],
+      "at": 280,
+      "elapsed": 280,
+      "normalDurationMs": 240,
+      "quarterSpeedDurationMs": 960,
+      "hasActualFlashRecord": false
+    },
+    {
+      "sourceIndices": [
+        13,
+        16,
+        19,
+        22,
+        25,
+        28
+      ],
+      "at": 520,
+      "elapsed": 520,
+      "normalDurationMs": 720,
+      "quarterSpeedDurationMs": 2880,
+      "hasActualFlashRecord": false
+    },
+    {
+      "sourceIndices": [
+        31,
+        33
+      ],
+      "at": 1240,
+      "elapsed": 1240,
+      "normalDurationMs": 120,
+      "quarterSpeedDurationMs": 480,
+      "hasActualFlashRecord": true
+    },
+    {
+      "sourceIndices": [
+        34
+      ],
+      "at": 1360,
+      "elapsed": 1360,
+      "normalDurationMs": 120,
+      "quarterSpeedDurationMs": 480,
+      "hasActualFlashRecord": true
+    },
+    {
+      "sourceIndices": [
+        37
+      ],
+      "at": 1480,
+      "elapsed": 1480,
+      "normalDurationMs": 120,
+      "quarterSpeedDurationMs": 480,
+      "hasActualFlashRecord": false
+    },
+    {
+      "sourceIndices": [
+        40
+      ],
+      "at": 1600,
+      "elapsed": 1600,
+      "normalDurationMs": 120,
+      "quarterSpeedDurationMs": 480,
+      "hasActualFlashRecord": false
+    },
+    {
+      "sourceIndices": [
+        43
+      ],
+      "at": 1720,
+      "elapsed": 1720,
+      "normalDurationMs": 120,
+      "quarterSpeedDurationMs": 480,
+      "hasActualFlashRecord": false
+    },
+    {
+      "sourceIndices": [
+        46
+      ],
+      "at": 1840,
+      "elapsed": 1840,
+      "normalDurationMs": 40,
+      "quarterSpeedDurationMs": 160,
+      "hasActualFlashRecord": false
+    },
+    {
+      "sourceIndices": [
+        47
+      ],
+      "at": 1880,
+      "elapsed": 1880,
+      "normalDurationMs": 40,
+      "quarterSpeedDurationMs": 160,
+      "hasActualFlashRecord": true
+    },
+    {
+      "sourceIndices": [
+        48
+      ],
+      "at": 1920,
+      "elapsed": 1920,
+      "normalDurationMs": 120,
+      "quarterSpeedDurationMs": 480,
+      "hasActualFlashRecord": true
+    },
+    {
+      "sourceIndices": [
+        51
+      ],
+      "at": 2040,
+      "elapsed": 2040,
+      "normalDurationMs": 120,
+      "quarterSpeedDurationMs": 480,
+      "hasActualFlashRecord": false
+    },
+    {
+      "sourceIndices": [
+        54
+      ],
+      "at": 2160,
+      "elapsed": 2160,
+      "normalDurationMs": 120,
+      "quarterSpeedDurationMs": 480,
+      "hasActualFlashRecord": false
+    },
+    {
+      "sourceIndices": [
+        57
+      ],
+      "at": 2280,
+      "elapsed": 2280,
+      "normalDurationMs": 120,
+      "quarterSpeedDurationMs": 480,
+      "hasActualFlashRecord": false
+    },
+    {
+      "sourceIndices": [
+        60
+      ],
+      "at": 2400,
+      "elapsed": 2400,
+      "normalDurationMs": 120,
+      "quarterSpeedDurationMs": 480,
+      "hasActualFlashRecord": true
+    },
+    {
+      "sourceIndices": [
+        63
+      ],
+      "at": 2520,
+      "elapsed": 2520,
+      "normalDurationMs": 120,
+      "quarterSpeedDurationMs": 480,
+      "hasActualFlashRecord": false
+    },
+    {
+      "sourceIndices": [
+        66
+      ],
+      "at": 2640,
+      "elapsed": 2640,
+      "normalDurationMs": 120,
+      "quarterSpeedDurationMs": 480,
+      "hasActualFlashRecord": false
+    },
+    {
+      "sourceIndices": [
+        69
+      ],
+      "at": 2760,
+      "elapsed": 2760,
+      "normalDurationMs": 80,
+      "quarterSpeedDurationMs": 320,
+      "hasActualFlashRecord": false
+    },
+    {
+      "sourceIndices": [
+        71
+      ],
+      "at": 2840,
+      "elapsed": 2840,
+      "normalDurationMs": 40,
+      "quarterSpeedDurationMs": 160,
+      "hasActualFlashRecord": true
+    },
+    {
+      "sourceIndices": [
+        72
+      ],
+      "at": 2880,
+      "elapsed": 2880,
+      "normalDurationMs": 120,
+      "quarterSpeedDurationMs": 480,
+      "hasActualFlashRecord": true
+    },
+    {
+      "sourceIndices": [
+        75
+      ],
+      "at": 3000,
+      "elapsed": 3000,
+      "normalDurationMs": 120,
+      "quarterSpeedDurationMs": 480,
+      "hasActualFlashRecord": false
+    },
+    {
+      "sourceIndices": [
+        78
+      ],
+      "at": 3120,
+      "elapsed": 3120,
+      "normalDurationMs": 120,
+      "quarterSpeedDurationMs": 480,
+      "hasActualFlashRecord": false
+    },
+    {
+      "sourceIndices": [
+        81
+      ],
+      "at": 3240,
+      "elapsed": 3240,
+      "normalDurationMs": 120,
+      "quarterSpeedDurationMs": 480,
+      "hasActualFlashRecord": false
+    },
+    {
+      "sourceIndices": [
+        84
+      ],
+      "at": 3360,
+      "elapsed": 3360,
+      "normalDurationMs": 40,
+      "quarterSpeedDurationMs": 160,
+      "hasActualFlashRecord": true
+    },
+    {
+      "sourceIndices": [
+        85
+      ],
+      "at": 3400,
+      "elapsed": 3400,
+      "normalDurationMs": 120,
+      "quarterSpeedDurationMs": 480,
+      "hasActualFlashRecord": true
+    },
+    {
+      "sourceIndices": [
+        88
+      ],
+      "at": 3520,
+      "elapsed": 3520,
+      "normalDurationMs": 120,
+      "quarterSpeedDurationMs": 480,
+      "hasActualFlashRecord": false
+    },
+    {
+      "sourceIndices": [
+        91
+      ],
+      "at": 3640,
+      "elapsed": 3640,
+      "normalDurationMs": 120,
+      "quarterSpeedDurationMs": 480,
+      "hasActualFlashRecord": false
+    },
+    {
+      "sourceIndices": [
+        94
+      ],
+      "at": 3760,
+      "elapsed": 3760,
+      "normalDurationMs": 120,
+      "quarterSpeedDurationMs": 480,
+      "hasActualFlashRecord": false
+    },
+    {
+      "sourceIndices": [
+        97
+      ],
+      "at": 3880,
+      "elapsed": 3880,
+      "normalDurationMs": 120,
+      "quarterSpeedDurationMs": 480,
+      "hasActualFlashRecord": false
+    },
+    {
+      "sourceIndices": [
+        100
+      ],
+      "at": 4000,
+      "elapsed": 4000,
+      "normalDurationMs": 120,
+      "quarterSpeedDurationMs": 480,
+      "hasActualFlashRecord": false
+    },
+    {
+      "sourceIndices": [
+        103
+      ],
+      "at": 4120,
+      "elapsed": 4120,
+      "normalDurationMs": 120,
+      "quarterSpeedDurationMs": 480,
+      "hasActualFlashRecord": false
+    },
+    {
+      "sourceIndices": [
+        106
+      ],
+      "at": 4240,
+      "elapsed": 4240,
+      "normalDurationMs": 120,
+      "quarterSpeedDurationMs": 480,
+      "hasActualFlashRecord": false
+    },
+    {
+      "sourceIndices": [
+        109,
+        112
+      ],
+      "at": 4360,
+      "elapsed": 4360,
+      "normalDurationMs": 230,
+      "quarterSpeedDurationMs": 920,
+      "hasActualFlashRecord": false
+    }
+  ],
+  "palette": {
+    "colours": 256,
+    "sharedAcrossAllFrames": true,
+    "dither": false,
+    "reservedDangerAndWhiteColours": [
+      [
+        255,
+        244,
+        224
+      ],
+      [
+        255,
+        255,
+        255
+      ],
+      [
+        255,
+        76,
+        32
+      ],
+      [
+        255,
+        121,
+        46
+      ],
+      [
+        230,
+        60,
+        26
+      ]
+    ]
+  },
+  "previewFrame": {
+    "sourceIndex": 31,
+    "at": 1240,
+    "elapsed": 1240,
+    "fullyVisibleSourceBoxes": 1,
+    "visibleSourceCentres": 2,
+    "lines": [
+      {
+        "crateId": 114,
+        "phase": "lock",
+        "ray": {
+          "x": 5440.269257854734,
+          "y": 4434.248143808225,
+          "length": 1039.1627972979356,
+          "dx": -0.4884726363452891,
+          "dy": 0.8725792133335991,
+          "rotation": 2.0811348192545025,
+          "targetX": 4932.666666666666,
+          "targetY": 5341
+        },
+        "sourceCanvas": {
+          "x": 1203.9692437702722,
+          "y": 104.759109027948
+        },
+        "pulseCount": 2,
+        "tiles": 5
+      },
+      {
+        "crateId": 82,
+        "phase": "lock",
+        "ray": {
+          "x": 5766.07319525165,
+          "y": 4255.538232869437,
+          "length": 1368.5005260467672,
+          "dx": -0.6089924795224397,
+          "dy": 0.7931759955300658,
+          "rotation": 2.22558606164396,
+          "targetX": 4932.666666666666,
+          "targetY": 5341
+        },
+        "sourceCanvas": {
+          "x": 1360.3551337207919,
+          "y": 18.97835177732966
+        },
+        "pulseCount": 2,
+        "tiles": 6
+      }
+    ]
+  },
+  "gray": {
+    "sourceIndex": 31,
+    "method": "Rec.709 coefficients applied directly to sRGB values"
+  },
+  "checks": {
+    "canvas": [
+      1920,
+      1080
+    ],
+    "normalAndSlowPixelsIdentical": true,
+    "slowTotalDurationRatio": 4,
+    "atLeastOneActualFlashRetained": true
+  },
+  "knownIssues": [
+    "Core white flash still uses previous warning length with fire-frame direction: targetX/Y handoff pending.",
+    "Unsupported current rebuilt Cargo crate types may lack approved purple wrap; warning line alone remains shown.",
+    "Fixed player-follow camera may clip the source crate at some orbital positions; no reframing or artistic replacement."
+  ]
+}

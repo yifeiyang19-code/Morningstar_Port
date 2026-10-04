@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "packageId": "skills.scare",
+  "id": "dash-smear",
+  "date": "2026-10-03",
+  "status": "implemented-awaiting-review",
+  "reviewState": "pending",
+  "authorizedForCoreIntegration": false,
+  "directionApproved": true,
+  "animationVisualApprovalPending": true,
+  "socketsPending": true,
+  "file": "draft/speed-v2/dash-smear.png",
+  "frameWidth": 600,
+  "frameHeight": 120,
+  "columns": 3,
+  "rows": 3,
+  "frameCount": 8,
+  "margin": 0,
+  "spacing": 0,
+  "pivot": {
+    "x": 576,
+    "y": 60
+  },
+  "scale": {
+    "numerator": 25,
+    "denominator": 12
+  },
+  "mirrorX": true,
+  "stretch": "none",
+  "alphaMode": "blended",
+  "alphaLevels": [
+    0,
+    64,
+    128,
+    192,
+    255
+  ],
+  "blendMode": "normal",
+  "layerRole": "body",
+  "palette": "palettes/blue-energy.png",
+  "paletteSources": [
+    {
+      "file": "palettes/blue-energy.png",
+      "sha256": "33c920638860b1f2facddccd28e37d473c4d5f122a9d1bc34aef677b383920eb",
+      "classification": "direct"
+    }
+  ],
+  "frameData": [
+    {
+      "frame": 0,
+      "bounds": {
+        "x": 12,
+        "y": 17,
+        "width": 576,
+        "height": 87
+      },
+      "sockets": {
+        "attachment": {
+          "x": 576,
+          "y": 60
+        }
+      },
+      "contacts": []
+    },
+    {
+      "frame": 1,
+      "bounds": {
+        "x": 12,
+        "y": 17,
+        "width": 576,
+        "height": 87
+      },
+      "sockets": {
+        "attachment": {
+          "x": 576,
+          "y": 60
+        }
+      },
+      "contacts": []
+    },
+    {
+      "frame": 2,
+      "bounds": {
+        "x": 12,
+        "y": 17,
+        "width": 576,
+        "height": 87
+      },
+      "sockets": {
+        "attachment": {
+          "x": 576,
+          "y": 60
+        }
+      },
+      "contacts": []
+    },
+    {
+      "frame": 3,
+      "bounds": {
+        "x": 12,
+        "y": 17,
+        "width": 576,
+        "height": 87
+      },
+      "sockets": {
+        "attachment": {
+          "x": 576,
+          "y": 60
+        }
+      },
+      "contacts": []
+    },
+    {
+      "frame": 4,
+      "bounds": {
+        "x": 12,
+        "y": 17,
+        "width": 576,
+        "height": 87
+      },
+      "sockets": {
+        "attachment": {
+          "x": 576,
+          "y": 60
+        }
+      },
+      "contacts": []
+    },
+    {
+      "frame": 5,
+      "bounds": {
+        "x": 12,
+        "y": 17,
+        "width": 576,
+        "height": 87
+      },
+      "sockets": {
+        "attachment": {
+          "x": 576,
+          "y": 60
+        }
+      },
+      "contacts": []
+    },
+    {
+      "frame": 6,
+      "bounds": {
+        "x": 12,
+        "y": 17,
+        "width": 576,
+        "height": 87
+      },
+      "sockets": {
+        "attachment": {
+          "x": 576,
+          "y": 60
+        }
+      },
+      "contacts": []
+    },
+    {
+      "frame": 7,
+      "bounds": {
+        "x": 12,
+        "y": 17,
+        "width": 576,
+        "height": 87
+      },
+      "sockets": {
+        "attachment": {
+          "x": 576,
+          "y": 60
+        }
+      },
+      "contacts": []
+    }
+  ],
+  "animations": [
+    {
+      "id": "dash-smear-loop",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40
+      ],
+      "loop": true,
+      "holdLast": false
+    }
+  ],
+  "source": {
+    "file": "draft/propulsion/dash-smear-strip.png",
+    "sha256": "aeac01c6c50b2c840c5e2570601e5351f1d1025d088927c3e6c3b891653ba4eb",
+    "classification": "modified"
+  },
+  "derivation": {
+    "internalTextureSourceCrop": {
+      "x": 192,
+      "y": 0,
+      "width": 96,
+      "height": 120
+    },
+    "internalTextureStepPixelsPerFrame": -12,
+    "internalTextureCyclePixels": 96,
+    "fixedAttachmentFromX": 540,
+    "independentOriginalRasterFragments": 0,
+    "method": "Source-raster internal colour/alpha advection inside original silhouette; source-only fragments flutter with separate opacity. No whole-frame translation, new line drawing, resampling or stretch."
+  },
+  "direction": "canonical right-facing; mirror bitmap and registration for left-facing",
+  "runtimeIntegrationProduced": false,
+  "gameCodeModified": false,
+  "formalManifestProduced": false,
+  "frameRgbaSha256": [
+    "94a63f29fa710ce82b3cf2ea034e3dad2433253bd3cd835440c09cd93a68713c",
+    "369091d622500e99342961d2ca400d9da0b25465bf97185dca99aaf467b77763",
+    "6728479b7a5cf8d3f9716fe17533d4ba7c557276cbe1441754a55e2b44c5a975",
+    "d11b36981f0a12a637f6d18f2c826ac0c1175ebb3d8a4fd92bc10a14181bdb44",
+    "d323b3cfd9ddc7399afd507325496a82e4f69a4b77abdabdde358d7bbb0190af",
+    "62003e612d4ac7d03037e496c83d35a5da3ba8e7717df867dadef85ea1d23d7e",
+    "f66f6f63abd4ee51084ff9a62072e12d7e70caa0e3fac97b8e4bcd2459282ec2",
+    "8f87a53f1bddad0068ff60e3028bd59a94f6878180c8f03f3dc4df046cb0aee2"
+  ],
+  "checks": {
+    "allFramesUnique": true,
+    "palettePixelsOutside": 0,
+    "alphaOutsidePolicy": [],
+    "noAxisStretch": true,
+    "noWholeFrameTranslation": true,
+    "nativeSheetMaximum2048": true,
+    "allFrameBoundsAndSockets": true
+  },
+  "lifecycle": "Attach to actual actor motion; stop new samples at actual stop/cancel. These are energy textures, not300ms machine afterimages.",
+  "socketNote": "Texture attachment registration only; actual thruster socket comes from mech metadata.",
+  "pngSha256": "f26b6ace06e502a95cdd4496ebbd142c5910115a7fbe1f673bb95bfbafe00c3a"
+}
