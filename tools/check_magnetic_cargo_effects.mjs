@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { EventEmitter } from 'node:events';
-import MagneticEffects, { selectApprovedMagneticAssets } from '../src/Systems/vfx/MagneticEffects.js';
+import MagneticEffects, { selectApprovedMagneticAssets, nativeMagneticCrateVariant, MAGNETIC_CARGO_DEPTH } from '../src/Systems/vfx/MagneticEffects.js';
 import MagneticPresentation from '../src/Systems/vfx/MagneticPresentation.js';
 import VfxAssetPackage, { packageKey, sheetKey, validatePackage } from '../src/Systems/vfx/VfxAssetPackage.js';
 import { COMBAT_ZOOM } from '../src/Systems/CombatView.js';
@@ -61,7 +61,12 @@ function fixture() {
           setFrame(a) { this.frame = a; return this; },
           setVisible(a) { this.visible = a; return this; },
           setFlipX(a) { this.flipX = a; return this; },
-          setAlpha: forbid('sprite.setAlpha'), setTint: forbid('sprite.setTint'), setBlendMode: forbid('sprite.setBlendMode'),
+          setFlipY(a) { this.flipY = a; return this; },
+          setCrop(...a) { this.crop=a;return this; },
+          setTint(a) {if(/^cargo-(?:east-built-crate-|final-built-|east-gap-crate-)/.test(this.key)){this.tint=a;return this;}return forbid('sprite.setTint')(a);},
+          setTexture(a,b) {if(/^cargo-(?:east-built-crate-|final-built-|east-gap-crate-)/.test(this.key)){this.key=a;this.texture={key:a};this.frame=b;return this;}return forbid('sprite.setTexture')(a,b);},
+          setAlpha(a) {if(/magnetic-cargo-wrap|terrain-magnetic-body/.test(this.key)||/^cargo-(?:east-built-crate-|final-built-|east-gap-crate-)/.test(this.key)){this.alpha=a;return this;}return forbid('sprite.setAlpha')(a);},
+          setBlendMode: forbid('sprite.setBlendMode'),
           play: forbid('sprite.play'),
           destroy() { this.active = false; this.visible = false; this.destroyCalls++; }
         };
@@ -107,6 +112,7 @@ function fixture() {
     },
     move(b, x, y, target = c) {
       b.x = x; b.y = y; b.values[0] = x; b.values[1] = y;
+      if(Number.isFinite(b.sprite.x)){b.sprite.x=x;b.sprite.y=y;}
       const row = target.crates.get(b.id); if (row) { row.x = x + b.w / 2; row.y = y + b.h / 2; }
     },
     at(now, target = c) { s.encounter.clock = now; effects.update(target, now); },
@@ -117,6 +123,39 @@ function fixture() {
     cleanup() { effects.destroy(); }
   };
   return f;
+}
+function nativeBox(f,id='square',width=123,colour='red') {
+ const scale=25/12,b=f.box(id,{w:width*scale,h:256,texture:`cargo-east-built-crate-${colour}-${width}-123`,displayWidth:width*scale,displayHeight:123*scale});
+ Object.assign(b.sprite,{x:b.x,y:b.y,scaleX:scale,scaleY:scale,originX:0,originY:(123*scale-b.h)/(123*scale),flipX:false,flipY:false,frame:{name:'__BASE',cutWidth:width,cutHeight:123}});
+ return b;
+}
+function nativeGeometryBox(f,key,w,h,id=key) {
+ const width=Math.round(w*.48),height=Math.round(h*.48);
+ const b=f.box(id,{w,h,texture:key,displayWidth:width*SCALE,displayHeight:height*SCALE});
+ Object.assign(b.sprite,{x:b.x,y:b.y,depth:-12,scaleX:SCALE,scaleY:SCALE,
+  originX:(width*SCALE-w)/(2*width*SCALE),originY:(height*SCALE-h)/(height*SCALE),
+  flipX:false,flipY:false,frame:{name:'__BASE',cutWidth:width,cutHeight:height}});
+ return b;
+}
+function assertNativeParts(f,b) {
+ const before=JSON.stringify(b.sprite),variant=nativeMagneticCrateVariant(b);assert(variant,'Native Cargo must be adapted: '+b.sprite.texture.key);
+ const start=f.s.encounter.clock;f.gather([b]);f.at(start+80);const e=f.record(b),[fw,fh]=variant.wrapFrame,[pw,ph]=variant.paddedFootprint;
+ const rects=e.wrapParts.map((o,i)=>{
+  assert.deepEqual(o.crop,variant.parts[i].crop);near(o.scaleX,SCALE);near(o.scaleY,SCALE);
+  assert(o.crop[0]>=0&&o.crop[1]>=0&&o.crop[2]>0&&o.crop[3]>0&&o.crop[0]+o.crop[2]<=fw&&o.crop[1]+o.crop[3]<=fh);
+  assert(o.active&&o.visible);assert.equal(o.depth,MAGNETIC_CARGO_DEPTH.wrap);assert.equal(o.frame,1);
+  near(o.x,b.x+b.w/2);near(o.y,b.y+b.h/2);
+  return [(o.crop[0]-o.originX*fw),(o.crop[1]-o.originY*fh),o.crop[2],o.crop[3]];
+ });
+ const left=Math.min(...rects.map(r=>r[0])),right=Math.max(...rects.map(r=>r[0]+r[2]));
+ const top=Math.min(...rects.map(r=>r[1])),bottom=Math.max(...rects.map(r=>r[1]+r[3]));
+ near(right-left,pw);near(bottom-top,ph);near(rects.reduce((a,r)=>a+r[2]*r[3],0),pw*ph);
+ for(let i=0;i<rects.length;i++)for(let j=i+1;j<rects.length;j++){
+  const a=rects[i],b=rects[j];assert(Math.min(a[0]+a[2],b[0]+b[2])-Math.max(a[0],b[0])<1e-8||Math.min(a[1]+a[3],b[1]+b[3])-Math.max(a[1],b[1])<1e-8,'Repeated native pieces must not overlap');
+ }
+ assert.equal(JSON.stringify(b.sprite),before);assert.equal(e.body.key,b.sprite.texture.key);assert.equal(e.body.frame,'__BASE');
+ near(e.body.originX,b.sprite.originX);near(e.body.originY,b.sprite.originY);near(e.body.scaleX,SCALE);near(e.body.scaleY,SCALE);
+ assert.equal(e.body.depth,MAGNETIC_CARGO_DEPTH.body);assert.equal(e.body.tint,0xc781ff);return {e,variant};
 }
 function check(name, run) {
   let f;
@@ -134,9 +173,11 @@ function assertPurpleGone(entry) {
 check('nineteen authorized sheets use the real delivery loader and preserve the approved scope', f => {
   validatePackage(manifest); assert(f.effects.assets instanceof VfxAssetPackage);
   assert.deepEqual(delivery.scope, IDS);
-  assert.deepEqual(f.log.loads.map(o => o.key), IDS.map(id => sheetKey(ID, id)));
-  assert.equal(f.log.loads.length, 19);
-  for (const { key, path, config } of f.log.loads) {
+  const skillLoads=f.log.loads.filter(o=>o.key.startsWith(packageKey(ID)+':'));
+  assert.deepEqual(skillLoads.map(o => o.key), IDS.map(id => sheetKey(ID, id)));
+  assert.equal(skillLoads.length, 19);
+  assert.equal(f.log.loads.length, 32);
+  for (const { key, path, config } of skillLoads) {
     assert(!path.includes('/draft/') && !path.includes('/source/'));
     const sheet = manifest.sheets.find(s => sheetKey(ID, s.id) === key);
     assert.deepEqual(config, { frameWidth: sheet.frameWidth, frameHeight: sheet.frameHeight, startFrame: 0, endFrame: sheet.frameCount - 1 });
@@ -387,13 +428,218 @@ check('reflection removes only that crate purple layers and retains its record w
   f.mode(a, 'shot'); f.at(1680); assertPurpleGone(ea); assert.equal(f.sprites(WRAP).length, 2, 'Ownership cannot return to purple from a stale old phase');
 });
 
-for (const mode of ['return', 'drop', 'home-windup', 'home']) {
+for (const mode of ['return', 'drop']) {
   check(mode + ' removes that unsupported dedicated purple role without clearing another shot', f => {
     const a = f.box('a'), b = f.box('b', { x: 5000 }); f.gather([a, b]); f.mode(b, 'shot');
     const ew = f.record(a).wrap; f.mode(a, mode); f.at(1500);
     assertPurpleGone(f.record(a)); assert.equal(ew.destroyCalls, 1); assert(f.record(b).wrap.active);
   });
 }
+
+for (const mode of ['home-windup', 'home']) {
+  check(mode + ' uses the approved crate purple role until authoritative demagnetization', f => {
+    const a=f.box('a'),b=f.box('b',{x:5000});f.gather([a,b]);f.mode(b,'shot');
+    const wrap=f.record(a).wrap,body=f.record(a).body;f.mode(a,mode);f.at(1500);
+    assert.equal(f.record(a).wrap,wrap);assert(wrap.active);assert(body.active);assert(f.record(b).wrap.active);
+    f.mode(a,'drop');f.at(1516);assertPurpleGone(f.record(a));assert.equal(wrap.destroyCalls,1);assert(f.record(b).wrap.active);
+  });
+}
+
+check('home-windup begins at0.1 purple alpha and follows only clamped authoritative windup progress',f=>{
+ const b=f.box();f.gather([b]);const e=f.record(b),before=JSON.stringify(b.sprite);
+ f.mode(b,'home-windup');near(e.wrap.alpha,.1);near(e.body.alpha,.1);
+ const row=f.c.crates.get(b.id);
+ for(const [progress,expected]of [[undefined,.1],[NaN,.1],[Infinity,.1],[-2,.1],[0,.1],[.25,.325],[.5,.55],[.75,.775],[1,1],[2,1]]){
+  row.windupProgress=progress;f.at(5000);near(e.wrap.alpha,expected);near(e.body.alpha,expected);
+ }
+ assert.equal(JSON.stringify(b.sprite),before);
+});
+check('home-windup waits at full purple after400ms and never advances opacity from its own age',f=>{
+ const b=f.box();f.gather([b]);f.mode(b,'home-windup');const e=f.record(b),row=f.c.crates.get(b.id);
+ Object.assign(row,{windupProgress:.5,waitingVolley:true,windupAt:1000,windupMs:400});
+ f.at(50000);near(e.wrap.alpha,.55);near(e.body.alpha,.55);
+ row.windupProgress=1;
+ for(const time of [50400,55000,100000]){f.at(time);near(e.wrap.alpha,1);near(e.body.alpha,1);assert(e.wrap.active&&e.body.active);}
+ assert.equal(f.c.crates.get(b.id).mode,'home-windup');
+});
+check('all other purple modes restore full alpha immediately even when windup fields remain in the record',f=>{
+ const b=f.box();f.gather([b]);const e=f.record(b),wrap=e.wrap,body=e.body,row=f.c.crates.get(b.id);
+ for(const mode of ['gather','array','lock','shot','home']){
+  f.mode(b,'home-windup');row.windupProgress=.25;f.at(1300);near(wrap.alpha,.325);
+  f.mode(b,mode);near(wrap.alpha,1);near(body.alpha,1);assert.equal(e.wrap,wrap);assert.equal(e.body,body);
+ }
+});
+check('all nine legacy native tiers brighten both purple layers without recolouring or changing scale',f=>{
+ for(const colour of ['blue','red','yellow'])for(const h of [256,224,176]){
+  const b=f.box(colour+h,{h,texture:'port-part-box'+colour[0].toUpperCase()+colour.slice(1)});f.gather([b]);const e=f.record(b);
+  f.mode(b,'home-windup');f.c.crates.get(b.id).windupProgress=.5;f.at(1500);
+  near(e.wrap.alpha,.55);near(e.body.alpha,.55);near(e.wrap.scaleX,SCALE);near(e.wrap.scaleY,SCALE);near(e.body.scaleX,SCALE);near(e.body.scaleY,SCALE);
+ }
+});
+check('square wide and tall cropped wraps share the same windup alpha across every piece and own-source terrain layer',f=>{
+ for(const [key,w,h]of [['cargo-east-built-crate-red-123-123',256,256],['cargo-east-built-crate-yellow-246-84',512,176],
+  ['cargo-east-built-crate-blue-tall-261-184',544,384],['cargo-final-built-upper-yellow-large-246-246-frame',512,512]]){
+  const b=nativeGeometryBox(f,key,w,h),{e}=assertNativeParts(f,b),parts=[...e.wrapParts],crops=parts.map(p=>p.crop);
+  f.mode(b,'home-windup');const row=f.c.crates.get(b.id);f.s.arena.solidRects=[[row.x-1,row.y-1,2,2]];
+  for(const progress of [0,.2,.5,1]){row.windupProgress=progress;f.at(2000);assert.equal(e.body.visible,true);near(e.body.alpha,.1+.9*progress);
+   for(const [i,p]of parts.entries()){near(p.alpha,e.body.alpha);assert.deepEqual(p.crop,crops[i]);near(p.scaleX,SCALE);near(p.scaleY,SCALE);assert(p.active);}
+  }
+ }
+});
+check('real adapter keeps core-shaken wrap and actual-source body aligned once, freezes alpha in overview and brightens on launch',f=>{
+ const b=nativeGeometryBox(f,'cargo-final-built-crate-red-123-84-frame',256,176),view=new MagneticPresentation(f.s,f.effects),row=f.row(b,'home-windup','waiting');
+ f.snapshot({castId:'waiting',stage:'volley',crates:[{...row,windupProgress:.5,waitingVolley:true,windupAt:1000,windupMs:400}]});
+ f.s.events.emit('magnetic-home',{castId:'waiting',crateId:b.id,x:row.x,y:row.y,windupMs:400});
+ f.move(b,b.x+12,b.y-8);f.snapshot({castId:'waiting',stage:'volley',crates:[{...row,x:b.x+b.w/2,y:b.y+b.h/2,windupProgress:.5,waitingVolley:true}]});
+ view.update();const c=view.casts.get('waiting'),e=f.record(b,c),parts=[...e.wrapParts];
+ for(const p of parts){near(p.x,b.x+b.w/2);near(p.y,b.y+b.h/2);near(p.alpha,.55);}near(e.body.x,b.sprite.x);near(e.body.y,b.sprite.y);near(e.body.alpha,.55);
+ const before=[...parts,e.body].map(p=>[p.x,p.y,p.alpha,p.frame]);f.s.overviewOpen=true;
+ f.snapshot({castId:'waiting',stage:'volley',crates:[{...row,x:6000,y:4200,windupProgress:1,waitingVolley:true}]});f.s.encounter.clock=5000;view.update();
+ assert.deepEqual([...parts,e.body].map(p=>[p.x,p.y,p.alpha,p.frame]),before);
+ f.s.overviewOpen=false;view.update();assert(parts.every(p=>p.x===6000&&p.y===4200&&p.alpha===1));
+ f.snapshot({castId:'waiting',stage:'recover',crates:[{...row,mode:'home',windupProgress:0,waitingVolley:false}]});view.update();
+ assert(parts.every(p=>p.active&&p.alpha===1));near(e.body.alpha,1);view.destroy();assert(parts.every(p=>p.destroyCalls===1));
+});
+check('home-windup dimming leaves approved Boss field and fixed departure burst opacity untouched',f=>{
+ const b=f.box();f.gather([b]);const untouched=[...f.sprites(FIELD),...f.sprites(DUST),...f.sprites(SPARK)];
+ f.mode(b,'home-windup');f.c.crates.get(b.id).windupProgress=.2;f.at(1080);assert(untouched.every(o=>o.alpha===1));near(f.record(b).wrap.alpha,.28);
+});
+
+check('real player impact preserves the same purple cargo layers through continuing flight until range end', f => {
+  const a=f.box('a'),b=f.box('b',{x:5000}),view=new MagneticPresentation(f.s,f.effects);
+  const rows=[f.row(a,'gather','live'),f.row(b,'gather','live')];
+  f.snapshot({castId:'live',stage:'gather',crates:rows});
+  f.s.events.emit('magnetic-gather',{castId:'live',crates:rows.map(row=>({id:row.crateId,x:row.x,y:row.y}))});
+  f.snapshot({castId:'live',stage:'volley',crates:rows.map(row=>({...row,mode:'shot'}))});view.update();
+  const c=view.casts.get('live'),first=f.record(a,c),second=f.record(b,c),wrap=first.wrap,body=first.body;
+  f.s.events.emit('magnetic-hit',{castId:'live',crateId:a.id,x:5100,y:5200,target:'player'});
+  assert.equal(c.crates.get(a.id).mode,'shot');assert.equal(c.crates.get(a.id).playerHit,true);
+  assert.equal(first.wrap,wrap);assert(wrap.active);assert(body.active);assert(second.wrap.active);
+  f.snapshot({castId:'live',stage:'recover',crates:[{...rows[0],mode:'shot',playerHit:true,x:5600},{...rows[1],mode:'shot'}]});
+  f.s.encounter.clock+=80;view.update();assert.equal(wrap.x,5600);assert(wrap.active);assert(body.active);
+  f.s.events.emit('magnetic-hit',{castId:'live',crateId:a.id,x:6000,y:5200,target:'range-end'});
+  assertPurpleGone(first);assert.equal(wrap.destroyCalls,1);assert(second.wrap.active);view.destroy();
+});
+
+check('native Cargo square and shorter rectangles crop the approved wrap edges without stretching or changing true artwork',f=>{
+ for(const [width,colour]of [[123,'red'],[180,'blue'],[262,'yellow']]){
+  const b=nativeBox(f,'native-'+width,width,colour),before=JSON.stringify(b.sprite),v=nativeMagneticCrateVariant(b);
+  assert.equal(v.status,'runtime-adaptation-awaiting-review');assert.equal(v.cloneTerrain,true);assert.deepEqual(v.nativeFootprint,[width,123]);
+  f.gather([b]);f.at(1080);const e=f.record(b);assert.equal(e.wrapParts.length,2);assert.equal(e.wrap,e.wrapParts[0]);
+  const bounds=e.wrapParts.map((o,i)=>{near(o.scaleX,25/12);near(o.scaleY,25/12);assert.deepEqual(o.crop,v.parts[i].crop);
+   return [o.x+(o.crop[0]-o.originX*336)*25/12,o.x+(o.crop[0]+o.crop[2]-o.originX*336)*25/12];});
+  near(bounds[0][1],bounds[1][0]);near(bounds[1][1]-bounds[0][0],(width+74)*25/12);
+  near((bounds[0][0]+bounds[1][1])/2,b.x+b.w/2);assert.equal(JSON.stringify(b.sprite),before);
+  assert.equal(e.body.key,b.sprite.texture.key);assert.equal(e.body.frame,b.sprite.frame.name);near(e.body.originX,b.sprite.originX);near(e.body.originY,b.sprite.originY);
+  near(e.body.scaleX,b.sprite.scaleX);near(e.body.scaleY,b.sprite.scaleY);assert.equal(e.body.tint,0xc781ff);
+ }
+});
+check('123-square crop is exactly 99 plus 98 source pixels with a 139-pixel middle omission',f=>{
+ const b=nativeBox(f),v=nativeMagneticCrateVariant(b);assert.deepEqual(v.parts.map(p=>p.crop),[[0,0,99,216],[238,0,98,216]]);
+ assert.equal(v.parts[1].crop[0]-v.parts[0].crop[2],139);assert.equal(v.parts[0].crop[2]+v.parts[1].crop[2],197);
+});
+check('native adaptation rejects unknown colours, tall tiers, excess width, wrong scale, wrong collision and wrong texture frame',f=>{
+ const good=nativeBox(f);assert(nativeMagneticCrateVariant(good));
+ for(const patch of [{w:good.w+2},{h:258},{sprite:{...good.sprite,texture:{key:'cargo-east-built-crate-green-123-123'}}},
+  {sprite:{...good.sprite,texture:{key:'cargo-east-built-crate-red-263-123'}}},{sprite:{...good.sprite,scaleX:2}},
+  {sprite:{...good.sprite,displayHeight:260}},{sprite:{...good.sprite,frame:{...good.sprite.frame,cutWidth:122}}},
+  {sprite:{...good.sprite,texture:{key:'cargo-east-built-crate-red-tall-123-123'}}}])assert.equal(nativeMagneticCrateVariant({...good,...patch}),undefined);
+});
+check('native two-piece wrap retains all eight frames and actual-source terrain visibility while following its real crate',f=>{
+ const b=nativeBox(f);f.gather([b]);const e=f.record(b),parts=[...e.wrapParts],source=e.body;
+ for(let frame=0;frame<8;frame++){f.move(b,4200+frame*50,5100-frame*20);f.at(1000+frame*80);
+  for(const p of parts){assert.equal(p.frame,frame);near(p.x,b.x+b.w/2);near(p.y,b.y+b.h/2);}
+  near(source.x,b.sprite.x);near(source.y,b.sprite.y);assert.equal(source.visible,false);
+ }
+ const row=f.c.crates.get(b.id);f.s.arena.solidRects.push([row.x-1,row.y-1,2,2]);f.at(1600);assert.equal(source.visible,true);
+ f.s.arena.solidRects=[];f.at(1680);assert.equal(source.visible,false);
+});
+check('native player hit and Boss ending preserve both wrap pieces until actual range end and remove all owned layers once',f=>{
+ const b=nativeBox(f),view=new MagneticPresentation(f.s,f.effects),row=f.row(b,'gather','live');
+ f.snapshot({castId:'live',stage:'gather',crates:[row]});f.s.events.emit('magnetic-gather',{castId:'live',crates:[{id:b.id,x:row.x,y:row.y}]});
+ f.snapshot({castId:'live',stage:'volley',crates:[{...row,mode:'shot'}]});view.update();const c=view.casts.get('live'),e=f.record(b,c),parts=[...e.wrapParts],body=e.body;
+ f.s.events.emit('magnetic-hit',{castId:'live',crateId:b.id,x:row.x,y:row.y,target:'player'});
+ f.s.events.emit('magnetic-end',{castId:'live',reason:'complete'});assert(parts.every(p=>p.active));assert(body.active);
+ f.move(b,5500,4800,c);f.snapshot({crates:[{...row,mode:'shot',playerHit:true,x:b.x+b.w/2,y:b.y+b.h/2}]});f.s.encounter.clock=1800;view.update();
+ assert(parts.every(p=>p.active&&p.x===b.x+b.w/2));assert.equal(body.x,b.sprite.x);
+ f.s.events.emit('magnetic-hit',{castId:'live',crateId:b.id,x:6000,y:4800,target:'range-end'});
+ assert(parts.every(p=>p.destroyCalls===1));assert.equal(body.destroyCalls,1);assert.equal(e.wrapParts,null);assertPurpleGone(e);view.destroy();
+});
+check('native reflection and R shutdown each destroy both crop parts and clone without altering real crate',f=>{
+ for(const mode of ['reflect','shutdown']){const b=nativeBox(f,mode),before=JSON.stringify(b.sprite);f.gather([b]);const e=f.record(b),owned=[...e.wrapParts,e.body];
+  if(mode==='reflect')f.mode(b,'reflect');else f.effects.clear(f.c);assert(owned.every(o=>o.destroyCalls===1));assert.equal(JSON.stringify(b.sprite),before);
+ }
+});
+
+for(const family of ['east-built','final-built'])for(const colour of ['blue','red','yellow'])check(`${family} ${colour} Cargo covers native84/123 heights and world256/384/512 widths with own terrain structure`,f=>{
+ for(const h of [176,256])for(const w of [256,384,512]){
+  const key=`cargo-${family}-crate-${colour}-${Math.round(w*.48)}-${Math.round(h*.48)}${family==='final-built'?'-frame':''}`;
+  const b=nativeGeometryBox(f,key,w,h),{variant}=assertNativeParts(f,b);
+  assert.equal(variant.wrap,h===176?'magnetic-cargo-wrap-176':WRAP);assert.equal(variant.colour,colour);
+ }
+ assert.equal(f.effects.missingCrateTypes.size,0);
+});
+check('native224 height selects the approved108-pixel tier without borrowing the123-pixel art',f=>{
+ for(const colour of ['blue','red','yellow']){const b=nativeGeometryBox(f,`cargo-final-built-crate-${colour}-123-108-frame`,256,224);
+  const {variant}=assertNativeParts(f,b);assert.equal(variant.wrap,'magnetic-cargo-wrap-224');assert.deepEqual(variant.wrapFrame,[300,192]);}
+});
+check('actual tall184 and upper-yellow246 heights extend approved pixels vertically without gaps or stretching',f=>{
+ for(const colour of ['blue','red','yellow']){const b=nativeGeometryBox(f,`cargo-east-built-crate-${colour}-tall-261-184`,544,384);
+  const {variant}=assertNativeParts(f,b);assert.equal(variant.wrap,WRAP);assert.deepEqual(variant.paddedFootprint,[335,277]);assert.equal(variant.parts.length,10);}
+ const upper=nativeGeometryBox(f,'cargo-final-built-upper-yellow-large-246-246-frame',512,512),{variant}=assertNativeParts(f,upper);
+ assert.deepEqual(variant.paddedFootprint,[320,339]);assert.equal(variant.parts.length,16);
+});
+check('all four independent East gap crates and their damaged states retain their actual native source',f=>{
+ for(const [tag,w,h]of [['F10',544,256],['F51',256,256],['F52',512,256],['F53',256,176]])for(const suffix of ['','-damaged'])
+  assertNativeParts(f,nativeGeometryBox(f,'cargo-east-gap-crate-'+tag+suffix,w,h));
+});
+check('wide176 wrap repeats exactly66 native middle pixels with untouched120-pixel edges',f=>{
+ const b=nativeGeometryBox(f,'cargo-east-built-crate-yellow-246-84',512,176),{variant}=assertNativeParts(f,b);
+ assert.deepEqual(variant.parts.map(p=>p.crop),[[0,0,120,156],[108,0,24,156],[108,0,24,156],[108,0,18,156],[120,0,120,156]]);
+ assert.deepEqual(variant.paddedFootprint,[306,156]);
+});
+check('damaged native crates select valid geometry and terrain layer tracks source texture, frame and orientation changes',f=>{
+ const b=nativeGeometryBox(f,'cargo-final-built-crate-red-123-84-frame',256,176);const {e}=assertNativeParts(f,b);
+ const wraps=[...e.wrapParts];b.sprite.texture.key='cargo-final-built-crate-damaged-123-84-frame';b.sprite.frame.name='damaged';b.sprite.flipX=true;b.sprite.flipY=true;
+ f.at(1600);assert(f.effects.supported(b));assert.equal(e.body.key,b.sprite.texture.key);assert.equal(e.body.frame,'damaged');assert.equal(e.body.flipX,true);assert.equal(e.body.flipY,true);
+ assert.deepEqual(e.wrapParts,wraps);assert(wraps.every(p=>p.active));
+ assertNativeParts(f,nativeGeometryBox(f,'cargo-east-built-crate-damaged-tall-261-184',544,384));
+});
+check('static-depth and later-depth-reset crates preserve wrap454/body453 through every purple mode without altering original depth',f=>{
+ const b=nativeGeometryBox(f,'cargo-final-built-crate-blue-123-84-frame',256,176);const {e}=assertNativeParts(f,b);
+ for(const mode of ['array','lock','shot','home-windup','home']){f.mode(b,mode);for(const depth of [-12,452,480]){
+  b.sprite.depth=depth;f.at(2000);assert(e.wrapParts.every(p=>p.depth===Math.max(depth,452)+2&&p.active&&p.visible));assert.equal(e.body.depth,Math.max(depth,452)+1);assert.equal(b.sprite.depth,depth);
+ }}
+});
+for(const mode of ['shot','home'])check(`extended crates keep every eight-frame piece during ${mode} player hit and Boss end until per-crate range end`,f=>{
+  const b=nativeGeometryBox(f,'cargo-final-built-upper-yellow-large-246-246-frame',512,512,mode);
+  const view=new MagneticPresentation(f.s,f.effects),row=f.row(b,'gather',mode);
+  f.snapshot({castId:mode,stage:'gather',crates:[row]});f.s.events.emit('magnetic-gather',{castId:mode,crates:[{id:b.id,x:row.x,y:row.y}]});
+  f.snapshot({castId:mode,stage:'volley',crates:[{...row,mode}]});view.update();const c=view.casts.get(mode),e=f.record(b,c),owned=[...e.wrapParts,e.body];
+  f.s.events.emit('magnetic-hit',{castId:mode,crateId:b.id,x:row.x,y:row.y,target:'player'});f.s.events.emit('magnetic-end',{castId:mode,reason:'complete'});
+  for(let i=0;i<10;i++){f.move(b,5000+i*100,4400,c);f.snapshot({crates:[{...row,mode,playerHit:true,x:b.x+b.w/2,y:b.y+b.h/2}]});f.s.encounter.clock=4000+i*80;view.update();
+   assert(owned.every(p=>p.active));assert(e.wrapParts.every(p=>p.frame===Math.floor((f.s.encounter.clock-1000)/80)%8&&p.visible&&p.depth>=454));}
+  f.s.events.emit('magnetic-hit',{castId:mode,crateId:b.id,x:6000,y:4400,target:'range-end'});assert(owned.every(p=>p.destroyCalls===1));view.destroy();
+});
+check('wide and tall native wrappers clear every piece on reflect/drop/removal/shutdown without stale purple',f=>{
+ for(const terminal of ['reflect','drop','removed','shutdown']){const b=nativeGeometryBox(f,'cargo-final-built-upper-yellow-large-246-246-frame',512,512,terminal),{e}=assertNativeParts(f,b),owned=[...e.wrapParts,e.body];
+  if(terminal==='removed')f.effects.onCrateRemoved(f.c.crates.get(b.id),f.c);else if(terminal==='shutdown')f.effects.clear(f.c);else f.mode(b,terminal);
+  assert(owned.every(p=>p.destroyCalls===1));assertPurpleGone(e);assert.equal(e.wrapParts,null);
+ }
+});
+check('native unknown families/heights, dimensions beyond current Cargo, incorrect scale and invalid frames remain unadapted',f=>{
+ const good=nativeGeometryBox(f,'cargo-final-built-upper-yellow-large-246-246-frame',512,512);
+ for(const patch of [{sprite:{...good.sprite,texture:{key:'unapproved-crate-246-246'}}},
+  {sprite:{...good.sprite,texture:{key:'cargo-final-built-upper-yellow-large-246-169-frame'}}},
+  {w:good.w+2},{sprite:{...good.sprite,scaleY:3}},{sprite:{...good.sprite,frame:{name:'__BASE',cutWidth:246,cutHeight:245}}}])assert.equal(nativeMagneticCrateVariant({...good,...patch}),undefined);
+});
+check('ten largest actual Cargo crates are bounded at210 cargo objects during gathering and170 in flight, with no new loads or emitter',f=>{
+ const boxes=Array.from({length:10},(_,i)=>nativeGeometryBox(f,'cargo-final-built-upper-yellow-large-246-246-frame',512,512,'large-'+i));
+ f.gather(boxes);assert.equal(f.activeCargo().length,210);assert.equal(f.c.objects.length,211);assert.equal(f.log.loads.length,32);
+ f.gather(boxes);assert.equal(f.activeCargo().length,210);f.at(1800);assert.equal(f.activeCargo().length,170);
+ for(const b of boxes)f.mode(b,'shot');f.effects.play('end',{castId:f.c.id,reason:'complete'},f.c);f.at(5000);assert.equal(f.activeCargo().length,170);
+ for(const b of boxes)f.mode(b,'drop');assert.equal(f.activeCargo().length,0);assert.equal(f.c.objects.length,0);
+});
 
 check('one actual entity removal clears only its crate record and owned purple sprites', f => {
   const a = f.box('a'), b = f.box('b', { x: 5000 }); f.gather([a, b]); const removed = f.record(a), other = f.record(b);

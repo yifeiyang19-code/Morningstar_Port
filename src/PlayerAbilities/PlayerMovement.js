@@ -24,6 +24,8 @@ export default class PlayerMovement {
     });
   }
 
+  get walkSpeed() { return this.config.runSpeed * (this.scene.encounter?.statuses?.movementMultiplier ?? 1); }
+
   baseBodyGravity() {
     const gravity = this.player?.body?.gravity?.y ?? 0;
     return this.jumpBurst && Math.abs(gravity - this.jumpBurst.appliedBodyGravity) < 1e-6
@@ -103,7 +105,7 @@ export default class PlayerMovement {
 
     if (scene.keyA.isDown) {
       moving = true;
-      player.setVelocityX(-this.config.runSpeed);
+      player.setVelocityX(-this.walkSpeed);
       player.setFlipX(true);
       this.updateHitbox();
 
@@ -111,7 +113,7 @@ export default class PlayerMovement {
       if (onGround) scene.playerParticleJuice?.emitRunDust?.(time, -1);
     } else if (scene.keyD.isDown) {
       moving = true;
-      player.setVelocityX(this.config.runSpeed);
+      player.setVelocityX(this.walkSpeed);
       player.setFlipX(false);
       this.updateHitbox();
 
@@ -284,7 +286,7 @@ export default class PlayerMovement {
 
       player.setPosition(nextCenterX, nextCenterY);
       body.reset(nextCenterX, nextCenterY);
-      body.setVelocityX(dir * this.config.runSpeed);
+      body.setVelocityX(dir * this.walkSpeed);
       this.lastAutoStepAt = time;
       return true;
     }

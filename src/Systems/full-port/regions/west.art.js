@@ -14,6 +14,26 @@ const parts={
 };
 export default {
  id:'west',parts,
+ initialize(art,s,data){
+  if(!data.westGreybox)return;
+  const draw=art.object;art.object=function(c,o,view){
+   if(o.kind==='westNote'){
+    if(o.x>view.x+view.w||o.x+900<view.x||o.y>view.y+view.h||o.y+60<view.y)return;
+    c.fillStyle='#e2e6e8';c.font=`${o.size}px Microsoft YaHei,sans-serif`;c.fillText(o.text,o.x,o.y);return;
+   }
+   if(o.kind==='westFormer'){c.fillStyle=o.fill;for(let x=o.x;x<o.x+o.w;x+=52)c.fillRect(x,o.y,30,o.h);return;}
+   return draw.call(this,c,o,view);
+  };
+  const boss=s.boss,frame=boss.frame,reference=s.add.sprite(2530,6272,boss.texture.key,frame.name).setOrigin(.5,1).setScale(400/frame.realHeight).setDepth(20);
+  reference.setData('westScaleReference',true);
+  const player=s.player,body=player.body;
+  s.add.sprite(2430-(body.center.x-player.x),6272-(body.bottom-player.y),player.texture.key,player.frame.name).setOrigin(player.originX,player.originY).setScale(player.scaleX,player.scaleY).setDepth(20).setData('westScaleReference',true);
+  s.events.once('postupdate',()=>{
+   const box=s.walkReview?.box;if(!box)return;
+   const b=document.createElement('button');b.textContent='导出左塔全塔灰盒';
+   b.onclick=async()=>{const {default:capture}=await import('../FullPortCapture.js');await capture(s,{bounds:[96,0,4384,6400],zoom:.48,filename:'West-tower-greybox-live.png'});};box.append(b);
+  });
+ },
  assets:[SHARED_ASSETS.lift,SHARED_ASSETS.elevator,SHARED_ASSETS.steel,SHARED_ASSETS.interior,SHARED_ASSETS.ramp,
   {"order":15,"type":"image","key":"production-west-cargo","url":"assets/images/rework/full-port/west-cargo-kit-v2.png"}],
 };

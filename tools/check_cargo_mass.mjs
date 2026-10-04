@@ -6,7 +6,7 @@ assert(m.front.every(c=>c.loose&&!c.fixed),'All foreground storage crates must p
 for(const b of m.beams)assert(d.solids.some(r=>r.id===b.id)&&!d.platforms.some(r=>r.id===b.id),`${b.tag} is a solid beam, including its underside`);
 assert.equal(d.cranes.length,2,'Exactly two portal cranes carry loads; summit frame and shore boom are separate');
 assert(m.features.some(f=>f.tag==='C3')&&m.features.some(f=>f.tag==='D'));
-assert(d.solids.some(p=>p.tag==='A2'&&p.x===3232&&p.y===FLOORS['3F']&&p.x+p.w===4350),'A2 joins the actual 3F arrival and R5 without a gap');
+assert(d.solids.some(p=>p.tag==='A2'&&p.x===3232&&p.y===4096&&p.x+p.w===4350),'Approved Cargo A2 remains at y4096 and joins R5 without a gap');
 assert(d.platforms.some(p=>p.name==='Broken bridge main'&&p.x===3232&&p.y===128),'A1 is continuous with the tower roof');
 assert(d.stairs.some(p=>p.tag==='E'&&p.x1===11064&&p.x2===11664),'Cargo has an actual playable quay slope');
 const hit=(a,b)=>Math.min(a.x+a.w,b.x+b.w)>Math.max(a.x,b.x)+.01&&Math.min(a.y+a.h,b.y+b.h)>Math.max(a.y,b.y)+.01;
@@ -19,7 +19,7 @@ for(const plane of ['front','rear'])for(const c of m[plane]){
 }
 for(const p of m.posts)assert.equal(p.y+p.h,6272,`${p.tag} reaches G`);
 for(const b of m.beams)for(const tag of b.supports){const p=m.posts.find(p=>p.tag===tag);assert(p&&p.x>=b.x&&p.x+p.w<=b.x+b.w&&p.y<=b.y+b.h,`${b.tag} is borne by ${tag}`);}
-assert(Math.abs(Math.min(...m.front.map(c=>c.y),...m.rear.map(c=>c.y))-FLOORS['5F'])<=128,'Cargo silhouette approaches 5F');
+assert(Math.abs(Math.min(...m.front.map(c=>c.y),...m.rear.map(c=>c.y))-2560)<=128,'Approved Cargo silhouette stays at y2560 independently of the rebuilt tower floors');
 assert(m.front.some(c=>c.w===c.h)&&m.front.some(c=>c.w/c.h>=2),'Square and long front crates');
 assert(m.front.some(c=>c.h===176)&&m.front.some(c=>c.h===512),'Several crate sizes');
 assert(m.rear.length>m.front.length&&!d.crates.some(c=>c.plane==='rear'),'Rear cargo provides depth without hidden collision');

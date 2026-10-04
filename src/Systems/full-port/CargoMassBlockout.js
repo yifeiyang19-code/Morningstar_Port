@@ -135,7 +135,7 @@ export const CARGO_MASS_ROUTE=[
  {name:'第六层左箱前',x:4990,y:3584},
  {name:'第六层左箱顶',x:4770,y:3328,jump:true},
  {name:'从第六层左端落回 A2',x:4320,y:4096},
- {name:'沿 A2 进入左塔 3F',x:3000,y:4096},
+ {name:'沿 A2 进入左塔接驳面',x:3168,y:4096},
  {name:'沿 A2 返回 Cargo',x:4385,y:4096},
  {name:'R5 第一箱前',x:4840,y:4096},
  {name:'R5 第一箱顶',x:5250,y:3920,jump:'single'},
@@ -152,5 +152,5 @@ export const CARGO_MASS_ROUTE=[
  {name:'R7 走道',x:5320,y:3072},
  {name:'山顶箱前',x:5680,y:3072},
  {name:'山顶第一箱',x:5900,y:2816,jump:true},
- {name:'山顶大方箱，与 5F 同高',x:6450,y:2560,jump:true}
+ {name:'山顶大方箱，Cargo 原顶高',x:6450,y:2560,jump:true}
 ];

@@ -1,0 +1,696 @@
+{
+  "schemaVersion": 1,
+  "region": "underEast",
+  "status": "approved-concept-production-modules-awaiting-live-review",
+  "scale": {
+    "numerator": 25,
+    "denominator": 12
+  },
+  "palette": "assets/palettes/underEast.png",
+  "collision": false,
+  "damage": false,
+  "clock": "world",
+  "assets": [
+    {
+      "id": "room-base",
+      "file": "room-base.png",
+      "type": "image",
+      "width": 1263,
+      "height": 511,
+      "provenance": "现有素材改造",
+      "source": "approved monitor-wall-camera bitmap, native crop/repeated segments; palette cleanup"
+    },
+    {
+      "id": "ceiling",
+      "file": "ceiling.png",
+      "type": "image",
+      "width": 1263,
+      "height": 31,
+      "provenance": "现有素材改造",
+      "source": "approved monitor-wall-camera bitmap, native crop/repeated segments; palette cleanup"
+    },
+    {
+      "id": "west-wall",
+      "file": "west-wall.png",
+      "type": "image",
+      "width": 46,
+      "height": 480,
+      "provenance": "现有素材改造",
+      "source": "approved monitor-wall-camera bitmap, native crop/repeated segments; palette cleanup"
+    },
+    {
+      "id": "floor",
+      "file": "floor.png",
+      "type": "image",
+      "width": 1475,
+      "height": 38,
+      "provenance": "现有素材改造",
+      "source": "approved monitor-wall-camera bitmap, native crop/repeated segments; palette cleanup"
+    },
+    {
+      "id": "console",
+      "file": "console.png",
+      "type": "image",
+      "width": 134,
+      "height": 25,
+      "provenance": "现有素材改造",
+      "source": "approved monitor-wall-camera bitmap, native crop/repeated segments; palette cleanup"
+    },
+    {
+      "id": "console-left",
+      "file": "console-left.png",
+      "type": "image",
+      "width": 35,
+      "height": 14,
+      "provenance": "现有素材改造",
+      "source": "approved monitor-wall-camera bitmap, native crop/repeated segments; palette cleanup"
+    },
+    {
+      "id": "console-right",
+      "file": "console-right.png",
+      "type": "image",
+      "width": 35,
+      "height": 14,
+      "provenance": "现有素材改造",
+      "source": "approved monitor-wall-camera bitmap, native crop/repeated segments; palette cleanup"
+    },
+    {
+      "id": "main-feed",
+      "file": "main-feed.png",
+      "type": "image",
+      "width": 319,
+      "height": 80,
+      "provenance": "现有素材改造",
+      "source": "approved monitor-wall-camera bitmap, native crop/repeated segments; palette cleanup"
+    },
+    {
+      "id": "record-feed",
+      "file": "record-feed.png",
+      "type": "image",
+      "width": 115,
+      "height": 62,
+      "provenance": "现有素材改造",
+      "source": "approved monitor-wall-camera bitmap, native crop/repeated segments; palette cleanup"
+    },
+    {
+      "id": "snow-standard",
+      "file": "snow-standard.png",
+      "type": "spritesheet",
+      "width": 944,
+      "height": 65,
+      "provenance": "现有素材改造",
+      "source": "approved monitor-wall-camera bitmap, native crop/repeated segments; palette cleanup",
+      "frameWidth": 118,
+      "frameHeight": 65,
+      "frameCount": 8,
+      "states": [
+        "vertical-roll-0",
+        "vertical-roll-1",
+        "vertical-roll-2",
+        "vertical-roll-3",
+        "vertical-roll-4",
+        "vertical-roll-5",
+        "vertical-roll-6",
+        "vertical-roll-7"
+      ]
+    },
+    {
+      "id": "snow-small",
+      "file": "snow-small.png",
+      "type": "spritesheet",
+      "width": 792,
+      "height": 51,
+      "provenance": "现有素材改造",
+      "source": "approved monitor-wall-camera bitmap, native crop/repeated segments; palette cleanup",
+      "frameWidth": 99,
+      "frameHeight": 51,
+      "frameCount": 8,
+      "states": [
+        "vertical-roll-0",
+        "vertical-roll-1",
+        "vertical-roll-2",
+        "vertical-roll-3",
+        "vertical-roll-4",
+        "vertical-roll-5",
+        "vertical-roll-6",
+        "vertical-roll-7"
+      ]
+    },
+    {
+      "id": "normal-standard",
+      "file": "normal-standard.png",
+      "type": "image",
+      "width": 118,
+      "height": 65,
+      "provenance": "现有素材改造",
+      "source": "approved monitor-wall-camera bitmap, native crop/repeated segments; palette cleanup"
+    },
+    {
+      "id": "normal-small",
+      "file": "normal-small.png",
+      "type": "image",
+      "width": 99,
+      "height": 51,
+      "provenance": "现有素材改造",
+      "source": "approved monitor-wall-camera bitmap, native crop/repeated segments; palette cleanup"
+    },
+    {
+      "id": "central-glow",
+      "file": "central-glow.png",
+      "type": "image",
+      "width": 672,
+      "height": 340,
+      "provenance": "需要新画（已制作）",
+      "source": "built-in imagegen reference edit of the approved camera concept; isolated transparent emission, native grid and regional palette"
+    },
+    {
+      "id": "floor-glow",
+      "file": "floor-glow.png",
+      "type": "image",
+      "width": 672,
+      "height": 38,
+      "provenance": "需要新画（已制作）",
+      "source": "same generated light bitmap, native floor-only segment"
+    },
+    {
+      "id": "record-glow",
+      "file": "record-glow.png",
+      "type": "image",
+      "width": 216,
+      "height": 144,
+      "provenance": "现有素材改造",
+      "source": "approved monitor-wall-camera bitmap, native crop/repeated segments; palette cleanup"
+    },
+    {
+      "id": "snow-glow",
+      "file": "snow-glow.png",
+      "type": "image",
+      "width": 180,
+      "height": 120,
+      "provenance": "现有素材改造",
+      "source": "approved monitor-wall-camera bitmap, native crop/repeated segments; palette cleanup"
+    },
+    {
+      "id": "scan-main",
+      "file": "scan-main.png",
+      "type": "image",
+      "width": 319,
+      "height": 2,
+      "provenance": "现有素材改造",
+      "source": "approved monitor-wall-camera bitmap, native crop/repeated segments; palette cleanup"
+    },
+    {
+      "id": "scan-record",
+      "file": "scan-record.png",
+      "type": "image",
+      "width": 115,
+      "height": 2,
+      "provenance": "现有素材改造",
+      "source": "approved monitor-wall-camera bitmap, native crop/repeated segments; palette cleanup"
+    },
+    {
+      "id": "scan-mini",
+      "file": "scan-mini.png",
+      "type": "image",
+      "width": 35,
+      "height": 1,
+      "provenance": "现有素材改造",
+      "source": "approved monitor-wall-camera bitmap, native crop/repeated segments; palette cleanup"
+    },
+    {
+      "id": "spark-flash",
+      "file": "spark-flash.png",
+      "type": "spritesheet",
+      "width": 384,
+      "height": 64,
+      "provenance": "现有素材改造",
+      "source": "approved monitor-wall-camera bitmap, native crop/repeated segments; palette cleanup",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frameCount": 6,
+      "pivot": {
+        "x": 32,
+        "y": 32
+      },
+      "states": [
+        "ignition",
+        "growth",
+        "burst",
+        "falloff",
+        "embers",
+        "extinguish"
+      ]
+    },
+    {
+      "id": "spark-glow",
+      "file": "spark-glow.png",
+      "type": "image",
+      "width": 64,
+      "height": 64,
+      "provenance": "现有素材改造",
+      "source": "approved spark burst frame, offline soft local light overlay, palette cleanup"
+    },
+    {
+      "id": "spark-particle",
+      "file": "spark-particle.png",
+      "type": "image",
+      "width": 2,
+      "height": 2,
+      "provenance": "现有素材改造",
+      "source": "approved monitor-wall-camera bitmap, native crop/repeated segments; palette cleanup",
+      "pivot": {
+        "x": 1,
+        "y": 1
+      }
+    },
+    {
+      "id": "cut-lead-A",
+      "file": "cut-lead-A.png",
+      "type": "image",
+      "width": 7,
+      "height": 22,
+      "provenance": "现有素材改造",
+      "source": "approved camera cable raster; native cropped/repeated lead and transparent cleanup"
+    },
+    {
+      "id": "cut-lead-B",
+      "file": "cut-lead-B.png",
+      "type": "image",
+      "width": 7,
+      "height": 167,
+      "provenance": "现有素材改造",
+      "source": "approved camera cable raster; native cropped/repeated lead and transparent cleanup"
+    },
+    {
+      "id": "cut-lead-C",
+      "file": "cut-lead-C.png",
+      "type": "image",
+      "width": 7,
+      "height": 25,
+      "provenance": "现有素材改造",
+      "source": "approved camera cable raster; native cropped/repeated lead and transparent cleanup"
+    },
+    {
+      "id": "lift-shaft-wall",
+      "file": "lift-shaft-wall.png",
+      "type": "image",
+      "width": 212,
+      "height": 688,
+      "provenance": "现有素材改造",
+      "source": "approved room wall raster, repeated native panel joins, one palette shade darker; behind original rails/car"
+    },
+    {
+      "id": "lift-ceiling-extension",
+      "file": "lift-ceiling-extension.png",
+      "type": "image",
+      "width": 154,
+      "height": 31,
+      "provenance": "现有素材改造",
+      "source": "approved ceiling repeated/cropped at native density, outside shared shaft"
+    },
+    {
+      "id": "lift-shaft-collar",
+      "file": "lift-shaft-collar.png",
+      "type": "image",
+      "width": 212,
+      "height": 31,
+      "provenance": "现有素材改造",
+      "source": "approved ceiling native segments with rail aperture; rear trim, preserves full shared collision opening"
+    },
+    {
+      "id": "lift-exterior-wall",
+      "file": "lift-exterior-wall.png",
+      "type": "image",
+      "width": 154,
+      "height": 872,
+      "provenance": "现有素材改造",
+      "source": "approved thick room wall metal face and edge, native repeats on existing world boundary"
+    },
+    {
+      "id": "lift-floor-extension",
+      "file": "lift-floor-extension.png",
+      "type": "image",
+      "width": 154,
+      "height": 38,
+      "provenance": "现有素材改造",
+      "source": "approved native floor repeated across existing outer boundary base"
+    },
+    {
+      "id": "lift-door-surround",
+      "file": "lift-door-surround.png",
+      "type": "image",
+      "width": 247,
+      "height": 148,
+      "provenance": "现有素材改造",
+      "source": "approved room steel lintel and jamb raster; existing entire 211x132 cabin/frame bbox cut out"
+    },
+    {
+      "id": "lift-threshold",
+      "file": "lift-threshold.png",
+      "type": "image",
+      "width": 211,
+      "height": 12,
+      "provenance": "现有素材改造",
+      "source": "approved steel floor raster, native plate begins at existing feet y7808"
+    },
+    {
+      "id": "lift-call-wallplate",
+      "file": "lift-call-wallplate.png",
+      "type": "image",
+      "width": 58,
+      "height": 74,
+      "provenance": "现有素材改造",
+      "source": "approved wall panel raster and native seam bezel, behind unchanged call button/lamp"
+    },
+    {
+      "id": "lift-floor-indicator-lit",
+      "file": "lift-floor-indicator-lit.png",
+      "type": "image",
+      "width": 35,
+      "height": 14,
+      "provenance": "现有素材改造",
+      "source": "approved small console screen housing; B2 text uses existing project UI font, palette cleanup"
+    },
+    {
+      "id": "lift-floor-indicator-off",
+      "file": "lift-floor-indicator-off.png",
+      "type": "image",
+      "width": 35,
+      "height": 14,
+      "provenance": "现有素材改造",
+      "source": "same native B2 indicator dim state, world-clock sampled from actual east car landing"
+    },
+    {
+      "id": "lift-floor-light",
+      "file": "lift-floor-light.png",
+      "type": "image",
+      "width": 302,
+      "height": 38,
+      "provenance": "现有素材改造",
+      "source": "approved cyan floor projection texture, native crop only; no generated geometry or stretch"
+    }
+  ],
+  "static": [
+    {
+      "assetId": "room-base",
+      "x": 29376,
+      "y": 6744,
+      "depth": -75
+    },
+    {
+      "assetId": "ceiling",
+      "x": 29376,
+      "y": 6744,
+      "depth": 24
+    },
+    {
+      "assetId": "west-wall",
+      "x": 29376,
+      "y": 6808,
+      "depth": 24
+    },
+    {
+      "assetId": "floor",
+      "x": 29376,
+      "y": 7808,
+      "depth": 24
+    },
+    {
+      "assetId": "console",
+      "x": 30340,
+      "y": 7756,
+      "depth": -60
+    },
+    {
+      "assetId": "cut-lead-A",
+      "x": 31277.583333333332,
+      "y": 7268.25,
+      "depth": -67
+    },
+    {
+      "assetId": "cut-lead-B",
+      "x": 31737.583333333332,
+      "y": 6894.166666666667,
+      "depth": -67
+    },
+    {
+      "assetId": "cut-lead-C",
+      "x": 31149.583333333332,
+      "y": 7494,
+      "depth": -67
+    },
+    {
+      "assetId": "lift-shaft-wall",
+      "x": 32008,
+      "y": 6376,
+      "depth": -30
+    },
+    {
+      "assetId": "lift-ceiling-extension",
+      "x": 32448,
+      "y": 6744,
+      "depth": 25
+    },
+    {
+      "assetId": "lift-shaft-collar",
+      "x": 32008,
+      "y": 6744,
+      "depth": -21
+    },
+    {
+      "assetId": "lift-floor-extension",
+      "x": 32448,
+      "y": 7808,
+      "depth": 24
+    },
+    {
+      "assetId": "lift-exterior-wall",
+      "x": 32448,
+      "y": 6376,
+      "depth": 24.5
+    },
+    {
+      "assetId": "lift-door-surround",
+      "x": 31970.708333333332,
+      "y": 7524.666666666667,
+      "depth": 25
+    },
+    {
+      "assetId": "lift-threshold",
+      "x": 32008.208333333332,
+      "y": 7808,
+      "depth": 25
+    },
+    {
+      "assetId": "lift-call-wallplate",
+      "x": 31860,
+      "y": 7640,
+      "depth": 10
+    }
+  ],
+  "feeds": [
+    {
+      "panelId": "underEast-screen-01",
+      "type": "working",
+      "assetId": "main-feed",
+      "x": 30220,
+      "y": 7036,
+      "scanAssetId": "scan-main",
+      "scanRangeWorld": 162,
+      "lightAssetId": "central-glow",
+      "lightX": 29852.916666666668,
+      "lightY": 7098,
+      "lightAlpha": 0.62
+    },
+    {
+      "panelId": "underEast-screen-02",
+      "type": "working",
+      "assetId": "record-feed",
+      "x": 30965.416666666668,
+      "y": 6956.333333333333,
+      "scanAssetId": "scan-record",
+      "scanRangeWorld": 122,
+      "lightAssetId": "record-glow",
+      "lightX": 30732,
+      "lightY": 7110,
+      "lightAlpha": 0.12
+    },
+    {
+      "panelId": "underEast-screen-03",
+      "type": "snow",
+      "assetId": "snow-standard",
+      "x": 29592.5,
+      "y": 6956.333333333333,
+      "frameMs": 90,
+      "normalAssetId": "normal-standard",
+      "lightAssetId": "snow-glow",
+      "lightX": 29534.166666666668,
+      "lightY": 7008.416666666667,
+      "lightAlpha": 0.08
+    },
+    {
+      "panelId": "underEast-screen-05",
+      "type": "snow",
+      "assetId": "snow-standard",
+      "x": 29592.5,
+      "y": 7168.833333333333,
+      "frameMs": 90,
+      "normalAssetId": "normal-standard",
+      "lightAssetId": "snow-glow",
+      "lightX": 29534.166666666668,
+      "lightY": 7220.916666666667,
+      "lightAlpha": 0.08
+    },
+    {
+      "panelId": "underEast-screen-07",
+      "type": "snow",
+      "assetId": "snow-standard",
+      "x": 31271.666666666668,
+      "y": 6956.333333333333,
+      "frameMs": 90,
+      "normalAssetId": "normal-standard",
+      "lightAssetId": "snow-glow",
+      "lightX": 31213.333333333332,
+      "lightY": 7008.416666666667,
+      "lightAlpha": 0.08
+    },
+    {
+      "panelId": "underEast-screen-10",
+      "type": "snow",
+      "assetId": "snow-small",
+      "x": 30209.166666666668,
+      "y": 7377.166666666667,
+      "frameMs": 90,
+      "normalAssetId": "normal-small",
+      "lightAssetId": "snow-glow",
+      "lightX": 30150.833333333332,
+      "lightY": 7429.25,
+      "lightAlpha": 0.08
+    },
+    {
+      "panelId": "underEast-console-mini-left",
+      "type": "working",
+      "assetId": "console-left",
+      "x": 30371.666666666668,
+      "y": 7725.083333333334,
+      "scanAssetId": "scan-mini",
+      "scanRangeWorld": 26
+    },
+    {
+      "panelId": "underEast-console-mini-right",
+      "type": "working",
+      "assetId": "console-right",
+      "x": 30467.5,
+      "y": 7725.083333333334,
+      "scanAssetId": "scan-mini",
+      "scanRangeWorld": 26
+    }
+  ],
+  "ambientLights": [
+    {
+      "assetId": "floor-glow",
+      "x": 29852.916666666668,
+      "y": 7806.333333333334,
+      "role": "central",
+      "depth": 25,
+      "alpha": 0.6
+    },
+    {
+      "assetId": "lift-floor-light",
+      "x": 31818,
+      "y": 7808,
+      "role": "lift-floor",
+      "liftId": "east",
+      "floorY": 7808,
+      "depth": 25,
+      "alpha": 0.7
+    }
+  ],
+  "sparks": {
+    "flashAssetId": "spark-flash",
+    "particleAssetId": "spark-particle",
+    "glowAssetId": "spark-glow",
+    "glowAlpha": 0.6,
+    "flashDurationsMs": [
+      35,
+      25,
+      30,
+      40,
+      50,
+      70
+    ],
+    "sources": [
+      {
+        "id": "A",
+        "x": 31288,
+        "y": 7312
+      },
+      {
+        "id": "B",
+        "x": 31748,
+        "y": 7240
+      },
+      {
+        "id": "C",
+        "x": 31160,
+        "y": 7544
+      }
+    ],
+    "intervalMs": [
+      4000,
+      15000
+    ],
+    "gravity": 900,
+    "bounce": 1,
+    "floorY": 7808
+  },
+  "geometryLocked": true,
+  "elevatorMaterialReference": "assets/images/rework/full-port/lift-doors/440-frame.png",
+  "landingIndicators": [
+    {
+      "assetId": "lift-floor-indicator-lit",
+      "offAssetId": "lift-floor-indicator-off",
+      "x": 32191.541666666668,
+      "y": 7527,
+      "depth": 25,
+      "liftId": "east",
+      "floorY": 7808
+    }
+  ],
+  "liftRoomIntegration": {
+    "collision": false,
+    "liftAssetChanged": false,
+    "shaft": [
+      32008,
+      6376,
+      440,
+      1432
+    ],
+    "outerWall": [
+      32448,
+      6376,
+      320,
+      1816
+    ],
+    "roomFloorY": 7808,
+    "originalCarFrame": [
+      32008.208333333332,
+      7558,
+      439.58333333333337,
+      275
+    ],
+    "surroundAperture": [
+      18,
+      16,
+      211,
+      132
+    ],
+    "buttonAnchor": [
+      31918,
+      7808
+    ],
+    "lightSource": "actual east car at B2 and actual door fraction",
+    "backWallPaletteShade": "#1b2c38",
+    "worldClock": true
+  }
+}

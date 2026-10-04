@@ -5,7 +5,16 @@ export function buildBridge(ctx){
  // Removed span and recovery ledges are absent from physics, navigation and art.
  for(const [x,end,y] of [[160,3232,128],[3232,5184,128],[5510,8470,320],[12960,17140,480],[17500,21140,288],[21500,25596,128],[25956,29376,128],[29376,32448,128]]){
    const r=deck('Broken bridge main',x,y,end-x,80);r.breakable=true;
-   d.art.push({id:nextId(),kind:'trussRun',x,y:y+86,w:end-x,h:210,layer:8});
+   const truss={id:nextId(),kind:'trussRun',x,y:y+86,w:end-x,h:210,layer:8};
+   d.art.push(truss);
+   // Immutable texture roots survive core-owned collision/art splitting.
+   const spanKey=x===3232?'cargo-hover-west':x===5510?'cargo-hover-east':null;
+   if(spanKey){
+     const meta={bridgeSpanKey:spanKey,bridgeRootId:r.id,bridgeStartX:x,bridgeEndX:end,
+       bridgeDeckY:y,bridgeStyle:'cargo-hover',bridgeOriginalStartState:x===5510?'blast':'joined',
+       bridgeOriginalEndState:x===3232?'blast':'joined'};
+     Object.assign(r,meta);Object.assign(d.art.find(o=>o.id===r.id),meta);Object.assign(truss,meta);
+   }
  }
  // 2026-10-01: Cargo gap recovery platform removed by user; retain later object IDs.
  nextId();

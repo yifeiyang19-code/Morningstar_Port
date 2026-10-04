@@ -1,6 +1,8 @@
 # 浏览器自动验收
 
-磁轨牵引v2：`node tools/check_full_port_magnetic.mjs`、`node tools/acceptance_magnetic.cjs`。后者固定8003端口、自启Edge，运行前关闭占用该端口的预览。明确定位玩家/Boss、隔离其他招式、指定施放及狂暴阶段；地图箱体、生命与时钟不改写。用真实方向/空格/Dash/Q/F验证完整五箱、磁化追踪、Blink解除、反弹、跨区停止、现有两箱的整轮躲避（Space/双击D、Dash后二段跳、第二发Q）、穿现有地形命中、引导追踪箱撞Boss、六箱狂暴、M/R；不代表连续全图通行或自然AI平衡。截图、PASS/FAIL及失败状态/日志、追踪与整套录像位于`artifacts/acceptance/boss-magnetic/<UTC时间>/`，另自动导出`full-cast.webm`与`full-cast-quarter-speed.webm`；安装录像编码器需`npx playwright install ffmpeg`，或提供`FFMPEG_PATH`。巡览DOM面板只在测试中隐藏，保留正式1920×1080/0.48镜头、HUD和小地图。
+井道喷流v2（2026-10-02）：`node tools/check_full_port_shaft_jet.mjs`、`node tools/check_full_port_status_effects.mjs`、`node tools/acceptance_shaft_jet.cjs`。多柱/推进前锋/持续/衰减、100首次伤害+250ms灼烧/300共用上限、禁自然回血、2秒衰减减速、Dash免疫及电梯最高停靠层。实机明确初始定位、持有其他Boss攻击和单次施放，后续真实A/D/Dash/E/M/R；截图、状态/日志、源码SHA256及trace只留本地`artifacts/acceptance/boss-shaft-jet/<UTC时间>/`。新蒸汽/范围预警尚未接入，现截图不作为新美术完成证据；接口与推荐参数见`Boss-shaft-jet-integration.md`。
+
+磁轨牵引v2：`node tools/check_full_port_magnetic.mjs`、`node tools/acceptance_magnetic.cjs --visuals`。后者自启Edge及私有快照端口，保留8003预览；明确定位玩家/Boss、隔离其他招式、指定施放及狂暴阶段，地图箱体、生命与时钟不改写。真实方向/空格/Dash/Q/F覆盖完整五箱、磁化追踪、Blink解除、反弹、跨区停止、两箱整轮躲避、穿现有地形命中、追踪箱撞Boss、六箱狂暴、M/R；新增自然命中后货箱继续可见飞行、同箱只判定一次、紫光跟随及蓝机体各阶段同步；--visuals追加东西两组逐箱吸附/锁定/发射/命中后200距离/射程终点同帧实际PNG紫像素检查，以及远箱渐晃渐亮、等齐射结束才追踪的真实保护流程。50箱27型适配检查不等于50箱各自完整飞行实测。不是连续全图通行或自然AI平衡。截图、PASS/FAIL、失败状态/日志、源码与磁轨素材SHA256和trace在`artifacts/acceptance/boss-magnetic/<UTC时间>/`，只留本地。默认不录视频，显式`--video`才生成录像并需ffmpeg；安装编码器可用`npx playwright install ffmpeg`或提供`FFMPEG_PATH`。测试只隐藏巡览DOM面板，正式1920×1080/0.48镜头、HUD与小地图保持。
 
 清道夫真实推箱组合：`node tools/acceptance_scavenger_push.cjs`。脚本使用 boss-core 的 8003 端口，运行前关闭占用该端口的预览；从 Cargo / 东地下的正式区域入口开始，以 A/D、空格和双击方向键走到箱旁、上箱、推箱和脱离。仅定位并固定 Boss、隔离其他自动技能和指定单招，不改玩家/箱体坐标、生命、时钟或地图。检查地面电面随邻箱改变轮廓、箱顶电面随实际推箱平移、Dash 期间免伤、离开后无残留伤害、六秒到期和 R 清理，输出 PASS/FAIL、截图、状态与追踪到 `artifacts/acceptance/scavenger-push/<UTC时间>/`。未覆盖真实摧毁承载箱、全部斜坡/箱堆组合或自然全技能战斗；Cargo 上层货架先挡住落雷的箱顶不作为箱顶承载用例。
 
