@@ -556,7 +556,14 @@ function installG02(art,s,data){
   return null;
  }
  function bounds(o){
-  const before=original.bounds.call(this,o),root=!legacy&&owner(o);
+  const before=original.bounds.call(this,o);
+  if(legacy)return before;
+  // Core repair dirt is an anonymous deck envelope. It still has to include
+  // the authored torn metal above the deck, especially for overview clipping.
+  let root=owner(o);
+  if(!root&&o.kind==='deck'&&o.id===undefined&&o.bridgeStyle===undefined&&o.bridgeSpanKey===undefined&&o.bridgeRootId===undefined){
+   root=[...roots.values()].find(r=>Math.abs(o.y-r.scope.root[1])<=EPS&&o.x<r.scope.x+r.scope.w&&o.x+o.w>r.scope.x);
+  }
   if(!root)return before;
   const scope=root.scope,left=Math.max(o.x,scope.x),right=Math.min(o.x+o.w,scope.x+scope.w);
   if(right-left<=EPS)return before;
