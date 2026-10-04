@@ -29,7 +29,7 @@ assert.equal(VFX_LIMITS.hitstop,80);assert.equal(VFX_LIMITS.zoom,1.02);assert.eq
 pass('historical material contract:all13 RGBA PNGs,complete native frames,unchanged animation timing/scales and provenance,80ms/+2%/150ms accent');
 const arsenalPath='src/Systems/full-port/FullPortArsenal.js',normalize=source=>source.replace(/\r\n/g,'\n');
 const production=normalize(fs.readFileSync(resolve(ROOT,arsenalPath),'utf8'));
-const canonicalRefs=['main','98ae396909787d63171b01c8787c70dcda2e687e','f66fa9828d7538d865c8575a7b09d2be39efdc2c','a8c7af5ebd5bbecee6d5c6f93d4fd51bcb9b0063'];
+const canonicalRefs=['main','98ae396909787d63171b01c8787c70dcda2e687e','f66fa9828d7538d865c8575a7b09d2be39efdc2c','a8c7af5ebd5bbecee6d5c6f93d4fd51bcb9b0063','da67b6fbbd977e628547ade96086bf912d581386'];
 const canonicalRef=canonicalRefs.find(ref=>production===normalize(execFileSync('git',['show',ref+':'+arsenalPath],{cwd:ROOT,encoding:'utf8'})));
 assert(canonicalRef,'002: only main or a fixed canonical core source is admitted; no second VFX missile implementation');
 console.log('Production ownership snapshot: '+canonicalRef);

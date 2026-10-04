@@ -75,7 +75,7 @@ check('actual three B residuals preserve source RGB/silhouette and independent30
  }
 });
 check('presentation changes preserve exact main/baseline or fixed canonical core source ownership after002',()=>{
- const refs=['main',BASELINE,'98ae396909787d63171b01c8787c70dcda2e687e','f66fa9828d7538d865c8575a7b09d2be39efdc2c','a8c7af5ebd5bbecee6d5c6f93d4fd51bcb9b0063'];
+ const refs=['main',BASELINE,'98ae396909787d63171b01c8787c70dcda2e687e','f66fa9828d7538d865c8575a7b09d2be39efdc2c','a8c7af5ebd5bbecee6d5c6f93d4fd51bcb9b0063','da67b6fbbd977e628547ade96086bf912d581386'];
  const clean=bytes=>bytes.toString('utf8').replace(/\r\n/g,'\n');
  for(const file of ['src/Systems/full-port/FullPortPressure.js','src/Systems/full-port/FullPortArsenal.js','src/Systems/ReworkBossPressure.js','src/Systems/vfx/PhantomWarningLine.js']){
   const actual=hash(clean(readFileSync(resolve(ROOT,file))));

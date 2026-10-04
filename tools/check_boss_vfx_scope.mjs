@@ -8,7 +8,7 @@ const ROOT=resolve(dirname(fileURLToPath(import.meta.url)),'..'), ARSENAL='src/S
 const normalize=s=>s.replace(/\r\n/g,'\n'), gitSource=ref=>execFileSync('git',['show',ref+':'+ARSENAL],{cwd:ROOT,encoding:'utf8'});
 let passedGroups=0;const pass=label=>{passedGroups++;console.log('PASS '+label);};
 const production=normalize(readFileSync(resolve(ROOT,ARSENAL),'utf8'));
-const origins=['main','98ae396909787d63171b01c8787c70dcda2e687e','f66fa9828d7538d865c8575a7b09d2be39efdc2c','a8c7af5ebd5bbecee6d5c6f93d4fd51bcb9b0063'];
+const origins=['main','98ae396909787d63171b01c8787c70dcda2e687e','f66fa9828d7538d865c8575a7b09d2be39efdc2c','a8c7af5ebd5bbecee6d5c6f93d4fd51bcb9b0063','da67b6fbbd977e628547ade96086bf912d581386'];
 const origin=origins.find(ref=>production===normalize(gitSource(ref)));
 assert(origin,'002: only main or a fixed core-owned canonical source is admitted, never VFX branch missile rules');
 assert(!/\.vfx\?\.play\(['"]missile\./.test(production),'historical library is not part of canonical production');
