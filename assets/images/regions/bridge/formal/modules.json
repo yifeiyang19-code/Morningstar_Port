@@ -14,10 +14,10 @@
   "palette": "../cargo-hover/bridge-cargo-palette.png",
   "repeatPhase": "original bridgeStartX, never fracture child x or BR repair segment boundaries",
   "activeFormalSpans": [
-    "bridge-formal-sp03"
+    "bridge-formal-sp03",
+    "bridge-formal-sp04"
   ],
   "plannedFormalSpans": [
-    "bridge-formal-sp04",
     "bridge-formal-sp05",
     "bridge-formal-sp06"
   ],
