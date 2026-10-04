@@ -303,6 +303,10 @@ check('shared mixer pause freezes existing candidate voices and rejects new impa
   assert(f.clock.worldPaused, 'The second impact really owns a fresh world hitstop');
   f.advanceUi(VFX_LIMITS.hitstop, { render: true });
   assert.equal(f.clock.worldPaused, false, 'The real clock releases its own finite hitstop');
+  assert.equal(f.clock.worldDelta, 0, 'The expiry frame itself advanced no world time');
+  f.advance(1, { render: true });
+  assert(f.clock.worldDelta > 0, 'Transport resumes only after a real positive world frame');
+  f.audio.update(1);
   assert(f.voices.every(s => s.paused), 'Hitstop expiry must not release manual audio pause');
   f.audio.setPaused(false); assert(f.voices.every(s => !s.paused)); f.finish();
 });
