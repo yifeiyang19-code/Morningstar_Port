@@ -118,14 +118,14 @@ exports.run=async function({page,report,out,step,frames,tap,wait,measure,assertC
   });
   await step('turret-nearest-native-eight-world-seconds-and-weak-fire',async()=>{
    await fresh();await open();const before=await read(),eligible=before.turrets.filter(t=>!t.owner&&t.state!=='linking'&&!(t.remaining>0));eligible.sort((a,b)=>Math.hypot(a.x-before.boss.x,a.roof-before.boss.y)-Math.hypot(b.x-before.boss.x,b.roof-before.boss.y));
-   const fired=await command(1);assert(fired.ok);assert.equal(fired.event.params.turretId,eligible[0].id);assert.equal(fired.event.params.durationMs,8000);assert.equal(fired.state.console.power,80);
+   const fired=await command(1);assert(fired.ok);assert.equal(fired.event.params.turretId,eligible[0].id);report.turret={nominalDurationMs:fired.event.params.durationMs};write();assert(Number.isFinite(fired.event.params.durationMs)&&Math.abs(fired.event.params.durationMs-8000)<=1e-7,'Derived nominal turret duration remains 8000 world ms within 1e-7 floating-point arithmetic error');assert.equal(fired.state.console.power,80);
    const id=fired.event.params.turretId,until=fired.state.turrets.find(t=>t.id===id).until;await close();await wait(id=>window.__consoleEffectsShots.some(row=>row.id===id),id);
    await wait(({id,until})=>{const r=window.__consoleEffectsRead(),t=r.turrets.find(t=>t.id===id);return r.worldMs>=until&&!t.automatic&&t.owner===null;},{id,until},18000);
    const shots=await page.evaluate(id=>window.__consoleEffectsShots.filter(row=>row.id===id),id);assert(shots.length>=75&&shots.length<=81,'Native ten-per-second automatic stream');assert(shots.every(row=>row.firepower===.5));assert(shots.at(-1).worldMs<until+1);
    const expired=await read();assert.equal(expired.turrets.find(t=>t.id===id).remaining,0,'Expired device clears its ammunition busy marker');
-   await open();const available=await read(),reuse=await command(1);assert(reuse.ok);assert.equal(reuse.event.params.turretId,id);assert.equal(reuse.state.console.power,available.console.power-20);assert.equal(reuse.event.params.durationMs,8000);await close();
+   await open();const available=await read(),reuse=await command(1);assert(reuse.ok);assert.equal(reuse.event.params.turretId,id);assert.equal(reuse.state.console.power,available.console.power-20);report.turret.reuseDurationMs=reuse.event.params.durationMs;write();assert(Number.isFinite(reuse.event.params.durationMs)&&Math.abs(reuse.event.params.durationMs-8000)<=1e-7,'Reused turret nominal duration remains 8000 world ms within 1e-7 floating-point arithmetic error');await close();
    const reuseUntil=reuse.state.turrets.find(t=>t.id===id).until;await wait(({id,until})=>{const r=window.__consoleEffectsRead(),t=r.turrets.find(t=>t.id===id);return r.worldMs>=until&&!t.automatic&&t.owner===null;},{id,until:reuseUntil},18000);assert.equal((await read()).turrets.find(t=>t.id===id).remaining,0);
-   report.turret={before,fired:fired.event,until,shots,expired,reuse:reuse.event,reuseUntil,after:await read()};
+   report.turret={...report.turret,before,fired:fired.event,until,shots,expired,reuse:reuse.event,reuseUntil,after:await read()};
   });
   await step('normal-and-berserk-EMP-only-Boss-native-stun-leases',async()=>{
    report.emp=[];
