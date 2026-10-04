@@ -323,6 +323,37 @@ check('caster retirement and normal endpoints keep finite contacts; R clears eve
   for (const name of [...SPEED_EVENT_NAMES, 'postupdate', 'shutdown']) assert.equal(f.s.events.listenerCount(name), 0);
   const clean = fixture({ withInteractions: true }); clean.tick(0); assert.equal(clean.v.interactionPreview.ownedSprites.length, 0); clean.v.destroy();
 });
+check('hard cancellation clears endpoint recovery and retired tails immediately during M', () => {
+  for (const retired of [false, true]) {
+    const f = runningPhantom(0, 1, { withInteractions: true }), at = f.stopAt;
+    f.emit('phantom-hit', { castId: f.action.castId, index: 0, unit: 'purple', worldMs: at, x: 1400, y: 1900, amount: 90 });
+    f.strike.endedAt = at; f.strike.done = retired; f.tick(at);
+    const record = f.v.records.get(f.action.castId + ':0'); assert(record);
+    assert.equal(record.ended, retired); assert(f.v.ownedSprites.length > 0);
+    // Another native slash has yet to finish; this endpoint is not whole-cast completion.
+    f.action.strikes.push({ index: 1, done: false, skipped: false });
+    f.s.overviewOpen = f.s.clocks.worldPaused = true;
+    f.emit('phantom-parried', { castId: f.action.castId, index: 0, unit: 'purple', worldMs: at + 500, x: 1400, y: 1900 });
+    f.s.encounter.pressure.arsenal.action = null; f.strike.mech.destroy(); f.v.update();
+    assert.equal(f.v.ownedSprites.length, 0, retired ? 'Hard cancel releases an already-retired tail' : 'Hard cancel releases endpoint recovery');
+    assert.equal(f.v.records.size, 0); assert.equal(f.v.tails.size, 0); assert.equal(f.v.phantomReleases.size, 0);
+    assert.equal(f.v.eventQueue.length, 0); assert.equal(f.v.interactionPreview.queue.length, 0);
+    near(f.s.encounter.clock, at, 'Cancellation cleans without advancing the paused world');
+    f.s.overviewOpen = f.s.clocks.worldPaused = false; f.tick(at + 600);
+    assert.equal(f.v.ownedSprites.length, 0, 'Cancelled contact never reappears on resume'); f.v.destroy();
+  }
+});
+check('completed whole-cast endpoint tails remain frozen during M and expire after resume', () => {
+  const f = runningPhantom(), at = f.stopAt;
+  f.strike.endedAt = at; f.strike.done = true; f.tick(at);
+  const record = f.v.records.get(f.action.castId + ':0'); assert(record?.ended);
+  f.strike.mech.destroy(); f.s.encounter.pressure.arsenal.action = null;
+  f.s.overviewOpen = f.s.clocks.worldPaused = true;
+  const before = rendered(f.v); assert(before.length > 0); f.v.update();
+  assert.deepEqual(rendered(f.v), before, 'Normal completion keeps its finite tails frozen');
+  f.s.overviewOpen = f.s.clocks.worldPaused = false; f.tick(at + 300);
+  assert.equal(f.v.ownedSprites.length, 0); assert.equal(f.v.records.size, 0); f.v.destroy();
+});
 console.log(`Speed event VFX checks: ${passed} passed, ${failures.length} failed`);
 if (failures.length) process.exitCode = 1;
 

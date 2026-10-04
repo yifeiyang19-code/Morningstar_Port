@@ -183,11 +183,19 @@ export default class SpeedEventPresentation extends SpeedPreviewPresentation {
 
   cleanDestroyedPhantoms() {
     for (const record of [...this.phantoms.values()]) {
-      // A normal endpoint has endedAt and keeps its frozen finite tails.
-      // Explicit hard cancellation destroys the source without that endpoint.
-      if (!record.ended && record.source?.active === false && !Number.isFinite(record.strike?.endedAt)) {
-        this.endRecord(record, false);
+      // An individual endpoint is not whole-cast completion. Hard cancellation
+      // can destroy its source during recovery or after its tails were retired.
+      const complete = Number.isFinite(record.strike?.endedAt)
+        && record.action.strikes?.every(strike => strike.done || strike.skipped);
+      if (record.source?.active === false && !complete) {
+        if (record.ended) {
+          for (const [id, tail] of [...this.tails]) if (tail.recordId === record.id) {
+            this.drop(tail.sprite); this.tails.delete(id);
+          }
+          this.removeRecord(record);
+        } else this.endRecord(record, false);
         this.phantomReleases.delete(record.id);
+        this.eventQueue = this.eventQueue.filter(item => item.name.startsWith('rush-') || phantomId(item.data) !== record.id);
         this.interactionPreview?.remove(record.castId, record.strike.index);
       }
     }
