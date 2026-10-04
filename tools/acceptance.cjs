@@ -84,13 +84,19 @@ window.__acceptance = {
  }
 };`)});
   });
+  const phaserCache=path.join(process.env.LOCALAPPDATA||'', 'Temp', 'morningstar-phaser-3.80.1.js');
+  if(fs.existsSync(phaserCache)){
+   const bytes=fs.readFileSync(phaserCache);assert(bytes.includes(Buffer.from('3.80.1')),'Pinned engine cache version');
+   report.engine={version:'3.80.1',source:phaserCache,sha256:crypto.createHash('sha256').update(bytes).digest('hex')};
+   await page.route('https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js',route=>route.fulfill({status:200,contentType:'text/javascript',body:bytes}));
+  }
   await page.goto(`http://127.0.0.1:${server.address().port}/?scene=rework&combatLog=1`);
   await wait(()=>window.__acceptance?.read().ready,null,60000);
   await step('boot',async()=>{await frames(5);const s=await read();assert.deepEqual(s.canvas,[1920,1080]);assert.equal(s.zoom,.48);assert.equal(s.g,false);assert(Math.abs(s.x-2210)<5);});
   if(process.argv.includes('--verify-failure'))await step('intentional-failure',async()=>assert.fail('Failure artifact self-check'));
   await step('map-pause-resume',async()=>{await tap('m');let s=await read();assert(s.overview&&s.paused);await frames(8);assert.equal((await read()).clock,s.clock);await tap('m');assert.equal((await read()).overview,false);});
   const greyboxMode=(await read()).westGreybox;
-  if(greyboxMode)report.scope='Input-only whole west atrium / roof round trip; isolated dial and crane fixtures explicitly labelled.';
+  if(greyboxMode)report.scope='Input-only whole west atrium / roof round trip; real Dash valve and crane fixtures explicitly labelled as initial positioning, not traversal.';
   // Fixed checkpoints are assertions, never assigned actor positions.
   const route=await page.evaluate(async()=>{
    if(window.__acceptance.scene().layout.westGreybox){
@@ -238,7 +244,12 @@ window.__acceptance = {
    const fixture=await page.evaluate(id=>{const s=window.__acceptance.scene(),v=s.westValves.state(id);s.place(s.player,v.x-105,v.y+v.height);s.place(s.boss,v.x+1100,v.y+v.height);return {valve:v,initialPositionOnly:true,routeVerification:false};},id);(report.valveFixtures??=[]).push(fixture);await frames(5);await wait(()=>window.__acceptance.read().grounded);
    for(let index=0;index<3;index++){
     const key=index===1?'a':'d';await wait(key=>{const s=window.__acceptance.scene(),d=s.playerController.directionalDash,c=s.playerController.config;return s.clocks.worldNow-d.lastDash.horizontal>=c.dashCooldownHorizontal+30&&s.clocks.uiNow-d.lastTap[key.toUpperCase()]>c.dashDoubleTapWindow+30;},key);
-    const before=await read();await tap(key);await page.keyboard.down(key);try{await wait(previous=>window.__acceptance.read().dashAt>previous,before.dashAt,2000);}finally{await page.keyboard.up(key);}await wait(()=>!window.__acceptance.read().dashing);await frames(3);
+    const before=await read();
+    // Double taps are real input measured in UI time; five render-frame waits can
+    // exceed the production 280ms window under capture load. Keep both sampled
+    // key edges, using the same two-down/one-up rhythm as the valve acceptance.
+    await page.keyboard.down(key);await frames(2);await page.keyboard.up(key);await frames(1);
+    await page.keyboard.down(key);try{await wait(previous=>window.__acceptance.read().dashAt>previous,before.dashAt,2000);}finally{await page.keyboard.up(key);}await wait(()=>!window.__acceptance.read().dashing);await frames(3);
     const state=await read();assert.equal(state.valves.valves.find(v=>v.id===id).steps,index+1,'One real Dash turns one step');assert(Math.abs(state.x-before.x)>200,'Dash actually passes the valve');assert.equal(state.controlsLocked,false);
     if(index===0){await tap('e');assert.equal((await read()).valves.valves.find(v=>v.id===id).steps,1,'No E command or QTE resets the partial valve');await frames(20);const start=(await read()).x;await page.keyboard.down('d');await frames(8);await page.keyboard.up('d');await frames(3);assert((await read()).x>start+10,'Partial valve leaves ordinary movement available');await page.keyboard.down('a');await frames(8);await page.keyboard.up('a');await frames(3);assert.equal((await read()).valves.valves.find(v=>v.id===id).steps,1,'Ordinary movement preserves the partial valve');}
    }
