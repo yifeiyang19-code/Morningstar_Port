@@ -352,7 +352,9 @@ export default class FullPortFacilities {
   // velocity before Encounter finishes its movement/cast ownership.
   this.updateFormalHeat(0,{apply:false});
   const accepted=this.heat.press(node.kind,{controlId:node.kind==='start'?'I1':'I2'});
-  this.consumeThermalEvents(this.heat.drainEvents());this.refreshFormalHeatLabel();
+  // Direct model presses return model-relative timestamps. Application.update
+  // already maps its events; map only this immediate path to shared world time.
+  this.consumeThermalEvents(this.heat.drainEvents().map(event=>({...event,worldMs:event.worldMs+this.thermal.offsetMs})));this.refreshFormalHeatLabel();
   if(accepted){this.e.log('engine-button',{button:node.kind});this.e.sound('turret_deploy_clean');this.e.say(node.kind==='safety'?'双按钮已闭合：主机预警 2 秒后升温。':'I1 已按下；还需要保险按钮 I2。');}
   else this.e.say(this.heat.startPressed?'主机正在工作或冷却，完全冷却后才能重新启动。':'请先按启动按钮 I1，再按保险按钮 I2。');
  }

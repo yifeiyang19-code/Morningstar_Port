@@ -19,13 +19,13 @@ const P={x:19000,y:7500},S1={x:14000,y:7500},S2={x:16000,y:5500},S3={x:13000,y:5
 const actor=point=>{const body={...point,width:34,height:70,enable:true,velocity:{x:100,y:100},acceleration:{x:0,y:0},gravity:{x:0,y:0},allowGravity:true,blocked:{down:false},touching:{down:false},position:{...point},prevFrame:{...point}};return {active:true,body,setVelocityX(x){body.velocity.x=x;},setVelocityY(y){body.velocity.y=y;},setFlipX(){},play(){}};};
 let count=0;
 const check=(name,run)=>{try{run();count++;console.log('PASS '+name);}catch(error){console.error('FAIL '+name);throw error;}};
-function fixture({player=P,boss=P,hot=true,clock=false}={}){
+function fixture({player=P,boss=P,hot=true,clock=false,worldStart=0}={}){
  const s={events:new EventEmitter(),ready:true,layout:layout(),player:actor(player),boss:actor(boss),inspection:false,overviewOpen:false,exporting:false,gameOver:false,playerThermalSlow:1,bossTraversal:{},
   playerController:{blinkAbility:{lastBlinkTime:-99999,isBlinking:false},directionalDash:{isDashing:false}},consoleEffects:{environment:{heat:null,destroyed:false}},time:{now:0},physics:{world:{gravity:{y:900},update(){}},disableUpdate(){}}};
  s.boss.body.allowGravity=false;
  const logs=[],hurts=[],hits=[],energy=new Energy();
  const e={clock:0,result:null,energy,pressure:{action:null},stunUntil:0,log:(kind,data)=>logs.push({kind,...data}),say(){},sound(){},hurt:(source,options)=>{hurts.push({source,...options});return options.amount;},environmentHit:(source,context)=>{hits.push({source,...context});energy.environmentHit();return true;}};s.encounter=e;
- s.clocks=clock?new FullPortTime(s):{worldNow:0,worldDelta:0,worldPaused:false};
+ s.clocks=clock?new FullPortTime(s):{worldNow:worldStart,worldDelta:0,worldPaused:false};e.clock=worldStart;
  const heat=new Engine(formalEngineHeatOptions(s.layout));if(hot){heat.press('start');heat.press('safety');heat.update(22000);heat.drainEvents();}
  const f=Object.create(Facilities.prototype);Object.assign(f,{s,e,d:s.layout,heat,heatOptions:formalEngineHeatOptions(s.layout),units:new Set([{actor:s.player,character:true},{actor:s.boss,character:true}]),exposure:new Map(),ring:{},engineLabel:{setText(value){this.text=value;}}});f.installFormalThermal();
  return {s,e,f,logs,hurts,hits,energy};
@@ -62,6 +62,17 @@ check('real I1 then I2 press contract rejects safety first and emits attempts on
 });
 check('world seconds convert to milliseconds exactly once through warning/heating/hold/cool',()=>{
  const r=fixture({hot:false});r.f.interact({kind:'start'});r.f.interact({kind:'safety'});advance(r,1999);assert.equal(r.f.heat.phase,'warning');advance(r,1);assert.equal(r.f.heat.phase,'heating');advance(r,20000);assert.equal(r.f.heat.phase,'hot');advance(r,4000);assert.equal(r.f.heat.phase,'cooling');advance(r,39999);assert.equal(r.f.heat.phase,'cooling');advance(r,1);assert.equal(r.f.heat.phase,'idle');assert.equal(r.f.heat.worldMs,66000);assert.equal(r.f.heat.snapshot().ledgers.length,0);
+});
+check('nonzero-origin direct press and advanced thermal events share one world timeline',()=>{
+ for(const origin of [0,5000]){
+  const r=fixture({hot:false,worldStart:origin}),seen=[];for(const kind of ['engine-start-attempt','engine-heat-phase'])r.s.events.on(kind,event=>seen.push({kind,...event}));
+  r.f.interact({kind:'safety'});r.f.interact({kind:'start'});r.f.interact({kind:'safety'});
+  const attempts=r.logs.filter(event=>event.kind==='engine-start-attempt'),warning=r.logs.find(event=>event.kind==='engine-heat-phase'&&event.phase==='warning');
+  assert.deepEqual(attempts.map(event=>[event.controlId,event.accepted,event.worldMs]),[['I2',false,origin],['I1',true,origin],['I2',true,origin]]);assert.equal(warning.worldMs,origin);
+  advance(r,2000);assert.equal(r.logs.find(event=>event.kind==='engine-heat-phase'&&event.phase==='heating').worldMs,origin+2000);
+  r.f.interact({kind:'safety'});const rejected=r.logs.filter(event=>event.kind==='engine-start-attempt').at(-1);assert(!rejected.accepted);assert.equal(rejected.worldMs,origin+2000);
+  assert.deepEqual(seen,r.logs.filter(event=>['engine-start-attempt','engine-heat-phase'].includes(event.kind)));assert.equal(r.f.thermal.offsetMs,origin);assert.equal(r.f.heat.worldMs,2000);r.f.destroyFormalThermal();
+ }
 });
 check('engine dominant P yields one dot stream and only additive engine bonuses',()=>{
  const r=fixture();globalHeat(r,.7);advance(r,3000);assert.equal(r.hurts.length,12);near(r.hurts.reduce((s,h)=>s+h.amount,0),150);assert(r.hurts.every(h=>h.dot));assert.equal(r.hits.length,0);near(r.energy.heatDrainBonus,.04);assert.equal(r.energy.remaining,1);assert.equal(r.f.heat.snapshot().ledgers.length,0);assert.equal(r.logs.filter(e=>e.kind==='engine-boss-dissipation').length,2);

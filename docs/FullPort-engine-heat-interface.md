@@ -13,7 +13,9 @@
 
 推荐解释尚未体验确认：热传播关键帧之间采用连续分段线性插值，S2采用连续由下向上热前沿；全港热与当地发动机热按归一热量q较高的一整套效果取一次，完全相等时发动机优先，S2弱气流独立保留。因为次区减速上限不同，该q比较可能选择比全港热更弱的效果，明确作为待审假设，不写成新的用户已通过规则。所有曲线与数值集中在 ENGINE_HEAT_TUNING / ENGINE_HEAT_RECOMMENDED_CURVES。
 
-验证入口：`node tools/check_full_port_engine_heat_state.mjs`（36）、`check_full_port_thermal_application.mjs`（28）、`check_full_port_heat_energy.mjs`（6）、`check_full_port_heat_airflow.mjs`（8）、`check_full_port_thermal_facilities.mjs`（34，直接载入生产类）；另保留原Energy8及旧热量检查。以上纯检查不替代真实E两按钮、五区移动、热态逃离、气流、FPS或正式VFX/音频验收。
+直接按钮事件与 Application 推进事件的 `worldMs` 均使用共享世界时钟原点；热模型晚于世界初始化时，仅按钮即时事件加一次 `offsetMs`，已映射的推进事件不再加算。
+
+验证入口：`node tools/check_full_port_engine_heat_state.mjs`（36）、`check_full_port_thermal_application.mjs`（28）、`check_full_port_heat_energy.mjs`（6）、`check_full_port_heat_airflow.mjs`（8）、`check_full_port_thermal_facilities.mjs`（35，直接载入生产类）；另保留原Energy8及旧热量检查。以上纯检查不替代真实E两按钮、五区移动、热态逃离、气流、FPS或正式VFX/音频验收。
 
 Facilities 只在正式 `dockGreybox.version===3` 且主机舱为 `[17780,6336,2940,1472]` 时启用。优先读取 `layout.dockHeatZones`，支持五区数组或 `{zones}`；显式错误数据抛出明确错误，字段完全缺失才读取已确认包络副本。其他地图保留旧秒单位 EngineHeatStudy。真实 E 在 Encounter 消费，先仅同步热状态/暴露账本，再执行 I1/I2；Facilities 每个世界tick只应用一次最终减速。世界暂停冻结，巡览只推进机械热周期；Blink、传送门和实际 body reset 按离散位移清历史，不积分经过的中间热区。
 
