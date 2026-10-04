@@ -4,6 +4,8 @@ const S=25/12;
 export default class CargoCraneC3Art{
  static preload(s){
   s.load.json('cargo-c3-manifest','assets/images/rework/cargo-c3-final/manifest.json');
+  s.load.json('cargo-c3-impact-manifest','assets/images/regions/cargo/c3-impact/manifest.json');
+  s.load.image('cargo-c3-impact','assets/images/regions/cargo/c3-impact/web-scrape.png');
   for(const n of ['shore-beam','mast-upper','warehouse'])s.load.image('cargo-c3-'+n,`assets/images/rework/cargo-c3-final/${n}.png`);
  }
  constructor(s){
@@ -13,6 +15,11 @@ export default class CargoCraneC3Art{
    const o=s.add.image(...m.anchor,'cargo-c3-'+m.name).setOrigin(0).setScale(S).setDepth(m.depth);
    this.items.push(o);
   }
+  // Shallow abrasion on the web only; original beam, ribs and geometry remain intact.
+  const impact=s.cache.json.get('cargo-c3-impact-manifest');
+  this.impact=s.add.image(impact.worldRect[0],impact.worldRect[1],'cargo-c3-impact')
+   .setOrigin(0).setScale(S).setDepth(impact.depth);
+  this.items.push(this.impact);
   s.events.once('shutdown',()=>this.items.forEach(o=>o.destroy()));
  }
  exclude(c,view){

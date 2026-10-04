@@ -1,0 +1,628 @@
+{
+  "date": "2026-09-30",
+  "status": "implemented-awaiting-review",
+  "authorizedForCoreIntegration": false,
+  "authorization": false,
+  "camera": {
+    "canvas": [
+      1920,
+      1080
+    ],
+    "zoom": 0.48,
+    "offlinePreview": true
+  },
+  "priorityItems": [
+    1,
+    3,
+    4,
+    5,
+    10
+  ],
+  "assets": [
+    {
+      "id": "magnetic-field",
+      "file": "draft/magnetic-field.png",
+      "frames": 8,
+      "frameSize": [
+        576,
+        576
+      ],
+      "columns": 3,
+      "pivot": [
+        288.0,
+        288.0
+      ],
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "durationsMs": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "loop": false
+    },
+    {
+      "id": "magnetic-lock",
+      "file": "draft/magnetic-lock.png",
+      "frames": 8,
+      "frameSize": [
+        336,
+        204
+      ],
+      "columns": 4,
+      "pivot": [
+        168.0,
+        102.0
+      ],
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "durationsMs": [
+        160,
+        160,
+        160,
+        160,
+        160,
+        160,
+        160,
+        160
+      ],
+      "loop": true
+    },
+    {
+      "id": "accelerator-ring",
+      "file": "draft/accelerator-ring.png",
+      "frames": 8,
+      "frameSize": [
+        360,
+        360
+      ],
+      "columns": 4,
+      "pivot": [
+        180.0,
+        180.0
+      ],
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "durationsMs": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "loop": false
+    },
+    {
+      "id": "flight-pressure",
+      "file": "draft/flight-pressure.png",
+      "frames": 6,
+      "frameSize": [
+        180,
+        180
+      ],
+      "columns": 3,
+      "pivot": [
+        90.0,
+        90.0
+      ],
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "durationsMs": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "loop": true
+    },
+    {
+      "id": "player-magnetic-arcs",
+      "file": "draft/player-magnetic-arcs.png",
+      "frames": 8,
+      "frameSize": [
+        48,
+        60
+      ],
+      "columns": 4,
+      "pivot": [
+        24,
+        50
+      ],
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "durationsMs": [
+        160,
+        160,
+        160,
+        160,
+        160,
+        160,
+        160,
+        160
+      ],
+      "loop": true
+    },
+    {
+      "id": "player-magnetic-halo",
+      "file": "draft/player-magnetic-halo.png",
+      "frames": 8,
+      "frameSize": [
+        56,
+        34
+      ],
+      "columns": 4,
+      "pivot": [
+        28,
+        17
+      ],
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "durationsMs": [
+        160,
+        160,
+        160,
+        160,
+        160,
+        160,
+        160,
+        160
+      ],
+      "loop": true
+    },
+    {
+      "id": "player-demagnetize",
+      "file": "draft/player-demagnetize.png",
+      "frames": 6,
+      "frameSize": [
+        84,
+        84
+      ],
+      "columns": 3,
+      "pivot": [
+        42.0,
+        42.0
+      ],
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "loop": false,
+      "durationsMs": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ]
+    },
+    {
+      "id": "lock-line-body",
+      "file": "lock-line-body.png",
+      "frames": 4,
+      "frameSize": [
+        120,
+        36
+      ],
+      "columns": 4,
+      "pivot": [
+        60,
+        18
+      ],
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "classification": "modified",
+      "source": "source/lock-beam.png",
+      "visibleThicknessPx": 6,
+      "alphaMode": "binary",
+      "loop": true,
+      "durationsMs": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "stretch": "none",
+      "visibleBounds": [
+        [
+          0,
+          15,
+          120,
+          21
+        ],
+        [
+          0,
+          15,
+          120,
+          21
+        ],
+        [
+          0,
+          15,
+          120,
+          21
+        ],
+        [
+          0,
+          15,
+          120,
+          21
+        ]
+      ],
+      "approvedDraftFile": "draft/lock-line-body.png",
+      "status": "user-approved",
+      "authorizedForCoreIntegration": true,
+      "approvalDate": "2026-10-01"
+    },
+    {
+      "id": "lock-line-field",
+      "file": "lock-line-field.png",
+      "frames": 8,
+      "frameSize": [
+        120,
+        36
+      ],
+      "columns": 4,
+      "pivot": [
+        60,
+        18
+      ],
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "classification": "new",
+      "source": "source/lock-line-magnetic-source.png",
+      "visibleThicknessPx": 24,
+      "alphaMode": "blended",
+      "loop": true,
+      "durationsMs": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "stretch": "none",
+      "visibleBounds": [
+        [
+          0,
+          7,
+          120,
+          28
+        ],
+        [
+          0,
+          7,
+          120,
+          28
+        ],
+        [
+          0,
+          7,
+          120,
+          28
+        ],
+        [
+          0,
+          9,
+          120,
+          28
+        ],
+        [
+          0,
+          7,
+          120,
+          30
+        ],
+        [
+          0,
+          7,
+          120,
+          29
+        ],
+        [
+          0,
+          7,
+          120,
+          29
+        ],
+        [
+          0,
+          6,
+          120,
+          30
+        ]
+      ],
+      "approvedDraftFile": "draft/lock-line-field.png",
+      "status": "user-approved",
+      "authorizedForCoreIntegration": true,
+      "approvalDate": "2026-10-01"
+    },
+    {
+      "id": "lock-line-pulse",
+      "file": "lock-line-pulse.png",
+      "frames": 1,
+      "frameSize": [
+        36,
+        36
+      ],
+      "columns": 1,
+      "pivot": [
+        18,
+        18
+      ],
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "classification": "modified",
+      "source": "source/lock-line-magnetic-source.png",
+      "visibleThicknessPx": 19,
+      "alphaMode": "blended",
+      "loop": false,
+      "durationsMs": [
+        50
+      ],
+      "stretch": "none",
+      "visibleBounds": [
+        [
+          0,
+          9,
+          36,
+          28
+        ]
+      ],
+      "approvedDraftFile": "draft/lock-line-pulse.png",
+      "status": "user-approved",
+      "authorizedForCoreIntegration": true,
+      "approvalDate": "2026-10-01"
+    },
+    {
+      "id": "lock-line-flash",
+      "file": "lock-line-flash.png",
+      "frames": 1,
+      "frameSize": [
+        120,
+        36
+      ],
+      "columns": 1,
+      "pivot": [
+        60,
+        18
+      ],
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "classification": "modified",
+      "source": "source/lock-beam.png",
+      "visibleThicknessPx": 6,
+      "alphaMode": "binary",
+      "loop": false,
+      "durationsMs": [
+        50
+      ],
+      "stretch": "none",
+      "visibleBounds": [
+        [
+          0,
+          15,
+          120,
+          21
+        ]
+      ],
+      "approvedDraftFile": "draft/lock-line-flash.png",
+      "status": "user-approved",
+      "authorizedForCoreIntegration": true,
+      "approvalDate": "2026-10-01"
+    }
+  ],
+  "lockLine": {
+    "status": "user-approved",
+    "currentSpec": "draft/lock-line-preview.json",
+    "approvedManifest": "manifest.json",
+    "authorization": "已授权交给核心接入",
+    "note": "Historical64px/four-frame plain line metadata replaced by approved120px axis+field+pulse packet."
+  },
+  "budget": {
+    "maxCrates": 10,
+    "arrayCrates": 6,
+    "trackingCrates": 4,
+    "lockTilesConservative": 132,
+    "magneticHalos": 10,
+    "acceleratorRings": 10,
+    "pressureAfterimages": 20,
+    "bossField": 1,
+    "playerOverlays": 2,
+    "priorityBatchPeakTextureInstances": 175,
+    "extraEmitterParticles": 0,
+    "fullSkillProvisionalReserve": 260,
+    "remainingEffectsReserve": 25,
+    "notMeasuredRuntimePerformance": true,
+    "currentWithMotionConservative": 235,
+    "approvedPacketConservativeIncludingRipple": 193,
+    "budgetNote": "2400-world/six-lock example; source/body60, field60, pulses12. Provisional totals include still-unapproved candidate layers; not a runtime measurement."
+  },
+  "colourRoles": {
+    "magnetic": "palettes/magnetic-purple.png",
+    "lockLine": "palettes/danger.png",
+    "reflectedCrates": "palettes/reflected-cyan.png",
+    "dust": "palettes/dust.png"
+  },
+  "remainingItems": [
+    2,
+    6,
+    7,
+    8,
+    9,
+    11
+  ],
+  "pending": [
+    "user visual confirmation for each priority preview",
+    "formal manifest and frameData packaging after confirmation",
+    "core runtime timing, arbitrary angle sampling and full-load performance"
+  ],
+  "approvals": [
+    {
+      "date": "2026-09-30",
+      "scope": "item1 magnetic-field: current eight-frame outward ripple, purple palette, silhouette, scale and draft timing",
+      "status": "user-approved",
+      "authorization": "已授权交给核心接入",
+      "source": "direct user reply 通过 in skill VFX materials thread",
+      "preview": "draft/magnetic-field.gif"
+    },
+    {
+      "date": "2026-09-30",
+      "scope": "items2/6: full-box Boss-purple envelope shape/colour/native scale and terrain-crossing visual; envelope retained through gather/orbit/launch until actual crate terminal. Flight speed and sequential launch feel explicitly NOT approved; skill core must revise.",
+      "status": "user-approved",
+      "authorization": "已授权交给核心接入",
+      "source": "direct user reply 特效通过 and instruction to notify skill agent",
+      "preview": "draft/gather-trail.gif?wrap=full-orbit"
+    },
+    {
+      "date": "2026-09-30",
+      "scope": "items2/6 cargo colour and native-size adaptation: blue/red/yellow artwork at world heights256/224/176, full-crate Boss-purple envelope and same-position terrain magnetic body; nine reviewed cases only",
+      "status": "user-approved",
+      "authorization": "已授权交给核心接入",
+      "source": "direct user reply: 视觉确认通过。允许打包交核心接入。",
+      "preview": "draft/cargo-colours.gif",
+      "additionalPreview": "draft/cargo-colours-terrain.gif"
+    },
+    {
+      "date": "2026-10-01",
+      "scope": "item4 lock warning: orange-red axis4, circulating magnetic-field arcs8, directionally accelerating pulse1 and terminal white flash1; native shape/colour/registration and reviewed visual rhythm",
+      "status": "user-approved",
+      "authorization": "已授权交给核心接入",
+      "source": "direct user: 已检查目前的预警线。视觉确认通过。允许接入",
+      "preview": "draft/lock-line.gif?style=magnetic-flow&reload=1",
+      "additionalPreview": "draft/lock-line-quarter-speed.gif?style=magnetic-flow&reload=1",
+      "assets": [
+        "lock-line-body",
+        "lock-line-field",
+        "lock-line-pulse",
+        "lock-line-flash"
+      ],
+      "gameplayBoundary": "Uses existing actual lock/fire events; no change to targeting rules, lock window, projectile speed or launch sequence. Full integrated skill and other candidate effects still await acceptance."
+    },
+    {
+      "date": "2026-10-02",
+      "scope": "Existing item1 Boss-purple release ripple and items2/6 approved whole-crate purple visual integration; player collision is not a launched crate visual terminal. No new sheet, tint, launch-speed value, reflection artwork or whole-skill visual approval.",
+      "status": "user-approved",
+      "authorization": "已授权交给核心接入",
+      "source": "direct user: 特效允许技能接入紫色释放技能脉冲，紫光。但是技能侧现在需要让货箱命中玩家后继续飞行一段时间至最大飞行距离。因此和你同步。",
+      "interpretation": "purple release pulse uses existing approved magnetic-field eight-frame sheet; purple light uses approved native crate wrap/terrain-body variants."
+    }
+  ],
+  "approvedIntegrationScope": [
+    "magnetic-field",
+    "magnetic-cargo-wrap",
+    "terrain-magnetic-body",
+    "departure-dust",
+    "departure-sparks",
+    "terrain-magnetic-body-red-256",
+    "terrain-magnetic-body-yellow-256",
+    "magnetic-cargo-wrap-224",
+    "terrain-magnetic-body-blue-224",
+    "terrain-magnetic-body-red-224",
+    "terrain-magnetic-body-yellow-224",
+    "magnetic-cargo-wrap-176",
+    "terrain-magnetic-body-blue-176",
+    "terrain-magnetic-body-red-176",
+    "terrain-magnetic-body-yellow-176",
+    "lock-line-body",
+    "lock-line-field",
+    "lock-line-pulse",
+    "lock-line-flash"
+  ],
+  "continuedFlightAuthorization": {
+    "date": "2026-10-02",
+    "scope": "Existing item1 Boss-purple release ripple and items2/6 approved whole-crate purple visual integration; player collision is not a launched crate visual terminal. No new sheet, tint, launch-speed value, reflection artwork or whole-skill visual approval.",
+    "status": "user-approved",
+    "authorization": "已授权交给核心接入",
+    "source": "direct user: 特效允许技能接入紫色释放技能脉冲，紫光。但是技能侧现在需要让货箱命中玩家后继续飞行一段时间至最大飞行距离。因此和你同步。",
+    "interpretation": "purple release pulse uses existing approved magnetic-field eight-frame sheet; purple light uses approved native crate wrap/terrain-body variants."
+  },
+  "crateLifetime": {
+    "recordScope": "per actual crateId, independent of Boss cast lifetime",
+    "purpleValidStates": [
+      "gather",
+      "orbit",
+      "lock",
+      "shot"
+    ],
+    "retainRecordAfterBossEnd": [
+      "shot",
+      "reflect"
+    ],
+    "bossEventRule": "magnetic-end/cast cancel/Boss stun never clears all crate effects or records; only actual return/drop/settled exits unfired crates",
+    "unfiredExit": [
+      "return",
+      "drop",
+      "settled"
+    ],
+    "unfiredStates": [
+      "gather",
+      "orbit",
+      "lock"
+    ],
+    "launchedTerminal": [
+      "range-end",
+      "reflect-hit",
+      "drop",
+      "settled"
+    ],
+    "colourTransition": "reflect changes ownership/colour role, not a global cast terminal; remove purple, cyan asset not yet delivered",
+    "globalReset": [
+      "retry",
+      "scene exit"
+    ],
+    "entityRemoved": "clear only that removed actual crateId",
+    "clock": "encounter clock; pause freezes all retained visual animation",
+    "forbiddenCleanup": [
+      "gather completed",
+      "launch start",
+      "terrain exit",
+      "Boss magnetic-end without per-crate terminal",
+      "Boss stunned while shots or reflects remain alive",
+      "player hit while actual shot continues",
+      "magnetic-hit target=player without actual powered-flight exit"
+    ],
+    "date": "2026-10-02",
+    "playerHitRule": "magnetic-hit target=player is contact feedback only, not drop/terminal. While the authoritative crate remains shot, retain the same purple wrap, terrain-crossing body and per-crate record; continue sampling the existing animation clock without destroying/recreating or restarting it.",
+    "rangeRule": "Continue to the original skill-owned maximum travel distance measured from original launch. Player hit neither resets accumulated travel nor grants a second full range. Actual positions, direction, speed, repeated-hit prevention and range-end timing remain skill-owned; no asset timer or trajectory.",
+    "eventClassification": {
+      "magnetic-hit target=player": "non-terminal; retain actual flight mode and purple layers",
+      "magnetic-hit target=range-end": "actual range terminal, clear purple for that crate as it leaves powered flight",
+      "magnetic-reflect-hit": "existing actual reflected-crate terminal; purple was removed at reflect",
+      "other magnetic-hit target": "classify using authoritative crate mode/removal; do not treat every hit event as terminal"
+    }
+  }
+}

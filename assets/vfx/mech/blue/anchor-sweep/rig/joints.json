@@ -1,0 +1,43 @@
+{
+  "sourceOffset": [
+    48,
+    32
+  ],
+  "torsoPivot": [
+    33,
+    62
+  ],
+  "torsoRangeDegrees": [
+    -30,
+    25
+  ],
+  "shoulderToElbow": 12,
+  "elbowToWrist": 16,
+  "upperArmRangeDegrees": [
+    -150,
+    10
+  ],
+  "forearmRangeDegrees": [
+    -140,
+    25
+  ],
+  "handPivot": [
+    54,
+    53
+  ],
+  "handGripOffset": [
+    7,
+    0
+  ],
+  "footStanceOffset": {
+    "left": [
+      -6,
+      0
+    ],
+    "right": [
+      6,
+      0
+    ]
+  },
+  "recipe": "Free-hand crop (27,53,36,61), wrist (25,53,28,59), underside (29,59,35,61); three 2x6 knuckle strips (57,47,59,53), thumb (25,54,28,58) rotated 90 degrees. All from blue_idle frame 0."
+}

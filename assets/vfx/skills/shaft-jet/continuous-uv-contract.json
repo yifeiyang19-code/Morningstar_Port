@@ -1,0 +1,200 @@
+{
+  "date": "2026-10-04",
+  "packageId": "skill.shaft-jet",
+  "status": "implemented-awaiting-review",
+  "purpose": "Explicit material-data handoff for already approved continuous two-layer pixels; no engine/skill code",
+  "authorizedForCoreIntegration": true,
+  "runtimeVisualApproved": false,
+  "authority": "Original user-approved steam/nozzle materials plus mail/boss-vfx-fx/in/001-reply.md: outcome is seamless upward flow with two different layer speeds; preserve continuous UV sampling. Main merge still requires user.",
+  "manifest": "manifest.json",
+  "scale": {
+    "numerator": 25,
+    "denominator": 12
+  },
+  "body": {
+    "carrier": "one-continuous-full-height-UV-surface-per-layer",
+    "texturePeriodSourcePx": 384,
+    "scrollSign": "positive sourceY phase moves raster details upward in world Y",
+    "layers": [
+      {
+        "id": "eruption-outer-pulse",
+        "file": "eruption-outer-pulse.png",
+        "frameWidth": 120,
+        "frameHeight": 384,
+        "frameCount": 8,
+        "pivot": {
+          "x": 60,
+          "y": 192
+        },
+        "stretch": "none",
+        "pngSha256": "28e2aca75eca8de4a472aed4ccba024fcb2144e63db3488df8afb7ff5fb948f9",
+        "fadeId": "eruption-outer-fade",
+        "scroll": {
+          "unit": "source-px-per-second",
+          "speed": 410
+        }
+      },
+      {
+        "id": "eruption-core-pulse",
+        "file": "eruption-core-pulse.png",
+        "frameWidth": 120,
+        "frameHeight": 384,
+        "frameCount": 8,
+        "pivot": {
+          "x": 60,
+          "y": 192
+        },
+        "stretch": "none",
+        "pngSha256": "3c6b664037c62e8d46bd81ba4d11188edb286205a32dbd8488bbab3c35529192",
+        "fadeId": "eruption-core-fade",
+        "scroll": {
+          "unit": "source-px-per-second",
+          "speed": 1550
+        }
+      }
+    ],
+    "origin": "event column bottomY (actual starting slab top)",
+    "sampling": "nearest",
+    "pulseFrameMs": 70,
+    "fadeFrameMs": 50,
+    "formula": "sourceY = mod(floor((worldY-bottomY)/(25/12)) + floor(sourceSpeed*worldAgeMs/1000),384)",
+    "noResetAt": [
+      "front",
+      "crossed-floors",
+      "camera",
+      "crops"
+    ],
+    "stretch": "none",
+    "independentPulsePerTile": false
+  },
+  "head": {
+    "id": "eruption-head-loop",
+    "file": "eruption-head-loop.png",
+    "frameWidth": 180,
+    "frameHeight": 96,
+    "frameCount": 8,
+    "pivot": {
+      "x": 90,
+      "y": 6
+    },
+    "stretch": "none",
+    "pngSha256": "27a2a27645f7a58d451f77c3d0b8ff657cb0f99fe946390c4e57310d166de5b1",
+    "join": {
+      "x": 90,
+      "y": 60
+    }
+  },
+  "root": {
+    "id": "eruption-root-vapor-loop",
+    "file": "eruption-root-vapor-loop.png",
+    "frameWidth": 336,
+    "frameHeight": 144,
+    "frameCount": 8,
+    "pivot": {
+      "x": 168,
+      "y": 120
+    },
+    "stretch": "none",
+    "pngSha256": "a1def866ec5f8d5cde9c8e64b66145e0e2af58de880e0bbb1fae74d11753c2cb",
+    "join": {
+      "x": 168,
+      "y": 120
+    }
+  },
+  "floor": {
+    "id": "eruption-floor-vapor-loop",
+    "file": "eruption-floor-vapor-loop.png",
+    "frameWidth": 336,
+    "frameHeight": 144,
+    "frameCount": 8,
+    "pivot": {
+      "x": 168,
+      "y": 72
+    },
+    "stretch": "none",
+    "pngSha256": "d7844e6712b0b888522cc0793fce9fd1a18185d16ac567b522ae13b30b23f426"
+  },
+  "nozzle": {
+    "warning": {
+      "id": "generated-nozzle-warning-static",
+      "file": "generated-nozzle-warning-static.png",
+      "frameWidth": 96,
+      "frameHeight": 48,
+      "frameCount": 1,
+      "pivot": {
+        "x": 48,
+        "y": 32
+      },
+      "stretch": "none",
+      "pngSha256": "6b3c37903328c5ab88c57f0d41bd794911369ac45f92dda399b520538831c6c8"
+    },
+    "hot": {
+      "id": "generated-nozzle-static",
+      "file": "generated-nozzle-static.png",
+      "frameWidth": 96,
+      "frameHeight": 48,
+      "frameCount": 1,
+      "pivot": {
+        "x": 48,
+        "y": 32
+      },
+      "stretch": "none",
+      "pngSha256": "ecc26aacec73429d244b9f4bc633196b57cf89f60e9a2238f5ed98798c0b45c2"
+    },
+    "cool": {
+      "id": "generated-nozzle-cool-static",
+      "file": "generated-nozzle-cool-static.png",
+      "frameWidth": 96,
+      "frameHeight": 48,
+      "frameCount": 1,
+      "pivot": {
+        "x": 48,
+        "y": 32
+      },
+      "stretch": "none",
+      "pngSha256": "e2e02da568947056c0452ebe9bc364825f518d714e2d6c1ccc807678d40dc1d7"
+    },
+    "countPerColumn": 1
+  },
+  "joins": {
+    "unit": "native-source-pixels",
+    "headAt": "frontY",
+    "headBodyStartWorldOffset": {
+      "numerator": 1125,
+      "denominator": 10
+    },
+    "headOverlapRows": [
+      60,
+      96
+    ],
+    "headFadeRows": [
+      80,
+      96
+    ],
+    "bodyFrontRevealAlpha": {
+      "rows": 20,
+      "stepRows": 4,
+      "levels": [
+        0,
+        64,
+        128,
+        192,
+        240
+      ]
+    },
+    "rootJoinIsExistingOutlet": true,
+    "rootBlendRows": [
+      0,
+      24
+    ],
+    "rootPlacement": "column.x, event bottomY; body extends to outlet and overlaps root vapor. Never join to root top edge."
+  },
+  "floorRule": "Only steam on authoritative crossed slabs; never create upper nozzle or metal grate",
+  "clock": "authoritative worldMs; every per-column phase/UV freezes on M and is disposed on cancel/R/shutdown",
+  "checks": {
+    "originalMaskOverlap": 0,
+    "firstLastRowsRgbaEqual": true,
+    "approvedRuntimePixelsModified": false
+  },
+  "inactiveAlternate": "column/ is prior single-speed mapping preparation; no longer active after001 requires different inner/outer speeds."
+}

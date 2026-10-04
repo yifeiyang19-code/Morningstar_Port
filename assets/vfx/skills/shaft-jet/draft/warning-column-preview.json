@@ -1,0 +1,184 @@
+{
+  "date": "2026-10-02",
+  "status": "implemented-awaiting-review",
+  "authorizedForCoreIntegration": false,
+  "scope": "Item 1 texture direction preview only; no new runtime integration or gameplay verification.",
+  "scale": {
+    "numerator": 25,
+    "denominator": 12
+  },
+  "formalCamera": {
+    "canvas": [
+      1920,
+      1080
+    ],
+    "zoom": 0.48
+  },
+  "backgroundSource": "User-confirmed shaft-jet-demo.webm, decoded original frame at actual PTS 3.015s; unedited real FullPortScene fixture background.",
+  "columns": [
+    {
+      "centerX": 758,
+      "bottomY": 925,
+      "height": 360,
+      "width": 96
+    },
+    {
+      "centerX": 960,
+      "bottomY": 925,
+      "height": 540,
+      "width": 96
+    },
+    {
+      "centerX": 1162,
+      "bottomY": 925,
+      "height": 720,
+      "width": 96
+    }
+  ],
+  "actualExampleWarningMs": 900,
+  "progressContract": "(actualClock-warningAt)/actualWarningMs; bottom-up reveal; no independent gameplay clock",
+  "whiteFlash": {
+    "previewFrame": 19,
+    "normalDurationMs": 20,
+    "quarterSpeedDurationMs": 80,
+    "count": 1,
+    "trigger": "actual full/jet fired boundary; no additional release delay"
+  },
+  "inspectionGapsMs": [
+    500,
+    980
+  ],
+  "gifFrames": 21,
+  "durationMs": 2400,
+  "sourceType": "floor grating; joint indicator cancelled by 2026-10-02 user update",
+  "layers": "source and warning above all steam; fill/edge/cap separate; native repeat/crop/offset for width or height; no line-width scaling",
+  "sources": [
+    {
+      "id": "warning-fill",
+      "file": "draft/warning-fill.png",
+      "nativeSize": [
+        96,
+        96
+      ],
+      "frameCount": 1,
+      "sourceClassification": "modified",
+      "pivot": {
+        "x": 48,
+        "y": 96
+      },
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "stretch": "none",
+      "paletteColorsUsed": 1
+    },
+    {
+      "id": "warning-edge",
+      "file": "draft/warning-edge.png",
+      "nativeSize": [
+        6,
+        96
+      ],
+      "frameCount": 1,
+      "sourceClassification": "modified",
+      "pivot": {
+        "x": 0,
+        "y": 96
+      },
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "stretch": "none",
+      "paletteColorsUsed": 2
+    },
+    {
+      "id": "warning-cap",
+      "file": "draft/warning-cap.png",
+      "nativeSize": [
+        96,
+        6
+      ],
+      "frameCount": 1,
+      "sourceClassification": "modified",
+      "pivot": {
+        "x": 48,
+        "y": 0
+      },
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "stretch": "none",
+      "paletteColorsUsed": 2
+    },
+    {
+      "id": "warning-source",
+      "file": "draft/warning-source.png",
+      "nativeSize": [
+        96,
+        24
+      ],
+      "frameCount": 1,
+      "sourceClassification": "new",
+      "pivot": {
+        "x": 48,
+        "y": 8
+      },
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "stretch": "none",
+      "paletteColorsUsed": 88
+    },
+    {
+      "id": "warning-flash-fill",
+      "file": "draft/warning-flash-fill.png",
+      "nativeSize": [
+        96,
+        96
+      ],
+      "frameCount": 1,
+      "sourceClassification": "modified",
+      "pivot": {
+        "x": 48,
+        "y": 96
+      },
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "stretch": "none",
+      "paletteColorsUsed": 1
+    },
+    {
+      "id": "warning-flash-edge",
+      "file": "draft/warning-flash-edge.png",
+      "nativeSize": [
+        6,
+        96
+      ],
+      "frameCount": 1,
+      "sourceClassification": "modified",
+      "pivot": {
+        "x": 0,
+        "y": 96
+      },
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "stretch": "none",
+      "paletteColorsUsed": 1
+    }
+  ],
+  "audioFiles": [],
+  "missing": [
+    "Floor-grating weak/strong leak, lifting and return previews",
+    "Items 4-10 texture previews",
+    "Front steam head, player burn, slowdown trail and HUD no-regeneration marker previews",
+    "User approval of item 1",
+    "Full manifest/package after approval",
+    "Core runtime integration and player-operation acceptance"
+  ],
+  "checks": [
+    "Exact 1920x1080 canvas",
+    "0.25 speed is exactly 4x duration",
+    "One white flash frame",
+    "900ms bottom-up example fill",
+    "Fixed 6px edge",
+    "All six candidate texture pixels in local west/danger palettes",
+    "No procedural art primitives",
+    "No game code or collision/damage/time changes"
+  ]
+}

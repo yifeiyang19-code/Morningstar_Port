@@ -1,0 +1,135 @@
+{
+  "date": "2026-10-03",
+  "status": "pixel-checks-passed-new-keys-visual-review-pending",
+  "blueApprovedScope": "A0/B/D waist and method",
+  "newKeyPoses": {
+    "blue": [
+      "separate-half",
+      "separate-full"
+    ],
+    "purple": [
+      "a0",
+      "dash",
+      "draw",
+      "cut",
+      "brake"
+    ],
+    "green": [
+      "a0",
+      "dash",
+      "draw",
+      "cut",
+      "brake"
+    ]
+  },
+  "frameRegistration": [
+    96,
+    128
+  ],
+  "scale": {
+    "numerator": 25,
+    "denominator": 6
+  },
+  "sourcePixelScaleAtFormalCamera": 2,
+  "runtimeSheetsMax2048": true,
+  "sheetPathsExist": true,
+  "binaryActorAlpha": true,
+  "actorAndBladeOriginalPalette": true,
+  "physicalBladeSeparate": true,
+  "slashSeparate": true,
+  "socketCoverage": {
+    "blue": 5,
+    "purple": 5,
+    "green": 5
+  },
+  "waistInspection": {
+    "date": "2026-10-03",
+    "a0": {
+      "framePosition": [
+        66,
+        76
+      ],
+      "sourcePosition": [
+        69,
+        72
+      ],
+      "sourceHasHole": true,
+      "action": "preserved-original-hole"
+    },
+    "dash": {
+      "framePositions": [
+        [
+          64,
+          84
+        ],
+        [
+          65,
+          84
+        ],
+        [
+          66,
+          84
+        ]
+      ],
+      "sourcePositions": [
+        [
+          64,
+          86
+        ],
+        [
+          65,
+          86
+        ],
+        [
+          66,
+          86
+        ]
+      ],
+      "sourceHasGap": false,
+      "action": "closed-three-new-seam-pixels"
+    },
+    "unchanged": "Accepted upper movement, nozzle, barrel and remaining anatomy."
+  },
+  "sourceChecks": [
+    "source/keypose-checks.json",
+    "source/colored-keypose-checks.json",
+    "source/sword-keypose-checks.json",
+    "source/separation-keypose-rig.json"
+  ],
+  "inbetweensProduced": false,
+  "gameCodeChanged": false,
+  "mainMerged": false,
+  "runtimeHashes": {
+    "blue-keys.png": "1319e7d7d51212b221e9222ab874d491d110a945c9e8da6cb60941dd72b6d7f0",
+    "purple-keys.png": "d74af397e1cd3c6e5bf8d395a0e9a03529a9a7298e4a7b185389dfddf8360fb0",
+    "green-keys.png": "595a8e6466bb451d48b94d19a544b878b9c0cbbdc3e2a0a4deca5a84a407e670",
+    "blue-separate-keys.png": "6ca912abf6cb077de9a9cec7300c88a977b3b7ed699a07928968298efeaa961f",
+    "purple-sword-keys.png": "3af36df2ddce309882bd2ae6c1422d290d69d9677762d2f55e630fd6ae3fb92a",
+    "purple-sword-body.png": "7ad00ec6c0e2e6585b6a415750b4f661bfc252e17341b71e397f911f38f28e2a",
+    "purple-blade.png": "e26e51fcf862c77d91e74a1f556281c7f4b740b4e9461371f9988649bc329cce",
+    "purple-slash.png": "e888f106461299a2b1781ea992169760bc87ccbf58feda06b3790e57ac3ab906",
+    "purple-separate-ghost.png": "525e756e077d2ff512a23222a897595d47071016e892cd1f107508c1386a6ec4",
+    "green-sword-keys.png": "1a0c95b64cf3cf8bbd7ce6e4cf20124a8851952bf96dc97446cfe74a50fbe12c",
+    "green-sword-body.png": "a973e3bc2302b0e61eeee323ff5a2631a86593c947b6d2eed5071b25da4be1c9",
+    "green-blade.png": "3448d101077f5e4f7f7d55571d2b2f18024705fa2d071dcf5f37633e4d127189",
+    "green-slash.png": "87619f0e9f1c0c5a99e4dd8525f01eade086565a6fed0aa19639fe51e1ae4b0c",
+    "green-separate-ghost.png": "f0b0d6c176910bfb690d08cff7fb0253e27a8a57ede23e9f58831b2d8ad44509",
+    "blue-afterimage-keys.png": "f9adaacbc5cd1593b8beb8c18c4d885c0ca8520e9b0f99863d0a3e07631df3c0"
+  },
+  "brakeSocketChecks": {
+    "source": "source/brake-sockets.json",
+    "units": [
+      "blue",
+      "purple",
+      "green"
+    ],
+    "pose": "brake",
+    "frame": 2,
+    "sourceImagesUnchanged": true,
+    "originalRearSocketsUnchanged": true,
+    "existingNozzleShape": false,
+    "classification": "designated-emission-point",
+    "centerRayDistanceSourcePixels": 50,
+    "centerRayOpaqueIntersections": 0
+  }
+}

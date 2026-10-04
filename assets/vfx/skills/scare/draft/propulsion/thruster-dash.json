@@ -1,0 +1,103 @@
+{
+  "id": "thruster-dash",
+  "packageId": "skills.scare",
+  "date": "2026-10-03",
+  "scope": "static-propulsion-candidate",
+  "status": "implemented-awaiting-review",
+  "authorizedForCoreIntegration": false,
+  "socketsPending": true,
+  "classification": "new",
+  "frameCount": 1,
+  "file": "draft/propulsion/thruster-dash.png",
+  "frameWidth": 384,
+  "frameHeight": 120,
+  "pivot": {
+    "x": 360,
+    "y": 60
+  },
+  "emissionAnchor": {
+    "x": 360,
+    "y": 60
+  },
+  "bounds": {
+    "x": 17,
+    "y": 41,
+    "width": 344,
+    "height": 35
+  },
+  "scale": {
+    "numerator": 25,
+    "denominator": 12
+  },
+  "alphaMode": "blended",
+  "blendMode": "normal",
+  "direction": "mech-right / exhaust-left; can mirror as a bitmap",
+  "alphaLevels": [
+    0,
+    64,
+    128,
+    192,
+    255
+  ],
+  "palette": "palettes/blue-energy.png",
+  "stretch": "none",
+  "socketNote": "Texture emission anchor only; no mech pose socket confirmed, do not infer exact attachment coordinates. Parent handles formal camera composition and any color variants.",
+  "source": {
+    "file": "source/propulsion/thruster-dash-generated.png",
+    "sha256": "4eb42756389382b595d9c1cea86cd787ce1ab8f3c2ab9dafa8f2005ebf2b5c6e",
+    "rawSize": [
+      2109,
+      746
+    ],
+    "sourceBounds": {
+      "x": 62,
+      "y": 282,
+      "width": 1987,
+      "height": 200
+    },
+    "sourceEmissionAnchor": {
+      "x": 2048,
+      "y": 394.0
+    },
+    "tool": "built-in imagegen reference edit",
+    "promptSummary": "蓝白工业像素推进器冲刺：右侧喷口、向左长细尖气流；白芯、收束蓝外焰、少量后向碎光；参考既有蓝拖尾与原蓝机体，真透明，不绘制机体。",
+    "references": [
+      {
+        "file": "layers/blue-trail-light.png",
+        "sha256": "3b4cf18ea9b4de0f40af210e64060429d55f0ec7a11c848270391518e5f0276b"
+      },
+      {
+        "file": "source/blue-idle-original.png",
+        "sha256": "add62ab906b8c3350dd1cd04756f5ed77285dfc6850afe6f74cc0064c3b7ed1b"
+      }
+    ]
+  },
+  "offlineCleanup": {
+    "uniformScale": 0.1732124874118832,
+    "nativeResizedSize": [
+      344,
+      35
+    ],
+    "placement": {
+      "x": 17,
+      "y": 41
+    },
+    "sourceAnchorMappedToFixedPivot": true,
+    "newShapesOrLinesDrawn": false
+  },
+  "validation": {
+    "palettePixelsOutside": 0,
+    "alphaOutsidePolicy": [],
+    "actualAlphaLevels": [
+      0,
+      64,
+      128,
+      192,
+      255
+    ],
+    "allCornersTransparent": true,
+    "nativeFrameMaximum2048": true,
+    "sourceAspectRatioPreserved": true,
+    "mechOrExistingVfxEdited": false
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "date": "2026-09-29",
+  "scope": "锚链三关键姿势：握链手部、双臂动作、前倾/后仰幅度",
+  "status": "user-approved",
+  "sha256": {
+    "windup.png": "6823530ce4e31b67e0a3a2a5f4b1ad5082209a7beb2468c9969852416e5ad66e",
+    "swing.png": "2d7b23977032ea1c8bf0d6e84266a79cb6061b3a874df6fb98a938ec99738233",
+    "pull.png": "2a67d81ff8d516a876cf010f3b02defa93ea6773fad16637348160083eeca26e",
+    "keyposes.png": "dc51f73fd2be1f4594e2e171f7ad758c00c3c8fa692baa2dd1b87264953238f1"
+  },
+  "excludes": [
+    "中间帧与节奏",
+    "完整锚链特效",
+    "实机接入"
+  ]
+}

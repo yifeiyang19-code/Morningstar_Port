@@ -1,0 +1,2098 @@
+{
+  "schemaVersion": 1,
+  "packageId": "skill.valve-station",
+  "kind": "skill",
+  "status": "implemented-awaiting-review",
+  "authorizedForCoreIntegration": false,
+  "review": {
+    "runtimePreviewAuthorized": false,
+    "dynamicVisualApproved": false,
+    "scope": "offline-material-preview-only; mail002 authorizes production, not runtime integration",
+    "assumptions": [
+      "Clockwise positive, 90 degrees per step as material candidate, not a gameplay decision",
+      "closing 5000ms and turn 300ms are brief reference durations, playback takes actual event/snapshot progress",
+      "Indicator left socket offset is a candidate registration, not map collision/layout edit"
+    ]
+  },
+  "sheets": [
+    {
+      "id": "handwheel-angle",
+      "file": "handwheel-angle.png",
+      "frameWidth": 72,
+      "frameHeight": 72,
+      "columns": 4,
+      "rows": 12,
+      "frameCount": 48,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 36.5,
+        "y": 36.5
+      },
+      "mirrorX": false,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "actor",
+      "stretch": "none",
+      "palette": "palettes/valve-metal.png"
+    },
+    {
+      "id": "step-indicator",
+      "file": "step-indicator.png",
+      "frameWidth": 60,
+      "frameHeight": 36,
+      "columns": 4,
+      "rows": 1,
+      "frameCount": 4,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 30,
+        "y": 18
+      },
+      "mirrorX": false,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "actor",
+      "stretch": "none",
+      "palette": "palettes/valve-metal.png"
+    },
+    {
+      "id": "trunk-flow-east",
+      "file": "trunk-flow-east.png",
+      "frameWidth": 48,
+      "frameHeight": 24,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 6,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 0,
+        "y": 12
+      },
+      "mirrorX": false,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "edge",
+      "stretch": "none",
+      "palette": "palettes/flow.png"
+    },
+    {
+      "id": "turret-boost-up",
+      "file": "turret-boost-up.png",
+      "frameWidth": 24,
+      "frameHeight": 48,
+      "columns": 4,
+      "rows": 1,
+      "frameCount": 4,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 12,
+        "y": 48
+      },
+      "mirrorX": false,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "edge",
+      "stretch": "none",
+      "palette": "palettes/flow.png"
+    },
+    {
+      "id": "valve-impact-sparks",
+      "file": "valve-impact-sparks.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 12,
+        "y": 24
+      },
+      "mirrorX": false,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "debris",
+      "stretch": "none",
+      "palette": "palettes/sparks.png"
+    }
+  ],
+  "animations": [
+    {
+      "id": "turn-forward-1",
+      "sheet": "handwheel-angle",
+      "frames": [
+        0,
+        4,
+        8,
+        13,
+        12
+      ],
+      "durationsMs": [
+        25,
+        70,
+        100,
+        35,
+        70
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": [
+        {
+          "name": "visual-stop",
+          "frame": 4
+        }
+      ]
+    },
+    {
+      "id": "turn-back-1",
+      "sheet": "handwheel-angle",
+      "frames": [
+        12,
+        8,
+        4,
+        0
+      ],
+      "durationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "turn-forward-2",
+      "sheet": "handwheel-angle",
+      "frames": [
+        12,
+        16,
+        20,
+        25,
+        24
+      ],
+      "durationsMs": [
+        25,
+        70,
+        100,
+        35,
+        70
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": [
+        {
+          "name": "visual-stop",
+          "frame": 4
+        }
+      ]
+    },
+    {
+      "id": "turn-back-2",
+      "sheet": "handwheel-angle",
+      "frames": [
+        24,
+        20,
+        16,
+        12
+      ],
+      "durationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "turn-forward-3",
+      "sheet": "handwheel-angle",
+      "frames": [
+        24,
+        28,
+        32,
+        37,
+        36
+      ],
+      "durationsMs": [
+        25,
+        70,
+        100,
+        35,
+        70
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": [
+        {
+          "name": "visual-stop",
+          "frame": 4
+        }
+      ]
+    },
+    {
+      "id": "turn-back-3",
+      "sheet": "handwheel-angle",
+      "frames": [
+        36,
+        32,
+        28,
+        24
+      ],
+      "durationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "wheel-state-0",
+      "sheet": "handwheel-angle",
+      "frames": [
+        0
+      ],
+      "durationsMs": [
+        100
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "indicator-state-0",
+      "sheet": "step-indicator",
+      "frames": [
+        0
+      ],
+      "durationsMs": [
+        100
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "wheel-state-1",
+      "sheet": "handwheel-angle",
+      "frames": [
+        12
+      ],
+      "durationsMs": [
+        100
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "indicator-state-1",
+      "sheet": "step-indicator",
+      "frames": [
+        1
+      ],
+      "durationsMs": [
+        100
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "wheel-state-2",
+      "sheet": "handwheel-angle",
+      "frames": [
+        24
+      ],
+      "durationsMs": [
+        100
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "indicator-state-2",
+      "sheet": "step-indicator",
+      "frames": [
+        2
+      ],
+      "durationsMs": [
+        100
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "wheel-state-3",
+      "sheet": "handwheel-angle",
+      "frames": [
+        36
+      ],
+      "durationsMs": [
+        100
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "indicator-state-3",
+      "sheet": "step-indicator",
+      "frames": [
+        3
+      ],
+      "durationsMs": [
+        100
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "closing-to-zero",
+      "sheet": "handwheel-angle",
+      "frames": [
+        36,
+        35,
+        34,
+        33,
+        32,
+        31,
+        30,
+        29,
+        28,
+        27,
+        26,
+        25,
+        24,
+        23,
+        22,
+        21,
+        20,
+        19,
+        18,
+        17,
+        16,
+        15,
+        14,
+        13,
+        12,
+        11,
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "durationsMs": [
+        135.13513513513513,
+        135.13513513513513,
+        135.13513513513513,
+        135.13513513513513,
+        135.13513513513513,
+        135.13513513513513,
+        135.13513513513513,
+        135.13513513513513,
+        135.13513513513513,
+        135.13513513513513,
+        135.13513513513513,
+        135.13513513513513,
+        135.13513513513513,
+        135.13513513513513,
+        135.13513513513513,
+        135.13513513513513,
+        135.13513513513513,
+        135.13513513513513,
+        135.13513513513513,
+        135.13513513513513,
+        135.13513513513513,
+        135.13513513513513,
+        135.13513513513513,
+        135.13513513513513,
+        135.13513513513513,
+        135.13513513513513,
+        135.13513513513513,
+        135.13513513513513,
+        135.13513513513513,
+        135.13513513513513,
+        135.13513513513513,
+        135.13513513513513,
+        135.13513513513513,
+        135.13513513513513,
+        135.13513513513513,
+        135.13513513513513,
+        135.13513513513513
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "trunk-flow-east-loop",
+      "sheet": "trunk-flow-east",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "turret-boost-loop",
+      "sheet": "turret-boost-up",
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "durationsMs": [
+        120,
+        120,
+        120,
+        120
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "valve-impact",
+      "sheet": "valve-impact-sparks",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": []
+    }
+  ],
+  "frameData": {
+    "handwheel-angle": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 3,
+          "y": 3,
+          "width": 67,
+          "height": 67
+        },
+        "sockets": {
+          "center": {
+            "x": 36.5,
+            "y": 36.5
+          },
+          "indicator": {
+            "x": -26.5,
+            "y": 36.5
+          },
+          "impact": {
+            "x": 36.5,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 3,
+          "y": 3,
+          "width": 67,
+          "height": 67
+        },
+        "sockets": {
+          "center": {
+            "x": 36.5,
+            "y": 36.5
+          },
+          "indicator": {
+            "x": -26.5,
+            "y": 36.5
+          },
+          "impact": {
+            "x": 36.5,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 3,
+          "y": 3,
+          "width": 67,
+          "height": 67
+        },
+        "sockets": {
+          "center": {
+            "x": 36.5,
+            "y": 36.5
+          },
+          "indicator": {
+            "x": -26.5,
+            "y": 36.5
+          },
+          "impact": {
+            "x": 36.5,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 3,
+          "y": 3,
+          "width": 67,
+          "height": 67
+        },
+        "sockets": {
+          "center": {
+            "x": 36.5,
+            "y": 36.5
+          },
+          "indicator": {
+            "x": -26.5,
+            "y": 36.5
+          },
+          "impact": {
+            "x": 36.5,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 3,
+          "y": 3,
+          "width": 67,
+          "height": 67
+        },
+        "sockets": {
+          "center": {
+            "x": 36.5,
+            "y": 36.5
+          },
+          "indicator": {
+            "x": -26.5,
+            "y": 36.5
+          },
+          "impact": {
+            "x": 36.5,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 3,
+          "y": 3,
+          "width": 67,
+          "height": 67
+        },
+        "sockets": {
+          "center": {
+            "x": 36.5,
+            "y": 36.5
+          },
+          "indicator": {
+            "x": -26.5,
+            "y": 36.5
+          },
+          "impact": {
+            "x": 36.5,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 3,
+          "y": 3,
+          "width": 67,
+          "height": 67
+        },
+        "sockets": {
+          "center": {
+            "x": 36.5,
+            "y": 36.5
+          },
+          "indicator": {
+            "x": -26.5,
+            "y": 36.5
+          },
+          "impact": {
+            "x": 36.5,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 3,
+          "y": 3,
+          "width": 67,
+          "height": 67
+        },
+        "sockets": {
+          "center": {
+            "x": 36.5,
+            "y": 36.5
+          },
+          "indicator": {
+            "x": -26.5,
+            "y": 36.5
+          },
+          "impact": {
+            "x": 36.5,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 8,
+        "bounds": {
+          "x": 3,
+          "y": 3,
+          "width": 67,
+          "height": 67
+        },
+        "sockets": {
+          "center": {
+            "x": 36.5,
+            "y": 36.5
+          },
+          "indicator": {
+            "x": -26.5,
+            "y": 36.5
+          },
+          "impact": {
+            "x": 36.5,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 9,
+        "bounds": {
+          "x": 3,
+          "y": 3,
+          "width": 67,
+          "height": 67
+        },
+        "sockets": {
+          "center": {
+            "x": 36.5,
+            "y": 36.5
+          },
+          "indicator": {
+            "x": -26.5,
+            "y": 36.5
+          },
+          "impact": {
+            "x": 36.5,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 10,
+        "bounds": {
+          "x": 3,
+          "y": 3,
+          "width": 67,
+          "height": 67
+        },
+        "sockets": {
+          "center": {
+            "x": 36.5,
+            "y": 36.5
+          },
+          "indicator": {
+            "x": -26.5,
+            "y": 36.5
+          },
+          "impact": {
+            "x": 36.5,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 11,
+        "bounds": {
+          "x": 3,
+          "y": 3,
+          "width": 67,
+          "height": 67
+        },
+        "sockets": {
+          "center": {
+            "x": 36.5,
+            "y": 36.5
+          },
+          "indicator": {
+            "x": -26.5,
+            "y": 36.5
+          },
+          "impact": {
+            "x": 36.5,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 12,
+        "bounds": {
+          "x": 3,
+          "y": 3,
+          "width": 67,
+          "height": 67
+        },
+        "sockets": {
+          "center": {
+            "x": 36.5,
+            "y": 36.5
+          },
+          "indicator": {
+            "x": -26.5,
+            "y": 36.5
+          },
+          "impact": {
+            "x": 36.5,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 13,
+        "bounds": {
+          "x": 3,
+          "y": 3,
+          "width": 67,
+          "height": 67
+        },
+        "sockets": {
+          "center": {
+            "x": 36.5,
+            "y": 36.5
+          },
+          "indicator": {
+            "x": -26.5,
+            "y": 36.5
+          },
+          "impact": {
+            "x": 36.5,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 14,
+        "bounds": {
+          "x": 3,
+          "y": 3,
+          "width": 67,
+          "height": 67
+        },
+        "sockets": {
+          "center": {
+            "x": 36.5,
+            "y": 36.5
+          },
+          "indicator": {
+            "x": -26.5,
+            "y": 36.5
+          },
+          "impact": {
+            "x": 36.5,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 15,
+        "bounds": {
+          "x": 3,
+          "y": 3,
+          "width": 67,
+          "height": 67
+        },
+        "sockets": {
+          "center": {
+            "x": 36.5,
+            "y": 36.5
+          },
+          "indicator": {
+            "x": -26.5,
+            "y": 36.5
+          },
+          "impact": {
+            "x": 36.5,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 16,
+        "bounds": {
+          "x": 3,
+          "y": 3,
+          "width": 67,
+          "height": 67
+        },
+        "sockets": {
+          "center": {
+            "x": 36.5,
+            "y": 36.5
+          },
+          "indicator": {
+            "x": -26.5,
+            "y": 36.5
+          },
+          "impact": {
+            "x": 36.5,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 17,
+        "bounds": {
+          "x": 3,
+          "y": 3,
+          "width": 67,
+          "height": 67
+        },
+        "sockets": {
+          "center": {
+            "x": 36.5,
+            "y": 36.5
+          },
+          "indicator": {
+            "x": -26.5,
+            "y": 36.5
+          },
+          "impact": {
+            "x": 36.5,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 18,
+        "bounds": {
+          "x": 3,
+          "y": 3,
+          "width": 67,
+          "height": 67
+        },
+        "sockets": {
+          "center": {
+            "x": 36.5,
+            "y": 36.5
+          },
+          "indicator": {
+            "x": -26.5,
+            "y": 36.5
+          },
+          "impact": {
+            "x": 36.5,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 19,
+        "bounds": {
+          "x": 3,
+          "y": 3,
+          "width": 67,
+          "height": 67
+        },
+        "sockets": {
+          "center": {
+            "x": 36.5,
+            "y": 36.5
+          },
+          "indicator": {
+            "x": -26.5,
+            "y": 36.5
+          },
+          "impact": {
+            "x": 36.5,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 20,
+        "bounds": {
+          "x": 3,
+          "y": 3,
+          "width": 67,
+          "height": 67
+        },
+        "sockets": {
+          "center": {
+            "x": 36.5,
+            "y": 36.5
+          },
+          "indicator": {
+            "x": -26.5,
+            "y": 36.5
+          },
+          "impact": {
+            "x": 36.5,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 21,
+        "bounds": {
+          "x": 3,
+          "y": 3,
+          "width": 67,
+          "height": 67
+        },
+        "sockets": {
+          "center": {
+            "x": 36.5,
+            "y": 36.5
+          },
+          "indicator": {
+            "x": -26.5,
+            "y": 36.5
+          },
+          "impact": {
+            "x": 36.5,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 22,
+        "bounds": {
+          "x": 3,
+          "y": 3,
+          "width": 67,
+          "height": 67
+        },
+        "sockets": {
+          "center": {
+            "x": 36.5,
+            "y": 36.5
+          },
+          "indicator": {
+            "x": -26.5,
+            "y": 36.5
+          },
+          "impact": {
+            "x": 36.5,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 23,
+        "bounds": {
+          "x": 3,
+          "y": 3,
+          "width": 67,
+          "height": 67
+        },
+        "sockets": {
+          "center": {
+            "x": 36.5,
+            "y": 36.5
+          },
+          "indicator": {
+            "x": -26.5,
+            "y": 36.5
+          },
+          "impact": {
+            "x": 36.5,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 24,
+        "bounds": {
+          "x": 3,
+          "y": 3,
+          "width": 67,
+          "height": 67
+        },
+        "sockets": {
+          "center": {
+            "x": 36.5,
+            "y": 36.5
+          },
+          "indicator": {
+            "x": -26.5,
+            "y": 36.5
+          },
+          "impact": {
+            "x": 36.5,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 25,
+        "bounds": {
+          "x": 3,
+          "y": 3,
+          "width": 67,
+          "height": 67
+        },
+        "sockets": {
+          "center": {
+            "x": 36.5,
+            "y": 36.5
+          },
+          "indicator": {
+            "x": -26.5,
+            "y": 36.5
+          },
+          "impact": {
+            "x": 36.5,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 26,
+        "bounds": {
+          "x": 3,
+          "y": 3,
+          "width": 67,
+          "height": 67
+        },
+        "sockets": {
+          "center": {
+            "x": 36.5,
+            "y": 36.5
+          },
+          "indicator": {
+            "x": -26.5,
+            "y": 36.5
+          },
+          "impact": {
+            "x": 36.5,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 27,
+        "bounds": {
+          "x": 3,
+          "y": 3,
+          "width": 67,
+          "height": 67
+        },
+        "sockets": {
+          "center": {
+            "x": 36.5,
+            "y": 36.5
+          },
+          "indicator": {
+            "x": -26.5,
+            "y": 36.5
+          },
+          "impact": {
+            "x": 36.5,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 28,
+        "bounds": {
+          "x": 3,
+          "y": 3,
+          "width": 67,
+          "height": 67
+        },
+        "sockets": {
+          "center": {
+            "x": 36.5,
+            "y": 36.5
+          },
+          "indicator": {
+            "x": -26.5,
+            "y": 36.5
+          },
+          "impact": {
+            "x": 36.5,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 29,
+        "bounds": {
+          "x": 3,
+          "y": 3,
+          "width": 67,
+          "height": 67
+        },
+        "sockets": {
+          "center": {
+            "x": 36.5,
+            "y": 36.5
+          },
+          "indicator": {
+            "x": -26.5,
+            "y": 36.5
+          },
+          "impact": {
+            "x": 36.5,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 30,
+        "bounds": {
+          "x": 3,
+          "y": 3,
+          "width": 67,
+          "height": 67
+        },
+        "sockets": {
+          "center": {
+            "x": 36.5,
+            "y": 36.5
+          },
+          "indicator": {
+            "x": -26.5,
+            "y": 36.5
+          },
+          "impact": {
+            "x": 36.5,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 31,
+        "bounds": {
+          "x": 3,
+          "y": 3,
+          "width": 67,
+          "height": 67
+        },
+        "sockets": {
+          "center": {
+            "x": 36.5,
+            "y": 36.5
+          },
+          "indicator": {
+            "x": -26.5,
+            "y": 36.5
+          },
+          "impact": {
+            "x": 36.5,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 32,
+        "bounds": {
+          "x": 3,
+          "y": 3,
+          "width": 67,
+          "height": 67
+        },
+        "sockets": {
+          "center": {
+            "x": 36.5,
+            "y": 36.5
+          },
+          "indicator": {
+            "x": -26.5,
+            "y": 36.5
+          },
+          "impact": {
+            "x": 36.5,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 33,
+        "bounds": {
+          "x": 3,
+          "y": 3,
+          "width": 67,
+          "height": 67
+        },
+        "sockets": {
+          "center": {
+            "x": 36.5,
+            "y": 36.5
+          },
+          "indicator": {
+            "x": -26.5,
+            "y": 36.5
+          },
+          "impact": {
+            "x": 36.5,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 34,
+        "bounds": {
+          "x": 3,
+          "y": 3,
+          "width": 67,
+          "height": 67
+        },
+        "sockets": {
+          "center": {
+            "x": 36.5,
+            "y": 36.5
+          },
+          "indicator": {
+            "x": -26.5,
+            "y": 36.5
+          },
+          "impact": {
+            "x": 36.5,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 35,
+        "bounds": {
+          "x": 3,
+          "y": 3,
+          "width": 67,
+          "height": 67
+        },
+        "sockets": {
+          "center": {
+            "x": 36.5,
+            "y": 36.5
+          },
+          "indicator": {
+            "x": -26.5,
+            "y": 36.5
+          },
+          "impact": {
+            "x": 36.5,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 36,
+        "bounds": {
+          "x": 3,
+          "y": 3,
+          "width": 67,
+          "height": 67
+        },
+        "sockets": {
+          "center": {
+            "x": 36.5,
+            "y": 36.5
+          },
+          "indicator": {
+            "x": -26.5,
+            "y": 36.5
+          },
+          "impact": {
+            "x": 36.5,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 37,
+        "bounds": {
+          "x": 3,
+          "y": 3,
+          "width": 67,
+          "height": 67
+        },
+        "sockets": {
+          "center": {
+            "x": 36.5,
+            "y": 36.5
+          },
+          "indicator": {
+            "x": -26.5,
+            "y": 36.5
+          },
+          "impact": {
+            "x": 36.5,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 38,
+        "bounds": {
+          "x": 3,
+          "y": 3,
+          "width": 67,
+          "height": 67
+        },
+        "sockets": {
+          "center": {
+            "x": 36.5,
+            "y": 36.5
+          },
+          "indicator": {
+            "x": -26.5,
+            "y": 36.5
+          },
+          "impact": {
+            "x": 36.5,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 39,
+        "bounds": {
+          "x": 3,
+          "y": 3,
+          "width": 67,
+          "height": 67
+        },
+        "sockets": {
+          "center": {
+            "x": 36.5,
+            "y": 36.5
+          },
+          "indicator": {
+            "x": -26.5,
+            "y": 36.5
+          },
+          "impact": {
+            "x": 36.5,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 40,
+        "bounds": {
+          "x": 3,
+          "y": 3,
+          "width": 67,
+          "height": 67
+        },
+        "sockets": {
+          "center": {
+            "x": 36.5,
+            "y": 36.5
+          },
+          "indicator": {
+            "x": -26.5,
+            "y": 36.5
+          },
+          "impact": {
+            "x": 36.5,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 41,
+        "bounds": {
+          "x": 3,
+          "y": 3,
+          "width": 67,
+          "height": 67
+        },
+        "sockets": {
+          "center": {
+            "x": 36.5,
+            "y": 36.5
+          },
+          "indicator": {
+            "x": -26.5,
+            "y": 36.5
+          },
+          "impact": {
+            "x": 36.5,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 42,
+        "bounds": {
+          "x": 3,
+          "y": 3,
+          "width": 67,
+          "height": 67
+        },
+        "sockets": {
+          "center": {
+            "x": 36.5,
+            "y": 36.5
+          },
+          "indicator": {
+            "x": -26.5,
+            "y": 36.5
+          },
+          "impact": {
+            "x": 36.5,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 43,
+        "bounds": {
+          "x": 3,
+          "y": 3,
+          "width": 67,
+          "height": 67
+        },
+        "sockets": {
+          "center": {
+            "x": 36.5,
+            "y": 36.5
+          },
+          "indicator": {
+            "x": -26.5,
+            "y": 36.5
+          },
+          "impact": {
+            "x": 36.5,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 44,
+        "bounds": {
+          "x": 3,
+          "y": 3,
+          "width": 67,
+          "height": 67
+        },
+        "sockets": {
+          "center": {
+            "x": 36.5,
+            "y": 36.5
+          },
+          "indicator": {
+            "x": -26.5,
+            "y": 36.5
+          },
+          "impact": {
+            "x": 36.5,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 45,
+        "bounds": {
+          "x": 3,
+          "y": 3,
+          "width": 67,
+          "height": 67
+        },
+        "sockets": {
+          "center": {
+            "x": 36.5,
+            "y": 36.5
+          },
+          "indicator": {
+            "x": -26.5,
+            "y": 36.5
+          },
+          "impact": {
+            "x": 36.5,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 46,
+        "bounds": {
+          "x": 3,
+          "y": 3,
+          "width": 67,
+          "height": 67
+        },
+        "sockets": {
+          "center": {
+            "x": 36.5,
+            "y": 36.5
+          },
+          "indicator": {
+            "x": -26.5,
+            "y": 36.5
+          },
+          "impact": {
+            "x": 36.5,
+            "y": 3
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 47,
+        "bounds": {
+          "x": 3,
+          "y": 3,
+          "width": 67,
+          "height": 67
+        },
+        "sockets": {
+          "center": {
+            "x": 36.5,
+            "y": 36.5
+          },
+          "indicator": {
+            "x": -26.5,
+            "y": 36.5
+          },
+          "impact": {
+            "x": 36.5,
+            "y": 3
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "step-indicator": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 6,
+          "y": 7,
+          "width": 47,
+          "height": 21
+        },
+        "sockets": {
+          "center": {
+            "x": 30,
+            "y": 18
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 6,
+          "y": 7,
+          "width": 47,
+          "height": 21
+        },
+        "sockets": {
+          "center": {
+            "x": 30,
+            "y": 18
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 6,
+          "y": 7,
+          "width": 47,
+          "height": 21
+        },
+        "sockets": {
+          "center": {
+            "x": 30,
+            "y": 18
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 6,
+          "y": 7,
+          "width": 47,
+          "height": 21
+        },
+        "sockets": {
+          "center": {
+            "x": 30,
+            "y": 18
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "trunk-flow-east": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 8,
+          "y": 3,
+          "width": 9,
+          "height": 17
+        },
+        "sockets": {
+          "center": {
+            "x": 0,
+            "y": 12
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 16,
+          "y": 3,
+          "width": 9,
+          "height": 17
+        },
+        "sockets": {
+          "center": {
+            "x": 0,
+            "y": 12
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 24,
+          "y": 3,
+          "width": 9,
+          "height": 17
+        },
+        "sockets": {
+          "center": {
+            "x": 0,
+            "y": 12
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 32,
+          "y": 3,
+          "width": 9,
+          "height": 17
+        },
+        "sockets": {
+          "center": {
+            "x": 0,
+            "y": 12
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 0,
+          "y": 3,
+          "width": 48,
+          "height": 17
+        },
+        "sockets": {
+          "center": {
+            "x": 0,
+            "y": 12
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 0,
+          "y": 3,
+          "width": 9,
+          "height": 17
+        },
+        "sockets": {
+          "center": {
+            "x": 0,
+            "y": 12
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "turret-boost-up": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 3,
+          "y": 19,
+          "width": 17,
+          "height": 27
+        },
+        "sockets": {
+          "center": {
+            "x": 12,
+            "y": 48
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 3,
+          "y": 17,
+          "width": 17,
+          "height": 27
+        },
+        "sockets": {
+          "center": {
+            "x": 12,
+            "y": 48
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 3,
+          "y": 15,
+          "width": 17,
+          "height": 27
+        },
+        "sockets": {
+          "center": {
+            "x": 12,
+            "y": 48
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 3,
+          "y": 13,
+          "width": 17,
+          "height": 27
+        },
+        "sockets": {
+          "center": {
+            "x": 12,
+            "y": 48
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "valve-impact-sparks": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 7,
+          "y": 14,
+          "width": 9,
+          "height": 7
+        },
+        "sockets": {
+          "center": {
+            "x": 12,
+            "y": 24
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 4,
+          "y": 9,
+          "width": 16,
+          "height": 13
+        },
+        "sockets": {
+          "center": {
+            "x": 12,
+            "y": 24
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 3,
+          "y": 4,
+          "width": 18,
+          "height": 18
+        },
+        "sockets": {
+          "center": {
+            "x": 12,
+            "y": 24
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 2,
+          "y": 8,
+          "width": 18,
+          "height": 13
+        },
+        "sockets": {
+          "center": {
+            "x": 12,
+            "y": 24
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 4,
+          "y": 13,
+          "width": 14,
+          "height": 8
+        },
+        "sockets": {
+          "center": {
+            "x": 12,
+            "y": 24
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 8,
+          "y": 9,
+          "width": 8,
+          "height": 12
+        },
+        "sockets": {
+          "center": {
+            "x": 12,
+            "y": 24
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 8,
+          "y": 17,
+          "width": 7,
+          "height": 3
+        },
+        "sockets": {
+          "center": {
+            "x": 12,
+            "y": 24
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 11,
+          "y": 18,
+          "width": 2,
+          "height": 2
+        },
+        "sockets": {
+          "center": {
+            "x": 12,
+            "y": 24
+          }
+        },
+        "contacts": []
+      }
+    ]
+  },
+  "audio": [],
+  "sources": [
+    {
+      "files": [
+        "handwheel-angle.png"
+      ],
+      "classification": "new",
+      "origin": "engine-buttons-v1.png + pressure-base-grate.png + existing steam-nozzle.png, imagegen reference edit",
+      "license": "existing-project-reference/imagegen-output",
+      "changes": "67px native wheel, west+danger palette;8x RotSprite-style angle rasterization, fixed rim/hub lighting;single red spoke",
+      "reference": "source/handwheel-imagegen.png"
+    },
+    {
+      "files": [
+        "step-indicator.png"
+      ],
+      "classification": "new",
+      "origin": "Same blue steel reference edit, generated four indicator states",
+      "license": "existing-project-reference/imagegen-output",
+      "changes": "Uniform48x24 offline source crop in60x36 frame;keep frame0 case pixels and copy only generated lamp inserts",
+      "reference": "source/indicator-imagegen.png"
+    },
+    {
+      "files": [
+        "trunk-flow-east.png",
+        "turret-boost-up.png"
+      ],
+      "classification": "modified",
+      "origin": "shaft-jet/pressure-graphic-arrow-up.png",
+      "license": "existing-project-asset",
+      "changes": "Offline uniform0.5 size tier,exact90-degree direction frame, steam-cyan palette indexing and wrapped native raster phases"
+    },
+    {
+      "files": [
+        "valve-impact-sparks.png"
+      ],
+      "classification": "direct",
+      "origin": "rail-tether/departure-sparks.png8frames",
+      "license": "existing-project-asset",
+      "changes": "Repack only;all native RGBA pixels unchanged"
+    }
+  ],
+  "approvals": []
+}

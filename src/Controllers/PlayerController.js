@@ -191,8 +191,8 @@ export default class PlayerController {
 
     if (!this.player || !this.player.active) return;
 
-    if(scene.consolePanel?.open){
-      // Panel input stays responsive while ordinary character actions are suppressed.
+    if(scene.consoleRules?.isOpen){
+      // Keep panel input live without sampling ordinary character/nearby device input.
       this.inputBuffer.clear();
       scene.inputState={jumpPressed:false,blinkPressed:false,dashTap:{A:false,D:false,W:false,S:false}};
     }else{

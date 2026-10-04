@@ -9,6 +9,7 @@ export default class FullPortEnergy {
         this.max = 1;
         this.remaining = this.max;
         this.environmentHits = 0;
+        this.heatDrainBonus = 0;
         this.turretHits = 0;
         this.phase = 'primary';
         this.phaseElapsed = 0;
@@ -20,7 +21,7 @@ export default class FullPortEnergy {
         this.events = [];
     }
 
-    get drainMultiplier() { return 1 + this.environmentHits * 0.025; }
+    get drainMultiplier() { return 1 + this.environmentHits * 0.025 + this.heatDrainBonus; }
     get drainPerMs() { return this.max / this.primaryMs * this.drainMultiplier; }
     get primaryRemainingMs() { return this.remaining / this.drainPerMs; }
     get emergencyRemaining() {
@@ -33,6 +34,15 @@ export default class FullPortEnergy {
     environmentHit() {
         if (this.phase !== 'primary') return false;
         this.environmentHits++;
+        return true;
+    }
+
+    // Confirmed P/S2/S3 heat bonuses add against the original primary rate.
+    // They are not environment hits, instant damage, interrupts or learning.
+    addHeatDrainBonus(amount) {
+        if (!Number.isFinite(amount) || amount <= 0) throw new TypeError('heat rate bonus must be positive and finite');
+        if (this.phase !== 'primary') return false;
+        this.heatDrainBonus += amount;
         return true;
     }
 

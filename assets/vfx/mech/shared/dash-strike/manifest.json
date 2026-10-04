@@ -1,0 +1,1627 @@
+{
+  "schemaVersion": 1,
+  "packageId": "mech.shared.dash-strike",
+  "kind": "mech",
+  "status": "implemented-awaiting-review",
+  "sheets": [
+    {
+      "id": "blue-keys",
+      "file": "blue-keys.png",
+      "frameWidth": 192,
+      "frameHeight": 192,
+      "columns": 3,
+      "rows": 1,
+      "frameCount": 3,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 6
+      },
+      "pivot": {
+        "x": 96,
+        "y": 128
+      },
+      "mirrorX": true,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "actor",
+      "stretch": "none",
+      "palette": "palettes/blue.png"
+    },
+    {
+      "id": "purple-keys",
+      "file": "purple-keys.png",
+      "frameWidth": 192,
+      "frameHeight": 192,
+      "columns": 3,
+      "rows": 1,
+      "frameCount": 3,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 6
+      },
+      "pivot": {
+        "x": 96,
+        "y": 128
+      },
+      "mirrorX": true,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "actor",
+      "stretch": "none",
+      "palette": "palettes/purple.png"
+    },
+    {
+      "id": "green-keys",
+      "file": "green-keys.png",
+      "frameWidth": 192,
+      "frameHeight": 192,
+      "columns": 3,
+      "rows": 1,
+      "frameCount": 3,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 6
+      },
+      "pivot": {
+        "x": 96,
+        "y": 128
+      },
+      "mirrorX": true,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "actor",
+      "stretch": "none",
+      "palette": "palettes/green.png"
+    },
+    {
+      "id": "blue-separate-keys",
+      "file": "blue-separate-keys.png",
+      "frameWidth": 192,
+      "frameHeight": 192,
+      "columns": 2,
+      "rows": 1,
+      "frameCount": 2,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 6
+      },
+      "pivot": {
+        "x": 96,
+        "y": 128
+      },
+      "mirrorX": true,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "actor",
+      "stretch": "none",
+      "palette": "palettes/blue.png"
+    },
+    {
+      "id": "purple-sword-keys",
+      "file": "purple-sword-keys.png",
+      "frameWidth": 192,
+      "frameHeight": 192,
+      "columns": 2,
+      "rows": 1,
+      "frameCount": 2,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 6
+      },
+      "pivot": {
+        "x": 96,
+        "y": 128
+      },
+      "mirrorX": true,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "actor",
+      "stretch": "none",
+      "palette": "palettes/purple.png"
+    },
+    {
+      "id": "purple-sword-body",
+      "file": "purple-sword-body.png",
+      "frameWidth": 192,
+      "frameHeight": 192,
+      "columns": 2,
+      "rows": 1,
+      "frameCount": 2,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 6
+      },
+      "pivot": {
+        "x": 96,
+        "y": 128
+      },
+      "mirrorX": true,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "actor",
+      "stretch": "none",
+      "palette": "palettes/purple.png"
+    },
+    {
+      "id": "purple-blade",
+      "file": "purple-blade.png",
+      "frameWidth": 192,
+      "frameHeight": 192,
+      "columns": 2,
+      "rows": 1,
+      "frameCount": 2,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 6
+      },
+      "pivot": {
+        "x": 96,
+        "y": 128
+      },
+      "mirrorX": true,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "actor",
+      "stretch": "none",
+      "palette": "palettes/purple.png"
+    },
+    {
+      "id": "purple-slash",
+      "file": "purple-slash.png",
+      "frameWidth": 384,
+      "frameHeight": 192,
+      "columns": 2,
+      "rows": 1,
+      "frameCount": 2,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 6
+      },
+      "pivot": {
+        "x": 96,
+        "y": 128
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "add",
+      "layerRole": "core",
+      "stretch": "none",
+      "palette": null
+    },
+    {
+      "id": "purple-separate-ghost",
+      "file": "purple-separate-ghost.png",
+      "frameWidth": 384,
+      "frameHeight": 192,
+      "columns": 2,
+      "rows": 1,
+      "frameCount": 2,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 6
+      },
+      "pivot": {
+        "x": 96,
+        "y": 128
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "actor",
+      "stretch": "none",
+      "palette": null
+    },
+    {
+      "id": "green-sword-keys",
+      "file": "green-sword-keys.png",
+      "frameWidth": 192,
+      "frameHeight": 192,
+      "columns": 2,
+      "rows": 1,
+      "frameCount": 2,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 6
+      },
+      "pivot": {
+        "x": 96,
+        "y": 128
+      },
+      "mirrorX": true,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "actor",
+      "stretch": "none",
+      "palette": "palettes/green.png"
+    },
+    {
+      "id": "green-sword-body",
+      "file": "green-sword-body.png",
+      "frameWidth": 192,
+      "frameHeight": 192,
+      "columns": 2,
+      "rows": 1,
+      "frameCount": 2,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 6
+      },
+      "pivot": {
+        "x": 96,
+        "y": 128
+      },
+      "mirrorX": true,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "actor",
+      "stretch": "none",
+      "palette": "palettes/green.png"
+    },
+    {
+      "id": "green-blade",
+      "file": "green-blade.png",
+      "frameWidth": 192,
+      "frameHeight": 192,
+      "columns": 2,
+      "rows": 1,
+      "frameCount": 2,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 6
+      },
+      "pivot": {
+        "x": 96,
+        "y": 128
+      },
+      "mirrorX": true,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "actor",
+      "stretch": "none",
+      "palette": "palettes/green.png"
+    },
+    {
+      "id": "green-slash",
+      "file": "green-slash.png",
+      "frameWidth": 384,
+      "frameHeight": 192,
+      "columns": 2,
+      "rows": 1,
+      "frameCount": 2,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 6
+      },
+      "pivot": {
+        "x": 96,
+        "y": 128
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "add",
+      "layerRole": "core",
+      "stretch": "none",
+      "palette": null
+    },
+    {
+      "id": "green-separate-ghost",
+      "file": "green-separate-ghost.png",
+      "frameWidth": 384,
+      "frameHeight": 192,
+      "columns": 2,
+      "rows": 1,
+      "frameCount": 2,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 6
+      },
+      "pivot": {
+        "x": 96,
+        "y": 128
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "actor",
+      "stretch": "none",
+      "palette": null
+    },
+    {
+      "id": "blue-afterimage-keys",
+      "file": "blue-afterimage-keys.png",
+      "frameWidth": 192,
+      "frameHeight": 192,
+      "columns": 3,
+      "rows": 1,
+      "frameCount": 3,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 6
+      },
+      "pivot": {
+        "x": 96,
+        "y": 128
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "actor",
+      "stretch": "none",
+      "palette": null
+    }
+  ],
+  "animations": [],
+  "frameData": {
+    "blue-keys": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 49,
+          "y": 52,
+          "width": 70,
+          "height": 67
+        },
+        "sockets": {
+          "thruster-main": {
+            "x": 54.29881731324359,
+            "y": 73.22291350702368
+          },
+          "muzzle": {
+            "x": 109.04453177919262,
+            "y": 72.39316800950797
+          }
+        },
+        "socketDirectionsDegrees": {
+          "thruster-main": 128.63353933657,
+          "muzzle": 0
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 54,
+          "y": 48,
+          "width": 69,
+          "height": 66
+        },
+        "sockets": {
+          "thruster-main": {
+            "x": 58.868752551313676,
+            "y": 66.82093762448
+          },
+          "muzzle": {
+            "x": 113.04453177919262,
+            "y": 71.39316800950797
+          }
+        },
+        "socketDirectionsDegrees": {
+          "thruster-main": 134.63353933657,
+          "muzzle": 0
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 50,
+          "y": 47,
+          "width": 70,
+          "height": 68
+        },
+        "sockets": {
+          "thruster-main": {
+            "x": 55.988557192480954,
+            "y": 71.7758340322251
+          },
+          "muzzle": {
+            "x": 110.04453177919262,
+            "y": 65.39316800950797
+          },
+          "brake-jet-front": {
+            "x": 96.0,
+            "y": 112.5
+          }
+        },
+        "socketDirectionsDegrees": {
+          "thruster-main": 122.63353933657001,
+          "muzzle": 0,
+          "brake-jet-front": 45.0
+        },
+        "contacts": []
+      }
+    ],
+    "purple-keys": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 50,
+          "y": 43,
+          "width": 72,
+          "height": 77
+        },
+        "sockets": {
+          "thruster-main": {
+            "x": 65.0,
+            "y": 75.0
+          },
+          "muzzle": {
+            "x": 122.0,
+            "y": 85.0
+          },
+          "blade-grip": {
+            "x": 97.0,
+            "y": 86.0
+          }
+        },
+        "socketDirectionsDegrees": {
+          "thruster-main": 180,
+          "muzzle": 0,
+          "blade-grip": 0
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 56,
+          "y": 37,
+          "width": 70,
+          "height": 78
+        },
+        "sockets": {
+          "thruster-main": {
+            "x": 70.27179119346489,
+            "y": 69.65164171151912
+          },
+          "muzzle": {
+            "x": 126.0,
+            "y": 83.0
+          },
+          "blade-grip": {
+            "x": 101.0,
+            "y": 84.0
+          }
+        },
+        "socketDirectionsDegrees": {
+          "thruster-main": 186,
+          "muzzle": 0,
+          "blade-grip": 0
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 48,
+          "y": 39,
+          "width": 76,
+          "height": 77
+        },
+        "sockets": {
+          "thruster-main": {
+            "x": 65.88159573622346,
+            "y": 72.57843868301342
+          },
+          "muzzle": {
+            "x": 124.0,
+            "y": 79.0
+          },
+          "blade-grip": {
+            "x": 99.0,
+            "y": 80.0
+          },
+          "brake-jet-front": {
+            "x": 103.0,
+            "y": 111.5
+          }
+        },
+        "socketDirectionsDegrees": {
+          "thruster-main": 174,
+          "muzzle": 0,
+          "blade-grip": 0,
+          "brake-jet-front": 45.0
+        },
+        "contacts": []
+      }
+    ],
+    "green-keys": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 50,
+          "y": 35,
+          "width": 76,
+          "height": 85
+        },
+        "sockets": {
+          "thruster-main": {
+            "x": 54.0,
+            "y": 71.0
+          },
+          "muzzle": {
+            "x": 125.0,
+            "y": 79.0
+          },
+          "blade-grip": {
+            "x": 88.0,
+            "y": 83.0
+          }
+        },
+        "socketDirectionsDegrees": {
+          "thruster-main": 128.6598082540901,
+          "muzzle": 0,
+          "blade-grip": 0
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 54,
+          "y": 30,
+          "width": 76,
+          "height": 85
+        },
+        "sockets": {
+          "thruster-main": {
+            "x": 59.32109413515044,
+            "y": 64.71088554211023
+          },
+          "muzzle": {
+            "x": 129.0,
+            "y": 76.0
+          },
+          "blade-grip": {
+            "x": 92.0,
+            "y": 80.0
+          }
+        },
+        "socketDirectionsDegrees": {
+          "thruster-main": 134.6598082540901,
+          "muzzle": 0,
+          "blade-grip": 0
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 51,
+          "y": 32,
+          "width": 77,
+          "height": 84
+        },
+        "sockets": {
+          "thruster-main": {
+            "x": 54.93089867790899,
+            "y": 69.51919485242229
+          },
+          "muzzle": {
+            "x": 127.0,
+            "y": 74.0
+          },
+          "blade-grip": {
+            "x": 90.0,
+            "y": 78.0
+          },
+          "brake-jet-front": {
+            "x": 105.0,
+            "y": 113.5
+          }
+        },
+        "socketDirectionsDegrees": {
+          "thruster-main": 122.65980825409011,
+          "muzzle": 0,
+          "blade-grip": 0,
+          "brake-jet-front": 45.0
+        },
+        "contacts": []
+      }
+    ],
+    "blue-separate-keys": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 33,
+          "y": 47,
+          "width": 95,
+          "height": 69
+        },
+        "sockets": {
+          "palm-far": {
+            "x": 43.12046349873252,
+            "y": 65.35147069603468
+          },
+          "palm-near": {
+            "x": 117.74047868325,
+            "y": 59.08667932108119
+          },
+          "chest": {
+            "x": 79.61081457866456,
+            "y": 74.12153797590233
+          },
+          "muzzle": {
+            "x": 117.74047868325,
+            "y": 59.08667932108119
+          },
+          "thruster-main": {
+            "x": 55.91834719338219,
+            "y": 72.20659954416848
+          },
+          "phantom-origin": {
+            "x": 66.0,
+            "y": 73.0
+          }
+        },
+        "socketDirectionsDegrees": {
+          "palm-far": -150,
+          "palm-near": -30,
+          "muzzle": -30,
+          "phantom-origin": 0,
+          "thruster-main": 121.63353933657001
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 31,
+          "y": 47,
+          "width": 95,
+          "height": 69
+        },
+        "sockets": {
+          "palm-far": {
+            "x": 41.12046349873252,
+            "y": 65.35147069603468
+          },
+          "palm-near": {
+            "x": 115.74047868325,
+            "y": 59.08667932108119
+          },
+          "chest": {
+            "x": 77.61081457866456,
+            "y": 74.12153797590233
+          },
+          "muzzle": {
+            "x": 115.74047868325,
+            "y": 59.08667932108119
+          },
+          "thruster-main": {
+            "x": 53.91834719338219,
+            "y": 72.20659954416848
+          },
+          "phantom-origin": {
+            "x": 64.0,
+            "y": 73.0
+          }
+        },
+        "socketDirectionsDegrees": {
+          "palm-far": -150,
+          "palm-near": -30,
+          "muzzle": -30,
+          "phantom-origin": 0,
+          "thruster-main": 121.63353933657001
+        },
+        "contacts": []
+      }
+    ],
+    "purple-sword-keys": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 51,
+          "y": 39,
+          "width": 76,
+          "height": 76
+        },
+        "sockets": {
+          "thruster-main": {
+            "x": 66.0,
+            "y": 71.0
+          },
+          "grip": {
+            "x": 95.0,
+            "y": 82.0
+          },
+          "blade-origin": {
+            "x": 120,
+            "y": 78
+          },
+          "blade-tip": {
+            "x": 82.46382228717007,
+            "y": 46.503407125359566
+          }
+        },
+        "socketDirectionsDegrees": {
+          "thruster-main": 180,
+          "grip": -8,
+          "blade-origin": -140,
+          "blade-tip": -140
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 58,
+          "y": 37,
+          "width": 119,
+          "height": 78
+        },
+        "sockets": {
+          "thruster-main": {
+            "x": 72.27179119346489,
+            "y": 69.65164171151912
+          },
+          "grip": {
+            "x": 102.94667874930545,
+            "y": 83.93629338513503
+          },
+          "blade-origin": {
+            "x": 128,
+            "y": 86
+          },
+          "blade-tip": {
+            "x": 175.92923243595646,
+            "y": 96.18767285007021
+          }
+        },
+        "socketDirectionsDegrees": {
+          "thruster-main": 186,
+          "grip": 8,
+          "blade-origin": 12,
+          "blade-tip": 12
+        },
+        "contacts": []
+      }
+    ],
+    "purple-sword-body": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 51,
+          "y": 39,
+          "width": 69,
+          "height": 76
+        },
+        "sockets": {
+          "thruster-main": {
+            "x": 66.0,
+            "y": 71.0
+          },
+          "grip": {
+            "x": 95.0,
+            "y": 82.0
+          },
+          "blade-origin": {
+            "x": 120,
+            "y": 78
+          },
+          "blade-tip": {
+            "x": 82.46382228717007,
+            "y": 46.503407125359566
+          }
+        },
+        "socketDirectionsDegrees": {
+          "thruster-main": 180,
+          "grip": -8,
+          "blade-origin": -140,
+          "blade-tip": -140
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 58,
+          "y": 37,
+          "width": 70,
+          "height": 78
+        },
+        "sockets": {
+          "thruster-main": {
+            "x": 72.27179119346489,
+            "y": 69.65164171151912
+          },
+          "grip": {
+            "x": 102.94667874930545,
+            "y": 83.93629338513503
+          },
+          "blade-origin": {
+            "x": 128,
+            "y": 86
+          },
+          "blade-tip": {
+            "x": 175.92923243595646,
+            "y": 96.18767285007021
+          }
+        },
+        "socketDirectionsDegrees": {
+          "thruster-main": 186,
+          "grip": 8,
+          "blade-origin": 12,
+          "blade-tip": 12
+        },
+        "contacts": []
+      }
+    ],
+    "purple-blade": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 81,
+          "y": 46,
+          "width": 46,
+          "height": 38
+        },
+        "sockets": {
+          "thruster-main": {
+            "x": 66.0,
+            "y": 71.0
+          },
+          "grip": {
+            "x": 95.0,
+            "y": 82.0
+          },
+          "blade-origin": {
+            "x": 120,
+            "y": 78
+          },
+          "blade-tip": {
+            "x": 82.46382228717007,
+            "y": 46.503407125359566
+          }
+        },
+        "socketDirectionsDegrees": {
+          "thruster-main": 180,
+          "grip": -8,
+          "blade-origin": -140,
+          "blade-tip": -140
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 121,
+          "y": 82,
+          "width": 56,
+          "height": 18
+        },
+        "sockets": {
+          "thruster-main": {
+            "x": 72.27179119346489,
+            "y": 69.65164171151912
+          },
+          "grip": {
+            "x": 102.94667874930545,
+            "y": 83.93629338513503
+          },
+          "blade-origin": {
+            "x": 128,
+            "y": 86
+          },
+          "blade-tip": {
+            "x": 175.92923243595646,
+            "y": 96.18767285007021
+          }
+        },
+        "socketDirectionsDegrees": {
+          "thruster-main": 186,
+          "grip": 8,
+          "blade-origin": 12,
+          "blade-tip": 12
+        },
+        "contacts": []
+      }
+    ],
+    "purple-slash": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 72,
+          "y": 24,
+          "width": 100,
+          "height": 106
+        },
+        "sockets": {
+          "thruster-main": {
+            "x": 66.0,
+            "y": 71.0
+          },
+          "grip": {
+            "x": 95.0,
+            "y": 82.0
+          },
+          "blade-origin": {
+            "x": 120,
+            "y": 78
+          },
+          "blade-tip": {
+            "x": 82.46382228717007,
+            "y": 46.503407125359566
+          }
+        },
+        "socketDirectionsDegrees": {
+          "thruster-main": 180,
+          "grip": -8,
+          "blade-origin": -140,
+          "blade-tip": -140
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 75,
+          "y": 18,
+          "width": 122,
+          "height": 133
+        },
+        "sockets": {
+          "thruster-main": {
+            "x": 72.27179119346489,
+            "y": 69.65164171151912
+          },
+          "grip": {
+            "x": 102.94667874930545,
+            "y": 83.93629338513503
+          },
+          "blade-origin": {
+            "x": 128,
+            "y": 86
+          },
+          "blade-tip": {
+            "x": 175.92923243595646,
+            "y": 96.18767285007021
+          }
+        },
+        "socketDirectionsDegrees": {
+          "thruster-main": 186,
+          "grip": 8,
+          "blade-origin": 12,
+          "blade-tip": 12
+        },
+        "contacts": []
+      }
+    ],
+    "purple-separate-ghost": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 86,
+          "y": 43,
+          "width": 72,
+          "height": 77
+        },
+        "sockets": {
+          "thruster-main": {
+            "x": 101.0,
+            "y": 75.0
+          },
+          "muzzle": {
+            "x": 158.0,
+            "y": 85.0
+          },
+          "blade-grip": {
+            "x": 133.0,
+            "y": 86.0
+          }
+        },
+        "socketDirectionsDegrees": {
+          "thruster-main": 180,
+          "muzzle": 0,
+          "blade-grip": 0
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 134,
+          "y": 43,
+          "width": 72,
+          "height": 77
+        },
+        "sockets": {
+          "thruster-main": {
+            "x": 149.0,
+            "y": 75.0
+          },
+          "muzzle": {
+            "x": 206.0,
+            "y": 85.0
+          },
+          "blade-grip": {
+            "x": 181.0,
+            "y": 86.0
+          }
+        },
+        "socketDirectionsDegrees": {
+          "thruster-main": 180,
+          "muzzle": 0,
+          "blade-grip": 0
+        },
+        "contacts": []
+      }
+    ],
+    "green-sword-keys": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 51,
+          "y": 31,
+          "width": 78,
+          "height": 84
+        },
+        "sockets": {
+          "thruster-main": {
+            "x": 55.0,
+            "y": 67.0
+          },
+          "grip": {
+            "x": 86.0,
+            "y": 79.0
+          },
+          "blade-origin": {
+            "x": 122,
+            "y": 70
+          },
+          "blade-tip": {
+            "x": 84.46382228717007,
+            "y": 38.503407125359566
+          }
+        },
+        "socketDirectionsDegrees": {
+          "thruster-main": 128.6598082540901,
+          "grip": -8,
+          "blade-origin": -140,
+          "blade-tip": -140
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 54,
+          "y": 30,
+          "width": 126,
+          "height": 85
+        },
+        "sockets": {
+          "thruster-main": {
+            "x": 61.32109413515044,
+            "y": 64.71088554211023
+          },
+          "grip": {
+            "x": 93.88049701845989,
+            "y": 80.19911603762972
+          },
+          "blade-origin": {
+            "x": 131,
+            "y": 81
+          },
+          "blade-tip": {
+            "x": 178.92923243595646,
+            "y": 91.18767285007021
+          }
+        },
+        "socketDirectionsDegrees": {
+          "thruster-main": 134.6598082540901,
+          "grip": 8,
+          "blade-origin": 12,
+          "blade-tip": 12
+        },
+        "contacts": []
+      }
+    ],
+    "green-sword-body": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 51,
+          "y": 31,
+          "width": 72,
+          "height": 84
+        },
+        "sockets": {
+          "thruster-main": {
+            "x": 55.0,
+            "y": 67.0
+          },
+          "grip": {
+            "x": 86.0,
+            "y": 79.0
+          },
+          "blade-origin": {
+            "x": 122,
+            "y": 70
+          },
+          "blade-tip": {
+            "x": 84.46382228717007,
+            "y": 38.503407125359566
+          }
+        },
+        "socketDirectionsDegrees": {
+          "thruster-main": 128.6598082540901,
+          "grip": -8,
+          "blade-origin": -140,
+          "blade-tip": -140
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 54,
+          "y": 30,
+          "width": 78,
+          "height": 85
+        },
+        "sockets": {
+          "thruster-main": {
+            "x": 61.32109413515044,
+            "y": 64.71088554211023
+          },
+          "grip": {
+            "x": 93.88049701845989,
+            "y": 80.19911603762972
+          },
+          "blade-origin": {
+            "x": 131,
+            "y": 81
+          },
+          "blade-tip": {
+            "x": 178.92923243595646,
+            "y": 91.18767285007021
+          }
+        },
+        "socketDirectionsDegrees": {
+          "thruster-main": 134.6598082540901,
+          "grip": 8,
+          "blade-origin": 12,
+          "blade-tip": 12
+        },
+        "contacts": []
+      }
+    ],
+    "green-blade": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 83,
+          "y": 38,
+          "width": 46,
+          "height": 38
+        },
+        "sockets": {
+          "thruster-main": {
+            "x": 55.0,
+            "y": 67.0
+          },
+          "grip": {
+            "x": 86.0,
+            "y": 79.0
+          },
+          "blade-origin": {
+            "x": 122,
+            "y": 70
+          },
+          "blade-tip": {
+            "x": 84.46382228717007,
+            "y": 38.503407125359566
+          }
+        },
+        "socketDirectionsDegrees": {
+          "thruster-main": 128.6598082540901,
+          "grip": -8,
+          "blade-origin": -140,
+          "blade-tip": -140
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 124,
+          "y": 77,
+          "width": 56,
+          "height": 18
+        },
+        "sockets": {
+          "thruster-main": {
+            "x": 61.32109413515044,
+            "y": 64.71088554211023
+          },
+          "grip": {
+            "x": 93.88049701845989,
+            "y": 80.19911603762972
+          },
+          "blade-origin": {
+            "x": 131,
+            "y": 81
+          },
+          "blade-tip": {
+            "x": 178.92923243595646,
+            "y": 91.18767285007021
+          }
+        },
+        "socketDirectionsDegrees": {
+          "thruster-main": 134.6598082540901,
+          "grip": 8,
+          "blade-origin": 12,
+          "blade-tip": 12
+        },
+        "contacts": []
+      }
+    ],
+    "green-slash": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 74,
+          "y": 16,
+          "width": 100,
+          "height": 106
+        },
+        "sockets": {
+          "thruster-main": {
+            "x": 55.0,
+            "y": 67.0
+          },
+          "grip": {
+            "x": 86.0,
+            "y": 79.0
+          },
+          "blade-origin": {
+            "x": 122,
+            "y": 70
+          },
+          "blade-tip": {
+            "x": 84.46382228717007,
+            "y": 38.503407125359566
+          }
+        },
+        "socketDirectionsDegrees": {
+          "thruster-main": 128.6598082540901,
+          "grip": -8,
+          "blade-origin": -140,
+          "blade-tip": -140
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 78,
+          "y": 12,
+          "width": 122,
+          "height": 133
+        },
+        "sockets": {
+          "thruster-main": {
+            "x": 61.32109413515044,
+            "y": 64.71088554211023
+          },
+          "grip": {
+            "x": 93.88049701845989,
+            "y": 80.19911603762972
+          },
+          "blade-origin": {
+            "x": 131,
+            "y": 81
+          },
+          "blade-tip": {
+            "x": 178.92923243595646,
+            "y": 91.18767285007021
+          }
+        },
+        "socketDirectionsDegrees": {
+          "thruster-main": 134.6598082540901,
+          "grip": 8,
+          "blade-origin": 12,
+          "blade-tip": 12
+        },
+        "contacts": []
+      }
+    ],
+    "green-separate-ghost": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 86,
+          "y": 35,
+          "width": 76,
+          "height": 85
+        },
+        "sockets": {
+          "thruster-main": {
+            "x": 90.0,
+            "y": 71.0
+          },
+          "muzzle": {
+            "x": 161.0,
+            "y": 79.0
+          },
+          "blade-grip": {
+            "x": 124.0,
+            "y": 83.0
+          }
+        },
+        "socketDirectionsDegrees": {
+          "thruster-main": 128.6598082540901,
+          "muzzle": 0,
+          "blade-grip": 0
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 134,
+          "y": 35,
+          "width": 76,
+          "height": 85
+        },
+        "sockets": {
+          "thruster-main": {
+            "x": 138.0,
+            "y": 71.0
+          },
+          "muzzle": {
+            "x": 209.0,
+            "y": 79.0
+          },
+          "blade-grip": {
+            "x": 172.0,
+            "y": 83.0
+          }
+        },
+        "socketDirectionsDegrees": {
+          "thruster-main": 128.6598082540901,
+          "muzzle": 0,
+          "blade-grip": 0
+        },
+        "contacts": []
+      }
+    ],
+    "blue-afterimage-keys": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 49,
+          "y": 52,
+          "width": 70,
+          "height": 67
+        },
+        "sockets": {
+          "thruster-main": {
+            "x": 54.29881731324359,
+            "y": 73.22291350702368
+          },
+          "muzzle": {
+            "x": 109.04453177919262,
+            "y": 72.39316800950797
+          }
+        },
+        "socketDirectionsDegrees": {
+          "thruster-main": 128.63353933657,
+          "muzzle": 0
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 54,
+          "y": 48,
+          "width": 69,
+          "height": 66
+        },
+        "sockets": {
+          "thruster-main": {
+            "x": 58.868752551313676,
+            "y": 66.82093762448
+          },
+          "muzzle": {
+            "x": 113.04453177919262,
+            "y": 71.39316800950797
+          }
+        },
+        "socketDirectionsDegrees": {
+          "thruster-main": 134.63353933657,
+          "muzzle": 0
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 50,
+          "y": 47,
+          "width": 70,
+          "height": 68
+        },
+        "sockets": {
+          "thruster-main": {
+            "x": 55.988557192480954,
+            "y": 71.7758340322251
+          },
+          "muzzle": {
+            "x": 110.04453177919262,
+            "y": 65.39316800950797
+          },
+          "brake-jet-front": {
+            "x": 96.0,
+            "y": 112.5
+          }
+        },
+        "socketDirectionsDegrees": {
+          "thruster-main": 122.63353933657001,
+          "muzzle": 0,
+          "brake-jet-front": 45.0
+        },
+        "contacts": []
+      }
+    ]
+  },
+  "audio": [],
+  "sources": [
+    {
+      "files": [
+        "blue-keys.png",
+        "blue-separate-keys.png",
+        "blue-afterimage-keys.png"
+      ],
+      "classification": "modified",
+      "origin": "Approved blue rail-tether/lock.png and gather.png",
+      "license": "existing-project-asset",
+      "changes": "Original pixels, fixed native proportion, minimal upper/leg translations and RotSprite; listed dark join repair only. Metal blade separate; slash separate; alpha-only ghost/afterimage cels."
+    },
+    {
+      "files": [
+        "purple-keys.png",
+        "purple-sword-keys.png",
+        "purple-sword-body.png",
+        "purple-blade.png",
+        "purple-slash.png",
+        "purple-separate-ghost.png"
+      ],
+      "classification": "modified",
+      "origin": "Approved assets/images/rework/purple_melee_original_pixels_v1.png cel0; byte-identical to brothers/purple_idle.png cel0. Slash from approved boss_arsenal_v1.png.",
+      "license": "existing-project-asset",
+      "changes": "Original pixels, fixed native proportion, minimal upper/leg translations and RotSprite; listed dark join repair only. Metal blade separate; slash separate; alpha-only ghost/afterimage cels."
+    },
+    {
+      "files": [
+        "green-keys.png",
+        "green-sword-keys.png",
+        "green-sword-body.png",
+        "green-blade.png",
+        "green-slash.png",
+        "green-separate-ghost.png"
+      ],
+      "classification": "modified",
+      "origin": "Approved assets/images/rework/green_melee_original_pixels_v1.png cel0; byte-identical to brothers/green_idle.png cel0. Slash from approved boss_arsenal_v1.png.",
+      "license": "existing-project-asset",
+      "changes": "Original pixels, fixed native proportion, minimal upper/leg translations and RotSprite; listed dark join repair only. Metal blade separate; slash separate; alpha-only ghost/afterimage cels."
+    }
+  ],
+  "approvals": [
+    {
+      "date": "2026-10-03",
+      "scope": "Blue A0/B/D minimal hover method and horizontal front end",
+      "status": "user-approved"
+    },
+    {
+      "date": "2026-10-03",
+      "scope": "Blue waist/hip repair; inspect A0 inherited hole and close only B newly exposed3px notch",
+      "status": "user-approved"
+    },
+    {
+      "date": "2026-10-03",
+      "scope": "Proceed to purple/green with identical minimal movement, add2 sword keys and blue caster separation; no separate color confirmation",
+      "status": "approved-to-implement"
+    }
+  ],
+  "review": {
+    "images": [
+      "source/blue-keyposes-review.png",
+      "source/purple-keyposes-review.png",
+      "source/green-keyposes-review.png"
+    ],
+    "layerImage": "source/blade-slash-review.png",
+    "cameraResolution": [
+      1920,
+      1080
+    ],
+    "combatZoom": 0.48,
+    "sourcePixelScale": 2,
+    "silhouettes": {
+      "blue": [
+        "source/blue-a0-silhouette.png",
+        "source/blue-dash-silhouette.png",
+        "source/blue-brake-silhouette.png",
+        "source/blue-separate-half-silhouette.png",
+        "source/blue-separate-full-silhouette.png"
+      ],
+      "purple": [
+        "source/purple-a0-silhouette.png",
+        "source/purple-dash-silhouette.png",
+        "source/purple-draw-silhouette.png",
+        "source/purple-cut-silhouette.png",
+        "source/purple-brake-silhouette.png"
+      ],
+      "green": [
+        "source/green-a0-silhouette.png",
+        "source/green-dash-silhouette.png",
+        "source/green-draw-silhouette.png",
+        "source/green-cut-silhouette.png",
+        "source/green-brake-silhouette.png"
+      ]
+    },
+    "rig": "source/complete-keypose-rig.json",
+    "checks": "source/complete-keypose-checks.json",
+    "thrusterAlignment": "source/thruster-sockets.json",
+    "sourceInspection": "source/waist-repair.json",
+    "inbetweensProduced": false,
+    "brakeAlignment": "source/brake-sockets.json"
+  },
+  "handoff": {
+    "readyForFinalIntegration": false,
+    "productionGate": "Blue A0/B/D已通过；紫绿同方法已授权直接制作。新增剥离/出刀本轮交关键帧，尚未做中间帧。",
+    "fxAlignmentAuthorized": true,
+    "notes": "Every pose includes physical thruster port/direction. FX owns flames/reverse jets, speed lines and scrape marks. Sword actor keys have metal but no slash; alternative sword-body+blade layers share registration. Do not draw combined sword-keys and blade together. Caster/ghost keys register at same96,128 despite ghost384 frame width; draw ghost behind caster. For mirrored wider layers also reflect local pivot X to frameWidth-96 so world registration stays fixed. Ghost fully separated uses exact A0. Real release event is700ms from core; this package has no gameplay timing.",
+    "brakeAlignmentAuthorized": true,
+    "brakeAlignmentNote": "D uses designated brake-jet-front at foot/ankle outer edge,45deg forward/down for right-facing frame; no physical nozzle added. Rear thruster-main stays unchanged."
+  },
+  "directionMethod": {
+    "status": "keypose-stage",
+    "bodyAimRotation": false,
+    "wholeBodyStretch": false,
+    "zero": "right",
+    "positive": "down/clockwise",
+    "rear": "Mirror actor, attached layers, sockets and vector X together",
+    "rule": "Next motion/direction bank will change limb/wrist direction frames, never rotate entire actor; travel vector supplied by skill core."
+  },
+  "rejectedReview": {
+    "supersededCommits": [
+      "7225b0f",
+      "2a54b54",
+      "c3b6d7f"
+    ],
+    "archive": "Rejected original proposals retained outside active sheet list."
+  }
+}

@@ -2,7 +2,7 @@ import {worldNow} from './FullPortTime.js';
 import {repairIntersectsGeometry,repairGeometryVisible} from './FullPortRepairSquad.js';
 
 // Recommended values from the 2026-10-03 valve-station brief.
-export const WEST_VALVE_TUNING=Object.freeze({steps:3,holdMs:20000,decayMs:5000,openMs:40000,burstPeriodMs:3000,burstMs:1000,environmentGapMs:6000,fogMs:2000,turretMultiplier:1.5});
+export const WEST_VALVE_TUNING=Object.freeze({steps:3,holdMs:20000,decayMs:5000,openMs:40000,closingWarningMs:5000,burstPeriodMs:3000,burstMs:1000,environmentGapMs:6000,fogMs:2000,turretMultiplier:1.5});
 const finite=Number.isFinite;
 const rectValid=r=>r&&[r.x,r.y,r.width,r.height].every(finite)&&r.width>0&&r.height>0;
 const copyVent=v=>({...v});
@@ -20,7 +20,7 @@ export default class FullPortWestValves {
    if(v?.id==null||this.valves.has(v.id)||!['branch','main'].includes(v.type)||!rectValid(v))throw new TypeError('Valve requires unique id, branch/main type and finite footprint');
    if(v.type==='branch'&&(!this.groups.has(v.groupId)||branchGroups.has(v.groupId)))throw new TypeError('Each branch valve requires its own existing group');
    if(v.type==='branch')branchGroups.add(v.groupId);
-   this.valves.set(v.id,{...v,steps:0,open:false,everOpened:false,openUntil:0,nextDecayAt:Infinity,nextBurstAt:Infinity,impulses:new Set()});
+   this.valves.set(v.id,{...v,steps:0,open:false,everOpened:false,openUntil:0,closingEmitted:false,nextDecayAt:Infinity,nextBurstAt:Infinity,impulses:new Set()});
   }
   this.turretId=null;this.stairsUnlocked=false;this.stairPending=false;this.learningEvents=[];this.lastWorld=this.now();
   this.onShutdown=()=>this.destroy();scene.events?.once?.('shutdown',this.onShutdown);
@@ -62,7 +62,7 @@ export default class FullPortWestValves {
   return count;
  }
  openValve(v){
-  const now=this.now();v.open=true;v.everOpened=true;v.openUntil=now+WEST_VALVE_TUNING.openMs;v.nextDecayAt=Infinity;
+  const now=this.now();v.open=true;v.everOpened=true;v.openUntil=now+WEST_VALVE_TUNING.openMs;v.closingEmitted=false;v.nextDecayAt=Infinity;
   if(v.type==='branch')this.groups.get(v.groupId).owner='player';
   this.emit('valve-open',{valveId:v.id,type:v.type});
   if(v.type==='branch'){
@@ -111,6 +111,7 @@ export default class FullPortWestValves {
   for(const v of this.valves.values()){
    if(v.open){
     if(now>=v.openUntil){this.closeValve(v);continue;}
+    if(!v.closingEmitted&&v.openUntil-now<=WEST_VALVE_TUNING.closingWarningMs){v.closingEmitted=true;this.emit('valve-closing',{valveId:v.id,remainingMs:v.openUntil-now});}
     if(v.type==='branch'){
      const g=this.groups.get(v.groupId);
      // Only the current burst can hit: missed frames do not retroactively hit a moved Boss.

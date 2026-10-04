@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "packageId": "skill.anchor-sweep",
   "kind": "skill",
-  "status": "implemented-awaiting-review",
+  "status": "incomplete",
   "sheets": [
     {
       "id": "warning-fill-1428",
@@ -553,6 +553,31 @@
       "layerRole": "body",
       "stretch": "none",
       "palette": "palettes/dust.png"
+    },
+    {
+      "id": "anchor-angles",
+      "file": "draft/anchor-angles-sheet.png",
+      "frameWidth": 168,
+      "frameHeight": 168,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 84,
+        "y": 84
+      },
+      "mirrorX": false,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "actor",
+      "stretch": "none",
+      "palette": "palettes/effect.png"
     }
   ],
   "animations": [
@@ -1023,6 +1048,33 @@
         30,
         30,
         30
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "anchor-angles-preview",
+      "sheet": "anchor-angles",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        800,
+        200,
+        200,
+        200,
+        500,
+        200,
+        200,
+        700
       ],
       "loop": false,
       "holdLast": false,
@@ -2338,6 +2390,96 @@
         "sockets": {},
         "contacts": []
       }
+    ],
+    "anchor-angles": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 39,
+          "y": 32,
+          "width": 92,
+          "height": 95
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 38,
+          "y": 43,
+          "width": 88,
+          "height": 89
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 41,
+          "y": 39,
+          "width": 95,
+          "height": 92
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 36,
+          "y": 37,
+          "width": 89,
+          "height": 89
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 37,
+          "y": 41,
+          "width": 92,
+          "height": 95
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 42,
+          "y": 36,
+          "width": 88,
+          "height": 89
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 32,
+          "y": 37,
+          "width": 95,
+          "height": 92
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 43,
+          "y": 42,
+          "width": 89,
+          "height": 88
+        },
+        "sockets": {},
+        "contacts": []
+      }
     ]
   },
   "audio": [],
@@ -2555,6 +2697,16 @@
     {
       "date": "2026-09-29",
       "scope": "Second batch warning/outline/wind PNG only; approved rotation warning separately integrated",
+      "status": "user-approved"
+    },
+    {
+      "date": "2026-09-29",
+      "scope": "1428 semicircle warning, four-frame crate outline, six-frame directional wind; exact ids in integration.json",
+      "status": "user-approved"
+    },
+    {
+      "date": "2026-09-29",
+      "scope": "R1428; locked grip; aim rotation and facing mirror; orange-red progressive fill; fixed2px edge; last200ms white flash; warning only",
       "status": "user-approved"
     }
   ]

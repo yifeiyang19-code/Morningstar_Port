@@ -1,0 +1,238 @@
+{
+  "date": "2026-10-03",
+  "status": "implemented-awaiting-review",
+  "authorizedForCoreIntegration": false,
+  "scope": "animation",
+  "file": "afterimage-green.png",
+  "frameCount": 6,
+  "atlas": {
+    "columns": 3,
+    "rows": 2,
+    "width": 1152,
+    "height": 768
+  },
+  "nativeFrameSize": {
+    "width": 384,
+    "height": 384
+  },
+  "pivot": {
+    "x": 192,
+    "y": 256
+  },
+  "renderScale": {
+    "numerator": 25,
+    "denominator": 12
+  },
+  "combatZoom": 0.48,
+  "worldFrameSize": {
+    "width": 800.0,
+    "height": 800.0
+  },
+  "loop": false,
+  "durationMs": 300,
+  "firstFrameHoldMs": 100,
+  "fullyTransparentFromMs": 260,
+  "nominalLifetimeMs": 300,
+  "destroyAtEnd": true,
+  "opacity": 1,
+  "blendMode": "NORMAL",
+  "alphaLevels": [
+    144,
+    112,
+    80,
+    56,
+    32,
+    0
+  ],
+  "alphaAdjustment": "Green held alpha144 and discrete fade112/80/56/32 so both real backgrounds meet the existing purple reference contrast",
+  "alphaPolicy": "Original binary source alpha replaced by discrete frame alpha; zero-alpha RGB cleared. Do not multiply by the old static ghost opacity again.",
+  "palette": {
+    "source": "Exact visible RGB values of the current actual mech B frame",
+    "rgbCount": 10,
+    "rgb": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        21,
+        137,
+        104
+      ],
+      [
+        34,
+        42,
+        92
+      ],
+      [
+        44,
+        91,
+        109
+      ],
+      [
+        55,
+        68,
+        110
+      ],
+      [
+        56,
+        0,
+        44
+      ],
+      [
+        70,
+        198,
+        87
+      ],
+      [
+        86,
+        106,
+        137
+      ],
+      [
+        139,
+        171,
+        191
+      ],
+      [
+        201,
+        236,
+        133
+      ]
+    ],
+    "recolourApplied": false
+  },
+  "source": {
+    "type": "modified",
+    "file": "source/speed/green-dash-reference.png",
+    "sha256": "cc0efd27329bb16a3fdb3a3e367ead05ea600e581539a72231ec7b33f3fa6a73",
+    "frameIndex": 0,
+    "originalFrameSize": {
+      "width": 192,
+      "height": 192
+    },
+    "crop": {
+      "x": 0,
+      "y": 0,
+      "width": 192,
+      "height": 192
+    },
+    "offlineScale": 2,
+    "sampling": "NEAREST",
+    "sourcePose": "B / dash",
+    "providerPackageFile": "assets/vfx/mech/shared/dash-strike/green-dash.png",
+    "sourceApprovalDate": null,
+    "sourceStatus": "production-authorized-under-approved-blue-method",
+    "productionAuthorizationDate": "2026-10-03",
+    "approvalScope": "Blue A0/B/D keypose method approved; purple/green authorised to use the same method and proceed directly to animation. This is not new afterimage animation approval."
+  },
+  "poseChanges": false,
+  "foregroundActorChanges": false,
+  "sourcePixelToNativePixel": 2,
+  "registration": "Current actual B source frame192x192, source pivot(96,128), exact integer2x native pivot(192,256). Animation has one shared frame box and no per-frame recentering.",
+  "frames": [
+    {
+      "index": 0,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 384,
+        "height": 384
+      },
+      "bounds": {
+        "x": 108,
+        "y": 60,
+        "width": 152,
+        "height": 170
+      },
+      "alpha": 144,
+      "durationMs": 100
+    },
+    {
+      "index": 1,
+      "rectangle": {
+        "x": 384,
+        "y": 0,
+        "width": 384,
+        "height": 384
+      },
+      "bounds": {
+        "x": 108,
+        "y": 60,
+        "width": 152,
+        "height": 170
+      },
+      "alpha": 112,
+      "durationMs": 40
+    },
+    {
+      "index": 2,
+      "rectangle": {
+        "x": 768,
+        "y": 0,
+        "width": 384,
+        "height": 384
+      },
+      "bounds": {
+        "x": 108,
+        "y": 60,
+        "width": 152,
+        "height": 170
+      },
+      "alpha": 80,
+      "durationMs": 40
+    },
+    {
+      "index": 3,
+      "rectangle": {
+        "x": 0,
+        "y": 384,
+        "width": 384,
+        "height": 384
+      },
+      "bounds": {
+        "x": 108,
+        "y": 60,
+        "width": 152,
+        "height": 170
+      },
+      "alpha": 56,
+      "durationMs": 40
+    },
+    {
+      "index": 4,
+      "rectangle": {
+        "x": 384,
+        "y": 384,
+        "width": 384,
+        "height": 384
+      },
+      "bounds": {
+        "x": 108,
+        "y": 60,
+        "width": 152,
+        "height": 170
+      },
+      "alpha": 32,
+      "durationMs": 40
+    },
+    {
+      "index": 5,
+      "rectangle": {
+        "x": 768,
+        "y": 384,
+        "width": 384,
+        "height": 384
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "alpha": 0,
+      "durationMs": 40
+    }
+  ]
+}

@@ -1,0 +1,276 @@
+{
+  "authorization": {
+    "authorizedForCoreIntegration": false,
+    "runtimePreviewAuthorized": false,
+    "technicalPreviewAuthorized": false,
+    "dynamicVisualApproved": false,
+    "runtimeVisualApproved": false,
+    "offlinePreviewOnly": true
+  },
+  "counts": {
+    "sheets": 7,
+    "frames": 50,
+    "animations": 7
+  },
+  "assets": [
+    {
+      "id": "boss-vent-outer-loop-right",
+      "frameSize": [
+        192,
+        72
+      ],
+      "pivot": {
+        "x": 96,
+        "y": 36
+      },
+      "mirrorPivot": {
+        "x": 96,
+        "y": 36
+      },
+      "rotateRGBAChangedPixels": 0,
+      "eightD4RGBAChangedPixels": 0,
+      "eightD4PivotChangedPixels": 0,
+      "mirrorBoundsMismatchPixels": 0,
+      "paletteAndAlphaOK": true,
+      "uniquePhaseBitmaps": 5,
+      "fixedPivotAndBoundsOK": true,
+      "maxMirrorSocketWorldError": 0,
+      "transverseVisibleExtentPerFrame": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ]
+    },
+    {
+      "id": "boss-vent-core-loop-right",
+      "frameSize": [
+        192,
+        72
+      ],
+      "pivot": {
+        "x": 96,
+        "y": 36
+      },
+      "mirrorPivot": {
+        "x": 96,
+        "y": 36
+      },
+      "rotateRGBAChangedPixels": 0,
+      "eightD4RGBAChangedPixels": 0,
+      "eightD4PivotChangedPixels": 0,
+      "mirrorBoundsMismatchPixels": 0,
+      "paletteAndAlphaOK": true,
+      "uniquePhaseBitmaps": 2,
+      "fixedPivotAndBoundsOK": true,
+      "maxMirrorSocketWorldError": 0,
+      "transverseVisibleExtentPerFrame": [
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15
+      ]
+    },
+    {
+      "id": "boss-vent-root-loop-right",
+      "frameSize": [
+        72,
+        168
+      ],
+      "pivot": {
+        "x": 12,
+        "y": 84
+      },
+      "mirrorPivot": {
+        "x": 60,
+        "y": 84
+      },
+      "rotateRGBAChangedPixels": 0,
+      "eightD4RGBAChangedPixels": 0,
+      "eightD4PivotChangedPixels": 0,
+      "mirrorBoundsMismatchPixels": 0,
+      "paletteAndAlphaOK": true,
+      "uniquePhaseBitmaps": 8,
+      "fixedPivotAndBoundsOK": true,
+      "maxMirrorSocketWorldError": 0,
+      "transverseVisibleExtentPerFrame": [
+        161,
+        161,
+        161,
+        161,
+        161,
+        161,
+        161,
+        161
+      ]
+    },
+    {
+      "id": "boss-vent-head-loop-right",
+      "frameSize": [
+        48,
+        96
+      ],
+      "pivot": {
+        "x": 45,
+        "y": 48
+      },
+      "mirrorPivot": {
+        "x": 3,
+        "y": 48
+      },
+      "rotateRGBAChangedPixels": 0,
+      "eightD4RGBAChangedPixels": 0,
+      "eightD4PivotChangedPixels": 0,
+      "mirrorBoundsMismatchPixels": 0,
+      "paletteAndAlphaOK": true,
+      "uniquePhaseBitmaps": 8,
+      "fixedPivotAndBoundsOK": true,
+      "maxMirrorSocketWorldError": 0,
+      "transverseVisibleExtentPerFrame": [
+        55,
+        55,
+        55,
+        55,
+        55,
+        55,
+        55,
+        55
+      ]
+    },
+    {
+      "id": "boss-leak-open-right",
+      "frameSize": [
+        24,
+        72
+      ],
+      "pivot": {
+        "x": 6,
+        "y": 36
+      },
+      "mirrorPivot": {
+        "x": 18,
+        "y": 36
+      },
+      "rotateRGBAChangedPixels": 0,
+      "eightD4RGBAChangedPixels": 0,
+      "eightD4PivotChangedPixels": 0,
+      "mirrorBoundsMismatchPixels": 0,
+      "paletteAndAlphaOK": true,
+      "uniquePhaseBitmaps": 6,
+      "fixedPivotAndBoundsOK": true,
+      "maxMirrorSocketWorldError": 0,
+      "transverseVisibleExtentPerFrame": [
+        62,
+        63,
+        63,
+        65,
+        63,
+        63
+      ]
+    },
+    {
+      "id": "boss-leak-close-right",
+      "frameSize": [
+        24,
+        72
+      ],
+      "pivot": {
+        "x": 6,
+        "y": 36
+      },
+      "mirrorPivot": {
+        "x": 18,
+        "y": 36
+      },
+      "rotateRGBAChangedPixels": 0,
+      "eightD4RGBAChangedPixels": 0,
+      "eightD4PivotChangedPixels": 0,
+      "mirrorBoundsMismatchPixels": 0,
+      "paletteAndAlphaOK": true,
+      "uniquePhaseBitmaps": 6,
+      "fixedPivotAndBoundsOK": true,
+      "maxMirrorSocketWorldError": 0,
+      "transverseVisibleExtentPerFrame": [
+        62,
+        63,
+        63,
+        65,
+        63,
+        0
+      ]
+    },
+    {
+      "id": "boss-residue-right",
+      "frameSize": [
+        72,
+        168
+      ],
+      "pivot": {
+        "x": 36,
+        "y": 84
+      },
+      "mirrorPivot": {
+        "x": 36,
+        "y": 84
+      },
+      "rotateRGBAChangedPixels": 0,
+      "eightD4RGBAChangedPixels": 0,
+      "eightD4PivotChangedPixels": 0,
+      "mirrorBoundsMismatchPixels": 0,
+      "paletteAndAlphaOK": true,
+      "uniquePhaseBitmaps": 6,
+      "fixedPivotAndBoundsOK": true,
+      "maxMirrorSocketWorldError": 0,
+      "transverseVisibleExtentPerFrame": [
+        156,
+        154,
+        157,
+        157,
+        144,
+        0
+      ]
+    }
+  ],
+  "body": {
+    "eightPhaseFirstLastColumnRGBADifference": 0,
+    "samePhaseOuterCoreMaskOverlapPixels": 0,
+    "periodSourcePx": 192,
+    "scrollSourcePxPerSecond": {
+      "outer": 205,
+      "core": 775
+    }
+  },
+  "sourcesUnchanged": true,
+  "dihedralReadback": {
+    "cases": 400,
+    "all50FramesTimes8D4": true,
+    "rgbaChangedPixels": 0,
+    "pivotChangedPixels": 0,
+    "mirrorBoundsMismatchPixels": 0
+  },
+  "data": {
+    "centerTopRegistrationMatchesMapJSON": true,
+    "mouthCanvasYExact": 541.4399999999999,
+    "floorCanvasYExact": 556.8,
+    "coreCommit": "6b8a27a22f43e84451abd3c13570b96a5e6eb9ad",
+    "gameplayCellsRead": false,
+    "phaseIllustrationOnly": true,
+    "playerNewFrontCreated": false
+  },
+  "playback": {
+    "normalDurationMs": 9760,
+    "quarterDurationMs": 39040,
+    "decodedFrames": 122,
+    "normalQuarterRGBEqual": true,
+    "backgroundUnchanged": true
+  },
+  "maxFileBytes": 1044984
+}

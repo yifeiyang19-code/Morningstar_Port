@@ -104,6 +104,10 @@ scene.consoleRules.close('hit');
 
 2026-10-04取消接口补齐：UI在缩放、右拖、调整尺寸、目标被拒绝等改变取景/操作的时机调用`cancelPending('zoom'|'pan'|'resize'|'target-rejected'|'manual')`，不用写`pending`或关开面板模拟取消。`selectRegion`自动用`region`取消；`close`自动用原manual/hit/offline原因取消。成功fire后已没有待操作，取消不能撤销世界效果或返电。`console-key-cancel`是任务书“未完成操作取消不扣电”的生命周期补充，不是新功能或新的拒绝原因；原八类面板事件与字段保持。
 
+2026-10-04源码合成：正式场景消费console-ui固定`dec593925059fccc057e2f46365906904f3f3c6e`的Console/View/Layout/Frames四模块，模块原封保留；Scene只接实例、真实界面钟更新、M/巡览互斥和具名监听清理。命中/断电只由规则发一次close，面板订阅关闭，不另造E/F入口或provider。PlayerController以`consoleRules.isOpen`抑制角色、电梯、吊机及平台输入并清空动作缓冲，未打开时沿用原输入链。现有八效果、修复/阀门、世界钟与远程炮台渲染保留核心实现。六键/鼠标发动输入仍归console-ui后续阶段；源码合成不等于这些输入已接入。
+
+组合验收命令：`node tools/check_console_panel.mjs`检查原UI结构；`node tools/acceptance_console_panel.cjs --stage-a-compat --canvas-video`复核原15项阶段A（显式在测试中销毁八效果注册，保留不发动/不扣电断言，R后同样恢复此夹具）。随后另跑`node tools/acceptance_console_effects.cjs`，使用真实八效果注册和公共规则接口；两套不能互相替代。截图、原画布录像和trace留本地`artifacts/acceptance/console-panel/`，不提交。组合实机结果另报，不转用UI分支或核心旧提交的PASS。
+
 2026-10-03 地形接口：监听`terrain-changed {source:'core',worldMs,version,region,bounds:[x,y,w,h],reason:'repair'|'cut',segmentId?,rootId?}`使与世界脏矩形相交的主屏复制块重新取样；恢复物理、导航、美术成功后才发送repair，实际切割后发送cut。`snapshot().terrainRevision`与事件version同源，可检测未打开面板时漏掉的变化。修复小队独立于控制台，规则与五类事件见[接入协议](Boss-skills-integration.md)。
 
 验收入口：`node tools/check_full_port_console_rules.mjs`。断言覆盖开关及真实时间恢复、世界时间回电、开面板/断电停回电、断电跨越结算、受击关闭接口、控制锁保留、阶段 A 不发动、不扣电、狂暴限制、将来效果注册/忙碌与耗电、取消未完成操作、事件协议和重试/关闭清理。受击是否实际走到核心、正式 E/F 输入由场景联调验收；第二镜头与整套面板阶段A由console-ui验收，纯规则断言不代替实机验收。

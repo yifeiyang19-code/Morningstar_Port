@@ -1,0 +1,120 @@
+{
+  "date": "2026-10-03",
+  "status": "implemented-awaiting-review",
+  "authorizedForCoreIntegration": false,
+  "canvas": [
+    1920,
+    1080
+  ],
+  "zoom": 0.48,
+  "scale": {
+    "numerator": 25,
+    "denominator": 12
+  },
+  "stage": "static-direction-composite",
+  "reviewImage": "draft/propulsion-speed-composite.png",
+  "sourceBackground": "source/phantom-flight-live-reference.png",
+  "socketsPending": true,
+  "nozzlePositions": null,
+  "velocityPresentation": "Primary speed impression: three thrust states, startup ring and extended streak; existing ghosts are secondary",
+  "composition": "Independent flame specimens at native canvas size plus ring/streak samples on unedited real-game background. Multiple phases together, not runtime integration.",
+  "placements": [
+    {
+      "asset": "draft/propulsion/dash-smear-strip-green.png",
+      "pivotCanvas": [
+        399,
+        473
+      ],
+      "mirrorX": false,
+      "opacity": 0.55,
+      "socketAlignment": false
+    },
+    {
+      "asset": "draft/propulsion/dash-smear-strip-purple.png",
+      "pivotCanvas": [
+        933,
+        473
+      ],
+      "mirrorX": false,
+      "opacity": 0.8,
+      "socketAlignment": false
+    },
+    {
+      "asset": "draft/propulsion/startup-ring-purple.png",
+      "pivotCanvas": [
+        634,
+        478
+      ],
+      "mirrorX": false,
+      "opacity": 0.65,
+      "socketAlignment": false
+    },
+    {
+      "asset": "draft/propulsion/thruster-charge-purple.png",
+      "pivotCanvas": [
+        360,
+        224
+      ],
+      "mirrorX": false,
+      "opacity": 1,
+      "socketAlignment": false
+    },
+    {
+      "asset": "draft/propulsion/thruster-charge-green.png",
+      "pivotCanvas": [
+        360,
+        305
+      ],
+      "mirrorX": false,
+      "opacity": 1,
+      "socketAlignment": false
+    },
+    {
+      "asset": "draft/propulsion/thruster-dash-purple.png",
+      "pivotCanvas": [
+        1110,
+        224
+      ],
+      "mirrorX": false,
+      "opacity": 1,
+      "socketAlignment": false
+    },
+    {
+      "asset": "draft/propulsion/thruster-dash-green.png",
+      "pivotCanvas": [
+        1110,
+        305
+      ],
+      "mirrorX": false,
+      "opacity": 1,
+      "socketAlignment": false
+    },
+    {
+      "asset": "draft/propulsion/thruster-brake-purple.png",
+      "pivotCanvas": [
+        1460,
+        224
+      ],
+      "mirrorX": false,
+      "opacity": 1,
+      "socketAlignment": false
+    },
+    {
+      "asset": "draft/propulsion/thruster-brake-green.png",
+      "pivotCanvas": [
+        1460,
+        305
+      ],
+      "mirrorX": false,
+      "opacity": 1,
+      "socketAlignment": false
+    }
+  ],
+  "sourceMode": "Builtin imagegen reference edits for five blue shapes; identical alpha/pixels recoloured for purple/green",
+  "missing": [
+    "User static visual confirmation",
+    "Final nozzle sockets from mech agent and alignment",
+    "Animation frames",
+    "Formal manifest/core integration authorization"
+  ]
+}

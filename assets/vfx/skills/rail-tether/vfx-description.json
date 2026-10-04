@@ -1,5 +1,5 @@
 {
-  "date": "2026-10-01",
+  "date": "2026-10-02",
   "status": "incomplete",
   "authorizedForCoreIntegration": false,
   "authorization": false,
@@ -135,6 +135,14 @@
         "lock-line-flash"
       ],
       "gameplayBoundary": "Uses existing actual lock/fire events; no change to targeting rules, lock window, projectile speed or launch sequence. Full integrated skill and other candidate effects still await acceptance."
+    },
+    {
+      "date": "2026-10-02",
+      "scope": "Existing item1 Boss-purple release ripple and items2/6 approved whole-crate purple visual integration; player collision is not a launched crate visual terminal. No new sheet, tint, launch-speed value, reflection artwork or whole-skill visual approval.",
+      "status": "user-approved",
+      "authorization": "已授权交给核心接入",
+      "source": "direct user: 特效允许技能接入紫色释放技能脉冲，紫光。但是技能侧现在需要让货箱命中玩家后继续飞行一段时间至最大飞行距离。因此和你同步。",
+      "interpretation": "purple release pulse uses existing approved magnetic-field eight-frame sheet; purple light uses approved native crate wrap/terrain-body variants."
     }
   ],
   "approvedIntegrationScope": [
@@ -172,7 +180,8 @@
     "userRequirements": [
       "2026-09-30: previous items2/6 rejected; purple magnetic light wraps the entire box moving toward Boss",
       "2026-09-30: after gathering, crates orbit with Boss as the center",
-      "2026-09-30: envelope stays until each launched crate reaches its terminal point"
+      "2026-09-30: envelope stays until each launched crate reaches its terminal point",
+      "2026-10-02: player hit is not visual terminal; purple follows the same launched crate until its original maximum-range terminal."
     ],
     "approvalDate": "2026-09-30",
     "motionSpeedApproved": false
@@ -184,7 +193,13 @@
     "sequentialLaunch": "individual crates are fired one by one with clear launch moments",
     "speed": "immediate high launch velocity and faster overall flight; avoid a slow startup ramp",
     "numbers": "no user-approved velocity or interval values inferred from offline preview",
-    "approvalException": "art is approved; currently slow launch feel is not approved"
+    "approvalException": "art is approved; currently slow launch feel is not approved",
+    "continuedFlight": {
+      "date": "2026-10-02",
+      "status": "approved-to-implement",
+      "owner": "skill agent",
+      "rule": "Player hit does not end original launch flight; continue to original skill-owned maximum travel distance, with one-hit handling owned by skill code."
+    }
   },
   "visualSupport": {
     "date": "2026-09-30",
@@ -397,7 +412,6 @@
       "lock"
     ],
     "launchedTerminal": [
-      "hit",
       "range-end",
       "reflect-hit",
       "drop",
@@ -415,8 +429,19 @@
       "launch start",
       "terrain exit",
       "Boss magnetic-end without per-crate terminal",
-      "Boss stunned while shots or reflects remain alive"
-    ]
+      "Boss stunned while shots or reflects remain alive",
+      "player hit while actual shot continues",
+      "magnetic-hit target=player without actual powered-flight exit"
+    ],
+    "date": "2026-10-02",
+    "playerHitRule": "magnetic-hit target=player is contact feedback only, not drop/terminal. While the authoritative crate remains shot, retain the same purple wrap, terrain-crossing body and per-crate record; continue sampling the existing animation clock without destroying/recreating or restarting it.",
+    "rangeRule": "Continue to the original skill-owned maximum travel distance measured from original launch. Player hit neither resets accumulated travel nor grants a second full range. Actual positions, direction, speed, repeated-hit prevention and range-end timing remain skill-owned; no asset timer or trajectory.",
+    "eventClassification": {
+      "magnetic-hit target=player": "non-terminal; retain actual flight mode and purple layers",
+      "magnetic-hit target=range-end": "actual range terminal, clear purple for that crate as it leaves powered flight",
+      "magnetic-reflect-hit": "existing actual reflected-crate terminal; purple was removed at reflect",
+      "other magnetic-hit target": "classify using authoritative crate mode/removal; do not treat every hit event as terminal"
+    }
   },
   "reflectionDelivery": {
     "status": "incomplete",
@@ -625,5 +650,13 @@
       "lock-line-flash"
     ],
     "gameplayBoundary": "Uses existing actual lock/fire events; no change to targeting rules, lock window, projectile speed or launch sequence. Full integrated skill and other candidate effects still await acceptance."
+  },
+  "continuedFlightAuthorization": {
+    "date": "2026-10-02",
+    "scope": "Existing item1 Boss-purple release ripple and items2/6 approved whole-crate purple visual integration; player collision is not a launched crate visual terminal. No new sheet, tint, launch-speed value, reflection artwork or whole-skill visual approval.",
+    "status": "user-approved",
+    "authorization": "已授权交给核心接入",
+    "source": "direct user: 特效允许技能接入紫色释放技能脉冲，紫光。但是技能侧现在需要让货箱命中玩家后继续飞行一段时间至最大飞行距离。因此和你同步。",
+    "interpretation": "purple release pulse uses existing approved magnetic-field eight-frame sheet; purple light uses approved native crate wrap/terrain-body variants."
   }
 }

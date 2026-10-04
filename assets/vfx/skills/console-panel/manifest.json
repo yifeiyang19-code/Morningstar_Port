@@ -1,0 +1,983 @@
+{
+  "schemaVersion": 1,
+  "packageId": "skill.console-panel",
+  "kind": "skill",
+  "status": "implemented-awaiting-review",
+  "coordinateSpace": "ui-canvas-pixels",
+  "referenceCanvas": [
+    1920,
+    1080
+  ],
+  "clock": "real UI clock; never world clock",
+  "formalApproved": false,
+  "dynamicVisualApproved": false,
+  "authorizedForCoreIntegration": false,
+  "runtimePreviewAuthorized": false,
+  "technicalPreviewAuthorized": false,
+  "authorizationScope": "002 authorizes offline candidate creation only; no real core/UI preview or formal integration authorization",
+  "sheets": [
+    {
+      "id": "key-frame-states",
+      "file": "key-frame-states.png",
+      "frameWidth": 250,
+      "frameHeight": 108,
+      "columns": 2,
+      "rows": 3,
+      "frameCount": 6,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "mirrorX": false,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/console.png"
+    },
+    {
+      "id": "key-frame",
+      "file": "key-frame.png",
+      "frameWidth": 250,
+      "frameHeight": 108,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "mirrorX": false,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/console.png"
+    },
+    {
+      "id": "key-marks",
+      "file": "key-marks.png",
+      "frameWidth": 56,
+      "frameHeight": 56,
+      "columns": 3,
+      "rows": 2,
+      "frameCount": 6,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "pivot": {
+        "x": 28,
+        "y": 28
+      },
+      "mirrorX": false,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/console.png"
+    },
+    {
+      "id": "key-turret-mark",
+      "file": "key-turret-mark.png",
+      "frameWidth": 56,
+      "frameHeight": 56,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "pivot": {
+        "x": 28,
+        "y": 28
+      },
+      "mirrorX": false,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/console.png"
+    },
+    {
+      "id": "key-emp-mark",
+      "file": "key-emp-mark.png",
+      "frameWidth": 56,
+      "frameHeight": 56,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "pivot": {
+        "x": 28,
+        "y": 28
+      },
+      "mirrorX": false,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/console.png"
+    },
+    {
+      "id": "key-power-mark",
+      "file": "key-power-mark.png",
+      "frameWidth": 56,
+      "frameHeight": 56,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "pivot": {
+        "x": 28,
+        "y": 28
+      },
+      "mirrorX": false,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/console.png"
+    },
+    {
+      "id": "key-heat-mark",
+      "file": "key-heat-mark.png",
+      "frameWidth": 56,
+      "frameHeight": 56,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "pivot": {
+        "x": 28,
+        "y": 28
+      },
+      "mirrorX": false,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/console.png"
+    },
+    {
+      "id": "key-gate-mark",
+      "file": "key-gate-mark.png",
+      "frameWidth": 56,
+      "frameHeight": 56,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "pivot": {
+        "x": 28,
+        "y": 28
+      },
+      "mirrorX": false,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/console.png"
+    },
+    {
+      "id": "key-decoy-mark",
+      "file": "key-decoy-mark.png",
+      "frameWidth": 56,
+      "frameHeight": 56,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "pivot": {
+        "x": 28,
+        "y": 28
+      },
+      "mirrorX": false,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/console.png"
+    },
+    {
+      "id": "panel-frame-main",
+      "file": "panel-frame-main.png",
+      "frameWidth": 1260,
+      "frameHeight": 494,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "mirrorX": false,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/console.png"
+    },
+    {
+      "id": "panel-frame-room",
+      "file": "panel-frame-room.png",
+      "frameWidth": 646,
+      "frameHeight": 299,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "mirrorX": false,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/console.png"
+    },
+    {
+      "id": "panel-frame-guardian",
+      "file": "panel-frame-guardian.png",
+      "frameWidth": 300,
+      "frameHeight": 299,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "mirrorX": false,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/console.png"
+    },
+    {
+      "id": "panel-frame-log",
+      "file": "panel-frame-log.png",
+      "frameWidth": 300,
+      "frameHeight": 299,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "mirrorX": false,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/console.png"
+    },
+    {
+      "id": "panel-frame-adjacent",
+      "file": "panel-frame-adjacent.png",
+      "frameWidth": 262,
+      "frameHeight": 471,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "mirrorX": false,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/console.png"
+    },
+    {
+      "id": "panel-frame-power",
+      "file": "panel-frame-power.png",
+      "frameWidth": 262,
+      "frameHeight": 72,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "mirrorX": false,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/console.png"
+    },
+    {
+      "id": "panel-frame-tabs",
+      "file": "panel-frame-tabs.png",
+      "frameWidth": 1260,
+      "frameHeight": 50,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "pivot": {
+        "x": 0,
+        "y": 0
+      },
+      "mirrorX": false,
+      "alphaMode": "binary",
+      "blendMode": "normal",
+      "layerRole": "body",
+      "stretch": "none",
+      "palette": "palettes/console.png"
+    }
+  ],
+  "animations": [
+    {
+      "id": "key-idle",
+      "sheet": "key-frame-states",
+      "frames": [
+        0
+      ],
+      "durationsMs": [
+        100
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "key-pressed",
+      "sheet": "key-frame-states",
+      "frames": [
+        1
+      ],
+      "durationsMs": [
+        90
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "key-disabled",
+      "sheet": "key-frame-states",
+      "frames": [
+        2
+      ],
+      "durationsMs": [
+        100
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    },
+    {
+      "id": "key-busy",
+      "sheet": "key-frame-states",
+      "frames": [
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        120,
+        120,
+        120
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "key-state-review",
+      "sheet": "key-frame-states",
+      "frames": [
+        0,
+        1,
+        0,
+        2,
+        3,
+        4,
+        5,
+        3,
+        4,
+        5,
+        0
+      ],
+      "durationsMs": [
+        800,
+        90,
+        200,
+        800,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        600
+      ],
+      "loop": false,
+      "holdLast": true,
+      "markers": []
+    }
+  ],
+  "frameData": {
+    "key-frame-states": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 250,
+          "height": 108
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 250,
+          "height": 108
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 250,
+          "height": 108
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 250,
+          "height": 108
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 250,
+          "height": 108
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 250,
+          "height": 108
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "key-frame": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 250,
+          "height": 108
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "key-marks": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 7,
+          "y": 18,
+          "width": 43,
+          "height": 38
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 2,
+          "y": 4,
+          "width": 52,
+          "height": 48
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 55,
+          "height": 56
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 55,
+          "height": 56
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 2,
+          "y": 2,
+          "width": 52,
+          "height": 52
+        },
+        "sockets": {},
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 10,
+          "y": 0,
+          "width": 37,
+          "height": 56
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "key-turret-mark": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 7,
+          "y": 18,
+          "width": 43,
+          "height": 38
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "key-emp-mark": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 2,
+          "y": 4,
+          "width": 52,
+          "height": 48
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "key-power-mark": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 55,
+          "height": 56
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "key-heat-mark": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 55,
+          "height": 56
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "key-gate-mark": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 2,
+          "y": 2,
+          "width": 52,
+          "height": 52
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "key-decoy-mark": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 10,
+          "y": 0,
+          "width": 37,
+          "height": 56
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "panel-frame-main": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1260,
+          "height": 494
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "panel-frame-room": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 646,
+          "height": 299
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "panel-frame-guardian": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 300,
+          "height": 299
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "panel-frame-log": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 300,
+          "height": 299
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "panel-frame-adjacent": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 262,
+          "height": 471
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "panel-frame-power": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 262,
+          "height": 72
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ],
+    "panel-frame-tabs": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1260,
+          "height": 50
+        },
+        "sockets": {},
+        "contacts": []
+      }
+    ]
+  },
+  "audio": [],
+  "sources": [
+    {
+      "files": [
+        "key-frame-states.png"
+      ],
+      "classification": "modified",
+      "origin": "source/frame-state-generated.png (built-in reference edit of frame-first-reference.png and existing frame-reference.png)",
+      "license": "existing-project-asset or project-generated reference edit; see source hashes",
+      "changes": "Offline nearest-neighbour uniform fit, existing pixel crop/repetition, locked palette and binary alpha; no code-drawn artwork"
+    },
+    {
+      "files": [
+        "key-frame.png"
+      ],
+      "classification": "modified",
+      "origin": "key-frame-states idle pixels",
+      "license": "existing-project-asset or project-generated reference edit; see source hashes",
+      "changes": "Offline nearest-neighbour uniform fit, existing pixel crop/repetition, locked palette and binary alpha; no code-drawn artwork"
+    },
+    {
+      "files": [
+        "key-marks.png"
+      ],
+      "classification": "modified",
+      "origin": "six named reference crops listed in registration.json",
+      "license": "existing-project-asset or project-generated reference edit; see source hashes",
+      "changes": "Offline nearest-neighbour uniform fit, existing pixel crop/repetition, locked palette and binary alpha; no code-drawn artwork"
+    },
+    {
+      "files": [
+        "key-turret-mark.png"
+      ],
+      "classification": "modified",
+      "origin": "source/turret-reference.png",
+      "license": "existing-project-asset or project-generated reference edit; see source hashes",
+      "changes": "Offline nearest-neighbour uniform fit, existing pixel crop/repetition, locked palette and binary alpha; no code-drawn artwork"
+    },
+    {
+      "files": [
+        "key-emp-mark.png"
+      ],
+      "classification": "modified",
+      "origin": "source/emp-ring-reference.png frame4",
+      "license": "existing-project-asset or project-generated reference edit; see source hashes",
+      "changes": "Uniform NN fit of existing ring shape, discrete cyan-white UI remap; function glyph only, no magnetic gameplay or EMP ring mechanic"
+    },
+    {
+      "files": [
+        "key-power-mark.png"
+      ],
+      "classification": "modified",
+      "origin": "source/frame-reference.png green cap",
+      "license": "existing-project-asset or project-generated reference edit; see source hashes",
+      "changes": "Offline nearest-neighbour uniform fit, existing pixel crop/repetition, locked palette and binary alpha; no code-drawn artwork"
+    },
+    {
+      "files": [
+        "key-heat-mark.png"
+      ],
+      "classification": "modified",
+      "origin": "source/frame-reference.png safety cap",
+      "license": "existing-project-asset or project-generated reference edit; see source hashes",
+      "changes": "Offline nearest-neighbour uniform fit, existing pixel crop/repetition, locked palette and binary alpha; no code-drawn artwork"
+    },
+    {
+      "files": [
+        "key-gate-mark.png"
+      ],
+      "classification": "modified",
+      "origin": "source/gate-reference.png",
+      "license": "existing-project-asset or project-generated reference edit; see source hashes",
+      "changes": "Original energy halo silhouette; uniform NN fit; visible pixels mapped to cyan-white mid/high palette; no stretch"
+    },
+    {
+      "files": [
+        "key-decoy-mark.png"
+      ],
+      "classification": "modified",
+      "origin": "source/player-reference.png",
+      "license": "existing-project-asset or project-generated reference edit; see source hashes",
+      "changes": "Offline nearest-neighbour uniform fit, existing pixel crop/repetition, locked palette and binary alpha; no code-drawn artwork"
+    },
+    {
+      "files": [
+        "panel-frame-main.png"
+      ],
+      "classification": "modified",
+      "origin": "key-frame-states idle bevel strips/corners cropped and repeated; no texture stretch",
+      "license": "existing-project-asset or project-generated reference edit; see source hashes",
+      "changes": "Offline nearest-neighbour uniform fit, existing pixel crop/repetition, locked palette and binary alpha; no code-drawn artwork"
+    },
+    {
+      "files": [
+        "panel-frame-room.png"
+      ],
+      "classification": "modified",
+      "origin": "key-frame-states idle bevel strips/corners cropped and repeated; no texture stretch",
+      "license": "existing-project-asset or project-generated reference edit; see source hashes",
+      "changes": "Offline nearest-neighbour uniform fit, existing pixel crop/repetition, locked palette and binary alpha; no code-drawn artwork"
+    },
+    {
+      "files": [
+        "panel-frame-guardian.png"
+      ],
+      "classification": "modified",
+      "origin": "key-frame-states idle bevel strips/corners cropped and repeated; no texture stretch",
+      "license": "existing-project-asset or project-generated reference edit; see source hashes",
+      "changes": "Offline nearest-neighbour uniform fit, existing pixel crop/repetition, locked palette and binary alpha; no code-drawn artwork"
+    },
+    {
+      "files": [
+        "panel-frame-log.png"
+      ],
+      "classification": "modified",
+      "origin": "key-frame-states idle bevel strips/corners cropped and repeated; no texture stretch",
+      "license": "existing-project-asset or project-generated reference edit; see source hashes",
+      "changes": "Offline nearest-neighbour uniform fit, existing pixel crop/repetition, locked palette and binary alpha; no code-drawn artwork"
+    },
+    {
+      "files": [
+        "panel-frame-adjacent.png"
+      ],
+      "classification": "modified",
+      "origin": "key-frame-states idle bevel strips/corners cropped and repeated; no texture stretch",
+      "license": "existing-project-asset or project-generated reference edit; see source hashes",
+      "changes": "Offline nearest-neighbour uniform fit, existing pixel crop/repetition, locked palette and binary alpha; no code-drawn artwork"
+    },
+    {
+      "files": [
+        "panel-frame-power.png"
+      ],
+      "classification": "modified",
+      "origin": "key-frame-states idle bevel strips/corners cropped and repeated; no texture stretch",
+      "license": "existing-project-asset or project-generated reference edit; see source hashes",
+      "changes": "Offline nearest-neighbour uniform fit, existing pixel crop/repetition, locked palette and binary alpha; no code-drawn artwork"
+    },
+    {
+      "files": [
+        "panel-frame-tabs.png"
+      ],
+      "classification": "modified",
+      "origin": "key-frame-states idle bevel strips/corners cropped and repeated; no texture stretch",
+      "license": "existing-project-asset or project-generated reference edit; see source hashes",
+      "changes": "Offline nearest-neighbour uniform fit, existing pixel crop/repetition, locked palette and binary alpha; no code-drawn artwork"
+    }
+  ],
+  "approvals": [],
+  "offlinePreviewOnly": true,
+  "sourceSlotDataReceived": true,
+  "candidateNativeSizeSuitableByUIData": true,
+  "borderPx": 2
+}

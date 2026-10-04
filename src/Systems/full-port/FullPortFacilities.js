@@ -15,17 +15,40 @@ import {rayBox} from '../port-mechanisms/FireControl.js';
 import {LEARNING_TUNING} from './FullPortLearning.js';
 import WestLiftShaftGuard from './WestLiftShaftGuard.js';
 import {engineHeatGeometry,bodyInEngineRegion} from './FullPortEngineRegion.js';
+import FullPortEngineHeatState from './FullPortEngineHeatState.js';
+import FullPortThermalApplication,{globalHeatScope,globalHeatSource} from './FullPortThermalApplication.js';
+import FullPortEngineAirflow from './FullPortEngineAirflow.js';
+import {worldNow} from './FullPortTime.js';
+import {WORLD,REGIONS} from './regions/shared.js';
+
+// Confirmed functional envelopes only; no layout, art or collision is changed.
+// Temporary data source while map-owned layout.dockHeatZones is absent.
+const approvedEngineZones=[{"id":"P","boxes":[[17780,6336,2940,1472]]},{"id":"S1","boxes":[[17240,4144,3480,2128],[12180,6320,5540,1488]]},{"id":"S2","boxes":[[14680,4144,2560,2128]],"propagation":"bottom-up"},{"id":"S3","boxes":[[12180,4144,2500,2176]]},{"id":"S4","boxes":[[12180,3856,8540,240],[19400,2560,1000,1536]]}];
+const heatIds=['P','S1','S2','S3','S4'];
+const copyHeatBody=body=>({x:body.x,y:body.y,width:body.width,height:body.height,enable:body.enable!==false});
+const heatAirborne=body=>!body.blocked?.down&&!body.touching?.down&&!body.onFloor?.();
+export function formalEngineHeatOptions(layout){
+ const spec=layout?.ship?.dockGreybox,room=spec?.room;
+ if(spec?.version!==3||!room||room.x!==17780||room.y!==6336||room.w!==2940||room.h!==1472)return null;
+ const supplied=layout.dockHeatZones,hasSource=Object.hasOwn(layout,'dockHeatZones');
+ // An explicit invalid/empty source must not silently use approved fallback.
+ const zones=!hasSource?approvedEngineZones:Array.isArray(supplied)?supplied:supplied?.zones;
+ const invalid=()=>{throw new TypeError('formal v3 engine requires valid layout.dockHeatZones; explicit metadata was not replaced');};
+ if(!Array.isArray(zones)||zones.length!==5||new Set(zones.map(z=>z?.id)).size!==5||!heatIds.every(id=>zones.some(z=>z?.id===id)))return invalid();
+ if(!zones.every(z=>Array.isArray(z.boxes)&&z.boxes.length&&z.boxes.every(r=>Array.isArray(r)&&r.length===4&&r.every(Number.isFinite)&&r[2]>0&&r[3]>0))||zones.find(z=>z.id==='S2').boxes.length!==1)return invalid();
+ return {version:3,zones:zones.map(z=>({...z,boxes:z.boxes.map(r=>[...r])}))};
+}
 
 const overlap=(a,b)=>intersects({x:a.x,y:a.y,width:a.width??a.w,height:a.height??a.h},b);
 export default class FullPortFacilities {
  constructor(s){
-  this.s=s;this.e=s.encounter;this.d=s.layout;this.renderer=s.art.parts;this.heat=new EngineHeatStudy();this.units=new Set();this.exposure=new Map();this.shots=[];this.beams=[];this.turrets=[];this.interactables=[];this.nextHijack=5000;this.defenseRegion=[22016,2400,7360,3872];this.gDone=false;this.nextPaint=0;
+  this.s=s;this.e=s.encounter;this.d=s.layout;this.renderer=s.art.parts;this.heatOptions=formalEngineHeatOptions(this.d);this.heat=this.heatOptions?new FullPortEngineHeatState(this.heatOptions):new EngineHeatStudy();this.units=new Set();this.exposure=new Map();this.shots=[];this.beams=[];this.turrets=[];this.interactables=[];this.nextHijack=5000;this.defenseRegion=[22016,2400,7360,3872];this.gDone=false;this.nextPaint=0;
   this.fx=s.add.graphics().setDepth(55);this.cables=s.add.graphics().setDepth(-5);this.progress=s.add.graphics().setDepth(80);
   this.createControls();this.createLifts();s.westLiftShaftGuard=new WestLiftShaftGuard(s,this.lifts);this.createCranes();this.createEngine();this.createTurrets();this.createShuttle();
   this.returnUnlocked=false;this.playerTurret=new FullPortPlayerTurret(this);
   this.registerUnit({actor:s.player,character:true});
   this.registerUnit({actor:s.boss,character:true});
-  this.status='';this.prompt='';s.events.once('shutdown',()=>{s.controlsLocked=false;s.playerThermalSlow=1;this.units.clear();});
+  this.installFormalThermal();this.status='';this.prompt='';s.events.once('shutdown',()=>{this.destroyFormalThermal();s.controlsLocked=false;s.playerThermalSlow=1;this.units.clear();});
  }
  label(x,y,text,size=28){return PortMechanisms.prototype.label.call(this,x,y,text,size);}
  node(kind,id,x,feet,part='engineStartUp',scale=.15){
@@ -237,7 +260,146 @@ export default class FullPortFacilities {
   updateCrateFall(this.s,dt);
   updatePlayerCratePush(this.s,dt);
  }
+ installFormalThermal(){
+  if(!this.heatOptions)return;
+  this.thermal=new FullPortThermalApplication(this.heat,{worldMs:worldNow(this.s)});
+  this.thermalAirflow=new FullPortEngineAirflow(this.s);this.thermalUnits=new Map();this.thermalSequence=0;
+  this.thermalRelocated=new Set();this.thermalBlinkAt=this.s.playerController?.blinkAbility?.lastBlinkTime;
+  this.thermalScope=globalHeatScope({width:WORLD.width,height:WORLD.height,underground:REGIONS.filter(r=>r.id==='underWest'||r.id==='underEast').map(r=>r.bounds)});
+  this.thermalGlobalRecipe=null;
+  // FullPortTime was created before Facilities: this listener runs after its
+  // clock advance and before its update/Arcade callback. It never advances heat.
+  this.onThermalPrePhysics=()=>this.prepareThermalAirflow();
+  this.onThermalPortal=()=>this.thermalRelocated.add(this.s.player);
+  this.s.events.on('preupdate',this.onThermalPrePhysics);this.s.events.on('console-portal-pass',this.onThermalPortal);
+ }
+ thermalPaused(){return !!(this.s.clocks?.worldPaused||this.s.overviewOpen||this.s.exporting||this.s.ready===false);}
+ thermalCombat(){return !this.s.inspection&&!this.s.gameOver&&!this.e.result&&!!this.e.energy.canAttack;}
+ thermalGlobalSource(){
+  const environment=this.s.consoleEffects?.environment,start=this.heat.worldMs+this.thermal.offsetMs;
+  if(environment?.destroyed)this.thermalGlobalRecipe=null;
+  else if(environment?.heat)this.thermalGlobalRecipe={...environment.heat};
+  else if(this.thermalGlobalRecipe&&start>=this.thermalGlobalRecipe.endsAt)this.thermalGlobalRecipe=null;
+  // Keep an expired real recipe for its last frame, since ConsoleEffects.update
+  // runs before Facilities. This is not a new heat lease or cooldown reset.
+  return globalHeatSource(this.thermalGlobalRecipe,this.thermalScope);
+ }
+ thermalUnitRows(){
+  const present=new Set(),rows=[];
+  for(const unit of this.units){
+   const actor=unit.actor,body=actor?.body;if(!actor?.active||!body)continue;
+   present.add(unit);let entry=this.thermalUnits.get(unit);
+   if(!entry){const role=actor===this.s.player?'player':actor===this.s.boss?'boss':'other';entry={id:role==='other'?'thermal-'+(++this.thermalSequence):role,role,actor,body};this.thermalUnits.set(unit,entry);}
+   if(entry.body!==body){this.thermalAirflow.clear(entry.body);entry.body=body;this.thermalRelocated.add(actor);}
+   const current=copyHeatBody(body),prior=this.thermal.records.get(entry.id)?.previous;
+   // Real scene.place resets prevFrame to position. Do not turn that placement
+   // into a swept path; ordinary motion may use its already-observed history.
+   const reset=prior&&body.prevFrame&&body.position&&body.prevFrame.x===body.position.x&&body.prevFrame.y===body.position.y&&(prior.x!==current.x||prior.y!==current.y);
+   const changedEnable=prior&&prior.enable!==current.enable;
+   // Blink sets the GameObject immediately; Arcade may sync its body on the
+   // next step. Keep its actual active flag discrete through that body sync.
+   const blinking=actor===this.s.player&&this.s.playerController?.blinkAbility?.isBlinking;
+   rows.push({...entry,body:current,from:this.thermalRelocated.has(actor)||blinking||reset||changedEnable||current.enable===false?current:undefined,airborne:this.thermalActorAirborne(actor,body),character:!!unit.character});
+  }
+  for(const [unit,entry] of this.thermalUnits)if(!present.has(unit)){this.thermalAirflow.clear(entry.body);this.thermalUnits.delete(unit);}
+  return rows;
+ }
+ markThermalBlink(){
+  const actual=this.s.playerController?.blinkAbility?.lastBlinkTime;
+  if(actual!==this.thermalBlinkAt){this.thermalBlinkAt=actual;this.thermalRelocated.add(this.s.player);}
+ }
+ thermalActorAirborne(actor,body){return heatAirborne(body)&&!(actor===this.s.boss&&this.s.bossTraversal?.hasGroundSupport?.());}
+ thermalAirflowAllowed(actor,body){
+  if(!actor?.active||body?.enable===false||!this.thermalActorAirborne(actor,body)||this.thermalPaused()||!this.thermalCombat())return false;
+  if(actor===this.s.player)return !this.playerLift&&!this.s.playerController?.directionalDash?.isDashing&&!this.s.playerController?.blinkAbility?.isBlinking;
+  if(actor===this.s.boss){const pressure=this.e.pressure,casting=pressure?.busy?.()||pressure?.action||['arsenal','skills','magnetic','shaftJet','anchorSweep','airspace','fracture','overpressure','prediction','barrier','support','rush'].some(name=>pressure?.[name]?.action);
+   return !this.s.bossTraversal?.approach&&!casting&&!this.e.action&&!this.e.demolition&&this.e.clock>=(this.e.stunUntil??0);}
+  return false;
+ }
+ clearThermalModifiers(){
+  this.s.playerThermalSlow=1;for(const body of [...this.thermalAirflow.owners.keys()])this.thermalAirflow.clear(body);
+ }
+ prepareThermalAirflow(){
+  if(!this.thermal||this.thermal.destroyed)return;
+  this.markThermalBlink();
+  if(this.thermalPaused()||!this.thermalCombat()){this.clearThermalModifiers();return;}
+  const global=this.thermalGlobalSource(),atMs=this.heat.worldMs+(this.s.clocks?.worldDelta??0);
+  for(const unit of this.units){const actor=unit.actor,body=actor?.body;if(!body)continue;
+   if(!this.thermalAirflowAllowed(actor,body)){this.thermalAirflow.clear(body);continue;}
+   const sample=this.thermal.sample(body,global,{atMs,airborne:true,character:!!unit.character});
+   this.thermalAirflow.apply(body,sample.upwardAcceleration,{allowFlying:actor===this.s.boss});
+  }
+  for(const body of [...this.thermalAirflow.owners.keys()])if(![...this.units].some(u=>u.actor?.active&&u.actor.body===body))this.thermalAirflow.clear(body);
+ }
+ emitThermalEvent(event){const {kind,...data}=event;this.s.events?.emit?.(kind,data);this.e.log?.(kind,data);}
+ consumeThermalEvents(events){
+  for(const event of events){
+   if(event.kind==='engine-boss-dissipation'){
+    // Encounter has already ticked energy; this additive rate applies next tick.
+    if(this.thermalCombat()&&this.e.energy.addHeatDrainBonus(event.addedRate))this.emitThermalEvent(event);
+   }else if(event.kind==='global-heat-environment-hit'){
+    if(this.thermalCombat())this.e.environmentHit(event.source,{interval:event.intervalMs/1000});
+   }else if(event.kind==='thermal-player-dot'){
+    if(this.thermalCombat())this.e.hurt(event.source==='global'?'全港高温':'主机舱高温',{amount:event.amount,dot:true});
+   }else this.emitThermalEvent(event);
+  }
+ }
+ interact(node){
+  if(!this.thermal||!['start','safety'].includes(node.kind))return PortMechanisms.prototype.interact.call(this,node);
+  if(this.e.result||this.thermalPaused())return;
+  // Encounter consumes real E before Facilities.update. Synchronize only state
+  // and exposure first, so I2 starts at this exact clock tick, without applying
+  // velocity before Encounter finishes its movement/cast ownership.
+  this.updateFormalHeat(0,{apply:false});
+  const accepted=this.heat.press(node.kind,{controlId:node.kind==='start'?'I1':'I2'});
+  // Direct model presses return model-relative timestamps. Application.update
+  // already maps its events; map only this immediate path to shared world time.
+  this.consumeThermalEvents(this.heat.drainEvents().map(event=>({...event,worldMs:event.worldMs+this.thermal.offsetMs})));this.refreshFormalHeatLabel();
+  if(accepted){this.e.log('engine-button',{button:node.kind});this.e.sound('turret_deploy_clean');this.e.say(node.kind==='safety'?'双按钮已闭合：主机预警 2 秒后升温。':'I1 已按下；还需要保险按钮 I2。');}
+  else this.e.say(this.heat.startPressed?'主机正在工作或冷却，完全冷却后才能重新启动。':'请先按启动按钮 I1，再按保险按钮 I2。');
+ }
+ updateFormalHeat(dt,{apply=true}={}){
+  this.markThermalBlink();const actors=this.thermalUnitRows(),global=this.thermalGlobalSource();
+  // Normal dt*1000 has already arrived through the shared world clock. Use its
+  // unconsumed difference; same-tick E sync makes the later update difference 0.
+  const now=worldNow(this.s),remainingMs=Math.max(0,now-this.heat.worldMs-this.thermal.offsetMs);
+  const result=this.thermal.update(remainingMs,{actors,global,paused:this.thermalPaused(),inspection:!!this.s.inspection,combatEnabled:this.thermalCombat()});
+  if(result.advancedMs){this.thermalRelocated.clear();}
+  this.consumeThermalEvents(result.events);this.ring.rotation=this.heat.ringAngle;
+  if(apply&&!this.thermalPaused()&&this.thermalCombat()&&this.thermalAppliedAt!==now){
+   this.thermalAppliedAt=now;
+   this.s.playerThermalSlow=1;
+   for(const sample of result.samples){const entry=actors.find(a=>a.id===sample.objectId),body=entry?.actor.body;if(!body||body.enable===false)continue;
+    // Actual PlayerMovement sets unscaled walkSpeed; this is its one heat
+    // multiplier. Boss axes likewise receive only this final source sample.
+    if(sample.speed<1){body.velocity.x*=sample.speed;if(entry.role==='boss')body.velocity.y*=sample.speed;}
+    if(entry.role==='player')this.s.playerThermalSlow=sample.speed;
+   }
+  }else if(!this.thermalPaused()&&!this.s.inspection&&!this.s.gameOver&&!this.e.result&&!this.e.energy.canAttack){
+   // Transition/scan/retreat keep the old ambient player slowdown. The combat
+   // ledger and DoT remain disabled; Boss movement belongs to its phase scene.
+   if(apply&&this.thermalAppliedAt!==now){
+    this.clearThermalModifiers();this.thermalAppliedAt=now;
+    const entry=actors.find(actor=>actor.role==='player'),body=entry?.actor.body;
+    if(body&&body.enable!==false){
+     const sample=this.thermal.sample(copyHeatBody(body),global,{character:entry.character});
+     if(sample.speed<1)body.velocity.x*=sample.speed;
+     this.s.playerThermalSlow=sample.speed;
+    }
+   }
+  }else if(this.thermalPaused()||!this.thermalCombat())this.clearThermalModifiers();
+  for(const id of result.cleanupActorIds){const entry=actors.find(a=>a.id===id);if(entry)this.thermalAirflow.clear(entry.actor.body);}
+  this.refreshFormalHeatLabel();
+  return result;
+ }
+ refreshFormalHeatLabel(){this.engineLabel.setText(`主机 / ${{idle:'待机',warning:'危险预警',heating:'蓄压升温',hot:'高温',cooling:'泄压冷却'}[this.heat.phase]} ${Math.round(this.heat.temperature*100)}% · ${Math.round(this.heat.ringSpeed*60/(2*Math.PI))} RPM`);}
+ destroyFormalThermal(){
+  if(!this.thermal)return;
+  this.s.events?.off?.('preupdate',this.onThermalPrePhysics);this.s.events?.off?.('console-portal-pass',this.onThermalPortal);
+  this.clearThermalModifiers();this.thermal.destroy();this.thermalAirflow.destroy();this.thermalUnits.clear();this.thermalRelocated.clear();this.thermalGlobalRecipe=null;
+ }
  updateHeat(dt){
+  if(this.thermal)return this.updateFormalHeat(dt);
   this.heat.update(dt);this.ring.rotation=this.heat.ringAngle;
   for(const u of this.units){if(!u.actor?.active||!u.actor.body)continue;
    const engineTemp=bodyInEngineRegion(u.actor.body,this.heatGeometry)?this.heat.temperature:0,portTemp=this.s.consoleEffects?.temperatureAt(u.actor.body)??0;
@@ -275,4 +437,4 @@ export default class FullPortFacilities {
  }
 }
 // Shared weapon state, ray collision and finite-ammo rules. No legacy map construction.
-for(const name of ['registerUnit','interact','cancelLink','lock','trace','fire','updateTurrets','drawRay'])FullPortFacilities.prototype[name]=function(...args){return PortMechanisms.prototype[name].apply(this,args);};
+for(const name of ['registerUnit','cancelLink','lock','trace','fire','updateTurrets','drawRay'])FullPortFacilities.prototype[name]=function(...args){return PortMechanisms.prototype[name].apply(this,args);};

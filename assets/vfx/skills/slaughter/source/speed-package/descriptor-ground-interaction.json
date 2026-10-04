@@ -1,0 +1,1008 @@
+{
+  "date": "2026-10-03",
+  "status": "implemented-awaiting-review",
+  "stage": "animation-candidates",
+  "authorizedForCoreIntegration": false,
+  "userApproved": false,
+  "scope": "Only two independent ground-interaction bitmap animations; no actors, warnings, game code or manifest changes.",
+  "formalCamera": {
+    "canvas": [
+      1920,
+      1080
+    ],
+    "zoom": 0.48
+  },
+  "sheets": [
+    {
+      "id": "ground-dust",
+      "file": "draft/speed-v2/ground-dust.png",
+      "frameWidth": 288,
+      "frameHeight": 96,
+      "columns": 2,
+      "rows": 4,
+      "frameCount": 8,
+      "pivot": {
+        "x": 264,
+        "y": 72
+      },
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "mirrorX": true,
+      "stretch": "none",
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "smoke",
+      "palette": "../slaughter/palettes/dust.png",
+      "paletteRGB": [
+        [
+          59,
+          61,
+          63
+        ],
+        [
+          90,
+          89,
+          91
+        ],
+        [
+          133,
+          128,
+          130
+        ],
+        [
+          166,
+          160,
+          153
+        ],
+        [
+          196,
+          189,
+          175
+        ]
+      ],
+      "alphaLevels": [
+        0,
+        64,
+        128
+      ],
+      "frameData": [
+        {
+          "frame": 0,
+          "bounds": {
+            "x": 206,
+            "y": 49,
+            "width": 58,
+            "height": 23
+          },
+          "sockets": {
+            "groundContact": {
+              "x": 264,
+              "y": 72
+            }
+          },
+          "contacts": [
+            {
+              "x": 264,
+              "y": 72
+            }
+          ],
+          "nontransparentPixels": 272,
+          "bakedClusterCount": 6,
+          "readableClusterCountAtLeast4Pixels": 5
+        },
+        {
+          "frame": 1,
+          "bounds": {
+            "x": 171,
+            "y": 48,
+            "width": 93,
+            "height": 24
+          },
+          "sockets": {
+            "groundContact": {
+              "x": 264,
+              "y": 72
+            }
+          },
+          "contacts": [
+            {
+              "x": 264,
+              "y": 72
+            }
+          ],
+          "nontransparentPixels": 521,
+          "bakedClusterCount": 7,
+          "readableClusterCountAtLeast4Pixels": 6
+        },
+        {
+          "frame": 2,
+          "bounds": {
+            "x": 130,
+            "y": 43,
+            "width": 134,
+            "height": 29
+          },
+          "sockets": {
+            "groundContact": {
+              "x": 264,
+              "y": 72
+            }
+          },
+          "contacts": [
+            {
+              "x": 264,
+              "y": 72
+            }
+          ],
+          "nontransparentPixels": 1280,
+          "bakedClusterCount": 6,
+          "readableClusterCountAtLeast4Pixels": 6
+        },
+        {
+          "frame": 3,
+          "bounds": {
+            "x": 25,
+            "y": 36,
+            "width": 239,
+            "height": 36
+          },
+          "sockets": {
+            "groundContact": {
+              "x": 264,
+              "y": 72
+            }
+          },
+          "contacts": [
+            {
+              "x": 264,
+              "y": 72
+            }
+          ],
+          "nontransparentPixels": 2842,
+          "bakedClusterCount": 9,
+          "readableClusterCountAtLeast4Pixels": 9
+        },
+        {
+          "frame": 4,
+          "bounds": {
+            "x": 49,
+            "y": 30,
+            "width": 215,
+            "height": 42
+          },
+          "sockets": {
+            "groundContact": {
+              "x": 264,
+              "y": 72
+            }
+          },
+          "contacts": [
+            {
+              "x": 264,
+              "y": 72
+            }
+          ],
+          "nontransparentPixels": 2079,
+          "bakedClusterCount": 14,
+          "readableClusterCountAtLeast4Pixels": 13
+        },
+        {
+          "frame": 5,
+          "bounds": {
+            "x": 74,
+            "y": 46,
+            "width": 190,
+            "height": 26
+          },
+          "sockets": {
+            "groundContact": {
+              "x": 264,
+              "y": 72
+            }
+          },
+          "contacts": [
+            {
+              "x": 264,
+              "y": 72
+            }
+          ],
+          "nontransparentPixels": 765,
+          "bakedClusterCount": 12,
+          "readableClusterCountAtLeast4Pixels": 12
+        },
+        {
+          "frame": 6,
+          "bounds": {
+            "x": 98,
+            "y": 50,
+            "width": 166,
+            "height": 22
+          },
+          "sockets": {
+            "groundContact": {
+              "x": 264,
+              "y": 72
+            }
+          },
+          "contacts": [
+            {
+              "x": 264,
+              "y": 72
+            }
+          ],
+          "nontransparentPixels": 342,
+          "bakedClusterCount": 6,
+          "readableClusterCountAtLeast4Pixels": 5
+        },
+        {
+          "frame": 7,
+          "bounds": {
+            "x": 181,
+            "y": 60,
+            "width": 83,
+            "height": 12
+          },
+          "sockets": {
+            "groundContact": {
+              "x": 264,
+              "y": 72
+            }
+          },
+          "contacts": [
+            {
+              "x": 264,
+              "y": 72
+            }
+          ],
+          "nontransparentPixels": 119,
+          "bakedClusterCount": 4,
+          "readableClusterCountAtLeast4Pixels": 4
+        }
+      ],
+      "animation": {
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "durations": [
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40
+        ],
+        "durationMs": 320,
+        "loop": false,
+        "holdLast": false,
+        "clearOnEnd": true
+      },
+      "orientation": {
+        "actorFacing": "right",
+        "airflow": "left/backward",
+        "sourceGroundTip": {
+          "x": 264,
+          "y": 72
+        }
+      },
+      "source": {
+        "classification": "new",
+        "method": "builtin-imagegen-reference-edit of existing project ground bitmap",
+        "generated": "source/speed/ground-dust-generated.png",
+        "reference": "source/speed/ground-dust-reference.png",
+        "generatedSHA256": "8776a50ff991c210d9cfffc35c2849795ed415fb1a25a34726d6f1b06f8d7e37",
+        "referenceSHA256": "114f95b66331af2a9af02450d1e20dd5d0c34c598d9673e633f52294f8feaf55",
+        "originalReference": "assets/vfx/skills/slaughter/draft/ground-dust.png",
+        "license": "existing-project-reference and built-in imagegen output"
+      },
+      "process": {
+        "uniformScale": {
+          "numerator": 3,
+          "denominator": 8
+        },
+        "sameSourceCellSize": [
+          768,
+          256
+        ],
+        "operations": [
+          "threshold generated low-alpha halo",
+          "uniform nearest-neighbor reduction",
+          "locked palette quantization",
+          "discrete alpha",
+          "register semantic ground tip"
+        ],
+        "frames": [
+          {
+            "frame": 0,
+            "sourceCell": {
+              "x": 0,
+              "y": 0,
+              "width": 768,
+              "height": 256
+            },
+            "sourceArtContact": [
+              706,
+              246
+            ],
+            "nativeArtContactBeforePlacement": [
+              265,
+              92
+            ],
+            "anchorTranslation": [
+              -1,
+              -20
+            ]
+          },
+          {
+            "frame": 1,
+            "sourceCell": {
+              "x": 768,
+              "y": 0,
+              "width": 768,
+              "height": 256
+            },
+            "sourceArtContact": [
+              663,
+              246
+            ],
+            "nativeArtContactBeforePlacement": [
+              249,
+              92
+            ],
+            "anchorTranslation": [
+              15,
+              -20
+            ]
+          },
+          {
+            "frame": 2,
+            "sourceCell": {
+              "x": 0,
+              "y": 256,
+              "width": 768,
+              "height": 256
+            },
+            "sourceArtContact": [
+              707,
+              228
+            ],
+            "nativeArtContactBeforePlacement": [
+              265,
+              86
+            ],
+            "anchorTranslation": [
+              -1,
+              -14
+            ]
+          },
+          {
+            "frame": 3,
+            "sourceCell": {
+              "x": 768,
+              "y": 256,
+              "width": 768,
+              "height": 256
+            },
+            "sourceArtContact": [
+              663,
+              228
+            ],
+            "nativeArtContactBeforePlacement": [
+              246,
+              86
+            ],
+            "anchorTranslation": [
+              18,
+              -14
+            ]
+          },
+          {
+            "frame": 4,
+            "sourceCell": {
+              "x": 0,
+              "y": 512,
+              "width": 768,
+              "height": 256
+            },
+            "sourceArtContact": [
+              702,
+              208
+            ],
+            "nativeArtContactBeforePlacement": [
+              263,
+              78
+            ],
+            "anchorTranslation": [
+              1,
+              -6
+            ]
+          },
+          {
+            "frame": 5,
+            "sourceCell": {
+              "x": 768,
+              "y": 512,
+              "width": 768,
+              "height": 256
+            },
+            "sourceArtContact": [
+              662,
+              208
+            ],
+            "nativeArtContactBeforePlacement": [
+              247,
+              78
+            ],
+            "anchorTranslation": [
+              17,
+              -6
+            ]
+          },
+          {
+            "frame": 6,
+            "sourceCell": {
+              "x": 0,
+              "y": 768,
+              "width": 768,
+              "height": 256
+            },
+            "sourceArtContact": [
+              705,
+              190
+            ],
+            "nativeArtContactBeforePlacement": [
+              264,
+              71
+            ],
+            "anchorTranslation": [
+              0,
+              1
+            ]
+          },
+          {
+            "frame": 7,
+            "sourceCell": {
+              "x": 768,
+              "y": 768,
+              "width": 768,
+              "height": 256
+            },
+            "sourceArtContact": [
+              662,
+              190
+            ],
+            "nativeArtContactBeforePlacement": [
+              248,
+              71
+            ],
+            "anchorTranslation": [
+              16,
+              1
+            ]
+          }
+        ]
+      },
+      "particleEmitterCount": 0,
+      "peakBakedClusters": 14,
+      "peakReadableClustersAtLeast4Pixels": 13,
+      "runtimePNGsha256": "fc9ee7343f814700ee177109a6da3ca2180d7e6ee251df2b9547d613c37c6a49"
+    },
+    {
+      "id": "ground-rain",
+      "file": "draft/speed-v2/ground-rain.png",
+      "frameWidth": 288,
+      "frameHeight": 96,
+      "columns": 2,
+      "rows": 4,
+      "frameCount": 8,
+      "pivot": {
+        "x": 264,
+        "y": 72
+      },
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "mirrorX": true,
+      "stretch": "none",
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "layerRole": "debris",
+      "palette": "../slaughter/palettes/rain.png",
+      "paletteRGB": [
+        [
+          35,
+          51,
+          65
+        ],
+        [
+          68,
+          93,
+          108
+        ],
+        [
+          122,
+          154,
+          165
+        ],
+        [
+          188,
+          209,
+          211
+        ],
+        [
+          235,
+          245,
+          238
+        ]
+      ],
+      "alphaLevels": [
+        0,
+        64,
+        128,
+        192
+      ],
+      "frameData": [
+        {
+          "frame": 0,
+          "bounds": {
+            "x": 214,
+            "y": 46,
+            "width": 50,
+            "height": 26
+          },
+          "sockets": {
+            "groundContact": {
+              "x": 264,
+              "y": 72
+            }
+          },
+          "contacts": [
+            {
+              "x": 264,
+              "y": 72
+            }
+          ],
+          "nontransparentPixels": 160,
+          "bakedClusterCount": 6,
+          "readableClusterCountAtLeast4Pixels": 5
+        },
+        {
+          "frame": 1,
+          "bounds": {
+            "x": 187,
+            "y": 51,
+            "width": 77,
+            "height": 21
+          },
+          "sockets": {
+            "groundContact": {
+              "x": 264,
+              "y": 72
+            }
+          },
+          "contacts": [
+            {
+              "x": 264,
+              "y": 72
+            }
+          ],
+          "nontransparentPixels": 300,
+          "bakedClusterCount": 6,
+          "readableClusterCountAtLeast4Pixels": 6
+        },
+        {
+          "frame": 2,
+          "bounds": {
+            "x": 121,
+            "y": 32,
+            "width": 143,
+            "height": 40
+          },
+          "sockets": {
+            "groundContact": {
+              "x": 264,
+              "y": 72
+            }
+          },
+          "contacts": [
+            {
+              "x": 264,
+              "y": 72
+            }
+          ],
+          "nontransparentPixels": 754,
+          "bakedClusterCount": 12,
+          "readableClusterCountAtLeast4Pixels": 11
+        },
+        {
+          "frame": 3,
+          "bounds": {
+            "x": 30,
+            "y": 19,
+            "width": 234,
+            "height": 53
+          },
+          "sockets": {
+            "groundContact": {
+              "x": 264,
+              "y": 72
+            }
+          },
+          "contacts": [
+            {
+              "x": 264,
+              "y": 72
+            }
+          ],
+          "nontransparentPixels": 2050,
+          "bakedClusterCount": 21,
+          "readableClusterCountAtLeast4Pixels": 20
+        },
+        {
+          "frame": 4,
+          "bounds": {
+            "x": 49,
+            "y": 18,
+            "width": 215,
+            "height": 54
+          },
+          "sockets": {
+            "groundContact": {
+              "x": 264,
+              "y": 72
+            }
+          },
+          "contacts": [
+            {
+              "x": 264,
+              "y": 72
+            }
+          ],
+          "nontransparentPixels": 972,
+          "bakedClusterCount": 24,
+          "readableClusterCountAtLeast4Pixels": 24
+        },
+        {
+          "frame": 5,
+          "bounds": {
+            "x": 36,
+            "y": 41,
+            "width": 228,
+            "height": 31
+          },
+          "sockets": {
+            "groundContact": {
+              "x": 264,
+              "y": 72
+            }
+          },
+          "contacts": [
+            {
+              "x": 264,
+              "y": 72
+            }
+          ],
+          "nontransparentPixels": 389,
+          "bakedClusterCount": 28,
+          "readableClusterCountAtLeast4Pixels": 25
+        },
+        {
+          "frame": 6,
+          "bounds": {
+            "x": 47,
+            "y": 30,
+            "width": 217,
+            "height": 42
+          },
+          "sockets": {
+            "groundContact": {
+              "x": 264,
+              "y": 72
+            }
+          },
+          "contacts": [
+            {
+              "x": 264,
+              "y": 72
+            }
+          ],
+          "nontransparentPixels": 232,
+          "bakedClusterCount": 20,
+          "readableClusterCountAtLeast4Pixels": 17
+        },
+        {
+          "frame": 7,
+          "bounds": {
+            "x": 67,
+            "y": 44,
+            "width": 197,
+            "height": 28
+          },
+          "sockets": {
+            "groundContact": {
+              "x": 264,
+              "y": 72
+            }
+          },
+          "contacts": [
+            {
+              "x": 264,
+              "y": 72
+            }
+          ],
+          "nontransparentPixels": 83,
+          "bakedClusterCount": 14,
+          "readableClusterCountAtLeast4Pixels": 10
+        }
+      ],
+      "animation": {
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "durations": [
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40
+        ],
+        "durationMs": 320,
+        "loop": false,
+        "holdLast": false,
+        "clearOnEnd": true
+      },
+      "orientation": {
+        "actorFacing": "right",
+        "airflow": "left/backward",
+        "sourceGroundTip": {
+          "x": 264,
+          "y": 72
+        }
+      },
+      "source": {
+        "classification": "new",
+        "method": "builtin-imagegen-reference-edit of existing project ground bitmap",
+        "generated": "source/speed/ground-rain-generated.png",
+        "reference": "source/speed/ground-rain-reference.png",
+        "generatedSHA256": "1cd202dfa622d6df9ee5c3c9562a5d5ef138becac855b6793af0a19842e2ea30",
+        "referenceSHA256": "8b33a89502694fa51893623fd1d7cf0e27760c9e9a0da99767af0eda3a3ab32f",
+        "originalReference": "assets/vfx/skills/slaughter/draft/ground-rain.png",
+        "license": "existing-project-reference and built-in imagegen output"
+      },
+      "process": {
+        "uniformScale": {
+          "numerator": 3,
+          "denominator": 8
+        },
+        "sameSourceCellSize": [
+          768,
+          256
+        ],
+        "operations": [
+          "threshold generated low-alpha halo",
+          "uniform nearest-neighbor reduction",
+          "locked palette quantization",
+          "discrete alpha",
+          "register semantic ground tip"
+        ],
+        "frames": [
+          {
+            "frame": 0,
+            "sourceCell": {
+              "x": 0,
+              "y": 0,
+              "width": 768,
+              "height": 256
+            },
+            "sourceArtContact": [
+              710,
+              207
+            ],
+            "nativeArtContactBeforePlacement": [
+              266,
+              78
+            ],
+            "anchorTranslation": [
+              -2,
+              -6
+            ]
+          },
+          {
+            "frame": 1,
+            "sourceCell": {
+              "x": 768,
+              "y": 0,
+              "width": 768,
+              "height": 256
+            },
+            "sourceArtContact": [
+              663,
+              207
+            ],
+            "nativeArtContactBeforePlacement": [
+              249,
+              78
+            ],
+            "anchorTranslation": [
+              15,
+              -6
+            ]
+          },
+          {
+            "frame": 2,
+            "sourceCell": {
+              "x": 0,
+              "y": 256,
+              "width": 768,
+              "height": 256
+            },
+            "sourceArtContact": [
+              710,
+              209
+            ],
+            "nativeArtContactBeforePlacement": [
+              266,
+              78
+            ],
+            "anchorTranslation": [
+              -2,
+              -6
+            ]
+          },
+          {
+            "frame": 3,
+            "sourceCell": {
+              "x": 768,
+              "y": 256,
+              "width": 768,
+              "height": 256
+            },
+            "sourceArtContact": [
+              663,
+              209
+            ],
+            "nativeArtContactBeforePlacement": [
+              249,
+              78
+            ],
+            "anchorTranslation": [
+              15,
+              -6
+            ]
+          },
+          {
+            "frame": 4,
+            "sourceCell": {
+              "x": 0,
+              "y": 512,
+              "width": 768,
+              "height": 256
+            },
+            "sourceArtContact": [
+              710,
+              209
+            ],
+            "nativeArtContactBeforePlacement": [
+              266,
+              78
+            ],
+            "anchorTranslation": [
+              -2,
+              -6
+            ]
+          },
+          {
+            "frame": 5,
+            "sourceCell": {
+              "x": 768,
+              "y": 512,
+              "width": 768,
+              "height": 256
+            },
+            "sourceArtContact": [
+              663,
+              209
+            ],
+            "nativeArtContactBeforePlacement": [
+              249,
+              78
+            ],
+            "anchorTranslation": [
+              15,
+              -6
+            ]
+          },
+          {
+            "frame": 6,
+            "sourceCell": {
+              "x": 0,
+              "y": 768,
+              "width": 768,
+              "height": 256
+            },
+            "sourceArtContact": [
+              710,
+              210
+            ],
+            "nativeArtContactBeforePlacement": [
+              266,
+              79
+            ],
+            "anchorTranslation": [
+              -2,
+              -7
+            ]
+          },
+          {
+            "frame": 7,
+            "sourceCell": {
+              "x": 768,
+              "y": 768,
+              "width": 768,
+              "height": 256
+            },
+            "sourceArtContact": [
+              662,
+              210
+            ],
+            "nativeArtContactBeforePlacement": [
+              248,
+              79
+            ],
+            "anchorTranslation": [
+              16,
+              -7
+            ]
+          }
+        ]
+      },
+      "particleEmitterCount": 0,
+      "peakBakedClusters": 28,
+      "peakReadableClustersAtLeast4Pixels": 25,
+      "runtimePNGsha256": "1c4717c687ce28b2b9808a59bf459f583ba8290c58c5288596074f77bfcf76ea"
+    }
+  ],
+  "particleEmitterCount": 0,
+  "triggerRecommendation": {
+    "contactSource": "Core supplies actual solid-terrain contact where the lower propulsion airflow intersects ground; do not infer or draw a floor.",
+    "spawnOnlyWhen": "Dash airflow has a real near-ground terrain contact; emit no ground sprite during unsupported flight.",
+    "material": "Dry/dusty ground uses dust; an actually wet/rain-covered contact uses rain. Choose one per contact.",
+    "anchor": "Place groundContact socket at the real contact point; facing left mirrors around the fixed pivot.",
+    "motion": "After spawn keep each wake at its contacted ground world position; actor continues ahead.",
+    "cadence": "One 320ms wake per actual contact sample; prevent repeated same-sample spawns and cap overlap to two wakes per actor.",
+    "slope": "This candidate is horizontal-ground art. Core must request angle frames for a slope rather than stretching it.",
+    "pauseCancel": "Use combat clock, freeze with combat, clear immediately on cancel or scene disposal."
+  },
+  "checks": [
+    "Each8frames is pixel-distinct; true reference-generated silhouette evolution, not just translations/fades.",
+    "RGBA sprite sheets576x384; each frame288x96; below2048.",
+    "All nontransparent RGB snapped to existing dust/rain project palette.",
+    "Discrete alpha and fixed ground registration(264,72), no pixels below ground.",
+    "No procedural art primitives or particle emitters."
+  ],
+  "limitations": [
+    "Animation candidates await parent formal-camera composition and user runtime review; no new approval claimed.",
+    "No existing approved textures, manifest or game code modified."
+  ]
+}

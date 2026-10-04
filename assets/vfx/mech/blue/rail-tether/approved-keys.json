@@ -1,0 +1,14 @@
+{
+  "date": "2026-09-30",
+  "status": "user-approved",
+  "scope": "磁轨牵引蓝色机体：吸附双臂展开、单臂锁定、推掌后坐三张悬停关键姿势；原比例、色板及掌心开合",
+  "userQuote": "确认这三个姿势 通过。",
+  "sha256": {
+    "gather.png": "7fce7470a9dad911420ea46381491d03748df68ee9b69d2dde21042b820f9999",
+    "lock.png": "3586ca2814e37819b006ca0d11b1825d0b81d7a6714754b45b0fab12ebbe4860",
+    "fire.png": "1665cdca83ebd295bbc000b2aacc5afbd1fbd0ba78684df053e309f42e662794",
+    "keyposes.png": "727988ea603cc5538cfad6bbb0ef6159b81bdbdda2dc8e75f4f1488442f27ddd",
+    "source/poses.json": "f2d4264827aa2bc17115be511b3ec6670b5d47f4e77553294c3dbb2fb4a56413",
+    "source/keyposes-review.png": "32a873c25fa768fb1b34a767330b0c1fa183ef79f78dd3239ed3c5e9a14b29eb"
+  }
+}

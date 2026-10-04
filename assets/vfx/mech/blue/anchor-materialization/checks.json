@@ -1,0 +1,24 @@
+{
+  "status": "review-only",
+  "frames": 163,
+  "normalDurationMs": 6800,
+  "slowDurationMs": 27200,
+  "slowFramesIdentical": true,
+  "fixedRigidLinkLengths": 4,
+  "linkCount": 12,
+  "maxDisplayedNodeDistanceError": 0.10224113331722062,
+  "displayedTotalLengthRange": [
+    48.000079434584705,
+    48.33613004551519
+  ],
+  "anchorDirectionFromFinalLink": true,
+  "mechOriginalPalette": true,
+  "mechFeetFixed": true,
+  "gameCodeChanged": false,
+  "neutralDifferentPixels": 0,
+  "approvedSweepHashesUnchanged": true,
+  "keyFootContactPixelsIdentical": true,
+  "anchorMaxPixelsBelowPreviewGround": 0,
+  "highHoldAnchorMechOverlapPixels": 0,
+  "finalAnchorBottom": 281
+}

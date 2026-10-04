@@ -1,0 +1,38 @@
+[
+  {
+    "aim": -60,
+    "durationMs": 2050,
+    "anchorEndpoint": [
+      706.0,
+      144.5846837100817
+    ],
+    "endpointFrozenAfterMs": 580,
+    "effectHiddenAfterMs": 1000,
+    "recoveryMs": 850,
+    "maxSegmentError": 9.947598300641403e-14
+  },
+  {
+    "aim": 0,
+    "durationMs": 2050,
+    "anchorEndpoint": [
+      850.0,
+      394.0
+    ],
+    "endpointFrozenAfterMs": 580,
+    "effectHiddenAfterMs": 1000,
+    "recoveryMs": 850,
+    "maxSegmentError": 8.171241461241152e-14
+  },
+  {
+    "aim": 60,
+    "durationMs": 2050,
+    "anchorEndpoint": [
+      700.6666666666667,
+      663.4153162899183
+    ],
+    "endpointFrozenAfterMs": 580,
+    "effectHiddenAfterMs": 1000,
+    "recoveryMs": 850,
+    "maxSegmentError": 7.815970093361102e-14
+  }
+]

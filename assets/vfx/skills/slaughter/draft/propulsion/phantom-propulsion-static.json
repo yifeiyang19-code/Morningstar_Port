@@ -1,0 +1,415 @@
+{
+  "date": "2026-10-03",
+  "status": "implemented-awaiting-review",
+  "authorizedForCoreIntegration": false,
+  "socketsPending": true,
+  "sheets": [
+    {
+      "id": "thruster-charge-purple",
+      "file": "draft/propulsion/thruster-charge-purple.png",
+      "frameWidth": 144,
+      "frameHeight": 96,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "pivot": {
+        "x": 120,
+        "y": 48
+      },
+      "bounds": {
+        "x": 9,
+        "y": 32,
+        "width": 112,
+        "height": 29
+      },
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "mirrorX": true,
+      "stretch": "none",
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "palette": "palettes/phantom-purple.png",
+      "source": {
+        "classification": "modified",
+        "origin": "source/propulsion/blue-thruster-charge-reference.png",
+        "sourceSha256": "c99f033a6862520424b369a84c0fb1bc436d5325b1fe2a99d4cc4b22d275402f",
+        "process": "Original blue reference-edited raster recoloured into existing five-tone phantom bank; identical pixel layout and alpha, no geometric redraw",
+        "promptSummary": "Three directed jet states, hollow startup shock ring, split broad dash smear strips; pixel industrial style"
+      },
+      "status": "implemented-awaiting-review",
+      "authorizedForCoreIntegration": false,
+      "socketsPending": true
+    },
+    {
+      "id": "thruster-charge-green",
+      "file": "draft/propulsion/thruster-charge-green.png",
+      "frameWidth": 144,
+      "frameHeight": 96,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "pivot": {
+        "x": 120,
+        "y": 48
+      },
+      "bounds": {
+        "x": 9,
+        "y": 32,
+        "width": 112,
+        "height": 29
+      },
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "mirrorX": true,
+      "stretch": "none",
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "palette": "palettes/phantom-green.png",
+      "source": {
+        "classification": "modified",
+        "origin": "source/propulsion/blue-thruster-charge-reference.png",
+        "sourceSha256": "c99f033a6862520424b369a84c0fb1bc436d5325b1fe2a99d4cc4b22d275402f",
+        "process": "Original blue reference-edited raster recoloured into existing five-tone phantom bank; identical pixel layout and alpha, no geometric redraw",
+        "promptSummary": "Three directed jet states, hollow startup shock ring, split broad dash smear strips; pixel industrial style"
+      },
+      "status": "implemented-awaiting-review",
+      "authorizedForCoreIntegration": false,
+      "socketsPending": true
+    },
+    {
+      "id": "thruster-dash-purple",
+      "file": "draft/propulsion/thruster-dash-purple.png",
+      "frameWidth": 384,
+      "frameHeight": 120,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "pivot": {
+        "x": 360,
+        "y": 60
+      },
+      "bounds": {
+        "x": 17,
+        "y": 41,
+        "width": 344,
+        "height": 35
+      },
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "mirrorX": true,
+      "stretch": "none",
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "palette": "palettes/phantom-purple.png",
+      "source": {
+        "classification": "modified",
+        "origin": "source/propulsion/blue-thruster-dash-reference.png",
+        "sourceSha256": "9673c23c53f8a7ad0380c9582ba0db15edcea5764c8cac8b6f86711bc61c142c",
+        "process": "Original blue reference-edited raster recoloured into existing five-tone phantom bank; identical pixel layout and alpha, no geometric redraw",
+        "promptSummary": "Three directed jet states, hollow startup shock ring, split broad dash smear strips; pixel industrial style"
+      },
+      "status": "implemented-awaiting-review",
+      "authorizedForCoreIntegration": false,
+      "socketsPending": true
+    },
+    {
+      "id": "thruster-dash-green",
+      "file": "draft/propulsion/thruster-dash-green.png",
+      "frameWidth": 384,
+      "frameHeight": 120,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "pivot": {
+        "x": 360,
+        "y": 60
+      },
+      "bounds": {
+        "x": 17,
+        "y": 41,
+        "width": 344,
+        "height": 35
+      },
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "mirrorX": true,
+      "stretch": "none",
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "palette": "palettes/phantom-green.png",
+      "source": {
+        "classification": "modified",
+        "origin": "source/propulsion/blue-thruster-dash-reference.png",
+        "sourceSha256": "9673c23c53f8a7ad0380c9582ba0db15edcea5764c8cac8b6f86711bc61c142c",
+        "process": "Original blue reference-edited raster recoloured into existing five-tone phantom bank; identical pixel layout and alpha, no geometric redraw",
+        "promptSummary": "Three directed jet states, hollow startup shock ring, split broad dash smear strips; pixel industrial style"
+      },
+      "status": "implemented-awaiting-review",
+      "authorizedForCoreIntegration": false,
+      "socketsPending": true
+    },
+    {
+      "id": "thruster-brake-purple",
+      "file": "draft/propulsion/thruster-brake-purple.png",
+      "frameWidth": 240,
+      "frameHeight": 144,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "pivot": {
+        "x": 24,
+        "y": 72
+      },
+      "bounds": {
+        "x": 12,
+        "y": 17,
+        "width": 220,
+        "height": 100
+      },
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "mirrorX": true,
+      "stretch": "none",
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "palette": "palettes/phantom-purple.png",
+      "source": {
+        "classification": "modified",
+        "origin": "source/propulsion/blue-thruster-brake-reference.png",
+        "sourceSha256": "9fdea5d54e3d5749c23bdc4c632bdf3baa7189b78e6a1b07ef1cee9bc4a03dab",
+        "process": "Original blue reference-edited raster recoloured into existing five-tone phantom bank; identical pixel layout and alpha, no geometric redraw",
+        "promptSummary": "Three directed jet states, hollow startup shock ring, split broad dash smear strips; pixel industrial style"
+      },
+      "status": "implemented-awaiting-review",
+      "authorizedForCoreIntegration": false,
+      "socketsPending": true
+    },
+    {
+      "id": "thruster-brake-green",
+      "file": "draft/propulsion/thruster-brake-green.png",
+      "frameWidth": 240,
+      "frameHeight": 144,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "pivot": {
+        "x": 24,
+        "y": 72
+      },
+      "bounds": {
+        "x": 12,
+        "y": 17,
+        "width": 220,
+        "height": 100
+      },
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "mirrorX": true,
+      "stretch": "none",
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "palette": "palettes/phantom-green.png",
+      "source": {
+        "classification": "modified",
+        "origin": "source/propulsion/blue-thruster-brake-reference.png",
+        "sourceSha256": "9fdea5d54e3d5749c23bdc4c632bdf3baa7189b78e6a1b07ef1cee9bc4a03dab",
+        "process": "Original blue reference-edited raster recoloured into existing five-tone phantom bank; identical pixel layout and alpha, no geometric redraw",
+        "promptSummary": "Three directed jet states, hollow startup shock ring, split broad dash smear strips; pixel industrial style"
+      },
+      "status": "implemented-awaiting-review",
+      "authorizedForCoreIntegration": false,
+      "socketsPending": true
+    },
+    {
+      "id": "startup-ring-purple",
+      "file": "draft/propulsion/startup-ring-purple.png",
+      "frameWidth": 192,
+      "frameHeight": 192,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "pivot": {
+        "x": 96,
+        "y": 96
+      },
+      "bounds": {
+        "x": 26,
+        "y": 14,
+        "width": 141,
+        "height": 164
+      },
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "mirrorX": true,
+      "stretch": "none",
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "palette": "palettes/phantom-purple.png",
+      "source": {
+        "classification": "modified",
+        "origin": "source/propulsion/blue-startup-ring-reference.png",
+        "sourceSha256": "25e10ee00fa62b974b91d9cbac1f63d53c13b93f9e7271ff1e9945aa0d577ed9",
+        "process": "Original blue reference-edited raster recoloured into existing five-tone phantom bank; identical pixel layout and alpha, no geometric redraw",
+        "promptSummary": "Three directed jet states, hollow startup shock ring, split broad dash smear strips; pixel industrial style"
+      },
+      "status": "implemented-awaiting-review",
+      "authorizedForCoreIntegration": false,
+      "socketsPending": true
+    },
+    {
+      "id": "startup-ring-green",
+      "file": "draft/propulsion/startup-ring-green.png",
+      "frameWidth": 192,
+      "frameHeight": 192,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "pivot": {
+        "x": 96,
+        "y": 96
+      },
+      "bounds": {
+        "x": 26,
+        "y": 14,
+        "width": 141,
+        "height": 164
+      },
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "mirrorX": true,
+      "stretch": "none",
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "palette": "palettes/phantom-green.png",
+      "source": {
+        "classification": "modified",
+        "origin": "source/propulsion/blue-startup-ring-reference.png",
+        "sourceSha256": "25e10ee00fa62b974b91d9cbac1f63d53c13b93f9e7271ff1e9945aa0d577ed9",
+        "process": "Original blue reference-edited raster recoloured into existing five-tone phantom bank; identical pixel layout and alpha, no geometric redraw",
+        "promptSummary": "Three directed jet states, hollow startup shock ring, split broad dash smear strips; pixel industrial style"
+      },
+      "status": "implemented-awaiting-review",
+      "authorizedForCoreIntegration": false,
+      "socketsPending": true
+    },
+    {
+      "id": "dash-smear-strip-purple",
+      "file": "draft/propulsion/dash-smear-strip-purple.png",
+      "frameWidth": 600,
+      "frameHeight": 120,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "pivot": {
+        "x": 576,
+        "y": 60
+      },
+      "bounds": {
+        "x": 12,
+        "y": 17,
+        "width": 576,
+        "height": 87
+      },
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "mirrorX": true,
+      "stretch": "none",
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "palette": "palettes/phantom-purple.png",
+      "source": {
+        "classification": "modified",
+        "origin": "source/propulsion/blue-dash-smear-strip-reference.png",
+        "sourceSha256": "aeac01c6c50b2c840c5e2570601e5351f1d1025d088927c3e6c3b891653ba4eb",
+        "process": "Original blue reference-edited raster recoloured into existing five-tone phantom bank; identical pixel layout and alpha, no geometric redraw",
+        "promptSummary": "Three directed jet states, hollow startup shock ring, split broad dash smear strips; pixel industrial style"
+      },
+      "status": "implemented-awaiting-review",
+      "authorizedForCoreIntegration": false,
+      "socketsPending": true
+    },
+    {
+      "id": "dash-smear-strip-green",
+      "file": "draft/propulsion/dash-smear-strip-green.png",
+      "frameWidth": 600,
+      "frameHeight": 120,
+      "columns": 1,
+      "rows": 1,
+      "frameCount": 1,
+      "margin": 0,
+      "spacing": 0,
+      "pivot": {
+        "x": 576,
+        "y": 60
+      },
+      "bounds": {
+        "x": 12,
+        "y": 17,
+        "width": 576,
+        "height": 87
+      },
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "mirrorX": true,
+      "stretch": "none",
+      "alphaMode": "blended",
+      "blendMode": "normal",
+      "palette": "palettes/phantom-green.png",
+      "source": {
+        "classification": "modified",
+        "origin": "source/propulsion/blue-dash-smear-strip-reference.png",
+        "sourceSha256": "aeac01c6c50b2c840c5e2570601e5351f1d1025d088927c3e6c3b891653ba4eb",
+        "process": "Original blue reference-edited raster recoloured into existing five-tone phantom bank; identical pixel layout and alpha, no geometric redraw",
+        "promptSummary": "Three directed jet states, hollow startup shock ring, split broad dash smear strips; pixel industrial style"
+      },
+      "status": "implemented-awaiting-review",
+      "authorizedForCoreIntegration": false,
+      "socketsPending": true
+    }
+  ],
+  "check": "Ten variants retain blue source exact alpha, native size and fixed pivots; all colors from existing purple/green palettes",
+  "missing": [
+    "User static approval",
+    "Final mech sockets and alignment",
+    "Animation frames",
+    "Formal manifest/integration authorization"
+  ]
+}

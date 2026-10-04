@@ -1,0 +1,758 @@
+{
+  "schemaVersion": 1,
+  "packageId": "skills.repair",
+  "kind": "skill",
+  "date": "2026-10-04",
+  "status": "implemented-awaiting-review",
+  "deliveryStage": "material-animation-candidate",
+  "authorization": "002-start-next-batch permits production only; repair visuals and runtime placement await review.",
+  "authorizedForCoreIntegration": false,
+  "review": {
+    "dynamicVisualApproved": false,
+    "runtimePreviewAuthorized": false
+  },
+  "candidateBuildTool": "tools/build_candidates.py",
+  "sheets": [
+    {
+      "id": "welding-sparks",
+      "file": "welding-sparks.png",
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 12,
+        "y": 24
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "alphaLevels": [
+        0,
+        50,
+        95,
+        150,
+        200,
+        240,
+        255
+      ],
+      "blendMode": "normal",
+      "layerRole": "core",
+      "stretch": "none",
+      "palette": "palettes/welding-gold.png",
+      "pngSha256": "e5814ebca82528ee4f845c7bc40e9fd67a8f5f8beac094d10f5c50c98d4d686b",
+      "frameRgbaSha256": [
+        "c80bf22bf91ccaa91b7eb34bab5430a72b245349cee47afdad4d359fffaa5dd6",
+        "22a3606a98f36f630724246aac63a0b851a1228b5406ab910dc5831905a80aed",
+        "507c35647beb532921fbdfc19ab24009348959e3d6fcc330a6850407f60a8889",
+        "cb233dfcce8c48d0b5ad392164d799ee053b7611550f59102f3c76537ed4104f",
+        "44f16b5e3e2cecc1619c2b53be2fec66b92ab8266327b3cef28cee364757cdfb",
+        "0c4f537803189158606d8bf1ea1b68dcfb3a3474ce612c5ce5e465da4ca8fd8e",
+        "dc4ed4983d660e5e8224202a8225e9f8bc8fb83b682eb7f20b5baaafb668b10f",
+        "513d751e1e9aa1d4da23f2fe63fc48e3b81f7bddadfd5306d7e99e086beeb186"
+      ]
+    },
+    {
+      "id": "construction-dust",
+      "file": "construction-dust.png",
+      "frameWidth": 192,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 96,
+        "y": 80
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "alphaLevels": [
+        0,
+        45,
+        85,
+        130,
+        170,
+        210,
+        230
+      ],
+      "blendMode": "normal",
+      "layerRole": "smoke",
+      "stretch": "none",
+      "palette": "palettes/construction-gray.png",
+      "pngSha256": "09fe2aecdc92281f5028035a871d143445d996707ce80638d79d862fae5ba2b5",
+      "frameRgbaSha256": [
+        "3ac76ad307a7989f880082564f265a380eb64f8a24c36f0167db65f8e36081dc",
+        "5308cc6a6e9d0f959edcebeea8e4a25f9ce4888c7a0aaa8d630a2b7e877ca695",
+        "1d10765aee0c74402ac0a46d665dbcebb19a071778b481875c0b6fa0cc11c3b0",
+        "c1b33c6fd8fdf6eea3b052074dbc5078a5255280858206240732c8359d0a123c",
+        "2cce53d8cf8cebd5fb5773f54ceb0918953ccc6d4a116c9c912d23282237d452",
+        "40cbb30ee772400d738cdc5502ca902373cba0b4aa7b8b646eeab2f9362d5508",
+        "fbf28edd43fec23193411d59974c150c4d330fa1dfe3cb51477b1b84ec6634c2",
+        "f22848bde4fc0b3740f6eb4249d0d997cb6a8bba65f4c512adb49ae12f7b3eb0"
+      ]
+    },
+    {
+      "id": "completion-flash",
+      "file": "completion-flash.png",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 24,
+        "y": 24
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "alphaLevels": [
+        0,
+        50,
+        95,
+        150,
+        200,
+        240,
+        255
+      ],
+      "blendMode": "normal",
+      "layerRole": "core",
+      "stretch": "none",
+      "palette": "palettes/completion-white.png",
+      "pngSha256": "a1dd4cfa0b5da64ffe1a88067fb494408fffc7d0755b9776e0eec82310bd001e",
+      "frameRgbaSha256": [
+        "1ea2ea5c08fe7d3b6dd75ca25650d442870a7779988b2a42159a0bebec83d2fb",
+        "2b223c88ca3f1effc0fc19b603e74a56dff064538007efd3ddee2948bac4a1db",
+        "37239643a4df8bc94fd6abe800e6581df77d35063b3483dd8f694ea13fb43fbb",
+        "d5a51effb7dc5cf012a44bcc1849047634997def620f0119526cbd3a5820a895",
+        "2f70a0965ef7a6e81f4c5cf504c8af56342ea3a966b1ec5ce93f1a227544c9be",
+        "359ea92028294ee4458d33ad55e0000b4a58962e3b1522643b64b553d038697f",
+        "e9406173fe51b5436c3ec942f3d0fae76fef678dc27272c400a5253373459302",
+        "875a7d5fbb54d71fd891fd94e587c9075abdbebed5b03add2c2f43483d2bc22a"
+      ]
+    }
+  ],
+  "animations": [
+    {
+      "id": "welding-loop",
+      "sheet": "welding-sparks",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "loop": true,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "welding-burst",
+      "sheet": "welding-sparks",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "construction-dust",
+      "sheet": "construction-dust",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": []
+    },
+    {
+      "id": "completion-flash",
+      "sheet": "completion-flash",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": []
+    }
+  ],
+  "frameData": {
+    "welding-sparks": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 7,
+          "y": 14,
+          "width": 9,
+          "height": 7
+        },
+        "sockets": {
+          "attachment": {
+            "x": 12,
+            "y": 24
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 4,
+          "y": 9,
+          "width": 16,
+          "height": 13
+        },
+        "sockets": {
+          "attachment": {
+            "x": 12,
+            "y": 24
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 3,
+          "y": 4,
+          "width": 18,
+          "height": 18
+        },
+        "sockets": {
+          "attachment": {
+            "x": 12,
+            "y": 24
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 2,
+          "y": 8,
+          "width": 18,
+          "height": 13
+        },
+        "sockets": {
+          "attachment": {
+            "x": 12,
+            "y": 24
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 4,
+          "y": 13,
+          "width": 14,
+          "height": 8
+        },
+        "sockets": {
+          "attachment": {
+            "x": 12,
+            "y": 24
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 8,
+          "y": 9,
+          "width": 8,
+          "height": 12
+        },
+        "sockets": {
+          "attachment": {
+            "x": 12,
+            "y": 24
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 8,
+          "y": 17,
+          "width": 7,
+          "height": 3
+        },
+        "sockets": {
+          "attachment": {
+            "x": 12,
+            "y": 24
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 11,
+          "y": 18,
+          "width": 2,
+          "height": 2
+        },
+        "sockets": {
+          "attachment": {
+            "x": 12,
+            "y": 24
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "construction-dust": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 59,
+          "y": 41,
+          "width": 74,
+          "height": 38
+        },
+        "sockets": {
+          "attachment": {
+            "x": 96,
+            "y": 80
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 14,
+          "y": 11,
+          "width": 162,
+          "height": 68
+        },
+        "sockets": {
+          "attachment": {
+            "x": 96,
+            "y": 80
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 11,
+          "y": 5,
+          "width": 169,
+          "height": 74
+        },
+        "sockets": {
+          "attachment": {
+            "x": 96,
+            "y": 80
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 17,
+          "y": 11,
+          "width": 156,
+          "height": 68
+        },
+        "sockets": {
+          "attachment": {
+            "x": 96,
+            "y": 80
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 14,
+          "y": 8,
+          "width": 165,
+          "height": 71
+        },
+        "sockets": {
+          "attachment": {
+            "x": 96,
+            "y": 80
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 20,
+          "y": 12,
+          "width": 149,
+          "height": 67
+        },
+        "sockets": {
+          "attachment": {
+            "x": 96,
+            "y": 80
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 18,
+          "y": 22,
+          "width": 151,
+          "height": 57
+        },
+        "sockets": {
+          "attachment": {
+            "x": 96,
+            "y": 80
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 35,
+          "y": 40,
+          "width": 125,
+          "height": 39
+        },
+        "sockets": {
+          "attachment": {
+            "x": 96,
+            "y": 80
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "completion-flash": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 14,
+          "y": 14,
+          "width": 20,
+          "height": 20
+        },
+        "sockets": {
+          "attachment": {
+            "x": 24,
+            "y": 24
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 9,
+          "y": 9,
+          "width": 30,
+          "height": 30
+        },
+        "sockets": {
+          "attachment": {
+            "x": 24,
+            "y": 24
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 4,
+          "y": 4,
+          "width": 40,
+          "height": 40
+        },
+        "sockets": {
+          "attachment": {
+            "x": 24,
+            "y": 24
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 8,
+          "y": 8,
+          "width": 32,
+          "height": 32
+        },
+        "sockets": {
+          "attachment": {
+            "x": 24,
+            "y": 24
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 13,
+          "y": 13,
+          "width": 22,
+          "height": 22
+        },
+        "sockets": {
+          "attachment": {
+            "x": 24,
+            "y": 24
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 9,
+          "y": 9,
+          "width": 30,
+          "height": 30
+        },
+        "sockets": {
+          "attachment": {
+            "x": 24,
+            "y": 24
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 17,
+          "y": 17,
+          "width": 14,
+          "height": 14
+        },
+        "sockets": {
+          "attachment": {
+            "x": 24,
+            "y": 24
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 18,
+          "y": 18,
+          "width": 12,
+          "height": 12
+        },
+        "sockets": {
+          "attachment": {
+            "x": 24,
+            "y": 24
+          }
+        },
+        "contacts": []
+      }
+    ]
+  },
+  "audio": [],
+  "sources": [
+    {
+      "files": [
+        "welding-sparks.png"
+      ],
+      "classification": "modified",
+      "origin": [
+        "source/rail-departure-sparks.png"
+      ],
+      "license": "existing-project-assets",
+      "changes": "All eight approved rail spark RGBA frames unchanged; 4x2 repack only. Welding use remains a new material candidate."
+    },
+    {
+      "files": [
+        "construction-dust.png"
+      ],
+      "classification": "modified",
+      "origin": [
+        "source/rail-departure-dust.png"
+      ],
+      "license": "existing-project-assets",
+      "changes": "All eight approved rail dust RGBA frames unchanged; 4x2 repack only. Construction use remains a new material candidate."
+    },
+    {
+      "files": [
+        "completion-flash.png"
+      ],
+      "classification": "modified",
+      "origin": [
+        "source/rail-departure-sparks.png",
+        "source/rail-lock-flash-color-reference.png"
+      ],
+      "license": "existing-project-assets",
+      "changes": {
+        "rasterDerivation": "Four quarter-turn original spark bitmaps with fixed center; exact raster transposes, no resampling or drawn lines/shapes.",
+        "rgbMapping": "Gold maps to brightest visible existing approved flash RGB.",
+        "mappedRgb": [
+          255,
+          244,
+          224
+        ],
+        "alphaQuantization": [
+          0,
+          50,
+          95,
+          150,
+          200,
+          240,
+          255
+        ],
+        "scaleChange": false
+      }
+    }
+  ],
+  "approvals": [
+    {
+      "date": "2026-10-04",
+      "scope": "Production of three repair material candidates only",
+      "status": "production-authorized"
+    }
+  ],
+  "rasterBudget": {
+    "independentParticleEmitters": 0,
+    "recommendedWeldingSpritesPerActiveSite": 1,
+    "recommendedDustSpritesPerActiveSite": 1,
+    "completionSpritesPerDoneEvent": 1,
+    "recommendedMaxLiveRepairSprites": 3,
+    "note": "Visual object recommendation only; core owns the job, budget, collision and timing."
+  },
+  "integration": {
+    "clock": "world",
+    "source": "core",
+    "identity": [
+      "region",
+      "segmentId"
+    ],
+    "events": [
+      "repair-segment-start",
+      "repair-segment-done",
+      "repair-interrupted",
+      "repair-idle",
+      "terrain-changed"
+    ],
+    "snapshotFields": [
+      "state",
+      "reason",
+      "current.progress",
+      "current.elapsedMs",
+      "current.job.polygons"
+    ],
+    "welding": "Sample welding-loop while core snapshot state is working; preserve world-clock pause. Waiting/rage suppresses welding.",
+    "dust": "Only a core-provided real material contact may trigger dust. The offline preview trigger sequence is not a gameplay rule.",
+    "completion": "Play once only after repair-segment-done; never restore terrain or invoke damage.",
+    "interrupted": "Reset visual work cycle after the real interrupted event; core progress owns the restart.",
+    "clear": "Remove owned VFX on idle/unavailable, retry or shutdown; do not change scheduler state.",
+    "requiredPlacement": [
+      "actual weld world attachment",
+      "actual dust surface point and normal",
+      "depth and occlusion"
+    ],
+    "placementKnown": false,
+    "collisionDefined": false
+  }
+}
