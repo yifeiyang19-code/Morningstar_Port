@@ -76,6 +76,12 @@ export function makeEastGroundMaterialPlan(data){
   pieces.forEach((p,i)=>put('main-wall','wall',p,-75,sourceStartX+(p.x-tile.x)/S,wallPhaseY+(p.y-tile.y)/S,{column,fragment:i}));
   x+=tile.w;
  }
+ // Repeat the same twelve native wall crops to match the accepted room brightness.
+ // The overlay adds no geometry, raster, lamp or freehand artwork.
+ const exposureSources=plan.filter(p=>p.role==='main-wall');
+ for(const p of exposureSources)plan.push({...p,role:'main-wall-exposure',depth:-74.5,alpha:.30,blendMode:'ADD',
+  position:{...p.position},sourceCrop:{...p.sourceCrop},visibleRect:{...p.visibleRect},nativeSize:{...p.nativeSize},
+  exposureOf:{column:p.column,fragment:p.fragment}});
  spec.piers.forEach((r,i)=>put('outer-pier','pier',rect(r),-74,i?asset('pier').width-r[2]/S:0,pierPhaseY,{side:i?'right':'left'}));
  put('shaft-back','wall',rect(spec.shaft),-30,0,wallPhaseY);
  put('outer-exterior','pier',rect(spec.exterior),-74,0,pierPhaseY);
@@ -87,6 +93,7 @@ export function makeEastGroundMaterialPlan(data){
  put('outer-floor-extension','floor-extension',{x:32448,y:6272,w:320,h:asset('floor-extension').height*S},24);
  return {scale:S,spec,masks,tiles:plan,mainWallTileColumns:7,
   mainWallFragments:plan.filter(p=>p.role==='main-wall').length,
+  exposureCopies:exposureSources.length,mainWallExposure:{alpha:.30,blendMode:'ADD',depth:-74.5},
   expectedMainWallArea:area(wall)-masks.filter(m=>intersects(m,wall)).reduce((sum,m)=>sum+area({x:Math.max(m.x,wall.x),y:Math.max(m.y,wall.y),w:Math.min(m.x+m.w,wall.x+wall.w)-Math.max(m.x,wall.x),h:Math.min(m.y+m.h,wall.y+wall.h)-Math.max(m.y,wall.y)}),0)};
 }
 const worldNow=s=>Number.isFinite(s.clocks?.worldNow)?s.clocks.worldNow:Number.isFinite(s.encounter?.clock)?s.encounter.clock:0;
@@ -101,7 +108,8 @@ export function initializeEastGroundMaterial(art,s,data){
   const image=s.add.image(p.position.x,p.position.y,p.key).setOrigin(0).setScale(S).setDepth(p.depth)
    .setCrop(p.sourceCrop.x,p.sourceCrop.y,p.sourceCrop.w,p.sourceCrop.h)
    .setName('east-ground-material:'+p.role).setData('region','east').setData('eastGroundMaterial',true);
-  if(Number.isFinite(p.alpha))image.setAlpha(p.alpha);s.uiCamera?.ignore(image);objects.push({p,image});
+  if(Number.isFinite(p.alpha))image.setAlpha(p.alpha);if(p.blendMode)image.setBlendMode(p.blendMode);
+  s.uiCamera?.ignore(image);objects.push({p,image});
  }
  const light=objects.find(o=>o.p.role==='floor-light');
  const update=()=>{
@@ -119,11 +127,12 @@ export function initializeEastGroundMaterial(art,s,data){
   collision:false,geometryChanged:false,sharedLiftChanged:false,underEastChanged:false,
   mainWall:[...EAST_GROUND_MATERIAL_SPEC.mainWall],shaft:[...EAST_GROUND_MATERIAL_SPEC.shaft],exterior:[...EAST_GROUND_MATERIAL_SPEC.exterior],
   columns:plan.mainWallTileColumns,wallFragments:plan.mainWallFragments,portalPreservedByNativeCrop:plan.masks,
+  exposureCopies:plan.exposureCopies,mainWallExposure:{...plan.mainWallExposure},
   light:{actualGArrival:arrival,doorFraction:doorAlpha,alpha:light.image.alpha,liftId:'east',floorY:6272,
    currentLift:(()=>{const l=s.facilities?.lifts?.find(l=>l.id==='east');return l?{y:l.y,moving:!!l.moving,phase:l.phase??null,door:l.door}:null;})()},
   sprites:objects.map(({p,image})=>({role:p.role,assetId:p.assetId,key:p.key,sourceFile:p.file,
    active:!!image.active,x:image.x,y:image.y,scaleX:image.scaleX,scaleY:image.scaleY,depth:image.depth,
-   alpha:image.alpha,sourceCrop:{...p.sourceCrop},visibleRect:{...p.visibleRect},nativeSize:{...p.nativeSize},
+   alpha:image.alpha,blendMode:image.blendMode,configuredBlendMode:p.blendMode??'NORMAL',exposureOf:p.exposureOf?{...p.exposureOf}:null,sourceCrop:{...p.sourceCrop},visibleRect:{...p.visibleRect},nativeSize:{...p.nativeSize},
    hasPhysicsBody:!!image.body,collision:!!image.body,region:image.active?image.getData('region'):null})),
   objectCount:objects.length,listenerCount:destroyed?0:s.events.listeners('postupdate').filter(f=>f===update).length,
   textureKeys:EAST_GROUND_MATERIAL_ASSETS.map(a=>a.key),
