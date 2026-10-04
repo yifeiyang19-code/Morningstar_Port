@@ -79,7 +79,7 @@ check('postupdate isolates new hazards and dynamically added cameras', () => {
   renderer.destroy();
   assert.equal(hazard.cameraFilter, 16);
 });
-check('Group/Layer children inherit only the new camera exclusion', () => {
+check('Group children inherit only the new camera exclusion', () => {
   const {scene, renderer} = fixture();
   const child = new ObjectStub(scene); child.cameraFilter = 32;
   const group = {isParent: true, getChildren: () => [child]};
@@ -88,6 +88,25 @@ check('Group/Layer children inherit only the new camera exclusion', () => {
   assert.equal(child.cameraFilter, 32 | 4);
   renderer.destroy();
   assert.equal(child.cameraFilter, 32);
+});
+check('a previously scanned Group excludes later members absent from the top-level display list', () => {
+  const {scene, renderer} = fixture();
+  const old = new ObjectStub(scene), later = new ObjectStub(scene); later.cameraFilter = 32;
+  const members = [old], group = {isParent: true, getChildren: () => members};
+  scene.children.list.push(group); renderer.update();
+  members.push(later); renderer.update();
+  assert.equal(later.cameraFilter, 32 | renderer.camera.id);
+  assert.equal(scene.children.list.includes(later), false);
+  renderer.destroy(); assert.equal(later.cameraFilter, 32);
+});
+check('real Layer semantics filter its display object without altering child camera bits', () => {
+  const {scene, renderer} = fixture();
+  const layer = new ObjectStub(scene), child = new ObjectStub(scene);
+  layer.cameraFilter = 32; layer.getChildren = () => [child];
+  scene.children.list.push(layer); renderer.update();
+  assert.equal(layer.cameraFilter, 32 | renderer.camera.id);
+  assert.equal(child.cameraFilter, 0);
+  renderer.destroy(); assert.equal(layer.cameraFilter, 32); assert.equal(child.cameraFilter, 0);
 });
 check('initial active queue and language changes reuse one real-time schedule', () => {
   let now = 0, updates = 0;

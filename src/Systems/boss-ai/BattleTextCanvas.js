@@ -69,13 +69,14 @@ export function installBattleTextCanvas(scene, options = {}) {
     }
   };
   const routeExternal = object => {
-    if (!object || object === root || object.parentContainer === root || routed.has(object)) return;
-    routed.add(object);
-    // BaseCamera.ignore recurses into Group/Layer parents; record only our added bits.
+    if (!object || object === root || object.parentContainer === root) return;
+    // Groups may gain members after installation. Layers are filtered as display objects.
     if (object.isParent && object.getChildren) {
       for (const child of object.getChildren()) routeExternal(child);
       return;
     }
+    if (routed.has(object)) return;
+    routed.add(object);
     if (!(object.cameraFilter & cameraId)) contributed.add(object);
     camera.ignore(object);
   };
