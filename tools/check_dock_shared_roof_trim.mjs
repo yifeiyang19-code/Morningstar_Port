@@ -109,6 +109,51 @@ arena.solidRects=combo.solids.map(rect);arena.platformRects=combo.platforms.filt
 const scene={map:{widthInPixels:combo.width,heightInPixels:combo.height},isSolidAtWorld:(x,y)=>arena.allRects.some(([a,b,w,h])=>x>=a&&x<=a+w&&y>=b&&y<=b+h),isBlockingSolidAtWorld:(x,y)=>arena.isBlockingSolidAtWorld(x,y)};
 globalThis.Phaser={Math:{Clamp:(n,a,b)=>Math.max(a,Math.min(b,n))}};
 const blink=new BlinkAbility(scene,null,{},()=>{});
+// Claude003: inspect the real Dock builder's two exterior fills; never inject
+// a virtual seal into the combination or loosen the existing Blink failures.
+const exteriorSealSpecs=[[-38001,11384,6320,716,656],[-38002,20800,6320,1080,656]];
+const positiveOverlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
+const edgeContact=(a,b)=>((a.x+a.w===b.x||b.x+b.w===a.x)&&Math.min(a.y+a.h,b.y+b.h)>Math.max(a.y,b.y))||((a.y+a.h===b.y||b.y+b.h===a.y)&&Math.min(a.x+a.w,b.x+b.w)>Math.max(a.x,b.x));
+const rampInterior=(s,r)=>{
+ if(s.x1===s.x2)return s.x1>r.x&&s.x1<r.x+r.w&&Math.max(s.y1,s.y2)>r.y&&Math.min(s.y1,s.y2)<r.y+r.h;
+ const a=Math.max(r.x,Math.min(s.x1,s.x2)),b=Math.min(r.x+r.w,Math.max(s.x1,s.x2));
+ if(a>=b)return false;const at=x=>s.y1+(s.y2-s.y1)*(x-s.x1)/(s.x2-s.x1);
+ return Math.max(at(a),at(b))>r.y&&Math.min(at(a),at(b))<r.y+r.h;
+};
+report.isolation.actualDockExteriorSeals=combo.solids.filter(r=>r.dockExteriorSeal).map(r=>({id:r.id,rect:rect(r)}));
+check('isolation','Real Dock exterior fills use exactly the two approved hard rectangles and art footprints',()=>{
+ assert.deepEqual(report.isolation.actualDockExteriorSeals,exteriorSealSpecs.map(([id,...bounds])=>({id,rect:bounds})));
+ for(const [id,...bounds] of exteriorSealSpecs){
+  const solid=combo.solids.find(r=>r.id===id),art=combo.art.filter(r=>r.id===id);
+  assert.equal(solid.dockExteriorSeal,true);assert(!combo.platforms.some(r=>r.id===id),'Exterior seals must be hard solids');
+  assert.equal(art.length,1);assert.deepEqual(rect(art[0]),bounds);assert.equal(art[0].dockExteriorSeal,true);assert.equal(art[0].kind,'roomBay');assert.equal(art[0].layer,11);
+ }
+});
+report.isolation.exteriorSealContacts=[];
+for(const [id] of exteriorSealSpecs)check('isolation',`Exterior fill ${id} only touches frozen boundaries and overlaps no surface or ramp`,()=>{
+ const seal=combo.solids.find(r=>r.id===id);assert(seal,'Actual Dock exterior solid is required');
+ const others=[...combo.solids,...combo.platforms].filter(r=>r.id!==id);
+ const intersections=others.filter(r=>positiveOverlap(seal,r));
+ const rampIntersections=combo.stairs.filter(r=>rampInterior(r,seal));
+ assert.deepEqual(intersections,[],'Fill must not overlap another collision rectangle');assert.deepEqual(rampIntersections,[],'Fill must not cross an existing ramp');
+ const expected=id===-38001?[
+  ['dock west rim',11264],['Dock sealed basement roof',11384],['Cargo chute right wall',11264],['Ship outer wall lower',12100],
+ ]:[
+  ['dock east rim',20800],['Dock sealed basement roof east remnant',20800],['Dock/Defense sealed riser',21880],['Ship outer wall lower',20720],
+ ];
+ const touched=[];for(const [name,x] of expected){const edge=others.find(r=>r.name===name&&r.x===x);assert(edge&&edgeContact(seal,edge),`${id} must meet ${name} without a gap or overlap`);touched.push({id:edge.id,name:edge.name,rect:rect(edge)});}
+ report.isolation.exteriorSealContacts.push({id,touched,intersections:[],rampIntersections:[]});
+});
+report.isolation.c1c2LandingProbes=[];
+for(const [name,x] of [['C1',12100],['C2',20720]])check('isolation',`Production Blink preserves standing access inside actual ${name} opening`,()=>{
+ const upper=combo.solids.find(r=>r.name==='Ship outer wall upper'&&r.x===x),lower=combo.solids.find(r=>r.name==='Ship outer wall lower'&&r.x===x);
+ assert(upper&&lower,'Actual upper/lower ship wall rows define the opening');
+ const aperture=[upper.x,upper.y+upper.h,upper.w,lower.y-(upper.y+upper.h)];
+ assert.deepEqual(aperture,[x,5852,80,420]);
+ const target=[upper.x+upper.w/2,lower.y-35],safe=blink.findSafeBlinkPoint(...target);
+ report.isolation.c1c2LandingProbes.push({name,aperture,target,safe});
+ assert(blink.isPlayerAreaEmpty(...target),'Real player-sized standing area must remain clear');assert.deepEqual(safe,{x:target[0],y:target[1]},'Landing stays in the doorway, without fallback displacement');
+});
 const exteriorPoints=[[11900,6650],[11900,6900],[21100,6650],[21100,6900],[11900,8135],[12500,8135],[21100,8135]];
 report.isolation.exteriorBlinkProbes=[];
 for(const [x,y] of exteriorPoints){
@@ -136,6 +181,7 @@ const output=path.resolve(arg('--out',path.join(root,'artifacts/acceptance/dock-
 fs.mkdirSync(path.dirname(output),{recursive:true});if(fs.existsSync(output)){const history=output.replace(/\.json$/,'-'+Date.now()+'-previous.json');fs.copyFileSync(output,history);}fs.writeFileSync(output,JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify({status:report.status,trim:report.trim.status,isolation:report.isolation.status,failures:report.failures,exteriorBlinkProbes:report.isolation.exteriorBlinkProbes,dashProbes:report.isolation.dashProbes,shipOpeningLandingProbes:report.isolation.shipOpeningLandingProbes,output},null,2));
 process.exitCode=report.failures.length?1:0;
+
 
 
 
