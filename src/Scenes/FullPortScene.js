@@ -30,12 +30,12 @@ import AnchorWarningPresentation from '../Systems/vfx/AnchorWarningPresentation.
 import ScavengerPresentation from '../Systems/vfx/ScavengerPresentation.js';
 import ShaftJetWarningEffects from '../Systems/vfx/ShaftJetWarningEffects.js';
 import ShaftJetSteamPresentation from '../Systems/vfx/ShaftJetSteamPresentation.js';
-import SpeedPreviewPresentation from '../Systems/vfx/SpeedPreviewPresentation.js';
+import SpeedEventPresentation from '../Systems/vfx/SpeedEventPresentation.js';
 
 export default class FullPortScene extends Phaser.Scene {
  constructor(){super('FullPortScene');}
  preload(){
-   if(new URLSearchParams(location.search).get('speedPreview')==='1')SpeedPreviewPresentation.preload(this);
+   if(new URLSearchParams(location.search).get('speedPreview')==='1')SpeedEventPresentation.preload(this);
    MagneticEffects.preload(this);
    MissileTargetWindow.preload(this);
    AnchorGuardBreakVfx.preload(this);
@@ -83,7 +83,7 @@ export default class FullPortScene extends Phaser.Scene {
    this.vfx=new BossVfx(this);
    this.shaftJetWarningVfx=new ShaftJetWarningEffects(this);
    this.shaftJetPresentation=new ShaftJetSteamPresentation(this);
-   if(new URLSearchParams(location.search).get('speedPreview')==='1')this.speedPreviewPresentation=new SpeedPreviewPresentation(this);
+   if(new URLSearchParams(location.search).get('speedPreview')==='1')this.speedPreviewPresentation=new SpeedEventPresentation(this,{range:1800});
    this.ready=true;this.art.update(0);this.gotoRegion(new URLSearchParams(location.search).get('area')||'west');
  }
  place(actor,x,feet){
