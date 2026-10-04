@@ -6,7 +6,7 @@ import PortMechanisms from '../PortMechanisms.js';
 import {EngineHeatStudy,heatTuning} from '../port-mechanisms/EngineHeat.js';
 import {FireControlStudy} from '../port-mechanisms/FireControl.js';
 import {gunPivot,intersects} from '../port-mechanisms/Layout.js';
-import {CABIN,bodyInCabin,FLOORS} from './FullPortLayout.js';
+import {FLOORS} from './FullPortLayout.js';
 import {advanceLift,liftDestination,canSelectLift,selectLiftDirection,pushLiftToTop,callLift,updateLiftExit,G_POWER_SECONDS,LIFT_SPEED,LIFT_DOOR_SECONDS} from './LiftMotion.js';
 import LiftPresentation from './LiftPresentation.js';
 import FullPortPlayerTurret from './FullPortPlayerTurret.js';
@@ -14,6 +14,7 @@ import {notifyBossAttack} from './RepairAttackGeometry.js';
 import {rayBox} from '../port-mechanisms/FireControl.js';
 import {LEARNING_TUNING} from './FullPortLearning.js';
 import WestLiftShaftGuard from './WestLiftShaftGuard.js';
+import {engineHeatGeometry,bodyInEngineRegion} from './FullPortEngineRegion.js';
 
 const overlap=(a,b)=>intersects({x:a.x,y:a.y,width:a.width??a.w,height:a.height??a.h},b);
 export default class FullPortFacilities {
@@ -54,18 +55,21 @@ export default class FullPortFacilities {
  }
  createEngine(){
   const r=this.renderer;
+  this.heatGeometry=engineHeatGeometry(this.d);
   r.sprite('enginePipes',16920,6000,1.1,-15);r.sprite('engineFoundation',17670,6250,1.1,9);r.sprite('engineBody',17600,5840,1.65,10);
   const p=r.parts.engineStator,q=r.parts.engineRing;
   r.sprite('engineStator',18500-p.pivot[0]*1.14,5665-p.pivot[1]*1.14,1.14,9);
   this.ring=r.sprite('engineRing',18500,5665,1,10).setOrigin(q.pivot[0]/q.rect[2],q.pivot[1]/q.rect[3]);r.sprite('engineGauge',19000,5990,.7,9);
   this.engineLabel=this.label(17600,5790,'主机 / 待机',27);
-  for(const [kind,x,part] of [['start',17200,'engineStartUp'],['safety',19500,'engineSafetyUp']]){const n=this.node(kind,kind==='start'?'主机启动':'保险确认',x,6432,part,.2);n.down=r.sprite(kind==='start'?'engineStartDown':'engineSafetyDown',x-45,6342,.2,15).setVisible(false);}
+  const controls=this.d.ship?.dockGreybox?.engineControls??{start:17200,safety:19500,feet:6432};
+  for(const [kind,x,part] of [['start',controls.start,'engineStartUp'],['safety',controls.safety,'engineSafetyUp']]){const n=this.node(kind,kind==='start'?'主机启动':'保险确认',x,controls.feet,part,.2);n.down=r.sprite(kind==='start'?'engineStartDown':'engineSafetyDown',x-45,controls.feet-90,.2,15).setVisible(false);}
   // An isolated engine module is suspended in the loading portal as shipyard scenery.
   r.sprite('engineBody',15770,4310,1.9,-8);r.sprite('engineFoundation',15870,4820,2,-8);
   // Heat tint and optical displacement share the exact hull polygon.
-  this.heatCanvas=r.canvas('full-cabin-heat',3650,540,13430,5390,2,32);
-  this.heatBack=document.createElement('canvas');this.heatBack.width=3650;this.heatBack.height=540;
-  const c=this.heatBack.getContext('2d');c.scale(.5,.5);c.translate(-13430,-5390);this.s.art.render(c,{x:13430,y:5390,w:7300,h:1080},'back');
+  const view=this.heatGeometry.bounds,width=Math.ceil(view.w/2),height=Math.ceil(view.h/2);
+  this.heatCanvas=r.canvas('full-cabin-heat',width,height,view.x,view.y,2,32);
+  this.heatBack=document.createElement('canvas');this.heatBack.width=width;this.heatBack.height=height;
+  const c=this.heatBack.getContext('2d');c.scale(.5,.5);c.translate(-view.x,-view.y);this.s.art.render(c,view,'back');
  }
  createTurrets(){
   for(const spec of this.d.turrets){
@@ -144,6 +148,7 @@ export default class FullPortFacilities {
   if(this.playerLift)return;
   if(this.playerTurret.active){this.playerTurret.stop('exit');return;}
   const n=this.interaction();if(!n)return;
+  if(n.kind==='dockRepair'&&this.s.dockRepair?.formal){this.s.dockRepair.interact(n);return;}
   if(this.e.energy.routeInteractionsLocked&&['power','shuttle','lift'].includes(n.kind)){this.e.say('狂暴中无法启动通路设备；炮台与发动机仍可用。');return;}
   if(n.kind==='turret'&&this.playerTurret.interact(n.turret))return;
   if(n.kind==='power'){if(this.activateGPower())this.e.say(`G 层供电开启 ${G_POWER_SECONDS} 秒：检修口与天台梯已激活。`);else this.e.say(`G 层剩余供电 ${Math.ceil(this.gRemaining)} 秒。`);}
@@ -158,6 +163,7 @@ export default class FullPortFacilities {
  updateControls(dt){
   this.updatePower(dt);if(this.playerLift)return;
   const p=this.s.player.body,n=this.interaction();this.prompt=n?`E · ${n.id}`:'';
+  if(n?.kind==='dockRepair'&&this.s.dockRepair?.formal)this.prompt=n.label?.text??'E · T 修复小队';
   if(n?.kind==='power')this.prompt=this.gDone?`G 层供电 ${Math.ceil(this.gRemaining)} 秒`:'E · 开启 G 层供电（90 秒）';
   for(const n of this.interactables){if(n.kind==='turret')continue;const on=n.kind==='power'?this.gDone:n.kind==='shuttle'?this.shuttle.active:n.kind==='lift'?(!n.lift.requiresG||this.gDone):this.heat[n.kind+'Pressed'];n.lamp.setTint(on?0x83ffbf:0x8b919c);if(n.down){n.down.visible=!!on;n.up.visible=!on;}}
  }
@@ -234,7 +240,7 @@ export default class FullPortFacilities {
  updateHeat(dt){
   this.heat.update(dt);this.ring.rotation=this.heat.ringAngle;
   for(const u of this.units){if(!u.actor?.active||!u.actor.body)continue;
-   const engineTemp=bodyInCabin(u.actor.body)?this.heat.temperature:0,portTemp=this.s.consoleEffects?.temperatureAt(u.actor.body)??0;
+   const engineTemp=bodyInEngineRegion(u.actor.body,this.heatGeometry)?this.heat.temperature:0,portTemp=this.s.consoleEffects?.temperatureAt(u.actor.body)??0;
    const temperature=Math.max(engineTemp,portTemp),source=portTemp>engineTemp?'全港高温':'主机舱高温';
    const effect={speed:u.character?1-.9*temperature:1,damageRate:temperature>=heatTuning.threshold?heatTuning.damagePerSecond:0};
    if(effect.speed<1){u.actor.body.velocity.x*=effect.speed;if(u.actor===this.s.boss)u.actor.body.velocity.y*=effect.speed;}if(u.actor===this.s.player)this.s.playerThermalSlow=effect.speed;
@@ -246,8 +252,10 @@ export default class FullPortFacilities {
   this.engineLabel.setText(`主机 / ${{idle:'待机',heating:'蓄压升温',hot:'高温',cooling:'泄压冷却'}[this.heat.phase]} ${Math.round(this.heat.temperature*100)}% · ${Math.round(this.heat.ringSpeed*60/(2*Math.PI))} RPM`);
  }
  drawHeat(){
-  const temp=this.heat.temperature,can=this.heatCanvas,c=can.c;can.sprite.visible=temp>0;if(!temp)return;c.clearRect(0,0,3650,540);c.save();c.beginPath();CABIN.forEach(([x,y],i)=>c[i?'lineTo':'moveTo']((x-13430)/2,(y-5390)/2));c.closePath();c.clip();
-  c.globalAlpha=.18*temp;for(let y=0;y<540;y+=3){const dx=Math.sin(y*.07+this.e.clock*.005)*temp*5;c.drawImage(this.heatBack,0,y,3650,3,dx,y,3650,3);}c.globalAlpha=1;c.fillStyle=`rgba(224,49,23,${temp*.3})`;c.fillRect(0,0,3650,540);c.restore();can.texture.refresh();
+  const temp=this.heat.temperature,can=this.heatCanvas,c=can.c;can.sprite.visible=temp>0;if(!temp)return;
+  const {bounds,polygon}=this.heatGeometry,width=this.heatBack.width,height=this.heatBack.height;
+  c.clearRect(0,0,width,height);c.save();c.beginPath();polygon.forEach(([x,y],i)=>c[i?'lineTo':'moveTo']((x-bounds.x)/2,(y-bounds.y)/2));c.closePath();c.clip();
+  c.globalAlpha=.18*temp;for(let y=0;y<height;y+=3){const dx=Math.sin(y*.07+this.e.clock*.005)*temp*5;c.drawImage(this.heatBack,0,y,width,3,dx,y,width,3);}c.globalAlpha=1;c.fillStyle=`rgba(224,49,23,${temp*.3})`;c.fillRect(0,0,width,height);c.restore();can.texture.refresh();
  }
  draw(){
   const g=this.fx;g.clear();this.progress.clear();
@@ -259,7 +267,7 @@ export default class FullPortFacilities {
   for(const b of this.beams)this.drawRay(g,b,b.distance,b.laser?0xe49cff:0xffd5a0,b.laser?12:5,1);for(const b of this.shots)this.drawRay(g,b,35,0xffd3a4,7,1);
   for(const c of this.cranes)if(c.phase==='suspended'){this.progress.fillStyle(0x16252e).fillRect(c.x,c.cy-25,c.loadW,15);this.progress.fillStyle(0xdbab60).fillRect(c.x,c.cy-25,c.loadW*c.progress/c.releaseSeconds,15);}
   const n=this.interaction();if(n?.kind==='power'&&this.gDone){n.label.setText(`G · ${Math.ceil(this.gRemaining)}s`);}else{const g=this.interactables.find(o=>o.id==='G');g?.label.setText(this.gDone?`G · ${Math.ceil(this.gRemaining)}s`:'G · E 开启');}
-  if(this.e.clock>=this.nextPaint){this.nextPaint=this.e.clock+66;this.drawHeat();const v=this.s.cameras.main.worldView;for(const t of this.turrets)if(t.x>v.x-2000&&t.x<v.right+2000)this.renderer.turret(t.canvas,t,this.e.clock/1000);}
+  if(this.e.clock>=this.nextPaint){this.nextPaint=this.e.clock+66;this.drawHeat();const v=this.s.cameras.main.worldView,remote=this.s.consolePanel?.open?this.s.consolePanel.mainView:null;for(const t of this.turrets)if((t.x>v.x-2000&&t.x<v.right+2000)||(remote&&t.x>remote.x-2000&&t.x<remote.x+remote.width+2000))this.renderer.turret(t.canvas,t,this.e.clock/1000);}
  }
  update(delta){
   const dt=Math.min(delta,50)/1000;this.s.controlsLocked=!!this.e.result||!!this.playerTurret.active||!!this.s.consoleRules?.isOpen||this.e.clock<(this.e.guardBreakUntil||0);this.cables.clear();if(!this.e.result){this.updateControls(dt);this.updateLifts(dt);this.updateCranes(dt);this.updateShuttle(dt);this.updateCrates(dt);this.updateTurrets(dt);this.playerTurret.update(dt);this.updateHeat(dt);}this.s.consoleRules?.applyLock();this.draw();

@@ -138,7 +138,9 @@ node tools/acceptance_boss.cjs
 
 所有事件由`scene.events`发出，修复五类事件共同含`{source:'core',worldMs}`并进入战斗日志。`bounds`为世界坐标[x,y,w,h]。已通过的船舱局部重绘复用并抽出共用函数；桥恢复刷新前后层及总览，不销毁纹理/精灵，并立即同步既有断桥粉碎缓存以保留再次被切的表现。map-east只需监听terrain-changed并使相交的主屏复制块失效，面板与输入仍归map-east。
 
-检查入口：`node tools/check_full_port_repair_squad.mjs`、`node tools/check_full_port_bridge_repair.mjs`、`node tools/check_full_port_repair_terrain.mjs`、`node tools/check_boss_repair_attacks.mjs`；实机入口`node tools/acceptance_repair_squad.cjs`。当前是临时范围规则联调，不是正式清单、全图通行或用户体验通过。
+检查入口：`node tools/check_full_port_repair_squad.mjs`、`node tools/check_full_port_bridge_repair.mjs`、`node tools/check_full_port_repair_terrain.mjs`、`node tools/check_boss_repair_attacks.mjs`；实机入口`node tools/acceptance_repair_squad.cjs`。历史实机是旧船临时范围与正式断桥的规则联调，不代表新船通行或用户体验通过。
+
+2026-10-04正式船舱规则适配：场景创建`scene.dockRepair`（`FullPortDockRepair`），仅在地图显式提供`ship.dockGreybox.repairSegments`时注册六段provider，不抢旧26目标provider。`FullPortFacilities.interactNearest()`把正式`dockRepair`节点交给`dockRepair.interact(node)`，按地图T激活区、脚底、站立和现有控制锁校验，一次E永久激活；晚于地图postupdate回调同步节点标签、按钮帧及灯，地图不用再改等待分支。清单rect仅用于完工one-way踏面，施工包络单独向上120；每段保持已确认15世界秒，清单8/4/4/4/6/4试配值仅作为authoredSeconds保留，不自动采用。完工同步layout/arena碰撞、局部画布和terrain-changed；占位不强推角色，原生缺口不补。新adapter31、调度41、断桥25、重绘5，共102专项PASS；新船T和真实六段完工尚待固定地图联调，旧录像不转授。
 
 本轮规则41、桥恢复12、分层重绘5、攻击通知19条全部PASS；原断层16、桥切6、控制台33及其余技能回归也PASS。实机8/8 PASS、0浏览器错误，证据留本地`artifacts/acceptance/repair-squad/2026-10-03T20-04-05-548Z/`：真实E一次激活与重复E、M暂停、总控台真实E下世界/真实时间比0.200000、真实Rush打断后重新施工15014.87ms、真实Fracture两次切桥后分别施工20004.34ms/20016.08ms、3工单完成后常驻、原生缺口不补、纹理/碰撞同步及R清理。实机仅筛选一个现有船舱目标和一个桥根，保留原恢复逻辑/15与20秒；定位及自然AI隔离单独标明，不当作正式范围或全图通行。首轮测试AI隔离不足的FAIL证据保留于20-02-21-305Z；只修测试隔离后完整重跑。控制台B–D效果未实现或验收。
 

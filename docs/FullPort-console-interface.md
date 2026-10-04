@@ -80,6 +80,8 @@ scene.consoleRules.close('hit');
 
 ### console-ui阶段A接入约定
 
+2026-10-04发动机新版几何适配：`FullPortEngineRegion.engineHeatGeometry(layout)`直接读取地图v3的`ship.dockGreybox.room`与名为`Engine housing upper`的实体（交接机体18400/6708/1700/620、房间17780/6336/2940/1472），不重定位地图或更改碰撞。按钮使用地图`engineControls`，热区判定与光学遮罩共用room；旧船没有v3room时保留原CABIN和原光学范围。全港加热仍与发动机温度取max，共用原伤害和3秒环境命中，不增加分区制热规则。新几何专项5PASS，叠加热区5PASS；新船两按钮/上下通道的实机尚待地图联调。
+
 正式场景已由`FullPortEncounter.update()`读取E并调用`FullPortFacilities.interactNearest()`处理互动开/关，`FullPortScene`处理ESC关闭；console-ui先监听`console-open/close`来显示/收起面板，不再绑定第二套E/ESC切换。若以后统一转交这两键，须同时移除旧桥接。实际受伤由`FullPortEncounter.hurt()`调用`close('hit')`，UI不靠预警或预测伤害假关闭。
 
 `update()`已由场景推进，UI只读`snapshot()`，不要额外推进时钟、电池或直接赋值`power`。`snapshot().keys`提供六键名称、默认耗电及可用状态，`functionStates`包含`orbital/platform`；`pending`显示为尚未接入，狂暴/断电状态优先显示对应拒绝原因。阶段A不注册假效果，不调用`begin/progress/fire`模拟成功。
