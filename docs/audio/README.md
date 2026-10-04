@@ -115,3 +115,14 @@ RegionAmbience默认雨远近独立loop，海浪按实际缓存解码时长双�
 在 audio-core 固定工作树合入完整预演来源 82f2399f8b178afb182864dc8f168c1ffc3915a3，不改 main、不推送。实际两份音频代码共八段冲突沿用已核对的完整双方时钟实现：音乐/UI 读 UI 钟，阶段底噪/环境/技能读世界钟；真实 worldDelta/uiDelta 帧帽、暂停归属、退役层、许可别名、并发和重开清理均保留。AGENTS 采用完整预演规则，仅保留本分支最新音频任务状态。
 
 当前完整源上的13组音频相关宿主检查通过；其中新技能17组仍明确使用固定 da67b6f 发射器，并非当前全部技能实机。实际三方字节、冲突现场与日志在本工作树 artifacts/audio/merge-82f-owner/。当前完整源的原 acceptance 与自然输入录音待共享浏览器窗口；不借用旧阶段夹具、旧预演或解码结果作为新控制台/字幕及全声音覆盖。正式 AI Bootstrap 尚未启用；严格 URL 门控飞弹特效的原生声音缺口仍属数据交接，未由此修补。观感、听感、保底、原素材许可与合入 main 仍待用户决定。
+
+
+### 2026-10-04 巡览切换的轨道预警清理
+
+ConsoleAudioAdapter 在返回巡览时仅结束自身轨道预警循环，并拒绝巡览中的世界声音事件；实际控制台 UI 反馈仍可播放。关闭面板保留已发动轨道预警，重进战斗不复活已退役的 commandId。仅六行运行时代码；不改变 Core 命令、世界钟、地图或其他声音所有者。
+
+新增 Console 回归先在完整5184fe副本复现失败，修复后与原断言一起通过；正式隔离工作树的 Console、Mixer、双钟和时钟边界四份检查通过。完整父源5184fe已有独立原39及自然输入录音，不能将其39转授本次新源码。
+
+本次实际加载d1b29bf的正式FullPortScene（共享媒体只读复用，18个CC0实体逐SHA/长度同本提交LFS pointer）；仅玩家初始定位到真实总控台为明示夹具，保留AI/HP/时钟与设备注册。真实E打开、主屏左键发动orbital、E关闭仍有循环、返回巡览在strike之前清循环、巡览E/1产生busy UI声、R旧声音归零，首轮PASS、pageerrors0。两张PNG与实际WebAudio录制留本地 C:/Morningstar_Port/artifacts/audio/console-inspection-live/。
+
+第二轮新增全部ambience对象必须保留的断言FAIL（3!=4），原件完整保留，不进行第三次实机。该新增断言过宽：第四对象为现有Director在巡览应停止的bgm:machine；记录中原三条weather声音对象仍存活、轨道循环已清。只读核对在 C:/Morningstar_Port/artifacts/audio/console-inspection-evidence-audit.json；不将第二轮整体状态回填为PASS，也不把此切片叫完整轨道发射/命中、正式字幕、全招战斗或听感验收。录音旁车峰值仅分析器抽样，不能代替完整解码峰值或LUFS。默认整曲保底false，main未合未推。
