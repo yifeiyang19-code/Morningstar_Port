@@ -499,7 +499,7 @@ function installDockExplosionReview(art,s,data){
  const links=document.createElement('div');links.dataset.dockExplosionDownloads='';
  panel.append(heading,note,buttons,status,links);document.body.append(panel);
  const runtime={state,route,initialPoint,recording:false,virtualDirection:0,virtualSHeld:false,sPulseUntil:0,recorder:null,stream:null,startedAt:0,startedClock:0,
-  samples:[],events:[],lastSample:-Infinity,lastUi:-Infinity,lastInputFrame:-1,lastDashActive:false,initialPositionings:0,shuttingDown:false,urls:[]};
+  samples:[],events:[],lastSample:-Infinity,lastUi:-Infinity,lastInputFrame:-1,lastDashActive:false,lastBlinkInput:null,initialPositionings:0,shuttingDown:false,urls:[]};
  s.dockExplosionReview=runtime;art.dockExplosionReview=runtime;
  const rounded=v=>Number.isFinite(v)?Math.round(v*100)/100:null;
  const keyState=()=>Object.fromEntries(['A','D','W','S'].map(k=>[k,!!s['key'+k]?.isDown]));
@@ -510,6 +510,7 @@ function installDockExplosionReview(art,s,data){
    ground:!!(b.blocked.down||b.touching.down),blockedDown:!!b.blocked.down,touchingDown:!!b.touching.down,
    rampContact:contact?JSON.parse(JSON.stringify(contact)):null,keys:keyState(),route,virtualDirection:runtime.virtualDirection,virtualSHeld:runtime.virtualSHeld,sPulseMs:rounded(Math.max(0,runtime.sPulseUntil-s.time.now)),
    dashActive:!!s.playerController.directionalDash?.isDashing,inspection:s.inspection,
+   lastBlinkInput:runtime.lastBlinkInput,blinkLastTime:rounded(s.playerController.blinkAbility?.lastBlinkTime),blinkActive:!!s.playerController.blinkAbility?.isBlinking,
    engine:{phase:s.facilities.heat.phase,temperature:rounded(s.facilities.heat.temperature)}};
  }
  const event=(kind,fields={})=>{if(runtime.recording)runtime.events.push({kind,...sample(),...fields});};
@@ -667,8 +668,8 @@ function installDockExplosionReview(art,s,data){
    const down=pendingKeyboard.get(eventObject.code);pendingKeyboard.delete(eventObject.code);
    // Preserve only a real complete same-frame pulse; held/cross-frame keys remain ordinary Phaser input.
    // Deliver after Clock advances so a blocked render cannot expire the pulse before the next input poll.
-   if(down?.isTrusted&&eventObject.isTrusted&&down.frame===frame&&['Space','KeyA','KeyD','KeyW','KeyS'].includes(eventObject.code)){
-    const pulse={sequence:++shortKeySequence,source:'trusted-browser-keyboard / received short-tap FIFO',originalEvent:'keydown / keyup',code:eventObject.code,action:eventObject.code==='Space'?'jump':'dash:'+eventObject.code.slice(3),
+   if(down?.isTrusted&&eventObject.isTrusted&&down.frame===frame&&['Space','KeyA','KeyD','KeyW','KeyS','KeyQ'].includes(eventObject.code)){
+    const pulse={sequence:++shortKeySequence,source:'trusted-browser-keyboard / received short-tap FIFO',originalEvent:'keydown / keyup',code:eventObject.code,action:eventObject.code==='Space'?'jump':eventObject.code==='KeyQ'?'blink':'dash:'+eventObject.code.slice(3),
      keydownFrame:down.frame,keyupFrame:frame,originalKeydownPerformanceMs:down.at,originalKeyupPerformanceMs:at,
      originalKeydownWallMs:rounded(down.at-runtime.startedAt),originalKeyupWallMs:rounded(at-runtime.startedAt)};
     shortKeyQueue.push(pulse);
@@ -696,11 +697,13 @@ function installDockExplosionReview(art,s,data){
  function update(){
   if(runtime.shuttingDown)return;clearanceAudit?.refresh();
   const now=performance.now(),frame=s.game.loop.frame,input=s.inputState;
+  if(input?.blinkPressed)runtime.lastBlinkInput={frame,clock:rounded(s.time.now),source:deliveredShortKey?.deliveryFrame===frame&&deliveredShortKey.code==='KeyQ'?deliveredShortKey.source:'normal-phaser-input'};
   if(runtime.recording){
    if(frame!==runtime.lastInputFrame){
     runtime.lastInputFrame=frame;
     const sourceFor=code=>{if(deliveredShortKey?.deliveryFrame===frame&&deliveredShortKey.code===code)return deliveredShortKey.source;const last=lastKeyboard.get(code);return last&&now-last.at<250?last.source:'normal-phaser-input';};
     if(input?.jumpPressed)event('jump-input',{source:sourceFor('Space'),code:'Space',frame});
+    if(input?.blinkPressed)event('blink-input',{source:sourceFor('KeyQ'),code:'KeyQ',frame});
     for(const direction of ['A','D','W','S'])if(input?.dashTap?.[direction])event('dash-tap-input',{source:sourceFor('Key'+direction),direction,frame});
    }
    const dashActive=!!s.playerController.directionalDash?.isDashing;
