@@ -78,9 +78,9 @@
 
 ## 发动机正式事件输入（2026-10-04源码交接）
 
-Core4d1453c提供scene.events的engine-start-attempt、engine-heat-phase、engine-heat-end，以及Energy接受后才广播的engine-boss-dissipation；payload不含kind。只读heat.snapshot提供五区热量／阶段／包络、部分阶段S2前沿、ringAngle/ringSpeed与按钮状态，sample读取实际位置热量。地图提供冻结layout.dockHeatZones；完整字段见JSON thermalContract。
+Core93a4e57保留Core4d的scene.events的engine-start-attempt、engine-heat-phase、engine-heat-end，以及Energy接受后才广播的engine-boss-dissipation；payload不含kind。只读heat.snapshot提供五区热量／阶段／包络、部分阶段S2前沿、ringAngle/ringSpeed与按钮状态，sample读取实际位置热量。地图提供冻结layout.dockHeatZones；完整字段见JSON thermalContract。
 
-D-E02／D-D04／D-L01可使用这些已交字段，但散热翼开合、管线连通、脉冲路径与播放参数未提供。没有独立attemptId，不能仅用cycleId去重全部I1或拒绝尝试；本轮不选择I1/I2到光脉冲的触发映射，不从补板完工推断管线接通。按钮事件与更新事件在非零世界钟初始化时的原点口径待核心核对；默认零原点一致，不据源码观察声称实机出现错位。源码交付不代表66秒周期、素材或T6实机通过。
+D-E02／D-D04／D-L01可使用这些已交字段，但散热翼开合、管线连通、脉冲路径与播放参数未提供。没有独立attemptId，不能仅用cycleId去重全部I1或拒绝尝试；本轮不选择I1/I2到光脉冲的触发映射，不从补板完工推断管线接通。Core93已修正非零起点：所有公开热事件worldMs均为共享世界原点，消费者不重复加偏移。snapshot.worldMs与显式sample.atMs仍是模型本地时间，从事件时刻取样须减thermal.offsetMs；省略atMs无需换算，elapsedMs/remainingMs不换算。offsetMs是Application属性，并非snapshot字段。源码交付不代表66秒周期、素材或T6实机通过。
 
 ## 制作边界
 

@@ -2084,7 +2084,7 @@
     "new": "需要新画"
   },
   "thermalContract": {
-    "sourceCommit": "4d1453c6588807996001c3bb427d0670cba278cc",
+    "sourceCommit": "93a4e5791a4d7464e3021ee57222cf78563b6a62",
     "status": "源码接口已交；组合实机与正式素材未验收",
     "mapProducer": "dock.js DOCK_HEAT_ZONES → layout.dockHeatZones，五组{id,boxes}深冻结数组，范围见design-spec3.5",
     "sceneEvents": {
@@ -2120,13 +2120,14 @@
     "eventTransport": "scene.events.on(kind,payload)，payload不含kind；耗散事件只在Energy接受后广播",
     "readOnlySnapshot": "scene.facilities.heat.snapshot()：enabled、cycleId、phase、zones(id/boxes/temperature/phase及部分阶段S2 frontY)、ringAngle/ringSpeed、startPressed/safetyPressed；副本不推进世界钟",
     "readOnlySample": "heat.sample(body,{atMs,airborne,character})只读实际位置温度及有效区；inside不等于已热",
-    "clockCaveat": "update事件经Application offsetMs映射，按钮press直接转发本地worldMs；非零初始化原点待核心核对，地图不自行改事件时间",
     "missing": [
       "散热翼开合进度／角度及响应映射",
       "正式管线路径、连通状态和脉冲播放参数",
       "独立attemptId/pulseId；不能只用cycleId去重全部I1或拒绝尝试",
       "I1/I2启动事实到脉冲的具体映射待确认，本轮未选择"
     ],
-    "boundary": "不新增热规则，不从踏面完工推断管线接通；全港有效profile与本地分区外观分开读取；不以源码事件冒充T6／66秒自然周期或新观感已通过"
+    "boundary": "不新增热规则，不从踏面完工推断管线接通；全港有效profile与本地分区外观分开读取；不以源码事件冒充T6／66秒自然周期或新观感已通过",
+    "previousSourceCommit": "4d1453c6588807996001c3bb427d0670cba278cc",
+    "clockContract": "Core93即时press事件只加一次Application.offsetMs，推进事件不重复加；四种公开事件worldMs均为共享世界原点，订阅者不得再加offset。heat.snapshot.worldMs与heat.sample/thermal.sample显式atMs仍为模型本地原点；从事件时刻显式取样须减thermal.offsetMs，省略atMs无需换算。elapsedMs/remainingMs是时长，不转换；offsetMs是Application属性，不是snapshot返回字段。"
   }
 }

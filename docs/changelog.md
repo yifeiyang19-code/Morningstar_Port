@@ -1,5 +1,12 @@
 # Morningstar Port — 进度记录
 
+## 2026-10-04 map-dock：Core93事件时间原点合同复核（已实现待验收）
+
+- 核心93a4e579（parent124）已针对本轮DATA先复现再修正直接press/drainEvents时间原点，推进事件不重复加offset。map-dock仅更新自己的素材JSON/md及边界事件合同，没有复制核心代码、修改热数值/几何或更换图像。
+- 固定Core93＋own14b生产类VM追加8/8 PASS，10个HeatState/Application/修复相关blob与4d一致；真实Facilities在shared起点5000时即时拒绝/I1/I2/warning/busy均5000，推进2000ms后heating/busy均7000，零起点0→2000保持，无双加/重复事件/推进。冻结producer身份、五区两层复制及只读采样保持，原修复六段blob604a021不变。core93-own14b-dock-clock-contract.json/log仅本地，旧4d条件性差异证据保留；不把这8项算成实际P热伤或Dock6施工。
+- 只读逐blob/字段delta确认四个公开热事件worldMs均共享原点，订阅者不得再加offset；heat.snapshot.worldMs及heat.sample/thermal.sample显式atMs仍模型本地，从事件时刻采样减thermal.offsetMs，省略atMs无需转换，时长不转换。offsetMs是Application实例属性，并非snapshot返回字段；kind/其余字段、snapshot/sample结构与原4d相同。93-dock-art-events-delta.json/log记录源码证据，未选择脉冲映射。
+- 已处理IN054–056精确范围：828完整East组合原39PASS/errors0，仅属于828；其dock_ship静态24及共享roof隔离15通过不替代键控通行，旧roof两负控FAIL及默认ENOENT保留。第一dock-long真实15世界秒完成及两承托已发生，但首段末UI签名FAIL、后五段未验；UI529缓存修正另由owner维护，不在地图重复补机制。新822原39、Core93自然P周期和本分支14b producer尚待各自实际证据，不转授旧头PASS。main516未合未推。
+
 ## 2026-10-04 map-dock：冻结五区制热数据与正式事件合同（已实现待验收）
 
 - dock.js新增深冻结DOCK_HEAT_ZONES，正式buildDock将同一P/S1/S2/S3/S4数组传入layout.dockHeatZones；严格沿用10月2日通过、原图补录的5组7矩形，不改CABIN、任何碰撞、按钮、船楼或路线。其余完整ctx.d在default/intact/damaged/repaired四态与固定e848逐对象相等；相对098d975批准灰盒仍只排除003授权两块精确岸基。源SHA256 d730942d09642e6d2acb1eaba299bb5d0a3b996eff1cf4b210ffff324a9a6417，dock-heat-zones-result.json/log记录冻结、坐标、同一数组身份与固定Core helper复制检查全部PASS。

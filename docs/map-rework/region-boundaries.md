@@ -80,4 +80,4 @@
 
 （2026-10-04已确认包络的数据交接）dock.js导出深冻结DOCK_HEAT_ZONES，正式buildDock将同一数组写入layout.dockHeatZones。每项仅{id,boxes}，id为P/S1/S2/S3/S4；boxes是世界矩形数组，允许S1/S4有多个框。精确坐标见design-spec3.5。功能包络不添加碰撞、不移动CABIN或按钮，不授权未来船楼实体。
 
-Core4d1453c接受该数组并逐框克隆；兼容缺字段地图时才用批准范围，显式null／空／坏数据报错，不静默回退。地图只交范围，不规定连续曲线、全港热源取舍或气流控制。正式热事件由scene.events按事件名广播，payload不含kind；热量读取snapshot/sample副本。实际按钮与热态路线另验收，素材输入与缺项见dock/modules.json thermalContract。
+Core93a4e57沿用Core4d的数组消费并逐框克隆；兼容缺字段地图时才用批准范围，显式null／空／坏数据报错，不静默回退。地图只交范围，不规定连续曲线、全港热源取舍或气流控制。正式热事件由scene.events按事件名广播，payload不含kind；热量读取snapshot/sample副本。Core93将全部公开热事件worldMs统一为共享世界原点；snapshot.worldMs与sample显式atMs仍为模型本地时间，事件时刻取样减thermal.offsetMs，省略atMs无需转换；订阅者不再给事件加偏移。实际按钮与热态路线另验收，素材输入与缺项见dock/modules.json thermalContract。
