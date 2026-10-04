@@ -1,6 +1,6 @@
 # FullPort 总控台规则接口
 
-2026-10-04 接口定稿。boss-core负责规则、双时钟、电池和功能协议；console-ui负责面板、第二镜头及输入，map-east负责房间与设备几何。当前仅阶段 A：六个数字键与鼠标功能显示为 `pending`，没有效果、扣电或假发动事件。正式功能按 B、C、D 分阶段注册。本文件字段为当前正式协议，取代旧时钟方案中的待实现事件示例；不改变冻结的玩法规则。
+2026-10-04 接口定稿。boss-core负责规则、双时钟、电池和功能协议；console-ui负责面板、第二镜头及输入，map-east负责房间与设备几何。正式场景通过`FullPortConsoleEffects`注册天基炮、临时平台与六键短按效果；未安装适配器时仍显示`pending`且不扣电、不发送假发动事件。面板鼠标/数字键输入的接入和视觉验收由console-ui完成，不以核心API测试冒充输入验收。本文件字段为当前正式协议，取代旧时钟方案中的待实现事件示例；不改变冻结的玩法规则。
 
 场景持有 `scene.consoleRules = new FullPortConsoleRules(scene)`。模块同时导出 `CONSOLE_TUNING` 和六项 `CONSOLE_KEYS`。几何始终读取 `scene.layout.underEastControlRoom.console`，不重复定义总控台位置。
 
@@ -16,7 +16,7 @@
 | `availability(key, params = {})` | `{key,cost,enabled,status,reason,remainingMs}`；状态 `pending` / `ready` / `power` / `rage` / `busy` / `offline`；设备剩余时间使用世界毫秒 |
 | `begin(key, {mode = 'tap'})` | 单个待完成操作，模式 `tap` / `hold`；仅有真实注册效果、足够电量且可用时成功 |
 | `progress(key, value)` | 通知当前同键的真实界面进度；蓄力值、角度、档位或路线点保持原数据，不按世界时间推算 |
-| `fire(key, params = {})` | 同步效果实际成功后才扣电并发 `console-key-fire`。阶段 A 全部拒绝为 `busy`（显示 `pending`），不扣电、不发发动事件 |
+| `fire(key, params = {})` | 同步效果实际成功后才扣电并发 `console-key-fire`。未注册效果时拒绝为`busy`（显示`pending`）；暂停/巡览/结束、非法参数或设备运行期间拒绝且不扣电 |
 | `selectRegion(from, to)` | console-ui完成合法七区域切换后调用；发通知，核心不控制镜头、切换动画或区域索引 |
 | `destroy()` | 关闭、清待操作与效果注册，移除关闭监听；重复调用安全 |
 
@@ -39,9 +39,34 @@
 | `3` | `{}`，或`{routes:['g','lifts','shuttle']}`的非空子集 | `{routes,durationMs}`，每路5电；未知/stabilize路拒绝，不重启忙碌设备 |
 | `4` | `{}`，或`{tier:'low'|'medium'|'high'}` | `{tier,peak,durationMs}`，缺省medium；滑杆输入归UI，时长按世界钟 |
 | `5` | `{}` | `{gateId,endpoints,durationMs}`，短按30秒；对环未接 |
-| `6` | `{target:{x,y}}` | `{decoyId,target,durationMs}`；静止诱饵，路线模式未接 |
+| `6` | `{target:{x,y}}`，y为诱饵脚底位置 | `{decoyId,target,durationMs}`；静止诱饵，路线模式未接 |
 
 点必须是有限值且位于世界边界；UI使用mainView换算，不传屏幕/CSS坐标。`availability(key,params)`给出相同参数下的实际耗电和设备剩余世界毫秒；`snapshot()`无params展示短按默认状态。异步Promise或未实现精细参数拒绝，绝不先改设备后假成功。结果字段由console-key-fire.params传出，主事件只由rules.fire发送一次；效果专用事件后续补在同文档。现在正在接入实际效果，提交与实机证据通过信箱分别交付。
+
+### B–D核心效果切片（2026-10-04，实机与界面联调另验）
+
+`scene.consoleEffects.update()`由正式场景每世界帧调用一次。`orbitalHazards()`提供闲置Boss避让的真实锁定柱；正在预警、出招、收招或世界暂停时不为避让打断原流程。天基炮以Boss身体横向相交判断贯穿柱，不读取楼板或目标高度；实际命中一次环境计数并另扣主能源总量2%，不冒充炮台命中，不缩短狂暴阶段。临时平台只加入玩家的`RampTraversal`，可从下方跳穿，不进入Boss或攻击使用的地形；显示暂时复用钢梁顶沿原像素裁切重复，固定25/12，专属表现待特效核心接入。
+
+炮台、G、电梯和往返平台均调用原机关逻辑。控制台EMP的取消原因为`console-emp`，保留已经放置的未武装/武装地雷和已释放弹体，不清召唤物、不影响玩家/炮台、不重置右塔。全港热量由`temperatureAt(body)`供原`Facilities.updateHeat`与发动机热量取最大值，共用一条伤害/环境命中流；地下免全港加热，玩家仍按原50/s与Boss每满3秒一次规则，来源不叠加伤害。
+
+传送门读`layout.consolePortals = {gateId,endpoints:{west:{x,y},east:{x,y}}}`（y为脚底），兼容直接`{west,east}`；未配置时用调参表占位并在事件中注明`placeholder:true`。只传玩家，锁住操作/乘梯/炮台/破防阶段不自动传送，世界1秒防回传。关面板不清世界效果；transition/狂暴/scan不提前清既有门、平台或热量，按各自世界期限结束；结束或重试清理。
+
+诱饵不改玩家位置、碰撞体或实际学习画像。当前支持追击、出招落点以及威吓突进/飞弹起手规划；其它技能规划仍待补接，已发弹体追踪保持原规则，`snapshot().decoy.supported`明确此边界。Boss实际到诱饵140范围且未找到玩家时，才计一次成功；玩家攻击命中立即识破而不计欺骗成功，普通自动热伤不充当玩家攻击。成功证据沿原60世界秒记忆衰减，首次6秒、每次缩1秒、最短2秒；静止目标y为脚底。
+
+| 世界效果事件 | 专用字段 |
+|---|---|
+| `console-orbital-lock` | `commandId,target,radius,warningMs` |
+| `console-orbital-strike` / `console-orbital-hit` | 前者`commandId,target,radius,hitBoss`；后者`commandId,x,y,removedEnergy` |
+| `console-orbital-end` | `commandId,reason` |
+| `console-platform-create` / `console-platform-end` | 前者`platformId,from,to,durationMs,clipped`；后者`platformId,reason` |
+| `console-heat-start` / `console-heat-end` | `tier,peak,riseMs,holdMs,coolMs,durationMs`；结束另有`reason` |
+| `console-portal-open` / `console-portal-close` | `gateId,endpoints,durationMs,placeholder`；关闭另有`reason` |
+| `console-portal-pass` | `gateId,from,to,x,y`（目的端脚底） |
+| `decoy-start` | `decoyId,target,durationMs,until` |
+| `decoy-revealed` | `decoyId,target,reason,learned,weaponSource?` |
+| `decoy-end` | `decoyId,target,reason` |
+
+以上事件均通过`rules.emit`增加原身份及双时钟字段，不重复发送`console-key-fire`。1–3的真实发动结果仍由`console-key-fire.params`及原机关事件传出。推荐值集中在`CONSOLE_TUNING`：天基1.5秒/300半径；平台800/35度/60秒/3条；EMP3秒/狂暴1.5秒；加热8秒上升/中档6秒保持/10秒冷却，低中高50/70/90%，高档保持12秒；门30秒、触发120×180、防回传1秒；诱饵140揭穿距离。精细蓄力/对环/路线模式和第四供电路尚未实现，不伪装短按成功。
 
 ```js
 // console-ui adapter: only invoke open/close when this adapter owns the input.

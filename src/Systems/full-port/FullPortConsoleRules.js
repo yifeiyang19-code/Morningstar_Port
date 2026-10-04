@@ -108,14 +108,18 @@ export default class FullPortConsoleRules {
   return CONSOLE_TUNING.costs[String(key)];
  }
  availability(value,params={}){
+  const invalid=params===null||typeof params!=='object'||Array.isArray(params);if(invalid)params={};
   const key=keyOf(value),cost=this.cost(key,params),base={key:key??value,cost:cost??0,enabled:false,status:'pending',reason:'busy',remainingMs:0};
+  if(invalid)return {...base,status:'busy'};
   if(!this.online)return {...base,status:'offline',reason:'offline',remainingMs:Math.max(0,this.blockedUntil-worldNow(this.s))};
+  const locked=this.s.clocks?.worldPaused||this.s.overviewOpen||this.s.exporting||this.s.inspection===true||this.s.gameOver||this.s.encounter?.result;
   if(this.rage&&(key===3||key===5||key==='platform'))return {...base,status:'rage',reason:'rage'};
   const effect=this.effects.get(key);
   if(!effect)return base;
   if(this.pending&&this.pending.key!==key)return {...base,status:'busy'};
   const state=effect.availability?.(params,this)??{};
   const remainingMs=Math.max(0,Number(state.remainingMs)||0);
+  if(locked)return {...base,status:'busy',remainingMs};
   if(state.enabled===false||state.status==='busy'||remainingMs>0)return {...base,status:'busy',remainingMs};
   if(this.power+1e-9<cost)return {...base,status:'power',reason:'power'};
   return {...base,enabled:true,status:'ready',reason:null,remainingMs};
@@ -133,6 +137,7 @@ export default class FullPortConsoleRules {
   this.pending.progress=progress;this.emit('console-key-progress',{key,progress});return true;
  }
  fire(value,params={}){
+  if(params===null||typeof params!=='object'||Array.isArray(params))return this.reject(keyOf(value)??value,'busy');
   if(this.destroyed)return false;this.update();const key=keyOf(value),state=this.availability(value,params);
   if(!this._open||!state.enabled)return this.reject(key??value,!this.online?'offline':!state.enabled?state.reason:'busy');
   const effect=this.effects.get(key),result=effect.fire(params,this);

@@ -46,6 +46,15 @@ export default class FullPortEnergy {
         return removed;
     }
 
+    consumePrimaryFraction(fraction, reason = 'environment') {
+        if (!Number.isFinite(fraction) || fraction <= 0 || fraction > 1) throw new TypeError('primary fraction must be in (0, 1]');
+        if (this.phase !== 'primary') return 0;
+        const removed = Math.min(this.remaining, this.max * fraction);
+        this.remaining = Math.max(0, this.remaining - removed);
+        if (this.remaining === 0) this.enter('transition', reason);
+        return removed;
+    }
+
     enter(phase, reason = 'elapsed') {
         const from = this.phase;
         this.phase = phase;

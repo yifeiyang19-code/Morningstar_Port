@@ -29,6 +29,7 @@ import AnchorWarningPresentation from '../Systems/vfx/AnchorWarningPresentation.
 import ScavengerPresentation from '../Systems/vfx/ScavengerPresentation.js';
 import FullPortTime from '../Systems/full-port/FullPortTime.js';
 import FullPortConsoleRules from '../Systems/full-port/FullPortConsoleRules.js';
+import FullPortConsoleEffects from '../Systems/full-port/FullPortConsoleEffects.js';
 import FullPortRepairSquad from '../Systems/full-port/FullPortRepairSquad.js';
 import FullPortBridgeRepair from '../Systems/full-port/FullPortBridgeRepair.js';
 import FullPortWestValves from '../Systems/full-port/FullPortWestValves.js';
@@ -70,6 +71,7 @@ export default class FullPortScene extends Phaser.Scene {
    this.ramps=new RampTraversal(this);
    this.towerCharge=new FullPortTowerCharge(this);
    this.consoleRules=new FullPortConsoleRules(this);
+   this.consoleEffects=new FullPortConsoleEffects(this,this.consoleRules);
    this.repairSquad=new FullPortRepairSquad(this);this.bridgeRepair=new FullPortBridgeRepair(this);
    const valveData=westValveData(this.layout);this.westValves=new FullPortWestValves(this,valveData);this.westValvePreview=new WestValvePreview(this,valveData);
    if(this.art.reviewGrey)for(const o of this.children.list)if(o.type==='Text'||o.texture?.key?.startsWith('port-part-')||o.texture?.key?.startsWith('lift-'))o.setVisible(false);
@@ -153,6 +155,7 @@ export default class FullPortScene extends Phaser.Scene {
    this.consoleRules?.update();
    if(!this.ready||this.overviewOpen||this.exporting||this.clocks.worldPaused)return;this.walkReview?.update();
    const worldDelta=this.clocks.worldDelta;
+   this.consoleEffects?.update();
    this.playerController.update(this.clocks.worldNow,worldDelta);this.encounter.update(worldDelta);this.updateZoomPunch();this.westValves.update();this.westValvePreview.update();this.facilities?.update(worldDelta);this.towerCharge.update();this.art.update(this.clocks.worldNow);this.repairSquad.update();
    const p=this.player.body,region=REGIONS.find(r=>p.center.x>=r.bounds[0]&&p.center.x<=r.bounds[0]+r.bounds[2]&&p.center.y>=r.bounds[1]&&p.center.y<=r.bounds[1]+r.bounds[3]);
    const tower=this.towerCharge.snapshot();

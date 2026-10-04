@@ -155,4 +155,15 @@ check('shutdown closes, clears operations and handlers, and leaves other locks i
 
 check('retired dial state cannot take control ownership',()=>{const f=fixture();f.scene.facilities.qte={};assert(f.rules.open());f.rules.close();assert(!f.scene.controlsLocked);});
 
+check('invalid command containers reject without invoking devices or charging',()=>{
+ const f=fixture();let fires=0;f.effect(1,{fire(){fires++;return true;}});f.rules.open();
+ for(const params of [null,[],7,'target']){assert(!f.rules.fire(1,params));assert.equal(f.rules.availability(1,params).status,'busy');}
+ assert.equal(fires,0);equal(f.rules.power,100);assert(!f.rows.some(row=>row.name==='console-key-fire'));
+});
+check('world pause and inspection reject commands but preserve actual device countdown',()=>{
+ const f=fixture();let fires=0;f.effect(1,{availability:()=>({remainingMs:7800,enabled:false}),fire(){fires++;return true;}});f.rules.open();
+ f.scene.clocks.worldPaused=true;assert.equal(f.rules.availability(1).remainingMs,7800);assert(!f.rules.fire(1));
+ f.scene.clocks.worldPaused=false;f.scene.inspection=true;assert(!f.rules.fire(1));assert.equal(fires,0);equal(f.rules.power,100);
+});
+
 console.log(`PASS ${passed} console rules checks`);

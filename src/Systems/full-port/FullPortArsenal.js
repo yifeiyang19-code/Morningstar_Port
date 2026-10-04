@@ -3,6 +3,7 @@ import MissileTargetWindow from '../vfx/MissileTargetWindow.js';
 import PhantomWarningLine from '../vfx/PhantomWarningLine.js';
 import ReworkBossArsenal from '../ReworkBossArsenal.js';
 import { centeredCombatView, BOSS_VIEW_INSET } from '../CombatView.js';
+import {perceivedBossBody} from './FullPortConsoleDecoy.js';
 
 export const PHANTOM_COUNT=6, PHANTOM_INTERVAL=700;
 // October 1 confirmed rhythm: 1600ms per slash, +17% over the old 1800/s lunge.
@@ -136,7 +137,7 @@ export default class FullPortArsenal extends ReworkBossArsenal {
   }
   start(kind){
     if(!['missiles','slaughter'].includes(kind)||!this.e.canBossAttack())return false;
-    const e=this.e,b=this.s.boss.body,p=this.s.player.body;
+    const e=this.e,b=this.s.boss.body,p=kind==='missiles'?perceivedBossBody(this.s):this.s.player.body;
     this.action={kind,at:e.clock,castId:`arsenal-${kind}-${++this.castSerial}`,stage:'warning',angle:Math.atan2(p.center.y-(b.center.y-18),p.center.x-b.center.x),fired:0,missiles:[],currents:[],strikes:[],dir:p.center.x>b.center.x?1:-1};
     if(kind==='slaughter'){this.action.slashDir=this.s.player.flipX?-1:1;this.action.strikeCount=PHANTOM_COUNT;}
     this.ready[kind]=e.clock+(kind==='missiles'?19000:28000);
@@ -183,18 +184,18 @@ export default class FullPortArsenal extends ReworkBossArsenal {
       this.s.boss.setFlipX(Math.cos(a.angle)<0);this.setBossRecoil(back*t.recoil*kick);
     }else this.setBossRecoil(0);
     if(age<1100&&!a.viewStopped){
-      const p=this.s.player.body.center;
+      const p=perceivedBossBody(this.s).center;
       if(!a.targetWindow){a.targetWindow=new MissileTargetWindow(this.s);this.objects.push(...a.targetWindow.objects);}
       a.targetWindow.update(p,age);
       return;
     }
     if(a.targetWindow&&!a.windowClosed){
       const closing=(age-1100)/MissileTargetWindow.CLOSE_MS;
-      if(closing>=1||a.viewStopped){a.targetWindow.hide();a.windowClosed=true;}else a.targetWindow.close(this.s.player.body.center,closing);
+      if(closing>=1||a.viewStopped){a.targetWindow.hide();a.windowClosed=true;}else a.targetWindow.close(perceivedBossBody(this.s).center,closing);
     }
     a.stage='fire';
     while(!a.viewStopped&&a.fired<t.count&&age>=missileFireAt(a.fired)){
-      const p=this.s.player.body.center;
+      const p=perceivedBossBody(this.s).center;
       const angle=missileLaunchAngle(a.angle,a.fired,Math.hypot(p.x-b.center.x,p.y-b.center.y));
       // Both ports follow the actual sprite registration, mirror and visual recoil.
       // Launch aim/fan still use the confirmed trajectory; the gun itself is not rotated.
