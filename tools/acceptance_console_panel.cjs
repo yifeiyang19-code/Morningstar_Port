@@ -30,7 +30,7 @@ report.sourceManifestSha256=hash(JSON.stringify(report.sourceHashes));
 report.harnessHashes=Object.fromEntries(['tools/acceptance_console_panel.cjs','tools/check_console_panel.mjs'].map(f=>[f,hash(fs.readFileSync(path.join(root,f)))]));
 fs.writeFileSync(path.join(out,'source-manifest.json'),JSON.stringify({algorithm:'SHA-256',servedOriginalSources:report.sourceHashes,manifestSha256:report.sourceManifestSha256,harnessHashes:report.harnessHashes,localInjection:'Only the acceptance HTTP response for main.js appends a test-only observer. No injected hook is written to production files.'},null,2));
 try{report.gitHead=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();report.gitStatus=execFileSync('git',['status','--short'],{cwd:root,encoding:'utf8'});}catch{}
-let browser,context,page,server,current='setup',video,consoleGeometry;
+let browser,context,page,server,current='setup',video,consoleGeometry,validatedStatus;
 const write=()=>fs.writeFileSync(path.join(out,'result.json'),JSON.stringify(report,null,2));
 const read=()=>page.evaluate(()=>window.__consoleAcceptance.read());
 async function boundedDiagnostic(promise,label,ms=3000){let timer;try{return await Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(label+' did not answer within '+ms+'ms')),ms);})]);}finally{clearTimeout(timer);}}
@@ -40,8 +40,8 @@ async function startCanvasRecording(){
   if(canvas!==document.querySelector('canvas')||canvas.width!==1920||canvas.height!==1080)throw new Error('Canvas video must capture the original 1920x1080 Phaser game.canvas');
   if(!MediaRecorder.isTypeSupported(options.mimeType))throw new Error('Canvas video requires VP8 WebM support');
   const stream=canvas.captureStream(options.frameRate),recorder=new MediaRecorder(stream,{mimeType:options.mimeType,videoBitsPerSecond:options.videoBitsPerSecond});
-  const capture=window.__consoleCanvasRecording={canvas,stream,recorder,chunks:[],startedAt:performance.now(),error:null};
-  capture.stopped=new Promise(resolve=>{recorder.onstop=resolve;});
+  const capture=window.__consoleCanvasRecording={canvas,stream,recorder,chunks:[],startedAt:performance.now(),stoppedAt:null,stopRequested:false,stopRequestedAt:null,stopRequestedWhenStopped:false,error:null};
+  capture.stopped=new Promise(resolve=>{recorder.onstop=()=>{capture.stoppedAt=performance.now();capture.stopRequestedWhenStopped=capture.stopRequested;resolve();};});
   recorder.ondataavailable=event=>{if(event.data.size>0)capture.chunks.push(event.data);};
   recorder.onerror=event=>{capture.error=event.error?.message||String(event.error||'MediaRecorder error');};recorder.start(1000);
   return {captureMethod:'canvas.captureStream/MediaRecorder',source:'original Phaser game.canvas',audio:false,frameRate:options.frameRate,requestedVideoBitsPerSecond:options.videoBitsPerSecond,videoBitsPerSecond:recorder.videoBitsPerSecond,mimeType:recorder.mimeType,originalCanvasSize:[canvas.width,canvas.height],trackSettings:stream.getVideoTracks().map(track=>track.getSettings()),startedPerformanceMs:capture.startedAt};
@@ -51,15 +51,16 @@ async function startCanvasRecording(){
 async function stopCanvasRecording(){
  const result=await boundedDiagnostic(page.evaluate(()=>new Promise((resolve,reject)=>{
   const capture=window.__consoleCanvasRecording;if(!capture){reject(new Error('Canvas recording was not started'));return;}
-  const finish=()=>{const stoppedAt=performance.now(),originalCanvasRetained=capture.canvas===window.__consoleAcceptance.scene().game.canvas,finalCanvasSize=[capture.canvas.width,capture.canvas.height];for(const track of capture.stream.getTracks())track.stop();if(capture.error){reject(new Error(capture.error));return;}
+  const finish=()=>{const originalCanvasRetained=capture.canvas===window.__consoleAcceptance.scene().game.canvas,finalCanvasSize=[capture.canvas.width,capture.canvas.height];for(const track of capture.stream.getTracks())track.stop();
    const blob=new Blob(capture.chunks,{type:capture.recorder.mimeType}),reader=new FileReader();reader.onerror=()=>reject(reader.error||new Error('Canvas recording FileReader failed'));reader.onabort=()=>reject(new Error('Canvas recording FileReader aborted'));
-   reader.onload=()=>resolve({base64:String(reader.result).split(',')[1],blobBytes:blob.size,chunks:capture.chunks.length,mimeType:blob.type,durationRealMs:stoppedAt-capture.startedAt,originalCanvasRetained,finalCanvasSize});reader.readAsDataURL(blob);
+   reader.onload=()=>resolve({base64:String(reader.result).split(',')[1],blobBytes:blob.size,chunks:capture.chunks.length,mimeType:blob.type,stoppedPerformanceMs:capture.stoppedAt,stopRequested:capture.stopRequestedWhenStopped,stopRequestedPerformanceMs:capture.stopRequestedAt,durationRealMs:capture.stoppedAt-capture.startedAt,recordingError:capture.error,originalCanvasRetained,finalCanvasSize});reader.readAsDataURL(blob);
   };
-  if(capture.recorder.state!=='inactive')capture.recorder.stop();
+  if(capture.recorder.state!=='inactive'){capture.stopRequested=true;capture.stopRequestedAt=performance.now();capture.recorder.stop();}
   capture.stopped.then(()=>{try{finish();}catch(error){reject(error);}},reject);
  })),'Canvas video stop and Blob transfer',15000);
- const {base64,...metadata}=result,bytes=Buffer.from(base64,'base64');assert(bytes.length>0&&bytes.length===metadata.blobBytes,'Original canvas recording transfers every real encoded byte');assert(metadata.originalCanvasRetained,'Canvas recording retains the original Phaser game.canvas through resize and retry');
+ const {base64,...metadata}=result,bytes=Buffer.from(base64,'base64');report.canvasRecording={...report.canvasRecording,...metadata};write();assert(bytes.length>0&&bytes.length===metadata.blobBytes,'Original canvas recording transfers every real encoded byte');assert(metadata.originalCanvasRetained,'Canvas recording retains the original Phaser game.canvas through resize and retry');
  const dir=path.join(out,'video');fs.mkdirSync(dir,{recursive:true});report.video=path.join(dir,'canvas-live.webm');fs.writeFileSync(report.video,bytes);report.videoBytes=bytes.length;report.videoSha256=hash(bytes);report.canvasRecording={...report.canvasRecording,...metadata,mediaBytes:report.videoBytes,mediaSha256:report.videoSha256};Object.assign(report.environment,{mediaBytes:report.videoBytes,mediaSha256:report.videoSha256});write();
+ assert(!metadata.recordingError,'Canvas recorder completed without error: '+metadata.recordingError);assert(metadata.stopRequested,'Canvas recording ended before the harness requested its final stop');
 }
 const wait=(fn,arg,timeout=15000)=>page.waitForFunction(fn,arg,{timeout,polling:'raf'});
 async function frames(n=2){const f=(await read()).frame;await wait(f=>window.__consoleAcceptance.read().frame>=f,f+n);}
@@ -201,7 +202,7 @@ window.__consoleAcceptance={
   await page.evaluate(()=>{const s=window.__consoleAcceptance.scene();s.clearHeldKeys();s.place(s.player,30480,7808);});await frames(6);const closed=await read();assert(!closed.ui.open&&closed.inspection&&closed.grounded);assertRestoredWorld(closed);const config=invariant(closed);
   const warmup=async name=>{const start=await page.evaluate(()=>performance.now());await wait(at=>performance.now()>=at+5000,start,15000);const end=await page.evaluate(()=>performance.now());assert(end-start>=5000,'Each isolated performance sample warms up at least five real seconds');report.warmups??=[];report.warmups.push({name,realMs:end-start,state:await read()});};
   await warmup('Closed panel');await measure('Isolated closed panel after >=5s warmup',10000);await tap('e');assertCore(await read());assert.deepEqual(invariant(await read()),config);await warmup('Open panel');const openPerf=await measure('Isolated open panel after >=5s warmup',10000);assert(openPerf.fps>=55,'Warmed panel UI and input retain at least 55 FPS');assertCore(await read());assert.deepEqual(invariant(await read()),config);
-  report.diskSourceChanges=[...sources].filter(([f,b])=>!fs.existsSync(f)||!fs.readFileSync(f).equals(b)).map(([f])=>path.relative(root,f));assert.deepEqual(report.diskSourceChanges,[],'Isolated FPS sample serves the exact frozen production sources');assert.deepEqual(report.errors,[]);report.status='PASS_ISOLATED_FPS_A_CORE';console.log('PASS isolated formal FPS and clock-ratio check; no route claim');return;
+  report.diskSourceChanges=[...sources].filter(([f,b])=>!fs.existsSync(f)||!fs.readFileSync(f).equals(b)).map(([f])=>path.relative(root,f));assert.deepEqual(report.diskSourceChanges,[],'Isolated FPS sample serves the exact frozen production sources');assert.deepEqual(report.errors,[]);validatedStatus='PASS_ISOLATED_FPS_A_CORE';console.log('PASS isolated formal FPS and clock-ratio check; no route claim');return;
  }
  await step('east-G-labelled-start',async()=>{await frames(6);const s=await read();assert(s.inspection);assert.deepEqual(s.canvas,[1920,1080]);assert(Math.abs(s.y-6272)<4);assert(!s.ui.open);report.fixtures.push({kind:'Starting entry only',area:'east',inspection:true,state:s});});
  await step('real-E-D-S-east-lift-to-B2',async()=>{await walkTo(31918,6272);await tap('e');await wait(()=>{const l=window.__consoleAcceptance.read().lift;return l.phase==='open'&&l.door===1&&Math.abs(l.y-6272)<2;},null,10000);await walkTo(32228,6272);const boarded=await read();assert(boarded.x>boarded.lift.x+45&&boarded.x<boarded.lift.x+boarded.lift.w-45);await tap('s');await wait(()=>window.__consoleAcceptance.read().lift.passenger,null,2000);await wait(()=>{const s=window.__consoleAcceptance.read();return !s.playerLift&&s.lift.phase==='unloading'&&Math.abs(s.y-7808)<3;},null,12000);report.routes.push({name:'Actual east G to B2 lift',inputs:'A/D to call point; E; D boarding; S lowest floor',boarded,arrival:await read()});});
@@ -288,7 +289,26 @@ await tap('d');await frames(10);assert.equal((await read()).ui.regionId,'bridge'
  assert.equal(report.steps.length,15,'All 15 complete acceptance steps pass');
  assert.equal(report.regionFrames?.length,14,'Seven defaults plus seven real-RMB boundary captures all exist');for(const capture of report.regionFrames)assert(fs.statSync(capture.screenshot).size>0,'Real frame screenshot exists: '+capture.screenshot);
  assert.deepEqual(report.errors,[],'Complete run has no browser or resource errors');
- report.status='PASS_A_CORE';console.log('PASS formal Stage A panel, actual clock/battery coupling, unique core events, real hit and cached feeds');
+ validatedStatus='PASS_A_CORE';console.log('CHECKS PASS formal Stage A panel; media and cleanup validation pending');
  }catch(error){report.failedStep=current;report.failure=error.stack||String(error);report.load.pendingRequests=[...loadRequests].map(([url,state])=>({url,...state}));process.exitCode=1;console.error('FAIL '+current+': '+error.message);write();if(page){try{report.failureState=await boundedDiagnostic(read(),'Failure state read');write();await boundedDiagnostic(shot('FAIL'),'Failure screenshot');}catch(e){report.readError=String(e);write();}}}
- finally{if(canvasVideo&&report.canvasRecording)try{await stopCanvasRecording();}catch(e){report.videoError=String(e);write();}if(context){if(!noMedia)try{await context.tracing.stop({path:path.join(out,'trace.zip')});}catch(e){report.traceError=String(e);}await context.close();}if(video)try{report.video=await video.path();report.videoSha256=hash(fs.readFileSync(report.video));report.videoBytes=fs.statSync(report.video).size;}catch(e){report.videoError=String(e);}if(browser)await browser.close();if(server)await new Promise(resolve=>server.close(resolve));if(noMedia)report.evidenceMode='NO_VIDEO_NO_TRACE';else try{report.evidenceMode=canvasVideo?'CANVAS_VIDEO_WITH_TRACE':'PLAYWRIGHT_VIDEO_WITH_TRACE';const trace=path.join(out,'trace.zip');assert(report.videoBytes>0&&!report.videoError,'Real recorded video exists');report.traceBytes=fs.statSync(trace).size;assert(report.traceBytes>0&&!report.traceError,'Recorded trace exists');report.traceSha256=hash(fs.readFileSync(trace));}catch(e){report.evidenceError=String(e);report.status='FAIL';process.exitCode=1;}fs.writeFileSync(path.join(out,'source-manifest.json'),JSON.stringify({algorithm:'SHA-256',servedOriginalSources:report.sourceHashes,manifestSha256:report.sourceManifestSha256,harnessHashes:report.harnessHashes,testResponseHashes:report.testResponseHashes,productionSourceChanges:report.diskSourceChanges||[],localInjection:'Only the acceptance HTTP response for main.js appends a test-only observer. No injected hook is written to production files.'},null,2));report.finished=new Date().toISOString();write();console.log('Evidence: '+out);}
+ finally{
+  let cleanupFailed=false;
+  const cleanupFailure=(field,error)=>{cleanupFailed=true;report[field]=error.stack||String(error);report.status='FAIL';process.exitCode=1;write();};
+  if(canvasVideo&&report.canvasRecording)try{await stopCanvasRecording();}catch(error){cleanupFailure('videoError',error);}
+  if(context){
+   if(!noMedia)try{await context.tracing.stop({path:path.join(out,'trace.zip')});}catch(error){cleanupFailure('traceError',error);}
+   try{await context.close();}catch(error){cleanupFailure('contextCloseError',error);}
+  }
+  if(video)try{report.video=await boundedDiagnostic(video.path(),'Playwright video path',15000);report.videoSha256=hash(fs.readFileSync(report.video));report.videoBytes=fs.statSync(report.video).size;}catch(error){cleanupFailure('videoError',error);}
+  if(browser)try{await browser.close();}catch(error){cleanupFailure('browserCloseError',error);}
+  if(server)try{await new Promise((resolve,reject)=>server.close(error=>error?reject(error):resolve()));}catch(error){cleanupFailure('serverCloseError',error);}
+  if(noMedia)report.evidenceMode='NO_VIDEO_NO_TRACE';else try{
+   report.evidenceMode=canvasVideo?'CANVAS_VIDEO_WITH_TRACE':'PLAYWRIGHT_VIDEO_WITH_TRACE';
+   const trace=path.join(out,'trace.zip');assert(report.videoBytes>0&&!report.videoError,'Real recorded video exists');
+   report.traceBytes=fs.statSync(trace).size;assert(report.traceBytes>0&&!report.traceError,'Recorded trace exists');report.traceSha256=hash(fs.readFileSync(trace));
+  }catch(error){cleanupFailure('evidenceError',error);}
+  try{fs.writeFileSync(path.join(out,'source-manifest.json'),JSON.stringify({algorithm:'SHA-256',servedOriginalSources:report.sourceHashes,manifestSha256:report.sourceManifestSha256,harnessHashes:report.harnessHashes,testResponseHashes:report.testResponseHashes,productionSourceChanges:report.diskSourceChanges||[],localInjection:'Only the acceptance HTTP response for main.js appends a test-only observer. No injected hook is written to production files.'},null,2));}catch(error){cleanupFailure('manifestError',error);}
+  report.status=validatedStatus&&!report.failure&&!cleanupFailed?validatedStatus:'FAIL';
+  report.finished=new Date().toISOString();write();console.log('Final status: '+report.status);console.log('Evidence: '+out);
+ }
 })();
