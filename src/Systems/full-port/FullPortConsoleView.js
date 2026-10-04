@@ -10,7 +10,7 @@ export default class FullPortConsoleView {
  constructor(scene,panel){
   this.s=scene;this.panel=panel;this.instance=++nextInstance;this.layout=consolePanelLayout(scene.scale.width,scene.scale.height);
   this.objects=new Set();this.uiObjects=new Set();this.previewObjects=new Set();this.chunks=new Map();this.fans=new Map();this.routed=new WeakSet();this.texturePrefix=`console-preview-${this.instance}-`;this.terrainRevision=0;this.renderedTerrainRevision=0;this.terrainDirty=false;this.terrainDrawCount=0;this.lastTerrainDrawFrame=-1;this.lastTerrainDrawPhase=null;this.thumbnailTerrain=null;this.thumbnailRenderCount=0;this.thumbnailTextureKey=`console-thumbnail-${this.instance}`;this.lastDirtySource=null;this.lastDirtyFrame=-1;this.terrainObservers=[];this.chunkSize=scene.art.chunkSize;this.originalWidth=this.layout.width;this.originalHeight=this.layout.height;this.baseLayout=this.layout;this.disposed=false;this.feedCache={};this.requestedMainView=null;this.coveredCameras=[];this.coveredTemporarilyReleased=false;this.coveredViewFrame=-1;this.filteredTextObjects=new Set();this.originalFanObjects=new Set((scene.art.fans||[]).flatMap(f=>[f.housing,f.rotor,f.grille]));
-  this.rasterPixelSpan=0;this.rasterScale=0;this.maxFeedZoom=0;this.rasterGeneration=0;
+  this.rasterPixelSpan=0;this.rasterScale=0;this.maxFeedZoom=0;this.rasterGeneration=0;this.terrainSignaturePending=false;
   const {width,height}=this.layout;
   this.backgroundCamera=scene.cameras.add(0,0,width,height,false,`console-background-${this.instance}`).setScroll(0,0);
   const a=this.layout.main,b=this.layout.room;
@@ -273,6 +273,12 @@ export default class FullPortConsoleView {
   for(const chunk of this.chunks.values())if(chunk.terrainRevision!==this.terrainRevision)this.drawChunk(chunk,'prerender');
   this.terrainDirty=false;this.renderedTerrainRevision=this.terrainRevision;return true;
  }
+ // A region may append art later in the same mutation event. Capture its final
+ // source once at prerender, including while the panel's textures are hidden.
+ refreshPendingTerrainSignature(){
+  if(this.disposed||!this.terrainSignaturePending)return false;
+  this.terrainSignature=this.staticTerrainSignature();this.terrainSignaturePending=false;return true;
+ }
  staticTerrainSignature(){return JSON.stringify(this.s.art?.d?.art||[]);}
  observeTerrain(){
   this.terrainSignature=this.staticTerrainSignature();
@@ -284,10 +290,10 @@ export default class FullPortConsoleView {
   observe(this.s.art,'invalidate',()=>{this.terrainSignature=this.staticTerrainSignature();this.invalidateTerrain('art.invalidate');});
   observe(this.s.arena,'sync',()=>{const signature=this.staticTerrainSignature();if(signature!==this.terrainSignature){this.terrainSignature=signature;this.invalidateTerrain('arena.sync:static-art');}});
  }
- invalidateTerrain(source){this.terrainRevision++;this.terrainDirty=true;this.lastDirtySource=source;this.lastDirtyFrame=this.s.game?.loop?.frame??-1;}
+ invalidateTerrain(source){this.terrainRevision++;this.terrainDirty=true;this.terrainSignaturePending=true;this.lastDirtySource=source;this.lastDirtyFrame=this.s.game?.loop?.frame??-1;}
  stopObservingTerrain(){
   for(const {target,name,original,wrapper} of this.terrainObservers.reverse())if(target[name]===wrapper)target[name]=original;
-  this.terrainObservers.length=0;this.terrainSignature=null;
+  this.terrainObservers.length=0;this.terrainSignature=null;this.terrainSignaturePending=false;
  }
  clearChunks(){for(const [key,c] of this.chunks)this.removeChunk(key,c);}
  syncFans(views){

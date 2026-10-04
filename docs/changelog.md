@@ -1,4 +1,10 @@
 # Morningstar Port — 进度记录
+## 2026-10-04 console-ui：B四组实际通过与后续修正（已实现待验收）
+
+- 固定1665dd61实际B完整运行最终FAIL/退出1，目录 `C:/Morningstar_Port/tmp/worktrees/console-ui/artifacts/acceptance/console-panel-b/2026-10-04T12-11-44-974Z/`。前四组实际通过：生产八功能注册与E/Esc/D/Space、鼠标天基炮/真实单跳落台及D走离、首次和复用自然八秒炮台（首次80枚火力0.5）、普通/狂暴EMP；第五三路供电断言停止，后续未执行，errors0，独立sourceHashes逐文件比对变化0。原生录像19,950,186字节/64811.4ms、stop/error=null/画布保留，SHA256 `18fa969f542d23cffbe87b3c9b7cf30841c53b711477cf984e5af6055362d733`；trace21,377,468字节，SHA256 `bdd18c3a9bcc19881df6c3c19a23262c093cde5885c12931b470132cdda93880`。原P1截住落地的首轮FAIL另保留，不改为通过。
+- 原trace call@1256核证Crown/East已在目标层进入原生opening（door0.02307077、无乘客），West仍calling；工具漏合法opening，修正白名单同时补无乘客、停靠层、门进度断言与早落盘，不修改电梯。炮台名义8000.000000000001仅容许1e-7世界ms运算误差，真实等待与弱火力断言保留，不启用保底版。
+- 外部core固定5acedee/e848Dock正式第一段自然15秒失败数据仅证明关闭面板下源签名滞后：provider先sync，区域监听同帧后添back支撑，世界美术/碰撞正确；当前无开台DT像素证据，不称缓存画面缺图或正式六段通过。本UI已加入一次脏通知后prerender读取最终签名的最小修正，纯检查12组通过；未新增地形、规则、素材或事件监听。完成后A15/B10重验，旧A的完整PASS仍只对应旧封存源。
+
 ## 2026-10-04 console-ui：固定核心与六键接线后的A完整复验（已实现待验收）
 
 - 固定0f0769d核心dfa与aaaf3bb输入源码，f65f1a8工具，完整15/15、errors0、退出0；实机目录 `C:/Morningstar_Port/tmp/worktrees/console-ui/artifacts/acceptance/console-panel/2026-10-04T11-46-40-137Z/`。真实G→电梯E/D/S→B2台前A/E，闭台10s60.050FPS、开台59.994FPS，两路各201次/19.998Hz、402复用帧、世界/UI0.20；原生Rush首警800ms、实际125碰撞关闭、旧码头修复frame5119/断桥frame5228同帧像素与真实碰撞、静态sync负控及R全部清理通过。当前码头为明示temporary-26-target-compatibility；真实T/E启动生产队列，crew.elapsedMs专项仅验证同帧，不能当作新版六段或真实15秒施工通过。
