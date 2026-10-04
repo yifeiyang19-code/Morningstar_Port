@@ -26,6 +26,16 @@ export function phantomTerrainCrop(sheet, x, y, facing, terrain) {
   return right > left && bottom > top ? { x: left, y: top, width: right - left, height: bottom - top } : null;
 }
 
+/** Phaser's crop rectangle is expressed in pre-flip display coordinates and
+ * its UVs select the opposite source interval when flipX is set. Compensate
+ * both that interval and the cropped display origin, keeping the true contact
+ * point fixed and the original native-pixel registration unchanged. */
+export function phantomCropRegistration(sheet, nativeCrop, facing) {
+  const flip = facing < 0, width = sheet.frameWidth;
+  return { crop: { ...nativeCrop, x: flip ? width - nativeCrop.x - nativeCrop.width : nativeCrop.x },
+    origin: { x: (flip ? 2 * nativeCrop.x + nativeCrop.width - sheet.pivot.x : sheet.pivot.x) / width,
+      y: sheet.pivot.y / sheet.frameHeight } };
+}
 /** Candidate contact artwork only. The parent owns event subscriptions and
  * postupdate calls. Missing candidate caches leave an empty, compatible slot. */
 export default class PhantomInteractionPreview {
@@ -142,7 +152,11 @@ export default class PhantomInteractionPreview {
     for (const spec of alive) {
       const sprite = this.pack.create(spec.id, data.x, data.y, spec.depth);
       this.pack.place(sprite, spec.id, data.x, data.y, facing < 0);
-      if (spec.crop) sprite.setCrop(spec.crop.x, spec.crop.y, spec.crop.width, spec.crop.height);
+      if (spec.crop) {
+        const registered = phantomCropRegistration(this.pack.sheets.get(spec.id), spec.crop, facing);
+        sprite.setOrigin(registered.origin.x, registered.origin.y)
+          .setCrop(registered.crop.x, registered.crop.y, registered.crop.width, registered.crop.height);
+      }
       sprite.phantomInteractionSource = { packageId: PHANTOM_INTERACTION_PACKAGE, sheetId: spec.id, role: spec.id,
         event: name, castId: data.castId, index: data.index, bornAt: data.worldMs };
       this.pack.sample(sprite, spec.id, now - data.worldMs);
@@ -201,3 +215,4 @@ export default class PhantomInteractionPreview {
           crop: part.crop ? { ...part.crop } : null, depth: part.sprite.depth })) })) };
   }
 }
+

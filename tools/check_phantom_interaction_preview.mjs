@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { inflateSync } from 'node:zlib';
 import PhantomInteractionPreview, { PHANTOM_INTERACTION_PACKAGE as ID, PHANTOM_INTERACTION_EVENTS as EVENTS,
-  PHANTOM_INTERACTION_DEPTHS as DEPTHS, phantomTerrainCrop } from '../src/Systems/vfx/PhantomInteractionPreview.js';
+  PHANTOM_INTERACTION_DEPTHS as DEPTHS, phantomTerrainCrop, phantomCropRegistration } from '../src/Systems/vfx/PhantomInteractionPreview.js';
 import { packageKey, sheetKey, validatePackage } from '../src/Systems/vfx/VfxAssetPackage.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..'), BASE = resolve(ROOT, 'assets/vfx/skills/slaughter/interaction');
@@ -189,11 +189,54 @@ check('true terrain intersection stays fixed and its native decal is clipped ins
 check('left-facing crops reflect source coordinates without changing scale, point or terrain', () => {
   const f = fixture(); seed(f, 0, -1); const data = { ...terrain(), x: 400 };
   f.v.enqueue('phantom-pass-terrain', data); f.tick(100); const cut = f.v.ownedSprites.find(s => s.phantomInteractionSource.role.startsWith('terrain-cut'));
-  const sheet = manifest.sheets.find(s => s.id === 'terrain-cut-purple'), [x, y, w, h] = cut.crop, scale = 25 / 12;
+  const sheet = manifest.sheets.find(s => s.id === 'terrain-cut-purple'), [x, y, w, h] = Object.values(f.v.presentationState().interactions[0].sheets[0].crop), scale = 25 / 12;
   assert(cut.flipX); near(cut.x, 400); near(cut.scaleX, scale); near(cut.scaleY, scale);
   assert(data.x + (sheet.pivot.x - x - w) * scale >= 100 - 1e-6); assert(data.x + (sheet.pivot.x - x) * scale <= 400 + 1e-6);
   const asymmetric = { ...sheet, pivot: { x: 77, y: 17 } };
   assert.deepEqual(phantomTerrainCrop(asymmetric, 100, 240, 1, [100, 200, 20, 80]), { x: 77, y: 0, width: 9, height: 36 }); f.v.destroy();
+});
+check('actual Phaser 3.80.1 crop UVs and WebGL geometry retain the native contact when mirrored', () => {
+  const cached = process.env.PHASER_TEST_FILE || resolve(process.env.LOCALAPPDATA, 'Temp/morningstar-phaser-3.80.1.js');
+  const engine = readFileSync(cached, 'utf8'); assert(engine.includes('VERSION:"3.80.1"'));
+  assert.equal(digest(engine), '62081f6a1b51d040473f919ffedef9009953c20833518e146da5a8d1c9405ea8');
+  // Execute the configured engine's own Frame.setCropUVs and the actual WebGL
+  // batchSprite crop/flip geometry prefix; no browser or guessed crop mock.
+  const at = engine.indexOf('setCropUVs:function('), start = at + 'setCropUVs:'.length, brace = engine.indexOf('{', start);
+  let nesting = 1, end = brace + 1; while (nesting && end < engine.length) { if (engine[end] === '{') nesting++; if (engine[end] === '}') nesting--; end++; }
+  const nativeCropUVs = new Function('n', 'return ' + engine.slice(start, end))((value, lo, hi) => Math.max(lo, Math.min(hi, value)));
+  const marker = 'batchSprite:function(t,e,i){this.manager.set(this,t);', batch = engine.indexOf(marker);
+  const bodyStart = batch + 'batchSprite:function(t,e,i){'.length, bodyEnd = engine.indexOf('var A=t.x,C=t.y;', bodyStart);
+  assert(batch > 0 && bodyEnd > bodyStart);
+  const nativeGeometry = new Function('t', 'e', 'i', engine.slice(bodyStart, bodyEnd) + 'return {T,w,v,g,S,E,h,u,c,d};');
+  for (const pivotX of [96, 77]) for (const facing of [1, -1]) for (const bounds of [[100, 200, 20, 80], [70, 220, 90, 40]]) {
+    const sheet = { frameWidth: 192, frameHeight: 48, scale: { numerator: 25, denominator: 12 }, pivot: { x: pivotX, y: 24 } };
+    const native = phantomTerrainCrop(sheet, 100, 240, facing, bounds); assert(native);
+    const registration = phantomCropRegistration(sheet, native, facing);
+    const frame = { cutX: 384, cutY: 48, cutWidth: 192, cutHeight: 48, realWidth: 192, realHeight: 48,
+      x: 0, y: 0, data: { trim: false }, source: { width: 768, height: 96 }, customPivot: false,
+      setCropUVs: nativeCropUVs, updateCropUVs(crop, flipX, flipY) { return this.setCropUVs(crop, crop.x, crop.y, crop.width, crop.height, flipX, flipY); } };
+    const crop = {}; frame.setCropUVs(crop, registration.crop.x, registration.crop.y, registration.crop.width, registration.crop.height, facing < 0, false);
+    const sprite = { x: 100, y: 240, frame, isCropped: true, _crop: crop, flipX: facing < 0, flipY: false,
+      displayOriginX: registration.origin.x * sheet.frameWidth, displayOriginY: registration.origin.y * sheet.frameHeight };
+    const geometry = nativeGeometry.call({ manager: { set() {} } }, sprite);
+    const scale = 25 / 12, x0 = sprite.x + geometry.T * geometry.S * scale, x1 = sprite.x + (geometry.T + geometry.v) * geometry.S * scale;
+    const y0 = sprite.y + geometry.w * scale, y1 = sprite.y + (geometry.w + geometry.g) * scale;
+    assert.equal(crop.cx - frame.cutX, native.x); assert.equal(crop.cy - frame.cutY, native.y);
+    assert(Math.min(x0, x1) >= bounds[0] - 1e-6 && Math.max(x0, x1) <= bounds[0] + bounds[2] + 1e-6);
+    assert(Math.min(y0, y1) >= bounds[1] - 1e-6 && Math.max(y0, y1) <= bounds[1] + bounds[3] + 1e-6);
+    const registeredX = x0 + (sheet.pivot.x - native.x) / native.width * (x1 - x0);
+    const registeredY = y0 + (sheet.pivot.y - native.y) / native.height * (y1 - y0);
+    near(registeredX, 100); near(registeredY, 240);
+  }
+});
+check('mirrored runtime decals use compensated crop/origin without moving the actual event position', () => {
+  const f = fixture(); seed(f, 0, -1); const data = { ...terrain(), x: 400 }; f.v.enqueue('phantom-pass-terrain', data); f.tick(100);
+  const cut = f.v.ownedSprites.find(s => s.phantomInteractionSource.role.startsWith('terrain-cut'));
+  const sheet = manifest.sheets.find(s => s.id === 'terrain-cut-purple'), native = phantomTerrainCrop(sheet, data.x, data.y, -1, data.terrain);
+  const expected = phantomCropRegistration(sheet, native, -1);
+  assert.deepEqual(cut.crop, [expected.crop.x, expected.crop.y, expected.crop.width, expected.crop.height]);
+  near(cut.originX, expected.origin.x); near(cut.originY, expected.origin.y); near(cut.x, data.x); near(cut.y, data.y);
+  f.tick(150); near(cut.originX, expected.origin.x); assert.equal(cut.frame.name, 2); f.v.destroy();
 });
 check('outside terrain points are rejected; subpixel-thin objects may keep sparks without inventing a wider decal', () => {
   const f = fixture(); seed(f); f.v.enqueue('phantom-pass-terrain', { ...terrain(), x: -1 }); f.tick(100); assert.equal(f.v.ownedSprites.length, 0);
@@ -287,3 +330,4 @@ check('preview reads actual events only and leaves all approved sources, rules a
 });
 console.log(`Phantom interaction preview: ${passed} PASS, ${failures.length} FAIL (pure asset/contract/clock tests; not browser or visual approval)`);
 if (failures.length) process.exitCode = 1;
+
