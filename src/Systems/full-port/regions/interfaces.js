@@ -27,8 +27,22 @@ export function buildCargoChuteInterface(ctx){
 }
 
 export function buildDockBasementInterface(ctx){
- const {deck,solid}=ctx;
- deck('Dock sealed basement roof',11384,6976,10632,64,true);solid('Dock/Defense sealed riser',21880,6272,136,768);
+ const {d,deck,solid}=ctx;
+ // 2026-10-04 Claude002: the user-approved SHIP_HULL occupies x12100..20800
+ // throughout y6976..7040 (above both angled keel corners at y7808).
+ // Remove only that overlap. Keep the original ID consumption and outside roof.
+ const roof=deck('Dock sealed basement roof',11384,6976,10632,64,true);
+ const hull=d.ship.interior;
+ const newHull=Array.isArray(hull)&&[[12100,4096],[20800,4096],[20800,7808],[12100,7808]].every(([x,y])=>hull.some(p=>p[0]===x&&p[1]===y));
+ const sealedSide=x=>d.solids.some(r=>r.name==='Ship outer wall lower'&&r.x===x&&r.y<=6976&&r.y+r.h>=7040&&r.w===80);
+ const hasKeel=d.solids.some(r=>r.name==='Ship keel'&&r.x===12180&&r.y===7808&&r.w===8540&&r.h===92);
+ // Each worktree may still carry the legacy ship. Never open it before the
+ // real approved polygon, side walls and keel are present in the same layout.
+ if(!newHull||!sealedSide(12100)||!sealedSide(20720)||!hasKeel){solid('Dock/Defense sealed riser',21880,6272,136,768);return;}
+ roof.w=12100-roof.x;Object.assign(d.art.find(o=>o.id===roof.id),{w:roof.w});
+ const east={...roof,id:-34001,name:'Dock sealed basement roof east remnant',x:20800,w:22016-20800};
+ d.solids.push(east);d.art.push({...east,kind:'deck',layer:11});
+ solid('Dock/Defense sealed riser',21880,6272,136,768);
 }
 
 export function appendSharedFixtures(ctx){

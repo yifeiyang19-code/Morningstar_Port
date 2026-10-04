@@ -1,0 +1,254 @@
+{
+  "approved": "2026-10-03 west tower material concepts",
+  "scope": "west only; non-collision raster materials",
+  "scale": 2.0833333333333335,
+  "palette": "assets/palettes/cargo-concept.png",
+  "geometry": "read original solids/stairs; no mutation",
+  "modules": [
+    {
+      "id": "beam",
+      "file": "beam.png",
+      "source": "artifacts/acceptance/west-concept-20261002/West-upper-material-concept-final-1920x1080.png",
+      "crop": [
+        405,
+        405,
+        625,
+        428
+      ],
+      "nativeSize": [
+        220,
+        23
+      ],
+      "kind": "approved concept crop",
+      "state": [
+        "intact"
+      ],
+      "scale": 2.0833333333333335,
+      "alphaExtraction": null
+    },
+    {
+      "id": "beam-belly",
+      "file": "beam-belly.png",
+      "source": "artifacts/acceptance/west-concept-20261002/West-upper-material-concept-final-1920x1080.png",
+      "crop": [
+        436,
+        430,
+        610,
+        459
+      ],
+      "nativeSize": [
+        174,
+        29
+      ],
+      "kind": "approved concept crop",
+      "state": [
+        "intact"
+      ],
+      "scale": 2.0833333333333335,
+      "alphaExtraction": [
+        [
+          0,
+          0
+        ],
+        [
+          174,
+          0
+        ],
+        [
+          174,
+          21
+        ],
+        [
+          155,
+          28
+        ],
+        [
+          40,
+          28
+        ],
+        [
+          0,
+          20
+        ]
+      ]
+    },
+    {
+      "id": "brace-left",
+      "file": "brace-left.png",
+      "source": "artifacts/acceptance/west-concept-20261002/West-upper-material-concept-final-1920x1080.png",
+      "crop": [
+        400,
+        428,
+        453,
+        482
+      ],
+      "nativeSize": [
+        53,
+        54
+      ],
+      "kind": "approved concept crop",
+      "state": [
+        "intact"
+      ],
+      "scale": 2.0833333333333335,
+      "alphaExtraction": [
+        [
+          0,
+          41
+        ],
+        [
+          25,
+          10
+        ],
+        [
+          33,
+          0
+        ],
+        [
+          53,
+          0
+        ],
+        [
+          53,
+          11
+        ],
+        [
+          42,
+          14
+        ],
+        [
+          9,
+          54
+        ],
+        [
+          0,
+          54
+        ]
+      ]
+    },
+    {
+      "id": "brace-right",
+      "file": "brace-right.png",
+      "source": "artifacts/acceptance/west-concept-20261002/West-upper-material-concept-final-1920x1080.png",
+      "crop": [
+        1210,
+        91,
+        1261,
+        142
+      ],
+      "nativeSize": [
+        51,
+        51
+      ],
+      "kind": "approved concept crop",
+      "state": [
+        "intact"
+      ],
+      "scale": 2.0833333333333335,
+      "alphaExtraction": [
+        [
+          0,
+          0
+        ],
+        [
+          18,
+          0
+        ],
+        [
+          26,
+          9
+        ],
+        [
+          51,
+          37
+        ],
+        [
+          51,
+          51
+        ],
+        [
+          42,
+          51
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    {
+      "id": "wall",
+      "file": "wall.png",
+      "source": "artifacts/acceptance/west-concept-20261002/West-upper-material-concept-final-1920x1080.png",
+      "crop": [
+        832,
+        396,
+        992,
+        534
+      ],
+      "nativeSize": [
+        160,
+        138
+      ],
+      "kind": "approved concept crop",
+      "state": [
+        "intact"
+      ],
+      "scale": 2.0833333333333335,
+      "alphaExtraction": null
+    },
+    {
+      "id": "rear-rib",
+      "file": "rear-rib.png",
+      "source": "artifacts/acceptance/west-concept-20261002/West-upper-material-concept-final-1920x1080.png",
+      "crop": [
+        1478,
+        280,
+        1503,
+        430
+      ],
+      "nativeSize": [
+        25,
+        150
+      ],
+      "kind": "approved concept crop",
+      "state": [
+        "intact"
+      ],
+      "scale": 2.0833333333333335,
+      "alphaExtraction": null
+    },
+    {
+      "id": "grate",
+      "file": "grate.png",
+      "source": "artifacts/acceptance/west-concept-20261002/West-lower-atrium-material-concept-1920x1080.png",
+      "crop": [
+        430,
+        433,
+        448,
+        437
+      ],
+      "nativeSize": [
+        18,
+        4
+      ],
+      "kind": "approved concept crop",
+      "state": [
+        "intact"
+      ],
+      "scale": 2.0833333333333335,
+      "alphaExtraction": null
+    }
+  ],
+  "backgroundRibs": {
+    "depth": "back layer 7",
+    "alpha": 0.22
+  },
+  "supports": "two diagonal wall brackets below authored horizontal surfaces; W21 preserved at [1432,952,144,48]",
+  "states": "static intact only; no destruction behavior added",
+  "floorGrates": "2026-10-03: fixed grates removed; source grate.png retained, never loaded or placed."
+}

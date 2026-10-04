@@ -1,0 +1,36 @@
+{
+  "status": "已实现待验收",
+  "brief": "2026-10-04 agent-orders map-art item 3; map-bridge repair-segments directional shallow scrape",
+  "worldRect": [
+    10225,
+    677.5,
+    450,
+    100
+  ],
+  "pixels": [
+    216,
+    48
+  ],
+  "scale": "25/12",
+  "depth": -51,
+  "source": "assets/images/rework/cargo-c3-final/shore-beam.png",
+  "sourceCrop": [
+    1188,
+    18,
+    216,
+    48
+  ],
+  "sourceSha256": "dfb161ffd708de2de31c588f5593727da0782fa89027c2d4614f48940095b9e3",
+  "palette": "assets/palettes/cargo-concept.png",
+  "changedNativePixels": 230,
+  "nontransparentBounds": [
+    60,
+    20,
+    120,
+    34
+  ],
+  "collisionChanged": false,
+  "geometryChanged": false,
+  "generator": "built-in imagegen reference edit; offline crop/nearest resize/palette quantization; generated differences only",
+  "protected": "original beam top/bottom, left rib/bolts, diagonal braces, mast and all geometry retained"
+}
