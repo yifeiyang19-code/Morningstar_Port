@@ -4,6 +4,8 @@
 - 私有工作树实际完整合成22a85c8c60fbfa2c6d9a652f689b9034be0d30ae，base=fc5e164；0实际冲突，changelog自动保全自身fa817旧FAIL行尾说明。合成阶段src/assets/tools逐blob等22a，未代选其他owner的核心/素材/8段音频实现；完整Core f5、VFX918/686、AI43及Audio91历史保留，AI正式Bootstrap仍0、UNWIRED与候选URL门控保持，main516未合未推。
 - 13组Console结构/实际Esc回调与两标准A/B工具语法通过，标准工具原封，既有断言没有删除/放宽。Root固定22a原39已独立PASS/0errors/exit0，原件 `C:/Morningstar_Port/tmp/integration-preview-1004/artifacts/acceptance/2026-10-04T15-54-57-860Z/`，不替代本人新头完整A/B。新组合实机/原canvas媒体待本次独立串行复验，旧ebf A15/B10与所有FAIL保持各自源范围。
 - Audio91现役ConsoleAudioAdapter已映射licensed CC0 UI确认/错误音（console-key-reject→cc0_ui_error，UI域），不再把本新源标为未接拒绝音；本UI录制audio=false，实际听感与Audio原生第二轮3!=4失败仍另验，不在此做第三轮或假称音频清理通过。继承91条raw/LFS pointer警告保留，不转换历史或add全部素材。
+- 固定bd68首A15已独立PASS/0errors/exit0，16:03:12.733Z–16:04:50.940Z，241生产项manifest7532a1901cec316d770c1474ddb04474edf087b2bf7a96a9327d098f8579c0ae、diskSourceChanges=[]；开台59.984FPS/world.UI=.20，原canvas22036807B/SHA1e327b185600613670f538606cb9c099a7cd7b011ddd8ca30ea530d31fa9f2e4、trace34919257B/SHA9594070da6d1fbe6827855c758d4a78c88b171ead093ee622e26cfc0bc31933a，媒体正常停止/无error/画布保持。原件 `C:/Morningstar_Port/tmp/worktrees/console-ui/artifacts/acceptance/console-panel/2026-10-04T16-03-12-732Z/`；Gitstatus只读探针受继承raw/LFS写临时权限拒绝，不是pageerror或生产修改，全部241源守卫已完成。
+- 随后只读识别旧音频观察器两处预期边缘，标准A/B共用measure的3项播速/音高断言保留：按真实voice.clockDomain（旧缺省按bus）及min(worldScale,worldDelta/uiDelta)比较，零UI delta按原尺度回退，世界暂停/零有效进度不向Phaser要求rate0。不改生产Mixer/Clock。5个fixture调用真实Audio原型syncTrackClock与新验收函数，50ms帽闭/开、200ms恢复首帧、sfx/UI过渡、零UI delta全部正例及错误播速负例通过，UI错误detune亦拒绝，旧缺域bus兼容通过；13组与语法保持。此类fixture不充实机；已过bd68稳定窗不称50ms/过渡音实测，新工具封存后A/B再独立复验。
 
 ## 2026-10-04 console-ui：完整974来源兼容与正式热夹具（已实现待验收）
 
