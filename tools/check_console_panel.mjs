@@ -146,6 +146,15 @@ check('prerender consumes late art signatures once while preserving closed and c
  assert.equal(scene.art.invalidate(),'art');assert(view.terrainSignaturePending);view.stopObservingTerrain();assert.equal(scene.art.invalidate,originals.invalidate);assert.equal(scene.arena.sync,originals.sync);assert.equal(view.terrainObservers.length,0);assert.equal(view.terrainSignature,null);assert(!view.terrainSignaturePending);
  view.disposed=true;const reads=signatureReads;assert.equal(view.refreshPendingTerrainSignature(),false);assert.equal(signatureReads,reads,'Destroyed observers do not sample or render again');
 });
+check('scene Escape keeps production export exclusive and uses the core open state',()=>{
+ const source=fs.readFileSync(path.join(root,'src/Scenes/FullPortScene.js'),'utf8'),callback=source.match(/this\.onEscapeKey=(\(\)=>\{[^\r\n]+\});/);assert(callback);
+ const calls=[],scene={exporting:true,consoleRules:{isOpen:true,close(reason){calls.push(['close',reason]);}},overviewOpen:false,toggleOverview(){calls.push(['overview']);},scene:{start(name){calls.push(['scene',name]);}}};
+ const escape=vm.runInNewContext('(function(){return '+callback[1]+';})').call(scene);
+ escape();assert.equal(calls.length,0,'Exporting must prevent core close and camera restoration');
+ scene.exporting=false;escape();assert.equal(JSON.stringify(calls),JSON.stringify([['close','manual']]));calls.length=0;
+ scene.consoleRules.isOpen=false;scene.overviewOpen=true;escape();assert.equal(JSON.stringify(calls),JSON.stringify([['overview']]));calls.length=0;
+ scene.overviewOpen=false;escape();assert.equal(JSON.stringify(calls),JSON.stringify([['scene','MenuScene']]));
+});
 console.log(`PASS formal console structural checks: ${groups} groups.`);
 console.log('Real ×0.20 clock ratio, 200ms recovery, open/offline battery freeze, closed-world regeneration and unique core events require acceptance_console_panel.cjs.');
 console.log('Real E/D/S/A route, seven-region inputs, live feeds, actual hit close, cleanup, capture and ten-second ≥55 FPS remain in the acceptance harness.');

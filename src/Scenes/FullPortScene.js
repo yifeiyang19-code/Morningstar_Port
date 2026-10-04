@@ -96,7 +96,7 @@ export default class FullPortScene extends Phaser.Scene {
    this.scavengerPresentation=new ScavengerPresentation(this);
    this.onMapKey=()=>{if(!this.consoleRules?.isOpen)this.toggleOverview();};
    this.onRestartKey=()=>{if(!this.exporting)this.scene.restart();};
-   this.onEscapeKey=()=>{if(this.consoleRules?.isOpen){this.consoleRules.close('manual');return;}if(!this.exporting)this.overviewOpen?this.toggleOverview():this.scene.start('MenuScene');};
+   this.onEscapeKey=()=>{if(this.exporting)return;if(this.consoleRules?.isOpen){this.consoleRules.close('manual');return;}this.overviewOpen?this.toggleOverview():this.scene.start('MenuScene');};
    this.input.keyboard.on('keydown-M',this.onMapKey);this.input.keyboard.on('keydown-R',this.onRestartKey);this.input.keyboard.on('keydown-ESC',this.onEscapeKey);
    const uiRoots=this.uiRoots=[this.hud,this.overview,this.miniMap,this.miniMarker,this.encounter.banner,this.encounter.energyView.root];this.uiCamera=this.cameras.add(0,0,this.scale.width,this.scale.height);this.cameras.main.ignore(uiRoots);const seen=new WeakSet();
    this.routeCameras=()=>{for(const o of this.children.list){if(seen.has(o))continue;seen.add(o);if(!uiRoots.includes(o))this.uiCamera.ignore(o);}};this.routeCameras();this.events.on('postupdate',this.routeCameras);

@@ -1,4 +1,77 @@
 # Morningstar Port — 进度记录
+## 2026-10-04 console-ui：完整974来源兼容与正式热夹具（已实现待验收）
+
+- 私有分支实际704ccbda双父246679c/97496完整合成，7文件15块冲突的working/stage1/2/3保存在 `C:/Morningstar_Port/tmp/worktrees/console-ui/artifacts/mail/ui-source-composition-97496/`；PlayerController沿现任rules.isOpen，Scene使用中央UI钟、真实provider与成对M/R/Esc清理。所有其它src/assets逐blob等974，唯一生产差异为保留exporting期间Esc先返回，防止规则close恢复UI相机污染导出；未改main或推送。
+- 新A加入生产Capture原readback等待期间真实Escape。首跑 `artifacts/acceptance/console-panel/2026-10-04T14-20-59-096Z/` 前九组PASS、errors0，关/开59.984/59.982FPS，后在观察器释放回调把完整renderer返回浏览器桥而Node `ERR_STRING_TOO_LONG` 退出1；原result/PNG保持FAIL。已落盘真实frame3847/exporting=true/rulesOpen=true/panelOpen=true/worldUIVisible=false/hudVisible=false，手工207源比对零变化；媒体未正常关闭，无完整录像或trace交付。进程核对确认自有Playwright已自动关闭后只释放本人nonce。仅修测试释放函数返回undefined与桥调用不返回对象，不改生产或放宽断言。
+- 标准B按真实thermal/heatOptions能力分支；正式Dock使用Core059已采集的真实I1-E/D/I2-E、实际地板/全碰撞体/头顶净空校验及明示控制台设置定位，自然I2后3250ms再E/4；legacy原启动保持。新增原生engine-start-attempt/engine-boss-dissipation观察与P profile/.02账本，不放入console协议唯一事件断言；原201个assert表达式全部保留，新223个，门户及其后所有case原字节不变。原fire+13000/21000超时/单全港命中/HP/slow/温度断言仍保持。
+- 13组结构/导出Esc正负控、语法、实际release回调只调用一次且返回undefined均通过。完整源固定ebf403a6，A15与B10已独立实机通过；不借旧DFA/CABIN/26或Core811 artifact结果转授。C/D、素材、主观和拒绝音未放行。历史EOF/LFS raw警告保存，继承素材未重新转换或改写历史。
+- A原件 `C:/Morningstar_Port/tmp/worktrees/console-ui/artifacts/acceptance/console-panel/2026-10-04T14-31-51-144Z/`：14:31:51.145Z–14:33:26.757Z，15/15 PASS_A_CORE、errors0、exit0；真实G/E/D/S乘梯、A到总控台/E、七区/滚轮/右拖、电量/双钟、1280↔1920、实际hurt25及原生Rush125关闭、R清理通过。生产Capture真实Escape在frame3841/exporting与rules/panel均true、UIcamera/HUD均false，原snapshot出PNG后完整恢复。首维修目标正式provider的[15740,5880,640,48]同帧碰撞/主屏/缩略图更新；此elapsedMs夹具不称六段自然15秒或全部七承托像素验收。开台十秒59.996FPS、世界/UI=.20。
+- B原件 `C:/Morningstar_Port/tmp/worktrees/console-ui/artifacts/acceptance/console-panel-b/2026-10-04T14-33-58-705Z/`：14:33:58.706Z–14:35:53.523Z，10/10 PASS_B_CORE、errors0、exit0。八效果真实键鼠发动、Space落台、炮台两次自然八秒、普通/狂暴EMP、三路G/电梯/摆渡、传送门真实A进入、分身实际感知/天基炮命中不假学习、M/R、19/21CSS点拖分界/八种取消/无电拒绝通过。正式I1-E/D/I2-E两次原生accepted，I2至真实4发动3297.56世界ms；之后自然13000世界ms升温、全港单次暴露/HP/减速断言通过，实际engine/P温度.7190643、global=.70、P耗散1500ms/.02事件与Energy.heatDrainBonus=.02相符。开台十秒59.893FPS、世界/UI=.20；M时UI633.25ms、world/audio0。明示初始定位与狂暴phase夹具不称全图去回程、自然12分钟狂暴或自然完整热周期。
+- 两场同HEAD ebf403a6、207生产源项manifest `37c6b9870205091687b9312b98879b70e3b61d2a40bbd4dbdd63992464e4c80b`、diskSourceChanges=[]；原Phaser canvas1920×1080/20fpsVP8/audio=false，均stopRequested=true/error=null/原画布保留。A video22,175,572B/SHA256fd12f6d939602e7a13dfa94f41852f74f1b96794da385bc748a540d8759edf9a、trace34,959,636B/SHA256797e83d9a943b1b30f73e07847e94f3ba1bc60382b153ef2ee5e4c3655f4bf5e；B video32,892,742B/SHA25664df1df6fe28ce86de9ea0e43cbfaf1fe6b1cf633deb9bf902f0ce909eac373a、trace36,879,177B/SHA25614c12eff6c77f450b0d6f2f539e6b6f486603b9a1e3c59cfc05652e69fda53bc。落盘哈希复核一致、进程exit0后仅释放本人935b5224锁。当前974完整来源独立通过不转授来信IN075的04e新核心来源；main516仍未合未推。
+
+## 2026-10-04 console-ui：同源完整A15与B10交付（已实现待验收）
+
+- 当前生产529源不变，02cdbc9工具完整B10/10 `PASS_B_CORE`、errors0、exit0，12:44:26.336Z–12:46:10.638Z；证据 `C:/Morningstar_Port/tmp/worktrees/console-ui/artifacts/acceptance/console-panel-b/2026-10-04T12-44-26-335Z/`。真实数字1–6、LMB点天基炮/拖临时平台与Space上穿落台/D走离、首次和复用两次自然八秒炮台（首次80枚0.5）、普通/狂暴EMP、三路G/电梯/摆渡、真实CABIN内13秒热量单暴露/HP/减速、真实A进传送门/重入保护/Boss排除、分身实际感知/玩家武器击Boss后不假学习、M世界冻结及R全部清理通过。初始摆位/规划隔离/原生按钮夹具均明示，不是全图通行或新版五区热/正式Dock六段证明。
+- 真实CSS19/21分别只发orbital/platform，八种取消（切区/缩放/右拖/resize/关闭/受击/断电/无效目标）恰一事件且不收费；6选点优先、repeat不重复、无电七次拒绝/灰闪反馈、pending后R清理通过。16次测试观察器清理均通过，旧core/effects销毁、pending=null、旧UI listener/object=0、原canvas保持。开台十秒59.976FPS、两feed约20Hz、世界/UI0.20；M短窗UI推进649.85ms、原生delta633.24ms（差16.61一帧），世界/音频0，保留原暂停规则，未用世界停止的音频计数替代UI。
+- 源码集合SHA256 `0ce7d305a56f43f4a09c03f748eb38c40aadf19af02fc594da498873d2d8b667`、diskSourceChanges=[]，与529 A15实机目录 `C:/Morningstar_Port/tmp/worktrees/console-ui/artifacts/acceptance/console-panel/2026-10-04T12-20-58-666Z/` 同源（A开台59.990FPS、双feed20.030Hz）；A原工具SHA7bf1a66，B本次宿主A工具SHA29722748/B1eb6d8b1/checker2975729d，原历史证明哈希不回填。全阶段原canvas录像1920×1080/20fpsVP8/audio=false，29,715,860字节/98389.2ms、stop/error=null/原画布保留，SHA256 `39ee498ab26fb7f283f12259b07c8e52c5a5b180e20abdf763fb0bc3b0afcf7a`；trace33,544,087字节SHA256 `010de07f0e3b52f2d5d2f3ec0f1a31f289d13037945124398657ac93e739e3af`。媒体/browser关闭后释放自有锁，旧FAIL与局部PASS均保留。
+- 12组结构检查/语法/时序正负控通过，无新素材或音视频提交；LFS已检查，本次最终提交仅状态文档。main仍516为当前分支祖先，未合未推；组合版须按现任UI七文件精确来源（Console/View/checker529、Layout aaaf、Frames原、A02、Bb5d50）保留新核心/地图后独立复验，不用私有DFA依赖回盖新列车。观感、正式素材、拒绝音/听感及自由战斗仍另验，任务不标用户通过；后续C/D未放行，按信箱值守。
+
+## 2026-10-04 console-ui：B八组实机通过、M观察器修正（已实现待验收）
+
+- 固定b5d50b9、生产529源不变，实际完整B停止于第九M采样断言，前八组PASS、errors0、exit1，证据 `C:/Morningstar_Port/tmp/worktrees/console-ui/artifacts/acceptance/console-panel-b/2026-10-04T12-35-29-923Z/`。真实数字/鼠标八功能、热量13秒单暴露/HP/减速、传送门真实A进入与850ms重入保护、分身原感知/天基炮命中不假学习已通过；第九完整M/R与第十手势仍待完成，原FAIL不回填。
+- 原UI真实时钟在M时继续推进、worldPaused/worldDelta0、原音频paused；测试观察器却把UI期望复用了overview时停止的audioDelta，从而错误比较UI与0。新增独立uiDelta无条件累计，世界/音频原暂停条件与全部断言保持，measure先保存期望/实值再断言。实际观察器纯回调验证暂停/恢复/销毁边界、12组与语法通过；无生产时钟/音频/UI源码修改，529 A15完整实机仍对应原生产集合。
+- 原canvas录像26,827,012字节/90862.4ms、正常stop/error=null/原画布保留，SHA256 `51032541fd05ddc131a72314713d7f420f61025133bf6c813193bbba975c6757`；trace29,032,363字节SHA256 `fdd4a705f5ec33daf275a31548266bcf8f71e95614f24c384dd654f2aae566b4`。完整B待重新执行，不删除失败断言或修改既定规则，main未合未推。
+
+## 2026-10-04 console-ui：当前529 A完整通过、B热夹具待修（已实现待验收）
+
+- 签名修正后固定5291869，完整A15/15、errors0、exit0，实机 `C:/Morningstar_Port/tmp/worktrees/console-ui/artifacts/acceptance/console-panel/2026-10-04T12-20-58-666Z/`；10秒闭台60.002FPS、开台59.990FPS，两feed各201draw/20.030Hz、世界/UI0.20，源码SHA256 `0ce7d305a56f43f4a09c03f748eb38c40aadf19af02fc594da498873d2d8b667`、磁盘变化0。完整真实乘梯、七区、输入/电池、原生Rush125碰撞、同帧旧26码头修复/断桥与R清理通过；旧码头时序夹具不冒充新版六段/自然15秒。
+- 原canvas录像24,700,443字节/88655.3ms、正常stop/error=null/原画布保留，SHA256 `a08b65847f5fb17b8a27b57bb87c293a2e64320ef8118a005552bf915b9aac9f`；trace37,146,056字节SHA256 `26936dc5bc912e99e5c007b55d2e6c232b6ef8029fa864ea5c0f0f3014413576`。媒体/浏览器完整关闭后同源B执行，最终FAIL目录 `C:/Morningstar_Port/tmp/worktrees/console-ui/artifacts/acceptance/console-panel-b/2026-10-04T12-22-50-288Z/`，前五组实际通过，第六热量初始摆位失败、后续未执行，errors0、独立源哈希核对0变化。B录像22,005,413字节/SHA256 `aec1644c5982308fab30cca3ca9bdd384c6326ec4c9f63604cf14b7a3418086d`，trace23,693,049字节/SHA256 `62ad15bce62142260cd9728883118ddc31fc231e9c9f17b4061672067f191d70`。
+- 实际formal=false热判定用CABINpolygon x17080–19560/y5448–6432，工具误用粗bounds x13430–20730而把玩家/Boss放在13540/14040、feet6464；需要真实多边形内的native地面初始夹具，不改地图、时钟或热规则。此原因不与外部Core047旧underEast墙失败混为一谈，正式Dock/五区P仍待其新组合独立验收。热夹具已改为真实polygon/实际body净空/完整native floor支撑，实际回调离线正例与封闭负例通过、12组检查通过；本UI完整B待实机复验，不标用户通过，main未合未推。
+
+## 2026-10-04 console-ui：B四组实际通过与后续修正（已实现待验收）
+
+- 固定1665dd61实际B完整运行最终FAIL/退出1，目录 `C:/Morningstar_Port/tmp/worktrees/console-ui/artifacts/acceptance/console-panel-b/2026-10-04T12-11-44-974Z/`。前四组实际通过：生产八功能注册与E/Esc/D/Space、鼠标天基炮/真实单跳落台及D走离、首次和复用自然八秒炮台（首次80枚火力0.5）、普通/狂暴EMP；第五三路供电断言停止，后续未执行，errors0，独立sourceHashes逐文件比对变化0。原生录像19,950,186字节/64811.4ms、stop/error=null/画布保留，SHA256 `18fa969f542d23cffbe87b3c9b7cf30841c53b711477cf984e5af6055362d733`；trace21,377,468字节，SHA256 `bdd18c3a9bcc19881df6c3c19a23262c093cde5885c12931b470132cdda93880`。原P1截住落地的首轮FAIL另保留，不改为通过。
+- 原trace call@1256核证Crown/East已在目标层进入原生opening（door0.02307077、无乘客），West仍calling；工具漏合法opening，修正白名单同时补无乘客、停靠层、门进度断言与早落盘，不修改电梯。炮台名义8000.000000000001仅容许1e-7世界ms运算误差，真实等待与弱火力断言保留，不启用保底版。
+- 外部core固定5acedee/e848Dock正式第一段自然15秒失败数据仅证明关闭面板下源签名滞后：provider先sync，区域监听同帧后添back支撑，世界美术/碰撞正确；当前无开台DT像素证据，不称缓存画面缺图或正式六段通过。本UI已加入一次脏通知后prerender读取最终签名的最小修正，纯检查12组通过；未新增地形、规则、素材或事件监听。完成后A15/B10重验，旧A的完整PASS仍只对应旧封存源。
+
+## 2026-10-04 console-ui：固定核心与六键接线后的A完整复验（已实现待验收）
+
+- 固定0f0769d核心dfa与aaaf3bb输入源码，f65f1a8工具，完整15/15、errors0、退出0；实机目录 `C:/Morningstar_Port/tmp/worktrees/console-ui/artifacts/acceptance/console-panel/2026-10-04T11-46-40-137Z/`。真实G→电梯E/D/S→B2台前A/E，闭台10s60.050FPS、开台59.994FPS，两路各201次/19.998Hz、402复用帧、世界/UI0.20；原生Rush首警800ms、实际125碰撞关闭、旧码头修复frame5119/断桥frame5228同帧像素与真实碰撞、静态sync负控及R全部清理通过。当前码头为明示temporary-26-target-compatibility；真实T/E启动生产队列，crew.elapsedMs专项仅验证同帧，不能当作新版六段或真实15秒施工通过。
+- 源码集合SHA256 `3892cc73c7d22ed9ae46435287eb5ab6682be86e4e4b66030fb1cdc46a0fce06`，A工具 `7bf1a66e57dbe43427ad7e2968d2fde93a504ce8e85c8f4c53daad8723395b78`，磁盘源码变化0。原game.canvas录像1920×1080/20fpsVP8、24,793,638字节/89417.5ms，正常stop/error=null/原画布保留，SHA256 `7955a55f153ba3cf24ddf5bf74372d6e5f8191e5c20d7dafd6396e577e6507de`；trace37,353,378字节、SHA256 `fef4b468805d1a2cbcab830c74ade828c897b51847c7cbb7c7a97f1f6eba9eda`。旧737ce1b的11-38-36-465Z仍FAIL：13前项及Rush125真实命中后，工具错误要求旧几何具备formal供方；未回填旧状态、不改地图，保留正式六段断言并适配真实旧供方后重跑。B10未跑、正式素材/拒绝音/观感仍另验，不标用户通过、未合并main。
+
+## 2026-10-04 console-ui：真实阶段A接线（已实现待验收）
+
+- 新建console-ui独立工作树与8013预览。从main516af26接入核心753e019/e12c444依赖和指定map-east7011f63/768a607，随后只接map-east3307365六份面板/检查文件；原已通过地图几何、素材、碰撞不改。
+- UI读取scene.consoleRules快照；E仅Encounter→Facilities，Esc代理核心关闭，UI只监听带core/source与consoleId的开关/电量事件，不重复发事件或推进时钟。世界20%、200真实ms恢复、开台/断电停回电归核心。UI容器注册真实时间域；六键/左键不生效。七区设施取景、外置整宽缩略条、调试文字过滤、50真实ms双feed与覆盖相机/地形清理沿用最新面板增量。
+- 纯检查时钟35、规则33、玩家时钟9、音频时钟和面板8组通过。真实核心专项9/9、浏览器错误0，证据 `C:/Morningstar_Port/tmp/worktrees/console-ui/artifacts/acceptance/console-rules/2026-10-04T08-17-26-601Z/`：标明台前定位夹具后真实E/Esc/D/空格/F/R，倍率0.20/200ms、电量与断电无积压、生产火力压制25实际伤害当帧关闭及重建清理；九张PNG，无录像，不作为地图通行或完整A证明。
+- 最终完整A15/15项、零浏览器错误、原画布录像和清理完成，进程exit0；证据 `C:/Morningstar_Port/tmp/worktrees/console-ui/artifacts/acceptance/console-panel/2026-10-04T10-14-52-414Z/`。从标明east/G起点真实A/D/E呼梯、D进舱、S下B2、A到台前；10秒闭台60.014FPS、开台59.998FPS，两feed19.966Hz，世界/UI比0.20。七区默认与右拖边界14张PNG、输入锁/真实电池与断电/resize/生产截图/25实际受击/ROOM追击/原核心Rush真实250碰撞当帧强关通过；维修frame4744、断桥frame4821同步刷新主屏/缩略条，负对照与碰撞保持；R清理旧rules/clocks、4相机、缓存/监听/包装并重建真实核心。测试观察器9c14db4只在shutdown解绑，不更改生产规则。
+- 最终源码集合SHA256 `30c948814234c390ba947357ed20f14140aa55976d5f116c46c1cff3a3e7f937`，工具 `dcb241d318bbcbe0677f5bd5cc915fdafe09e76369239b7b949fe8c41252b3ef`，验收期间磁盘源码变化0。原game.canvas录像 `video/canvas-live.webm` 23,326,829字节、101394.9ms、1920×1080/20fpsVP8，resize/R保留原画布且正常请求停止，无音轨；SHA256 `73249ce00b3488eaa399e35ca0c19284a356fa365ebd35d1d2d02dd8404372e8`。trace31,914,928字节、SHA256 `31fff34bc5902e3b24eaba05031a95432d0bc7850608b315a5b70cd4bba52810`。媒体仅本地，不提交。Claude003已放行完整A客观项，观感仍由用户判定，不标用户通过。
+- 较早08-49轮只通过前13项且无录像；旧工具7真实秒预算只推进1409.8世界ms，Claude002授权改7000世界ms/35000UIms看门狗，原伤害、碰撞、时钟和媒体断言保留。09-44原画布录像轮14项完成但R暴露测试postupdate空引用，已修测试观察器并由最终轮覆盖；integrator报告该轮曾有约1分钟重叠。10-01曾在BUSY锁下误启本agent进程，已仅终止自己进程、保留ABORTED证据；后续claim与启动同一条件分支，BUSY立即退出且不创建浏览器，最终轮实际独占锁。
+- 保留加载/停帧失败：world-clock08-19-47；panel08-21-28（setup-failure.md）、08-28-28（真实ready25.026秒/558请求已完成后frame83停帧，result/trace/video）、08-30-22（前四项真实输入通过）。08-53串行CDP录像仍在E开台后frame1574停帧，4项通过、闭台57.957FPS、零错误，原因未确定；已有录像4,806,845字节。按共享锁排队重跑，全部原断言保留，未为超时改生产实现；3cdc32c增加原game.canvas的20fpsVP8录像选项，7b8d840拒绝提前停录且媒体/关闭完成后才写PASS，尚待实机。
+- c86ce17按boss-core a8c7af5正式DATA同步B–D参数和集中推荐值，供电默认沿用已确认G/电梯/往返平台三路、15电；第四路稳定未确认、不注册或收费。规则33/面板8组通过，UI继续读真实snapshot，尚无正式效果或假fire。键6选点取消的单独入口仍待核心交接，已在信箱015请求已有接口数据。主生产接线42a0e77、工作方式授权记录397acbf。
+- 缓存整改a684a46已完整实机15/15、零错误、原画布录像和进程清理exit0，证据 `C:/Morningstar_Port/tmp/worktrees/console-ui/artifacts/acceptance/console-panel/2026-10-04T10-54-27-044Z/`。实际双feed密度统一K=424/s=0.20703125；同40块/原world footprint下Canvas28,764,160字节（27.43MiB），原1:1画布671,088,640字节（640MiB），减少95.714%；实际共享ArrayBuffer去重后读回另28,764,160字节，GPU/进程总内存不估。各10秒闭台59.974FPS、开台60.014FPS，双feed20.038Hz、world/ui0.20；wheel/resize真实旧对象销毁、原几何/相机/导出/受击/R及frame5008维修/frame5113切桥的同帧像素/碰撞/缩略图/负对照通过。仅清!o.scene文字引用，原断言保留；panel纯检查由8增至10组。
+- 缓存复验源码集合SHA256 `6443eb07603d1eb90590a292d8a740d62cd900ac6e5ad94482abbdab45536c91`；工具 `2f2120bdba6399d2cb5dea8fbf72c813b405080c0b9b3c906bf8104a2317edf1`；磁盘源码变化0。原canvas录像24,400,883字节/87869.2ms，SHA256 `654eee5e9fc31b9a3223b340eccd49780f492d2f318c76c9877ab48f28150f79`；trace36,858,819字节/SHA256 `f1835a9260735bf123cb585b4a385f38e5e1d91955b24ea2d511f150c933048c`。实际浏览器锁于10:54取得，finished10:56:02，原画布/R/正常stop和媒体校验完成，随后只释放自己的锁；媒体只留本地。原A与缓存观感仍由用户判定，不自行称概念图水准；按003缓存实机完成后直接做B/六键，固定core dfa取消接口DATA已收，离线面板候选实机许可false。正式素材、听感、自然EMP/狂暴和自由战斗另验；未合并main、未推送。
+
+## 2026-10-03 map-east：面板A骨架通过与取景修正（已实现待验收）
+
+- 用户通过范围仅为当前占位界面骨架；七区默认取景、边界平移、缩略条与破坏/修复即时刷新需修正，完整阶段A、正式素材及阶段B–E没有随此次确认通过。规则同轮写入AGENTS与design-spec3.9，旧骨架证据见下条。
+- 面板矩形独立于共享REGIONS，分别向map-art、map-dock、map-bridge确认范围和设施锚点；由map-east写入region-boundaries文档及面板专用配置，几何和区域判定保持。核心接口已有，但本轮按用户指定先修取景；假数据标记继续保留，不合并main。
+
+- 新增FullPortConsoleFrames专用七矩形/设施焦点/填充轴，负责人确认值写入region-boundaries：west[96,0,3200,6376]、underWest[96,6272,11288,1648]、cargo[3136,512,9216,5888]、dock[11850,2300,9300,5700]、defense[22016,0,7360,6376]、east[29344,0,3136,6376]、bridge[160,-640,32288,2304]。REGIONS/共享几何不改；打开/切区重置，框内Boss优先，否则设施。两塔填宽、桥填高；码头cover在当前主屏比例下填宽，覆盖船底7900并留100余量，向上平移可见预留5F；B2 Boss仍归EAST面板但框外焦点回退到悬浮平台。
+- 主屏角落新增真实静态地形缩略条、当前视口及框内Boss/玩家标记；只在切区/地形版本变化时重绘小纹理。取消100ms分块轮询，包装既有art.invalidate/arena.sync，全部postupdate后在prerender同帧合并更新可见复制块与缩略图，不改原renderer。实际码头生产修复frame3668重画24块、断桥生产切断frame3739重画8块，各块一次；主屏/缩略图像素哈希改变，脏/绘制帧相同，无变化sync不重绘。地形夹具仅独立验证生产变化（明确初始位置/等待加速），不作为路线通行证明。
+- 最终check_console_panel.mjs 8/8组、check_east_lift_interface.mjs通过；完整实操15/15步、浏览器错误0。真实AD/E/D/S到B2台前，A/D七区端点、滚轮/RMB、切回默认、E/Esc、假provider不写世界、1280→1920、25小伤/Rush真实250碰撞强关、R清理覆盖。十四张1920×1080图均来自真实A/D切换和RMB平移；cargo默认已到下界，改为实际平移到相反上界验证。R后旧11类监听/包装/相机清理；桥模块先销毁并还原原renderer时不复装失效包装。
+- 帧率在1920×1080同位置、默认CARGO（36个复制块）、真实世界×1，各采样10秒：完整录像轮关闭53.46→打开34.57 FPS；独立无录像/无trace轮各预热约5秒，关闭60.04→打开48.04 FPS。Edge154.0.4258.53/headless、Node24.19、14700HX；这仍是面板性能开销与波动，不能宣称稳定60或用此前高值替代。真实×.20/回电/音频域尚未接入，不据此推断正式双时钟性能。
+- 最终证据仅本地artifacts/acceptance/console-panel/2026-10-03T20-13-04-365Z/（十四原图、主屏裁切汇总、录像/trace/result）及2026-10-03T20-16-11-505Z/（无媒体FPS）。176份生产源码SHA256集合b38b8abd1774e83cd103b978d0cacbce56132c33445fe78d0593b5011747473b，两轮及磁盘一致；验收工具03aa87035d8f28b3d697c59ba8e7cfa3668a888d04a8f1f1d31a24a0d81e9806、静态工具356a1a2fc0774969d26b517fb4c1e04fc0ac34e0cf36b90a255387f070d6e7af。视频16528648字节/43ad16727e3bc393fe53cb381d11d86890284b3fdd7d9d04ecc612de1a0b96c0；媒体不提交，不新增LFS或>50MB文件。
+- 本轮20-01（Cargo边界已在原位）、20-02（renderCount误算镜头配置）、20-05（销毁snapshot缺字段）、20-08（桥自有销毁先还原renderer）辅助失败全部保留。只校正观察方式并增强生命周期断言，未删玩法断言、未改冻结生产源码；最终20-13全程通过。取景修正仍待用户判定；下一步接技能核心时间/电量/事件接口，不在UI自行实现规则，B–E未开始；仅提交map-east，不合并/推送main。
+
+## 2026-10-03 map-east：总控台面板A界面预览（骨架用户已通过；规则未接入）
+
+- 按2026-10-02用户任务及最新分工，在正式FullPortScene接入3个Console模块：E/Esc开关、任何实际正伤害强关、7区A/D不循环/默认Boss区、区域实时第二镜头/滚轮/RMB、ROOM实时房间、四信息块及六键名称/耗电/禁用状态。最小Scene/Encounter/Facilities/PlayerController接线只处理输入/清理/绘制范围，不改几何、伤害数值、电梯或已通过素材。
+- POWER100和WORLD TIME×.20明确标为PREVIEW DATA，provider()/snapshot()/setState只读适配显示；没有恢复/扣电、缩放世界、改音频或指令发动。preview开关/切区/电量事件附consoleId/source/uiMs/worldMs，六键不发fire。核心时钟接口已收到，控制台开关/电池接口尚未到位，未移入其分支或直接调用临时时钟入口；B–E未开始。
+- `check_console_panel.mjs`8组与`check_east_lift_interface.mjs`通过；`acceptance_console_panel.cjs`15步真实输入验证、浏览器/资源错误0。从已标注east/G起点真实AD/E/D/S下B2、A到台前；覆盖全部七区、鼠标缩放平移、E/Esc、六键不生效、只显示provider假37/.63、真实画布1280→1920、生产25小额伤害关闭及R清理。Boss门口初始位置/开启战斗/延迟随机攻击和一次Rush选招明确标为夹具，不改玩家位置/HP/钟；生产入室追踪、ROOM渲染两角色及真实Rush预警→冲撞→250伤害→hit关闭通过，不冒充自然全程自由战斗。
+- 只读终审发现远区炮台纹理原仅随玩家镜头刷新，本轮沿用原renderer和66世界ms，将绘制范围包含已开面板主屏；实际DEFENSE两炮台各4次刷新/66.6–66.7ms。1920×1080同机位各10秒关闭59.98、打开58.58 FPS，实际世界×1；本轮关闭trace资产/DOM快照降低记录开销，不能把旧35.69/22.24（并发污染）或59.08/51.41（高记录开销）与本轮差异称为生产性能提升。
+- 最终本地证据`artifacts/acceptance/console-panel/2026-10-03T19-36-09-299Z/`，175份生产源码与最终工作树一致，集合SHA256 `d3dc47d7b63c123cf1f19833141a7f6bd73f6bbcfd99259a903bcd38f24423ac`；录像/trace另存哈希。旧21-47完整但并发污染、21-48中断、21-54 Rush选招前距离等待超时及19-34日志取整误筛预警记录保留；最终仅清理新模块末尾空行/换行，并修测试为正式资格同步启动及与生产日志一致的取整观察，保留原伤害/清理断言，不为通过改玩法。过程PNG/录像/trace不提交，提交文件均小文本，不新增LFS媒体或>50MB文件。
+- 占位范围：相邻窄条只有名称、未做实时缩略画面；切区150ms淡入，正式主屏展开与素材待E；远区地形每100真实ms轮换一分块，损毁画面有刷新延迟，后续接脏块通知。8008预览恢复；只提交map-east，不合并或推送main。真实双时钟/回电/断电、音频域仍待核心规则接入，不将界面验收写成完整阶段A规则通过。
 
 ## 2026-10-03 boss-vfx：威吓与幻影仅临时接入录制（已实现待验收）
 
@@ -1184,6 +1257,21 @@
 - 用户明确“此版静态素材通过”，对应08ee7be本版展示的静态形状/材质/配色亮度/正式镜头尺寸及临时喷口与根汽拼接；确认已同步包README与接入说明。
 - 仅新增静态确认，不扩大为动态时序、冷却过程或整招实机通过；已有确认保持。未改图片/数据/代码，无需重复脚本或浏览器验收；未合main/推送，动态实机仍已实现待验收。
 - AGENTS确认同步此前因原任务只读边界被自动审批拒绝；随后用户明确回复“允许”仅同步这条静态确认，已写入AGENTS.md第2.5节，未扩大其他文件授权或动态验收范围。
+
+### 2026-10-04 console-ui 固定效果核心实际合入（2026-10-04T11:11:21.130Z，已实现待验收）
+
+- 私有console-ui实际merge固定dfa88c4829abf382e83cd23fad065cee1f78cef6，提交0f0769d0bdc4e45ca20370ef7853e845f64d0406；11处conflict已解决，不是建议补丁。Scene保留现任UI双feed、唯一时钟与唯一E链、具名M/R/Esc清理及先UI后worldPause门控；正式Effects/Repair/Valves按worldframe一次更新。Encounter/Facilities的真实hit/offline、F、T与远程绘制沿固定core，正式类updateBoss/targetHit不被共享代理覆盖。
+- Core接口、cancelPending、最新参数、旧仪表盘退休及修复依赖完整合入；未带入dfa之后的高跳/阀门改动。FullPortRepairTerrain仅去除末尾冗余空行。接口文档保留现任A/缓存客观证据及Claude003推进范围，没有将旧A当新组合PASS。
+- 本树相关pure checks：Rules43、Time35、Player9、Sky13、Power34、Environment29、HeatApplication5、Decoy24、Rush29、RepairSquad41、Dock31、Bridge25、Terrain5均PASS；Scene语法及diff检查PASS，无未解决index。继承LFS媒体salvo2.96MB，LFS扫描1158项。
+- B与六键生产输入及新组合实机尚未完成，正式面板候选仍未加载。拒绝音当前无正式console-key-reject映射，沿真实事件留待音频owner；不借旧laser_charge_clean冒充拒绝音。
+- 回执两处029-fixed-core-merge-complete.md；已处理Claude003、IN035/037/038，不宣称解决了列车5fa+East八块源码，也不宣称列车原39组合PASS。一次跨聊天接口回执被自动审批拒绝（只授权文件信箱），未发送/未绕过，继续既定信箱。main516保持，无main合并或push。
+
+### 2026-10-04 console-ui B与六键生产接线（已实现待验收）
+
+- 三个UI模块接实际main DT worldPoint、20 CSSpx点/拖识别、1–5 begin/fire{}、6先begin再选脚底、真实取消及core拒绝灰显/抖动/日志；未改正式房间/视框/平台几何或栅格缓存。View originalVisible元数据改回实际保存的原值，并另列currentVisible；不改变相机所有权。
+- 源码审阅按固定Phaser3.80.1实际KeyboardPlugin/KeyMap发现数字绑定应为ONE…SIX，已修on/off；多pointer归属和touch CSS identifier匹配已修。修后构造器/真实事件/归属/repeat/真实核心身份/R清理10组纯复验PASS，原23契约组保持；正式可重跑checker由tools负责人纳入，未用这些pure替代实机。同行逐方法确认13个View缓存/路由/resize/flush方法保持，并只读解析固定0f核心闭包183 JS+9 JSON，语法/依赖零错误。
+- 正式拒绝音暂未映射，沿core console-key-reject交音频owner；不生成或借旧laser音。B与所有短按新的实机、15项A回归、原canvas录像仍待共享浏览器测试，不标用户通过、不合并main。
+
 
 ### 2026-10-04 map-dock：已通过主破口作为正式默认灰盒（已实现待验收）
 - 在map-dock同步main=516af26，提交9bb0b5f；四份原本未提交的确认文档完整备份于本地artifacts/night-1004/pre-sync-documents，并保留stash。恢复时以main为底仅接回码头确认，未回退跳跃、左塔、磁轨或井道喷流。
