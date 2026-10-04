@@ -1,5 +1,6 @@
 import {REGIONS} from './FullPortLayout.js';
 import {bridgeTarget,cutBridge} from './FullPortBridgeCut.js';
+import { notifyBossAttack } from './RepairAttackGeometry.js';
 
 // Trial cadence/footprint. Persistent unlimited bridge destruction and 300 damage are confirmed.
 export const FRACTURE_TUNING=Object.freeze({warning:1800,cutting:1200,recover:800,cooldown:30000,length:700,chunk:80,above:180,below:80});
@@ -39,6 +40,7 @@ export default class FullPortFracture {
   if(a.stage==='cutting'){
    const next=Math.min(a.right,a.left+(a.right-a.left)*Math.max(0,now-a.releasedAt)/t.cutting),previous=a.cursor;
    if(!a.hit&&next>previous&&fractureHits(s,a,previous,next)&&!s.playerController.blinkAbility.isBlinking){a.hit=true;e.hurt('断层裁决',{amount:300,cap:300,castId:a.id});if(this.action!==a)return true;}
+   if(next>previous)notifyBossAttack(s,{source:'boss',castId:a.id,attackId:'fracture',geometry:{type:'rect',rect:[previous,a.y-t.above,next-previous,t.above+t.below]}});
    a.cursor=next;a.sprite.setPosition(next,a.y-60);
    if(next-a.cutTo>=t.chunk||next>=a.right){const from=a.cutTo,removed=cutBridge(s,a.target,from,next);a.removed+=removed;a.cutTo=next;e.log('fracture-cut',{castId:a.id,left:from,right:next,removed,total:a.removed});}
    if(next>=a.right){a.stage='recover';a.recoverAt=now;a.sprite.destroy();a.sprite=null;}

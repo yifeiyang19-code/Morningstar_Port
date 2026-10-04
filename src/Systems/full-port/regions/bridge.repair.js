@@ -1,0 +1,30 @@
+// 2026-10-03: authorized repair manifest; this data creates no terrain.
+// Repairable rects are original deck segments, not construction hitboxes.
+// Native gap rects are exclusion envelopes and must never be restored.
+export default [
+ {id:'BR-01',rect:[3232,128,976,80],order:0,seconds:20,native:false},
+ {id:'BR-02',rect:[4208,128,976,80],order:1,seconds:20,native:false},
+ {id:'BR-G01',rect:[5184,128,326,272],order:2,seconds:0,native:true},
+ {id:'BR-03',rect:[5510,320,987,80],order:3,seconds:20,native:false},
+ {id:'BR-04',rect:[6497,320,986,80],order:4,seconds:20,native:false},
+ {id:'BR-05',rect:[7483,320,987,80],order:5,seconds:20,native:false},
+ {id:'BR-G02',rect:[8470,320,4490,240],order:6,seconds:0,native:true},
+ {id:'BR-06',rect:[12960,480,1045,80],order:7,seconds:20,native:false},
+ {id:'BR-07',rect:[14005,480,1045,80],order:8,seconds:20,native:false},
+ {id:'BR-08',rect:[15050,480,1045,80],order:9,seconds:20,native:false},
+ {id:'BR-09',rect:[16095,480,1045,80],order:10,seconds:20,native:false},
+ {id:'BR-G03',rect:[17140,288,360,272],order:11,seconds:0,native:true},
+ {id:'BR-10',rect:[17500,288,910,80],order:12,seconds:20,native:false},
+ {id:'BR-11',rect:[18410,288,910,80],order:13,seconds:20,native:false},
+ {id:'BR-12',rect:[19320,288,910,80],order:14,seconds:20,native:false},
+ {id:'BR-13',rect:[20230,288,910,80],order:15,seconds:20,native:false},
+ {id:'BR-G04',rect:[21140,128,360,240],order:16,seconds:0,native:true},
+ {id:'BR-14',rect:[21500,128,1024,80],order:17,seconds:20,native:false},
+ {id:'BR-15',rect:[22524,128,1024,80],order:18,seconds:20,native:false},
+ {id:'BR-16',rect:[23548,128,1024,80],order:19,seconds:20,native:false},
+ {id:'BR-17',rect:[24572,128,1024,80],order:20,seconds:20,native:false},
+ {id:'BR-G05',rect:[25596,128,360,80],order:21,seconds:0,native:true},
+ {id:'BR-18',rect:[25956,128,1140,80],order:22,seconds:20,native:false},
+ {id:'BR-19',rect:[27096,128,1140,80],order:23,seconds:20,native:false},
+ {id:'BR-20',rect:[28236,128,1140,80],order:24,seconds:20,native:false},
+];

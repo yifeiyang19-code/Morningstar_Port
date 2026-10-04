@@ -35,7 +35,9 @@ export default class RampTraversal {
     const prev=this.previous||{x:b.prev.x+b.halfWidth,bottom:b.prev.y+b.height};
     // A teleport must never be mistaken for a sweep through a ramp.
     if(Math.abs(prev.x-b.center.x)>180||Math.abs(prev.bottom-b.bottom)>220){this.contact=null;record();return;}
-    const candidate=chooseRamp(s.layout.stairs,b,prev,this.contact,new Set(this.excluded.keys()),r=>!r.requiresB||s.facilities?.returnUnlocked);
+    // Console surfaces are player-only: never add them to Boss/attack terrain.
+    const surfaces=[...s.layout.stairs,...(s.consoleEffects?.platformSurfaces()??[])];
+    const candidate=chooseRamp(surfaces,b,prev,this.contact,new Set(this.excluded.keys()),r=>!r.requiresB||s.facilities?.returnUnlocked);
     this.contact=null;
     if(candidate){
       const {r}=candidate;let y=candidate.y;

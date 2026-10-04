@@ -41,6 +41,17 @@ async function step(name, action) {
 }
 (async()=>{
  try {
+  const mainFile=path.join(root,'src','main.js'),source=sources.get(mainFile).toString('utf8'),marker='new Phaser.Game(config);';
+  assert.equal(source.split(marker).length,2,'Acceptance hook marker changed');
+  // Test-only response hook: the source file and its captured hash are unchanged.
+  const hookedMain=Buffer.from(source.replace(marker,`const acceptanceGame = new Phaser.Game(config);
+window.__acceptance = {
+ scene: () => acceptanceGame.scene.getScene('FullPortScene'),
+ read() {
+  const s=this.scene(), b=s?.player?.body, f=s?.facilities, e=s?.encounter;
+  return {ready:!!s?.ready,frame:acceptanceGame.loop.frame,clock:e?.clock,x:b?.center.x,y:b?.bottom,grounded:!!(b?.blocked.down||b?.touching.down),vy:b?.velocity.y,jumps:s?.jumpCount,overview:s?.overviewOpen,paused:s?.physics?.world?.isPaused,inspection:s?.inspection,hp:e?.hp,parryStart:e?.parryStart,g:f?.gDone,gRemaining:f?.gRemaining,a:f?.aDone,b:f?.bDone,qte:f?.qte?{index:f.qte.index,cycle:f.qte.cycle,key:f.qte.sequence[f.qte.index]}:null,zoom:s?.cameras?.main?.zoom,canvas:[acceptanceGame.canvas.width,acceptanceGame.canvas.height],logs:e?.audit?.slice(-30)};
+ }
+};`));
   server=http.createServer((req,res)=>{
    let file;
    try { file=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname)); } catch {res.writeHead(400).end();return;}
@@ -48,7 +59,7 @@ async function step(name, action) {
    if(file===root)file=path.join(root,'index.html');
    const types={'.js':'text/javascript','.mjs':'text/javascript','.html':'text/html','.json':'application/json','.png':'image/png','.svg':'image/svg+xml','.mp3':'audio/mpeg','.wav':'audio/wav'};
    const send=(err,data)=>{if(err){res.writeHead(404).end();return;}res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream','Cache-Control':'no-store'});res.end(data);};
-   if(sources.has(file))send(null,sources.get(file));else fs.readFile(file,send);
+   if(file===mainFile)send(null,hookedMain);else if(sources.has(file))send(null,sources.get(file));else fs.readFile(file,send);
   });
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   const {chromium}=playwright();
@@ -60,28 +71,24 @@ async function step(name, action) {
   page.on('console',m=>{report.console.push({type:m.type(),text:m.text()});if(m.type()==='error')report.errors.push(m.text());});
   page.on('requestfailed',r=>report.errors.push(`${r.url()}: ${r.failure()?.errorText}`));
   page.on('response',r=>{if(r.status()>=400)report.errors.push(`${r.status()} ${r.url()}`);});
-  // Test-only hook: no production file changes, query-string-safe route, fail if marker drifts.
-  await page.route('**/src/main.js*',async route=>{
-   const response=await route.fetch(), source=await response.text(), marker='new Phaser.Game(config);';
-   if(source.split(marker).length!==2)throw new Error('Acceptance hook marker changed');
-   await route.fulfill({response,body:source.replace(marker,`const acceptanceGame = new Phaser.Game(config);
-window.__acceptance = {
- scene: () => acceptanceGame.scene.getScene('FullPortScene'),
- read() {
-  const s=this.scene(), b=s?.player?.body, f=s?.facilities, e=s?.encounter;
-  return {ready:!!s?.ready,frame:acceptanceGame.loop.frame,clock:e?.clock,x:b?.center.x,y:b?.bottom,grounded:!!(b?.blocked.down||b?.touching.down),vy:b?.velocity.y,jumps:s?.jumpCount,overview:s?.overviewOpen,paused:s?.physics?.world?.isPaused,inspection:s?.inspection,hp:e?.hp,parryStart:e?.parryStart,g:f?.gDone,gRemaining:f?.gRemaining,a:f?.aDone,b:f?.bDone,qte:f?.qte?{index:f.qte.index,cycle:f.qte.cycle,key:f.qte.sequence[f.qte.index]}:null,zoom:s?.cameras?.main?.zoom,canvas:[acceptanceGame.canvas.width,acceptanceGame.canvas.height],logs:e?.audit?.slice(-30)};
- }
-};`)});
-  });
-  await page.goto(`http://127.0.0.1:${server.address().port}/?scene=rework&combatLog=1`);
+  const cachedEngine=path.join(process.env.LOCALAPPDATA||'','Temp/morningstar-phaser-3.80.1.js');
+  if(fs.existsSync(cachedEngine)){
+   const bytes=fs.readFileSync(cachedEngine);assert(bytes.includes(Buffer.from('3.80.1')),'Pinned Phaser cache version');
+   report.engine={version:'3.80.1',sha256:crypto.createHash('sha256').update(bytes).digest('hex'),source:'Exact pinned CDN cache'};
+   await page.route('https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js',route=>route.fulfill({status:200,contentType:'text/javascript',body:bytes}));
+  }
+  await page.goto(`http://127.0.0.1:${server.address().port}/?scene=rework&combatLog=1`,{waitUntil:'domcontentloaded',timeout:60000});
   await wait(()=>window.__acceptance?.read().ready,null,60000);
+  const fixtureFloors=await page.evaluate(async()=>{const {FLOORS}=await import('./src/Systems/full-port/regions/shared.js');return {...FLOORS};});
+  report.fixtureFloors=fixtureFloors;
 
   const castState=()=>page.evaluate(()=>{const s=window.__acceptance.scene(),e=s.encounter,a=window.phantomCast;return {clock:e.clock,hp:e.hp,parries:e.parries,stunUntil:e.stunUntil,inView:e.canBossAttack(),active:e.pressure.arsenal.action?.kind,viewStopped:a?.viewStopped,strikes:a?.strikes.map(q=>({index:q.index,sx:q.sx,ex:q.ex,x:q.previous,feet:q.feet,hitY:q.hitY,facing:q.facing,released:q.released,hit:q.hit,done:q.done,warningFrame:q.warning?.frame?.name,warningAlpha:q.warning?.alpha,endedAt:q.endedAt,line:{count:q.warningLine.objects.length,alive:q.warningLine.objects.filter(o=>o.active).length,first:q.warningLine.objects[0]?{x:q.warningLine.objects[0].x,y:q.warningLine.objects[0].y,alpha:q.warningLine.objects[0].alpha,frame:q.warningLine.objects[0].frame.name,scale:q.warningLine.objects[0].scaleX,depth:q.warningLine.objects[0].depth}:null}})),p:{x:s.player.body.center.x,feet:s.player.body.bottom},logs:e.audit.filter(r=>r.at>=window.phantomStart)};});
-  async function fresh(x=6500,feet=7808,bossOffset=400){
+  async function fresh(x=6500,feet=fixtureFloors.B2,bossOffset=400){
    await tap('r');await wait(()=>window.__acceptance.read().ready&&window.__acceptance.read().inspection);
    await page.evaluate(({x,feet,bossOffset})=>{const s=window.__acceptance.scene();s.place(s.player,x,feet);s.place(s.boss,x+bossOffset,feet);},{x,feet,bossOffset});
    await frames(6);await page.locator('[data-combat]').click();
    await page.evaluate(()=>{const e=window.__acceptance.scene().encounter;e.nextAttack=Infinity;});
+   await page.evaluate(()=>{const s=window.__acceptance.scene();window.phantomEvents=[];for(const name of ['phantom-release','phantom-pass-terrain','phantom-hit','phantom-parried'])s.events.on(name,data=>window.phantomEvents.push({kind:name,...data}));});
   }
   async function start(direction){
    await tap(direction==='right'?'d':'a');
@@ -114,21 +121,24 @@ window.__acceptance = {
    await page.screenshot({path:path.join(out,'parry-full-flight.png')});
    const done=await ended(),shots=done.logs.filter(r=>r.kind==='slash-strike');assert.equal(shots.length,6);for(let i=1;i<6;i++)assert(Math.abs(shots[i].at-shots[i-1].at-700)<55);
    assert(done.strikes.every(q=>q.done&&Math.abs(q.x-q.ex)<.001));assert(done.hp>=report.right.hp-540);report.rightResult=done;
+   const observed=await page.evaluate(()=>window.phantomEvents);assert.equal(observed.filter(r=>r.kind==='phantom-release').length,6);assert.equal(observed.filter(r=>r.kind==='phantom-parried').length,1);assert.equal(observed.filter(r=>r.kind==='phantom-hit').length,5);assert(observed.filter(r=>r.kind==='phantom-hit').every(r=>r.amount===90));report.rightEvents=observed;
   });
   await step('left-mirror-full-crossing-and-six-single-hits',async()=>{
    await fresh();report.left=await start('left');await frames(4);const a=await castState();assert(a.strikes[0].sx>a.p.x+1500&&a.strikes[0].ex<a.p.x-1500);assert(a.strikes.every(q=>q.facing===-1));assert(a.strikes[0].line.alive>60);assert.equal(a.strikes[0].line.first.x,a.strikes[0].ex);await wait(()=>window.__acceptance.read().clock>=window.phantomStart+1050);report.leftWarningPixels=await visibleWarningPixels('left-warning.png');
    await wait(()=>window.phantomCast.strikes[0]?.released);await page.screenshot({path:path.join(out,'left-release.png')});
    const done=await ended();assert.equal(done.strikes.filter(q=>q.released).length,6);assert(done.strikes.every(q=>q.done&&q.hit&&Math.abs(q.x-q.ex)<.001));const hits=done.logs.filter(r=>r.kind==='player-hit'&&r.source==='Slaughter');assert.equal(hits.length,6);assert.equal(hits.reduce((n,r)=>n+r.amount,0),540);report.leftResult=done;
+   assert.equal(done.logs.filter(r=>r.kind==='phantom-hit').length,6);assert.equal(done.logs.filter(r=>r.kind==='phantom-release').length,6);
   });
   await step('existing-cargo-terrain-never-stops-phantoms',async()=>{
-   await fresh(3220,6272,-400);await start('right');await frames(4);
+   await fresh(3220,fixtureFloors.G,-400);await start('right');await frames(4);
    report.terrain=await page.evaluate(()=>{const s=window.__acceptance.scene(),q=window.phantomCast.strikes[0];return s.arena.solidRects.filter(r=>r[0]<q.ex&&r[0]+r[2]>q.sx&&r[1]<q.feet-8&&r[1]+r[3]>q.feet-s.boss.body.height).map(r=>[...r]);});assert(report.terrain.length>0,'fixture must contain actual obstructing cargo/structure');
    await wait(()=>window.phantomCast.strikes[0].released&&window.phantomCast.strikes[0].previous>window.__acceptance.scene().player.body.center.x+200);await page.screenshot({path:path.join(out,'terrain-flight.png')});
    const done=await ended();assert.equal(done.strikes.length,6);assert(done.strikes.every(q=>q.done&&Math.abs(q.x-q.ex)<.001));report.terrainResult=done;
+   assert(done.logs.some(r=>r.kind==='phantom-pass-terrain'&&r.terrain.length===4&&Number.isFinite(r.x)&&Number.isFinite(r.y)),'actual cargo crossings emit subscribed terrain positions');report.terrainEvents=await page.evaluate(()=>window.phantomEvents.filter(r=>r.kind==='phantom-pass-terrain'));
   });
   await step('real-Space-evades-first-locked-flight',async()=>{
    await fresh();await start('right');await wait(()=>window.phantomCast.strikes[0]?.released);await tap('Space');
-   await wait(()=>window.__acceptance.scene().player.body.bottom<7700);await page.screenshot({path:path.join(out,'jump-evade.png')});
+   await wait(feet=>window.__acceptance.scene().player.body.bottom<feet-108,fixtureFloors.B2);await page.screenshot({path:path.join(out,'jump-evade.png')});
    await wait(()=>window.phantomCast.strikes[0].previous>window.__acceptance.scene().player.body.center.x+180);assert.equal(await page.evaluate(()=>!!window.phantomCast.strikes[0].hit),false);report.jump=await castState();
   });
   await step('environment-stun-keeps-released-flight-moving',async()=>{
@@ -138,7 +148,7 @@ window.__acceptance = {
    const done=await ended();assert.equal(done.strikes[0].x,done.strikes[0].ex);assert(done.clock<done.stunUntil);assert.equal(await page.evaluate(()=>window.__acceptance.scene().boss.anims.currentAnim.key),'boss_hurt_anim');assert(await page.evaluate(()=>{const e=window.__acceptance.scene().encounter;return e.nextAttack>=e.stunUntil+400;}));report.interrupted=done;
   });
   await step('real-A-view-exit-retires-warning-keeps-flight',async()=>{
-   await fresh(6500,7808,1800);await start('right');await wait(()=>window.phantomCast.strikes[0]?.released);const a=await castState();
+   await fresh(6500,fixtureFloors.B2,1800);await start('right');await wait(()=>window.phantomCast.strikes[0]?.released);const a=await castState();
    await page.keyboard.down('a');try{await wait(()=>!window.__acceptance.scene().encounter.canBossAttack());}finally{await page.keyboard.up('a');}await frames(3);
    const retired=await castState();assert(retired.viewStopped);assert.equal(retired.strikes.filter(q=>q.released).length,1);assert(retired.strikes.every(q=>q.line.alive===0));
    const done=await ended();assert.equal(done.strikes[0].x,done.strikes[0].ex);report.viewExit={before:a,retired,done};

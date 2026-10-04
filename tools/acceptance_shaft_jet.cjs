@@ -63,6 +63,8 @@ async function step(name, action) {
   page.on('console',m=>{report.console.push({type:m.type(),text:m.text()});if(m.type()==='error')report.errors.push(m.text());});
   page.on('requestfailed',r=>report.errors.push(`${r.url()}: ${r.failure()?.errorText}`));
   page.on('response',r=>{if(r.status()>=400)report.errors.push(`${r.status()} ${r.url()}`);});
+  const phaserCache=path.join(process.env.LOCALAPPDATA||'','Temp','morningstar-phaser-3.80.1.js');
+  if(fs.existsSync(phaserCache)){const bytes=fs.readFileSync(phaserCache);assert(bytes.includes(Buffer.from('3.80.1')),'Pinned engine cache version');report.engine={version:'3.80.1',source:phaserCache,sha256:crypto.createHash('sha256').update(bytes).digest('hex')};await page.route('https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js',route=>route.fulfill({status:200,contentType:'text/javascript',body:bytes}));}
   // Test-only hook: no production file changes, query-string-safe route, fail if marker drifts.
   await page.route('**/src/main.js*',async route=>{
    const response=await route.fetch(), source=await response.text(), marker='new Phaser.Game(config);';
@@ -115,6 +117,30 @@ window.__acceptance = {
    assert.deepEqual(result.floorCollisions,start.floorCollisions,'Jet passage leaves actual floor collision bodies and geometry unchanged');return summary;
   }
 
+  await step('v2-floor-origins-real-A-D-gaps-on1F-and5F',async()=>{
+   report.floorOrigins=[];
+   for(const scenario of [{floor:'1F',next:'G',playerX:1200,bossX:1600,key:'a'},{floor:'5F',next:'4F',playerX:2350,bossX:2300,key:'d'}]){
+    const fixture=await fresh(scenario),initial=await read(),start=await cast(),columns=start.state.columns;
+    assert(initial.grounded&&Math.abs(initial.y-fixture.floors[scenario.floor])<5,'Initial fixture is standing on the actual authored landing');
+    const warning=await page.evaluate(()=>window.__jetEvents.find(e=>e.type==='warning'));
+    assert.deepEqual(warning.columns,columns.map(({id,x,width,bottomY,topY})=>({id,x,width,bottomY,topY})),'Warning exposes exactly the authoritative locked column geometry');
+    for(const c of columns){
+     assert.equal(c.bottomY,fixture.floors[scenario.next],'Column and nozzle originate at the exact next FLOORS top without40-unit offset');
+     assert.equal(c.frontY,c.bottomY,'Warning front shares the exact floor top');
+     assert(start.floorCollisions.some(r=>r.enabled&&r.geometry[1]===c.bottomY&&c.x>=r.geometry[0]&&c.x<=r.geometry[0]+r.geometry[2]),'This labelled slice uses actual solid support under each column center');
+    }
+    await page.screenshot({path:path.join(out,`floor-origins-${scenario.floor}-warning.png`)});
+    const sorted=columns.slice().sort((a,b)=>a.x-b.x),center=columns[0],neighbor=sorted.find(c=>scenario.key==='a'?c.x<center.x:c.x>center.x),gap=(center.x+neighbor.x)/2;
+    await hold(scenario.key,({x,key})=>{const s=window.__acceptance.read();return key==='a'?s.x<=x:s.x>=x;},{x:gap,key:scenario.key});
+    await frames(2);const moved=await read(),low=Math.min(center.x,neighbor.x)+center.width/2,high=Math.max(center.x,neighbor.x)-center.width/2;
+    assert(moved.left>low&&moved.right<high,'Actual A/D movement places the whole body in a safe column gap');
+    assert(moved.grounded&&Math.abs(moved.y-fixture.floors[scenario.floor])<5,'Movement remains on the actual landing without teleports or floor penetration');
+    await wait(()=>window.__acceptance.read().jet?.stage==='active');await page.screenshot({path:path.join(out,`floor-origins-${scenario.floor}-active-gap.png`)});
+    await ended();const final=await details();assert.equal(final.state.hp,initial.hp);assert(!final.events.some(e=>e.type==='hit'));
+    const front=rapidFront(final,start,fixture.tuning);report.floorOrigins.push({scenario,fixture,start,warning,moved,front,final});
+   }
+  });
+
   await step('v2-locked-different-height-columns-M-pause-and-real-A-gap',async()=>{
    await fresh();const start=await cast(),columns=start.state.columns;report.warning=start;assert.equal(columns.length,3);assert.equal(new Set(columns.map(c=>c.topY)).size,3);assert(columns.every(c=>c.width===report.fixtures.at(-1).tuning.width));const sorted=columns.slice().sort((a,b)=>a.x-b.x);for(let i=1;i<sorted.length;i++)assert(sorted[i].x-sorted[i-1].x-(sorted[i].width+sorted[i-1].width)/2>34,'Column gaps fit a full player');
    await tap('m');const paused=await read();await frames(20);assert.equal((await read()).clock,paused.clock);assert.deepEqual((await read()).jet,paused.jet);await tap('m');await leftGap(start);
@@ -141,7 +167,7 @@ window.__acceptance = {
   await step('v2-R-cleans-burn-slow-column-and-lift-impulses',async()=>{
    await fresh();await cast();await wait(()=>window.__acceptance.read().regenBlocked);await tap('r');await wait(()=>window.__acceptance.read().ready&&window.__acceptance.read().inspection);const reset=await read();assert.equal(reset.jet,null);assert.equal(reset.regenBlocked,false);assert.deepEqual(reset.burns,[]);assert.deepEqual(reset.slows,[]);assert.equal(reset.movementMultiplier,1);assert(!reset.lifts.some(l=>l.jetDriven));assert(!reset.liftProtected);assert(await page.evaluate(()=>!window.__acceptance.scene().encounter.pressure.shaftJet.label.visible));report.retry=reset;
   });
-  report.status='PASS';console.log('PASS Boss shaft jet acceptance');
+  assert(report.steps.length>0,'Acceptance selection must execute at least one step');report.status='PASS';console.log('PASS Boss shaft jet acceptance');
  }catch(error){
   report.failedStep=current;report.failure=error.stack||String(error);console.error(`FAIL ${current}: ${error.message}`);process.exitCode=1;
   if(page){

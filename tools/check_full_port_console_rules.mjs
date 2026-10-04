@@ -12,7 +12,7 @@ function fixture(){
   encounter:{energy:{phase:'normal',routeInteractionsLocked:false},log(name,data){log.push({name,data});}},facilities:{},
   playerController:{directionalDash:{interrupt(){input.dash++;}},blinkAbility:{interrupt(){input.blink++;}}},inputBuffer:{clear(){input.clear++;}}};
  const clock=new FullPortTime(scene,{install:false}),rules=new FullPortConsoleRules(scene);scene.consoleRules=rules;
- for(const name of ['console-open','console-close','console-region','console-key-begin','console-key-progress','console-key-fire','console-key-reject','console-power'])events.on(name,data=>rows.push({name,data}));
+ for(const name of ['console-open','console-close','console-region','console-key-begin','console-key-progress','console-key-fire','console-key-reject','console-key-cancel','console-power'])events.on(name,data=>rows.push({name,data}));
  const world=ms=>{clock.worldNow+=ms;clock.uiNow+=ms;rules.update();};
  const real=ms=>{for(let left=ms;left>0;){const step=Math.min(20,left);clock.advance(0,step);rules.update();left-=step;}};
  const effect=(key,options={})=>rules.registerEffect(key,{fire:()=>true,...options});
@@ -81,12 +81,12 @@ check('offline cannot open and rejects with offline reason',()=>{
 check('any positive damage can close using the hit interface',()=>{
  const f=fixture();f.rules.open();assert(f.rules.close('hit'));assert(!f.scene.controlsLocked);assert.equal(f.rows.at(-1).data.reason,'hit');
 });
-check('competing QTE, lift, turret, crane, game-over or unknown lock blocks open',()=>{
- const owners=[f=>f.scene.facilities.qte={},f=>f.scene.facilities.playerLift={},f=>f.scene.facilities.playerTurret={active:{}},f=>f.scene.craneControlsLocked=true,f=>f.scene.gameOver=true,f=>f.scene.controlsLocked=true];
+check('competing lift, turret, crane, game-over or unknown lock blocks open',()=>{
+ const owners=[f=>f.scene.facilities.playerLift={},f=>f.scene.facilities.playerTurret={active:{}},f=>f.scene.craneControlsLocked=true,f=>f.scene.gameOver=true,f=>f.scene.controlsLocked=true];
  for(const owner of owners){const f=fixture();owner(f);assert(!f.rules.open());assert(!f.rules.isOpen);equal(f.clock.worldScale,1);}
 });
 check('closing preserves every known control owner acquired while open',()=>{
- const owners=[f=>f.scene.facilities.qte={},f=>f.scene.facilities.playerLift={},f=>f.scene.facilities.playerTurret={active:{}},f=>f.scene.craneControlsLocked=true,f=>f.scene.gameOver=true,f=>f.scene.encounter.result='defeat'];
+ const owners=[f=>f.scene.facilities.playerLift={},f=>f.scene.facilities.playerTurret={active:{}},f=>f.scene.craneControlsLocked=true,f=>f.scene.gameOver=true,f=>f.scene.encounter.result='defeat'];
  for(const owner of owners){const f=fixture();f.rules.open();owner(f);f.rules.close();assert(f.scene.controlsLocked);assert(!f.scene.consoleControlsLocked);}
 });
 check('apply lock restores ownership if a facility clears the aggregate flag',()=>{
@@ -152,4 +152,56 @@ check('shutdown closes, clears operations and handlers, and leaves other locks i
  assert(f.rules.destroyed);assert(!f.rules.isOpen);assert.equal(f.rules.pending,null);assert.equal(f.rules.effects.size,0);assert.equal(f.clock.targetScale,1);assert(f.scene.controlsLocked);assert.equal(f.scene.events.listenerCount('shutdown'),0);
  const count=f.rows.length;f.rules.destroy();f.rules.update();assert(!f.rules.open());assert(!f.rules.fire(1));assert.equal(f.rows.length,count);
 });
+
+check('retired dial state cannot take control ownership',()=>{const f=fixture();f.scene.facilities.qte={};assert(f.rules.open());f.rules.close();assert(!f.scene.controlsLocked);});
+
+check('invalid command containers reject without invoking devices or charging',()=>{
+ const f=fixture();let fires=0;f.effect(1,{fire(){fires++;return true;}});f.rules.open();
+ for(const params of [null,[],7,'target']){assert(!f.rules.fire(1,params));assert.equal(f.rules.availability(1,params).status,'busy');}
+ assert.equal(fires,0);equal(f.rules.power,100);assert(!f.rows.some(row=>row.name==='console-key-fire'));
+});
+check('world pause and inspection reject commands but preserve actual device countdown',()=>{
+ const f=fixture();let fires=0;f.effect(1,{availability:()=>({remainingMs:7800,enabled:false}),fire(){fires++;return true;}});f.rules.open();
+ f.scene.clocks.worldPaused=true;assert.equal(f.rules.availability(1).remainingMs,7800);assert(!f.rules.fire(1));
+ f.scene.clocks.worldPaused=false;f.scene.inspection=true;assert(!f.rules.fire(1));assert.equal(fires,0);equal(f.rules.power,100);
+});
+
+check('pending targeting cancels without closing, charging or disturbing clocks and live devices',()=>{
+ const f=fixture();let fired=0;f.effect(6,{fire(){fired++;return true;}});f.effect(1,{availability:()=>({enabled:false,remainingMs:7800})});
+ f.rules.open();assert(f.rules.begin(6));const actions={...f.input};f.rules.progress(6,{x:10,y:20});assert(f.rules.cancelPending('pan'));
+ assert(f.rules.isOpen);assert(f.scene.controlsLocked);equal(f.clock.worldScale,.2);equal(f.clock.targetScale,.2);equal(f.rules.power,100);
+ assert.equal(fired,0);assert.deepEqual(f.input,actions);assert.equal(f.rules.pending,null);assert.equal(f.rules.availability(1).remainingMs,7800);
+ assert.equal(f.rows.at(-1).data.key,6);assert.equal(f.rows.at(-1).data.mode,'tap');assert.equal(f.rows.at(-1).data.reason,'pan');
+ assert(!f.rows.some(row=>row.name==='console-key-fire'||row.name==='console-close'||row.name==='console-power'));
+});
+check('no pending operation makes cancellation idempotent without notifications',()=>{
+ const f=fixture();assert(!f.rules.cancelPending());f.rules.open();const count=f.rows.length;assert(!f.rules.cancelPending('resize'));assert.equal(f.rows.length,count);
+ f.effect('platform');f.rules.begin('platform',{mode:'hold'});assert(f.rules.cancelPending('zoom'));assert(!f.rules.cancelPending('zoom'));
+ assert.equal(f.rows.filter(row=>row.name==='console-key-cancel').length,1);assert.equal(f.rows.at(-1).data.mode,'hold');
+});
+check('region transition cancels stale target before publishing the new region',()=>{
+ const f=fixture();f.effect(6);f.rules.open();f.rules.begin(6);assert(!f.rules.selectRegion('west','west'));assert(f.rules.pending);
+ assert(f.rules.selectRegion('west','cargo'));assert.equal(f.rules.pending,null);assert.deepEqual(f.rows.slice(-2).map(row=>row.name),['console-key-cancel','console-region']);
+ assert.equal(f.rows.at(-2).data.reason,'region');equal(f.rules.power,100);assert(f.rules.begin(6));
+});
+check('hit, offline and manual close each cancel once before their close event',()=>{
+ for(const reason of ['hit','offline','manual']){const f=fixture();f.effect(6);f.rules.open();f.rules.begin(6);f.rules.close(reason);
+  assert.deepEqual(f.rows.slice(-2).map(row=>row.name),['console-key-cancel','console-close']);assert.equal(f.rows.at(-2).data.reason,reason);
+  assert.equal(f.rules.pending,null);assert(!f.rules.cancelPending(reason));equal(f.rules.power,100);assert(!f.rules.isOpen);}
+});
+check('rejected target can be abandoned and another command can begin without a fake fire',()=>{
+ const f=fixture();f.effect(6,{fire:()=>false});f.effect('orbital');f.rules.open();f.rules.begin(6);assert(!f.rules.fire(6,{x:NaN,y:20}));
+ assert(f.rules.pending);assert.equal(f.rows.at(-1).name,'console-key-reject');assert(f.rules.cancelPending('target-rejected'));assert(f.rules.begin('orbital'));
+ equal(f.rules.power,100);assert(!f.rows.some(row=>row.name==='console-key-fire'));
+});
+check('successful fire clears pending and later cancellation cannot undo the device or refund power',()=>{
+ const f=fixture();let fired=0;f.effect(6,{fire(){fired++;return true;}});f.rules.open();f.rules.begin(6);assert(f.rules.fire(6,{x:10,y:20}));
+ const count=f.rows.length;assert(!f.rules.cancelPending('resize'));equal(f.rules.power,70);assert.equal(fired,1);assert.equal(f.rows.length,count);
+});
+check('cancellation uses real core metadata and shutdown cannot leave target ownership behind',()=>{
+ const f=fixture(),initialUi=f.clock.uiNow;f.effect(6);f.rules.open();f.rules.begin(6);f.real(100);f.scene.events.emit('shutdown');const row=f.rows.find(row=>row.name==='console-key-cancel');
+ assert.equal(row.data.consoleId,'actual-console');assert.equal(row.data.source,'core');assert.equal(row.data.previewData,false);equal(row.data.worldMs,20);equal(row.data.uiMs,initialUi+100);
+ assert.equal(f.scene.events.listenerCount('shutdown'),0);assert(f.rules.destroyed);assert(!f.rules.cancelPending());assert(!f.rules.isOpen);assert.equal(f.rules.effects.size,0);
+});
+
 console.log(`PASS ${passed} console rules checks`);

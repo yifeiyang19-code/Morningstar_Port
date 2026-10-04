@@ -17,7 +17,7 @@ const out = path.join(root, 'artifacts/acceptance/console-rules', new Date().toI
 fs.mkdirSync(out, {recursive:true});
 const report = {
   status:'FAIL', started:new Date().toISOString(), steps:[], errors:[], console:[], fixtures:[],
-  scope:'Formal scene console rules only; no map-east panel, camera or UI acceptance. Initial actors are placed at the actual layout console, unrelated AI is isolated, and partial battery values are explicit fixtures. E, Esc, D, Space, F and R are actual keyboard input. A released FullPortSupport bullet fixture runs original projectile movement, terrain/player collision and 25 damage; no HP, damage, collision geometry or clock timestamps are written. Offline test uses configurable core duration and the central clock API. Screenshots show the real scene and rules context; they do not prove a finished panel.'
+  scope:'Stage A compatibility fixture: installed console effect adapters are explicitly disposed to retain the original pending/no-charge assertions. Production registrations are tested separately by acceptance_console_effects.cjs. No panel/camera/UI acceptance. Initial actors are placed at the actual console, unrelated AI is isolated, and partial battery values are explicit fixtures. E/Esc/D/Space/F/R are real input. A released Support bullet runs original movement/collision/25 damage; no HP, geometry or clock timestamps are written. Offline uses a configurable core duration and central clock API. These screenshots do not prove a finished panel or installed B-D effects.'
 };
 const sources = new Map();
 function snapshot(dir) {
@@ -132,6 +132,7 @@ async function settleRecovery() {
     });
     const fixture = await page.evaluate(() => {
       const s = window.__consoleScene(), e = s.encounter, node = s.layout.underEastControlRoom.console;
+      s.consoleEffects.destroy(); // Explicit Stage A compatibility fixture, never production behavior.
       e.pressure.cancel('inspection'); s.place(s.player, node.x, node.y); s.place(s.boss, node.x-620, node.y-80);
       e.nextAttack = Infinity; e.pressure.selectAttack = () => false;
       s.bossTraversal.update = () => s.boss.setVelocity(0,0);
@@ -139,7 +140,7 @@ async function settleRecovery() {
       for (const type of ['console-open','console-close','console-power','console-region','console-key-begin','console-key-progress','console-key-fire','console-key-reject']) {
         s.events.on(type, data => window.__consoleEvents.push({type, ...JSON.parse(JSON.stringify(data))}));
       }
-      return {type:'isolated-initial-actors', player:{x:node.x, feet:node.y}, boss:{x:node.x-620, feet:node.y-80}, consoleId:node.id, consoleGeometry:{...node.bounds}, aiIsolated:true, routeVerification:false};
+      return {type:'stage-A-unregistered-effects-and-isolated-initial-actors', player:{x:node.x, feet:node.y}, boss:{x:node.x-620, feet:node.y-80}, consoleId:node.id, consoleGeometry:{...node.bounds}, aiIsolated:true, routeVerification:false};
     });
     report.fixtures.push(fixture);
     await page.locator('[data-combat]').click();
@@ -151,7 +152,7 @@ async function settleRecovery() {
       const state = await read(), snapshot = state.console;
       assert.equal(snapshot.isOpen, false); assert.equal(snapshot.power,100); assert.equal(snapshot.capacity,100);
       assert.equal(snapshot.previewData, false); assert.equal(snapshot.online,true);
-      assert.deepEqual(snapshot.keys.map(row => [row.key,row.name,row.cost]), [[1,'TURRET',20],[2,'EMP PULSE',70],[3,'PORT POWER',20],[4,'PORT HEAT',50],[5,'GATE',30],[6,'DECOY',30]]);
+      assert.deepEqual(snapshot.keys.map(row => [row.key,row.name,row.cost]), [[1,'TURRET',20],[2,'EMP PULSE',70],[3,'PORT POWER',15],[4,'PORT HEAT',50],[5,'GATE',30],[6,'DECOY',30]]);
       assert.deepEqual(Object.keys(snapshot.functionStates).sort(), ['1','2','3','4','5','6','orbital','platform'].sort());
       assert(snapshot.keys.every(row => row.enabled===false && row.status==='pending'));
       assert.equal(snapshot.functionStates.orbital.cost,40); assert.equal(snapshot.functionStates.platform.cost,10);
@@ -262,6 +263,7 @@ async function settleRecovery() {
       });
       const cleanup=await page.evaluate(()=>{
         const s=window.__consoleScene(),old=window.__oldConsoleRules;
+        s.consoleEffects.destroy(); // Restore the same explicitly unregistered Stage A fixture after R.
         return {oldDestroyed:old.destroyed,oldOpen:old.isOpen,oldEffects:old.effects.size,
           oldShutdownRegistered:s.events.listeners('shutdown').includes(old.onShutdown),
           newShutdownOccurrences:s.events.listeners('shutdown').filter(fn=>fn===s.consoleRules.onShutdown).length,

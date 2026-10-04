@@ -58,7 +58,7 @@ check('piercing also refuses selection and direct start while jet exists',()=>{
  assert.equal(FullPortSkills.prototype.choose.call(skill),null);assert.equal(FullPortSkills.prototype.start.call(skill,'piercing'),false);
 });
 check('recommended v2 values retain1800 base warning,700 recovery and30s cooldown',()=>{
- assert(Object.isFrozen(T));assert.deepEqual({...T},{warning:1800,minWarning:1000,recover:700,cooldown:30000,initialDelay:14000,rest:1200,width:180,count:3,minCount:2,maxCount:4,spacing:375,minLayers:1.5,maxLayers:4,bottomOffset:40,riseMs:90,risePower:3,sustain:1200,fade:400,firstDamage:100,cap:300,burnDps:50,burnDuration:4000,burnInterval:250,slowAmount:.5,slowDuration:2000,learningSamples:8,responseSamples:6});
+ assert(Object.isFrozen(T));assert.deepEqual({...T},{warning:1800,minWarning:1000,recover:700,cooldown:30000,initialDelay:14000,rest:1200,width:180,count:3,minCount:2,maxCount:4,spacing:375,minLayers:1.5,maxLayers:4,riseMs:90,risePower:3,sustain:1200,fade:400,firstDamage:100,cap:300,burnDps:50,burnDuration:4000,burnInterval:250,slowAmount:.5,slowDuration:2000,learningSamples:8,responseSamples:6});
 });
 check('warning exposes three independent differently tall columns without code lines or borrowed arc art',()=>{
  const q=setup();assert(q.skill.start());const a=q.skill.action;
@@ -89,12 +89,13 @@ check('learning selects2–4 columns and shortens warnings to1000ms without leav
  assert(count.includes(2)&&count.includes(3)&&count.includes(4));
  const q=setup();q.e.learning={advance(){},predict(){return {effectiveSamples:0};},memory:{score(k){return k==='action:dash-left'?6:0;}}};q.skill.start();assert.equal(q.skill.action.columns.length,4);assert.equal(q.skill.action.warningMs,1000);
 });
-check('heights use live sharedFLOORS and respond to a future1024-per-storey left-tower layout',()=>{
+check('height and exact floor-top origins follow shifted sharedFLOORS without embedded coordinates',()=>{
  const saved={...FLOORS};try{
-  for(const [i,key]of ['G','1F','2F','3F','4F','5F'].entries())FLOORS[key]=saved.G-i*1024;
-  FLOORS.T=saved.G-6*1024;FLOORS.B1=saved.G+1024;FLOORS.B2=saved.G+2048;
+  const ground=saved.G+96;
+  for(const [i,key]of ['G','1F','2F','3F','4F','5F'].entries())FLOORS[key]=ground-i*1024;
+  FLOORS.T=ground-6*1024;FLOORS.B1=ground+1024;FLOORS.B2=ground+2048;
   const q=setup();q.skill.start();const c=q.skill.action.columns;
-  assert(c.every(c=>c.bottomY===FLOORS.G+T.bottomOffset));assert.equal(c[0].bottomY-c[0].topY,4*1024);
+  assert(c.every(c=>c.bottomY===FLOORS.G));assert.equal(c[0].bottomY-c[0].topY,4*1024);
   assert(c.every(c=>c.bottomY-c.topY>=1.5*1024&&c.bottomY-c.topY<=4*1024));assert.equal(new Set(c.map(c=>c.topY)).size,3);
   q.s.player.body=emptyGap(q);fire(q);advance(q,33);
   for(const column of c){const height=column.bottomY-column.topY;close((column.bottomY-column.frontY)/height,1-(1-33/90)**3);assert.equal(column.topAt,q.skill.action.releasedAt+90);}
@@ -109,10 +110,34 @@ check('warning and presentation snapshots copy geometry and cannot mutate author
  const original={...a.columns[0]};snapshot.columns[0].x=-999;snapshot.columns[0].frontY=-999;snapshot.columns.push({});warning.columns[0].x=-555;warning.columns.pop();
  assert.deepEqual(a.columns[0],original);assert.equal(a.columns.length,3);assert.notEqual(snapshot.columns,a.columns);assert.notEqual(warning.columns,a.columns);
 });
-check('standing and airborne lock use the same next-floor origin at G and1F',()=>{
- for(const [floor,next]of [['G','B1'],['1F','G']])for(const airborne of [0,200]){
+check('standing and airborne locks expose the exact nextFLOORS top in every warning column without a slab-depth offset',()=>{
+ for(const [floor,next]of [['G','B1'],['1F','G'],['2F','1F'],['3F','2F'],['4F','3F'],['5F','4F']])for(const airborne of [0,200]){
   const q=setup();q.s.player.body=body(700,FLOORS[floor]-airborne-70);assert(q.skill.start());
-  assert(q.skill.action.columns.every(c=>c.bottomY===FLOORS[next]+T.bottomOffset),'Airborne origin must follow the nearest floor below the feet');
+  const columns=q.skill.action.columns,warning=named(q,'warning')[0].data;
+  assert(columns.every(c=>c.bottomY===FLOORS[next]&&c.frontY===FLOORS[next]),'Origin is exactly the next floor top, without the former40-unit offset');
+  assert(warning.columns.every(c=>c.bottomY===FLOORS[next]),'VFX nozzle receives the same origin for every locked column');
+  assert.deepEqual(warning.columns.map(c=>c.bottomY),columns.map(c=>c.bottomY));
+ }
+});
+check('optional target locks only the requested column center and floor without moving the real player',()=>{
+ const q=setup(),player=q.s.player.body,before=JSON.stringify(player),target={x:1600,y:FLOORS['3F']};
+ assert(q.skill.start({target}));const columns=q.skill.action.columns,locked=columns.map(c=>({...c}));
+ assert.equal(columns[0].x,target.x);assert(columns.every(c=>c.bottomY===FLOORS['2F']));assert.equal(q.s.player.body,player);assert.equal(JSON.stringify(player),before);
+ target.x=2500;target.y=FLOORS.G;assert.deepEqual(columns,locked,'A caller cannot move locked columns after start');
+ assert.deepEqual(named(q,'warning')[0].data.columns,locked.map(({id,x,width,bottomY,topY})=>({id,x,width,bottomY,topY})));
+});
+check('invalid and out-of-region targets reject without events, movement or consuming cooldown',()=>{
+ const [x,y,w,h]=REGIONS.find(r=>r.id==='west').bounds;
+ for(const target of [null,{},false,{x:NaN,y:FLOORS.G},{x:700,y:Infinity},{x:x-1,y:FLOORS.G},{x:x+w,y:FLOORS.G},{x:700,y:y-1},{x:700,y:y+h+4}]){
+  const q=setup(),before=JSON.stringify(q.s.player.body),ready=q.skill.readyAt;assert.equal(q.skill.start({target}),false);
+  assert.equal(q.skill.action,null);assert.equal(q.skill.serial,0);assert.equal(q.skill.readyAt,ready);assert.equal(q.events.length,0);assert.equal(JSON.stringify(q.s.player.body),before);
+ }
+});
+check('optional target cannot bypass actual player region, visibility, penetrating exclusivity or cooldown',()=>{
+ const target={x:1600,y:FLOORS['3F']};
+ for(const mode of ['player-outside','offscreen','penetrating','cooldown','active']){
+  const q=setup();if(mode==='player-outside')q.s.player.body=body(3500);if(mode==='offscreen')q.e.visible=false;if(mode==='penetrating')q.owner.skills.action={kind:'piercing'};if(mode==='cooldown')q.skill.readyAt=q.e.clock+1;if(mode==='active')assert(q.skill.start());
+  const action=q.skill.action,ready=q.skill.readyAt;assert.equal(q.skill.start({target}),false,mode);assert.equal(q.skill.action,action);assert.equal(q.skill.readyAt,ready);
  }
 });
 check('the fast eased front advances continuously and a higher player is not hit before arrival',()=>{
@@ -221,10 +246,11 @@ check('only reached intersecting lifts are pushed once and highest destinations 
  const r=setup();r.s.player.body=body(2790,FLOORS['3F']-70);const l=lift('crown',2770);r.s.facilities.lifts.push(l);r.skill.start();fire(r);reach(r);assert.equal(l.stops[l.target],'T');assert.equal(l.ys[l.target],FLOORS.T);
  assert.equal(named(q,'lift').length,1);assert.equal(named(r,'lift').length,1);
 });
-check('future tower floor coordinates and reordered lift stops preserve90ms fronts and the actual highest destination',()=>{
+check('shifted sharedFLOORS and reordered lift stops preserve90ms fronts and the actual highest destination',()=>{
  const saved={...FLOORS};try{
-  for(const [i,key]of ['G','1F','2F','3F','4F','5F'].entries())FLOORS[key]=saved.G-i*1024;
-  FLOORS.T=saved.G-6*1024;FLOORS.B1=saved.G+1024;FLOORS.B2=saved.G+2048;
+  const ground=saved.G+96;
+  for(const [i,key]of ['G','1F','2F','3F','4F','5F'].entries())FLOORS[key]=ground-i*1024;
+  FLOORS.T=ground-6*1024;FLOORS.B1=ground+1024;FLOORS.B2=ground+2048;
   for(const id of ['west','crown']){const q=setup(),l=lift(id,400);l.stops.reverse();l.ys.reverse();l.at=l.stops.findIndex(k=>FLOORS[k]===l.y);q.s.player.body=body(700,FLOORS[id==='crown'?'3F':'1F']-70);q.s.facilities.lifts.push(l);q.skill.start();fire(q);const initial=l.y;
    assert.equal(l.pushes,undefined);advance(q,90);const highest=Math.min(...l.ys),stop=l.stops[l.ys.indexOf(highest)];assert.equal(l.ys[l.target],highest);assert.equal(l.stops[l.target],stop);assert.equal(named(q,'lift')[0].data.targetStop,stop);assert.equal(l.y,initial,'The jet must not teleport a lift');assert.equal(l.pushes,1);
    for(let i=0;i<180;i++)advanceLift(l,.05);assert.equal(l.y,highest);assert.equal(l.moving,false);assert.equal(stop,id==='crown'?'T':'5F');

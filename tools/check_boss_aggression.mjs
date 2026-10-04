@@ -15,6 +15,7 @@ function fixture(){
  pressure.skills={...module(),fields:[],ready:{scavenger:0,piercing:95000},choose:()=> 'scavenger'};
  pressure.support={...module(),ready:{drones:0,suppression:0},bombs:[],bullets:[],choose:()=> 'drones'};
  pressure.arsenal={...module(),ready:{slaughter:0,missiles:0},start(kind){this.ready[kind]=pressure.e.clock+28000;return true;}};
+ pressure.rush=module();
  pressure.start=kind=>{if(kind==='scare')pressure.nextScare=pressure.e.clock+8000;return true;};
  pressure.anchorSweep.hasDangerousFlights=()=>false;
  return {pressure,selected};

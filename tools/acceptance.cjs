@@ -16,7 +16,7 @@ function playwright() {
 }
 const out = path.join(root, 'artifacts/acceptance', new Date().toISOString().replace(/[:.]/g, '-'));
 fs.mkdirSync(out, {recursive:true});
-const report = {status:'FAIL', started:new Date().toISOString(), steps:[], errors:[], console:[], scope:'Input-only west/Cargo route; isolated dial fixtures explicitly labelled.'};
+const report = {status:'FAIL', started:new Date().toISOString(), steps:[], errors:[], console:[], scope:'Input-only west/Cargo route; real Dash valve fixtures explicitly labelled as initial positioning, not traversal.'};
 const sources=new Map();
 function snapshot(dir) { for(const item of fs.readdirSync(dir,{withFileTypes:true})) {const p=path.join(dir,item.name);if(item.isDirectory())snapshot(p);else if(/\.(js|json)$/.test(p))sources.set(p,fs.readFileSync(p));} }
 snapshot(path.join(root,'src'));sources.set(path.join(root,'index.html'),fs.readFileSync(path.join(root,'index.html')));
@@ -69,7 +69,7 @@ window.__acceptance = {
  scene: () => acceptanceGame.scene.getScene('FullPortScene'),
  read() {
   const s=this.scene(), b=s?.player?.body, f=s?.facilities, e=s?.encounter;
-  return {ready:!!s?.ready,frame:acceptanceGame.loop.frame,clock:e?.clock,physicsStep:this.physicsStep||0,x:b?.center.x,left:b?.left,right:b?.right,vx:b?.velocity.x,statuses:{burns:e?.statuses?.burns?.size||0,slows:e?.statuses?.slows?.size||0,movementMultiplier:e?.statuses?.movementMultiplier??1},y:b?.bottom,grounded:!!(b?.blocked.down||b?.touching.down),vy:b?.velocity.y,jumps:s?.jumpCount,westGreybox:!!s?.layout?.westGreybox,routeMinY:this.routeProbe?.minY,overview:s?.overviewOpen,paused:s?.physics?.world?.isPaused,inspection:s?.inspection,hp:e?.hp,parryStart:e?.parryStart,g:f?.gDone,gRemaining:f?.gRemaining,a:f?.aDone,b:f?.bDone,qte:f?.qte?{index:f.qte.index,cycle:f.qte.cycle,key:f.qte.sequence[f.qte.index]}:null,zoom:s?.cameras?.main?.zoom,canvas:[acceptanceGame.canvas.width,acceptanceGame.canvas.height],logs:e?.audit?.slice(-30)};
+  return {ready:!!s?.ready,frame:acceptanceGame.loop.frame,clock:e?.clock,physicsStep:this.physicsStep||0,x:b?.center.x,left:b?.left,right:b?.right,vx:b?.velocity.x,statuses:{burns:e?.statuses?.burns?.size||0,slows:e?.statuses?.slows?.size||0,movementMultiplier:e?.statuses?.movementMultiplier??1},y:b?.bottom,grounded:!!(b?.blocked.down||b?.touching.down),vy:b?.velocity.y,jumps:s?.jumpCount,westGreybox:!!s?.layout?.westGreybox,routeMinY:this.routeProbe?.minY,overview:s?.overviewOpen,paused:s?.physics?.world?.isPaused,inspection:s?.inspection,hp:e?.hp,parryStart:e?.parryStart,g:f?.gDone,gRemaining:f?.gRemaining,valves:s?.westValves?.snapshot(),controlsLocked:s?.controlsLocked,dashing:s?.playerController?.directionalDash?.isDashing,dashAt:s?.playerController?.directionalDash?.lastDash?.horizontal,zoom:s?.cameras?.main?.zoom,canvas:[acceptanceGame.canvas.width,acceptanceGame.canvas.height],logs:e?.audit?.slice(-30)};
  },
  recordRoute(name) {
   this.routeProbe={name,samples:[],minY:this.scene().player.body.bottom};
@@ -84,13 +84,19 @@ window.__acceptance = {
  }
 };`)});
   });
+  const phaserCache=path.join(process.env.LOCALAPPDATA||'', 'Temp', 'morningstar-phaser-3.80.1.js');
+  if(fs.existsSync(phaserCache)){
+   const bytes=fs.readFileSync(phaserCache);assert(bytes.includes(Buffer.from('3.80.1')),'Pinned engine cache version');
+   report.engine={version:'3.80.1',source:phaserCache,sha256:crypto.createHash('sha256').update(bytes).digest('hex')};
+   await page.route('https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js',route=>route.fulfill({status:200,contentType:'text/javascript',body:bytes}));
+  }
   await page.goto(`http://127.0.0.1:${server.address().port}/?scene=rework&combatLog=1`);
   await wait(()=>window.__acceptance?.read().ready,null,60000);
   await step('boot',async()=>{await frames(5);const s=await read();assert.deepEqual(s.canvas,[1920,1080]);assert.equal(s.zoom,.48);assert.equal(s.g,false);assert(Math.abs(s.x-2210)<5);});
   if(process.argv.includes('--verify-failure'))await step('intentional-failure',async()=>assert.fail('Failure artifact self-check'));
   await step('map-pause-resume',async()=>{await tap('m');let s=await read();assert(s.overview&&s.paused);await frames(8);assert.equal((await read()).clock,s.clock);await tap('m');assert.equal((await read()).overview,false);});
   const greyboxMode=(await read()).westGreybox;
-  if(greyboxMode)report.scope='Input-only whole west atrium / roof round trip; isolated dial and crane fixtures explicitly labelled.';
+  if(greyboxMode)report.scope='Input-only whole west atrium / roof round trip; real Dash valve and crane fixtures explicitly labelled as initial positioning, not traversal.';
   // Fixed checkpoints are assertions, never assigned actor positions.
   const route=await page.evaluate(async()=>{
    if(window.__acceptance.scene().layout.westGreybox){
@@ -231,21 +237,26 @@ window.__acceptance = {
   });
   await step('g-power-keyboard',async()=>{await tap('e');await wait(()=>window.__acceptance.read().g);assert((await read()).gRemaining>80);});
   await step('parry-input',async()=>{const before=(await read()).parryStart;await tap('f');assert((await read()).parryStart>before);});
-  for(const [id,x,y] of [['A',1950,7808],['B',10624,7040]])await step(`fixture-dial-${id}`,async()=>{
-   // Explicit fixture placement only; never counted as map traversal.
-   await page.evaluate(({x,y})=>{const s=window.__acceptance.scene();s.place(s.player,x,y);},{x,y});await frames(5);await tap('e');
+  // Valve impacts need combat rules; isolate unrelated AI, then restore its methods.
+  await page.evaluate(()=>{const s=window.__acceptance.scene(),t=s.bossTraversal;window.__acceptance.valveAI={nextAttack:s.encounter.nextAttack,select:s.encounter.pressure.selectAttack,prepare:t.prepareAttack,update:t.update};s.encounter.nextAttack=Infinity;s.encounter.pressure.selectAttack=()=>false;t.cancelApproach('inspection');t.prepareAttack=()=>false;t.update=()=>s.boss.setVelocity(0,0);});
+  await page.locator('[data-combat]').click();
+  for(const id of ['west-branch-1','west-branch-2','west-branch-3'])await step(`fixture-valve-${id}`,async()=>{
+   const fixture=await page.evaluate(id=>{const s=window.__acceptance.scene(),v=s.westValves.state(id);s.place(s.player,v.x-105,v.y+v.height);s.place(s.boss,v.x+1100,v.y+v.height);return {valve:v,initialPositionOnly:true,routeVerification:false};},id);(report.valveFixtures??=[]).push(fixture);await frames(5);await wait(()=>window.__acceptance.read().grounded);
    for(let index=0;index<3;index++){
-    await wait(index=>{const q=window.__acceptance.read().qte;return q&&q.index===index&&q.cycle>=.43&&q.cycle<=.52;},index,20000);
-    if(index===1){
-     const wrong=(await read()).qte.key==='A'?'d':'a';await tap(wrong);assert.equal((await read()).qte.index,1,'Failed attempt preserves first success');
-     await tap('e');assert.equal((await read()).qte,null);await page.keyboard.down('d');await frames(12);await page.keyboard.up('d');
-     await page.keyboard.down('a');await frames(12);await page.keyboard.up('a');await tap('e');assert.equal((await read()).qte.index,1,'E exit and real movement preserve success');
-     await wait(()=>{const q=window.__acceptance.read().qte;return q&&q.cycle>=.43&&q.cycle<=.52;},null,20000);
-    }
-    const key=(await read()).qte.key.toLowerCase();await tap(key);
+    const key=index===1?'a':'d';await wait(key=>{const s=window.__acceptance.scene(),d=s.playerController.directionalDash,c=s.playerController.config;return s.clocks.worldNow-d.lastDash.horizontal>=c.dashCooldownHorizontal+30&&s.clocks.uiNow-d.lastTap[key.toUpperCase()]>c.dashDoubleTapWindow+30;},key);
+    const before=await read();
+    // Double taps are real input measured in UI time; five render-frame waits can
+    // exceed the production 280ms window under capture load. Keep both sampled
+    // key edges, using the same two-down/one-up rhythm as the valve acceptance.
+    await page.keyboard.down(key);await frames(2);await page.keyboard.up(key);await frames(1);
+    await page.keyboard.down(key);try{await wait(previous=>window.__acceptance.read().dashAt>previous,before.dashAt,2000);}finally{await page.keyboard.up(key);}await wait(()=>!window.__acceptance.read().dashing);await frames(3);
+    const state=await read();assert.equal(state.valves.valves.find(v=>v.id===id).steps,index+1,'One real Dash turns one step');assert(Math.abs(state.x-before.x)>200,'Dash actually passes the valve');assert.equal(state.controlsLocked,false);
+    if(index===0){await tap('e');assert.equal((await read()).valves.valves.find(v=>v.id===id).steps,1,'No E command or QTE resets the partial valve');await frames(20);const start=(await read()).x;await page.keyboard.down('d');await frames(8);await page.keyboard.up('d');await frames(3);assert((await read()).x>start+10,'Partial valve leaves ordinary movement available');await page.keyboard.down('a');await frames(8);await page.keyboard.up('a');await frames(3);assert.equal((await read()).valves.valves.find(v=>v.id===id).steps,1,'Ordinary movement preserves the partial valve');}
    }
-   await wait(id=>window.__acceptance.read()[id.toLowerCase()]===true,id);
+   await wait(id=>window.__acceptance.read().valves.valves.find(v=>v.id===id).open,id);assert(!(await page.evaluate(()=>window.__acceptance.scene().westValves.bossGroups().map(g=>g.id))).includes(fixture.valve.groupId));
   });
+  assert((await read()).valves.stairsUnlocked,'Opening all branches unlocks the return stair');
+  await page.locator('[data-combat]').click();await page.evaluate(()=>{const s=window.__acceptance.scene(),a=window.__acceptance.valveAI;s.encounter.nextAttack=a.nextAttack;s.encounter.pressure.selectAttack=a.select;s.bossTraversal.prepareAttack=a.prepare;s.bossTraversal.update=a.update;});
   await step('combat-toggle',async()=>{await page.locator('[data-combat]').click();await frames();assert.equal((await read()).inspection,false);await page.locator('[data-combat]').click();assert.equal((await read()).inspection,true);});
   await step('fixture-crane-release',async()=>{
    const before=await page.evaluate(()=>window.__acceptance.scene().crateSprites.length);
@@ -270,7 +281,7 @@ window.__acceptance = {
    }finally{await page.keyboard.up('e');}
    assert.equal(await page.evaluate(()=>window.__acceptance.scene().crateSprites.length),before+1);
   });
-  await step('restart-clears-state',async()=>{await tap('r');await wait(()=>{const s=window.__acceptance.read();return s.ready&&!s.a&&!s.b&&!s.g&&Math.abs(s.x-2210)<5;});});
+  await step('restart-clears-state',async()=>{await tap('r');await wait(()=>{const s=window.__acceptance.read();return s.ready&&!s.g&&s.valves?.valves.every(v=>v.steps===0&&!v.open)&&!s.valves.stairsUnlocked&&Math.abs(s.x-2210)<5;});});
   report.status='PASS';console.log('PASS acceptance');
  }catch(error){
   report.failedStep=current;report.failure=error.stack||String(error);console.error(`FAIL ${current}: ${error.message}`);process.exitCode=1;

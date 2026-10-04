@@ -51,7 +51,7 @@ export default class FullPortConsoleRules {
  }
  otherControlOwner(){
   const s=this.s,f=s.facilities;
-  return !!(s.gameOver||s.encounter?.result||s.craneControlsLocked||f?.qte||f?.playerLift||f?.playerTurret?.active);
+  return !!(s.gameOver||s.encounter?.result||s.craneControlsLocked||f?.playerLift||f?.playerTurret?.active);
  }
  interruptPlayer(){
   this.s.playerController?.directionalDash?.interrupt?.();
@@ -88,7 +88,7 @@ export default class FullPortConsoleRules {
  }
  close(reason='manual'){
   if(this.destroyed||!this._open)return false;this.advancePower();
-  this._open=false;this.pending=null;this.interruptPlayer();this.s.consoleControlsLocked=false;
+  this.cancelPending(reasonOf(reason));this._open=false;this.interruptPlayer();this.s.consoleControlsLocked=false;
   this.s.controlsLocked=this.priorControlLock||this.otherControlOwner();this.priorControlLock=false;
   this.s.clocks?.setBulletTime?.(false);this.emit('console-close',{reason:reasonOf(reason)});return true;
  }
@@ -108,14 +108,18 @@ export default class FullPortConsoleRules {
   return CONSOLE_TUNING.costs[String(key)];
  }
  availability(value,params={}){
+  const invalid=params===null||typeof params!=='object'||Array.isArray(params);if(invalid)params={};
   const key=keyOf(value),cost=this.cost(key,params),base={key:key??value,cost:cost??0,enabled:false,status:'pending',reason:'busy',remainingMs:0};
+  if(invalid)return {...base,status:'busy'};
   if(!this.online)return {...base,status:'offline',reason:'offline',remainingMs:Math.max(0,this.blockedUntil-worldNow(this.s))};
+  const locked=this.s.clocks?.worldPaused||this.s.overviewOpen||this.s.exporting||this.s.inspection===true||this.s.gameOver||this.s.encounter?.result;
   if(this.rage&&(key===3||key===5||key==='platform'))return {...base,status:'rage',reason:'rage'};
   const effect=this.effects.get(key);
   if(!effect)return base;
   if(this.pending&&this.pending.key!==key)return {...base,status:'busy'};
   const state=effect.availability?.(params,this)??{};
   const remainingMs=Math.max(0,Number(state.remainingMs)||0);
+  if(locked)return {...base,status:'busy',remainingMs};
   if(state.enabled===false||state.status==='busy'||remainingMs>0)return {...base,status:'busy',remainingMs};
   if(this.power+1e-9<cost)return {...base,status:'power',reason:'power'};
   return {...base,enabled:true,status:'ready',reason:null,remainingMs};
@@ -132,7 +136,14 @@ export default class FullPortConsoleRules {
   if(!this._open||!this.pending||this.pending.key!==key)return false;
   this.pending.progress=progress;this.emit('console-key-progress',{key,progress});return true;
  }
+ // UI can abandon targeting without closing the panel or changing a live device.
+ cancelPending(reason='manual'){
+  if(this.destroyed||!this.pending)return false;
+  const {key,mode}=this.pending;this.pending=null;
+  this.emit('console-key-cancel',{key,mode,reason:String(reason)});return true;
+ }
  fire(value,params={}){
+  if(params===null||typeof params!=='object'||Array.isArray(params))return this.reject(keyOf(value)??value,'busy');
   if(this.destroyed)return false;this.update();const key=keyOf(value),state=this.availability(value,params);
   if(!this._open||!state.enabled)return this.reject(key??value,!this.online?'offline':!state.enabled?state.reason:'busy');
   const effect=this.effects.get(key),result=effect.fire(params,this);
@@ -149,6 +160,7 @@ export default class FullPortConsoleRules {
  }
  selectRegion(from,to){
   if(this.destroyed||!this._open||from===to)return false;
+  this.cancelPending('region');
   this.selectedRegion=to;this.emit('console-region',{from,to});return true;
  }
  snapshot(){
@@ -157,7 +169,7 @@ export default class FullPortConsoleRules {
    online:this.online,offline:!this.online,offlineRemainingMs:Math.max(0,this.blockedUntil-worldNow(this.s)),
    worldScale:this.s.clocks?.worldScale??1,worldMs:worldNow(this.s),uiMs:uiNow(this.s),
    phase:String(this.s.encounter?.energy?.phase??'normal').toUpperCase(),rage:this.rage,previewData:false,
-   selectedRegion:this.selectedRegion,pending:this.pending?{...this.pending}:null,
+   selectedRegion:this.selectedRegion,pending:this.pending?{...this.pending}:null,terrainRevision:this.s.terrainRevision||0,
    keys:CONSOLE_KEYS.map(row=>({...row,...functionStates[row.key]})),functionStates};
  }
  destroy(){
