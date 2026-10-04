@@ -1,7 +1,13 @@
-/** Pure EMPTY engine-heat requests from fixed core4d public data.
+/** Pure EMPTY engine-heat requests from the core4d State data contract.
+ * core93 fixes Facilities immediate press/drain events to add thermal.offsetMs once;
+ * Application advance events already have that offset and must not receive it again.
+ * State/Application/approved zones retain exactly the core4d blobs. The old core4d
+ * immediate Facilities path was wrong; prior pure State/Application checks did not prove it.
  * No subscriptions, material loading, state updates or geometry/timing fallback.
  * worldOffsetMs must be copied explicitly from FullPortThermalApplication.offsetMs.
- * State snapshots retain local worldMs; Facilities forwards events with this offset.
+ * State snapshots retain local worldMs; incoming core93 events are already absolute.
+ * Optional engineControlSnapshot is copied from the matching real Facilities node,
+ * including its interaction box and actual up/down image positions, never recomputed.
  */
 const ZONES = ['P', 'S1', 'S2', 'S3', 'S4'];
 const PHASES = ['idle', 'warning', 'heating', 'hot', 'cooling'];
@@ -34,6 +40,19 @@ function requireData(out, event, checks) {
 function put(out, event, slot, operation, worldMs, target, data) {
   out.requests.push({event,slot,operation,clockDomain:'worldMs',clockMs:worldMs,
     materialReady:false,target:copy(target),data:copy(data)});
+}
+function selectedControl(out, event, control, controlId, source) {
+  if (!requireData(out,event,[['context.engineControlSnapshot',record(source)],
+    ['context.engineControlSnapshot.kind',source?.kind === control],
+    ['payload.controlId',controlId === (control === 'start' ? 'I1' : 'I2')],
+    ['context.engineControlSnapshot.id',typeof source?.id === 'string' && source.id.length > 0],
+    ...['x','y'].map(key => ['context.engineControlSnapshot.'+key,finite(source?.[key])]),
+    ...['width','height'].map(key => ['context.engineControlSnapshot.'+key,finite(source?.[key]) && source[key] > 0]),
+    ...['up','down'].map(key => ['context.engineControlSnapshot.'+key,
+      record(source?.[key]) && finite(source[key].x) && finite(source[key].y)]),
+    ['context.engineControlSnapshot.placeholder',source?.placeholder !== true]])) return null;
+  const {kind,id,x,y,width,height,up,down} = source;
+  return {kind,id,x,y,width,height,up:{x:up.x,y:up.y},down:{x:down.x,y:down.y}};
 }
 function selectedSnapshot(out, event, source, worldOffsetMs) {
   if (!requireData(out,event,[['snapshot',record(source)],['snapshot.enabled',typeof source?.enabled === 'boolean'],
@@ -94,6 +113,7 @@ export function mapEngineHeatVfxSnapshot(snapshot,{worldOffsetMs} = {}) {
 /** name + copied Facilities payload (kind has been removed by its real emit).
  * engineSnapshot + actual worldOffsetMs are required only for phase coordinates.
  * Earlier phase event time is preserved even when the current snapshot has advanced.
+ * engineControlSnapshot is optional for start-attempt,required to resolve its location.
  */
 export function mapEngineHeatVfxEvent(name,payload = {},context = {}) {
   const out = result();
@@ -114,9 +134,14 @@ export function mapEngineHeatVfxEvent(name,payload = {},context = {}) {
         put(out,name,'engine.heat.cycle','clear',p.worldMs,at,{reason:p.reason,cleanupScope:'this-engine-cycle'});
     } else if (name === 'engine-start-attempt') {
       if (requireData(out,name,[['payload.controlId',identity(p.controlId)],['payload.control',['start','safety'].includes(p.control)],
-        ['payload.accepted',typeof p.accepted === 'boolean'],['payload.reason',p.reason === null || typeof p.reason === 'string' && p.reason.length > 0]]))
-        put(out,name,'engine.control-feedback','start',p.worldMs,{kind:'engine-control',cycleId:p.cycleId,controlId:p.controlId},
-          {control:p.control,accepted:p.accepted,reason:p.reason,locationContractReady:false});
+        ['payload.accepted',typeof p.accepted === 'boolean'],['payload.reason',p.reason === null || typeof p.reason === 'string' && p.reason.length > 0]])) {
+        const hasNode = Object.hasOwn(context,'engineControlSnapshot');
+        const node = hasNode ? selectedControl(out,name,p.control,p.controlId,c.engineControlSnapshot) : null;
+        if (hasNode && !node) return out;
+        put(out,name,'engine.control-feedback','start',p.worldMs,
+          {kind:'engine-control',cycleId:p.cycleId,controlId:p.controlId,...(node ? {controlNode:node} : {})},
+          {control:p.control,accepted:p.accepted,reason:p.reason,locationContractReady:!!node});
+      }
     } else if (name === 'engine-heat-phase') {
       if (!requireData(out,name,[['payload.phase',PHASES.includes(p.phase)]])) return out;
       const s = selectedSnapshot(out,name,c.engineSnapshot,c.worldOffsetMs); if (!s) return out;

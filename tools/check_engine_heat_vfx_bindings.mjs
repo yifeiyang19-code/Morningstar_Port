@@ -6,10 +6,12 @@ import {dirname,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {mapEngineHeatVfxSnapshot,mapEngineHeatVfxEvent} from '../src/Systems/vfx/EngineHeatVfxBindings.js';
 const ROOT=resolve(dirname(fileURLToPath(import.meta.url)),'..');
-const CORE='4d1453c6588807996001c3bb427d0670cba278cc';
+const CORE='93a4e5791a4d7464e3021ee57222cf78563b6a62';
+const STATE_CONTRACT='4d1453c6588807996001c3bb427d0670cba278cc';
 const paths=['docs/FullPort-engine-heat-interface.md','src/Systems/full-port/FullPortEngineHeatState.js',
   'src/Systems/full-port/FullPortThermalApplication.js','src/Systems/full-port/FullPortEngineAirflow.js',
-  'src/Systems/full-port/FullPortEnergy.js','src/Systems/full-port/FullPortFacilities.js','tools/fixtures/engine-five-zone-approved.json'];
+  'src/Systems/full-port/FullPortEnergy.js','src/Systems/full-port/FullPortFacilities.js','tools/fixtures/engine-five-zone-approved.json',
+  'src/Systems/full-port/FullPortTime.js'];
 const git=args=>execFileSync('git',args,{cwd:ROOT,encoding:'utf8'});
 assert.equal(git(['rev-parse',CORE+'^{commit}']).trim(),CORE);
 const sources=Object.fromEntries(paths.map(path=>[path,git(['show',CORE+':'+path])]));
@@ -18,7 +20,7 @@ const provenance={coreCommit:CORE,sha256:Object.fromEntries(Object.entries(sourc
 const native=async path=>{assert.doesNotMatch(sources[path],/^\s*import\b/m);return import('data:text/javascript;base64,'+Buffer.from(sources[path]).toString('base64'));};
 const {default:EngineState}=await native(paths[1]);
 const {default:ThermalApplication}=await native(paths[2]);
-const fixture=JSON.parse(sources[paths.at(-1)]),clone=structuredClone;
+const fixture=JSON.parse(sources[paths[6]]),clone=structuredClone;
 const freeze=value=>{if(value&&typeof value==='object'){Object.values(value).forEach(freeze);Object.freeze(value);}return value;};
 let passed=0;const outputs=[];
 const test=(name,fn)=>{try{fn();passed++;console.log('PASS '+name);}catch(error){error.message=name+': '+error.message;throw error;}};
@@ -30,6 +32,58 @@ const bad=(out,code='missing-data')=>{assert.equal(out.requests.length,0);assert
 const clean=out=>{assert.deepEqual(out.diagnostics,[]);return out.requests;};
 const zone=(out,id)=>out.requests.find(r=>r.target.zoneId===id);
 const global={temperatureAt:()=>0,cuts:()=>[]};
+
+// Load the full fixed production class without its scene/art imports. Only import
+// declarations are replaced. Real State/Application/worldNow/globalHeatSource are
+// retained data-URL dependencies; no constructor,Phaser,DOM or Scene is executed.
+const dataUrl=text=>'data:text/javascript;base64,'+Buffer.from(text).toString('base64');
+const facilitiesImports=sources[paths[5]].match(/^import[^\n]*(?:\n|$)/gm);
+assert.equal(facilitiesImports.length,22);
+const pureImports=`import {worldNow} from '${dataUrl(sources[paths[7]])}';
+import FullPortEngineHeatState from '${dataUrl(sources[paths[1]])}';
+import FullPortThermalApplication,{globalHeatScope,globalHeatSource} from '${dataUrl(sources[paths[2]])}';
+import FullPortEngineAirflow from '${dataUrl(sources[paths[3]])}';
+`;
+const loadFacilities=async text=>{
+  const body=text.replace(/^import[^\n]*(?:\n|$)/gm,'');assert.doesNotMatch(body,/^\s*import\b/m);
+  return (await import(dataUrl(pureImports+body))).default;
+};
+const Facilities=await loadFacilities(sources[paths[5]]);
+const previousFacilitySource=git(['show',STATE_CONTRACT+':'+paths[5]]);
+const PreviousFacilities=await loadFacilities(previousFacilitySource);
+const {worldNow}=await native(paths[7]);
+const {globalHeatScope}=await native(paths[2]);
+const {default:Airflow}=await native(paths[3]);
+function facilityData(Class=Facilities,origin=5000) {
+  const seen=[],logs=[],labels=[],sound=[],say=[],displayCalls=[];
+  const f=Object.create(Class.prototype);
+  const s={clocks:{worldNow:origin,worldPaused:false},time:{now:900000},ready:true,
+    inspection:false,overviewOpen:false,exporting:false,gameOver:false,
+    playerController:{blinkAbility:{lastBlinkTime:0}},
+    events:{emit(kind,data){assert(!Object.hasOwn(data,'kind'));
+      seen.push({kind,payload:clone(data),snapshot:f.heat.snapshot(),offset:f.thermal.offsetMs});}},
+    add(){throw new Error('No scene display construction is permitted in this data fixture.');}};
+  const e={result:null,energy:{canAttack:true,addHeatDrainBonus(){throw new Error('Empty actors cannot drain energy.');}},
+    log:(kind,data)=>logs.push({kind,...clone(data)}),sound:key=>sound.push(key),say:text=>say.push(text),
+    hurt(){throw new Error('Empty actors cannot receive gameplay damage.');},
+    environmentHit(){throw new Error('Empty actors cannot emit gameplay hits.');}};
+  const heat=make();
+  Object.assign(f,{s,e,heat,thermal:new ThermalApplication(heat,{worldMs:worldNow(s)}),
+    units:new Set(),thermalUnits:new Map(),thermalSequence:0,thermalRelocated:new Set(),thermalBlinkAt:0,
+    thermalScope:globalHeatScope({width:32768,height:8192,underground:[]}),thermalGlobalRecipe:null,
+    thermalAirflow:new Airflow(),ring:{},engineLabel:{setText:text=>labels.push(text)},
+    renderer:{sprite:(part,x,y,scale,depth)=>{const row={part,x,y,scale,depth};displayCalls.push(row);return row;}},
+    label:(x,y,text,size)=>({x,y,text,size}),interactables:[]});
+  return {f,s,e,seen,logs,labels,sound,say,displayCalls};
+}
+function forwardRequest(row,control) {
+  const context={engineSnapshot:row.snapshot,worldOffsetMs:row.offset,
+    ...(control ? {engineControlSnapshot:control} : {})};
+  const payload=freeze(clone(row.payload)),copied=freeze(clone(context)),before=JSON.stringify({payload,copied});
+  const out=mapEngineHeatVfxEvent(row.kind,payload,copied);outputs.push(out);
+  assert.equal(JSON.stringify({payload,copied}),before);return out;
+}
+
 
 test('fixed4d native pure State/Application and approved five-zone fixture are loaded without copying runtime',()=>{
   assert.equal(fixture.version,3);assert.deepEqual(fixture.zones.map(z=>z.id),['P','S1','S2','S3','S4']);
@@ -162,6 +216,111 @@ test('live model/display instances/cyclic data are rejected rather than copied o
   class Display{}const p={cycleId:1,worldMs:1,reason:'complete',extra:new Display()};bad(mapEngineHeatVfxEvent('engine-heat-end',p),'non-data-input');
   const s=make().snapshot();s.extra=s;bad(mapEngineHeatVfxSnapshot(s,{worldOffsetMs:0}),'non-data-input');
 });
+test('core93 State/Application/fixture are exact core4d blobs; old22 prove only their recorded pure paths',()=>{
+  for(const path of [paths[1],paths[2],paths[6]]) {
+    assert.equal(git(['rev-parse',CORE+':'+path]).trim(),git(['rev-parse',STATE_CONTRACT+':'+path]).trim());
+    assert.equal(sources[path],git(['show',STATE_CONTRACT+':'+path]));
+  }
+  assert.notEqual(sources[paths[5]],previousFacilitySource);
+  assert(sources[paths[0]].includes('仅按钮即时事件加一次 `offsetMs`'));
+  assert.equal(Facilities.prototype.consumeThermalEvents.toString(),PreviousFacilities.prototype.consumeThermalEvents.toString());
+  assert.equal(Facilities.prototype.emitThermalEvent.toString(),PreviousFacilities.prototype.emitThermalEvent.toString());
+  assert.equal(Facilities.prototype.updateFormalHeat.toString(),PreviousFacilities.prototype.updateFormalHeat.toString());
+});
+test('real core93 Facilities methods use shared-world origin for immediate I2 rejection,I1/I2 and warning',()=>{
+  for(const origin of [0,5000,50000]) {
+    const r=facilityData(Facilities,origin);assert(r.f instanceof Facilities);assert.equal(r.f.units.size,0);
+    assert.equal(worldNow(r.s),origin);assert.notEqual(worldNow(r.s),r.s.time.now);
+    r.f.interact({kind:'safety'});r.f.interact({kind:'start'});r.f.interact({kind:'safety'});
+    assert.deepEqual(r.seen.map(x=>[x.kind,x.payload.controlId,x.payload.accepted,x.payload.worldMs]),[
+      ['engine-start-attempt','I2',false,origin],['engine-start-attempt','I1',true,origin],
+      ['engine-start-attempt','I2',true,origin],['engine-heat-phase',undefined,undefined,origin]]);
+    assert.equal(r.seen[0].payload.reason,'start-required');assert.equal(r.seen[3].payload.phase,'warning');
+    assert.equal(r.f.heat.worldMs,0);assert.equal(r.f.thermal.offsetMs,origin);
+    assert.deepEqual(r.seen.map(x=>({kind:x.kind,...x.payload})),r.logs.filter(x=>x.kind!=='engine-button'));
+    for(const row of r.seen){const req=clean(forwardRequest(row))[0];assert.equal(req.clockMs,origin);assert.equal(req.materialReady,false);}
+    assert.equal(clean(snap(r.f.heat.snapshot(),r.f.thermal.offsetMs))[0].clockMs,origin);
+    assert.deepEqual(r.displayCalls,[]);assert.equal(r.f.thermal.records.size,0);
+  }
+});
+test('real core93 updateFormalHeat advances +2000 once; busy press stays absolute and phase/snapshot mapping agrees',()=>{
+  for(const origin of [5000,50000]) {
+    const r=facilityData(Facilities,origin);r.f.interact({kind:'start'});r.f.interact({kind:'safety'});
+    r.s.clocks.worldNow+=2000;const result=r.f.updateFormalHeat(2);
+    assert.equal(result.advancedMs,2000);assert.equal(r.f.heat.worldMs,2000);assert.deepEqual(result.samples,[]);
+    const phase=r.seen.find(x=>x.payload.phase==='heating');assert(phase);assert.equal(phase.payload.worldMs,origin+2000);
+    const req=clean(forwardRequest(phase))[0];assert.equal(req.clockMs,origin+2000);assert.equal(req.data.snapshotWorldMs,origin+2000);
+    assert.equal(clean(snap(r.f.heat.snapshot(),r.f.thermal.offsetMs))[0].clockMs,origin+2000);
+    r.f.interact({kind:'safety'});const busy=r.seen.at(-1);assert.equal(busy.payload.accepted,false);
+    assert.equal(busy.payload.worldMs,origin+2000);assert.equal(clean(forwardRequest(busy))[0].clockMs,origin+2000);
+    const again=r.f.updateFormalHeat(123);assert.equal(again.advancedMs,0);assert.deepEqual(again.events,[]);
+    assert.equal(r.f.heat.worldMs,2000);assert.equal(r.seen.filter(x=>x.payload.phase==='heating').length,1);
+    assert.deepEqual(r.seen.map(x=>({kind:x.kind,...x.payload})),r.logs.filter(x=>x.kind!=='engine-button'));
+    assert.deepEqual(r.displayCalls,[]);
+  }
+});
+test('real core93 same-tick E first synchronizes advanced world before I2 starts its exact warning',()=>{
+  const r=facilityData(Facilities,5000);r.f.interact({kind:'start'});r.s.clocks.worldNow=6234;
+  r.f.interact({kind:'safety'});const warning=r.seen.find(x=>x.payload.phase==='warning');assert(warning);
+  assert.equal(r.f.heat.worldMs,1234);assert.equal(warning.payload.worldMs,6234);
+  assert.equal(clean(forwardRequest(warning))[0].data.snapshotWorldMs,6234);
+  const unchanged=r.f.updateFormalHeat(1.234);assert.equal(unchanged.advancedMs,0);
+  r.s.clocks.worldNow=8234;const next=r.f.updateFormalHeat(2);assert.equal(next.advancedMs,2000);
+  const phase=r.seen.find(x=>x.payload.phase==='heating');assert.equal(phase.payload.worldMs,8234);
+  assert.equal(clean(forwardRequest(phase))[0].clockMs,8234);
+});
+test('real core4d immediate Facilities defect is reproduced,not silently normalized or claimed proven by prior22',()=>{
+  const r=facilityData(PreviousFacilities,5000);r.f.interact({kind:'safety'});r.f.interact({kind:'start'});r.f.interact({kind:'safety'});
+  assert(r.seen.every(x=>x.payload.worldMs===0),'Old immediate path was model-relative despite shared origin5000');
+  const warning=r.seen.find(x=>x.payload.phase==='warning');assert.equal(clean(forwardRequest(warning))[0].clockMs,0);
+  assert.equal(clean(snap(r.f.heat.snapshot(),r.f.thermal.offsetMs))[0].clockMs,5000);
+  r.s.clocks.worldNow=7000;r.f.updateFormalHeat(2);assert.equal(r.seen.find(x=>x.payload.phase==='heating').payload.worldMs,7000);
+  r.f.interact({kind:'safety'});assert.equal(r.seen.at(-1).payload.worldMs,2000);
+});
+test('real core93 paused Methods emit no immediate event or progression; no display construction occurs',()=>{
+  const r=facilityData(Facilities,5000);r.f.interact({kind:'start'});r.f.interact({kind:'safety'});
+  const before=r.f.heat.snapshot(),events=r.seen.length;r.s.overviewOpen=true;r.s.clocks.worldPaused=true;
+  r.s.time.now+=10000;r.f.interact({kind:'safety'});const frozen=r.f.updateFormalHeat(10);
+  assert.equal(frozen.advancedMs,0);assert.deepEqual(r.f.heat.snapshot(),before);assert.equal(r.seen.length,events);
+  assert.deepEqual(r.displayCalls,[]);assert.equal(r.f.thermal.records.size,0);
+});
+test('actual Facilities.node proves Chinese node IDs differ from event I1/I2; explicit copied node resolves only EMPTY slot',()=>{
+  const r=facilityData(Facilities,5000);
+  for(const [kind,id,x,controlId]of [['start','主机启动',18000,'I1'],['safety','保险确认',20600,'I2']]) {
+    const n=r.f.node(kind,id,x,7808);assert.equal(n.kind,kind);assert.equal(n.id,id);assert.notEqual(n.id,controlId);
+    assert.deepEqual([n.x,n.y,n.width,n.height],[x-45,7708,90,100]);assert.deepEqual([n.up.x,n.up.y],[x-45,7718]);
+    // down is producer-copied actual image data at the separately recorded same
+    // production image origin. createEngine/Scene/art construction is NOT run.
+    const control=freeze({kind:n.kind,id:n.id,x:n.x,y:n.y,width:n.width,height:n.height,
+      up:{x:n.up.x,y:n.up.y},down:{x:n.up.x,y:n.up.y}});
+    r.f.interact(n);const row=r.seen.findLast(x=>x.kind==='engine-start-attempt'),req=clean(forwardRequest(row,control))[0];
+    assert.equal(req.target.controlId,controlId);assert.deepEqual(req.target.controlNode,control);
+    assert(req.data.locationContractReady);assert.equal(req.materialReady,false);assert.equal(req.clockMs,5000);
+    assert.equal(clean(forwardRequest(row))[0].data.locationContractReady,false);
+  }
+  assert.equal(r.f.interactables.length,2);assert.equal(r.displayCalls.length,4);
+  assert(r.displayCalls.every(p=>typeof p==='object'&&Object.getPrototypeOf(p)===Object.prototype));
+});
+test('explicit control snapshot copies separate artwork coordinates without recomputing or mutating producer data',()=>{
+  const row={kind:'engine-start-attempt',cycleId:1,worldMs:5000,control:'start',controlId:'I1',accepted:true,reason:null};
+  const node=freeze({kind:'start',id:'主机启动',x:17000,y:7400,width:91,height:102,up:{x:17008,y:7444},down:{x:17015,y:7457}});
+  const context=freeze({engineControlSnapshot:node}),before=JSON.stringify(context);
+  const out=mapEngineHeatVfxEvent(row.kind,freeze(row),context);outputs.push(out);const req=clean(out)[0];
+  assert.deepEqual(req.target.controlNode,node);assert(req.data.locationContractReady);assert.equal(req.materialReady,false);
+  req.target.controlNode.up.x=-999;assert.equal(JSON.stringify(context),before);
+  assert.deepEqual(clean(mapEngineHeatVfxEvent(row.kind,row,context))[0].target.controlNode,node);
+});
+test('wrong control node/mismatched controlId/invalid explicit location is diagnosed instead of guessed',()=>{
+  const p={cycleId:1,worldMs:5000,control:'safety',controlId:'I2',accepted:false,reason:'start-required'};
+  const node={kind:'safety',id:'保险确认',x:20000,y:7700,width:90,height:100,up:{x:20000,y:7710},down:{x:20000,y:7710}};
+  for(const value of [undefined,null,{...node,kind:'start'},{...node,id:''},{...node,x:NaN},
+    {...node,width:0},{...node,up:null},{...node,down:{x:1}},{...node,placeholder:true}]) {
+    const out=mapEngineHeatVfxEvent('engine-start-attempt',p,{engineControlSnapshot:value});
+    assert.equal(out.requests.length,0);assert(out.diagnostics.length>0);
+  }
+  bad(mapEngineHeatVfxEvent('engine-start-attempt',{...p,controlId:'I1'},{engineControlSnapshot:node}));
+  assert.equal(clean(mapEngineHeatVfxEvent('engine-start-attempt',p))[0].data.locationContractReady,false);
+});
 test('new module has no subscriptions/materials/model calls/curves/gameplay writes and every request remains EMPTY',()=>{
   for(const out of outputs)for(const r of out.requests){assert.equal(r.materialReady,false);assert.equal(r.clockDomain,'worldMs');assert(Number.isFinite(r.clockMs));
     const text=JSON.stringify(r);for(const key of ['texture','scaleX','scaleY','velocity','damage','collider','powerDelta'])assert(!text.includes('"'+key+'"'));}
@@ -171,4 +330,4 @@ test('new module has no subscriptions/materials/model calls/curves/gameplay writ
   assert.doesNotMatch(source,/ENGINE_HEAT_RECOMMENDED_CURVES|Math\.sin|Math\.cos|Math\.PI/);
   for(const [path,text]of Object.entries(sources))assert.equal(git(['show',CORE+':'+path]),text);
 });
-console.log('Engine heat VFX preparation: '+passed+' PASS; fixed core '+CORE+'; native pure State/Application only,no browser,no66-second live-play or material approval claim.');
+console.log('Engine heat VFX preparation: '+passed+' PASS (original22 retained); fixed core '+CORE+'; original State contract '+STATE_CONTRACT+'; native State/Application + full Facilities prototype methods with empty actors/plain display-record fixture only,no constructor/Scene/browser,no66-second live-play or material approval claim.');
