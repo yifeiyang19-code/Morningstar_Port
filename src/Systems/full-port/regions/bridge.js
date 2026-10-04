@@ -15,6 +15,16 @@ export function buildBridge(ctx){
        bridgeOriginalEndState:x===3232?'blast':'joined'};
      Object.assign(r,meta);Object.assign(d.art.find(o=>o.id===r.id),meta);Object.assign(truss,meta);
    }
+   // Formal bridge art keeps its immutable root phase through cuts and repairs.
+   const formalKey=({12960:'bridge-formal-sp03',17500:'bridge-formal-sp04',21500:'bridge-formal-sp05',25956:'bridge-formal-sp06'})[x];
+   if(formalKey){
+     const meta={bridgeSpanKey:formalKey,bridgeRootId:r.id,bridgeStartX:x,bridgeEndX:end,
+       bridgeDeckY:y,bridgeStyle:'hover-formal',bridgeOriginalStartState:x===12960?'tear':'native',
+       bridgeOriginalEndState:end===29376?'joined':'native'};
+     Object.assign(r,meta);Object.assign(d.art.find(o=>o.id===r.id),meta);Object.assign(truss,meta);
+   }
+   // Only hide this bridge-owned legacy truss; the tower landing stays intact.
+   if(x===29376)truss.bridgeRoofLegacyOnly=true;
  }
  // 2026-10-01: Cargo gap recovery platform removed by user; retain later object IDs.
  nextId();

@@ -29,7 +29,7 @@
 
 - （2026-10-01 确认：map-east过程证据）东区结构施工截图与输入记录仅留本地artifacts/，不提交；实机截图仍交用户验收。
 
-- （2026-10-03 最新确认：断桥交付顺序与修复清单）立即提交regions/bridge.repair.js约定清单并通知boss-core，无需等待总构图剩余项通过；顺序为清单→总构图剩项与其余四缺口录像→正式模块及统一材质。其余构图、A1实机与修复实机仍待验收，继续逐步骤交图；map-bridge不合入main，过程证据仅留本地artifacts/，只有用户通过范围的图进入docs/。
+- （2026-10-04 最新确认：断桥冲刺与信箱交付）修复清单已交核心并由Claude客观放行；按来信001把正式模块和接缝提到今晚优先，逐跨替换并每跨交图。几何、接口、Cargo已通过一屏与G02结构/方向/规模保持，观感仍由用户决定。每日main同步进本分支，未收到“用户已确认合并”不合回main、不推送；按mail/README持续收发信，过程证据仅留artifacts/，只有用户通过范围的图进docs/。
 
 - （2026-10-03 最新确认：BR-G02通过范围）两端结构、向东扫向和规模已通过，范围与碰撞保持；材质未通过，留到全桥正式模块阶段统一返工，不扩大为全桥构图、最终材质或多状态通行通过。
 
@@ -260,9 +260,8 @@ A/D 移动｜仅空格 跳跃（可二段跳，W 不跳跃）｜W 向上输入�
 - [ ] **Cargo—左塔同镜头材质概念**（已实现待验收）：等用户判定概念；通过后做模块清单。`docs/map-rework/Cargo-west-slice-review.md`
 - [ ] **Cargo东下屏明暗收尾**（已实现待验收）：补墙、箱与梁腹层次，顶沿保持。`docs/map-rework/cargo-whole/east-live/`
 - [ ] **Cargo邻屏背景统一**（未完成）：四箱背景一屏已通过，待邻屏推广。`docs/map-rework/cargo-whole/east-gap-live/`
-- [ ] **断桥修复清单**（已实现待验收）：d3c9eab已交boss-core，20段＋5原生缺口。[记录](docs/changelog.md)
-- [ ] **全桥总构图剩项**（已实现待验收）：下沉/通行示意待确认，四缺口完整录像待交。[方案](docs/map-rework/bridge/repair-segments.md)
-- [ ] **全桥正式模块与材质**（已批准待实现）：构图余项之后统一金属变形，东端重点。[记录](docs/changelog.md)
+- [ ] **全桥总构图剩项**（已实现待验收）：四缺口连续录像齐，完整绕行待验。[方案](docs/map-rework/bridge/repair-segments.md)
+- [ ] **全桥正式模块与材质**（已实现待验收）：SP03实机已交，明暗/观感待验；逐跨推进。[记录](docs/changelog.md)
 - [ ] **Cargo侧断桥拼装**（已实现待验收）：A1桥头与分批粉碎已接，明暗/动态待确认。[清单](assets/images/regions/bridge/cargo-hover/modules.json)
 - [ ] **左塔两层镜头概念**（已批准待实现）：灰盒已锁定，待上下两屏概念与灰度对照。`docs/changelog.md`
 - [ ] **区域结构拆分**（已实现待验收）：八区模块与公共接口已分离，待用户确认。`docs/map-rework/region-boundaries.md`
