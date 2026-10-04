@@ -28,7 +28,11 @@ export default class FullPortEncounter {
  }
  log(kind,data={}){const row={at:Math.round(this.clock),kind,...data};if(this.traceCombat)row.view={inside:!!(this.scene.player?.body&&this.scene.boss?.body&&this.scene.cameras?.main&&this.scene.canBossAttack()),zoom:this.scene.cameras?.main?.zoom??null,canvas:[this.scene.scale?.width??0,this.scene.scale?.height??0]};this.logs.push(row);if(this.logs.length>3000)this.logs.shift();this.audit.push(row);if(this.audit.length>3000)this.audit.shift();this.bossAPI?.observe(row);if(this.combatOutput)this.combatOutput.textContent=this.audit.slice(-80).map(r=>JSON.stringify(r)).join('\n');}
  say(message){this.message=message;this.messageUntil=this.clock+5500;}
- sound(key){if(this.scene.skillAudio?.suppressDirect(key,{encounter:this}))return null;return this.scene.audioSystem?.playKey(key,{volume:.65,position:/^player_|^tree_/.test(key)?this.scene.player.body.center:this.scene.boss.body.center});}
+  sound(key){
+   if(this.scene.skillAudio?.suppressDirect(key,{encounter:this}))return null;
+   const last=this.logs.at(-1),parry=key==='tree_barrier_raise_clean'&&last?.kind==='parry-success'&&last.at===Math.round(this.clock);
+   return this.scene.audioSystem?.playKey(key,{volume:.65,...(parry?{cueContext:'parry',category:'player:parry'}:{}),position:/^player_|^tree_/.test(key)?this.scene.player.body.center:this.scene.boss.body.center});
+ }
  canBossAttack(){const b=this.scene.boss.body,t=this.scene.bossTraversal;return this.energy.canAttack&&!this.scene.inspection&&!t.approach&&this.clock>=(t.settlingUntil||0)&&!t.blocked(b.center.x,b.center.y)&&this.scene.canBossAttack();}
  // An already-powered weapon keeps its lease while the caster repositions.
  canBossSustainFire(){return this.energy.canAttack&&!this.scene.inspection&&this.scene.canBossAttack();}

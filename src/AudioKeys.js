@@ -1,5 +1,7 @@
 
 
+import { LICENSED_AUDIO } from './Systems/audio/LicensedAudioCatalog.js';
+
 export const AUDIO_KEYS = Object.freeze({
   bossCoreShutdownClean: "boss_core_shutdown_clean",
   bossDeathPulse1Clean: "boss_death_pulse_1_clean",
@@ -40,6 +42,7 @@ export const AUDIO_KEYS = Object.freeze({
 });
 
 export const AUDIO_MANIFEST = Object.freeze([
+  ...LICENSED_AUDIO.map(item => ({ key: item.key, path: item.file, category: item.category })),
   { key: "boss_core_shutdown_clean", path: "assets/audio/boss_core_shutdown_clean.wav", category: "boss_death" },
   { key: "boss_death_pulse_1_clean", path: "assets/audio/boss_death_pulse_1_clean.wav", category: "boss_death" },
   { key: "boss_death_pulse_2_clean", path: "assets/audio/boss_death_pulse_2_clean.wav", category: "boss_death" },
@@ -80,7 +83,7 @@ export const AUDIO_MANIFEST = Object.freeze([
 
 export function loadDeadPortSfx(scene) {
   for (const item of AUDIO_MANIFEST) {
-    scene.load.audio(item.key, item.path);
+    scene.load.audio(item.key, item.path.split('/').map(encodeURIComponent).join('/'));
   }
 }
 

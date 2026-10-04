@@ -47,10 +47,14 @@ export default class BossBgmManager {
   }
 
   setLayerEnabled(id, enabled) { this.ensureEngine()?.setLayerEnabled(id, enabled); }
+  setCompleteSongCrossfade(enabled) {
+    this.config.completeSongCrossfade = enabled === true;
+    return this.engine?.setCompleteSongCrossfade(enabled) ?? this.config.completeSongCrossfade;
+  }
   setVolume(volume) { this.config.volume = volume; this.engine?.setVolume(volume); }
   fadeOut(duration = 900) { this.engine?.fadeOut(duration); }
   stop() { this.engine?.stop(); }
-  snapshot() { return this.engine?.snapshot() || { state: "exploration", started: false }; }
+  snapshot() { return this.engine?.snapshot() || { state: "exploration", started: false, completeSongCrossfade: this.config.completeSongCrossfade === true }; }
 
   destroy() {
     this.scene.events?.off?.("update", this.updateListener);

@@ -1,12 +1,15 @@
 import assert from 'node:assert/strict';
 import AdaptiveBgmEngine, { DEFAULT_BGM_EXAMPLE } from '../src/Systems/audio/AdaptiveBgmEngine.js';
 import BossBgmManager from '../src/Systems/BossBgmManager.js';
+import UnifiedAudioSystem from '../src/Systems/audio/UnifiedAudioSystem.js';
+import { EventEmitter } from 'node:events';
 
 // Public mixer contract fake: count real voice ownership, playback position,
 // and commands without reproducing the engine's musical scheduling logic.
 function makeMixer() {
   return {
-    elapsedMs: 0, paused: false, voices: new Set(), calls: [],
+    elapsedMs: 0, worldElapsedMs: 0, paused: false, voices: new Set(), calls: [],
+    clockNow(domain) { return domain === 'world' ? this.worldElapsedMs : this.elapsedMs; },
     playKey(key, options) {
       const sound = { key, options: { ...options }, isPlaying: true };
       this.voices.add(sound); this.calls.push({ type: 'play', key, at: this.elapsedMs, options });
@@ -20,7 +23,10 @@ function makeMixer() {
       this.voices.delete(sound); sound.isPlaying = false;
       this.calls.push({ type: 'stop', key: sound.key, at: this.elapsedMs });
     },
-    advance(dt, engine) { if (!this.paused) this.elapsedMs += dt; engine.update(); }
+    advance(dt, engine, worldScale = 1) {
+      if (!this.paused) { this.elapsedMs += dt; this.worldElapsedMs += dt * worldScale; }
+      engine.update();
+    }
   };
 }
 
@@ -134,7 +140,12 @@ for (const state of ['phase1', 'phase2', 'phase3', 'rage']) {
   const songs = [...demoMixer.voices].filter(s => s.options.bus === 'music');
   assert.equal(songs.length, 1);
   assert.equal(songs[0].options.seek, 0, 'full songs do not claim a stem loop position');
+  assert.equal(songs[0].options.clockDomain, 'ui', 'all musical layers declare their real-time domain');
+  assert.equal(demo.layers.get('machine').sound.options.clockDomain, 'world', 'machine beds belong to world time');
 }
+assert(demoMixer.calls.filter(c => c.type === 'play' && c.key === 'boss_phase_overload_clean')
+  .every(c => c.options.bus === 'sfx' && c.options.clockDomain === 'ui'),
+  'an SFX-bus music transition must never inherit combat slowdown');
 assert.equal(DEFAULT_BGM_EXAMPLE.exampleOnly, true);
 demo.destroy();
 assert.equal(demoMixer.voices.size, 0);
@@ -158,4 +169,133 @@ wrapper.destroy();
 assert.equal(listeners.size, 0);
 assert.equal(scene.audioSystem.voices.size, 0);
 
-console.log(`PASS audio BGM: bus routing, layered seek, pause, endings, retry cleanup; bar switch max error ${maxErrorMs.toFixed(3)} ms (<= one frame).`);
+// Exercise the actual mixer with independently advancing UI/world clocks.
+// This catches routing mistakes that an option-only fake cannot detect:
+// SFX-bus transitions, stale domain metadata, and world-domain retirement.
+class ClockVoice extends EventEmitter {
+  constructor(config) { super(); Object.assign(this, config); }
+  play(options = {}) { this.seek = options.seek || 0; this.isPlaying = true; this.isPaused = false; return true; }
+  setVolume(volume) { this.volume = volume; }
+  setPan(pan) { this.pan = pan; }
+  setRate(rate) { this.rate = rate; }
+  pause() { this.isPaused = true; this.isPlaying = false; }
+  resume() { this.isPaused = false; this.isPlaying = true; }
+  stop() { this.isPlaying = false; }
+  destroy() { this.emit('destroy'); }
+}
+const dualScene = {
+  events: new EventEmitter(), cache: { audio: { exists: () => true } },
+  sound: { add: (_key, config) => new ClockVoice(config) },
+  clocks: { uiDelta: 0, worldDelta: 0, worldScale: 0.2, worldPaused: false }
+};
+const dualMixer = new UnifiedAudioSystem(dualScene);
+const baseLayer = { id: 'base', key: 'base-music', bus: 'music', rate: 0.95, detune: -80, clockDomain: 'world' };
+const machineLayer = { id: 'machine', key: 'bed', bus: 'ambience', rate: 0.75, detune: -30, sync: false, clockDomain: 'ui' };
+const dualScore = new AdaptiveBgmEngine(dualMixer, {
+  bpm: 120, fadeMs: 1000,
+  transition: { key: 'sfx-bus-musical-transition', bus: 'sfx', clockDomain: 'world', rate: 1.1, detune: 125 },
+  states: {
+    phase1: { layers: [baseLayer, machineLayer] },
+    phase2: { layers: [baseLayer, machineLayer, { id: 'lead', key: 'lead-music', loopBars: 8 }] },
+    victory: { layers: [], oneShot: { key: 'sfx-bus-ending', bus: 'sfx', clockDomain: 'world', rate: 1.3, detune: -90 } }
+  }
+});
+function dualStep(realMs, scale = dualScene.clocks.worldScale, paused = false) {
+  Object.assign(dualScene.clocks, { uiDelta: realMs, worldDelta: paused ? 0 : realMs * scale,
+    worldScale: scale, worldPaused: paused });
+  dualMixer.update(realMs); dualScore.update();
+}
+const findTrack = key => [...dualMixer.tracks.values()].find(track => track.key === key);
+dualScore.start();
+assert.equal(findTrack('base-music').clockDomain, 'ui', 'music cannot inherit stale world metadata');
+assert.equal(findTrack('bed').clockDomain, 'world', 'machine bed cannot inherit stale UI metadata');
+for (let n = 0; n < 20; n++) dualStep(50);
+assert.equal(dualScore.snapshot().positionMs, 1000);
+assert.equal(dualMixer.worldElapsedMs, 200);
+assert.equal(findTrack('base-music').baseVolume, 1, 'music fade finishes after one real second');
+assert.equal(findTrack('bed').baseVolume, 0.2, 'machine fade advances only 200 world milliseconds');
+assert.equal(findTrack('base-music').sound.rate, 0.95);
+assert.equal(findTrack('base-music').sound.detune, -80);
+assert(Math.abs(findTrack('bed').sound.rate - 0.15) < 1e-12);
+assert.equal(findTrack('bed').sound.detune, -30);
+dualScore.requestState('phase2');
+dualStep(999, 0, true);
+assert.equal(dualScore.currentState, 'phase1');
+dualStep(1, 0, true);
+assert.equal(dualScore.currentState, 'phase2', 'musical bar scheduling proceeds through a world-only pause');
+assert.equal(dualScore.history.at(-1).errorMs, 0);
+assert.equal(findTrack('lead-music').sound.seek, 2);
+assert.equal(findTrack('base-music').sound.rate, 0.95);
+assert.equal(findTrack('base-music').sound.detune, -80);
+assert(findTrack('bed').sound.isPaused);
+const transitionTrack = findTrack('sfx-bus-musical-transition');
+assert.equal(transitionTrack.clockDomain, 'ui');
+assert.equal(transitionTrack.sound.rate, 1.1);
+assert.equal(transitionTrack.sound.detune, 125);
+assert(transitionTrack.sound.isPlaying, 'musical transition starts even during world pause');
+for (const scale of [0.4, 0.6, 0.8, 1]) {
+  dualStep(50, scale);
+  assert.equal(findTrack('base-music').sound.rate, 0.95);
+  assert.equal(findTrack('bed').sound.rate, 0.75 * scale);
+  assert.equal(transitionTrack.sound.rate, 1.1);
+  assert.equal(transitionTrack.sound.detune, 125);
+}
+dualScore.requestState('victory', { immediate: true, transition: false });
+assert.equal(findTrack('sfx-bus-ending').clockDomain, 'ui');
+assert.equal(findTrack('sfx-bus-ending').sound.rate, 1.3);
+assert.equal(findTrack('sfx-bus-ending').sound.detune, -90);
+dualStep(1000, 0, true);
+assert(!findTrack('base-music'), 'music tail retires after one UI second during world pause');
+assert(findTrack('bed'), 'world-paused machine tail may not retire on a musical deadline');
+assert(findTrack('sfx-bus-ending').sound.isPlaying);
+for (let n = 0; n < 100; n++) dualStep(50, 0.2);
+assert(!findTrack('bed'), 'machine tail retires after its own one world second');
+dualScore.destroy(); dualMixer.destroy();
+assert.equal(dualMixer.tracks.size, 0);
+
+// At 20% world time, a 450-world-ms tail lasts 2250 real ms. Two prior
+// machinery beds can therefore fill the per-class limit at the next bar.
+// The newest bed must join once a tail ends, without dropping tails or
+// increasing the concurrent class limit. Obsolete states must not revive.
+const retryScene = {
+  events: new EventEmitter(), cache: { audio: { exists: () => true } },
+  sound: { add: (_key, config) => new ClockVoice(config) },
+  clocks: { uiDelta: 0, worldDelta: 0, worldScale: 0.2, worldPaused: false }
+};
+const retryMixer = new UnifiedAudioSystem(retryScene), retryScore = new AdaptiveBgmEngine(retryMixer);
+const bedTracks = () => [...retryMixer.tracks.values()].filter(track => track.category === 'bgm:machine');
+function retryStep(ms) {
+  Object.assign(retryScene.clocks, { uiDelta: ms, worldDelta: ms * 0.2 });
+  retryMixer.update(ms); retryScore.update();
+  assert(bedTracks().length <= 2, 'same-class overlap stays limited to two voices');
+}
+retryScore.start();
+retryStep(1000); retryScore.requestState('phase2'); retryStep(1000);
+assert.equal(retryScore.currentState, 'phase2');
+assert.equal(bedTracks().length, 2);
+retryStep(1000); retryScore.requestState('phase3'); retryStep(1000);
+assert.equal(retryScore.currentState, 'phase3');
+assert.equal(retryScore.layers.has('machine'), false, 'old world tails temporarily fill the machine class');
+assert.deepEqual(retryScore.snapshot().pendingLayers, ['machine']);
+assert.deepEqual(bedTracks().map(track => track.key), ['boss_machine_bed_phase_1_clean', 'boss_machine_bed_phase_2_clean']);
+retryStep(249);
+assert.equal(retryScore.layers.has('machine'), false, '450 world ms have not elapsed yet');
+retryStep(1);
+assert.equal(retryScore.layers.get('machine').key, 'boss_machine_bed_phase_3_clean', 'latest bed is eventually constructed');
+assert.deepEqual(retryScore.snapshot().pendingLayers, []);
+assert(bedTracks().some(track => track.key === 'boss_machine_bed_phase_2_clean'), 'the other valid fade tail remains');
+
+// Reproduce a blocked creation, then leave combat before its retry deadline.
+retryScore.stop(); retryScore.start();
+retryStep(1000); retryScore.requestState('phase2'); retryStep(1000);
+retryStep(1000); retryScore.requestState('phase3'); retryStep(1000);
+assert.equal(retryScore.pendingLayers.size, 1);
+retryScore.requestState('evacuation', { immediate: true, transition: false });
+assert.equal(retryScore.pendingLayers.size, 0);
+retryStep(5000);
+assert.equal(bedTracks().length, 0);
+assert.equal(retryScore.layers.size, 0, 'an ending cannot revive the previous state\'s blocked layer');
+retryScore.destroy(); retryMixer.destroy();
+assert.equal(retryMixer.tracks.size, 0);
+
+console.log(`PASS audio BGM: layered seek, UI music/transition/ending, source rate/pitch, world beds/fades, bounded deferred layers, pause, retry cleanup; bar switch max error ${maxErrorMs.toFixed(3)} ms (<= one frame).`);
