@@ -5055,7 +5055,7 @@
       "height": 1080,
       "zoom": 0.48
     },
-    "normalAndQuarterSpeedRuntimeCapturePending": true,
+    "normalAndQuarterSpeedRuntimeCapturePending": false,
     "runtimePreviewScope": {
       "date": "2026-10-03",
       "type": "preview-only",
@@ -5073,7 +5073,8 @@
       "mergeToMain": false,
       "formalIntegrationAuthorized": false,
       "dynamicVisualApproved": false
-    }
+    },
+    "runtimePreviewEvidence": "draft/runtime-speed-preview.json"
   },
   "integrationContract": {
     "clock": "actual pausable combat clock; never Phaser wall timers",

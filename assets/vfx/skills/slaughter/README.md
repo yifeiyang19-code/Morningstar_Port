@@ -41,21 +41,21 @@
 
 | 素材 | 帧数 | 来源 |
 | --- | ---: | --- |
-| `thruster-dash-purple` | 8 | 项目贴图参考编辑生成；等比离线清理，背喷口角预绘 |
-| `thruster-brake-purple` | 8 | 项目贴图参考编辑生成；等比离线清理，背喷口角预绘 |
-| `startup-ring-purple` | 6 | 项目贴图参考编辑生成；等比离线清理，背喷口角预绘 |
-| `afterimage-purple` | 6 | 真实机体B帧逐像素派生；固定原RGB/剪影，离散透明度衰减 |
-| `dash-smear-purple` | 8 | 蓝色动画固定五色重映射；形状、alpha、尺寸、pivot不变 |
-| `directional-speed-lines-purple` | 8 | 蓝色动画固定五色重映射；形状、alpha、尺寸、pivot不变 |
-| `thruster-dash-green` | 8 | 项目贴图参考编辑生成；等比离线清理，背喷口角预绘 |
-| `thruster-brake-green` | 8 | 项目贴图参考编辑生成；等比离线清理，背喷口角预绘 |
-| `startup-ring-green` | 6 | 项目贴图参考编辑生成；等比离线清理，背喷口角预绘 |
-| `afterimage-green` | 6 | 真实机体B帧逐像素派生；固定原RGB/剪影，离散透明度衰减 |
-| `dash-smear-green` | 8 | 蓝色动画固定五色重映射；形状、alpha、尺寸、pivot不变 |
-| `directional-speed-lines-green` | 8 | 蓝色动画固定五色重映射；形状、alpha、尺寸、pivot不变 |
-| `ground-skid-sparks` | 8 | 直接复制scare本轮候选，非已批准素材；上游新做/改造来源链保留 |
-| `ground-dust` | 8 | 直接复制scare本轮候选，非已批准素材；上游新做/改造来源链保留 |
-| `ground-rain` | 8 | 直接复制scare本轮候选，非已批准素材；上游新做/改造来源链保留 |
+| `thruster-dash-purple` | 8 | 改造：蓝色参考编辑新做、紫绿改造；真实B背喷口角预绘 |
+| `thruster-brake-purple` | 8 | 改造：蓝色参考编辑新做、紫绿改造；D脚踝出点朝前下45°预绘 |
+| `startup-ring-purple` | 6 | 改造：蓝色参考编辑新做、紫绿改造；起步空心环留在出发点 |
+| `afterimage-purple` | 6 | 改造：真实机体B帧逐像素派生；固定原RGB/剪影，离散透明度衰减 |
+| `dash-smear-purple` | 8 | 改造：蓝色动画固定五色重映射；形状、alpha、尺寸、pivot不变 |
+| `directional-speed-lines-purple` | 8 | 改造：蓝色动画固定五色重映射；形状、alpha、尺寸、pivot不变 |
+| `thruster-dash-green` | 8 | 改造：蓝色参考编辑新做、紫绿改造；真实B背喷口角预绘 |
+| `thruster-brake-green` | 8 | 改造：蓝色参考编辑新做、紫绿改造；D脚踝出点朝前下45°预绘 |
+| `startup-ring-green` | 6 | 改造：蓝色参考编辑新做、紫绿改造；起步空心环留在出发点 |
+| `afterimage-green` | 6 | 改造：真实机体B帧逐像素派生；固定原RGB/剪影，离散透明度衰减 |
+| `dash-smear-green` | 8 | 改造：蓝色动画固定五色重映射；形状、alpha、尺寸、pivot不变 |
+| `directional-speed-lines-green` | 8 | 改造：蓝色动画固定五色重映射；形状、alpha、尺寸、pivot不变 |
+| `ground-skid-sparks` | 8 | 直接使用：直接复制scare本轮候选，非已批准素材；上游新做/改造来源链保留 |
+| `ground-dust` | 8 | 直接使用：直接复制scare本轮候选，非已批准素材；上游新做/改造来源链保留 |
+| `ground-rain` | 8 | 直接使用：直接复制scare本轮候选，非已批准素材；上游新做/改造来源链保留 |
 
 全部运行贴图固定25/12，无拉伸；素材、色板及来源副本均为本包相对路径。碎片烘入贴图，粒子发射器0。原方向参考与前景机体PNG保持。
 
@@ -65,3 +65,24 @@
 
 用户于2026-10-03明确允许临时接入并录制：仅核心自有分支、1920×1080/0.48、正常与0.25慢放、不合main。review.runtimePreviewAuthorized=true只记录此限定；正式接入授权与动态通过均false。 离线合成不替代实机证据。
 <!-- speed-candidate-package:end -->
+
+<!-- actual-speed-preview:start -->
+## 正式镜头动态待验收（2026-10-03）
+
+仅核心自有分支临时接入，1920×1080/0.48真实FullPortScene录像；正常和0.25慢放逐包画面相同，时间严格四倍。用户尚未确认新动画，正式接入授权仍false，不合并main。来源、帧数及注册点沿用上表和manifest；录像/截图来源为直接使用核心实机采集。
+
+| 实机镜头 | 正常 | 0.25倍速 |
+| --- | --- | --- |
+| phantom-dark-right | [录像](draft/runtime-phantom-dark-right-normal.webm) | [慢放](draft/runtime-phantom-dark-right-quarter.webm) |
+| phantom-dark-left | [录像](draft/runtime-phantom-dark-left-normal.webm) | [慢放](draft/runtime-phantom-dark-left-quarter.webm) |
+| phantom-bright-right | [录像](draft/runtime-phantom-bright-right-normal.webm) | [慢放](draft/runtime-phantom-bright-right-quarter.webm) |
+| phantom-bright-left | [录像](draft/runtime-phantom-bright-left-normal.webm) | [慢放](draft/runtime-phantom-bright-left-quarter.webm) |
+
+真实喷口对位、原像素残影、橙红预警、暂停/取消/R清理已专项核查。蓝/绿分别在正式暗底与明底实机对照；截图为真实视频解码帧，另附同取景灰度。完整媒体哈希、逐包时间校验和限制见draft/runtime-speed-preview.json。
+
+威吓录像使用2600/s、锁定1800的临时录制参数，实际约0.69秒、位移1820：最远1800未通过。正式技能代码仍普通1400/1100、狂暴2600/1600，本包未修改。幻影沿用真实2100/s。尘土仅真实有限喷焰击中楼板处触发，最多2组、无粒子发射器；现机体悬浮无脚摩擦，未伪造擦痕，雨水因无真实湿地接口仍未实机覆盖。
+<!-- actual-speed-preview:end -->
+
+## 幻影互动动画候选（2026-10-04）
+
+独立包 [interaction/README.md](interaction/README.md)：穿地紫/绿发光切痕、原生金火星、紫/绿命中斩痕、格挡金白火花，6表48帧。状态已实现待验收；信箱001允许候选技术联调，仅核心自有分支临时预览，正式接入与视觉仍待用户；不改变上文速度素材15表112帧与其既有授权。正常/0.25倍速素材合成证据放本地artifacts/1010/phantom-interactions/，正式实机事件验收仍待核心联调。

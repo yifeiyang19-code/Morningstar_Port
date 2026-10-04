@@ -271,10 +271,13 @@ def write_readme(pkg,m):
         elif s['id'].startswith('afterimage'): origin='真实机体B帧逐像素派生；固定原RGB/剪影，离散透明度衰减'
         elif s['id'].startswith('warning'): origin='已批准磁轨中心3行位图裁切改造；批准不扩展至威吓新动画'
         elif 'colourMapping' in s: origin='蓝色动画固定五色重映射；形状、alpha、尺寸、pivot不变'
-        elif s['id'].startswith(('thruster','startup')): origin='项目贴图参考编辑生成；等比离线清理，背喷口角预绘'
+        elif s['id'].startswith('thruster-brake'): origin='蓝色参考编辑新做、紫绿改造；D脚踝出点朝前下45°预绘'
+        elif s['id'].startswith('thruster-dash'): origin='蓝色参考编辑新做、紫绿改造；真实B背喷口角预绘'
+        elif s['id'].startswith('startup'): origin='蓝色参考编辑新做、紫绿改造；起步空心环留在出发点'
         elif s['id'] in ('ground-dust','ground-rain'): origin='现有项目地面位图参考编辑生成；同包来源副本'
         else: origin='现有位图内部纹理移位、片段运动及alpha改造'
-        body.append(f"| `{s['id']}` | {s['frameCount']} | {origin} |")
+        label={'new':'新做','modified':'改造','direct':'直接使用'}[s['classification']]
+        body.append(f"| `{s['id']}` | {s['frameCount']} | {label}：{origin} |")
     body.extend(['','全部运行贴图固定25/12，无拉伸；素材、色板及来源副本均为本包相对路径。碎片烘入贴图，粒子发射器0。原方向参考与前景机体PNG保持。','', '长喷焰已按真实B背喷口方向预绘；D腿脚指定出点已齐：蓝(96,112.5)、紫(103,111.5)、绿(105,113.5)，坐标为原192×192机体帧，pivot96,128、机体25/6。三色制动焰均预绘45°，镜像135°，最大原生长度56.147px；`socketsPending=false`，源坐标已齐，实机绑定待验收。机体PNG不加新喷口，FX以本表pivot和25/12对齐源socket换算后的世界点。尘土/雨水仅按真实地面与材质接触二选一、擦痕仅真实触地；残影非均匀近密远疏采样，按战斗时钟衰减，暂停冻结、重开清理。','', '三色残影均384×384/pivot192,256、6帧300ms；蓝紫alpha为128/96/64/48/32/0，绿为144/112/80/56/32/0，不叠乘旧静态透明度。当前只交待动态验收候选包。', '', preview_text+' 离线合成不替代实机证据。',end,''])
     p.write_text(text.rstrip()+'\n'+'\n'.join(body),encoding='utf-8')
 
