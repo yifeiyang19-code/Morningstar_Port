@@ -4,6 +4,7 @@ import { inflateSync } from 'node:zlib';
 import { readFileSync } from 'node:fs';
 import ShaftJetWarningEffects, { shaftJetWarningPhase, shaftJetWarningFloors, shaftJetWarningOrigin, shaftJetWarningRecolor, SHAFT_JET_WARNING_VARIANTS } from '../src/Systems/vfx/ShaftJetWarningEffects.js';
 import ShaftJetSteamPresentation from '../src/Systems/vfx/ShaftJetSteamPresentation.js';
+import { SHAFT_JET_TUNING } from '../src/Systems/full-port/FullPortShaftJet.js';
 import VfxAssetPackage, { packageKey, sheetKey, validatePackage } from '../src/Systems/vfx/VfxAssetPackage.js';
 
 // This is a presentation fixture. Formal-map player input and screenshots are
@@ -21,6 +22,10 @@ const variants = new Map(Object.keys(SHAFT_JET_WARNING_VARIANTS).map(id => [id, 
 const textureSpecs = new Map([...sheets, ...Object.entries(SHAFT_JET_WARNING_VARIANTS).map(([id, definition]) => [variants.get(id), manifest.sheets.find(s => s.id === definition.sheet)])]);
 const near = (a, b, label = '') => assert(Math.abs(a - b) < 1e-6, `${label}: ${a} != ${b}`);
 const freeze = value => { if (value && typeof value === 'object') { Object.values(value).forEach(freeze); Object.freeze(value); } return value; };
+// Follow the imported producer: legacy bottomOffset=40; current floor-top event omits it.
+const ORIGIN_OFFSET = SHAFT_JET_TUNING.bottomOffset ?? 0;
+assert([0, 40].includes(ORIGIN_OFFSET), 'Unexpected producer origin offset needs an explicit fixture review');
+console.log('NOTE: origin fixture effective bottomOffset=' + ORIGIN_OFFSET + ', fieldPresent=' + Object.hasOwn(SHAFT_JET_TUNING, 'bottomOffset'));
 const column = (id = 'a', patch = {}) => ({ id, x: 5000, width: 180, bottomY: 4000, topY: 2500, ...patch });
 let passed = 0;
 const failed = [];
@@ -501,8 +506,8 @@ check('repeated casts,view round trips,end/cancel/R/inspection/shutdown leave no
 });
 
 
-check('origin uses only real initial floor within40 plus1 tolerance,and cannot relocate to a middle platform',()=>{
-  const c=freeze(column('a',{bottomY:4040})),nearPoint=freeze([{x:5000,y:4000}]),midPoint=freeze([{x:5000,y:3400}]);
+check('origin uses only real initial floor within actual producer offset plus1 tolerance,and cannot relocate to a middle platform',()=>{
+  const c=freeze(column('a',{bottomY:4000+ORIGIN_OFFSET})),nearPoint=freeze([{x:5000,y:4000}]),midPoint=freeze([{x:5000,y:3400}]);
   const saved=structuredClone(c);const snapped=shaftJetWarningOrigin(c,nearPoint);near(snapped.x,5000);near(snapped.y,4000);
   const tolerance=shaftJetWarningOrigin(c,freeze([{x:5000,y:3999}]));near(tolerance.x,5000);near(tolerance.y,3999);
   for(const points of [midPoint,freeze([{x:5000,y:3998}]),freeze([{x:5000,y:4050}]),freeze([{x:5050,y:4000}]),[]])
@@ -511,10 +516,10 @@ check('origin uses only real initial floor within40 plus1 tolerance,and cannot r
 });
 check('warning locks its one starting lid even when origin floor moves or only a middle platform is present',f=>{
   f.scene.arena.allRects=freeze([[4500,4000,1000,60],[4500,3300,1000,60]]);
-  f.warning([column('a',{bottomY:4040})]);f.at(1720);assert.equal(f.sprites(NOZZLE).length,1);near(f.sprites(NOZZLE)[0].y,4000);
+  f.warning([column('a',{bottomY:4000+ORIGIN_OFFSET})]);f.at(1720);assert.equal(f.sprites(NOZZLE).length,1);near(f.sprites(NOZZLE)[0].y,4000);
   f.scene.arena.allRects=freeze([[4500,4010,1000,60],[4500,3300,1000,60]]);f.at(2300);
   near(f.sprites(NOZZLE)[0].y,4000,'Existing cast cannot move its lid to refreshed terrain');
-  f.scene.arena.allRects=freeze([[4500,3300,1000,60]]);f.warning([column('a',{bottomY:4040})]);f.at(3800);
+  f.scene.arena.allRects=freeze([[4500,3300,1000,60]]);f.warning([column('a',{bottomY:4000+ORIGIN_OFFSET})]);f.at(3800);
   assert.equal(f.sprites(NOZZLE).length,0,'New cast with only a middle platform cannot invent a source lid');
   assert(f.sprites('pressure-steam-leak').some(v=>v.y===3300),'Middle platform still receives crossing vapor');
 });

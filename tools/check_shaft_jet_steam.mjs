@@ -17,6 +17,10 @@ const DIR = resolve(ROOT, 'assets/vfx/skills/shaft-jet');
 const ID = 'skill.shaft-jet', SCALE = 25 / 12, WARNING_BASELINE = 'a92adf8';
 const RELEASE = '4cb2472e479e4f57493396e53127d123c9288884';
 const NOZZLE_RELEASE = 'bc258751c73952a5099fbd6a55c1ba0359af8a19';
+// Preserve legacy offset40 coverage when reading that producer, and test current floor-top payloads as delivered.
+const ORIGIN_OFFSET = SHAFT_JET_TUNING.bottomOffset ?? 0, FIXTURE_BOTTOM = 4000 + ORIGIN_OFFSET;
+assert([0, 40].includes(ORIGIN_OFFSET), 'Unexpected producer origin offset needs an explicit fixture review');
+console.log('NOTE: origin fixture effective bottomOffset=' + ORIGIN_OFFSET + ', fieldPresent=' + Object.hasOwn(SHAFT_JET_TUNING, 'bottomOffset'));
 const HOT='generated-nozzle-static',WARN='generated-nozzle-warning-static',COOL='generated-nozzle-cool-static';
 const manifest = validatePackage(JSON.parse(readFileSync(resolve(DIR, 'manifest.json'), 'utf8')));
 const sheets = new Map(manifest.sheets.map(s => [s.id, s]));
@@ -211,7 +215,7 @@ function fixture(options={}) {
   const setState=value=>{state=value===null?null:frozen(structuredClone(value));};
   return {scene,events,log,assets,driver,textures,canvasFactory,get state(){return state;},setState,
     group(n=3,castId='cast-a',patch={}) {
-      const columns=Array.from({length:n},(_,i)=>({id:'column-'+i,x:4200+i*375,width:180,bottomY:4040,topY:[2540,1940,1340,640][i],frontY:4040,stage:'warning',...patch}));
+      const columns=Array.from({length:n},(_,i)=>({id:'column-'+i,x:4200+i*375,width:180,bottomY:FIXTURE_BOTTOM,topY:[2540,1940,1340,640][i],frontY:FIXTURE_BOTTOM,stage:'warning',...patch}));
       setState({castId,stage:'warning',at:scene.encounter.clock,warningMs:1800,columns});
       events.emit('shaft-jet-warning',frozen({castId,columns:columns.map(({id,x,width,bottomY,topY})=>({id,x,width,bottomY,topY})),warningMs:1800}));return columns;
     },
@@ -265,9 +269,9 @@ runtime('missed events reconcile immutable actual snapshots and keep sustained e
   assert.deepEqual(f.state,before);assert(f.driver.ownedSprites.length>0);
   f.at(60000);assert.equal(f.driver.records.size,3);for(const c of f.state.columns)near(f.record(c.id).geometry.frontY,c.topY);
 });
-runtime('root texture sits on actual floor4000,not the skill bottom4040 offset',f=>{
+runtime('root texture sits on actual floor4000 and respects the imported producer origin offset',f=>{
   allHold(f);
-  for(const c of f.state.columns){const r=f.record(c.id);near(r.rootFloor.y,4000);near(r.visual.rootY,4000);assert.notEqual(r.visual.rootY,c.bottomY);}
+  for(const c of f.state.columns){const r=f.record(c.id);near(r.rootFloor.y,4000);near(r.visual.rootY,4000);if(ORIGIN_OFFSET===40)assert.notEqual(r.visual.rootY,c.bottomY);else assert.equal(r.visual.rootY,c.bottomY,'Current producer bottom is the actual floor top');}
   for(const s of f.sprites(HOT))near(s.y,4000);
 });
 
@@ -436,7 +440,7 @@ runtime('body and head stop at true root-floor outlet while collision bottom/fro
   for(const r of f.driver.records.values()){assert(!r.sprites.has('head'),'No head before front emerges above true floor');assert(!r.sprites.has('core')&&!r.sprites.has('outer'),'No white-core/body below actual outlet');}
   f.front('column-0',3960);f.front('column-1',3960);f.at(2830);
   for(const r of f.driver.records.values()) {
-    near(r.geometry.bottomY,4040,'Actual collision bottom retained');near(r.geometry.frontY,3960,'Actual rising front retained');
+    near(r.geometry.bottomY,FIXTURE_BOTTOM,'Actual collision bottom retained');near(r.geometry.frontY,3960,'Actual rising front retained');
     const head=r.sprites.get('head');assert(head&&head.crop,'Near-root head visible');
     const sheet=sheets.get(head.steamSource.sheetId);
     const bottom=head.y-sheet.pivot.y*SCALE+(head.crop.y+head.crop.height)*SCALE;
@@ -444,18 +448,19 @@ runtime('body and head stop at true root-floor outlet while collision bottom/fro
   }
   for(const c of f.state.columns)f.front(c.id,c.topY);f.hold();f.at(2890);
   for(const r of f.driver.records.values()) {
-    near(r.geometry.bottomY,4040);near(r.geometry.frontY,r.column.topY);
-    near(r.visual.fields.core.bottom,4000,'White core has no extra40-world-unit shaft');
-    near(r.visual.fields.outer.bottom,4000,'Outer field has no extra40-world-unit shaft');
+    near(r.geometry.bottomY,FIXTURE_BOTTOM);near(r.geometry.frontY,r.column.topY);
+    near(r.visual.fields.core.bottom,4000,'White core stops at the real origin without an extra producer offset shaft');
+    near(r.visual.fields.outer.bottom,4000,'Outer field stops at the real origin without an extra producer offset shaft');
     const vapor=r.sprites.get('root-vapor'),sheet=sheets.get(vapor.steamSource.sheetId);
     const vaporBottom=vapor.y-sheet.pivot.y*SCALE+(vapor.crop.y+vapor.crop.height)*SCALE;
     assert(vaporBottom>4000,'Approved native lower-side root vapor remains visible');
+    near(vaporBottom,4000+(sheet.frameHeight-sheet.pivot.y)*SCALE,'Root vapor retains its exact authored lower boundary independently of producer bottom');
   }
   const fallback=fixture({floors:[]});
   try {
     allHold(fallback,2);
     for(const r of fallback.driver.records.values()) {
-      assert.equal(r.rootFloor,null,'No floating source lid without its actual initial floor');near(r.visual.fields.core.bottom,4040);near(r.visual.fields.outer.bottom,4040);
+      assert.equal(r.rootFloor,null,'No floating source lid without its actual initial floor');near(r.visual.fields.core.bottom,FIXTURE_BOTTOM);near(r.visual.fields.outer.bottom,FIXTURE_BOTTOM);
     }
   }finally{fallback.cleanup();}
 });
@@ -487,7 +492,7 @@ runtime('only middle platforms cannot become an origin or produce floating sourc
   const f=fixture({floors:[{x:4200,y:3400},{x:4200,y:2800}]});
   try {
     f.group(2);f.active();for(const c of f.state.columns)f.front(c.id,c.topY);f.hold();f.at(2890);
-    for(const r of f.driver.records.values()){assert.equal(r.rootFloor,null);assert.equal(r.visual.rootY,null);near(r.visual.fields.core.bottom,4040);}
+    for(const r of f.driver.records.values()){assert.equal(r.rootFloor,null);assert.equal(r.visual.rootY,null);near(r.visual.fields.core.bottom,FIXTURE_BOTTOM);}
     assert.equal(f.sprites(HOT).length,0);
     assert.equal(f.sprites('eruption-floor-grate').length,0);assert(f.sprites('eruption-floor-vapor-loop').length>0);
   }finally{f.cleanup();}

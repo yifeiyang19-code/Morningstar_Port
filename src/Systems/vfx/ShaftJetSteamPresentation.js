@@ -302,8 +302,10 @@ export default class ShaftJetSteamPresentation {
         { clip: { top: g.frontY, bottom: visualBottom }, fadeFrame }, view);
       if (record.rootFloor) {
         const root = record.rootFloor;
+        // The approved root vapor includes a native lower-side plume. Its artwork
+        // bounds are independent of the producer's floor-top collision bottom.
         this.stamp(record, desired, ROOT_VAPOR, 'root-vapor', root.x, root.y, loop, 564,
-          { clip: { top: g.frontY, bottom: g.bottomY }, fadeFrame }, view);
+          { clip: { top: g.frontY }, fadeFrame }, view);
         // The user-approved generated outlet is independent of the animated root vapor.
         this.stamp(record, desired, NOZZLE, 'root-nozzle', root.x, root.y, 0, 563, {}, view);
       }
