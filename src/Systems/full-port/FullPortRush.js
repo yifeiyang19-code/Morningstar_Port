@@ -17,11 +17,11 @@ export function rushSweepFraction(rect,dx,dy,other){
   rect[0]+rect[2]/2+dx,rect[1]+rect[3]/2+dy,
   [other[0]-rect[2]/2+epsilon,other[1]-rect[3]/2+epsilon,other[2]+rect[2]-epsilon*2,other[3]+rect[3]-epsilon*2]);
 }
-export function rushPrediction(b,p,warningMs,t=RUSH_TUNING){
- const x=b.center.x,y=b.bottom,distance=Math.hypot(p.center.x-x,p.bottom-y);
+export function rushPrediction(b,p,warningMs,t=RUSH_TUNING,target){
+ const x=b.center.x,y=b.bottom,baseX=target?.x??p.center.x,baseY=target?.y??p.bottom,distance=Math.hypot(baseX-x,baseY-y);
  const horizon=warningMs/1000*t.predictionWarningFactor+Math.min(distance,t.range)/t.speed*t.predictionTravelFactor;
- const targetX=p.center.x+(Number(p.velocity?.x)||0)*horizon;
- const targetY=p.bottom+(Number(p.velocity?.y)||0)*horizon;
+ const targetX=baseX+(Number(p.velocity?.x)||0)*horizon;
+ const targetY=baseY+(Number(p.velocity?.y)||0)*horizon;
  const length=Math.hypot(targetX-x,targetY-y);
  return {x,y,targetX,targetY,dx:length?(targetX-x)/length:1,dy:length?(targetY-y)/length:0,horizon};
 }
@@ -40,15 +40,17 @@ export default class FullPortRush {
   const strength=Math.max(0,Math.min(1,Math.max(samples/t.learningSamples,response/t.responseSamples)));
   return {strength,count:this.owner.berserk?t.berserkCount:strength?Math.round(t.minCount+(t.maxCount-t.minCount)*strength):t.count};
  }
- start(){
+ start({target}={}){
   if(this.owner.action||!this.e.canBossAttack())return false;
+  if(target&&(!Number.isFinite(target.x)||!Number.isFinite(target.y)))return false;
   const profile=this.profile(),a=this.owner.action={kind:'scare',castId:`rush-${++this.serial}`,at:this.e.clock,segment:0,...profile};
+  if(target)a.firstTarget={x:target.x,y:target.y};
   this.owner.nextScare=this.e.clock+(this.owner.berserk?RUSH_TUNING.berserkCooldown:RUSH_TUNING.cooldown);
   this.e.say('RUSH LOCKED — 每段预判后直线突进；Parry 可打断整套。');this.warning(a);return true;
  }
  warning(a){
   a.segment++;a.stage='warning';a.warningAt=this.e.clock;a.warningMs=a.segment===1?RUSH_TUNING.firstWarning:RUSH_TUNING.nextWarning;
-  Object.assign(a,rushPrediction(this.s.boss.body,this.s.player.body,a.warningMs));
+  Object.assign(a,rushPrediction(this.s.boss.body,this.s.player.body,a.warningMs,RUSH_TUNING,a.segment===1?a.firstTarget:undefined));
   a.dir=a.dx>=0?1:-1;a.hit=false;a.travel=0;a.grounded=this.s.bossTraversal.hasGroundSupport();
   this.s.boss.setVelocity(0,0).setFlipX(a.dir<0).play('boss_walk_attack_anim',true);
   this.s.bossTraversal.fx.clear();this.owner.label.setVisible(false);

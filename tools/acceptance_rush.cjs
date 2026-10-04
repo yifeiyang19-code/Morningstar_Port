@@ -35,6 +35,9 @@ async function step(name,action){
  report.steps.push({name,status:'PASS',ms:Date.now()-started,screenshot,state:await read()});write();console.log('PASS '+name);
 }
 const sceneHandle=`window.__rushAcceptanceGame = new Phaser.Game(config);`;
+const mainFile=path.join(root,'src','main.js'),mainMarker='new Phaser.Game(config);',mainSource=sources.get(mainFile).toString('utf8');
+assert.equal(mainSource.split(mainMarker).length,2,'Test hook marker changed');
+const hookedMain=Buffer.from(mainSource.replace(mainMarker,sceneHandle));
 (async()=>{
  try{
   server=http.createServer((req,res)=>{
@@ -42,7 +45,7 @@ const sceneHandle=`window.__rushAcceptanceGame = new Phaser.Game(config);`;
    if(file!==root&&!file.startsWith(root+path.sep)){res.writeHead(403).end();return;}if(file===root)file=path.join(root,'index.html');
    const types={'.js':'text/javascript','.mjs':'text/javascript','.html':'text/html','.json':'application/json','.png':'image/png','.svg':'image/svg+xml','.mp3':'audio/mpeg','.wav':'audio/wav'};
    const send=(error,data)=>{if(error){res.writeHead(404).end();return;}res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream','Cache-Control':'no-store'});res.end(data);};
-   if(sources.has(file))send(null,sources.get(file));else fs.readFile(file,send);
+   if(file===mainFile)send(null,hookedMain);else if(sources.has(file))send(null,sources.get(file));else fs.readFile(file,send);
   });
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));report.testUrl=`http://127.0.0.1:${server.address().port}`;
   const {chromium}=playwright();browser=await chromium.launch({headless:!process.argv.includes('--headed'),channel:process.env.BROWSER_CHANNEL||'msedge'});
@@ -53,11 +56,11 @@ const sceneHandle=`window.__rushAcceptanceGame = new Phaser.Game(config);`;
   page.on('response',response=>{if(response.status()>=400)report.errors.push(`${response.status()} ${response.url()}`);});
   const phaserCache=path.join(process.env.LOCALAPPDATA||'','Temp','morningstar-phaser-3.80.1.js');
   if(fs.existsSync(phaserCache)){const bytes=fs.readFileSync(phaserCache);assert(bytes.includes(Buffer.from('3.80.1')),'Pinned engine cache version');report.engine={version:'3.80.1',source:phaserCache,sha256:crypto.createHash('sha256').update(bytes).digest('hex')};await page.route('https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js',route=>route.fulfill({status:200,contentType:'text/javascript',body:bytes}));}
-  // The served test response exposes only the game handle; source files are unchanged.
-  await page.route('**/src/main.js*',async route=>{const response=await route.fetch(),source=await response.text(),marker='new Phaser.Game(config);';assert.equal(source.split(marker).length,2,'Test hook marker changed');await route.fulfill({response,body:source.replace(marker,sceneHandle)});});
+  // The temporary server exposes the game handle in its main.js response only.
+  // Original source files and their captured hashes remain unchanged.
   async function fresh({playerX=6500,bossX=5800}={}){
    for(const key of ['a','d','w','s','Space','e','f','q','m','r'])await page.keyboard.up(key);
-   await page.goto(`${report.testUrl}/?scene=rework&area=underWest&combatLog=1`);await wait(()=>window.__rushAcceptanceGame?.scene.getScene('FullPortScene')?.ready,null,60000);
+   await page.goto(`${report.testUrl}/?scene=rework&area=underWest&combatLog=1`,{waitUntil:'domcontentloaded',timeout:60000});await wait(()=>window.__rushAcceptanceGame?.scene.getScene('FullPortScene')?.ready,null,60000);
    const fixture=await page.evaluate(async({playerX,bossX})=>{
     window.__rushScene=()=>window.__rushAcceptanceGame.scene.getScene('FullPortScene');
     const s=window.__rushScene(),e=s.encounter,{FLOORS}=await import('./src/Systems/full-port/regions/shared.js'),{RUSH_TUNING}=await import('./src/Systems/full-port/FullPortRush.js');
@@ -79,7 +82,7 @@ const sceneHandle=`window.__rushAcceptanceGame = new Phaser.Game(config);`;
    report.fixtures.push(fixture);await page.locator('[data-combat]').click();await page.evaluate(()=>window.__rushScene().panel.style.display='none');
    await wait(()=>{const s=window.__rushScene(),r=window.__rushRead();return !r.inspection&&r.player.grounded&&s.bossTraversal.hasGroundSupport()&&!s.bossTraversal.blocked(r.boss.x,r.boss.y)&&s.encounter.canBossAttack();});await frames(3);return fixture;
   }
-  async function cast(){return page.evaluate(()=>{const s=window.__rushScene(),profile=s.encounter.pressure.rush.profile();if(!s.encounter.pressure.start('scare'))throw Error('Actual Rush refused');return {profile,at:window.__rushRead(),cooldown:s.encounter.pressure.nextScare};});}
+  async function cast(target){return page.evaluate(target=>{const s=window.__rushScene(),e=s.encounter,profile=e.pressure.rush.profile();if(target){const fixture={isolatedNextAttack:'Infinity',normalNextAttack:e.clock};if(e.nextAttack!==Infinity)throw Error('Expected isolated AI fixture');e.nextAttack=e.clock;const response=s.bossCore.requestSkill({skill:'rush',target,requestId:'rush-live-layout-target'});if(!response.accepted)throw Error('Public Rush request refused: '+JSON.stringify(response));return {profile,at:window.__rushRead(),cooldown:e.pressure.nextScare,response,fixture,playerProfile:s.bossCore.playerProfile()};}if(!e.pressure.start('scare'))throw Error('Actual Rush refused');return {profile,at:window.__rushRead(),cooldown:e.pressure.nextScare};},target);}
   async function details(){return page.evaluate(()=>({state:window.__rushRead(),events:window.__rushEvents,samples:window.__rushSamples,audit:window.__rushScene().encounter.audit}));}
   async function ended(){await wait(()=>window.__rushEvents.some(e=>e.type==='rush-end'),null,12000);return details();}
   const named=(r,type)=>r.events.filter(e=>e.type===type);
@@ -146,7 +149,7 @@ const sceneHandle=`window.__rushAcceptanceGame = new Phaser.Game(config);`;
    const timing=await read();await page.keyboard.down('f');try{await wait(()=>window.__rushRead().parries>0,null,4000);}finally{await page.keyboard.up('f');}
    const parried=await details();assert.equal(parried.state.hp,initial);assert.equal(parried.state.action,null);assert(parried.state.stunUntil>parried.state.worldMs+1500);
    assert.equal(named(parried,'rush-end').length,1);assert.equal(named(parried,'rush-end')[0].reason,'parry');assert.equal(named(parried,'rush-stop').at(-1).reason,'parry');assert.equal(named(parried,'rush-dash').length,1);
-   await frames(30);const later=await details();assert.equal(named(later,'rush-dash').length,1);assert(!named(later,'rush-hit').some(e=>e.amount>0));report.parry={start,timing,parried,later};
+   await frames(30);const later=await details();assert.equal(named(later,'rush-dash').length,1);assert(!named(later,'rush-hit').some(e=>e.amount>0));const playerProfile=await page.evaluate(()=>window.__rushScene().bossCore.playerProfile());assert(playerProfile.parry.successes>=1,'Actual F success reaches read-only player profile');report.parry={start,timing,parried,later,playerProfile};
   });
   await step('existing-west-wall-stops-only-current-segment',async()=>{
    await fresh({playerX:350,bossX:1100});const wall=await page.evaluate(()=>{const s=window.__rushScene();const r=s.arena.solidRects.find(([x,y,w,h])=>x<160&&x+w>=160&&y<window.__rushRead().boss.top&&y+h>window.__rushRead().boss.feet);if(!r)throw Error('Actual west wall not found');return [...r];});
@@ -168,7 +171,21 @@ const sceneHandle=`window.__rushAcceptanceGame = new Phaser.Game(config);`;
    assert.equal(cleanup.oldAction,null);assert.equal(cleanup.oldTrails,0);assert(cleanup.ghosts.every(q=>!q.active&&!q.scene));const end=cleanup.events.filter(e=>e.type==='rush-end'&&e.castId===start.at.action.castId);assert.equal(end.length,1);assert.equal(end[0].reason,'cancel');
    const state=await read();assert.equal(state.action,null);assert.equal(state.hp,2000);assert.equal(state.trailCount,0);report.retry={cleanup,state};
   });
+  await step('layout-target-uses-real-D-velocity-first-then-reacquires-player',async()=>{
+   await fresh();await wait(()=>{const s=window.__rushScene();return s.encounter.clock>=s.encounter.pressure.nextScare;});await page.keyboard.down('d');let base,target,started;
+   try{await frames(5);base=await read();target={x:base.player.x+300,y:base.player.feet};started=await cast(target);}finally{await page.keyboard.up('d');}
+   const p=started.at.player,b=started.at.boss,a=started.at.action,t=report.fixtures.at(-1).tuning;
+   assert.equal(started.response.accepted,true);assert.equal(started.response.castId,a.castId);assert.equal(started.response.requestId,'rush-live-layout-target');
+   for(const key of ['escape','blink','facilities','parry'])assert(started.playerProfile[key],'Public profile includes '+key);
+   assert(p.vx>0,'Only real D input supplies the observed velocity');assert(a.targetX>target.x);
+   const horizon=.8+Math.min(Math.hypot(target.x-b.x,target.y-b.feet),t.range)/t.speed;
+   assert(Math.abs(a.targetX-(target.x+p.vx*horizon))<.01);assert(Math.abs(a.targetY-(target.y+p.vy*horizon))<.01);
+   assert(Math.abs(p.x-base.player.x-p.vx*(started.at.worldMs-base.worldMs)/1000)<2,'Target request preserves ordinary input-driven movement');
+   await wait(()=>window.__rushRead().action?.segment===2&&window.__rushRead().action.stage==='warning');
+   const next=await read();assert.equal(next.player.vx,0);assert(Math.abs(next.action.targetX-next.player.x)<1,'Next segment aims at actual player, not the prior layout point');assert.equal(next.action.targetY,next.player.feet);
+   report.layoutTarget={base,target,started,next};await ended();report.layoutTarget.finalPlayerProfile=await page.evaluate(()=>window.__rushScene().bossCore.playerProfile());
+  });
   report.status='PASS';console.log('PASS Rush v2 acceptance: '+report.steps.length+' steps');
- }catch(error){report.failedStep=current;report.failure=error.stack||String(error);console.error(`FAIL ${current}: ${error.message}`);process.exitCode=1;if(page){try{report.failureState=await read();report.failureEvents=await page.evaluate(()=>window.__rushEvents);}catch(e){report.stateReadError=String(e);}try{await page.screenshot({path:path.join(out,'FAIL.png')});}catch(e){report.screenshotError=String(e);}}}
+ }catch(error){report.failedStep=current;report.failure=error.stack||String(error);console.error(`FAIL ${current}: ${error.message}`);process.exitCode=1;if(page){try{report.bootState=await page.evaluate(()=>{const g=window.__rushAcceptanceGame,s=g?.scene.getScene('FullPortScene');return {handle:!!g,ready:s?.ready,inspection:s?.inspection,sceneKeys:g?.scene.scenes.map(q=>q.scene.key)};});report.failureState=await read();report.failureEvents=await page.evaluate(()=>window.__rushEvents);}catch(e){report.stateReadError=String(e);}try{await page.screenshot({path:path.join(out,'FAIL.png')});}catch(e){report.screenshotError=String(e);}}}
  finally{if(context)await context.close();if(browser)await browser.close();if(server)await new Promise(resolve=>server.close(resolve));report.finished=new Date().toISOString();write();console.log('Evidence: '+out);}
 })();
