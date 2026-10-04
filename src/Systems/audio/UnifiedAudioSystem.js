@@ -30,8 +30,9 @@ export default class UnifiedAudioSystem {
     this.masterVolume = clamp(config.masterVolume ?? 0.35);
     this.busVolumes = { music: 0.8, sfx: 1, ambience: 0.65, ui: 0.7, warning: 1, ...(config.busVolumes || {}) };
     for (const bus of AUDIO_BUSES) this.busVolumes[bus] = clamp(this.busVolumes[bus]);
-    this.tracks = new Map(); this.cooldowns = new Map(); this.elapsedMs = 0;
+    this.tracks = new Map(); this.cooldowns = new Map(); this.elapsedMs = 0; this.worldElapsedMs = 0;
     this.paused = false; this.destroyed = false; this.duckGain = 1; this.duckUntil = -Infinity;
+    this.duckReleaseUntil = { ui: -Infinity, world: -Infinity }; this.duckRecoveryDomain = 'world';
     this.maxVoices = config.maxVoices ?? 32; this.defaultMaxConcurrent = config.maxConcurrent ?? 3;
     this.headroom = clamp(config.headroom ?? 0.8); this.serial = 0;
     this.updateListener = (_time, delta) => { if (this.autoPaused && !scene.overviewOpen && !scene.exporting) { this.autoPaused = false; this.setPaused(false); } this.update(delta); };
@@ -44,11 +45,34 @@ export default class UnifiedAudioSystem {
     if (!AUDIO_BUSES.includes(bus)) throw new Error(`Unknown audio bus: ${bus}`);
     this.busVolumes[bus] = clamp(value); this.refresh();
   }
+  clockNow(domain = 'ui') { return domain === 'world' ? this.worldElapsedMs : this.elapsedMs; }
+  get worldScale() {
+    const scale = this.scene.clocks?.worldScale;
+    return Number.isFinite(scale) ? Math.max(0, scale) : 1;
+  }
+  get worldPaused() { return !!this.scene.clocks?.worldPaused || this.worldScale === 0; }
+  syncTrackClock(track) {
+    const world = track.clockDomain === 'world';
+    const rate = track.baseRate * (world ? this.worldScale : 1);
+    track.effectiveRate = rate;
+    // Phaser cannot play at rate 0; a stopped world holds the voice instead.
+    if (rate > 0 && rate !== track.appliedRate) {
+      track.sound.setRate?.(rate); track.appliedRate = rate;
+    }
+    const paused = this.paused || (world && this.worldPaused);
+    if (paused !== track.transportPaused) {
+      paused ? track.sound.pause?.() : track.sound.resume?.();
+      track.transportPaused = paused;
+    }
+  }
   playKey(key, options = {}) {
     if (!this.enabled || this.destroyed || this.paused || !key) return null;
     const cache = this.scene.cache?.audio;
     if (!(cache?.exists?.(key) || cache?.has?.(key))) return null;
     const bus = AUDIO_BUSES.includes(options.bus) ? options.bus : classifyAudio(key);
+    // Music and interface feedback never inherit the world's rate or pitch.
+    const clockDomain = bus === 'music' || bus === 'ui' ? 'ui' :
+      (options.clockDomain === 'ui' ? 'ui' : 'world');
     const category = options.category || key, limit = options.maxConcurrent ?? this.defaultMaxConcurrent;
     const same = [...this.tracks.values()].filter(track => track.category === category);
     if (same.length >= limit) return null;
@@ -58,57 +82,75 @@ export default class UnifiedAudioSystem {
       if (!victim) return null;
       this.stopSound(victim.sound);
     }
-    const name = options.cooldownName || category, cooldown = options.cooldownMs ?? 80;
-    if (this.elapsedMs - (this.cooldowns.get(name) ?? -Infinity) < cooldown) return null;
-    const sound = this.scene.sound.add(key, { volume: 0, loop: !!options.loop, rate: options.rate ?? 1, detune: options.detune ?? 0 });
+    const name = `${clockDomain}:${options.cooldownName || category}`, cooldown = options.cooldownMs ?? 80;
+    const now = this.clockNow(clockDomain);
+    if (now - (this.cooldowns.get(name) ?? -Infinity) < cooldown) return null;
+    const baseRate = Number.isFinite(options.rate) && options.rate > 0 ? options.rate : 1;
+    const baseDetune = Number.isFinite(options.detune) ? options.detune : 0;
+    const rate = baseRate * (clockDomain === 'world' && this.worldScale > 0 ? this.worldScale : 1);
+    const sound = this.scene.sound.add(key, { volume: 0, loop: !!options.loop, rate, detune: baseDetune });
     const track = { id: ++this.serial, sound, key, bus, category, loop: !!options.loop,
+      clockDomain, baseRate, baseDetune, appliedRate: rate, effectiveRate: rate, transportPaused: false,
       baseVolume: clamp(options.volume ?? 1), position: options.position || (Number.isFinite(options.x) ? { x: options.x, y: options.y } : null), gain: 0, pan: 0 };
     this.tracks.set(sound, track);
     sound.once?.('complete', () => this.stopSound(sound));
     sound.once?.('destroy', () => this.tracks.delete(sound));
     this.refresh();
     if (!sound.play({ ...(options.seek !== undefined ? { seek: options.seek } : {}) })) { this.stopSound(sound); return null; }
-    this.cooldowns.set(name, this.elapsedMs);
+    this.syncTrackClock(track);
+    this.cooldowns.set(name, now);
     return sound;
   }
   fadeSound(sound, targetVolume, durationMs = 0) {
     const track = this.tracks.get(sound); if (!track) return;
     if (durationMs <= 0) { track.baseVolume = clamp(targetVolume); track.fade = null; this.refresh(); return; }
-    track.fade = { from: track.baseVolume, to: clamp(targetVolume), at: this.elapsedMs, duration: durationMs };
+    track.fade = { from: track.baseVolume, to: clamp(targetVolume), at: this.clockNow(track.clockDomain), duration: durationMs };
   }
   stopSound(sound) {
     const track = this.tracks.get(sound); if (!track) return;
     this.tracks.delete(sound);
-    if (track.bus === 'warning') this.duckUntil = this.elapsedMs + 250;
+    if (track.bus === 'warning') {
+      this.duckUntil = this.clockNow(track.clockDomain) + 250;
+      this.duckReleaseUntil[track.clockDomain] = this.duckUntil;
+      this.duckRecoveryDomain = track.clockDomain;
+    }
     sound.stop?.(); sound.destroy?.(); this.refresh();
   }
   fadeAndStop(sound, durationMs = 0) {
     if (!durationMs) return this.stopSound(sound);
     this.fadeSound(sound, 0, durationMs);
-    const track = this.tracks.get(sound); if (track) track.stopAt = this.elapsedMs + durationMs;
+    const track = this.tracks.get(sound); if (track) track.stopAt = this.clockNow(track.clockDomain) + durationMs;
   }
   setPaused(paused) {
     if (this.destroyed || this.paused === !!paused) return;
     this.paused = !!paused;
-    for (const track of this.tracks.values()) this.paused ? track.sound.pause?.() : track.sound.resume?.();
+    for (const track of this.tracks.values()) this.syncTrackClock(track);
   }
   update(delta = 0) {
     if (this.destroyed || this.paused) return;
     if (this.scene.overviewOpen || this.scene.exporting) { this.autoPaused = true; this.setPaused(true); return; }
-    this.elapsedMs += Math.max(0, Number(delta) || 0);
+    const clocks = this.scene.clocks;
+    const uiDelta = Math.max(0, Number.isFinite(clocks?.uiDelta) ? clocks.uiDelta : Number(delta) || 0);
+    const worldDelta = this.worldPaused ? 0 : Math.max(0,
+      Number.isFinite(clocks?.worldDelta) ? clocks.worldDelta : uiDelta * this.worldScale);
+    // elapsedMs is deliberately the real, pause-aware BGM transport.
+    this.elapsedMs += uiDelta; this.worldElapsedMs += worldDelta;
     for (const track of [...this.tracks.values()]) {
+      this.syncTrackClock(track);
+      const now = this.clockNow(track.clockDomain);
       if (track.fade) {
-        const f = track.fade, t = clamp((this.elapsedMs - f.at) / f.duration);
+        const f = track.fade, t = clamp((now - f.at) / f.duration);
         track.baseVolume = f.from + (f.to - f.from) * t;
         if (t >= 1) track.fade = null;
       }
-      if (track.stopAt !== undefined && this.elapsedMs >= track.stopAt) this.stopSound(track.sound);
+      if (track.stopAt !== undefined && now >= track.stopAt) this.stopSound(track.sound);
     }
-    this.refresh(delta);
+    this.refresh(this.duckRecoveryDomain === 'world' ? worldDelta : uiDelta);
   }
   refresh(delta = 0) {
     const warning = [...this.tracks.values()].some(track => track.bus === 'warning' && track.baseVolume > 0);
-    const target = warning || this.elapsedMs < this.duckUntil ? DUCK_GAIN : 1;
+    const tail = Object.entries(this.duckReleaseUntil).some(([domain, until]) => this.clockNow(domain) < until);
+    const target = warning || tail ? DUCK_GAIN : 1;
     if (target < this.duckGain) this.duckGain = target;
     else this.duckGain = Math.min(target, this.duckGain + Math.max(0, delta) / 250 * (1 - DUCK_GAIN));
     let total = 0;
@@ -127,16 +169,21 @@ export default class UnifiedAudioSystem {
     }
   }
   get state() {
-    return { elapsedMs: this.elapsedMs, paused: this.paused, destroyed: this.destroyed,
+    return { elapsedMs: this.elapsedMs, worldElapsedMs: this.worldElapsedMs,
+      worldScale: this.worldScale, worldPaused: this.worldPaused, paused: this.paused, destroyed: this.destroyed,
       masterVolume: this.masterVolume, busVolumes: { ...this.busVolumes }, duckGain: this.duckGain,
-      voices: [...this.tracks.values()].map(t => ({ key: t.key, bus: t.bus, category: t.category, baseVolume: t.baseVolume, outputVolume: t.outputVolume, pan: t.pan, loop: t.loop })) };
+      voices: [...this.tracks.values()].map(t => ({ key: t.key, bus: t.bus, category: t.category,
+        clockDomain: t.clockDomain, baseRate: t.baseRate, baseDetune: t.baseDetune,
+        rate: t.effectiveRate, paused: t.transportPaused,
+        baseVolume: t.baseVolume, outputVolume: t.outputVolume, pan: t.pan, loop: t.loop })) };
   }
   destroy() {
     if (this.destroyed) return;
     this.scene.events?.off?.('update', this.updateListener);
     this.scene.events?.off?.('shutdown', this.shutdownListener);
     for (const sound of [...this.tracks.keys()]) this.stopSound(sound);
-    this.cooldowns.clear(); this.duckUntil = -Infinity; this.duckGain = 1; this.elapsedMs = 0;
+    this.cooldowns.clear(); this.duckUntil = -Infinity; this.duckReleaseUntil = { ui: -Infinity, world: -Infinity };
+    this.duckGain = 1; this.elapsedMs = 0; this.worldElapsedMs = 0;
     this.destroyed = true;
   }
 }

@@ -1,3 +1,4 @@
+import { notifyBossAttack } from './RepairAttackGeometry.js';
 import { segmentRectFraction } from './FullPortArsenal.js';
 import { surfaceBelow } from './FullPortSkills.js';
 
@@ -102,6 +103,7 @@ export default class FullPortSupport {
   const s=this.s,p=s.player.body,t=SUPPORT_TUNING.drones;
   const x=Math.max(p.left,Math.min(p.right,bomb.x)),y=Math.max(p.top,Math.min(p.bottom,bomb.y-3));
   const blocked=firstSolid(s,bomb.x,bomb.y-3,x,y)!==null;
+  notifyBossAttack(s,{source:'boss',castId:bomb.id,attackId:`drone-bomb-${bomb.index}`,geometry:{type:'circle',x:bomb.x,y:bomb.y-3,radius:t.radius,occlusion:{origin:[bomb.x,bomb.y-3],rows:'all'}}});
   if(Math.hypot(x-bomb.x,y-(bomb.y-3))<=t.radius&&!blocked&&!s.playerController.blinkAbility.isBlinking)this.e.hurt('无人机爆破',{amount:120,castId:bomb.id,cap:480});
   // hurt may synchronously finish the encounter and clear every owned object.
   if(this.e.result)return;
@@ -120,6 +122,7 @@ export default class FullPortSupport {
    const step=SUPPORT_TUNING.suppression.speed*dt,nx=bullet.x+bullet.dx*step,ny=bullet.y+bullet.dy*step;
    const terrain=firstSolid(this.s,bullet.x,bullet.y,nx,ny,4),hit=segmentRectFraction(bullet.x,bullet.y,nx,ny,[p.left,p.top,p.right-p.left,p.bottom-p.top],5);
    const blocked=terrain!==null&&(hit===null||terrain<=hit),fraction=blocked?terrain:hit??1;
+   if(step>0)notifyBossAttack(this.s,{source:'boss',castId:bullet.id,attackId:`suppression-${bullet.index}`,geometry:{type:'line',x1:bullet.x,y1:bullet.y,x2:bullet.x+(nx-bullet.x)*fraction,y2:bullet.y+(ny-bullet.y)*fraction,radius:5,occlusion:{origin:[bullet.x,bullet.y],rows:'all'}}});
    bullet.x+=(nx-bullet.x)*fraction;bullet.y+=(ny-bullet.y)*fraction;bullet.travel+=step;bullet.sprite.setPosition(bullet.x,bullet.y);
    if(blocked)this.e.log('bullet-blocked',{castId:bullet.id,index:bullet.index,x:bullet.x,y:bullet.y});
    else if(hit!==null&&!this.s.playerController.blinkAbility.isBlinking){

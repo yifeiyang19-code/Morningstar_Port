@@ -2,8 +2,10 @@ import {WALL_PARTS,RAMP_PARTS,SHARED_ASSETS} from '../FullPortArtShared.js';
 import captureFullPort from '../FullPortCapture.js';
 import {COMBAT_ZOOM} from '../../CombatView.js';
 import {CABIN,pointInPolygon} from './dock.js';
+import {refreshRepairTerrain} from '../FullPortRepairTerrain.js';
+import * as dockRepairList from './dock.repair.js';
 
-const REPAIR_STEP_MS=450;
+import {REPAIR_TUNING} from '../FullPortRepairSquad.js';
 const EPS=.01;
 const inside=(b,r)=>b.center.x>=r.x&&b.center.x<=r.x+r.w&&b.center.y>=r.y&&b.center.y<=r.y+r.h;
 const rectPolygon=r=>[[r.x,r.y],[r.x+r.w,r.y],[r.x+r.w,r.y+r.h],[r.x,r.y+r.h]];
@@ -42,75 +44,6 @@ function validTarget(t){
  const y=x=>b.y1+(b.y2-b.y1)*(x-b.x1)/(b.x2-b.x1);
  return Math.min(b.x1,b.x2)<=Math.min(a.x1,a.x2)+EPS&&Math.max(b.x1,b.x2)>=Math.max(a.x1,a.x2)-EPS&&Math.abs(y(a.x1)-a.y1)<EPS&&Math.abs(y(a.x2)-a.y2)<EPS;
 }
-// Keep scene sprites and textures alive while repairing a front-layer fragment.
-function refreshDockTargetArt(s,art,target,image){
- const a=art.bounds({...image,...target.initial}),b=art.bounds({...image,...target.repaired});
- const dirty={x:Math.floor(Math.min(a.x,b.x)),y:Math.floor(Math.min(a.y,b.y))};
- dirty.w=Math.ceil(Math.max(a.x+a.w,b.x+b.w))-dirty.x;
- dirty.h=Math.ceil(Math.max(a.y+a.h,b.y+b.h))-dirty.y;
- const intersects=(p,q)=>p.x+p.w>q.x&&p.x<q.x+q.w&&p.y+p.h>q.y&&p.y<q.y+q.h;
- const before=[...art.chunks].map(([key,entry])=>({key,entry,sprite:entry.sprite,texture:s.textures.get(entry.key)}));
- const overviewKey=art.overviewTexture;
- const overviewBefore=s.textures.exists(overviewKey)?s.textures.get(overviewKey):null;
- const consumers=[s.miniMap,...(s.overview?.list||[]).filter(o=>o.type==='Image'&&o.texture?.key===overviewKey)].filter(Boolean);
- let frontChunks=0;
- // Platforms and stair fragments are front-layer geometry. Repaint existing
- // CanvasTextures without removing any sprite or creating camera consumers.
- for(const {key,entry,texture} of before){
-  if(!key.endsWith('-front'))continue;
-  const view={x:entry.sprite.x,y:entry.sprite.y,w:art.chunkSize,h:art.chunkSize};
-  if(!intersects(dirty,view))continue;
-  const c=texture.context;
-  c.save();
-  try{
-   c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';
-   c.clearRect(0,0,art.chunkSize,art.chunkSize);
-   c.translate(-view.x,-view.y);art.render(c,view,'front');
-  }finally{c.restore();}
-  texture.refresh();frontChunks++;
- }
- let overviewUpdated=false;
- if(overviewBefore?.context){
-  const t=overviewBefore,c=t.context,canvas=t.getSourceImage(),k=canvas.width/s.layout.width;
-  const px=Math.floor(dirty.x*k)-1,py=Math.floor(dirty.y*k)-1;
-  const pw=Math.ceil((dirty.x+dirty.w)*k)+1-px,ph=Math.ceil((dirty.y+dirty.h)*k)+1-py;
-  // Cover every world object which can contribute inside the rounded pixel mask.
-  const view={x:px/k,y:py/k,w:pw/k,h:ph/k};
-  const oldOverviewRendering=art.overviewRendering;
-  c.save();
-  try{
-   c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';
-   c.beginPath();c.rect(px,py,pw,ph);c.clip();c.clearRect(px,py,pw,ph);
-   c.fillStyle='#092a40';c.fillRect(px,py,pw,ph);c.scale(k,k);
-   art.overviewRendering=true;art.render(c,view,'back');
-   // Preserve makeOverview(true)'s established draw order and material bindings.
-   for(const box of art.d.crates){
-    if(!intersects(box,view))continue;
-    if(box.graybox){c.fillStyle='#a28d67';c.fillRect(box.x,box.y,box.w,box.h);}
-    else art.part(c,['boxBlue','boxRed','boxYellow'][box.color%3],box.x,box.y,box.h/275);
-   }
-   for(const object of s.children.list){
-    const key=object.texture?.key;
-    if(!object.active||!object.visible||!key||!(key.startsWith('port-part-')||key.startsWith('full-turret-')||key.startsWith('cargo-c3-')))continue;
-    c.save();
-    try{
-     c.translate(object.x,object.y);c.rotate(object.rotation);c.scale(object.scaleX,object.scaleY);
-     c.globalAlpha=object.alpha;c.drawImage(object.texture.getSourceImage(),-object.displayOriginX,-object.displayOriginY);
-    }finally{c.restore();}
-   }
-   art.render(c,view,'front');
-  }finally{art.overviewRendering=oldOverviewRendering;c.restore();}
-  t.refresh();overviewUpdated=true;
- }
- const check={target:target.id,frontChunks,chunkCountBefore:before.length,chunkCountAfter:art.chunks.size,
-  chunkEntriesStable:before.every(q=>art.chunks.get(q.key)===q.entry),
-  chunkSpritesStable:before.every(q=>art.chunks.get(q.key)?.sprite===q.sprite&&q.sprite.active!==false),
-  chunkTexturesStable:before.every(q=>s.textures.exists(q.key)&&s.textures.get(q.key)===q.texture),
-  overviewTextureStable:!!overviewBefore&&s.textures.get(overviewKey)===overviewBefore,
-  overviewConsumersStable:consumers.every(o=>o.texture===overviewBefore),overviewUpdated};
- if(s.dockRuntime)s.dockRuntime.lastRepairRender=check;
- return check;
-}
 
 function applyTarget(s,art,target){
  const arena=s.arena,rows=target.kind==='platform'?s.layout.platforms:s.layout.stairs;
@@ -128,7 +61,7 @@ function applyTarget(s,art,target){
   Object.assign(row,target.repaired);Object.assign(image,target.repaired);
  }
  arena.sync();
- const check=refreshDockTargetArt(s,art,target,image);
+ const check=refreshRepairTerrain(s,art,target,image);
  s.dockRuntime.renderChecks.push(check);
  return true;
 }
@@ -137,7 +70,7 @@ function installDockWalkReview(s,panel,onKey,repair){
  const route=(name,x,y,extra={})=>({name,x,y,...extra});
  const routes={
   engine:[route('穿过H1下入口',17200,6432),route('到机舱固定梯底',18040,6432),route('沿固定梯上行',17340,5888),route('跨机舱中层落脚台',17120,5888),route('穿过H2上入口',16880,5888),route('从中层断口落回下层',16540,6432),route('沿下层返回正常起点',14500,6432)],
-  repair:[route('走到T控制点',14600,6432,{pressE:true}),route('等待A/B加固完成',14600,6432,{waitRepair:true,timeout:45000}),route('回到正常起点',14500,6432)],
+  repair:[route('走到T控制点',14600,6432,{pressE:true}),route('等待A/B加固完成',14600,6432,{waitRepair:true,timeout:REPAIR_TUNING.dockMs*26+45000}),route('回到正常起点',14500,6432)],
   stairs:[route('到C1下梯底',15220,6432),route('C1下梯上行',14500,5888,{stairs:'C1 lower broken stair'}),route('通过中层转接',14300,5888),route('C1上梯上行',13580,5408,{stairs:'C1 upper broken stair'}),route('C1上梯下行',14300,5888,{stairs:'C1 upper broken stair'}),route('通过中层转接返回',14500,5888),route('C1下梯下行返回下层',15220,6432,{stairs:'C1 lower broken stair'}),route('沿下层回到起点',14500,6432)],
   c3:[route('到C1下梯底',15220,6432),route('C1下梯上行',14500,5888,{stairs:'C1 lower broken stair'}),route('跨中层到C3梯底',15420,5888,{platform:'Cold middle fragment'}),route('C3上梯上行',16120,5408,{stairs:'C3 upper broken stair'}),route('跨甲板残段',16930,5408,{platform:'Cold roof fragment'}),route('沿甲板返回C3',16120,5408,{platform:'Cold roof fragment'}),route('C3下行到中层',15420,5888,{stairs:'C3 upper broken stair'}),route('跨中层返回C1',14500,5888,{platform:'Cold middle fragment'}),route('C1下梯返回下层',15220,6432,{stairs:'C1 lower broken stair'}),route('沿下层回到起点',14500,6432)]
  };
@@ -227,6 +160,21 @@ function installDockRuntime(art,s,data){
  const runtime={active:false,index:0,elapsed:0,lastClock:s.encounter.clock,completed:[],bridgeState:'待桥梁恢复接口',waiting:null,renderChecks:[]};
  s.dockRuntime=runtime;
  repair.state='idle';repair.completed=runtime.completed;repair.bridgeState=runtime.bridgeState;
+ const supplied=typeof dockRepairList.default==='function'?dockRepairList.default(data):dockRepairList.default;
+ const entries=[...(supplied||[])].filter(r=>r.native===false&&Array.isArray(r.rect)&&r.rect.length===4&&r.rect.every(Number.isFinite)&&r.rect[2]>0&&r.rect[3]>0).sort((a,b)=>(a.order||0)-(b.order||0));
+ const targetById=new Map(targets.map(t=>[String(t.id),t]));
+ const pending=entry=>{
+  const t=targetById.get(String(entry.id));if(!t||!validTarget(t))return null;
+  const row=(t.kind==='platform'?s.layout.platforms:s.layout.stairs).find(r=>r.id===t.id);
+  if(row&&Object.entries(t.repaired).every(([key,value])=>Math.abs(row[key]-value)<EPS))return null;
+  return {id:entry.id,region:'dock',bounds:[...entry.rect],order:entry.order,phase:t.phase,target:t,
+   necessary:true,nativeGap:false,temporary:!!dockRepairList.temporary,durationMs:Number.isFinite(entry.seconds)&&entry.seconds>0?entry.seconds*1000:REPAIR_TUNING.dockMs};
+ };
+ const provider={jobs:()=>entries.map(pending).filter(Boolean),
+  occupied:job=>[s.player,s.boss].some(actor=>actor?.active&&actor.body?.enable!==false&&actor.body&&addedAreas(job.target).some(p=>overlapsPolygon(actor.body,p))),
+  apply:job=>{if(!applyTarget(s,art,job.target))return false;if(!runtime.completed.includes(job.id))runtime.completed.push(job.id);return true;}};
+ s.dockRepairProvider=provider;s.repairSquad.registerProvider('dock',provider);
+ runtime.temporary=!!dockRepairList.temporary;
  const objects=[terminal.up,terminal.down,terminal.lamp,terminal.label];
  const label=(x,y,text)=>{const o=f.label(x,y,text,24);objects.push(o);return o;};
  label(13910,5260,'C1 · 船舱出入口');
@@ -255,14 +203,10 @@ function installDockRuntime(art,s,data){
   if(event.repeat||!available()||s.encounter.clock<(s.encounter.guardBreakUntil||0))return;
   const body=s.player.body,zone=spec.terminal.activation;
   if(inside(body,zone)&&Math.abs(body.bottom-spec.terminal.y)<18&&(body.blocked.down||body.touching.down)){
-   if(runtime.active||repair.state==='complete'){s.encounter.say(repair.state==='complete'?'本局船舱加固已完成。':'修复小队正在施工。');return;}
+   if(s.repairSquad.activated){s.encounter.say('修复小队已激活，持续施工或待命。');return;}
    if(s.encounter.energy.routeInteractionsLocked){s.encounter.say('狂暴中无法启动修复小队。');return;}
-   if(!targets.length||targets.some(t=>!validTarget(t))){repair.state='unavailable';s.encounter.say('修复小队暂未就绪。');s.encounter.log('dock-repair-unavailable',{reason:'invalid approved targets'});return;}
-   runtime.active=true;runtime.lastClock=s.encounter.clock;repair.state='A';
-   s.encounter.log('dock-repair-start',{targets:targets.length});
-   s.encounter.say('修复小队已激活：先加固中层，再加固甲板与断梯。');
-   s.events.emit('dock-bridge-repair-request',{source:'dock-terminal',restoreDestroyedOnly:true});
-   s.encounter.log('dock-bridge-repair-request',{status:runtime.bridgeState});
+   s.repairSquad.activate('dock-terminal');runtime.active=true;
+   s.encounter.say('修复小队已激活：船舱优先，完工后持续修复被切桥段。');
    return;
   }
   const n=ownNodes.filter(o=>s.encounter.nearby(o,190)).sort((a,b)=>Math.abs(a.x-s.player.x)-Math.abs(b.x-s.player.x))[0];
@@ -278,36 +222,24 @@ function installDockRuntime(art,s,data){
  s.input.keyboard.on('keydown-E',onKey);
  installDockWalkReview(s,panel,onKey,repair);
  function update(){
-  const clock=s.encounter.clock,dt=Math.max(0,Math.min(50,clock-runtime.lastClock));runtime.lastClock=clock;
+  runtime.lastClock=s.encounter.clock;
   if(s.exporting||s.overviewOpen||!s.ready)return;
   for(const n of ownNodes){const on=!!f.heat[n.kind+'Pressed'];n.up.setVisible(!on);n.down?.setVisible(on);n.lamp.setTint(on?0x83ffbf:0x8b919c);n.label.setText((n.kind==='start'?'I1 · 启动':'I2 · 保险')+' · '+(on?'已按下':'E'));}
   terminal.up.setVisible(!runtime.active&&repair.state!=='complete');terminal.down.setVisible(runtime.active||repair.state==='complete');terminal.lamp.setTint(runtime.active||repair.state==='complete'?0x83ffbf:0x8b919c);
-  if(runtime.active&&!s.encounter.result){
-   const target=targets[runtime.index];
-   if(s.encounter.energy.routeInteractionsLocked){
-    repair.state='paused';message('paused','狂暴中修复小队暂停施工，已完成部分保留。');
-   }else if(target){
-    const areas=addedAreas(target),occupied=[s.player,s.boss].some(actor=>actor?.active&&actor.body?.enable!==false&&actor.body&&areas.some(p=>overlapsPolygon(actor.body,p)));
-    runtime.waiting=occupied?target.id:null;
-    if(occupied){repair.state='waiting';message('waiting-'+target.id,'修复小队等待施工位置净空。');}
-    else{
-     repair.state=target.phase;message(target.phase,'修复小队正在加固'+(target.phase==='A'?'中层与下梯。':'甲板与上梯。'));
-     runtime.elapsed+=dt;
-     if(runtime.elapsed>=REPAIR_STEP_MS){
-      if(!applyTarget(s,art,target)){runtime.active=false;repair.state='unavailable';s.encounter.say('该段暂时无法施工，已完成部分保留。');s.encounter.log('dock-repair-unavailable',{id:target.id});}
-      else{runtime.completed.push(target.id);runtime.index++;runtime.elapsed=0;s.encounter.log('dock-repair-segment',{id:target.id,phase:target.phase});}
-     }
-    }
-   }else{runtime.active=false;repair.state='complete';runtime.waiting=null;s.encounter.log('dock-repair-complete',{completed:runtime.completed.length});s.encounter.say('船舱与断梯加固完成；已毁桥段等待恢复接口。');}
-  }
-  const state={idle:'未启动',A:'加固中层与下梯',B:'加固甲板与上梯',waiting:'等待净空',paused:'狂暴暂停',complete:'本局加固完成',unavailable:'暂未就绪'}[repair.state]||'未启动';
+  const crew=s.repairSquad.snapshot(),job=crew.current?.job,remaining=provider.jobs().length;
+  runtime.active=crew.activated;runtime.elapsed=crew.current?.elapsedMs||0;runtime.waiting=crew.state==='waiting'?job?.id:null;
+  runtime.bridgeState=crew.current?.region==='bridge'?'施工中':crew.queued.bridge.length?'待修 '+crew.queued.bridge.length+' 段':crew.activated?'持续待命':'未激活';
+  repair.bridgeState=runtime.bridgeState;
+  repair.state=!crew.activated?'idle':remaining===0?'complete':crew.state==='paused'?'paused':crew.state==='waiting'?'waiting':job?.region==='dock'?job.phase:'A';
+  if(crew.activated&&job?.region==='dock')message(repair.state,'修复小队正在加固'+(job.phase==='A'?'中层与下梯。':'甲板与上梯。'));
+  const state={idle:'未启动',A:'加固中层与下梯',B:'加固甲板与上梯',waiting:'等待净空',paused:'狂暴暂停',complete:'船舱完成 · 持续待命',unavailable:'暂未就绪'}[repair.state]||'未启动';
   terminal.label.setText('T · 修复小队 · '+state);
-  output.textContent='码头修复：'+state+'（'+runtime.completed.length+'/'+targets.length+'）\n主机：'+Math.round(f.heat.temperature*100)+'% · 桥梁：'+runtime.bridgeState;
-  output.dataset.dock=JSON.stringify({repair:repair.state,completed:[...runtime.completed],pending:targets[runtime.index]?.id??null,waiting:runtime.waiting,engine:{start:f.heat.startPressed,safety:f.heat.safetyPressed,temperature:f.heat.temperature},bridge:runtime.bridgeState,renderChecks:runtime.renderChecks});
+  output.textContent=(runtime.temporary?'临时修复清单 · ':'')+'码头修复：'+state+'（'+runtime.completed.length+'/'+entries.length+'）\n主机：'+Math.round(f.heat.temperature*100)+'% · 桥梁：'+runtime.bridgeState;
+  output.dataset.dock=JSON.stringify({repair:repair.state,temporary:runtime.temporary,completed:[...runtime.completed],pending:job?.region==='dock'?job.id:provider.jobs()[0]?.id??null,waiting:runtime.waiting,engine:{start:f.heat.startPressed,safety:f.heat.safetyPressed,temperature:f.heat.temperature},bridge:runtime.bridgeState,renderChecks:runtime.renderChecks});
  }
  s.events.on('postupdate',update);
  s.events.once('shutdown',()=>{
-  s.input.keyboard.off('keydown-E',onKey);s.events.off('postupdate',update);panel.remove();objects.forEach(o=>o.active&&o.destroy());delete s.dockRuntime;
+  s.input.keyboard.off('keydown-E',onKey);s.events.off('postupdate',update);panel.remove();objects.forEach(o=>o.active&&o.destroy());delete s.dockRuntime;delete s.dockRepairProvider;
  });
  update();
 }

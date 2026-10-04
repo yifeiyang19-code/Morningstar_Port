@@ -60,6 +60,12 @@ async function step(name, action) {
   page.on('console',m=>{report.console.push({type:m.type(),text:m.text()});if(m.type()==='error')report.errors.push(m.text());});
   page.on('requestfailed',r=>report.errors.push(`${r.url()}: ${r.failure()?.errorText}`));
   page.on('response',r=>{if(r.status()>=400)report.errors.push(`${r.status()} ${r.url()}`);});
+  const cachedEngine=path.join(process.env.LOCALAPPDATA||'','Temp/morningstar-phaser-3.80.1.js');
+  if(fs.existsSync(cachedEngine)){
+   const bytes=fs.readFileSync(cachedEngine);assert(bytes.includes(Buffer.from('3.80.1')),'Pinned Phaser cache version');
+   report.engine={version:'3.80.1',sha256:crypto.createHash('sha256').update(bytes).digest('hex'),source:'Exact pinned CDN cache'};
+   await page.route('https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js',route=>route.fulfill({status:200,contentType:'text/javascript',body:bytes}));
+  }
   // Test-only hook: no production file changes, query-string-safe route, fail if marker drifts.
   await page.route('**/src/main.js*',async route=>{
    const response=await route.fetch(), source=await response.text(), marker='new Phaser.Game(config);';
@@ -82,6 +88,7 @@ window.__acceptance = {
    await page.evaluate(({x,feet,bossOffset})=>{const s=window.__acceptance.scene();s.place(s.player,x,feet);s.place(s.boss,x+bossOffset,feet);},{x,feet,bossOffset});
    await frames(6);await page.locator('[data-combat]').click();
    await page.evaluate(()=>{const e=window.__acceptance.scene().encounter;e.nextAttack=Infinity;});
+   await page.evaluate(()=>{const s=window.__acceptance.scene();window.phantomEvents=[];for(const name of ['phantom-release','phantom-pass-terrain','phantom-hit','phantom-parried'])s.events.on(name,data=>window.phantomEvents.push({kind:name,...data}));});
   }
   async function start(direction){
    await tap(direction==='right'?'d':'a');
@@ -114,17 +121,20 @@ window.__acceptance = {
    await page.screenshot({path:path.join(out,'parry-full-flight.png')});
    const done=await ended(),shots=done.logs.filter(r=>r.kind==='slash-strike');assert.equal(shots.length,6);for(let i=1;i<6;i++)assert(Math.abs(shots[i].at-shots[i-1].at-700)<55);
    assert(done.strikes.every(q=>q.done&&Math.abs(q.x-q.ex)<.001));assert(done.hp>=report.right.hp-540);report.rightResult=done;
+   const observed=await page.evaluate(()=>window.phantomEvents);assert.equal(observed.filter(r=>r.kind==='phantom-release').length,6);assert.equal(observed.filter(r=>r.kind==='phantom-parried').length,1);assert.equal(observed.filter(r=>r.kind==='phantom-hit').length,5);assert(observed.filter(r=>r.kind==='phantom-hit').every(r=>r.amount===90));report.rightEvents=observed;
   });
   await step('left-mirror-full-crossing-and-six-single-hits',async()=>{
    await fresh();report.left=await start('left');await frames(4);const a=await castState();assert(a.strikes[0].sx>a.p.x+1500&&a.strikes[0].ex<a.p.x-1500);assert(a.strikes.every(q=>q.facing===-1));assert(a.strikes[0].line.alive>60);assert.equal(a.strikes[0].line.first.x,a.strikes[0].ex);await wait(()=>window.__acceptance.read().clock>=window.phantomStart+1050);report.leftWarningPixels=await visibleWarningPixels('left-warning.png');
    await wait(()=>window.phantomCast.strikes[0]?.released);await page.screenshot({path:path.join(out,'left-release.png')});
    const done=await ended();assert.equal(done.strikes.filter(q=>q.released).length,6);assert(done.strikes.every(q=>q.done&&q.hit&&Math.abs(q.x-q.ex)<.001));const hits=done.logs.filter(r=>r.kind==='player-hit'&&r.source==='Slaughter');assert.equal(hits.length,6);assert.equal(hits.reduce((n,r)=>n+r.amount,0),540);report.leftResult=done;
+   assert.equal(done.logs.filter(r=>r.kind==='phantom-hit').length,6);assert.equal(done.logs.filter(r=>r.kind==='phantom-release').length,6);
   });
   await step('existing-cargo-terrain-never-stops-phantoms',async()=>{
    await fresh(3220,6272,-400);await start('right');await frames(4);
    report.terrain=await page.evaluate(()=>{const s=window.__acceptance.scene(),q=window.phantomCast.strikes[0];return s.arena.solidRects.filter(r=>r[0]<q.ex&&r[0]+r[2]>q.sx&&r[1]<q.feet-8&&r[1]+r[3]>q.feet-s.boss.body.height).map(r=>[...r]);});assert(report.terrain.length>0,'fixture must contain actual obstructing cargo/structure');
    await wait(()=>window.phantomCast.strikes[0].released&&window.phantomCast.strikes[0].previous>window.__acceptance.scene().player.body.center.x+200);await page.screenshot({path:path.join(out,'terrain-flight.png')});
    const done=await ended();assert.equal(done.strikes.length,6);assert(done.strikes.every(q=>q.done&&Math.abs(q.x-q.ex)<.001));report.terrainResult=done;
+   assert(done.logs.some(r=>r.kind==='phantom-pass-terrain'&&r.terrain.length===4&&Number.isFinite(r.x)&&Number.isFinite(r.y)),'actual cargo crossings emit subscribed terrain positions');report.terrainEvents=await page.evaluate(()=>window.phantomEvents.filter(r=>r.kind==='phantom-pass-terrain'));
   });
   await step('real-Space-evades-first-locked-flight',async()=>{
    await fresh();await start('right');await wait(()=>window.phantomCast.strikes[0]?.released);await tap('Space');

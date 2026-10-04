@@ -1,0 +1,65 @@
+# FullPort 总控台规则接口
+
+2026-10-04 接口定稿。boss-core负责规则、双时钟、电池和功能协议；console-ui负责面板、第二镜头及输入，map-east负责房间与设备几何。当前仅阶段 A：六个数字键与鼠标功能显示为 `pending`，没有效果、扣电或假发动事件。正式功能按 B、C、D 分阶段注册。本文件字段为当前正式协议，取代旧时钟方案中的待实现事件示例；不改变冻结的玩法规则。
+
+场景持有 `scene.consoleRules = new FullPortConsoleRules(scene)`。模块同时导出 `CONSOLE_TUNING` 和六项 `CONSOLE_KEYS`。几何始终读取 `scene.layout.underEastControlRoom.console`，不重复定义总控台位置。
+
+| 接口 | 返回 / 规则 |
+|---|---|
+| `open(reason = 'manual')` | 布尔值；在互动范围且在线、无其它操作锁时打开。设置世界 ×0.20，锁住移动与战斗并取消此前正在进行的格挡；不改重力、血量、无敌或房间碰撞。重复打开不重发事件 |
+| `close(reason = 'manual')` | 布尔值；关闭后世界在 200ms 真实时间内恢复 ×1，清除未完成操作且不扣电。原因 `manual` / `hit` / `offline`；兼容 `emp` → `offline` |
+| `isOpen` | 只读 getter。不是 `open` 方法的同名状态字段 |
+| `nearConsole()` | 玩家脚底在设备基线 ±100、横距 ≤190，范围为推荐值 |
+| `update()` / `applyControlLock()` | 场景每帧调用；机关更新可能清除总锁时，最后再次调用 `applyControlLock()`（同义 `applyLock()`）。保留电梯、炮台、吊机和结束状态自己的锁；已停用仪表盘不占锁 |
+| `power` / `snapshot()` | 当前电量 / 完整状态；`snapshot` 有 `keys` 六项数组、`functionStates`、`isOpen`（同义状态 `open`）、`online`、`offline`、`offlineRemainingMs`、`phase`（大写）、`rage`、`worldScale`、双时钟、`pending` 和 `previewData:false` |
+| `setOffline(durationMs)` | 以世界毫秒延长断电，立即关闭面板；与现有 `scene.consolePowerBlockedUntil` 取最大值，不另造 EMP 计时器 |
+| `availability(key, params = {})` | `{key,cost,enabled,status,reason,remainingMs}`；状态 `pending` / `ready` / `power` / `rage` / `busy` / `offline`；设备剩余时间使用世界毫秒 |
+| `begin(key, {mode = 'tap'})` | 单个待完成操作，模式 `tap` / `hold`；仅有真实注册效果、足够电量且可用时成功 |
+| `progress(key, value)` | 通知当前同键的真实界面进度；蓄力值、角度、档位或路线点保持原数据，不按世界时间推算 |
+| `fire(key, params = {})` | 同步效果实际成功后才扣电并发 `console-key-fire`。阶段 A 全部拒绝为 `busy`（显示 `pending`），不扣电、不发发动事件 |
+| `selectRegion(from, to)` | console-ui完成合法七区域切换后调用；发通知，核心不控制镜头、切换动画或区域索引 |
+| `destroy()` | 关闭、清待操作与效果注册，移除关闭监听；重复调用安全 |
+
+电池容量 100，每世界秒回 1；打开面板和断电期间不恢复。状态切换先结算之前时间段，跨越断电结束的大间隔只计恢复供电后的部分，没有开关面板后补回电的积压。推荐值集中在 `CONSOLE_TUNING`：互动距离190、基线容差100、恢复1/s；键1–6默认耗电20/70/20/50/30/30，天基炮40、临时平台10，四路供电每路5，加热低/中/高30/50/70。恢复速度与功能耗电仍按任务书推荐值保留待用户调整。
+
+狂暴期拒绝3（PORT POWER）、5（GATE）和临时平台；武器功能保持可用。阶段 A 的 `pending` 不代表已有实际效果。地图面板不能绕过接口自行扣电、用本地预览代替真实作用或发送假 `fire`。
+
+后续功能通过 `registerEffect(key, {fire(params, rules), availability(params, rules)})` 接入已有机关。`key` 是数字1–6、`'orbital'`、`'platform'`。`availability` 可返回 `{enabled:false,remainingMs}` 表示设备运行或冷却；不设置控制台自身冷却。`fire` 必须同步，返回 `true` 或结果参数对象为成功，`false` / `null` 为拒绝；注册器返回取消注册函数。参数校验及实际机关操作由效果适配器完成，不应先产生副作用再返回失败。
+
+```js
+// console-ui adapter: only invoke open/close when this adapter owns the input.
+if (scene.consoleRules.nearConsole()) scene.consoleRules.open();
+const {power, keys, offlineRemainingMs} = scene.consoleRules.snapshot();
+scene.consoleRules.selectRegion('cargo', 'dock');
+scene.consoleRules.close('manual');
+// The encounter closes on any positive actual hit; the player remains exposed.
+scene.consoleRules.close('hit');
+```
+
+### console-ui阶段A接入约定
+
+正式场景已由`FullPortEncounter.update()`读取E并调用`FullPortFacilities.interactNearest()`处理互动开/关，`FullPortScene`处理ESC关闭；console-ui先监听`console-open/close`来显示/收起面板，不再绑定第二套E/ESC切换。若以后统一转交这两键，须同时移除旧桥接。实际受伤由`FullPortEncounter.hurt()`调用`close('hit')`，UI不靠预警或预测伤害假关闭。
+
+`update()`已由场景推进，UI只读`snapshot()`，不要额外推进时钟、电池或直接赋值`power`。`snapshot().keys`提供六键名称、默认耗电及可用状态，`functionStates`包含`orbital/platform`；`pending`显示为尚未接入，狂暴/断电状态优先显示对应拒绝原因。阶段A不注册假效果，不调用`begin/progress/fire`模拟成功。
+
+七区ID按`west → underWest → cargo → dock → defense → east → bridge`，A/D两端不循环及Boss所在区默认选择由console-ui负责，成功切换再调用`selectRegion(from,to)`。这里是事件通知接口，不验证区域顺序或替UI移动镜头。界面按真实时间更新；世界画面、机关剩余时间和能源来自世界域，不给第二镜头另造一套战斗状态。原生面板对象/Tween/Timer注册方式及音频UI域见[双时钟接口](FullPort-time-interface.md)。
+
+| 事件 | 专用字段 |
+|---|---|
+| `console-open` / `console-close` | `{reason: 'manual' \| 'hit' \| 'offline'}` |
+| `console-region` | `{from, to}` |
+| `console-key-begin` | `{key, mode: 'tap' \| 'hold'}` |
+| `console-key-progress` | `{key, progress}` |
+| `console-key-fire` | `{key, cost, params}`；仅真实成功后发送 |
+| `console-key-reject` | `{key, reason: 'power' \| 'rage' \| 'busy' \| 'offline'}`；开面板自身被拒绝时 `key:null` |
+| `console-power` | `{power}`；仅电量改变时发送 |
+
+以上事件都通过 `scene.events` 发出，统一增加 `{consoleId, source:'core', previewData:false, worldMs, uiMs}`；数字键的 `key` 保持数字。特效/音频根据 `source` 与 `consoleId` 订阅。双时钟倍率的专用事件保持 `world-time-scale`，由 `scene.clocks` 发出。重复打开/关闭不产生第二套事件。
+
+2026-10-03 地形接口：监听`terrain-changed {source:'core',worldMs,version,region,bounds:[x,y,w,h],reason:'repair'|'cut',segmentId?,rootId?}`使与世界脏矩形相交的主屏复制块重新取样；恢复物理、导航、美术成功后才发送repair，实际切割后发送cut。`snapshot().terrainRevision`与事件version同源，可检测未打开面板时漏掉的变化。修复小队独立于控制台，规则与五类事件见[接入协议](Boss-skills-integration.md)。
+
+验收入口：`node tools/check_full_port_console_rules.mjs`。断言覆盖开关及真实时间恢复、世界时间回电、开面板/断电停回电、断电跨越结算、受击关闭接口、控制锁保留、阶段 A 不发动、不扣电、狂暴限制、将来效果注册/忙碌与耗电、取消未完成操作、事件协议和重试/关闭清理。受击是否实际走到核心、正式 E/F 输入由场景联调验收；第二镜头与整套面板阶段A由console-ui验收，纯规则断言不代替实机验收。
+
+2026-10-03 自测：规则33 PASS；`node tools/acceptance_console_rules.cjs` 实机9 PASS、0错误，结果在本地 `artifacts/acceptance/console-rules/2026-10-03T19-41-27-958Z/`。使用实际控制台附近的定位夹具与真实 E/Esc/F/D/空格/R；没有用定位代替地图通行。世界/界面时间比实测0.20，正式火力压制弹体造成25实际伤害后当帧关闭，电池与断电按世界钟且无积压，重启监听数61→61。该记录不代表面板图形、七区/第二镜头及整套阶段A已通过，当前交由console-ui继续验收。
+
+2026-10-04 同步main（boss-core合并提交`8923105`）后复验：现有规则34项全部PASS（包括已停用仪表盘不占控制锁），阶段A无效果注册、无扣电、无发动事件的断言保持。本次只定稿文档和职责，不修改规则JS或新增功能效果；历史实机证据日期保持，不视为本轮新录。

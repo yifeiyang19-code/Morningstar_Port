@@ -17,9 +17,9 @@ const PlayerAbilityConfig = {
   dashMinimumMoveDistance: 56,
 
   dashDoubleTapWindow: 280,
-  dashCooldownHorizontal: 850,
-  dashCooldownUp: 1100,
-  dashCooldownDown: 750,
+  dashCooldownHorizontal: 800,
+  dashCooldownUp: 800,
+  dashCooldownDown: 800,
 
   blinkCooldown: 6500,
   blinkFlashColor: 0x7df9ff,

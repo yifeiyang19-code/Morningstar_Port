@@ -6,7 +6,7 @@ export function fixedPortViews(width,height,zoom=COMBAT_ZOOM){
 }
 export function captureFacilityState(s){
  const f=s.facilities,clock=s.encounter.clock;
- return {gPower:{on:f.gDone,remaining:f.gRemaining},dialA:f.aDone,dialB:f.bDone,
+ return {gPower:{on:f.gDone,remaining:f.gRemaining},westValves:s.westValves?.snapshot(),
   turrets:f.turrets.map(t=>({id:t.id,powerRemaining:Math.max(0,(t.powerUntil-clock)/1000),owner:t.model.owner,nativePower:t.model.nativePower,state:t.model.state})),
   lifts:f.lifts.map(l=>({id:l.id,y:l.y,phase:l.phase,door:l.door})),
   crates:s.crateSprites.map(b=>({id:b.id,x:b.x,y:b.y,hp:b.hp})),

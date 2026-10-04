@@ -91,10 +91,11 @@ export default class FullPortGlobalEMP {
   // This shutdown is immediate; it does not wait for a wave to reach B2.
   const blockedUntil=Math.max(this.s.consolePowerBlockedUntil||0,at+t.consoleOffMs);
   this.s.consolePowerBlockedUntil=blockedUntil;
+  this.s.consoleRules?.setOffline(blockedUntil-at);
   if(this.s.console){this.s.console.powerOffUntil=Math.max(this.s.console.powerOffUntil||0,blockedUntil);this.s.console.close?.('emp');}
   const consoleId=this.s.layout?.underEastControlRoom?.console?.id??'underEast-console';
   this.powerRestore={consoleId,at:blockedUntil};
-  this.emit('console-power',{consoleId,powered:false,blockedUntil,reason:'tower-emp'});
+  if(!this.s.consoleRules)this.emit('console-power',{consoleId,powered:false,blockedUntil,reason:'tower-emp'});
   // TowerCharge owns tower-emp-fired and its platform/progress reset. This
   // module only reports reached targets and the end of the global propagation.
   this.cast.previous=new Map(this.targets().map(o=>[o.key,objectRect(o.actor)]));
@@ -167,7 +168,7 @@ export default class FullPortGlobalEMP {
  update(){
   if(this.destroyed)return false;
   if(this.powerRestore&&this.e.clock>=Math.max(this.powerRestore.at,this.s.consolePowerBlockedUntil||0)){
-   if(!this.s.console)this.emit('console-power',{consoleId:this.powerRestore.consoleId,powered:true,blockedUntil:this.s.consolePowerBlockedUntil,reason:'tower-emp-ended'});
+   if(!this.s.console&&!this.s.consoleRules)this.emit('console-power',{consoleId:this.powerRestore.consoleId,powered:true,blockedUntil:this.s.consolePowerBlockedUntil,reason:'tower-emp-ended'});
    this.powerRestore=null;
   }
   const cast=this.cast;if(!cast)return false;

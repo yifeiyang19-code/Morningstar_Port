@@ -1,4 +1,5 @@
 // Analytic walk surfaces. Rendering and collision consume the same authored endpoints.
+import {worldNow} from './FullPortTime.js';
 export const rampY = (r, x) => r.y1 + (r.y2-r.y1) * Math.max(0, Math.min(1, (x-r.x1)/(r.x2-r.x1)));
 export function chooseRamp(ramps, b, previous, contact, excluded, enabled = () => true) {
   if (b.velocity.y < -20) return null; // Jump, upward dash and knockback own vertical motion.
@@ -26,7 +27,7 @@ export default class RampTraversal {
   step(){
     const s=this.s,p=s.player,b=p?.body;if(!b||!b.enable||s.exporting||s.overviewOpen)return;
     const record=()=>{this.previous={x:b.center.x,bottom:b.bottom};s.rampContact=this.contact;};
-    const now=s.time.now;
+    const now=worldNow(s);
     for(const [id,until] of this.excluded)if(now>=until)this.excluded.delete(id);
     const held=!!s.keyS?.isDown,drop=held&&!this.sHeld;this.sHeld=held;
     if(drop&&!s.liftInputActive&&this.contact!==null){this.excluded.set(this.contact,now+900);this.contact=null;b.setVelocityY(150);}

@@ -97,6 +97,9 @@ function install(art,s,data){
    .map(r=>[Math.max(r.x,BRIDGE_CARGO_SCOPE.x),Math.min(r.x+r.w,BRIDGE_CARGO_SCOPE.x+BRIDGE_CARGO_SCOPE.w)]));
  }
  for(const [name,root] of roots)state.retained.set(name,retained(root));
+ // Core-owned repair keeps texture objects alive; refresh the cut cache immediately
+ // so a same-frame re-cut sees restored material without resetting existing effects.
+ state.restored=()=>{for(const [name,root] of roots)state.retained.set(name,retained(root));};
  function destroyEffect(e){
   for(const o of e.objects)o.destroy();s.textures.remove(e.key);
  }

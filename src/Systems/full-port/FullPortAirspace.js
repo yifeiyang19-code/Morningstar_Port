@@ -1,3 +1,4 @@
+import { notifyBossAttack } from './RepairAttackGeometry.js';
 import { REGIONS } from './FullPortLayout.js';
 import PlayerAbilityConfig from '../../PlayerAbilities/PlayerAbilityConfig.js';
 import { segmentRectFraction } from './FullPortArsenal.js';
@@ -63,6 +64,7 @@ export default class FullPortAirspace {
    }
    if(m.stage==='triggered'&&now>=m.explodeAt){
     this.e.log('airspace-exploded',{castId:m.id,index:m.index,x:m.x,y:m.y});
+    notifyBossAttack(this.s,{source:'boss',castId:m.id,attackId:`airspace-${m.index}`,geometry:{type:'circle',x:m.x,y:m.y,radius:t.blastRadius,occlusion:{origin:[m.x,m.y],rows:'all'}}});
     const tx=Math.max(p.x,Math.min(m.x,p.x+p.width)),ty=Math.max(p.y,Math.min(m.y,p.bottom));
     const covered=this.s.arena.allRects.some(r=>segmentRectFraction(m.x,m.y,tx,ty,r)!==null);
     const hit=distance(m,p)<=t.blastRadius&&!covered&&!this.s.playerController?.blinkAbility?.isBlinking;

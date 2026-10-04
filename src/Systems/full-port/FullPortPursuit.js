@@ -62,7 +62,7 @@ export default class FullPortPursuit {
      }
      }
    }
-   const score=q=>Math.abs(Math.abs(q.x-p.center.x)-APPROACH_TUNING.preferredDistance)+Math.abs(q.feet-p.bottom)*1.4+Math.hypot(q.x-b.center.x,q.y-b.center.y)*.08;
+   const score=q=>Math.abs(Math.abs(q.x-p.center.x)-APPROACH_TUNING.preferredDistance)+Math.abs(q.feet-p.bottom)*1.4+Math.hypot(q.x-b.center.x,q.y-b.center.y)*.08+(this.s.encounter?.learning?.valveAvoidanceAt?.(q)??0);
    return options.sort((a,c)=>score(a)-score(c))[0]||null;
  }
  blueSprite(alpha=1){
@@ -124,8 +124,10 @@ export default class FullPortPursuit {
  update(delta=1000/60){
    // Idle pursuit can evade a sustained visible aim ray; active casts never enter here.
    const turret=this.s.facilities?.playerTurret,boss=this.s.boss.body;
-   if(turret?.aimLockMs>1000&&turret.ray){
-    const [dx,dy]=turret.ray.unit;
+   const automatic=this.s.westValves?.turretMultiplier()>1?this.s.facilities?.turrets.find(t=>t.automatic&&t.automaticRay?.hitBoss):null;
+   const evadeRay=automatic?.automaticRay??(turret?.aimLockMs>1000?turret.ray:null);
+   if(evadeRay){
+    const [dx,dy]=evadeRay.unit;
     for(const side of [-1,1]){const target={x:boss.center.x-dy*side*140,y:boss.center.y+dx*side*140};if(this.planner.clearSegment(boss.center,target)){boss.setVelocity(-dy*side*420,dx*side*420);this.phasing=false;this.s.boss.setAlpha(1).play('blue_fly_up_anim',true);this.cue.setPosition(boss.center.x,boss.top-25).setText('规避火线');return;}}
    }
    // Match feet; normal pursuit crosses obstacles without changing form.

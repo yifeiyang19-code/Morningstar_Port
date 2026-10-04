@@ -87,7 +87,7 @@ export default class AdaptiveBgmEngine {
   update() {
     if (this.destroyed || this.system.paused || this.system.state?.paused) return;
     for (const retired of this.retiring) {
-      if (this.now >= retired.stopAtMs) {
+      if ((this.system.clockNow?.(retired.clockDomain) ?? this.now) >= retired.stopAtMs) {
         this.system.stopSound(retired.sound);
         this.retiring.delete(retired);
       }
@@ -122,6 +122,7 @@ export default class AdaptiveBgmEngine {
       (((this.now - this.originMs) % loopMs) + loopMs) % loopMs / 1000;
     const sound = this.system.playKey(layer.key, {
       bus: layer.bus || "music", volume: fadeMs ? 0 : this.gain(layer),
+      clockDomain: layer.clockDomain,
       loop: layer.loop !== false, seek, cooldownMs: 0,
       category: `bgm:${layer.id}`, maxConcurrent: 2
     });
@@ -133,7 +134,12 @@ export default class AdaptiveBgmEngine {
   retireLayer(layer, fadeMs) {
     if (!fadeMs) { this.system.stopSound(layer.sound); return; }
     this.system.fadeSound(layer.sound, 0, fadeMs);
-    this.retiring.add({ sound: layer.sound, stopAtMs: this.now + fadeMs });
+    const bus = layer.bus || "music";
+    const clockDomain = bus === "music" || bus === "ui" || layer.clockDomain === "ui" ? "ui" : "world";
+    // Musical scheduling stays real-time; an environment tail retires only
+    // when its world-timed mixer fade has actually completed.
+    this.retiring.add({ sound: layer.sound, clockDomain,
+      stopAtMs: (this.system.clockNow?.(clockDomain) ?? this.now) + fadeMs });
   }
 
   playOneShot(cue, category) {
