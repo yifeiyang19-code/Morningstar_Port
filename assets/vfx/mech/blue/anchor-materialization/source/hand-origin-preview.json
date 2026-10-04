@@ -1,0 +1,6 @@
+{
+  "supersededOrbit": true,
+  "currentTrajectory": "grounded-lift-preview.json",
+  "emissionSocket": "grip",
+  "groundedBeforeLift": true
+}

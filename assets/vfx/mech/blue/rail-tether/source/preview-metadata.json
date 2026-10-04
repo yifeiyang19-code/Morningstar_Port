@@ -1,0 +1,62 @@
+[
+  {
+    "file": "full-motion.gif",
+    "durationMs": 4570,
+    "quarterSpeedMs": 18280,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "aims": [
+      -60,
+      -25,
+      0,
+      35,
+      60
+    ],
+    "samePixelSequenceExpected": true,
+    "hoverThroughout": true
+  },
+  {
+    "file": "direction-up.gif",
+    "durationMs": 2570,
+    "quarterSpeedMs": 10280,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "aims": [
+      -60
+    ],
+    "samePixelSequenceExpected": true,
+    "hoverThroughout": true
+  },
+  {
+    "file": "direction-forward.gif",
+    "durationMs": 2570,
+    "quarterSpeedMs": 10280,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "aims": [
+      0
+    ],
+    "samePixelSequenceExpected": true,
+    "hoverThroughout": true
+  },
+  {
+    "file": "direction-down.gif",
+    "durationMs": 2570,
+    "quarterSpeedMs": 10280,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "aims": [
+      60
+    ],
+    "samePixelSequenceExpected": true,
+    "hoverThroughout": true
+  }
+]
