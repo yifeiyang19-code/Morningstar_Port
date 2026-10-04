@@ -200,6 +200,7 @@ export default class NeatGapController {
     return true;
   }
   observe(kind, data = {}) {
+    if (data.previewData === true) return false;
     const state = this._live(), q = this.current;
     if (!state || !q) return false;
     if (kind === 'environment-energy-hit' || kind === 'turret-energy-hit' && finite(data.removed) && data.removed > 0) {
@@ -221,13 +222,13 @@ export default class NeatGapController {
     if (q.stage === 'spring' && data.castId === q.springCastId) {
       if ((kind === 'player-hit' || kind === 'rush-hit') && finite(data.amount) && data.amount > 0) { q.hit = true; return true; }
       if (kind === 'rush-end' || kind === 'pressure-ended' && data.attack === 'scare') {
-        if (data.reason === 'parry') this._end('countered', 'native-rush-parried');
+        if (['parry', 'parried'].includes(data.reason)) this._end(q.hit ? 'hit' : 'countered', 'native-rush-parried');
         else if (data.reason === 'complete' || kind === 'pressure-ended' && data.reason === undefined) this._end(q.hit ? 'hit' : 'evaded', 'native-rush-complete');
         else this._end(q.hit ? 'hit' : 'aborted', data.reason ?? 'rush-cancelled');
         return true;
       }
       if (kind === 'pressure-cancelled' && data.attack === 'scare') {
-        this._end(data.reason === 'parry' ? 'countered' : q.hit ? 'hit' : 'aborted', data.reason ?? 'rush-cancelled'); return true;
+        this._end(q.hit ? 'hit' : ['parry', 'parried'].includes(data.reason) ? 'countered' : 'aborted', data.reason ?? 'rush-cancelled'); return true;
       }
     }
     return false;

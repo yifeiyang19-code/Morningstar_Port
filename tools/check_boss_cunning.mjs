@@ -503,5 +503,30 @@ check('strong actual opposite evidence can reverse a twice cracked herding ploy'
   assert.equal(f.events.filter(v=>v.kind==='ploy-start').at(-1).direction,'left');
 });
 
+check('core Rush actual parry cancellation teaches one break before the following generic success', () => {
+  const f=ployFixture(); f.castMode='core-guarded-request'; f.setupCastId='rush-actual-parry';
+  const q=startPloy(f);
+  f.controller.observe('pressure-cancelled',{attack:'scare',castId:q.setupCastId,reason:'parry'});
+  f.controller.observe('parry-success',{});
+  assert.equal(f.controller.current,null); assert.equal(f.controller.history.length,1);
+  assert.equal(f.controller.history[0].result,'countered'); assert.equal(f.controller.consecutiveBreaks,1);
+});
+check('generic foreign or phantom Parry cannot settle a modern setup', () => {
+  const f=ployFixture(); f.castMode='core-guarded-request'; f.setupCastId='rush-actual-parry';
+  const q=startPloy(f);
+  f.controller.observe('parry-success',{phantom:true});
+  f.controller.observe('parry-success',{castId:'foreign'});
+  f.controller.observe('pressure-cancelled',{attack:'scare',castId:'foreign',reason:'parry'});
+  assert.equal(f.controller.current,q); assert.equal(f.controller.failures,0);
+});
+check('explicit preview hit cancellation and environment data cannot change a real ploy', () => {
+  const f=ployFixture(); const q=startPloy(f);
+  f.controller.observe('pressure-cancelled',{attack:'scare',reason:'parried',previewData:true});
+  f.controller.observe('environment-energy-hit',{previewData:true});
+  assert.equal(f.controller.current,q); assert.equal(f.controller.failures,0);
+  springPloy(f);
+  f.controller.observe('player-hit',{castId:q.castId,amount:100,previewData:true});
+  assert.equal(q.hit,false);
+});
 console.log(`${passed} passed, ${failed} failed; pure fixtures only, actual player acceptance required.`);
 if (failed) process.exitCode = 1;

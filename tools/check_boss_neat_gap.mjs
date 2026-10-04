@@ -284,4 +284,18 @@ check('retry and shutdown clear only controller state and are safe against synch
   assert.equal(f.events.filter(row => row.kind === 'ploy-result').length, count);
   assert.equal(f.casts.length, casts); assert.equal(f.controller.candidate().reason, 'destroyed');
 });
+check('later native parry cannot replace a proven spring hit with a failed layout', () => {
+  for(const event of ['rush-end','pressure-cancelled']){
+    const f=fixture(); f.spring(); const castId=f.controller.current.springCastId;
+    f.controller.observe('player-hit',{castId,amount:125});
+    f.controller.observe(event,{castId,attack:'scare',reason:'parry'});
+    assert.equal(f.events.at(-1).result,'hit'); assert.equal(f.controller.failures,0);
+  }
+});
+check('explicit preview hit and end cannot settle or teach a real gap layout', () => {
+  const f=fixture(); f.spring(); const q=f.controller.current;
+  assert.equal(f.controller.observe('rush-hit',{castId:q.springCastId,amount:125,previewData:true}),false);
+  assert.equal(f.controller.observe('rush-end',{castId:q.springCastId,reason:'parry',previewData:true}),false);
+  assert.equal(f.controller.current,q); assert.equal(q.hit,false); assert.equal(f.controller.failures,0);
+});
 console.log('Neat gap: ' + checks + ' pure west-subset contract checks passed; no native adapter or gameplay acceptance.');

@@ -60,14 +60,14 @@ export default class FullPortCunning {
     return this.a.advance('scare',delta);
   }
   observe(kind,data={}){
-    const q=this.current;if(!q||this.destroyed)return;
+    const q=this.current;if(!q||this.destroyed||data.previewData===true)return;
     if(kind==='environment-energy-hit'||kind==='turret-energy-hit'&&data.removed>0){
       this.end('countered','environment-counter');return;
     }
-    if(kind==='parry-success'&&q.stage==='setup'){this.end('countered','setup-parried');return;}
+    if(kind==='parry-success'&&q.stage==='setup'&&q.mode==='legacy-current-position'&&data.phantom!==true){this.end('countered','setup-parried');return;}
     if(q.stage==='setup'&&data.attack==='scare'&&(q.setupCastId!==null?data.castId===q.setupCastId:q.mode==='legacy-current-position'&&this.a.matchesSetupEvent?.(q,data)===true)){
       if(kind==='pressure-ended')q.setupEnded=true;
-      if(kind==='pressure-cancelled')this.end(data.reason==='parried'?'countered':'aborted',data.reason??'setup-cancelled');
+      if(kind==='pressure-cancelled')this.end(['parry','parried'].includes(data.reason)?'countered':'aborted',data.reason??'setup-cancelled');
     }
     if(q.stage==='spring'){
       if(kind==='player-hit'&&data.castId===q.castId&&data.amount>0)q.hit=true;
