@@ -23,12 +23,19 @@ export function overpressurePlacement(s){
 }
 export default class FullPortOverpressure {
  constructor(owner){this.owner=owner;this.e=owner.e;this.s=owner.scene;this.action=null;this.cast=null;this.readyAt=20000;this.serial=0;if(this.s.anims&&!this.s.anims.exists('fullport_steam_anim'))this.s.anims.create({key:'fullport_steam_anim',frames:this.s.anims.generateFrameNumbers('fullport_steam',{start:0,end:5}),frameRate:10,repeat:-1});this.fx=this.s.add.graphics().setDepth(450);this.s.events.once('shutdown',()=>this.cancel('shutdown'));}
+ emitVent(name,n,extra={}){
+  const cast=this.cast;if(!cast)return;
+  const data={castId:cast.id,groupId:cast.groupId,ventId:n.id??`${cast.groupId}-${n.index+1}`,index:n.index,x:n.x,y:n.y,direction:n.direction,
+   worldMs:this.s.clocks?.worldNow??this.e.clock,temporary:this.s.westValves?.temporary??this.s.westValves?.snapshot?.().temporary??true,owner:'boss',...extra};
+  this.s.events.emit?.(name,data);this.e.log(name,data);return data;
+ }
  occupied(){return !!this.cast;}
  inRegion(){const p=this.s.player.body;return REGIONS.filter(r=>r.id==='underWest').some(r=>{const[x,y,w,h]=r.bounds;return p.center.x>=x&&p.center.x<x+w&&p.bottom>=y&&p.bottom<=y+h;});}
  blocked(){const o=this.owner;return !!(o.skills?.fields?.length||o.skills?.action?.kind==='scavenger'||o.action?.kind==='gravity'||o.barrier?.action||o.barrier?.barrier||o.airspace?.occupied());}
  choose(){return !this.occupied()&&!this.blocked()&&this.e.clock>=this.readyAt&&this.inRegion()&&this.e.canBossAttack()&&!!overpressurePlacement(this.s);}
  start(){if(!this.choose())return false;const proof=overpressurePlacement(this.s),t=OVERPRESSURE_TUNING,now=this.e.clock,id=`overpressure-${++this.serial}`;
   this.cast={...proof,id,at:now,vents:proof.vents.map(n=>({...n})),nextDamage:now,nozzles:proof.nozzles.map((n,i)=>({...n,index:i,stage:'warning',fireAt:now+t.warning+i*t.stagger,stopAt:now+t.warning+i*t.stagger+t.duration,cells:[],arrivals:new Map(),sprites:[],nozzleSprite:this.s.add.image(n.x,n.y,'fullport_steam_nozzle').setOrigin(.5,0).setRotation(n.direction*Math.PI/2).setScale(25/12).setDepth(449),maskGraphic:this.s.add.graphics().setVisible(false),label:this.s.add.text(n.x,n.y-110,`${i+1} 蒸汽预警`,{fontSize:'26px',color:'#fff0b0',backgroundColor:'#142333'}).setOrigin(.5,1).setDepth(452)}))};
+  for(const n of this.cast.nozzles)this.emitVent('vent-warning',n,{warningMs:n.fireAt-now,fireAt:n.fireAt,stopAt:n.stopAt});
   this.action={id,at:now};this.readyAt=now+t.cooldown;this.s.boss.setVelocity(0,0);this.s.bossTraversal?.fx.clear();this.s.boss.play('boss_attack_anim',true);this.e.log('overpressure-warning',{castId:id,groupId:proof.groupId,nozzles:proof.nozzles,left:proof.left,warningMs:t.warning});this.e.say('管网超压：封闭管组的喷口依序喷发；离开蒸汽，打开支线阀可立即停止该组！');this.e.sound('destruction_charge_clean');this.draw();return true;
  }
  groupClosed(id){return (this.s.westValves?.bossGroups?.()??[]).some(g=>g.id===id);}
@@ -42,7 +49,7 @@ export default class FullPortOverpressure {
   if(!this.inRegion())this.cancel('region-left');if(!this.cast)return;
   const cast=this.cast;if(!this.groupClosed(cast.groupId)){this.clear('valve-open');return;}
   for(const n of [...cast.nozzles]){
-   if(n.stage==='warning'&&now>=n.fireAt){n.stage='active';if(!cast.burstEmitted){cast.burstEmitted=true;const data={groupId:cast.groupId,vents:cast.vents.map(v=>({...v})),owner:'boss'};this.s.events.emit?.('vent-burst',data);this.e.log('vent-burst',data);}this.e.log('overpressure-fired',{castId:cast.id,groupId:cast.groupId,index:n.index,x:n.x,y:n.y});this.e.sound('destruction_fire_clean');}
+   if(n.stage==='warning'&&now>=n.fireAt){n.stage='active';this.emitVent('vent-erupt',n,{durationMs:n.stopAt-n.fireAt});if(!cast.burstEmitted){cast.burstEmitted=true;const data={groupId:cast.groupId,vents:cast.vents.map(v=>({...v})),owner:'boss'};this.s.events.emit?.('vent-burst',data);this.e.log('vent-burst',data);}this.e.log('overpressure-fired',{castId:cast.id,groupId:cast.groupId,index:n.index,x:n.x,y:n.y});this.e.sound('destruction_fire_clean');}
    if(n.stage==='active'){this.flow(n);if(now>=n.stopAt+t.range/t.speed*1000+100){this.remove(n);continue;}}
   }
   if(this.s.clocks?.worldDelta!==0&&cast.repairAt!==now){cast.repairAt=now;for(const n of cast.nozzles)for(const cell of n.cells)if(cell.arrival<=now&&now<n.stopAt+cell.distance/t.speed*1000)notifyBossAttack(this.s,{source:'boss',castId:cast.id,attackId:`overpressure-${n.index}`,geometry:{type:'rect',rect:[cell.x,cell.y,cell.w,cell.h]}});}
@@ -65,7 +72,7 @@ export default class FullPortOverpressure {
    samples.forEach((c,i)=>{let sprite=n.sprites[i];if(!sprite){sprite=n.sprites[i]=this.s.add.sprite(0,0,'fullport_steam',0).setDepth(451).setScale(25/12).setTint(0xffe4bd).setAlpha(.65).setMask(n.mask).play('fullport_steam_anim');}sprite.setPosition(c.x+c.w/2,c.y+c.h/2);if(sprite.anims&&!sprite.anims.isPlaying)sprite.play('fullport_steam_anim');});
   }
  }
- remove(n){n.label.destroy();n.nozzleSprite.destroy();n.maskGraphic.destroy();n.mask?.destroy();n.sprites.forEach(s=>s.destroy());const a=this.cast?.nozzles;if(a&&a.includes(n))a.splice(a.indexOf(n),1);}
- clear(reason){const c=this.cast;if(c){for(const n of [...c.nozzles])this.remove(n);this.e.damage?.clearCast(c.id);this.e.log('overpressure-ended',{castId:c.id,reason});}this.cast=null;this.action=null;this.fx.clear();}
- cancel(reason='interrupted'){if(!this.cast)return;if(['inspection','inactive','restart','encounter ended','shutdown'].includes(reason)){this.clear(reason);return;}this.action=null;for(const n of [...this.cast.nozzles]){if(n.stage==='warning')this.remove(n);else n.stopAt=Math.min(n.stopAt,this.e.clock);}if(!this.cast.nozzles.length)this.clear(reason);this.draw();}
+ remove(n,reason=n.endReason??'complete'){if(!n.endEmitted){n.endEmitted=true;this.emitVent('vent-end',n,{reason});}n.label.destroy();n.nozzleSprite.destroy();n.maskGraphic.destroy();n.mask?.destroy();n.sprites.forEach(s=>s.destroy());const a=this.cast?.nozzles;if(a&&a.includes(n))a.splice(a.indexOf(n),1);}
+ clear(reason){const c=this.cast;if(c){for(const n of [...c.nozzles])this.remove(n,reason);this.e.damage?.clearCast(c.id);this.e.log('overpressure-ended',{castId:c.id,reason});}this.cast=null;this.action=null;this.fx.clear();}
+ cancel(reason='interrupted'){if(!this.cast)return;if(['inspection','inactive','restart','encounter ended','shutdown'].includes(reason)){this.clear(reason);return;}this.action=null;for(const n of [...this.cast.nozzles]){if(n.stage==='warning')this.remove(n,reason);else {n.endReason??=reason;n.stopAt=Math.min(n.stopAt,this.e.clock);}}if(!this.cast.nozzles.length)this.clear(reason);this.draw();}
 }

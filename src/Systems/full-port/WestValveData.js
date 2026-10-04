@@ -1,10 +1,30 @@
 import {FLOORS} from './FullPortLayout.js';
 import {WEST_VALVE_TUNING} from './FullPortWestValves.js';
 
-// Rule fixtures only. map-art will replace this with layout.westValves after
-// the west-underground greybox is approved; no regional geometry is changed.
+// Compatibility bounds only; map-art owns formal station positions and art.
+// Friendly steam still uses a static rectangle, not the hostile flow cells.
+export const WEST_VALVE_DATA_TUNING=Object.freeze({friendlyWidth:180,friendlyHeight:500,defaultDirection:1});
+function stationData(station){
+ if(!Array.isArray(station?.valves)||!Array.isArray(station?.ventGroups))throw new TypeError('Formal valve station requires valves and ventGroups');
+ const t=WEST_VALVE_DATA_TUNING;
+ const valves=station.valves.map(v=>{
+  if(![v.x,v.feet,v.w,v.h].every(Number.isFinite)||v.w<=0||v.h<=0)throw new TypeError('Formal valve requires center X, feet Y and positive size');
+  return {id:v.id,type:v.kind,x:v.x-v.w/2,y:v.feet-v.h,width:v.w,height:v.h,groupId:v.groupId};
+ });
+ const groups=station.ventGroups.map(g=>({id:g.id,valveId:g.valveId,vents:g.vents.map(v=>{
+  if(![v.x,v.y,v.w,v.h,v.feet].every(Number.isFinite)||v.w<=0||v.h<=0)throw new TypeError('Formal vent requires art rectangle and feet Y');
+  const centerX=v.x+v.w/2,direction=v.direction??t.defaultDirection;
+  if(![1,-1].includes(direction))throw new TypeError('Existing steam flow requires horizontal direction +1 or -1');
+  return {id:v.id,x:centerX-t.friendlyWidth/2,y:v.feet-t.friendlyHeight,width:t.friendlyWidth,height:t.friendlyHeight,
+   mouthX:centerX,mouthY:v.y,direction,artRect:{x:v.x,y:v.y,width:v.w,height:v.h},ruleBoundsTemporary:true};
+ })}));
+ return {temporary:false,source:'underWestValveStation',ruleBoundsTemporary:true,valves,groups};
+}
+
+// No region geometry is changed. Old fixtures remain available without formal data.
 export function westValveData(layout){
  if(layout.westValves)return layout.westValves;
+ if(layout.underWestValveStation)return stationData(layout.underWestValveStation);
  const valves=[
   {id:'west-branch-1',type:'branch',x:1900,y:FLOORS.B2-120,width:96,height:120,groupId:'west-vents-1'},
   {id:'west-branch-2',type:'branch',x:5900,y:FLOORS.B1-120,width:96,height:120,groupId:'west-vents-2'},

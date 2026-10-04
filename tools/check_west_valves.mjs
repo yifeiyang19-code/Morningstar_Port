@@ -21,7 +21,7 @@ function fixture(){
  return {scene,clock,core,rows,environment,turrets,ends,tick,real,dash,open,stairs:()=>stairs,allowEnvironment:ok=>envAllowed=ok,startId:id=>startId=id};
 }
 check('recommended tuning is frozen and includes all world-clock values',()=>{
- assert.deepEqual(WEST_VALVE_TUNING,{steps:3,holdMs:20000,decayMs:5000,openMs:40000,burstPeriodMs:3000,burstMs:1000,environmentGapMs:6000,fogMs:2000,turretMultiplier:1.5});assert(Object.isFrozen(WEST_VALVE_TUNING));
+ assert.deepEqual(WEST_VALVE_TUNING,{steps:3,holdMs:20000,decayMs:5000,openMs:40000,closingWarningMs:5000,burstPeriodMs:3000,burstMs:1000,environmentGapMs:6000,fogMs:2000,turretMultiplier:1.5});assert(Object.isFrozen(WEST_VALVE_TUNING));
 });
 check('Dash turns one step and the same Dash cannot repeat even after time or closing',()=>{
  const f=fixture();assert.equal(f.dash(0,'a'),1);assert.equal(f.dash(0,'a'),0);f.tick(1000);assert.equal(f.dash(0,'a'),0);assert.equal(f.core.state('b0').steps,1);f.open();f.tick(40000);f.dash(0,'a');assert.equal(f.core.state('b0').steps,0);
