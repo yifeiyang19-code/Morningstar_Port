@@ -1,7 +1,7 @@
 {
   "date": "2026-10-04",
-  "authorizedForCoreIntegration": true,
-  "authorizationScope": "temporary-core-branch-preview-only",
+  "authorizedForCoreIntegration": false,
+  "authorizationScope": "inactive-after-mail-001",
   "dynamicVisualApproved": false,
   "authority": "User instructed agent-orders-1004.md boss-vfx第2项 body-only vertical stretch and boss-vfx-fx第1项 direct animation/runtime recording. No main merge authorization.",
   "packageId": "skills.shaft-jet.column",
@@ -103,5 +103,6 @@
     "numerator": 25,
     "denominator": 12
   },
-  "mapping": "Final top/bottom determine full-height body rectangle before reveal. frontY/view merely crop; never restart UV at floors, front, tiles or viewport."
+  "mapping": "Final top/bottom determine full-height body rectangle before reveal. frontY/view merely crop; never restart UV at floors, front, tiles or viewport.",
+  "inactiveReason": "001 requires independent outer/core UV speeds; active data is parent continuous-uv-contract.json"
 }

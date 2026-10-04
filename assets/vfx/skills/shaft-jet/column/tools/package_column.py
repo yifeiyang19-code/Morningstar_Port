@@ -7,9 +7,9 @@ ROOT=Path(__file__).resolve().parents[1]
 OLD=json.loads((ROOT/'source'/'original-manifest.json').read_text(encoding='utf-8'))
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 m={'schemaVersion':1,'packageId':'skills.shaft-jet.column','kind':'skill','date':'2026-10-04',
- 'status':'implemented-awaiting-review','deliveryStage':'column-playback-candidate',
+ 'status':'implemented-awaiting-review','deliveryStage':'inactive-column-playback-candidate',
  'authorization':'10/04任务明确允许整柱纵向伸展并要求直接动画/实机录像；本新播放契约只用于核心自有分支临时联调录制，正式动态待验收。旧批准包不变。',
- 'authorizedForCoreIntegration':False,'review':{'runtimePreviewAuthorized':True,'dynamicVisualApproved':False,
+ 'authorizedForCoreIntegration':False,'review':{'runtimePreviewAuthorized':False,'dynamicVisualApproved':False,
    'authorizationScope':'temporary-core-branch-preview-only','evidence':'tmp/handoff/agent-orders-1004.md boss-vfx-fx第1项：直接出动画和实机录像；boss-vfx第2项：一张循环贴图拉伸到柱高并滚动纹理'},
  'sheets':[],'animations':[],'frameData':{},'audio':[],'sources':[],'approvals':[]}
 for suffix,output,loop,duration in [('pulse','eruption-column-loop',True,70),('fade','eruption-column-fade',False,50)]:
@@ -43,7 +43,7 @@ for id in ['eruption-head-loop','eruption-root-vapor-loop','eruption-floor-vapor
  m['animations']+=copy.deepcopy([a for a in OLD['animations'] if a['sheet']==id])
  m['sources'].append({'files':[s['file']],'classification':'direct','origin':'Existing approved skill.shaft-jet / '+s['file'],
  'license':'existing-approved-project-art','changes':'Exact PNG copy; frameData/pivot and original animation timings preserved; no stretch permitted.'})
-contract={'date':'2026-10-04','authorizedForCoreIntegration':True,
+contract={'date':'2026-10-04','authorizedForCoreIntegration':False,
  'authorizationScope':'temporary-core-branch-preview-only','dynamicVisualApproved':False,
  'authority':'User instructed agent-orders-1004.md boss-vfx第2项 body-only vertical stretch and boss-vfx-fx第1项 direct animation/runtime recording. No main merge authorization.',
  'packageId':m['packageId'],'manifest':'manifest.json',

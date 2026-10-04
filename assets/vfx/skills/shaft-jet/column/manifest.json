@@ -4,11 +4,11 @@
   "kind": "skill",
   "date": "2026-10-04",
   "status": "implemented-awaiting-review",
-  "deliveryStage": "column-playback-candidate",
-  "authorization": "10/04任务明确允许整柱纵向伸展并要求直接动画/实机录像；本新播放契约只用于核心自有分支临时联调录制，正式动态待验收。旧批准包不变。",
+  "deliveryStage": "inactive-column-playback-candidate",
+  "authorization": "信箱001要求内外两层差速；本单速度载体不用于本轮接入。保留准备素材，不丢弃原批准内容。",
   "authorizedForCoreIntegration": false,
   "review": {
-    "runtimePreviewAuthorized": true,
+    "runtimePreviewAuthorized": false,
     "dynamicVisualApproved": false,
     "authorizationScope": "temporary-core-branch-preview-only",
     "evidence": "tmp/handoff/agent-orders-1004.md boss-vfx-fx第1项：直接出动画和实机录像；boss-vfx第2项：一张循环贴图拉伸到柱高并滚动纹理"

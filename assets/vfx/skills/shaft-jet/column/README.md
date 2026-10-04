@@ -1,12 +1,14 @@
 # 井道喷流：10/04整柱纹理播放交付
 
-2026-10-04，状态：**已实现待验收**。8表43帧8动画：2表16帧为原柱身双遮罩合并改造，6表27帧为已批准的头、根汽、穿层汽及三态临时喷口直接使用。原skill.shaft-jet的22表116帧27动画、全部PNG及stretch:none记录保持不变。
+2026-10-04，状态：**已实现待验收（停用候选）**。8表43帧8动画：2表16帧为原柱身双遮罩合并改造，6表27帧为已批准的头、根汽、穿层汽及三态临时喷口直接使用。原skill.shaft-jet的22表116帧27动画、全部PNG及stretch:none记录保持不变。
 
 ## 本次专属伸展依据与授权
 
 用户要求读并执行tmp/handoff/agent-orders-1004.md：boss-vfx第2项明确“柱身改成一张循环贴图拉伸到柱高并滚动纹理”，boss-vfx-fx第1项要求“直接出动画和实机录像”。这是本次柱身Y方向的专属例外，遵循assets/vfx/README.md第2节关于任务书明确允许stretch轴的规定；头、根、穿层、临时口的stretch仍为none，不推广至其他素材。
 
-本新播放交付**仅允许核心自有分支临时联调和录制**。column-contract.json的authorizedForCoreIntegration=true明确受authorizationScope=temporary-core-branch-preview-only限制，用于核心已准备的ShaftJetColumnGeometry数据适配器；不表示用户已通过新动态、正式打包或main合并。manifest正式授权false，dynamicVisualApproved=false，runtimePreviewAuthorized=true；观感仍由用户确认。没有启用“只保留单层蒸汽”的保底版：本表包含原白芯和外汽两层美术，仅按本轮指令烘焙为一个RGBA载体。
+**信箱001到达后本单速度候选停用**：当前要求内外两层差速，活动数据在上级continuous-uv-contract.json。当前manifest与contract已将本候选的接入/录制授权改为false；历史准备说明保留如下，不能按旧段落调用。
+
+该准备包不再参与本轮联调：其单UV速度不满足信箱001的内外两层差速结果要求。两张改造表和原生部件仅保留追溯；接入/录制授权false，未获动态通过，不能被加载。旧批准22表及活动continuous-uv-contract.json使用原生两层连续采样。
 
 ## 表与注册点
 

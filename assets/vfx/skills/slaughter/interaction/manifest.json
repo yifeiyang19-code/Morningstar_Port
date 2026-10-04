@@ -5,11 +5,13 @@
   "date": "2026-10-04",
   "status": "implemented-awaiting-review",
   "deliveryStage": "animation-candidate",
-  "authorization": "10/04任务授权制作；观感、实机动态及接入均待确认。未扩大已授权的速度特效临时录制范围。",
+  "authorization": "10/04任务授权制作，信箱001授权保持候选继续技术联调；仅核心自有分支临时预览，视觉与正式接入待用户确认，不合main。",
   "authorizedForCoreIntegration": false,
   "review": {
     "dynamicVisualApproved": false,
-    "runtimePreviewAuthorized": false
+    "runtimePreviewAuthorized": true,
+    "authorizationScope": "temporary-core-branch-technical-preview-only",
+    "authorizationEvidence": "2026-10-04 mail/boss-vfx-fx/in/001-reply.md 第2条：保持候选身份继续联调和幻影互动素材；观感/main仍归用户。"
   },
   "candidateBuildTool": "tools/package_interactions.py",
   "sheets": [

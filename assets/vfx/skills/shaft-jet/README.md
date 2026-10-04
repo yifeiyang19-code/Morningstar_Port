@@ -137,6 +137,8 @@ metadata见`draft/eruption-column-animation.json`、`eruption-root-animation.jso
 
 当前授权是临时喷口静态方向、三口态正式素材与已有喷流接入。生成/冷却逐帧动画未制作，实机联调及整招玩家操作验收待核心交付。没有修改游戏代码，没有合并main。
 
-## 10/04整柱播放交付
+## 10/04连续柱身滚动契约
 
-本轮指令的单张整柱纵向映射采用独立包[column/README.md](column/README.md)，8表43帧，原22表及批准记录不改。新柱身明确Y伸展专属例外，head/root/floor/nozzle保持原生；仅核心自有分支临时联调录制，新动态与正式接入仍待验收。素材合成证据放本地artifacts/1010/shaft-column/。
+信箱001要求任意柱高无等距接缝、纹理连续上流、内外两层速度不同；与核心对齐沿原批准的原生连续UV重复采样，头/根/穿层/临时喷口独立。明确数据在[continuous-uv-contract.json](continuous-uv-contract.json)：外汽410/白芯1550源px/s，周期384，所有裁切共用起始楼板UV原点，所有帧全柱同相；原22表PNG/manifest未改。新事件bottomY为实际起始楼板顶面。当前整招实机动态仍待验收，不等于main获合并授权。
+
+此前column/的单速度整高映射准备保留为停用候选，授权已置false，不作为本轮交付；未启用单层蒸汽保底版。

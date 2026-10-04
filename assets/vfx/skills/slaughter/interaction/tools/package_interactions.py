@@ -45,8 +45,8 @@ def component_count(im):
 
 manifest={'schemaVersion':1,'packageId':'skills.slaughter.interaction','kind':'skill','date':'2026-10-04',
  'status':'implemented-awaiting-review','deliveryStage':'animation-candidate',
- 'authorization':'10/04任务授权制作；观感、实机动态及接入均待确认。未扩大已授权的速度特效临时录制范围。',
- 'authorizedForCoreIntegration':False,'review':{'dynamicVisualApproved':False,'runtimePreviewAuthorized':False},
+ 'authorization':'10/04任务授权制作；信箱001允许保持候选继续技术联调，仅核心自有分支临时预览。观感、实机动态及正式接入均待用户确认。',
+ 'authorizedForCoreIntegration':False,'review':{'dynamicVisualApproved':False,'runtimePreviewAuthorized':True,'authorizationScope':'temporary-core-branch-technical-preview-only','authorizationEvidence':'mail/boss-vfx-fx/in/001-reply.md第2条'},
  'candidateBuildTool':'tools/package_interactions.py','sheets':[],'animations':[],'frameData':{},'audio':[],'sources':[],
  'approvals':[]}
 build=[]
