@@ -5,6 +5,9 @@ import PortAudioDirector from '../Systems/audio/PortAudioDirector.js';
 import MagneticEffects from '../Systems/vfx/MagneticEffects.js';
 import MagneticPresentation from '../Systems/vfx/MagneticPresentation.js';
 import BossVfx from '../Systems/vfx/BossVfx.js';
+import ShaftJetWarningEffects from '../Systems/vfx/ShaftJetWarningEffects.js';
+import ShaftJetSteamPresentation from '../Systems/vfx/ShaftJetSteamPresentation.js';
+import SpeedEventPresentation from '../Systems/vfx/SpeedEventPresentation.js';
 import AnchorPresentation from '../Systems/vfx/AnchorPresentation.js';
 import AnchorSkillEffects from '../Systems/vfx/AnchorSkillEffects.js';
 import MissileTargetWindow from '../Systems/vfx/MissileTargetWindow.js';
@@ -28,9 +31,6 @@ import {portScreenLayout} from '../Systems/ScreenLayout.js';
 import AnchorGuardBreakVfx from '../Systems/vfx/AnchorGuardBreakVfx.js';
 import AnchorWarningPresentation from '../Systems/vfx/AnchorWarningPresentation.js';
 import ScavengerPresentation from '../Systems/vfx/ScavengerPresentation.js';
-import ShaftJetWarningEffects from '../Systems/vfx/ShaftJetWarningEffects.js';
-import ShaftJetSteamPresentation from '../Systems/vfx/ShaftJetSteamPresentation.js';
-import SpeedEventPresentation from '../Systems/vfx/SpeedEventPresentation.js';
 
 export default class FullPortScene extends Phaser.Scene {
  constructor(){super('FullPortScene');}
