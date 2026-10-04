@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import FullPortArsenal,{PHANTOM_COUNT,PHANTOM_INTERVAL,PHANTOM_TUNING,phantomLane,phantomTerrainPasses,steerMissile,segmentRectFraction} from '../src/Systems/full-port/FullPortArsenal.js';
+import FullPortArsenal,{PHANTOM_COUNT,PHANTOM_INTERVAL,PHANTOM_TUNING,phantomLane,phantomTerrainPasses,steerMissile,segmentRectFraction,MISSILE_TUNING,missileFireAt,missileLaunchAngle,missileSpeed,missileFanScale} from '../src/Systems/full-port/FullPortArsenal.js';
 import {EventEmitter} from 'node:events';
 import FullPortDamage from '../src/Systems/full-port/FullPortDamage.js';
 import {PHANTOM_WARNING_TEXTURE} from '../src/Systems/vfx/PhantomWarningLine.js';
@@ -44,6 +44,21 @@ let m=missile(100),a=salvo(m);arsenal.action=a;arsenal.updateMissiles(a,2000,.05
 player.center.x=200;player.left=183;player.right=217;m=missile(100);a=salvo(m);arsenal.action=a;arsenal.updateMissiles(a,2000,.01);assert.equal(m.locked,true);const lockedAngle=m.angle;player.center.y=500;arsenal.updateMissiles(a,2000,.01);assert.equal(m.angle,lockedAngle,'trajectory stays locked after target moves');
 player.center.y=0;s.arena.solidRects=[[140,-30,.1,60]];m=missile(100);a=salvo(m);arsenal.action=a;const before=damage.length;arsenal.updateMissiles(a,2000,.2);assert.equal(m.done,true);assert.equal(damage.length,before,'terrain blocks before player collision');assert.ok(events.includes('missile-blocked'));
 s.arena.solidRects=[];m=missile(170);a=salvo(m);arsenal.action=a;arsenal.updateMissiles(a,2000,.05);assert.equal(damage.at(-1).amount,60);assert.equal(damage.at(-1).cap,480);
+// 2026-10-03 firing presentation: 4x4 bursts, upward fan, unguided boost, launch acceleration.
+assert.deepEqual([0,1,3,4,15].map(missileFireAt),[1100,1150,1250,1450,2300],'four bursts of four: 50ms inside a burst, 200ms between bursts');
+assert.ok(missileLaunchAngle(0,3,1200)<missileLaunchAngle(0,0,1200)&&missileLaunchAngle(0,0,1200)<0,'right-facing salvo fans upward');
+assert.ok(missileLaunchAngle(Math.PI,3,1200)>Math.PI,'left-facing salvo also fans upward');
+assert.ok(Math.abs(missileLaunchAngle(0,15,1250))<=48*Math.PI/180+1e-9,'fan stays under 48 degrees');
+assert.equal(missileFanScale(300),0);assert.equal(missileFanScale(804),1);assert.ok(missileFanScale(500)>0&&missileFanScale(500)<1,'fan opens with range');
+assert.deepEqual([0,1,2].map(i=>missileLaunchAngle(0,i,300)),[-.035,0,.035],'point blank keeps the original +-2 degree spread');
+assert.ok(Math.abs(steerMissile(0,Math.PI,.1,MISSILE_TUNING.convergeRate)-Math.PI/5)<1e-9,'ignition turn is 360 degrees/sec');
+assert.equal(missileSpeed(0),MISSILE_TUNING.launchSpeed);assert.equal(missileSpeed(MISSILE_TUNING.accel),MISSILE_TUNING.speed);assert.equal(missileSpeed(9999),920);
+player.center.x=200;player.left=183;player.right=217;player.center.y=0;s.arena.solidRects=[];e.clock=20000;
+m={...missile(100,-.5),at:20000};a=salvo(m);arsenal.action=a;arsenal.updateMissiles(a,2000,.01);
+assert.equal(m.locked,false,'boosting missile cannot lock');assert.equal(m.angle,-.5,'boosting missile is unguided');assert.ok(Math.abs(m.travel-missileSpeed(0)*.01)<1,'launch starts slow');
+e.clock=20000+MISSILE_TUNING.boost;arsenal.updateMissiles(a,2000,.01);assert.equal(m.locked,false,'ignition turn cannot lock');assert.ok(m.angle>-.5&&m.angle<=-.5+MISSILE_TUNING.convergeRate*.01+1e-9,'ignition turns toward the target at its own cap');
+e.clock=20000+MISSILE_TUNING.boost+MISSILE_TUNING.converge;arsenal.updateMissiles(a,2000,.01);assert.equal(m.locked,true,'near lock starts after ignition');
+e.clock=10060;player.center.x=10000;player.left=9983;player.right=10017;
 console.log('PASS FullPortArsenal: turn limit, angle wrap, continuous collision, retired skill, 6-slash geometry, per-slash parry, cast damage, lock, terrain blocking, offscreen released missiles');
 
 // Replay the production timeline at frame cadence: exactly six attacks, 700 ms apart.

@@ -138,7 +138,9 @@ export default class FullPortScene extends Phaser.Scene {
    }
    document.body.append(p);
  }
- canBossAttack(){const c=this.cameras.main;return !this.overviewOpen&&bossInsideCombatView(this.boss.body,centeredCombatView(this.player.body.center.x,this.player.body.center.y,c.width,c.height,c.zoom));}
+ canBossAttack(){const c=this.cameras.main;return !this.overviewOpen&&bossInsideCombatView(this.boss.body,centeredCombatView(this.player.body.center.x,this.player.body.center.y,c.width,c.height,c.zoom/(this.zoomPunchScale||1)));}
+ zoomPunch(amount=.02,ms=150){this.punch={at:this.encounter.clock,amount,ms};}
+ updateZoomPunch(){const p=this.punch;if(!p)return;const t=(this.encounter.clock-p.at)/p.ms,k=t>=1||t<0?0:1-t;this.zoomPunchScale=1+p.amount*k;this.cameras.main.setZoom(COMBAT_ZOOM*this.zoomPunchScale);if(!k)this.punch=null;}
  isSolidAtWorld(x,y){return !!this.westLiftShaftGuard?.blocksPoint(x,y)||this.arena.allRects.some(([a,b,w,h])=>x>=a&&x<=a+w&&y>=b&&y<=b+h);}
  localCurrentTerrain(x,y){return this.arena.allRects.filter(([a,b,w,h])=>a<x+1500&&a+w>x-1500&&b<y+1500&&b+h>y-1500).map(([a,b,w,h])=>{const l=Math.max(a,x-1500),t=Math.max(b,y-1500);return [l,t,Math.min(a+w,x+1500)-l,Math.min(b+h,y+1500)-t];});}
  isBlockingSolidAtWorld(...args){return this.arena.isBlockingSolidAtWorld(...args);}
@@ -151,7 +153,7 @@ export default class FullPortScene extends Phaser.Scene {
    this.consoleRules?.update();
    if(!this.ready||this.overviewOpen||this.exporting||this.clocks.worldPaused)return;this.walkReview?.update();
    const worldDelta=this.clocks.worldDelta;
-   this.playerController.update(this.clocks.worldNow,worldDelta);this.encounter.update(worldDelta);this.westValves.update();this.westValvePreview.update();this.facilities?.update(worldDelta);this.towerCharge.update();this.art.update(this.clocks.worldNow);this.repairSquad.update();
+   this.playerController.update(this.clocks.worldNow,worldDelta);this.encounter.update(worldDelta);this.updateZoomPunch();this.westValves.update();this.westValvePreview.update();this.facilities?.update(worldDelta);this.towerCharge.update();this.art.update(this.clocks.worldNow);this.repairSquad.update();
    const p=this.player.body,region=REGIONS.find(r=>p.center.x>=r.bounds[0]&&p.center.x<=r.bounds[0]+r.bounds[2]&&p.center.y>=r.bounds[1]&&p.center.y<=r.bounds[1]+r.bounds[3]);
    const tower=this.towerCharge.snapshot();
    this.hud.setText([`MORNINGSTAR PORT · ${region?.name||'港口'} · ${this.inspection?'巡览 / Boss 待机':'战斗'}`,`生命 ${Math.ceil(this.encounter.hp)}/${this.encounter.maxHp}${this.encounter.statuses?.regenBlocked?' · 恢复被禁用':''}`,'A/D 移动 · 空格二段跳 · 双击方向 Dash · Q 闪现','A/D 自然上下坡 · S 下穿 · E 互动 · F 格挡 · M 全图 · R 重试',this.encounter.clock<this.encounter.messageUntil?this.encounter.message:this.facilities?.prompt||'',...(tower.boostPending?['强化跳跃：就绪（1次）']:[])]);
