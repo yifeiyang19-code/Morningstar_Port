@@ -15,9 +15,10 @@ export default class FullPortWalkReview {
  constructor(s){
   this.s=s;this.results=[];this.active=null;this.samples=[];
   const box=document.createElement('details'),summary=document.createElement('summary');summary.textContent='通行与电梯验证';box.append(summary);s.panel.append(box);this.box=box;
-  for(const [title,fn] of [['实测：全图斜坡',()=>this.startRamps()],['实测：B1 解锁后坡道',()=>this.startRamps(true)],['实测：左塔往返录像',()=>this.startRoute()],['实测：Cargo 攀登与 A2',()=>this.startCargoMass()],['实测：电梯升降录像',()=>this.startLift()],['停止实测',()=>this.stop()]]){const b=document.createElement('button');b.textContent=title;b.onclick=fn;box.append(b);}
+  for(const [title,fn] of [['实测：全图斜坡',()=>this.startRamps()],['实测：B1 解锁后坡道',()=>this.startRamps(true)],['实测：左塔中庭往返',()=>this.startTower()],['实测：Cargo 攀登与 A2',()=>this.startCargoMass()],['实测：电梯升降录像',()=>this.startLift()],['停止实测',()=>this.stop()]]){const b=document.createElement('button');b.textContent=title;b.onclick=fn;box.append(b);}
   const slice=document.createElement('button');slice.textContent='连续核对：Cargo—左塔首层';slice.onclick=()=>this.startSlice();if(!s.layout.cargoMass)box.append(slice);
-  const tower=document.createElement('button');tower.textContent='连续核对：左塔 G—5F 往返';tower.onclick=()=>this.startTower();box.append(tower);
+  const tower=document.createElement('button');tower.textContent='连续核对：左塔 G—天台 往返';tower.onclick=()=>this.startTower();box.append(tower);
+  const plates=document.createElement('button');plates.textContent='连续核对：中庭＋塌板 往返';plates.onclick=()=>this.startTower('plates');box.append(plates);
   const cargo=document.createElement('button');cargo.textContent='连续核对：Cargo 首台吊机往返';cargo.onclick=()=>this.startCargoBay();if(!s.layout.cargoMass)box.append(cargo);
   const cargoView=document.createElement('button');cargoView.textContent='导出 Cargo 首台吊机下层';cargoView.onclick=()=>captureFullPort(s,CARGO_BAY_VIEW);if(!s.layout.cargoMass)box.append(cargoView);
   const mass=document.createElement('button');mass.textContent='连续核对：Cargo 整座箱山与 A2';mass.onclick=()=>this.startCargoMass();box.append(mass);
@@ -52,11 +53,11 @@ export default class FullPortWalkReview {
   s.clearHeldKeys();this.mode='slice';this.samples=[];this.results=[];this.sliceRoute=CARGO_WEST_ROUTE;this.sliceTitle='一屏';this.sliceFile='Cargo-west-continuous-route.json';
   this.sliceInitial=captureFacilityState(s);this.active={at:s.time.now,index:0,stepAt:s.time.now,entered:false};this.record('Cargo-west-continuous-route.webm');
  }
- startTower(){
+ startTower(mode='atrium'){
   this.stop();const s=this.s,b=s.player.body;
   if(!s.inspection||s.overviewOpen||Math.abs(b.center.x-2210)>30||Math.abs(b.bottom-6272)>5){this.out.textContent='请从正常出生点启动左塔往返；本项不传送、不改供电或机关状态。';return;}
-  s.clearHeldKeys();this.mode='slice';this.samples=[];this.results=[];this.sliceRoute=westTowerRoute();this.sliceTitle='左塔全层';
-  this.sliceFile=`West-tower-${s.facilities.gDone?'power-cycle':'initial'}-route.json`;
+  s.clearHeldKeys();this.mode='slice';this.samples=[];this.results=[];this.sliceRoute=westTowerRoute(mode);this.sliceTitle=mode==='plates'?'左塔中庭与塌板':'左塔中庭';
+  this.sliceFile=`West-tower-${mode}-${s.facilities.gDone?'power-cycle':'initial'}-route.json`;
   this.sliceInitial=captureFacilityState(s);this.active={at:s.time.now,index:0,stepAt:s.time.now,entered:false};
  }
  startCargoBay(){
@@ -99,7 +100,7 @@ export default class FullPortWalkReview {
   const pushDef=step.push&&s.layout.cargoMass.front.find(c=>c.x===step.push.x&&c.y+c.h===step.push.base);
   const pushBox=pushDef&&s.crateSprites.find(c=>c.id===pushDef.id),pushDone=pushBox&&Math.abs(pushBox.x-step.push.to)<1.2;
   if(step.jump==='around'&&a.jumpAt!==null&&b.bottom<=step.y-4)a.clearedEdge=true;
-  const target=step.jump==='around'&&!a.clearedEdge?step.edge:step.x;
+  const target=step.jump==='around'&&!a.clearedEdge?step.edge:step.jump&&a.jumpAt===null&&step.takeoff!=null?step.takeoff:step.x;
   this.hold(step.push?(pushDone?0:Math.sign(step.push.to-pushBox.x)):Math.abs(target-b.center.x)>3?Math.sign(target-b.center.x):0);
   const atTakeoff=step.jump==='around'?Math.abs(step.edge-b.center.x)<8:grounded&&(step.takeoff==null||Math.abs(step.takeoff-b.center.x)<12);
   if(step.jump&&a.jumpAt===null&&atTakeoff){s.playerController.inputBuffer.push('jump',{},140);a.jumpAt=s.time.now;}
@@ -128,10 +129,7 @@ export default class FullPortWalkReview {
   // place() sets physical center/feet and resets the previous frame as well as the body.
   this.active={...test,start,end,at:this.s.time.now,minY:start[1],maxY:start[1],contacts:0};this.hold(Math.sign(end[0]-start[0]));
  }
- startRoute(){
-  this.stop();this.s.clearHeldKeys();this.mode='route';this.samples=[];this.route=[[2820,5568],[1070,6272]];this.s.place(this.s.player,1050,6272);this.active={at:this.s.time.now,index:0};
-  this.record('West-cargo-natural-walk.webm');
- }
+ startRoute(){this.startTower();}
  record(name){try{const stream=this.s.game.canvas.captureStream(30);this.stream=stream;this.video=[];this.recorder=new MediaRecorder(stream,{mimeType:'video/webm'});this.recorder.ondataavailable=e=>{if(e.data.size)this.video.push(e.data);};this.recorder.onstop=()=>{this.download(name,new Blob(this.video,{type:'video/webm'}),'video/webm');stream.getTracks().forEach(t=>t.stop());};this.recorder.start();}catch(e){this.out.textContent='录像不可用：'+e.message;}}
  startCargo(){this.startCargoBay();}
  startLift(){
@@ -147,7 +145,7 @@ export default class FullPortWalkReview {
   if(l.awaitingChoice&&!a.boarded)this.s.playerController.inputBuffer.push('dash:W',{},140);
   if(l.passenger){a.boarded=true;this.hold(0);}
   if(a.boarded&&l.phase==='unloading')this.hold(1);
-  if(a.boarded&&l.phase==='idle'&&b.center.x>l.x+l.w+20&&Math.abs(b.bottom-2560)<5){this.stop();this.out.textContent='呼叫→进舱按 W→关门升降→5F 开门离舱完成';this.download('West-lift-ride.json',JSON.stringify(this.samples),'application/json');}
+  if(a.boarded&&l.phase==='idle'&&b.center.x>l.x+l.w+20&&Math.abs(b.bottom-Math.min(...l.ys))<5){this.stop();this.out.textContent='呼叫→进舱按 W→关门升降→5F 开门离舱完成';this.download('West-lift-ride.json',JSON.stringify(this.samples),'application/json');}
   else if(elapsed>25000){this.stop();this.out.textContent='乘梯实测未通过';this.download('West-lift-ride.json',JSON.stringify(this.samples),'application/json');}
  }
  download(name,data,type){const a=document.createElement('a');a.textContent='下载 '+name;a.download=name;const blob=data instanceof Blob?data:new Blob([data],{type});a.href=URL.createObjectURL(blob);a.style.marginRight='12px';this.box.append(a);const reader=new FileReader();reader.onload=()=>{a.dataset.localArtifact=reader.result;};reader.readAsDataURL(blob);if(type==='application/json'){const details=document.createElement('details'),summary=document.createElement('summary'),pre=document.createElement('pre');summary.textContent=name+' 数据';pre.textContent=data;details.append(summary,pre);this.box.append(details);}}

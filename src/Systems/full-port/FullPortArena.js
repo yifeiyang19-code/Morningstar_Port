@@ -36,6 +36,8 @@ export default class FullPortArena extends ArenaBuilder {
  }
  sync(){this.allRects=[...this.solidRects,...this.platformRects];}
  setGateOpen(r,open){const obj=this.bindings.get(r.id);if(!obj||obj.body.enable===!open)return;obj.body.enable=!open;const row=this.rectBindings.get(r.id);this.solidRects=this.solidRects.filter(a=>a!==row);if(!open&&row)this.solidRects.push(row);this.sync();}
+ isBlockingSolidAtWorld(x,y){return !!this.scene.westLiftShaftGuard?.blocksPoint(x,y)||super.isBlockingSolidAtWorld(x,y);}
+ isPlayerAreaEmptyAt(x,y,radiusX=18,radiusY=34){return !this.scene.westLiftShaftGuard?.blocksArea(x,y,radiusX,radiusY)&&super.isPlayerAreaEmptyAt(x,y,radiusX,radiusY);}
  processOneWayPlatform(actor,platform){
    if(actor===this.scene.boss)return false;
    if(this.scene.towerCharge?.ignoresPlatform(platform))return false;
