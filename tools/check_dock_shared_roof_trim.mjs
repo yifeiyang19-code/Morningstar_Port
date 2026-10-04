@@ -56,9 +56,15 @@ const compose=(interfaces,dock,underEast)=>{
  buildDefense(ctx);buildEast(ctx);buildBridge(ctx);buildUnderWest(ctx);underEast.buildUnderEast(ctx);
  interfaces.appendSharedFixtures(ctx);return ctx.d;
 };
-const legacyBefore=compose(baselineInterfaces,localDock,baselineLocalUnderEast);
-const legacyAfter=buildFullPort();
-assert.deepEqual(compose(localInterfaces,localDock,currentLocalUnderEast),legacyAfter,'Source composition reproduces the current production aggregator');
+// Pin the actual legacy ship builder independently of whatever ship has since
+// been merged into this tree. Only import URLs are relocated; no geometry edits.
+const legacyDockRef='516af26c92827c730d63315b736d331f57bc10f7';
+const legacyDockSource=execFileSync('git',['show',legacyDockRef+':src/Systems/full-port/regions/dock.js'],{cwd:root,encoding:'utf8'});
+const legacyDock=await import(moduleData(legacyDockSource,sourcePath(root,'dock.js')));
+const legacyBefore=compose(baselineInterfaces,legacyDock,baselineLocalUnderEast);
+const legacyAfter=compose(localInterfaces,legacyDock,currentLocalUnderEast);
+const production=buildFullPort();
+assert.deepEqual(compose(localInterfaces,localDock,currentLocalUnderEast),production,'Source composition reproduces the current production aggregator');
 const newUnderEastBaseline=await import(moduleData(eastSource,eastFile,baselineURL));
 const before=compose(baselineInterfaces,newDock,newUnderEastBaseline);
 const after=compose(localInterfaces,newDock,newUnderEast);
@@ -95,7 +101,7 @@ check('trim','All other geometry, IDs, art, metadata, Cargo E and room interface
 });
 for(const missing of ['hull','bow-lower-wall','stern-lower-wall','keel'])check('trim','Activation guard preserves the full historical roof without '+missing,()=>{
  const ctx=createLayoutContext();newDock.buildDock(ctx);
- if(missing==='hull')ctx.d.ship.interior=localDock.SHIP_HULL;
+ if(missing==='hull'){delete ctx.d.ship.interior;assert.equal(ctx.d.ship.interior,undefined);assert.equal(Object.hasOwn(ctx.d.ship,'interior'),false);}
  else ctx.d.solids=ctx.d.solids.filter(r=>missing==='keel'?r.name!=='Ship keel':!(r.name==='Ship outer wall lower'&&r.x===(missing==='bow-lower-wall'?12100:20720)));
  localInterfaces.buildDockBasementInterface(ctx);
  assert.deepEqual(rect(ctx.d.solids.find(r=>r.name===oldName)),oldRect);assert(!ctx.d.solids.some(r=>r.id===-34001));
@@ -175,8 +181,9 @@ check('isolation','Actual sibling crop leaves H1 and I1/I2 landing pockets physi
 report.isolation.status=report.isolation.checks.every(c=>c.pass)?'PASS':'FAIL';
 report.trim.status=report.trim.checks.every(c=>c.pass)?'PASS':'FAIL';
 report.status=report.failures.length?'FAIL':'PASS';
-report.notes=['Local map-art still has the legacy Dock builder. The combination imports current map-dock/map-east source but is not a merged-scene or live-route proof.','Blink validates only the destination and 96-unit offsets; walls do not limit teleport paths. Exterior empty bands therefore need actual solid fill or an explicitly approved landing guard.','Sibling underEast is read from its true current source, including its crop when present; no virtual seal or fake crop is added. Its sharedRoofPending flag is separately asserted as the expected metadata change.','Only the authorized shared roof trim is changed; Cargo E and adjacent-region geometry are untouched.'];
+report.notes=['Legacy scope checks use the frozen 516af26 Dock builder; current production is separately compared with buildFullPort(). The selected Dock/UnderEast source combination is not a browser or live-route proof.','Blink validates only the destination and 96-unit offsets; walls do not limit teleport paths. Exterior empty bands therefore need actual solid fill or an explicitly approved landing guard.','Sibling underEast is read from its true current source, including its crop when present; no virtual seal or fake crop is added. Its sharedRoofPending flag is separately asserted as the expected metadata change.','Only the authorized shared roof trim is changed; Cargo E and adjacent-region geometry are untouched.'];
 report.sources.mapArt.baselineRef=baselineRef;
+report.sources.legacyDock={ref:legacyDockRef,file:'src/Systems/full-port/regions/dock.js',hash:hash(legacyDockSource),importRelocationOnly:true};
 const output=path.resolve(arg('--out',path.join(root,'artifacts/acceptance/dock-basement-trim-20261004/result.json')));
 fs.mkdirSync(path.dirname(output),{recursive:true});if(fs.existsSync(output)){const history=output.replace(/\.json$/,'-'+Date.now()+'-previous.json');fs.copyFileSync(output,history);}fs.writeFileSync(output,JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify({status:report.status,trim:report.trim.status,isolation:report.isolation.status,failures:report.failures,exteriorBlinkProbes:report.isolation.exteriorBlinkProbes,dashProbes:report.isolation.dashProbes,shipOpeningLandingProbes:report.isolation.shipOpeningLandingProbes,output},null,2));
