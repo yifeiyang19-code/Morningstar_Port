@@ -1,0 +1,1419 @@
+{
+  "schemaVersion": 1,
+  "packageId": "skills.slaughter.interaction",
+  "kind": "skill",
+  "date": "2026-10-04",
+  "status": "implemented-awaiting-review",
+  "deliveryStage": "animation-candidate",
+  "authorization": "10/04任务授权制作；观感、实机动态及接入均待确认。未扩大已授权的速度特效临时录制范围。",
+  "authorizedForCoreIntegration": false,
+  "review": {
+    "dynamicVisualApproved": false,
+    "runtimePreviewAuthorized": false
+  },
+  "candidateBuildTool": "tools/package_interactions.py",
+  "sheets": [
+    {
+      "id": "terrain-cut-purple",
+      "file": "terrain-cut-purple.png",
+      "frameWidth": 192,
+      "frameHeight": 48,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 96,
+        "y": 24
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "alphaLevels": [
+        0,
+        64,
+        128,
+        192,
+        255
+      ],
+      "blendMode": "normal",
+      "layerRole": "decal",
+      "stretch": "none",
+      "palette": "palettes/phantom-purple.png",
+      "pngSha256": "075574036510543f37be14c048b91d860ad273654b8155fdf915682d0954aed2",
+      "frameRgbaSha256": [
+        "132b4470aaa01f03212c80628bad249220c1846e6592193cf3be63801eb1b90e",
+        "797f284be324a7b860f688e8516e6c374d095e452a837c33221e76b72c2de9ef",
+        "c3d05353f7dc34e1e0335893eef361ed5fb85359412dbd4bb32076efc5e89b31",
+        "f634a1ab4cbb945d5b8c4a3a2ddd55b61ef8047950d8bc74c97eda68c4f5af65",
+        "a6105d5e858f6c233bbb7a3fbddb8ac8e6a99f84a0d4df6edba0286d28c5a929",
+        "ebc1078f2c445493c6bf0bac8639c7d0db0316be6194ad21de32bf298cbd87c7",
+        "7022c1efa61aecda3ad10d12147005eca4b8a27036f7971549c00f6a3a48fe1d",
+        "b03581d9d0fbf1fe84e85fbf940dd147101ec54e411806f52d96b29e52008c57"
+      ]
+    },
+    {
+      "id": "terrain-cut-green",
+      "file": "terrain-cut-green.png",
+      "frameWidth": 192,
+      "frameHeight": 48,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 96,
+        "y": 24
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "alphaLevels": [
+        0,
+        64,
+        128,
+        192,
+        255
+      ],
+      "blendMode": "normal",
+      "layerRole": "decal",
+      "stretch": "none",
+      "palette": "palettes/phantom-green.png",
+      "pngSha256": "361bc181f985abf3b55fd6cc02486388b2dd268ff10f5c8a0df312430ffb2693",
+      "frameRgbaSha256": [
+        "88b56d1c58f0385f1d37a5b2ce546ecdbd993d91c7245dbef8dba297830e8062",
+        "4bb44ab1d38f76411d7fd56064e2214fade479e3271640ac1429124a8b627f44",
+        "7bd1a09ff83feb91405947958cdc6a71fb70e3da5e407b8d99d71cb7d7ae7d20",
+        "182a5fbda1b97f6d7be655a801a9d4f0e779c5516879aa5ed9117a25056d9024",
+        "8e94e9f49af3ad087a41465bca78620791534d694f83ccb6a3f6e887ceed54c4",
+        "071b0958135ea1fde41769812f9940303b166dcaf4e55892978358859b22c721",
+        "810db76afe22be0fe1852fcce594d12f0f1dd50322b76dbc0c24bb563b562a9b",
+        "ddc70ff249c01b5dfc1be38483f12a0573cbee9fd851c62564e15525d0beb942"
+      ]
+    },
+    {
+      "id": "hit-slash-purple",
+      "file": "hit-slash-purple.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 48,
+        "y": 48
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "alphaLevels": [
+        0,
+        64,
+        128,
+        192,
+        255
+      ],
+      "blendMode": "normal",
+      "layerRole": "core",
+      "stretch": "none",
+      "palette": "palettes/phantom-purple.png",
+      "pngSha256": "ae63aa5170b71468d7be7b1660f35fa676494debf12005bc1d4bd2a57a874be8",
+      "frameRgbaSha256": [
+        "e7cc2a76df522b52a545e0bf7bd0944778ff5b51320d675a99f0188cdacf200f",
+        "617ad4960524b12c925d866013060cadaaa3126c79174882d05cbcf1713fe627",
+        "3ce0a71f9720a51fae71f4cdc0c3ae3d5454fb55e740b0ae6c971558d3a872c5",
+        "8586a3511a860ad99b0344e9e47809cadad1b0bdf80ac17d74d2471ad39a3f91",
+        "63181b796867e57a7dfb44d60f3cade7029445b30a2420ff4650c1d8781d8d2a",
+        "7159a25fafba0f78f7fda52ac3deb2c62e1a5a59bede861e3f645d9a6e74c89c",
+        "f5590675eda6ccedb0ebb49fecdb205b4fc29856fa4abae2de096f8fe2d7e7b2",
+        "8c8320e46422673daf38205b31a628cd65e1cba08bc7bd1ce8c216135e345b8b"
+      ]
+    },
+    {
+      "id": "hit-slash-green",
+      "file": "hit-slash-green.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 48,
+        "y": 48
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "alphaLevels": [
+        0,
+        64,
+        128,
+        192,
+        255
+      ],
+      "blendMode": "normal",
+      "layerRole": "core",
+      "stretch": "none",
+      "palette": "palettes/phantom-green.png",
+      "pngSha256": "1c4465b938475a90d1b2b2971a04c6a4316c64ad62998e2f8b2f2704121d299f",
+      "frameRgbaSha256": [
+        "d0e5f8c7be56133b006a0724f86463c12fa50cd5831991a6c0dfb5d65f2bb17c",
+        "c28a026706b7339e277d5cabc7e4f786d6d9416aaeaf02b254a8c8816cf817c4",
+        "328ac0a2e0e8532666bcd3fe01474cd39fb1d3bc6c3631f2774b04843201db4c",
+        "b7955800f9c2cffa36916e9eeed56591bcd5b622cb4451af9583d72dc1e14b5d",
+        "1bca198692eb2ec612ba9af5b69c62370a3d1ba076d493bd1ccff81d44f8de87",
+        "faed29834855c5e24d5ce1bf86017f93575218b01ea7ac52090b2b10da1ef97a",
+        "e95691c1b98cef365e4ee3b823682e7a416def05d7b474cdd3337e1c4b325b83",
+        "a538126158f50af54fe03ba81ab10740bbfb2133a3f37c5b120f0f92be7ef389"
+      ]
+    },
+    {
+      "id": "parry-sparks",
+      "file": "parry-sparks.png",
+      "frameWidth": 120,
+      "frameHeight": 120,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 60,
+        "y": 60
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "alphaLevels": [
+        0,
+        64,
+        128,
+        192,
+        255
+      ],
+      "blendMode": "normal",
+      "layerRole": "debris",
+      "stretch": "none",
+      "palette": "palettes/sparks.png",
+      "pngSha256": "657bd71863e4c77f8c24f759078b3768ee3581bac4dcce53dd014c95b007de0a",
+      "frameRgbaSha256": [
+        "9a2c48606f5d2814ab81f383aa2365c5e4392c55f55852e7101d7e7246e251a2",
+        "37f7bf5c39ee7f9896cdf1aa8d64fc0de9ed4d9ff67b6e9c77f4425b9a512b9e",
+        "f818e04cab5d638a99cde483b3aa3bf54441228a1a689ba4825182c9a35f3fa0",
+        "debfc367117d65e42c7bc52d2f14fe05c2434d073ec2a8a39ce35be9d712aeb0",
+        "f3cf9d1863210944c8935b51a932a50964260a6d25144be525e67e90cae39fb8",
+        "7d4e276bb18b980dff9b885a0f8eb2c0960a866a292e23d5bd9870d8f9570f02",
+        "ec705dca0fabafc8b3290431c249085e84e7af40956f836888cd44bd167a059a",
+        "9f339b7d1af419115141104c410379de51a7aa9554d2c8ab32ff016ec112a92c"
+      ]
+    },
+    {
+      "id": "terrain-sparks",
+      "file": "terrain-sparks.png",
+      "frameWidth": 96,
+      "frameHeight": 72,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "margin": 0,
+      "spacing": 0,
+      "scale": {
+        "numerator": 25,
+        "denominator": 12
+      },
+      "pivot": {
+        "x": 48,
+        "y": 36
+      },
+      "mirrorX": true,
+      "alphaMode": "blended",
+      "alphaLevels": [
+        0,
+        50,
+        95,
+        150,
+        200,
+        240,
+        255
+      ],
+      "blendMode": "normal",
+      "layerRole": "debris",
+      "stretch": "none",
+      "palette": "palettes/sparks.png",
+      "pngSha256": "72dc131ce85b65e43521d5ef758d7a683074621a727748f5964d2d1aa01fe8e8",
+      "frameRgbaSha256": [
+        "ddac1dc0469ad4f8a2692414f36eed9adff6a6cb41ec27ceaf527600c763f4e7",
+        "eadf267cb69e371dafe8cddd827093ca262fa4e0e1453156da64e203ed4c518d",
+        "b58ef38b3aafb7cffc96df3dbf082f783a40f2e224dfb67e6d3615b7f024acb2",
+        "79572a19bccb2c1638765969ed32190e5046cc39804eaa59eab176ae373d145f",
+        "63b92db5a616e9561aa36e7fa1645ef6b9993d65ae5cf3da0546ee1784d9ef84",
+        "c6ac7543a97db23fe6feac8051a6923e782228c6434bd366f0f6dd1ce05f9dc9",
+        "ae9a34465c38da0db8c3cb49c30c95eb6030a8417d23d5a441395563dccd4fd1",
+        "ed44dc9e83eafd55498c295dcc17e4eb26eabfc919254b953acf94b524719b27"
+      ]
+    }
+  ],
+  "animations": [
+    {
+      "id": "terrain-cut-purple",
+      "sheet": "terrain-cut-purple",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        25,
+        25,
+        33,
+        33,
+        50,
+        50,
+        66,
+        100
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": [
+        {
+          "name": "visual-peak",
+          "frame": 2
+        }
+      ]
+    },
+    {
+      "id": "terrain-cut-green",
+      "sheet": "terrain-cut-green",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        25,
+        25,
+        33,
+        33,
+        50,
+        50,
+        66,
+        100
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": [
+        {
+          "name": "visual-peak",
+          "frame": 2
+        }
+      ]
+    },
+    {
+      "id": "hit-slash-purple",
+      "sheet": "hit-slash-purple",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        25,
+        25,
+        33,
+        33,
+        40,
+        50,
+        60,
+        75
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": [
+        {
+          "name": "visual-peak",
+          "frame": 2
+        }
+      ]
+    },
+    {
+      "id": "hit-slash-green",
+      "sheet": "hit-slash-green",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        25,
+        25,
+        33,
+        33,
+        40,
+        50,
+        60,
+        75
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": [
+        {
+          "name": "visual-peak",
+          "frame": 2
+        }
+      ]
+    },
+    {
+      "id": "parry-sparks",
+      "sheet": "parry-sparks",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        20,
+        20,
+        30,
+        30,
+        40,
+        40,
+        50,
+        70
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": [
+        {
+          "name": "visual-peak",
+          "frame": 2
+        }
+      ]
+    },
+    {
+      "id": "terrain-sparks",
+      "sheet": "terrain-sparks",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "loop": false,
+      "holdLast": false,
+      "markers": [
+        {
+          "name": "visual-peak",
+          "frame": 2
+        }
+      ]
+    }
+  ],
+  "frameData": {
+    "terrain-cut-purple": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 12,
+          "y": 20,
+          "width": 163,
+          "height": 9
+        },
+        "sockets": {
+          "contact": {
+            "x": 96,
+            "y": 24
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 16,
+          "y": 19,
+          "width": 160,
+          "height": 14
+        },
+        "sockets": {
+          "contact": {
+            "x": 96,
+            "y": 24
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 5,
+          "y": 10,
+          "width": 181,
+          "height": 21
+        },
+        "sockets": {
+          "contact": {
+            "x": 96,
+            "y": 24
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 6,
+          "y": 11,
+          "width": 182,
+          "height": 18
+        },
+        "sockets": {
+          "contact": {
+            "x": 96,
+            "y": 24
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 5,
+          "y": 16,
+          "width": 181,
+          "height": 16
+        },
+        "sockets": {
+          "contact": {
+            "x": 96,
+            "y": 24
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 9,
+          "y": 19,
+          "width": 177,
+          "height": 11
+        },
+        "sockets": {
+          "contact": {
+            "x": 96,
+            "y": 24
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 8,
+          "y": 12,
+          "width": 177,
+          "height": 15
+        },
+        "sockets": {
+          "contact": {
+            "x": 96,
+            "y": 24
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 27,
+          "y": 15,
+          "width": 155,
+          "height": 11
+        },
+        "sockets": {
+          "contact": {
+            "x": 96,
+            "y": 24
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "terrain-cut-green": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 12,
+          "y": 20,
+          "width": 163,
+          "height": 9
+        },
+        "sockets": {
+          "contact": {
+            "x": 96,
+            "y": 24
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 16,
+          "y": 19,
+          "width": 160,
+          "height": 14
+        },
+        "sockets": {
+          "contact": {
+            "x": 96,
+            "y": 24
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 5,
+          "y": 10,
+          "width": 181,
+          "height": 21
+        },
+        "sockets": {
+          "contact": {
+            "x": 96,
+            "y": 24
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 6,
+          "y": 11,
+          "width": 182,
+          "height": 18
+        },
+        "sockets": {
+          "contact": {
+            "x": 96,
+            "y": 24
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 5,
+          "y": 16,
+          "width": 181,
+          "height": 16
+        },
+        "sockets": {
+          "contact": {
+            "x": 96,
+            "y": 24
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 9,
+          "y": 19,
+          "width": 177,
+          "height": 11
+        },
+        "sockets": {
+          "contact": {
+            "x": 96,
+            "y": 24
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 8,
+          "y": 12,
+          "width": 177,
+          "height": 15
+        },
+        "sockets": {
+          "contact": {
+            "x": 96,
+            "y": 24
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 27,
+          "y": 15,
+          "width": 155,
+          "height": 11
+        },
+        "sockets": {
+          "contact": {
+            "x": 96,
+            "y": 24
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "hit-slash-purple": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 23,
+          "y": 21,
+          "width": 57,
+          "height": 58
+        },
+        "sockets": {
+          "contact": {
+            "x": 48,
+            "y": 48
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 11,
+          "y": 15,
+          "width": 69,
+          "height": 71
+        },
+        "sockets": {
+          "contact": {
+            "x": 48,
+            "y": 48
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 14,
+          "y": 12,
+          "width": 79,
+          "height": 75
+        },
+        "sockets": {
+          "contact": {
+            "x": 48,
+            "y": 48
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 11,
+          "y": 12,
+          "width": 73,
+          "height": 75
+        },
+        "sockets": {
+          "contact": {
+            "x": 48,
+            "y": 48
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 18,
+          "y": 17,
+          "width": 65,
+          "height": 65
+        },
+        "sockets": {
+          "contact": {
+            "x": 48,
+            "y": 48
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 15,
+          "y": 14,
+          "width": 67,
+          "height": 65
+        },
+        "sockets": {
+          "contact": {
+            "x": 48,
+            "y": 48
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 23,
+          "y": 18,
+          "width": 57,
+          "height": 55
+        },
+        "sockets": {
+          "contact": {
+            "x": 48,
+            "y": 48
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 27,
+          "y": 27,
+          "width": 39,
+          "height": 43
+        },
+        "sockets": {
+          "contact": {
+            "x": 48,
+            "y": 48
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "hit-slash-green": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 23,
+          "y": 21,
+          "width": 57,
+          "height": 58
+        },
+        "sockets": {
+          "contact": {
+            "x": 48,
+            "y": 48
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 11,
+          "y": 15,
+          "width": 69,
+          "height": 71
+        },
+        "sockets": {
+          "contact": {
+            "x": 48,
+            "y": 48
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 14,
+          "y": 12,
+          "width": 79,
+          "height": 75
+        },
+        "sockets": {
+          "contact": {
+            "x": 48,
+            "y": 48
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 11,
+          "y": 12,
+          "width": 73,
+          "height": 75
+        },
+        "sockets": {
+          "contact": {
+            "x": 48,
+            "y": 48
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 18,
+          "y": 17,
+          "width": 65,
+          "height": 65
+        },
+        "sockets": {
+          "contact": {
+            "x": 48,
+            "y": 48
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 15,
+          "y": 14,
+          "width": 67,
+          "height": 65
+        },
+        "sockets": {
+          "contact": {
+            "x": 48,
+            "y": 48
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 23,
+          "y": 18,
+          "width": 57,
+          "height": 55
+        },
+        "sockets": {
+          "contact": {
+            "x": 48,
+            "y": 48
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 27,
+          "y": 27,
+          "width": 39,
+          "height": 43
+        },
+        "sockets": {
+          "contact": {
+            "x": 48,
+            "y": 48
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "parry-sparks": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 43,
+          "y": 43,
+          "width": 35,
+          "height": 33
+        },
+        "sockets": {
+          "contact": {
+            "x": 60,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 30,
+          "y": 37,
+          "width": 56,
+          "height": 42
+        },
+        "sockets": {
+          "contact": {
+            "x": 60,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 15,
+          "y": 28,
+          "width": 81,
+          "height": 62
+        },
+        "sockets": {
+          "contact": {
+            "x": 60,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 6,
+          "y": 30,
+          "width": 97,
+          "height": 60
+        },
+        "sockets": {
+          "contact": {
+            "x": 60,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 9,
+          "y": 30,
+          "width": 107,
+          "height": 59
+        },
+        "sockets": {
+          "contact": {
+            "x": 60,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 4,
+          "y": 35,
+          "width": 101,
+          "height": 54
+        },
+        "sockets": {
+          "contact": {
+            "x": 60,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 15,
+          "y": 36,
+          "width": 92,
+          "height": 45
+        },
+        "sockets": {
+          "contact": {
+            "x": 60,
+            "y": 60
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 20,
+          "y": 34,
+          "width": 80,
+          "height": 50
+        },
+        "sockets": {
+          "contact": {
+            "x": 60,
+            "y": 60
+          }
+        },
+        "contacts": []
+      }
+    ],
+    "terrain-sparks": [
+      {
+        "frame": 0,
+        "bounds": {
+          "x": 43,
+          "y": 26,
+          "width": 9,
+          "height": 7
+        },
+        "sockets": {
+          "contact": {
+            "x": 48,
+            "y": 36
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 1,
+        "bounds": {
+          "x": 40,
+          "y": 21,
+          "width": 16,
+          "height": 13
+        },
+        "sockets": {
+          "contact": {
+            "x": 48,
+            "y": 36
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 2,
+        "bounds": {
+          "x": 39,
+          "y": 16,
+          "width": 18,
+          "height": 18
+        },
+        "sockets": {
+          "contact": {
+            "x": 48,
+            "y": 36
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 3,
+        "bounds": {
+          "x": 38,
+          "y": 20,
+          "width": 18,
+          "height": 13
+        },
+        "sockets": {
+          "contact": {
+            "x": 48,
+            "y": 36
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 4,
+        "bounds": {
+          "x": 40,
+          "y": 25,
+          "width": 14,
+          "height": 8
+        },
+        "sockets": {
+          "contact": {
+            "x": 48,
+            "y": 36
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 5,
+        "bounds": {
+          "x": 44,
+          "y": 21,
+          "width": 8,
+          "height": 12
+        },
+        "sockets": {
+          "contact": {
+            "x": 48,
+            "y": 36
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 6,
+        "bounds": {
+          "x": 44,
+          "y": 29,
+          "width": 7,
+          "height": 3
+        },
+        "sockets": {
+          "contact": {
+            "x": 48,
+            "y": 36
+          }
+        },
+        "contacts": []
+      },
+      {
+        "frame": 7,
+        "bounds": {
+          "x": 47,
+          "y": 30,
+          "width": 2,
+          "height": 2
+        },
+        "sockets": {
+          "contact": {
+            "x": 48,
+            "y": 36
+          }
+        },
+        "contacts": []
+      }
+    ]
+  },
+  "audio": [],
+  "sources": [
+    {
+      "files": [
+        "terrain-cut-purple.png"
+      ],
+      "classification": "new",
+      "origin": [
+        "source/terrain-cut-generated.png",
+        "source/terrain-cut-reference.png"
+      ],
+      "license": "existing-project-asset / reference-edited-project-art",
+      "changes": {
+        "tool": "image_gen.reference_edit",
+        "sourceGrid": [
+          2,
+          4
+        ],
+        "fixedSourceAnchor": [
+          313,
+          174
+        ],
+        "uniformOfflineScale": 0.359375,
+        "resampling": "nearest",
+        "paletteQuantization": "existing-five-color-bank",
+        "alphaQuantization": [
+          0,
+          64,
+          128,
+          192,
+          255
+        ],
+        "frameRecentering": false,
+        "newGeometricDrawing": false
+      }
+    },
+    {
+      "files": [
+        "terrain-cut-green.png"
+      ],
+      "classification": "modified",
+      "origin": [
+        "terrain-cut-purple.png",
+        "palettes/phantom-purple.png",
+        "palettes/phantom-green.png"
+      ],
+      "license": "existing-project-asset / reference-edited-project-art",
+      "changes": {
+        "changes": "Exact palette-index substitution; identical silhouette, alpha, pivot and time sequence"
+      }
+    },
+    {
+      "files": [
+        "hit-slash-purple.png"
+      ],
+      "classification": "new",
+      "origin": [
+        "source/hit-slash-generated.png",
+        "source/hit-slash-reference.png"
+      ],
+      "license": "existing-project-asset / reference-edited-project-art",
+      "changes": {
+        "tool": "image_gen.reference_edit",
+        "sourceGrid": [
+          2,
+          4
+        ],
+        "fixedSourceAnchor": [
+          248,
+          198
+        ],
+        "uniformOfflineScale": 0.21153846153846154,
+        "resampling": "nearest",
+        "paletteQuantization": "existing-five-color-bank",
+        "alphaQuantization": [
+          0,
+          64,
+          128,
+          192,
+          255
+        ],
+        "frameRecentering": false,
+        "newGeometricDrawing": false
+      }
+    },
+    {
+      "files": [
+        "hit-slash-green.png"
+      ],
+      "classification": "modified",
+      "origin": [
+        "hit-slash-purple.png",
+        "palettes/phantom-purple.png",
+        "palettes/phantom-green.png"
+      ],
+      "license": "existing-project-asset / reference-edited-project-art",
+      "changes": {
+        "changes": "Exact palette-index substitution; identical silhouette, alpha, pivot and time sequence"
+      }
+    },
+    {
+      "files": [
+        "parry-sparks.png"
+      ],
+      "classification": "new",
+      "origin": [
+        "source/parry-sparks-generated.png",
+        "source/parry-sparks-reference.png"
+      ],
+      "license": "existing-project-asset / reference-edited-project-art",
+      "changes": {
+        "tool": "image_gen.reference_edit",
+        "sourceGrid": [
+          2,
+          4
+        ],
+        "fixedSourceAnchor": [
+          447,
+          119
+        ],
+        "uniformOfflineScale": 0.3218390804597701,
+        "resampling": "nearest",
+        "paletteQuantization": "existing-five-color-bank",
+        "alphaQuantization": [
+          0,
+          64,
+          128,
+          192,
+          255
+        ],
+        "frameRecentering": false,
+        "newGeometricDrawing": false
+      }
+    },
+    {
+      "files": [
+        "terrain-sparks.png"
+      ],
+      "classification": "modified",
+      "origin": [
+        "source/departure-sparks.png"
+      ],
+      "license": "existing-project-asset / reference-edited-project-art",
+      "changes": {
+        "changes": "Approved rail departure sparks copied without RGB/alpha/scale changes; transparent padding and 4x2 repack only",
+        "originalRepositoryFile": "assets/vfx/skills/rail-tether/departure-sparks.png",
+        "originalPivot": [
+          12,
+          24
+        ],
+        "paddingOffset": [
+          36,
+          12
+        ]
+      }
+    }
+  ],
+  "approvals": [],
+  "rasterBudget": {
+    "independentParticleEmitters": 0,
+    "passTerrainSpritesPerContact": 2,
+    "hitSpritesPerEvent": 1,
+    "parrySpritesPerEvent": 1,
+    "recommendedMaxLiveInteractionSprites": 12,
+    "note": "推荐仅为核心对象预算；超限时保留命中和格挡，切痕/火星仅省略视觉。不能省略判定或改变技能事件。"
+  }
+}
