@@ -110,6 +110,24 @@ async function screenshot(prefix = 'manual-diagonal-warning') {
   const grayPath = path.join(out, prefix + '-gray.png'); fs.writeFileSync(grayPath, Buffer.from(gray.split(',')[1], 'base64'));
   report.images.push({ normal, gray: grayPath, canvas: [1920, 1080], source: 'Original Phaser post-render snapshot; gray only Rec.709 luminance conversion, no overlays or generated artwork', state: await read() });
 }
+async function frozenWorldScreenshot(prefix) {
+  const before = await read(); assert(before.overview, 'Capture retains the real M pause');
+  const visible = await page.evaluate(() => {
+    const s = window.__eventGame.scene.getScene('FullPortScene');
+    if (!s.overviewOpen || !s.overview.visible) throw Error('Expected a visible M overview before temporary capture hiding');
+    const original = s.overview.visible; s.overview.setVisible(false); return original;
+  });
+  try {
+    await frames(2); await screenshot(prefix);
+    report.images.at(-1).captureVisibility = { overviewHiddenForCapture: true, pauseSource: 'Real M key; overviewOpen stays true', scope: 'Only the full-map display is temporarily hidden; world, actors, timers and presentation remain frozen' };
+  } finally {
+    await page.evaluate(visible => window.__eventGame.scene.getScene('FullPortScene').overview.setVisible(visible), visible);
+  }
+  await frames(2); const after = await read(); assert(after.overview);
+  assert.equal(after.clock, before.clock); assert.deepEqual(after.sprites, before.sprites); assert.deepEqual(after.vfx, before.vfx);
+  assert.equal(await page.evaluate(() => window.__eventGame.scene.getScene('FullPortScene').overview.visible), visible);
+  report.frozenWorldCapture = { clock: before.clock, heldFrames: after.frame - before.frame, restoredOverview: visible };
+}
 (async () => {
   try {
     browser = await chromium.launch({ channel: 'msedge', headless: true }); page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
@@ -224,7 +242,7 @@ async function screenshot(prefix = 'manual-diagonal-warning') {
       assert(contactPreview.interactions.every(i => i.facing === contacts.facing));
       assert(!contactState.phantom.strikes.find(q => q.index === strike.index).done);
       report.manualContactRehearsal={...contacts,state:contactState};
-      await tap('m'); await frames(3); await screenshot('manual-phantom-interaction');
+      await tap('m'); await frames(3); await frozenWorldScreenshot('manual-phantom-interaction');
       const frozenContacts = await read(); await frames(14);
       assert.deepEqual((await read()).vfx.interactionPreview.interactions, frozenContacts.vfx.interactionPreview.interactions);
       await tap('m');
