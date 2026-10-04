@@ -31,6 +31,8 @@
 
 - （2026-10-01 确认：map-east过程证据）东区结构施工截图与输入记录仅留本地artifacts/，不提交；实机截图仍交用户验收。
 
+- （2026-10-04 用户授权：冲刺与夜间信箱）设计冻结、每项返工最多两轮；Claude可放行坐标/碰撞/通行/像素接缝/脚本帧率/文档，观感/方向/保底/合并仍由用户决定。map-east只负责右塔、Defense、总控室，面板交给console-ui。每完成一步写artifacts/mail/out并读主目录mail/map-east/in；无信继续下一项，全部完成后每5分钟检查，最长8小时。每天同步main；合回main或推送须收件箱明确“用户已确认合并”。
+
 ### 0.2 每轮汇报格式（保持简短）
 ```
 改了什么：（3–6 条）
@@ -244,6 +246,8 @@ A/D 移动｜仅空格 跳跃（可二段跳，W 不跳跃）｜W 向上输入�
 - [ ] **井道喷流v2**（已实现待验收）：90ms前沿/多柱/状态/电梯已接，正式蒸汽待联调。`docs/Boss-shaft-jet-integration.md`
 
 - [ ] **右塔全塔结构**（已实现待验收）：15台/六台上限已测，待全塔标高图判定。`docs/changelog.md`
+- [ ] **右塔全塔灰盒**（已实现待验收）：15浮台通行已测，待构图与美术。`docs/map-rework/east-greybox-plan.md`
+- [ ] **Defense差异结构**（未完成）：改法已交，待Claude客观确认。`docs/map-rework/east-greybox-plan.md`
 - [ ] **右塔悬浮平台充能**（已实现待验收）：高跳与弹速已通过，完整EMP/狂暴待实测。`docs/Right-tower-console-clock-plan.md`
 - [ ] **码头损毁与修复复验**（已实现待验收）：大断口、不可攀墙及施工闪烁已修，待实玩确认。`docs/changelog.md`
 - [ ] **总控室与双时钟**（已批准待实现）：接口已到，联调排在右塔后。`docs/Right-tower-console-clock-plan.md`

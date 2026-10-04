@@ -1002,3 +1002,11 @@
 
 - 灰盒通过后的规定合并回归：map-art已同步main7019bd0，冲突仅喷流规则与验收采样字段；完整保留最新喷流v2以及westGreybox/blink/jumps字段。3f96b4b运行正式验收38项/29真实按键路线PASS、浏览器错误0，证据artifacts/acceptance/2026-10-02T21-48-03-800Z/；井道防入、Cargo/西塔契约、三梯行为及喷流v2的41模型场景均通过。喷流模型检查不作为自然Boss施放或动态美术通过。
 - 技能核心交接：正式天台梯为x580..880，下站832、上站128，货梯x400..880/1152与6272；喷流运行时按实际ys读取最高层，无固定立管。现有acceptance_shaft_jet.cjs仍含旧x2770天台梯实机夹具，需核心维护者同步；T128位于原west区域判定y224之外，是否应属断桥技能区需核心核对，不由美术改共享范围。
+
+### 2026-10-04 — map-east 夜间交付与责任交接（已实现待验收）
+
+- 按sprint-plan-1010第2节及agent-orders-1004执行，main516af26已同步；面板交接console-ui，已直接发送“UI agent”，3307365最新四Console模块及两专项工具由其接手；map-east不再改面板。设计冻结、Claude客观/用户观感与合并、两轮上限和夜间信箱写入AGENTS。
+- 右塔当前生产灰盒用真实A/D＋Space在60与220各走P1–P15→T→桥尾再返塔顶，共34段通过、无Dash/Blink/强化跳。最高速仅隔离固定充能模型进度以覆盖短峰值，未改物理/人物或时钟，不是自然EMP验收。全塔真实捕获+图外逐台高度/400间距标注：`C:/Users/yifei/Documents/Codex/Morningstar_Port-worktrees/map-east/artifacts/map-east/east-tower/2026-10-04T08-13-52-718Z/`；连续录像约22MB、179源码/入口始末一致、浏览器错误0。图中旧屋顶桁架归map-bridge；强化跳728.026不足跨两段800仍归核心调整，不改变已确认间距。
+- 总控室保持已通过本体与B2房间侧接口，实际E/D/S下B2、A台前、E/D/W回G及M/Esc/R共8项通过；35秒/763样本证四雪花8帧异步/恢复、两工作屏扫描与投光、三断线4–15世界秒爆电、下落粒子至多一次反弹。完整录像约10.7MB、固定实机/灰度/样本：`C:/Users/yifei/Documents/Codex/Morningstar_Port-worktrees/map-east/artifacts/map-east/control-room/oct4-current-runtime/2026-10-04T08-19-04-818Z/`。录像采样有开销不代表正常帧率，核心双时钟未接。源码/37PNG始末一致，错误0；动态观感仍待用户。
+- Defense仅提出A装甲主路线/B服务架/C破损斜撑的差异方案，尚未施工，等Claude批准。地下已有underEast实心封填至8070和共享基础至8192，不再新增重叠碰撞；改法修为视觉连续地基，注意旧layer11后绘制遮盖。炮管与邻屋顶包络/桥恢复台1246.95净空待核心/跨区方，不移动已定炮位。
+- 过程输入/图/录像和两处发件箱仅留artifacts及授权root tmp/handoff，不提交。未合并main、未推送；主观未决列USER文件并继续读信。
