@@ -1,5 +1,11 @@
 # Morningstar Port — 进度记录
 
+## 2026-10-04 map-dock：正式修复清单与旧数据兼容约定（已实现待验收）
+
+- 按INTEGRATOR-010/012核查core5e05a1e：consumer实际支持default数组/函数，阻塞是native===false过滤与26旧target映射。与core约定正式dock.repair.js保持0a01251同blob604a021b08ae3d164276794547dd77d7e7660868，DOCK_REPAIR_SEGMENTS/default六段四字段、坐标/order/8-4-4-4-6-4秒试配不变。
+- 旧26转换由core独立dock.repair.compat.js维护并读取原REPAIR_TUNING；resolver区分正式数组及显式旧targets，正式空数组不得回退，Dock缺省native或false可用、true排除，temporary按解析结果。核心固定修正提交待回归交接；新provider、T委托和实际完工碰撞仍待接入，不将格式兼容当施工验收。
+- 自身只清理implementation-gaps25较早“运行未落地/普通旧几何”与正式默认落地的现状矛盾，不覆盖其它区域或镜头条目。共享7项真实占位失败断言保持，码头生产几何和正式清单未改。
+
 ## 2026-10-04 map-dock：封闭船壳与共享地下裁剪专项检查（已实现待验收）
 
 - 按信箱002和INTEGRATOR-006补`tools/check_dock_ship.mjs`：默认主破口船体、连续外壁仅C1/C2开口、完整龙骨、实体主机/480下廊、H1/H2与按钮、六段修复合同为冻结数据检查；不改生产几何，不以静态检查代替真实路线或Blink。

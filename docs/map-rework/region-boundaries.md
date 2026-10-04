@@ -62,6 +62,7 @@
 
 （2026-10-03 用户已通过：码头破损／修复方案，授权交接boss-core）码头清单位于 `src/Systems/full-port/regions/dock.repair.js`，导出 `DOCK_REPAIR_SEGMENTS`（同时提供default）。每段仅 `{ id, rect:[x,y,w,h], order, seconds }`，rect是世界坐标的**完工后踏面碰撞矩形**，不是施工范围或装饰外包。码头不使用native字段；断桥自己的native约定由map-bridge维护，不在本轮改动。
 
+- （2026-10-04兼容约定）码头正式default保持六段数组；旧26targets转换由core独立`dock.repair.compat.js`读取原REPAIR_TUNING。消费端区分正式数组与旧临时targets、正式空数组不回退，Dock缺省native视false，不向正式清单加字段。格式兼容不代替六新id的完工平台provider或T委托，固定提交与实际机制待核心联调。
 - 清单仅包含原破口捷径的6块补板；不填1720甲板破口、不改变机舱CABIN／C-D-H入口／T-I按钮，不添加跨区路线。id稳定且全图加dock前缀。
 - order按标高自下向上执行：长踏面 → R1 → R3 → R2 → R4 → R5；R3标高5120，比R2的5104更低，因此编号不等于施工顺序。暂配总工时30世界秒（8／4／4／4／6／4），具体节奏待核心联调，不是已通过的平衡数值。
 - 未开始／施工中的段**无碰撞**；施工过程只可显示后景工架或进度，完工才一次性注册48厚one-way踏面。不得用透明碰撞提前托住玩家；核心需处理完工时单位重叠，不将单位永久封在板内。世界暂停时工时冻结，已完成段永久保留。
