@@ -1,5 +1,9 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {dirname, resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {mapUtilityVfxEvent, mapRepairVfxSnapshot} from '../src/Systems/vfx/PortUtilityVfxBindings.js';
 
 // Real core data shapes, including disjoint BR-07 gaps separated by intact deck.
@@ -278,6 +282,210 @@ test('UI clock can advance while unchanged world clock stays frozen', () => {
 test('console incomplete reason produces explicit diagnostic', () => {
   diagnosed(event('console-open', consoleEvent, {consoleSnapshot}), 'missing-data', 'payload.reason');
 });
+// Fixed source is read through Git only; no core file is copied or subscribed.
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const CORE = 'da67b6fbbd977e628547ade96086bf912d581386';
+const readCore = path => execFileSync('git', ['show', CORE + ':' + path], {cwd: ROOT, encoding: 'utf8'});
+const contractPaths = ['docs/FullPort-console-interface.md',
+  'src/Systems/full-port/FullPortConsoleRules.js', 'src/Systems/full-port/FullPortConsoleSkyEffects.js',
+  'src/Systems/full-port/FullPortConsoleEnvironmentEffects.js', 'src/Systems/full-port/FullPortConsoleDecoy.js'];
+const fixedContract = Object.fromEntries(contractPaths.map(path => [path, readCore(path)]));
+const coreSources = Object.fromEntries(Object.entries(fixedContract).map(([path, text]) =>
+  [path, createHash('sha256').update(text).digest('hex')]));
+const heatData = {tier: 'medium', peak: .7, riseMs: 8000, holdMs: 6000, coolMs: 10000, durationMs: 24000};
+const gateData = {gateId: 'configured-console-gate', endpoints: {west: {x: 6400, y: 6272}, east: {x: 31900, y: 4224}},
+  durationMs: 30000, placeholder: false, remainingMs: 29000, reentryRemainingMs: 0};
+const spatialContext = {consoleEffectsSnapshot: {gate: gateData}};
+const worldEvents = {
+  'console-orbital-lock': {commandId: 'orbital-1', target: {x: 12000, y: 3200}, radius: 300, warningMs: 1500},
+  'console-orbital-strike': {commandId: 'orbital-1', target: {x: 12000, y: 3200}, radius: 300, hitBoss: true},
+  'console-orbital-hit': {commandId: 'orbital-1', x: 12040, y: 5085.5, removedEnergy: 200},
+  'console-orbital-end': {commandId: 'orbital-1', reason: 'complete'},
+  'console-platform-create': {platformId: 'platform-1', from: {x: 100, y: 200}, to: {x: 800, y: 220}, durationMs: 60000, clipped: true},
+  'console-platform-end': {platformId: 'platform-1', reason: 'expired'},
+  'console-heat-start': heatData,
+  'console-heat-end': {...heatData, reason: 'complete'},
+  'console-portal-open': {gateId: gateData.gateId, endpoints: gateData.endpoints, durationMs: 30000, placeholder: false},
+  'console-portal-pass': {gateId: gateData.gateId, from: 'west', to: 'east', x: 31900, y: 4224},
+  'console-portal-close': {gateId: gateData.gateId, endpoints: gateData.endpoints, durationMs: 30000, placeholder: false, reason: 'complete'},
+  'decoy-start': {decoyId: 'decoy-1', target: {x: 10040, y: 5248}, durationMs: 6000, until: 7000},
+  'decoy-revealed': {decoyId: 'decoy-1', target: {x: 10040, y: 5248}, reason: 'player-hit', learned: false, weaponSource: 'turret-hit'},
+  'decoy-end': {decoyId: 'decoy-1', target: {x: 10040, y: 5248}, reason: 'revealed'}
+};
+const world = (name, patch = {}, context = spatialContext) => event(name, {...consoleEvent, ...worldEvents[name], ...patch}, context);
+
+test('new14 event names and common identity are checked against immutable da67 core source contract', () => {
+  assert.equal(execFileSync('git', ['rev-parse', CORE + '^{commit}'], {cwd: ROOT, encoding: 'utf8'}).trim(), CORE);
+  assert.equal(Object.keys(worldEvents).length, 14);
+  const source = Object.entries(fixedContract).filter(([path]) => path.endsWith('.js')).map(([,text]) => text).join('\n');
+  for (const name of Object.keys(worldEvents)) {
+    assert(fixedContract[contractPaths[0]].includes('`' + name + '`'), name + ' documented');
+    assert(source.includes("this.rules.emit('" + name + "'"), name + ' emitted by real effect code');
+  }
+  const rules = fixedContract[contractPaths[1]];
+  assert(rules.includes("consoleId:this.consoleId,source:'core',previewData:false"));
+  assert(rules.includes('worldMs:worldNow(this.s),uiMs:uiNow(this.s)'));
+  const environment = fixedContract[contractPaths[3]];
+  assert(environment.includes('placeholder=config==null'));
+  assert(environment.includes('x:point.x,y:point.y'));
+  assert(fixedContract[contractPaths[4]].includes('bottom:a.target.y'));
+  console.log('Fixed utility contract: ' + JSON.stringify({coreCommit: CORE, sha256: coreSources}));
+});
+for (const name of Object.keys(worldEvents)) test('real world event maps without an open panel: ' + name, () => {
+  const out = world(name);
+  assert.equal(out.diagnostics.length, 0); assert(out.requests.length > 0);
+  for (const r of out.requests) {
+    assert.equal(r.event, name); assert.equal(r.clockDomain, 'worldMs'); assert.equal(r.clockMs, 1000);
+    assert.equal(r.data.uiMs, 5000); assert.equal(r.data.source, 'core'); assert.equal(r.data.previewData, false);
+    assert.equal(r.target.consoleId, consoleEvent.consoleId); assert.equal(r.materialReady, false);
+  }
+});
+
+test('all new world events require both clocks and explicit console/core/nonpreview identity', () => {
+  for (const name of Object.keys(worldEvents)) {
+    for (const field of ['consoleId', 'worldMs', 'uiMs']) {
+      const payload = {...consoleEvent, ...worldEvents[name]}; delete payload[field];
+      diagnosed(event(name, payload, spatialContext), 'missing-data', 'payload.' + field);
+    }
+    for (const patch of [{source: 'preview'}, {previewData: true}, {previewData: undefined}])
+      diagnosed(world(name, patch), 'not-core-event');
+  }
+});
+test('world materials do not depend on closed/offline/rage/pending UI snapshot or manufacture key-fire', () => {
+  const closed = {...consoleSnapshot, open: false, isOpen: false, offline: true, rage: true};
+  for (const name of Object.keys(worldEvents)) {
+    const out = world(name, {}, {...spatialContext, consoleSnapshot: closed});
+    assert.equal(out.diagnostics.length, 0); assert.deepEqual(out, world(name));
+    assert(out.requests.every(r => r.event === name && !r.slot.startsWith('console.ui')));
+  }
+});
+test('orbital clicked target and independent actual Boss-center contact are preserved without beam endpoints', () => {
+  const lock = world('console-orbital-lock').requests[0];
+  assert.deepEqual(lock.target.point, {x: 12000, y: 3200}); assert.equal(lock.target.radius, 300);
+  assert.equal(lock.data.warningMs, 1500); assert(!Object.hasOwn(lock.target, 'bottomY')); assert(!Object.hasOwn(lock.target, 'topY'));
+  const hit = world('console-orbital-hit').requests[0];
+  assert.equal(hit.target.x, 12040); assert.equal(hit.target.y, 5085.5); assert.equal(hit.data.pointMeaning, 'boss-center');
+  assert.equal(hit.data.removedEnergy, 200); assert.notEqual(hit.target.y, lock.target.point.y);
+});
+test('same-frame orbital strike/hit/end complete clears warning but cannot instantly clear one-shot slots', () => {
+  const strike = world('console-orbital-strike'), hit = world('console-orbital-hit'), end = world('console-orbital-end');
+  assert.deepEqual(strike.requests.map(r => [r.slot, r.operation]), [['console.orbital.warning', 'clear'], ['console.orbital.strike', 'start']]);
+  const transients = [...strike.requests, ...hit.requests].filter(r => r.operation === 'start');
+  assert.deepEqual(transients.map(r => r.slot), ['console.orbital.strike', 'console.orbital.hit']);
+  assert.equal(end.requests.length, 1); assert.equal(end.requests[0].slot, 'console.orbital.warning');
+  assert.equal(end.requests[0].data.cleanupScope, 'persistent-warning');
+  for (const r of transients) {
+    assert(r.data.oneShot); assert.equal(r.data.lifetimeOwner, 'approved-material'); assert.equal(r.data.lifetimeContractReady, false);
+    assert(!Object.hasOwn(r.data, 'durationMs') && !Object.hasOwn(r.data, 'life'), 'No guessed finite art duration');
+    assert(!end.requests.some(clear => clear.slot === r.slot));
+  }
+});
+test('orbital cancellation/shutdown clear every command slot by ID without requiring the cleared target', () => {
+  for (const reason of ['cancel', 'shutdown', 'encounter']) {
+    const out = event('console-orbital-end', {...consoleEvent, commandId: 'orbital-1', reason});
+    assert.equal(out.requests[0].operation, 'clear'); assert.equal(out.requests[0].slot, 'console.orbital.command');
+    assert.equal(out.requests[0].target.commandId, 'orbital-1'); assert.equal(out.requests[0].data.cleanupScope, 'all-command-slots');
+    assert(!Object.hasOwn(out.requests[0].target, 'point'));
+  }
+});
+test('platform uses actual already clipped line and clears by actual ID without re-clipping geometry', () => {
+  const r = world('console-platform-create').requests[0];
+  assert.deepEqual(r.target.from, worldEvents['console-platform-create'].from); assert.deepEqual(r.target.to, worldEvents['console-platform-create'].to);
+  assert.equal(r.data.clipped, true); assert.equal(r.data.durationMs, 60000);
+  const clear = world('console-platform-end').requests[0]; assert.equal(clear.operation, 'clear');
+  assert.deepEqual(clear.target, {kind: 'platform', consoleId: consoleEvent.consoleId, platformId: 'platform-1'});
+});
+test('heat retains real full phase data as port scope rather than inventing a floor or local plume', () => {
+  for (const name of ['console-heat-start', 'console-heat-end']) {
+    const r = world(name).requests[0]; assert.equal(r.target.kind, 'port-heat-scope'); assert(!Object.hasOwn(r.target, 'x'));
+    for (const [key, value] of Object.entries(heatData)) assert.equal(r.data[key], value);
+  }
+  diagnosed(world('console-heat-start', {durationMs: 999}), 'inconsistent-data');
+});
+test('portal-open accepts only explicit configured feet and rejects placeholder or missing proof', () => {
+  const r = world('console-portal-open').requests[0]; assert.deepEqual(r.target.endpoints, gateData.endpoints);
+  assert.equal(r.data.pointMeaning, 'feet'); assert.equal(r.data.placeholder, false);
+  diagnosed(world('console-portal-open', {placeholder: true}), 'placeholder-location');
+  diagnosed(world('console-portal-open', {placeholder: undefined}), 'missing-data', 'payload.placeholder');
+});
+test('portal-pass requires synchronous actual gate state; a core-only pass cannot prove nonplaceholder', () => {
+  diagnosed(world('console-portal-pass', {}, {}), 'missing-data', 'context.consoleEffectsSnapshot.gate');
+  diagnosed(world('console-portal-pass', {}, {consoleEffectsSnapshot: {gate: null}}), 'missing-data');
+  diagnosed(world('console-portal-pass', {}, {consoleEffectsSnapshot: {gate: {...gateData, placeholder: true}}}), 'placeholder-location');
+  diagnosed(world('console-portal-pass', {}, {consoleEffectsSnapshot: {gate: {...gateData, placeholder: undefined}}}), 'missing-data', 'gate.placeholder');
+});
+test('portal-pass strictly verifies gate ID and destination feet in both directions without center adjustment', () => {
+  const r = world('console-portal-pass').requests[0]; assert.deepEqual(r.target.toFoot, gateData.endpoints.east);
+  const reverse = world('console-portal-pass', {from: 'east', to: 'west', ...gateData.endpoints.west}).requests[0];
+  assert.deepEqual(reverse.target.toFoot, gateData.endpoints.west); assert.deepEqual(reverse.target.fromFoot, gateData.endpoints.east);
+  for (const patch of [{x: 31899}, {y: 4223}, {y: 4189}, {gateId: 'other-gate'}])
+    diagnosed(world('console-portal-pass', patch), 'snapshot-mismatch');
+  diagnosed(world('console-portal-pass', {from: 'east', to: 'east'}), 'missing-data');
+});
+test('resolved gate background data and all feet are copied independently from frozen source and another mapping', () => {
+  const first = world('console-portal-pass');
+  assert.deepEqual(first.requests[0].data.resolvedGate, gateData);
+  first.requests[0].target.toFoot.y = -9999; first.requests[0].data.resolvedGate.endpoints.west.x = -9999;
+  first.requests[0].data.resolvedGate.remainingMs = -1;
+  const second = world('console-portal-pass'); assert.deepEqual(second.requests[0].data.resolvedGate, gateData);
+  assert.deepEqual(second.requests[0].target.toFoot, gateData.endpoints.east); assert.equal(gateData.remainingMs, 29000);
+});
+test('portal-close always allows identity-only cleanup including placeholder gates but never reuses endpoints', () => {
+  for (const patch of [{}, {placeholder: true}, {placeholder: true, endpoints: gateData.endpoints}]) {
+    const out = event('console-portal-close', {...consoleEvent, gateId: gateData.gateId, reason: 'cancel', ...patch});
+    assert.equal(out.diagnostics.length, 0); assert.equal(out.requests[0].operation, 'clear');
+    assert.equal(out.requests[0].target.kind, 'portal'); assert(!Object.hasOwn(out.requests[0].target, 'endpoints'));
+    assert(!Object.hasOwn(out.requests[0].data, 'endpoints')); assert.equal(out.requests[0].data.cleanupScope, 'gate-slots');
+  }
+});
+test('decoy uses true feet and absolute core until without a guessed player-height offset or new timer', () => {
+  const r = world('decoy-start', {until: 6123}).requests[0];
+  assert.deepEqual(r.target.point, {x: 10040, y: 5248}); assert.equal(r.data.pointMeaning, 'feet');
+  assert.equal(r.data.durationMs, 6000); assert.equal(r.data.untilWorldMs, 6123, 'Copy actual until,do not add duration to event clock');
+  assert(!Object.hasOwn(r.target, 'body'));
+});
+test('decoy reveal keeps true learned/weapon source and same-frame end does not delete its one-shot', () => {
+  const reveal = world('decoy-revealed').requests[0]; assert.equal(reveal.data.learned, false); assert.equal(reveal.data.weaponSource, 'turret-hit');
+  assert.equal(reveal.slot, 'console.decoy.reveal'); assert(reveal.data.oneShot);
+  const end = world('decoy-end').requests[0]; assert.equal(end.slot, 'console.decoy.body'); assert.equal(end.data.cleanupScope, 'persistent-body');
+  assert.notEqual(end.slot, reveal.slot);
+  const learned = world('decoy-revealed', {reason: 'arrived-empty', learned: true, weaponSource: undefined}).requests[0];
+  assert.equal(learned.data.learned, true); assert(!Object.hasOwn(learned.data, 'weaponSource'));
+});
+test('decoy cancelled/shutdown cleanup never requires an active target or leaves a reveal slot', () => {
+  for (const reason of ['cancel', 'shutdown', 'encounter-ended']) {
+    const out = event('decoy-end', {...consoleEvent, decoyId: 'decoy-1', reason});
+    assert.equal(out.requests[0].slot, 'console.decoy.command'); assert.equal(out.requests[0].operation, 'clear');
+    assert.equal(out.requests[0].data.cleanupScope, 'all-decoy-slots'); assert(!Object.hasOwn(out.requests[0].target, 'point'));
+  }
+});
+test('every world event missing required payload data diagnoses once instead of inventing a successful operation', () => {
+  const required = { 'console-orbital-lock': 'radius', 'console-orbital-strike': 'hitBoss', 'console-orbital-hit': 'removedEnergy',
+    'console-orbital-end': 'reason', 'console-platform-create': 'to', 'console-platform-end': 'platformId',
+    'console-heat-start': 'holdMs', 'console-heat-end': 'reason', 'console-portal-open': 'endpoints',
+    'console-portal-pass': 'to', 'console-portal-close': 'reason', 'decoy-start': 'until', 'decoy-revealed': 'learned', 'decoy-end': 'decoyId' };
+  for (const [name, field] of Object.entries(required)) {
+    const out = world(name, {[field]: undefined}); diagnosed(out, 'missing-data'); assert.equal(out.diagnostics.length, 1);
+  }
+});
+test('world mapped data rejects display objects and cyclic resolved gate data without partial requests', () => {
+  class DisplayObject {}
+  diagnosed(mapUtilityVfxEvent('console-orbital-lock', {...consoleEvent, ...worldEvents['console-orbital-lock'],
+    target: Object.assign(new DisplayObject(), {x: 1, y: 2})}), 'non-data-input');
+  const gate = clone(gateData); gate.extra = gate;
+  diagnosed(mapUtilityVfxEvent('console-portal-pass', {...consoleEvent, ...worldEvents['console-portal-pass']},
+    {consoleEffectsSnapshot: {gate}}), 'non-data-input');
+});
+test('unresolved generic key fire stays separate;14 world mappings add no subscriptions or scene/core imports', () => {
+  const generic = event('console-key-fire', {...consoleEvent, key: 2, cost: 70, params: {stunMs: 3000}}, {consoleSnapshot});
+  assert.equal(generic.requests.find(r => r.clockDomain === 'worldMs').data.locationContractReady, false);
+  assert(generic.requests.every(r => !r.slot.startsWith('console.orbital')));
+  const source = fs.readFileSync(new URL('../src/Systems/vfx/PortUtilityVfxBindings.js', import.meta.url), 'utf8');
+  assert(!/\.events\.(?:on|once|emit)\s*\(/.test(source)); assert(!/\.registerEffect\s*\(/.test(source));
+  assert(!/\.snapshot\s*\(\s*\)/.test(source.replace(/\/\*[^]*?\*\//g, '')));
+  for (const [path, text] of Object.entries(fixedContract)) assert.equal(readCore(path), text, 'No fixed source changes');
+});
+
 test('all requests stay unapproved material slots with no auto scale or gameplay mutation', () => {
   for (const out of outputs) for (const request of out.requests) {
     assert.equal(request.materialReady, false);
@@ -293,6 +501,6 @@ test('all requests stay unapproved material slots with no auto scale or gameplay
   assert(!/^import\s/m.test(source), 'no scene/core dependency');
   assert(!/\b(?:Phaser|Date|performance|document|window|setTimeout|setInterval)\b/.test(source), 'no clocks/display/global runtime');
 });
-console.log(`PASS utility VFX preparation: ${cases} checks; actual polygons/readonly/reset, valve positions, player deadlines/Boss diagnostics, UI/world clocks, empty Stage A, all materialReady:false. No live integration or visual acceptance claimed.`);
+console.log(`PASS utility VFX preparation: ${cases} checks; actual polygons/readonly/reset, valve positions, player deadlines/Boss diagnostics, UI/world clocks, empty Stage A,14 formal world events/resolved feet/placeholder rejection/scoped cleanup, all materialReady:false. No live integration or visual acceptance claimed.`);
 
 

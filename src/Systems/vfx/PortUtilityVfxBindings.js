@@ -9,6 +9,8 @@
  *   context.valveState     = FullPortWestValves.state(payload.valveId), OR
  *   context.valveSnapshot  = FullPortWestValves.snapshot()
  *   context.consoleSnapshot = FullPortConsoleRules.snapshot()
+ *   context.consoleEffectsSnapshot = FullPortConsoleEffects.snapshot() (portal pass)
+ * World event data contract: boss-core da67b6fbbd977e628547ade96086bf912d581386.
  * Capture snapshots synchronously in the real event listener (especially repair
  * completion, before core clears current). No clocks/state methods are called here.
  * mapRepairVfxSnapshot(snapshot) lets the future renderer refresh real progress,
@@ -24,6 +26,10 @@ const VALVE_EVENTS = new Set(['valve-turn', 'valve-open', 'valve-close', 'valve-
 const CONSOLE_EVENTS = new Set(['console-open', 'console-close', 'console-region',
   'console-key-begin', 'console-key-progress', 'console-key-fire',
   'console-key-reject', 'console-power']);
+const CONSOLE_WORLD_EVENTS = new Set(['console-orbital-lock', 'console-orbital-strike',
+  'console-orbital-hit', 'console-orbital-end', 'console-platform-create', 'console-platform-end',
+  'console-heat-start', 'console-heat-end', 'console-portal-open', 'console-portal-pass',
+  'console-portal-close', 'decoy-start', 'decoy-revealed', 'decoy-end']);
 const KEYS = new Set([1, 2, 3, 4, 5, 6, 'orbital', 'platform']);
 const record = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const id = value => (typeof value === 'string' && value.length > 0) || Number.isFinite(value);
@@ -309,6 +315,138 @@ function mapConsole(out, event, payload, context) {
   request(out, event, 'console.ui-feedback', operation, 'uiMs', payload.uiMs, target, data);
 }
 
+function pointValid(point) { return record(point) && finite(point.x) && finite(point.y); }
+function endpointsValid(points) { return record(points) && pointValid(points.west) && pointValid(points.east); }
+function consoleWorldHeader(out, event, payload) {
+  if (payload.source !== 'core' || payload.previewData !== false)
+    return diagnostic(out, event, 'not-core-event', ['payload.source / payload.previewData'],
+      'World slots require explicit formal core identity, never preview or unspecified data.');
+  return requireData(out, event, [['payload.consoleId', id(payload.consoleId)],
+    ['payload.worldMs', finite(payload.worldMs)], ['payload.uiMs', finite(payload.uiMs)]]);
+}
+function mapConsoleWorld(out, event, payload, context) {
+  if (!consoleWorldHeader(out, event, payload)) return;
+  const target = (kind, data = {}) => ({kind, consoleId: payload.consoleId, ...data});
+  const put = (slot, operation, at, data = {}) => request(out, event, slot, operation,
+    'worldMs', payload.worldMs, at, {source: payload.source, previewData: payload.previewData,
+      uiMs: payload.uiMs, ...data});
+  // One-shot slots await a finite approved animation contract, never a guessed duration.
+  const oneShot = {oneShot: true, lifetimeOwner: 'approved-material', lifetimeContractReady: false};
+  const reasonValid = () => requireData(out, event, [['payload.reason', typeof payload.reason === 'string' && payload.reason.length > 0]]);
+  if (event.startsWith('console-orbital-')) {
+    if (!requireData(out, event, [['payload.commandId', id(payload.commandId)]])) return;
+    const command = target('orbital-command', {commandId: payload.commandId});
+    if (event === 'console-orbital-end') {
+      if (!reasonValid()) return;
+      const complete = payload.reason === 'complete';
+      put(complete ? 'console.orbital.warning' : 'console.orbital.command', 'clear', command,
+        {reason: payload.reason, cleanupScope: complete ? 'persistent-warning' : 'all-command-slots'});
+      return;
+    }
+    if (event === 'console-orbital-hit') {
+      if (!requireData(out, event, [['payload.x', finite(payload.x)], ['payload.y', finite(payload.y)],
+        ['payload.removedEnergy', finite(payload.removedEnergy) && payload.removedEnergy >= 0]])) return;
+      put('console.orbital.hit', 'start', target('point', {commandId: payload.commandId, x: payload.x, y: payload.y}),
+        {...oneShot, pointMeaning: 'boss-center', removedEnergy: payload.removedEnergy, locationContractReady: true});
+      return;
+    }
+    if (!requireData(out, event, [['payload.target', pointValid(payload.target)],
+      ['payload.radius', finite(payload.radius) && payload.radius > 0],
+      ['payload.warningMs', event !== 'console-orbital-lock' || finite(payload.warningMs) && payload.warningMs > 0],
+      ['payload.hitBoss', event !== 'console-orbital-strike' || typeof payload.hitBoss === 'boolean']])) return;
+    // The clicked target is not a floor socket or a lower/upper beam endpoint.
+    const at = target('orbital-target', {commandId: payload.commandId, point: payload.target, radius: payload.radius});
+    if (event === 'console-orbital-lock') put('console.orbital.warning', 'start', at,
+      {warningMs: payload.warningMs, locationContractReady: true});
+    else {
+      put('console.orbital.warning', 'clear', command, {reason: 'strike', cleanupScope: 'persistent-warning'});
+      put('console.orbital.strike', 'start', at, {...oneShot, hitBoss: payload.hitBoss, locationContractReady: true});
+    }
+    return;
+  }
+  if (event.startsWith('console-platform-')) {
+    if (!requireData(out, event, [['payload.platformId', id(payload.platformId)]])) return;
+    if (event === 'console-platform-end') {
+      if (reasonValid()) put('console.platform', 'clear', target('platform', {platformId: payload.platformId}), {reason: payload.reason});
+    } else if (requireData(out, event, [['payload.from', pointValid(payload.from)], ['payload.to', pointValid(payload.to)],
+      ['payload.durationMs', finite(payload.durationMs) && payload.durationMs > 0], ['payload.clipped', typeof payload.clipped === 'boolean']]))
+      put('console.platform', 'start', target('platform-line', {platformId: payload.platformId, from: payload.from, to: payload.to}),
+        {durationMs: payload.durationMs, clipped: payload.clipped, locationContractReady: true});
+    return;
+  }
+  if (event.startsWith('console-heat-')) {
+    if (!requireData(out, event, [['payload.tier', ['low', 'medium', 'high'].includes(payload.tier)],
+      ['payload.peak', finite(payload.peak) && payload.peak >= 0],
+      ...['riseMs', 'holdMs', 'coolMs'].map(key => ['payload.' + key, finite(payload[key]) && payload[key] >= 0]),
+      ['payload.durationMs', finite(payload.durationMs) && payload.durationMs > 0]])) return;
+    if (payload.riseMs + payload.holdMs + payload.coolMs !== payload.durationMs) {
+      diagnostic(out, event, 'inconsistent-data', ['payload.durationMs'], 'Preserve the actual core phase durations; no timing is repaired or inferred.'); return;
+    }
+    if (event === 'console-heat-end' && !reasonValid()) return;
+    put('console.heat', event === 'console-heat-start' ? 'start' : 'clear', target('port-heat-scope'),
+      {tier: payload.tier, peak: payload.peak, riseMs: payload.riseMs, holdMs: payload.holdMs,
+        coolMs: payload.coolMs, durationMs: payload.durationMs, reason: payload.reason});
+    return;
+  }
+  if (event.startsWith('console-portal-')) {
+    if (!requireData(out, event, [['payload.gateId', id(payload.gateId)]])) return;
+    if (event === 'console-portal-close') {
+      // Even placeholder/cancel notifications can clear by identity, without using fallback coordinates.
+      if (reasonValid()) put('console.portal', 'clear', target('portal', {gateId: payload.gateId}),
+        {reason: payload.reason, placeholder: payload.placeholder, cleanupScope: 'gate-slots'});
+      return;
+    }
+    if (event === 'console-portal-open') {
+      if (!requireData(out, event, [['payload.placeholder', typeof payload.placeholder === 'boolean']])) return;
+      if (payload.placeholder) {
+        diagnostic(out, event, 'placeholder-location', ['payload.endpoints'], 'Placeholder portal feet cannot locate formal VFX.'); return;
+      }
+      if (!requireData(out, event, [['payload.endpoints', endpointsValid(payload.endpoints)],
+        ['payload.durationMs', finite(payload.durationMs) && payload.durationMs > 0]])) return;
+      put('console.portal', 'start', target('portal-feet', {gateId: payload.gateId, endpoints: payload.endpoints}),
+        {durationMs: payload.durationMs, placeholder: false, pointMeaning: 'feet', locationContractReady: true});
+      return;
+    }
+    if (!requireData(out, event, [['payload.from / to', ['west', 'east'].includes(payload.from) &&
+      ['west', 'east'].includes(payload.to) && payload.from !== payload.to],
+      ['payload.x', finite(payload.x)], ['payload.y', finite(payload.y)],
+      ['context.consoleEffectsSnapshot.gate', record(context.consoleEffectsSnapshot?.gate)]])) return;
+    const gate = context.consoleEffectsSnapshot.gate;
+    if (gate.placeholder === true) {
+      diagnostic(out, event, 'placeholder-location', ['context.consoleEffectsSnapshot.gate.endpoints'],
+        'A core pass can use tuning fallback feet; its actual gate snapshot must prove configured endpoints.'); return;
+    }
+    if (!requireData(out, event, [['gate.placeholder', gate.placeholder === false], ['gate.gateId', id(gate.gateId)],
+      ['gate.endpoints', endpointsValid(gate.endpoints)]])) return;
+    const destination = gate.endpoints[payload.to];
+    if (gate.gateId !== payload.gateId || destination.x !== payload.x || destination.y !== payload.y) {
+      diagnostic(out, event, 'snapshot-mismatch', ['context.consoleEffectsSnapshot.gate / destination feet'],
+        'Pass VFX uses the same real gate and destination feet, never the player center or another gate.'); return;
+    }
+    put('console.portal.pass', 'start', target('portal-pass-feet', {gateId: payload.gateId,
+      from: payload.from, to: payload.to, fromFoot: gate.endpoints[payload.from], toFoot: destination}),
+      {...oneShot, resolvedGate: gate, pointMeaning: 'feet', locationContractReady: true});
+    return;
+  }
+  if (!requireData(out, event, [['payload.decoyId', id(payload.decoyId)]])) return;
+  if (event === 'decoy-end') {
+    if (!reasonValid()) return;
+    const complete = ['expired', 'revealed'].includes(payload.reason);
+    put(complete ? 'console.decoy.body' : 'console.decoy.command', 'clear', target('decoy', {decoyId: payload.decoyId}),
+      {reason: payload.reason, cleanupScope: complete ? 'persistent-body' : 'all-decoy-slots'});
+    return;
+  }
+  if (!requireData(out, event, [['payload.target', pointValid(payload.target)]])) return;
+  const at = target('decoy-feet', {decoyId: payload.decoyId, point: payload.target});
+  if (event === 'decoy-start') {
+    if (requireData(out, event, [['payload.durationMs', finite(payload.durationMs) && payload.durationMs > 0],
+      ['payload.until', finite(payload.until)]])) put('console.decoy.body', 'start', at,
+      {durationMs: payload.durationMs, untilWorldMs: payload.until, pointMeaning: 'feet', locationContractReady: true});
+  } else if (reasonValid() && requireData(out, event, [['payload.learned', typeof payload.learned === 'boolean']]))
+    put('console.decoy.reveal', 'start', at, {...oneShot, reason: payload.reason, learned: payload.learned,
+      weaponSource: payload.weaponSource, pointMeaning: 'feet', locationContractReady: true});
+}
+
 /** Returns fresh plain requests/diagnostics; never plays a slot or modifies input. */
 export function mapUtilityVfxEvent(event, payload = {}, context = {}) {
   const out = result();
@@ -325,7 +463,8 @@ export function mapUtilityVfxEvent(event, payload = {}, context = {}) {
         ['payload.groupId', id(payload.groupId)], ['payload.x', finite(payload.x)], ['payload.y', finite(payload.y)]]))
         request(out, event, 'vent.boss-contact', 'start', 'worldMs', payload.worldMs,
           {kind: 'point', groupId: payload.groupId, x: payload.x, y: payload.y}, {});
-    } else if (CONSOLE_EVENTS.has(event)) mapConsole(out, event, payload, context);
+    } else if (CONSOLE_WORLD_EVENTS.has(event)) mapConsoleWorld(out, event, payload, context);
+    else if (CONSOLE_EVENTS.has(event)) mapConsole(out, event, payload, context);
     else diagnostic(out, event, 'unmapped-event', [], event === 'valve-closing' ?
       'boss-core does not emit valve-closing yet; no reverse countdown event is manufactured.' :
       'No preparation mapping or confirmed spatial contract exists for this event.');
