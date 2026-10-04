@@ -32,6 +32,7 @@ export function installCunningPreviewControls(scene,options={}){
     }
     // Keep the native traversal and attack preparation; only unrelated selection is isolated.
     inputs.length=0;samples.length=0;scenario='herding-'+Date.now();
+    delete output.dataset.saved;delete output.dataset.lastSaved;
     host.dataset.fixture=JSON.stringify({playerX:1700,bossX:scene.boss.body.center.x,bossFeet:scene.boss.body.bottom,floor:FLOORS.G,phase:'II',nativeFallback:!isolated,ordinarySingleAttacksEnabled:!isolated,coreInstalled:!!scene.cunning?.adapter.core?.playerProfile,profileSource:scene.cunning?.adapter.core?.playerProfile?'core-observed-events':'legacy-learning',dependency:win.__bossAiPreviewDependency??null,initialPositionOnly:true});
   });
   button('开始实机录像',()=>{
@@ -44,6 +45,7 @@ export function installCunningPreviewControls(scene,options={}){
     recorder.start(1000);
   });
   button('停止录像并保存证据',async()=>{
+    output.dataset.saved='saving';
     if(recorder?.state==='recording')recorder.stop();
     await save(scenario+'.json',new Blob([JSON.stringify({fixture:JSON.parse(host.dataset.fixture||'null'),inputs,samples,audit:e.audit},null,2)],{type:'application/json'}));
     await save(scenario+'-live.png',await capture());
