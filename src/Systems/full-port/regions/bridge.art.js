@@ -53,6 +53,8 @@ function installCargo(art,s,data){
  }
  const state={dirty:false,sequence:0,effects:[],retained:new Map(),lastClock:0,recentRemoved:[],scope:BRIDGE_ART_SCOPE};
  art.bridgeCargo=state;
+ // The formal renderer flushes committed cuts before the core refreshes this cache.
+ state.flushPendingCuts=()=>sync(s.encounter?.clock??0);
  for(const [name,size,rows] of [['material-grains',12,3],['powder-trail',96,1]]){
   const t=s.textures.get(key(name));
   for(let row=0;row<rows;row++)for(let frame=0;frame<8;frame++){
@@ -118,11 +120,9 @@ function installCargo(art,s,data){
    .map(r=>[Math.max(r.x,root.bridgeStartX),Math.min(r.x+r.w,root.bridgeEndX)]));
  }
  for(const [name,root] of roots)state.retained.set(name,retained(root));
- // Core repair repaints chunks directly, so refresh this cache before a recut.
- state.restored=()=>{
-  for(const [name,root] of roots)state.retained.set(name,retained(root));
-  state.dirty=false;state.recentRemoved=[];art.bridgeFormal?.restored?.();
- };
+ // Core-owned repair keeps texture objects alive; refresh the cut cache immediately
+ // so a same-frame re-cut sees restored material without resetting existing effects.
+ state.restored=()=>{for(const [name,root] of roots)state.retained.set(name,retained(root));};
  function destroyEffect(e){
   for(const o of e.objects)o.destroy();s.textures.remove(e.key);
  }
@@ -337,9 +337,19 @@ function installFormal(art,s,data){
  }
  for(const [name,root] of roots)if(enabled.has(name))state.retained.set(name,retained(root));
  state.restored=()=>{
+  // Restoration only adds material. Flush other committed cuts before replacing
+  // their baseline, without deleting existing particles or their original clock.
+  sync(s.encounter?.clock??0);
   for(const [name,root] of roots)if(enabled.has(name))state.retained.set(name,retained(root));
-  state.dirty=false;state.recentRemoved=[];updateConstruction();
+  updateConstruction();
  };
+ const cargoState=art.bridgeCargo,cargoRestored=cargoState?.restored;
+ function restored(...args){
+  cargoState?.flushPendingCuts?.();
+  cargoRestored?.apply(cargoState,args);
+  state.restored();
+ }
+ if(cargoState)cargoState.restored=restored;
  function nativeCaps(c,o,layer){
   const y=deckY(o),rear=layer==='back';
   for(const [side,condition] of [['left',o.bridgeOriginalStartState],['right',o.bridgeOriginalEndState]]){
@@ -516,6 +526,7 @@ function installFormal(art,s,data){
   s.events.off('postupdate',ready);panel?.remove();clearEffects();clearConstruction();
   if(art.object===object)art.object=original.object;if(art.bounds===bounds)art.bounds=original.bounds;
   if(art.invalidate===invalidate)art.invalidate=original.invalidate;if(art.update===update)art.update=original.update;
+  if(cargoState?.restored===restored)cargoState.restored=cargoRestored;
   delete art.bridgeFormal;
  });
 }
