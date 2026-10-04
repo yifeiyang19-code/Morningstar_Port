@@ -9,7 +9,7 @@ assert.match(evidencePrefix,/^[a-zA-Z0-9-]+$/,'local evidence prefix');
  try {
   const page=await browser.newPage({viewport:{width:1920,height:1080}}),errors=[];
   const out=path.resolve(__dirname,'../artifacts/audio');fs.mkdirSync(out,{recursive:true});
-  const downloads=[];if(capture)page.on('download',d=>downloads.push(d.saveAs(path.join(out,evidencePrefix+d.suggestedFilename()))));
+  const downloads=[],downloadNames=new Set();if(capture){for(const name of ['audio-core-live.webm','audio-core-live.json'])assert(!fs.existsSync(path.join(out,evidencePrefix+name)),'new runtime recording must not overwrite earlier evidence');page.on('download',d=>{downloadNames.add(d.suggestedFilename());const task=d.saveAs(path.join(out,evidencePrefix+d.suggestedFilename()));task.catch(()=>{});downloads.push(task);});}
   page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/src/main.js*',async route=>{const r=await route.fetch(),s=await r.text();await route.fulfill({response:r,body:s.replace('new Phaser.Game(config);','window.__audioGame=new Phaser.Game(config);')});});
   if(process.env.AUDIO_PHASER_CACHE){
@@ -76,7 +76,7 @@ assert.match(evidencePrefix,/^[a-zA-Z0-9-]+$/,'local evidence prefix');
   await page.keyboard.press('f');
   assert.equal((await read()).bgm.completeSongCrossfade,false,'runtime never enabled fallback');
   if(capture)assert.equal(await page.locator('input[data-bgm-crossfade]').isChecked(),false,'review checkbox remains unchecked');
-  if(capture){await page.locator('[data-record]').click();await page.waitForFunction(()=>document.querySelectorAll('a[download]').length>=2);await Promise.all(downloads);}
+  if(capture){await page.locator('[data-record]').click();await page.waitForFunction(()=>document.querySelectorAll('a[download]').length>=2);const saveDeadline=Date.now()+20000;while(downloadNames.size<2){assert(Date.now()<saveDeadline,'both runtime recording download events must arrive');await page.waitForTimeout(100);}await Promise.all(downloads);assert.deepEqual([...downloadNames].sort(),['audio-core-live.json','audio-core-live.webm'],'both actual runtime media downloads completed');}
   await page.evaluate(()=>{window.__audioOld=window.__audioGame.scene.getScene('FullPortScene').audioSystem;});
   await page.keyboard.press('r'); await page.waitForFunction(()=>{const s=window.__audioGame.scene.getScene('FullPortScene');return s.ready&&s.audioSystem!==window.__audioOld;});
   assert.equal(await page.evaluate(()=>window.__audioOld.state.destroyed),true); assert.equal(await page.evaluate(()=>window.__audioOld.state.voices.length),0);
