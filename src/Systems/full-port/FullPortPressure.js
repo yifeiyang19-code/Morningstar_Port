@@ -51,16 +51,11 @@ export default class FullPortPressure extends ReworkBossPressure {
  }
  setAttackRest(){this.e.nextAttack=this.e.clock+(this.berserk?200:2000);}
  finish(){if(this.action?.kind==='gravity')this.meleeSafeUntil=this.e.clock+2500;super.finish();}
- selectAttack(delta){
+ attackCandidates(delta){
   const e=this.e,b=this.scene.boss.body,p=this.scene.player.body,distance=Math.hypot(p.center.x-b.center.x,p.center.y-b.center.y);
-  const valvePenalty=e.learning?.valveAvoidanceAt?.(b.center)??0;
-  if(valvePenalty>LEARNING_TUNING.valvePositionPenalty*.35&&e.clock-(this.lastValveDelay??-Infinity)>LEARNING_TUNING.valveDelayGapMs){
-   this.lastValveDelay=e.clock;e.nextAttack=e.clock+LEARNING_TUNING.valveDelayMs;this.scene.bossTraversal?.consumeAttackReady();
-   e.log('learning-valve-avoidance',{penalty:valvePenalty,nextAttack:e.nextAttack});return false;
-  }
   const clear=()=>this.clearLine(b.center,p.center),melee=()=>e.clock>=(this.meleeSafeUntil||0);
   const modules=['magnetic','shaftJet','anchorSweep','airspace','fracture','overpressure','prediction'];
-  const candidates=[
+  return [
    ['scare',()=>melee()&&e.clock>=this.nextScare&&distance>270&&distance<850&&Math.abs(p.bottom-b.bottom)<140&&clear(),()=>this.start('scare'),()=>this.rush.update(delta)],
    ['slaughter',()=>melee()&&e.clock>=this.arsenal.ready.slaughter&&distance<800&&clear(),()=>this.arsenal.start('slaughter'),()=>this.arsenal.update(delta)],
    ...modules.map(name=>[name,()=>this[name].choose(),()=>this[name].start(),()=>this[name].update(delta)]),
@@ -70,13 +65,47 @@ export default class FullPortPressure extends ReworkBossPressure {
    ['missiles',()=>e.clock>=this.arsenal.ready.missiles&&distance<1250&&clear(),()=>this.arsenal.start('missiles'),()=>this.arsenal.update(delta)],
    ['gravity',()=>!this.skills.fields.length&&!this.barrier.barrier&&!this.airspace.occupied()&&!this.overpressure.occupied()&&e.clock>=this.nextGravity&&distance<700&&clear(),()=>this.start('gravity'),()=>super.update(delta)]
   ];
+ }
+ commitSelection(index,name,start,choice){
+  const e=this.e,slots=this.cooldownSlots().map(([object,key])=>({object,key,previous:object[key]}));
+  if(!start(choice))return false;
+  for(const {object,key,previous} of slots)if(object[key]>previous&&object[key]>e.clock&&!(object===this&&key==='nextScare')&&object!==this.magnetic)object[key]=e.clock+(object[key]-e.clock)*(this.berserk?.35:.75);
+  if(name==='slaughter')this.arsenal.ready.slaughter=e.clock+(this.berserk?7000:14000);
+  this.rotation=(index+1)%this.attackCandidates(0).length;e.log('boss-active-selection',{attack:name,berserk:this.berserk});return true;
+ }
+ requestAttack({skill,target}={}){
+  const e=this.e,s=this.scene;
+  if(s.inspection||e.result||!e.energy.canAttack)return {accepted:false,reason:'inactive'};
+  if(s.clocks?.worldPaused||s.clocks?.worldScale===0)return {accepted:false,reason:'paused'};
+  if(this.busy()||e.action||e.demolition||s.facilities?.turrets?.some(t=>t.model.state==='linking'))return {accepted:false,reason:'busy'};
+  if(e.clock<e.nextAttack||e.clock<e.stunUntil)return {accepted:false,reason:'rest',remainingMs:Math.max(e.nextAttack,e.stunUntil)-e.clock};
+  if(!e.canBossAttack())return {accepted:false,reason:'view-or-position'};
+  const penalty=e.learning?.valveAvoidanceAt?.(s.boss.body.center)??0;
+  if(penalty>LEARNING_TUNING.valvePositionPenalty*.35&&e.clock-(this.lastValveDelay??-Infinity)>LEARNING_TUNING.valveDelayGapMs)return {accepted:false,reason:'valve-avoidance'};
+  const variants={scavenger:'skills',piercing:'skills',drones:'support',suppression:'support'};
+  const name=variants[skill]??skill,candidates=this.attackCandidates(0),index=candidates.findIndex(c=>c[0]===name);
+  if(index<0)return {accepted:false,reason:'unknown-skill'};
+  // An explicit point is supported only where the existing cast can lock one.
+  // Other skills retain their own tracking/surface rules rather than faking a player.
+  if(target!==undefined&&!['scare','shaftJet'].includes(name))return {accepted:false,reason:'target-unsupported'};
+  const [,eligible,nativeStart]=candidates[index],choice=eligible();
+  if(!choice||(variants[skill]&&choice!==skill))return {accepted:false,reason:'skill-unavailable'};
+  const start=target===undefined?nativeStart:()=>name==='scare'?this.rush.start({target}):this.shaftJet.start({target});
+  if(!this.commitSelection(index,name,start,choice))return {accepted:false,reason:'cast-rejected'};
+  const a=name==='scare'||name==='gravity'?this.action:['slaughter','missiles'].includes(name)?this.arsenal.action:name==='skills'?this.skills.action:name==='support'?this.support.action:this[name]?.action;
+  const castId=a?.castId??a?.id??null;s.bossTraversal?.consumeAttackReady();
+  return {accepted:true,skill,castId,worldMs:e.clock,target:target===undefined?null:{...target}};
+ }
+ selectAttack(delta){
+  const e=this.e,b=this.scene.boss.body,valvePenalty=e.learning?.valveAvoidanceAt?.(b.center)??0;
+  if(valvePenalty>LEARNING_TUNING.valvePositionPenalty*.35&&e.clock-(this.lastValveDelay??-Infinity)>LEARNING_TUNING.valveDelayGapMs){
+   this.lastValveDelay=e.clock;e.nextAttack=e.clock+LEARNING_TUNING.valveDelayMs;this.scene.bossTraversal?.consumeAttackReady();
+   e.log('learning-valve-avoidance',{penalty:valvePenalty,nextAttack:e.nextAttack});return false;
+  }
+  const candidates=this.attackCandidates(delta);
   for(let i=0;i<candidates.length;i++){
    const index=((this.rotation||0)+i)%candidates.length,[name,eligible,start,update]=candidates[index],choice=eligible();if(!choice)continue;
-   const slots=this.cooldownSlots().map(([object,key])=>({object,key,previous:object[key]}));
-   if(!start(choice))continue;
-   for(const {object,key,previous} of slots)if(object[key]>previous&&object[key]>e.clock&&!(object===this&&key==='nextScare')&&object!==this.magnetic)object[key]=e.clock+(object[key]-e.clock)*(this.berserk?.35:.75);
-   if(name==='slaughter')this.arsenal.ready.slaughter=e.clock+(this.berserk?7000:14000);
-   this.rotation=(index+1)%candidates.length;e.log('boss-active-selection',{attack:name,berserk:this.berserk});return update();
+   if(this.commitSelection(index,name,start,choice))return update();
   }
   return false;
  }
