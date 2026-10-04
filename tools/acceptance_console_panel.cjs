@@ -8,12 +8,16 @@ const {createRequire}=require('node:module');
 const {pathToFileURL}=require('node:url');
 const root=path.resolve(__dirname,'..');
 const fpsOnly=process.argv.includes('--fps-only'),noMedia=process.argv.includes('--no-video');
+const canvasVideo=process.argv.includes('--canvas-video')&&!noMedia;
+const canvasVideoOptions={frameRate:20,mimeType:'video/webm;codecs=vp8',videoBitsPerSecond:3000000};
+const captureMethod=noMedia?'none':canvasVideo?'canvas.captureStream/MediaRecorder':'Playwright recordVideo';
 const expectedRegions=['west','underWest','cargo','dock','defense','east','bridge'];
 const pending=[];
 function playwright(){try{return require('playwright');}catch(error){const p=path.join(process.env.USERPROFILE||'','.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/package.json');if(fs.existsSync(p))return createRequire(p)('playwright');throw new Error('Playwright missing.',{cause:error});}}
 const out=path.join(root,'artifacts/acceptance/console-panel',new Date().toISOString().replace(/[:.]/g,'-'));
 fs.mkdirSync(out,{recursive:true});
 const report={status:'FAIL',mode:fpsOnly?'FPS_ONLY':'FULL',noMedia,scope:'Formal Stage A_CORE using the authoritative consoleRules and shared world/UI clocks; no function effects registered. Real ×0.20, 200ms recovery, battery rules, core event uniqueness and cache/FPS are measured. Initial east/G inspection entry is a labelled starting fixture; the G call, D boarding, S descent, A walk to the console and E open are real keyboard inputs without player repositioning. A separately labelled Boss-at-B2-door fixture exercises production pursuit, Rush collision and actual player damage; no direct hurt/HP assignment replaces that hit detection. A separate low-damage production.hurt fixture checks the new any-actual-hit close rule only. A labelled battery-state fixture starts below capacity to observe production regeneration without registering a fake effect; the real rules provider and actual canvas resize are checked separately.',pending,steps:[],routes:[],fixtures:[],errors:[],console:[],started:new Date().toISOString()};
+report.captureMethod=captureMethod;
 const sources=new Map();
 report.load={navigation:'domcontentloaded followed by actual scene ready',events:[],completedRequests:0,pendingRequests:[]};
 const loadRequests=new Map(),loadStarted=Date.now();
@@ -30,6 +34,33 @@ let browser,context,page,server,current='setup',video,consoleGeometry;
 const write=()=>fs.writeFileSync(path.join(out,'result.json'),JSON.stringify(report,null,2));
 const read=()=>page.evaluate(()=>window.__consoleAcceptance.read());
 async function boundedDiagnostic(promise,label,ms=3000){let timer;try{return await Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(label+' did not answer within '+ms+'ms')),ms);})]);}finally{clearTimeout(timer);}}
+async function startCanvasRecording(){
+ report.canvasRecording=await page.evaluate(options=>{
+  const canvas=window.__consoleAcceptance.scene().game.canvas;
+  if(canvas!==document.querySelector('canvas')||canvas.width!==1920||canvas.height!==1080)throw new Error('Canvas video must capture the original 1920x1080 Phaser game.canvas');
+  if(!MediaRecorder.isTypeSupported(options.mimeType))throw new Error('Canvas video requires VP8 WebM support');
+  const stream=canvas.captureStream(options.frameRate),recorder=new MediaRecorder(stream,{mimeType:options.mimeType,videoBitsPerSecond:options.videoBitsPerSecond});
+  const capture=window.__consoleCanvasRecording={canvas,stream,recorder,chunks:[],startedAt:performance.now(),error:null};
+  capture.stopped=new Promise(resolve=>{recorder.onstop=resolve;});
+  recorder.ondataavailable=event=>{if(event.data.size>0)capture.chunks.push(event.data);};
+  recorder.onerror=event=>{capture.error=event.error?.message||String(event.error||'MediaRecorder error');};recorder.start(1000);
+  return {captureMethod:'canvas.captureStream/MediaRecorder',source:'original Phaser game.canvas',audio:false,frameRate:options.frameRate,requestedVideoBitsPerSecond:options.videoBitsPerSecond,videoBitsPerSecond:recorder.videoBitsPerSecond,mimeType:recorder.mimeType,originalCanvasSize:[canvas.width,canvas.height],trackSettings:stream.getVideoTracks().map(track=>track.getSettings()),startedPerformanceMs:capture.startedAt};
+ },canvasVideoOptions);
+ Object.assign(report.environment,{frameRate:report.canvasRecording.frameRate,originalCanvasSize:report.canvasRecording.originalCanvasSize,mimeType:report.canvasRecording.mimeType,videoBitsPerSecond:report.canvasRecording.videoBitsPerSecond});write();
+}
+async function stopCanvasRecording(){
+ const result=await boundedDiagnostic(page.evaluate(()=>new Promise((resolve,reject)=>{
+  const capture=window.__consoleCanvasRecording;if(!capture){reject(new Error('Canvas recording was not started'));return;}
+  const finish=()=>{const stoppedAt=performance.now(),originalCanvasRetained=capture.canvas===window.__consoleAcceptance.scene().game.canvas,finalCanvasSize=[capture.canvas.width,capture.canvas.height];for(const track of capture.stream.getTracks())track.stop();if(capture.error){reject(new Error(capture.error));return;}
+   const blob=new Blob(capture.chunks,{type:capture.recorder.mimeType}),reader=new FileReader();reader.onerror=()=>reject(reader.error||new Error('Canvas recording FileReader failed'));reader.onabort=()=>reject(new Error('Canvas recording FileReader aborted'));
+   reader.onload=()=>resolve({base64:String(reader.result).split(',')[1],blobBytes:blob.size,chunks:capture.chunks.length,mimeType:blob.type,durationRealMs:stoppedAt-capture.startedAt,originalCanvasRetained,finalCanvasSize});reader.readAsDataURL(blob);
+  };
+  if(capture.recorder.state!=='inactive')capture.recorder.stop();
+  capture.stopped.then(()=>{try{finish();}catch(error){reject(error);}},reject);
+ })),'Canvas video stop and Blob transfer',15000);
+ const {base64,...metadata}=result,bytes=Buffer.from(base64,'base64');assert(bytes.length>0&&bytes.length===metadata.blobBytes,'Original canvas recording transfers every real encoded byte');assert(metadata.originalCanvasRetained,'Canvas recording retains the original Phaser game.canvas through resize and retry');
+ const dir=path.join(out,'video');fs.mkdirSync(dir,{recursive:true});report.video=path.join(dir,'canvas-live.webm');fs.writeFileSync(report.video,bytes);report.videoBytes=bytes.length;report.videoSha256=hash(bytes);report.canvasRecording={...report.canvasRecording,...metadata,mediaBytes:report.videoBytes,mediaSha256:report.videoSha256};Object.assign(report.environment,{mediaBytes:report.videoBytes,mediaSha256:report.videoSha256});write();
+}
 const wait=(fn,arg,timeout=15000)=>page.waitForFunction(fn,arg,{timeout,polling:'raf'});
 async function frames(n=2){const f=(await read()).frame;await wait(f=>window.__consoleAcceptance.read().frame>=f,f+n);}
 async function tap(key){await page.keyboard.down(key);await frames(2);await page.keyboard.up(key);await frames(2);}
@@ -140,8 +171,8 @@ async function terrainRefresh(){
  server=http.createServer((req,res)=>{let file;try{file=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));}catch{res.writeHead(400).end();return;}if(file!==root&&!file.startsWith(root+path.sep)){res.writeHead(403).end();return;}if(file===root)file=path.join(root,'index.html');const types={'.js':'text/javascript','.html':'text/html','.json':'application/json','.png':'image/png','.svg':'image/svg+xml','.mp3':'audio/mpeg','.wav':'audio/wav','.ogg':'audio/ogg'};const send=(error,body)=>{if(error){res.writeHead(404).end();return;}res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream','Cache-Control':'no-store'});res.end(body);};if(sources.has(file))send(null,sources.get(file));else fs.readFile(file,send);});
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  browser=await playwright().chromium.launch({headless:!process.argv.includes('--headed'),channel:process.env.BROWSER_CHANNEL||'msedge'});
- context=await browser.newContext({viewport:{width:1920,height:1080},deviceScaleFactor:1,...(noMedia?{}:{recordVideo:{dir:path.join(out,'video'),size:{width:1920,height:1080}}})});
- report.environment={browserVersion:await browser.version(),channel:process.env.BROWSER_CHANNEL||'msedge',headless:!process.argv.includes('--headed'),viewport:[1920,1080],deviceScaleFactor:1,node:process.version,platform:process.platform,cpuModel:require('node:os').cpus()[0]?.model,logicalCpuCount:require('node:os').cpus().length,videoRecording:!noMedia,tracing:!noMedia};if(!noMedia)await context.tracing.start({screenshots:false,snapshots:false,sources:false});page=await context.newPage();video=page.video();page.setDefaultTimeout(20000);
+ context=await browser.newContext({viewport:{width:1920,height:1080},deviceScaleFactor:1,...(noMedia||canvasVideo?{}:{recordVideo:{dir:path.join(out,'video'),size:{width:1920,height:1080}}})});
+ report.environment={browserVersion:await browser.version(),channel:process.env.BROWSER_CHANNEL||'msedge',headless:!process.argv.includes('--headed'),viewport:[1920,1080],deviceScaleFactor:1,node:process.version,platform:process.platform,cpuModel:require('node:os').cpus()[0]?.model,logicalCpuCount:require('node:os').cpus().length,videoRecording:!noMedia,captureMethod,frameRate:canvasVideo?canvasVideoOptions.frameRate:null,tracing:!noMedia};if(!noMedia)await context.tracing.start({screenshots:false,snapshots:false,sources:false});page=await context.newPage();video=page.video();page.setDefaultTimeout(20000);
  page.on('pageerror',e=>report.errors.push(e.stack||String(e)));page.on('console',m=>{report.console.push({type:m.type(),text:m.text()});if(m.type()==='error')report.errors.push(m.text());});page.on('requestfailed',r=>report.errors.push(r.url()+': '+r.failure()?.errorText));page.on('response',r=>{if(r.status()>=400)report.errors.push(r.status()+' '+r.url());});
  page.on('request',request=>loadRequests.set(request.url(),{type:request.resourceType(),startedRealMs:Date.now()-loadStarted}));page.on('requestfinished',request=>{loadRequests.delete(request.url());report.load.completedRequests++;});page.on('requestfailed',request=>loadRequests.delete(request.url()));page.on('domcontentloaded',()=>loadEvent('domcontentloaded'));page.on('load',()=>loadEvent('load'));
  // Match the already verified core harness: pin the same local Phaser bytes and
@@ -163,6 +194,7 @@ window.__consoleAcceptance={
  beginMeasure(){this.measure={expectedClock:0,audioDelta:0,worldAudioDelta:0,deltas:[]};},endMeasure(){const m=this.measure;this.measure=null;return m;}
 };`);report.testResponseHashes={originalMainJs:hash(source),injectedMainJs:hash(injectedBody)};await route.fulfill({response,body:injectedBody});});
  current='setup-domcontentloaded';write();await page.goto('http://127.0.0.1:'+server.address().port+'/?scene=rework&area=east&combatLog=1',{waitUntil:'domcontentloaded',timeout:20000});loadEvent('navigation-returned');current='setup-real-ready';write();await wait(()=>window.__consoleAcceptance?.read().ready,null,60000);loadEvent('actual-scene-ready');report.load.pendingRequests=[...loadRequests].map(([url,state])=>({url,...state}));write();await page.evaluate(()=>window.__consoleAcceptance.attach());
+ if(canvasVideo){current='setup-original-canvas-recording';await startCanvasRecording();}
  if(fpsOnly){
   current='isolated-FPS-only-same-location';report.scope='Independent same-source performance check only. One page, no recording or trace when --no-video. A labelled player-at-console starting fixture matches the full run ten-second FPS location; this is not player-route evidence. The formal UI reads actual core battery and the world/UI clocks; the open sample verifies the real .20 ratio.';
   report.fixtures.push({kind:'FPS-only same-location starting fixture',assignments:'Place player at x30480/B2 floor7808, inspection remains true; no Boss, HP, clock, world configuration or terrain assignments. This isolated run is performance-only and makes no traversal claim.'});
@@ -226,7 +258,18 @@ await tap('d');await frames(10);assert.equal((await read()).ui.regionId,'bridge'
   assert(cast.eligibility.distance>270&&cast.eligibility.distance<850&&cast.eligibility.sameFloor&&cast.eligibility.canAttack&&cast.eligibility.clear,'Single-cast fixture meets the unchanged production Rush selector conditions');
   assert.equal(cast.action.kind,'scare');assert.equal(cast.action.stage,'warning');assertCore(before);
   report.fixtures.push({kind:'Official Rush cast selection fixture',assignments:'Select existing pressure.start(scare) once at the real production eligibility window. No actor positions, HP, damage, world/UI clock or panel state assignments. The warning, Rush movement, swept collision and damage remain production logic.',...cast});
-  await wait(hp=>{const s=window.__consoleAcceptance.read();return s.hp<=hp-150&&!s.ui.open;},before.hp,7000);
+  // The original 7000ms collision budget belongs to the world clock. Stage A
+  // runs that clock at x0.20 while open, so its real/UI timeout is 35000ms.
+  const rushWaitBudget={worldBudgetMs:7000,minimumWorldScale:.2,uiTimeoutMs:Math.ceil(7000/.2),worldStartedAt:before.clocks.worldNow,uiStartedAt:before.clocks.uiNow,hp:before.hp};
+  report.rushWait={...rushWaitBudget};write();
+  try{await wait(budget=>{const a=window.__consoleAcceptance,s=a.read();
+   const elapsedWorldMs=s.clocks.worldNow-budget.worldStartedAt,elapsedUiMs=s.clocks.uiNow-budget.uiStartedAt;
+   a.rushWaitObservation={frame:s.frame,worldNow:s.clocks.worldNow,uiNow:s.clocks.uiNow,elapsedWorldMs,elapsedUiMs,hp:s.hp,panelOpen:s.ui.open};
+   if(elapsedWorldMs>budget.worldBudgetMs)throw new Error('Production Rush collision exceeded '+budget.worldBudgetMs+' world ms (actual '+elapsedWorldMs+' world / '+elapsedUiMs+' UI ms)');
+   return s.hp<=budget.hp-150&&!s.ui.open;
+  },rushWaitBudget,rushWaitBudget.uiTimeoutMs);}finally{
+   try{report.rushWait.observation=await boundedDiagnostic(page.evaluate(()=>window.__consoleAcceptance.rushWaitObservation),'Rush clock evidence');}catch(error){report.rushWait.evidenceError=String(error);}write();
+  }
   const after=await read(),events=after.logs.filter(e=>e.at>=Math.round(cast.action.at));assertRestoredWorld(after);
   assert(after.logs.some(e=>e.kind==='player-hit'&&e.source==='Rush'&&e.amount>=150),'Actual Rush hit produces damage audit');
   assert(after.events.some(e=>e.name==='console-close'&&e.reason==='hit'&&e.at>=before.clock),'Actual damage closes with a new hit event after this Rush fixture');
@@ -247,5 +290,5 @@ await tap('d');await frames(10);assert.equal((await read()).ui.regionId,'bridge'
  assert.deepEqual(report.errors,[],'Complete run has no browser or resource errors');
  report.status='PASS_A_CORE';console.log('PASS formal Stage A panel, actual clock/battery coupling, unique core events, real hit and cached feeds');
  }catch(error){report.failedStep=current;report.failure=error.stack||String(error);report.load.pendingRequests=[...loadRequests].map(([url,state])=>({url,...state}));process.exitCode=1;console.error('FAIL '+current+': '+error.message);write();if(page){try{report.failureState=await boundedDiagnostic(read(),'Failure state read');write();await boundedDiagnostic(shot('FAIL'),'Failure screenshot');}catch(e){report.readError=String(e);write();}}}
- finally{if(context){if(!noMedia)try{await context.tracing.stop({path:path.join(out,'trace.zip')});}catch(e){report.traceError=String(e);}await context.close();}if(video)try{report.video=await video.path();report.videoSha256=hash(fs.readFileSync(report.video));report.videoBytes=fs.statSync(report.video).size;}catch(e){report.videoError=String(e);}if(browser)await browser.close();if(server)await new Promise(resolve=>server.close(resolve));if(noMedia)report.evidenceMode='NO_VIDEO_NO_TRACE';else try{const trace=path.join(out,'trace.zip');assert(report.videoBytes>0&&!report.videoError,'Real recorded video exists');report.traceBytes=fs.statSync(trace).size;assert(report.traceBytes>0&&!report.traceError,'Recorded trace exists');report.traceSha256=hash(fs.readFileSync(trace));}catch(e){report.evidenceError=String(e);report.status='FAIL';process.exitCode=1;}fs.writeFileSync(path.join(out,'source-manifest.json'),JSON.stringify({algorithm:'SHA-256',servedOriginalSources:report.sourceHashes,manifestSha256:report.sourceManifestSha256,harnessHashes:report.harnessHashes,testResponseHashes:report.testResponseHashes,productionSourceChanges:report.diskSourceChanges||[],localInjection:'Only the acceptance HTTP response for main.js appends a test-only observer. No injected hook is written to production files.'},null,2));report.finished=new Date().toISOString();write();console.log('Evidence: '+out);}
+ finally{if(canvasVideo&&report.canvasRecording)try{await stopCanvasRecording();}catch(e){report.videoError=String(e);write();}if(context){if(!noMedia)try{await context.tracing.stop({path:path.join(out,'trace.zip')});}catch(e){report.traceError=String(e);}await context.close();}if(video)try{report.video=await video.path();report.videoSha256=hash(fs.readFileSync(report.video));report.videoBytes=fs.statSync(report.video).size;}catch(e){report.videoError=String(e);}if(browser)await browser.close();if(server)await new Promise(resolve=>server.close(resolve));if(noMedia)report.evidenceMode='NO_VIDEO_NO_TRACE';else try{report.evidenceMode=canvasVideo?'CANVAS_VIDEO_WITH_TRACE':'PLAYWRIGHT_VIDEO_WITH_TRACE';const trace=path.join(out,'trace.zip');assert(report.videoBytes>0&&!report.videoError,'Real recorded video exists');report.traceBytes=fs.statSync(trace).size;assert(report.traceBytes>0&&!report.traceError,'Recorded trace exists');report.traceSha256=hash(fs.readFileSync(trace));}catch(e){report.evidenceError=String(e);report.status='FAIL';process.exitCode=1;}fs.writeFileSync(path.join(out,'source-manifest.json'),JSON.stringify({algorithm:'SHA-256',servedOriginalSources:report.sourceHashes,manifestSha256:report.sourceManifestSha256,harnessHashes:report.harnessHashes,testResponseHashes:report.testResponseHashes,productionSourceChanges:report.diskSourceChanges||[],localInjection:'Only the acceptance HTTP response for main.js appends a test-only observer. No injected hook is written to production files.'},null,2));report.finished=new Date().toISOString();write();console.log('Evidence: '+out);}
 })();
