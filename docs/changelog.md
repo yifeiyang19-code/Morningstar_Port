@@ -5,8 +5,9 @@
 - 新建console-ui独立工作树与8013预览。从main516af26接入核心753e019/e12c444依赖和指定map-east7011f63/768a607，随后只接map-east3307365六份面板/检查文件；原已通过地图几何、素材、碰撞不改。
 - UI读取scene.consoleRules快照；E仅Encounter→Facilities，Esc代理核心关闭，UI只监听带core/source与consoleId的开关/电量事件，不重复发事件或推进时钟。世界20%、200真实ms恢复、开台/断电停回电归核心。UI容器注册真实时间域；六键/左键不生效。七区设施取景、外置整宽缩略条、调试文字过滤、50真实ms双feed与覆盖相机/地形清理沿用最新面板增量。
 - 纯检查时钟35、规则33、玩家时钟9、音频时钟和面板8组通过。真实核心专项9/9、浏览器错误0，证据 `C:/Morningstar_Port/tmp/worktrees/console-ui/artifacts/acceptance/console-rules/2026-10-04T08-17-26-601Z/`：标明台前定位夹具后真实E/Esc/D/空格/F/R，倍率0.20/200ms、电量与断电无积压、生产火力压制25实际伤害当帧关闭及重建清理；九张PNG，无录像，不作为地图通行或完整A证明。
-- 完整A当前仅无录像前四项通过：从标明east/G起点真实A/D/E呼梯、D进舱、S下B2、A到台前；10秒闭台55.710 FPS。证据 `C:/Morningstar_Port/tmp/worktrees/console-ui/artifacts/acceptance/console-panel/2026-10-04T08-30-22-188Z/`。随后E开台停帧等待超时，开台FPS/七区/录像不能宣称通过。
-- 保留加载/停帧失败：world-clock08-19-47；panel08-21-28（setup-failure.md）、08-28-28（真实ready25.026秒/558请求已完成后frame83停帧，result/trace/video）、08-30-22（前四项真实输入通过）。机器并发过载按Claude001+BROADCAST先browser.lock排队重跑，全部原玩法/帧率断言保留，未为超时改生产实现。
+- 串行完整A已通过前13项：从标明east/G起点真实A/D/E呼梯、D进舱、S下B2、A到台前；10秒闭台59.992 FPS、开台59.990 FPS，两feed均19.930Hz，世界/UI比0.20；七区默认与右拖边界14张PNG、输入锁/电池/断电/resize/生产截图/25实际受击/ROOM追击通过。证据 `C:/Morningstar_Port/tmp/worktrees/console-ui/artifacts/acceptance/console-panel/2026-10-04T08-49-31-103Z/`，无录像。第14项旧工具按7真实秒等待Rush，在×0.20下只推进1409.8世界ms；Claude002确认改为7000世界ms预算、35000UIms看门狗。实际Rush碰撞、地形刷新、R和完整媒体仍待重跑，不宣称完整A通过。
+- 保留加载/停帧失败：world-clock08-19-47；panel08-21-28（setup-failure.md）、08-28-28（真实ready25.026秒/558请求已完成后frame83停帧，result/trace/video）、08-30-22（前四项真实输入通过）。08-53串行CDP录像仍在E开台后frame1574停帧，4项通过、闭台57.957FPS、零错误，原因未确定；已有录像4,806,845字节。按共享锁排队重跑，全部原断言保留，未为超时改生产实现；3cdc32c增加原game.canvas的20fpsVP8录像选项，7b8d840拒绝提前停录且媒体/关闭完成后才写PASS，尚待实机。
+- c86ce17按boss-core a8c7af5正式DATA同步B–D参数和集中推荐值，供电默认沿用已确认G/电梯/往返平台三路、15电；第四路稳定未确认、不注册或收费。规则33/面板8组通过，UI继续读真实snapshot，尚无正式效果或假fire。键6选点取消的单独入口仍待核心交接，已在信箱015请求已有接口数据。主生产接线42a0e77、工作方式授权记录397acbf。
 - 已知40份2048²地形复制约640MiB，按来信待A通过后优化；filteredTextObjects会保留已销毁临时世界文字至R，尚未修正。本轮不扩大为B–E、正式面板素材、听感、自然EMP/狂暴或自由战斗验收；未合并main、未推送。
 
 ## 2026-10-03 map-east：面板A骨架通过与取景修正（已实现待验收）
