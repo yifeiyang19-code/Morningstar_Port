@@ -53,3 +53,20 @@
 额外 `check_full_port.mjs` 的热区 fixture 失败：main 同样只有 f.s={}，缺 f.e.energy，并依赖已更改的 damage 回调。相关设施和检查文件本轮无改动；保留断言，没有为了通过而删除检查。它不属于这次音频改动的新问题。
 
 总纲没有绝对 LUFS 验收区间，报告只能提供测量和建议，不能声称符合未定义的区间。所有主观听感、许可、新环境/音乐素材等待用户/素材 agent 后续处理。
+
+## 2026-10-04 双时钟补充
+
+状态：已实现待验收；不代表用户已通过听感或批准 main 合并。沿用 audio-core 工作树与8010预览。
+
+每个声音保存 `clockDomain/baseRate/baseDetune`。music、ui 及音乐过场/结束音使用 UI 时间，不随世界减速；sfx、warning、ambience 默认 world。`elapsedMs` 仍是暂停感知的音乐传输，`worldElapsedMs/clockNow(domain)` 用于声音冷却、淡化与停止。逐帧读取中央 `scene.clocks`；世界声播放率反映 `worldDelta/uiDelta` 的实际模拟进度及即时 worldScale，包含长帧上限和200ms恢复。世界单独暂停只暂停世界声音；M/导出保留全部音轨暂停。手动与自动暂停状态独立，R清空两域传输、声部、尾音、重试和监听。
+
+音乐引擎显式区分音乐层与机体底噪。慢世界中连续阶段转换若底噪尾音占满同类上限2，保留尾音并在空位释放后补建当前层；不用提高上限或提早砍尾音。取消、结束和重开不再补旧层。技能适配器优先 `clocks.worldNow`，兼容旧 `encounter.clock`，cast去重/直接声音抑制使用同域。共享AudioCueManager只增加playerDash/playerBlink/playerHurt三条已加载素材别名，技能文件没有改动。
+
+新增检查 `tools/check_audio_clocks.mjs`、`tools/check_audio_clock_edges.mjs`：20%慢时真实5秒/世界1秒、新旧声音rate/原detune、世界冻结与全局暂停叠加、各域冷却/淡出/停止、真实小节调度、低帧率封顶和当前底噪缺层补建。edge可用 `AUDIO_CLOCK_SOURCE` 指向boss-core正式FullPortTime进行接口检查；不复制中央时钟。相关core/bgm/skill/assets检查通过。main当前尚未接FullPortTime，正式控制台的真实开关与慢时间音频联调仍未完成，夹具不能替代该实机证据。
+
+今日材料：[`音效优先级与来源清单.md`](音效优先级与来源清单.md)列二十项关键声音、八项环境后续、已发事件/仅日志/待交接接口、官方免费来源与专属缺口；[`BGM阶段分层评估-1004.md`](BGM阶段分层评估-1004.md)明确成曲与真实stems的区别、现引擎限制、用户取回/生成分轨的具体交付与英文提示词。现有40个媒体SHA未变、来源许可仍待用户确认；没有下载、制作、购买或替换音频。整曲交叉淡入保底版仍未启用。
+
+信箱报告在工作树 `artifacts/mail/out/` 和主目录 `tmp/handoff/mail/audio-core/out/`；图与录像只留本地 `artifacts/audio/`。收件箱是主目录 `tmp/handoff/mail/audio-core/in/`，按今晚协议处理；没有明确“用户已确认合并”的来信，不并入main、不推送。
+2026-10-04 实机复验：`check_audio_runtime.cjs --capture` 通过真实双 D、Space、Q、F、M、R 输入，捕获自然预警 -6.000 dB、M 音轨和音乐传输冻结、R 旧系统销毁且新场景零声部；Dash/Blink 的共享别名确实创建 world 声部，浏览器零错误。`AUDIO_PHASER_CACHE` 可选项只在测试浏览器中提供官方同版本3.80.1文件，排除CDN加载超时，不改生产入口。`AudioReviewPanel` 的日期改为录制当天，并保留实际URL参数，去除旧固定日期和调试计时文案。新录像只覆盖上述短流程，阶段1/2/3转换仍见10月1日137秒录像。
+
+中央时钟在一帧中途改变时，已有世界声音最晚下一次 mixer.update 响应；M 通过setPaused立即响应。中央FullPortTime接口夹具通过不等于控制台联调完成；正式联调须保留boss-core清道夫hitstop迁移到clocks.pause的改动，旧main的sys.pause不提供该世界暂停信号。

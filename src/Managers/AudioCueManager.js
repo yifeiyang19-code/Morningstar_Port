@@ -2,6 +2,9 @@ import UnifiedAudioSystem from '../Systems/audio/UnifiedAudioSystem.js';
 const DISABLED_PLAYER_CUES = Object.freeze(new Set());
 
 const DEFAULT_DIRECT_CUES = Object.freeze({
+  playerDash: { key: "player_dash_clean", volume: 0.55, cooldownMs: 80, clockDomain: "world" },
+  playerBlink: { key: "player_blink_clean", volume: 0.50, cooldownMs: 80, clockDomain: "world" },
+  playerHurt: { key: "player_hurt_clean", volume: 0.65, cooldownMs: 150, clockDomain: "world" },
   annihilationSlashAftershock: { key: "tumie_aftershock_clean", volume: 0.52, cooldownMs: 180 },
   annihilationSlashCharge: { key: "tumie_execution_charge_clean", volume: 0.58, cooldownMs: 700 },
   annihilationSlashHit: { key: "tumie_cut_impact_clean", volume: 0.70, cooldownMs: 220 },

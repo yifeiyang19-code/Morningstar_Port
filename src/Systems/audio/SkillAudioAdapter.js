@@ -36,7 +36,9 @@ export default class SkillAudioAdapter {
     this.shutdown = () => this.destroy();
   }
 
-  get clock() { return this.scene.encounter?.clock ?? this.scene.time?.now ?? 0; }
+  // All skill claims and lifecycle checks use the same world domain. The
+  // encounter clock is only a compatibility fallback for scenes without it.
+  get clock() { return this.scene.clocks?.worldNow ?? this.scene.encounter?.clock ?? this.scene.time?.now ?? 0; }
   get state() {
     return {
       running: this.running, destroyed: this.destroyed, ...this.metrics,
@@ -90,7 +92,7 @@ export default class SkillAudioAdapter {
 
   play(c, key, options = {}) {
     const sound = this.audio.playKey(key, {
-      bus: 'sfx', volume: 0.65, cooldownMs: 0, maxConcurrent: 2,
+      bus: 'sfx', clockDomain: 'world', volume: 0.65, cooldownMs: 0, maxConcurrent: 2,
       category: c.skill + ':' + key, position: () => c.position,
       ...options
     });
@@ -226,7 +228,7 @@ export default class SkillAudioAdapter {
   suppressDirect(key, context = {}) {
     if (!this.running || this.destroyed) return false;
     const encounter = context.encounter || this.scene.encounter;
-    const now = Math.round(encounter?.clock ?? this.clock);
+    const now = Math.round(this.clock);
     const explicitSkill = canonicalSkill(context.skill || context.skillName);
     if (explicitSkill) {
       const action = this.currentAction(explicitSkill, encounter);

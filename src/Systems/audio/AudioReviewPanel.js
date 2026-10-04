@@ -39,7 +39,7 @@ export default class AudioReviewPanel {
       this.stream.getTracks().forEach(t => t.stop());
       s.sound.masterVolumeNode.disconnect(this.destination); s.sound.masterVolumeNode.disconnect(this.analyser);
       this.download(new Blob(this.chunks, { type: mimeType }), 'audio-core-live.webm');
-      this.download(new Blob([JSON.stringify({ date: '2026-10-01', scope: 'Real game canvas and actual WebAudio output. User controls; existing debugEnergySeconds=60 only shortens energy timer.', peakDbfs: 20 * Math.log10(this.peak || 1e-12), samplePeakOnly: true, measurements: this.measurements }, null, 2)], { type: 'application/json' }), 'audio-core-live.json');
+      this.download(new Blob([JSON.stringify({ date: new Date().toLocaleDateString('en-CA'), scope: 'Real game canvas and actual WebAudio output; player inputs. Query parameters recorded verbatim.', query: location.search, peakDbfs: 20 * Math.log10(this.peak || 1e-12), samplePeakOnly: true, measurements: this.measurements }, null, 2)], { type: 'application/json' }), 'audio-core-live.json');
       this.root.querySelector('[data-record]').textContent = '开始录音录像';
     };
     this.recorder.start(500); this.root.querySelector('[data-record]').textContent = '停止并保存录音录像';
