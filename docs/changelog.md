@@ -2,7 +2,7 @@
 ## 2026-10-04 console-ui：完整974来源兼容与正式热夹具（已实现待验收）
 
 - 私有分支实际704ccbda双父246679c/97496完整合成，7文件15块冲突的working/stage1/2/3保存在 `C:/Morningstar_Port/tmp/worktrees/console-ui/artifacts/mail/ui-source-composition-97496/`；PlayerController沿现任rules.isOpen，Scene使用中央UI钟、真实provider与成对M/R/Esc清理。所有其它src/assets逐blob等974，唯一生产差异为保留exporting期间Esc先返回，防止规则close恢复UI相机污染导出；未改main或推送。
-- 新A加入生产Capture原readback等待期间真实Escape。首跑 `artifacts/acceptance/console-panel/2026-10-04T14-20-59-096Z/` 前九组PASS、errors0，关/开59.984/59.982FPS，后在观察器释放回调把完整renderer返回浏览器桥而Node `ERR_STRING_TOO_LONG` 退出1；原result/PNG保持FAIL。已落盘真实frame3847/exporting=true/rulesOpen=true/panelOpen=true/worldUIVisible=false/hudVisible=false，手工208源比对零变化；媒体未正常关闭，无完整录像或trace交付。进程核对确认自有Playwright已自动关闭后只释放本人nonce。仅修测试释放函数返回undefined与桥调用不返回对象，不改生产或放宽断言。
+- 新A加入生产Capture原readback等待期间真实Escape。首跑 `artifacts/acceptance/console-panel/2026-10-04T14-20-59-096Z/` 前九组PASS、errors0，关/开59.984/59.982FPS，后在观察器释放回调把完整renderer返回浏览器桥而Node `ERR_STRING_TOO_LONG` 退出1；原result/PNG保持FAIL。已落盘真实frame3847/exporting=true/rulesOpen=true/panelOpen=true/worldUIVisible=false/hudVisible=false，手工207源比对零变化；媒体未正常关闭，无完整录像或trace交付。进程核对确认自有Playwright已自动关闭后只释放本人nonce。仅修测试释放函数返回undefined与桥调用不返回对象，不改生产或放宽断言。
 - 标准B按真实thermal/heatOptions能力分支；正式Dock使用Core059已采集的真实I1-E/D/I2-E、实际地板/全碰撞体/头顶净空校验及明示控制台设置定位，自然I2后3250ms再E/4；legacy原启动保持。新增原生engine-start-attempt/engine-boss-dissipation观察与P profile/.02账本，不放入console协议唯一事件断言；原201个assert表达式全部保留，新223个，门户及其后所有case原字节不变。原fire+13000/21000超时/单全港命中/HP/slow/温度断言仍保持。
 - 13组结构/导出Esc正负控、语法、实际release回调只调用一次且返回undefined均通过。当前完整新A/B待实机，不借旧DFA/CABIN/26 A15/B10或Core811 artifact结果转授；C/D、素材、主观和拒绝音未放行。历史EOF/LFS raw警告保存，继承素材未重新转换或改写历史。
 
