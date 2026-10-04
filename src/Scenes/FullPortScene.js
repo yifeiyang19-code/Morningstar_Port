@@ -79,7 +79,7 @@ export default class FullPortScene extends Phaser.Scene {
    this.input.keyboard.on('keydown-M',this.onMapKey);this.input.keyboard.on('keydown-R',this.onRestartKey);this.input.keyboard.on('keydown-ESC',this.onEscapeKey);
    const uiRoots=this.uiRoots=[this.hud,this.overview,this.miniMap,this.miniMarker,this.encounter.banner,this.encounter.energyView.root];this.uiCamera=this.cameras.add(0,0,this.scale.width,this.scale.height);this.cameras.main.ignore(uiRoots);const seen=new WeakSet();
    this.routeCameras=()=>{for(const o of this.children.list){if(seen.has(o))continue;seen.add(o);if(!uiRoots.includes(o))this.uiCamera.ignore(o);}};this.routeCameras();this.events.on('postupdate',this.routeCameras);
-   this.consolePanel=new FullPortConsole(this);
+   this.consolePanel=new FullPortConsole(this,{provider:this.consoleRules});
    this.events.once('shutdown',()=>{this.consolePanel?.destroy();this.consolePanel=null;this.skillAudio?.destroy();this.audioCues?.stop();this.panel?.remove();this.events.off('postupdate',this.routeCameras);this.input.keyboard.off('keydown-M',this.onMapKey);this.input.keyboard.off('keydown-R',this.onRestartKey);this.input.keyboard.off('keydown-ESC',this.onEscapeKey);});
    this.ready=true;this.art.update(0);this.gotoRegion(new URLSearchParams(location.search).get('area')||'west');
  }

@@ -112,7 +112,7 @@ export default class FullPortEncounter {
    this.energyView.update(dt);this.scene.bossTraversal.tickPresentation();
    if(this.result)return;
    if(this.parryPending&&this.clock>this.parryUntil){this.parryPending=false;this.parryReady=this.clock+300;}
-   if(Phaser.Input.Keyboard.JustDown(this.keyE)&&!(this.clock<this.guardBreakUntil)){if(!this.scene.consolePanel?.handleInteraction())this.dropCargo();}
+   if(Phaser.Input.Keyboard.JustDown(this.keyE)&&!(this.clock<this.guardBreakUntil))this.dropCargo();
    if(!this.scene.consolePanel?.open&&Phaser.Input.Keyboard.JustDown(this.keyF)&&this.clock>=this.parryReady&&!this.parryPending){this.parryStart=this.clock-50;this.parryUntil=this.clock+170;this.parryReady=this.parryUntil;this.parryPending=true;}
    if(!this.energy.canAttack){
      this.scene.boss.setVelocity(0,!this.scene.inspection&&this.energy.phase==='retreat'?-650:0);

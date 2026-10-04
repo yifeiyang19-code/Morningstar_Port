@@ -1,20 +1,22 @@
 # FullPort 双时钟接口
 
-2026-10-02：技能核心负责时钟与规则，map-east 负责总控台面板界面和输入。本次仅交付顺序第1项；控制台电池/功能接口及阶段B–D效果尚未实现。沿用已批准的[实施方案](Right-tower-console-clock-plan.md)，在boss-core验收，不合并main。
+2026-10-04 接口接线：boss-core负责时钟与规则，console-ui负责总控台面板界面、第二镜头和输入，map-east负责房间与设备几何。双时钟和阶段A电池/功能协议已实现，完整A待本分支实测；B–E待A放行。沿用已批准的[实施方案](Right-tower-console-clock-plan.md)，正式开关及字段以本文件和[控制台接口](FullPort-console-interface.md)为准，合并main须用户另行确认。
 
 ## 面板调用
 
 正式FullPortScene创建时已安装`FullPortTime`；其他agent不要重复安装、重复推进或另外缩放技能delta。
 
 ```js
-// 阶段A临时连接点；后续控制台规则接口将统一调用这两行。
-scene.clocks.setBulletTime(true);  // 打开：立即进入×0.20
-scene.clocks.setBulletTime(false); // 关闭：200ms真实时间平滑恢复×1
+// 面板开关通过唯一规则入口，成功才进入子弹时间和操作锁。
+scene.consoleRules.open('manual');  // 打开：立即进入×0.20
+scene.consoleRules.close('manual'); // 关闭：200ms真实时间平滑恢复×1
 
 // 信息显示、动画和输入始终读UI域。
 const {uiNow,uiDelta,worldNow,worldDelta,worldScale,worldPaused} = scene.clocks;
 const state = scene.clocks.snapshot();
 ```
+
+`setBulletTime`只由规则核心调用，UI监听实际`console-open/close`显示或收起，不直接设置物理、Tween或Timer倍率。E唯一入口为Encounter→Facilities；Esc关闭由Scene调用规则代理，不另绑定第二套开关。
 
 `worldNow`以本局0起算，并与`encounter.clock`同步。`uiNow`从Phaser场景真实时间起算，逐真实帧差推进；两域绝对时间不能相减。`TIME_TUNING`集中提供20%、200ms及原有战斗单帧50ms上限；挂起标签页不补跑大量战斗。
 
@@ -39,7 +41,7 @@ scene.clocks.resume('owner:reason'); // 只解除自己的原因
 
 `overviewOpen`和`exporting`兼容现有全图/导出冻结。清道夫顿帧改为世界暂停，面板、输入、音乐继续更新。世界暂停不会撤销面板20%目标；恢复倍率时也不会解除其他暂停所有者。R/场景退出清除时钟监听与原生适配。
 
-`world-time-scale`事件字段为`{scale,target,reason,worldMs,uiMs}`，在设置目标倍率时发出；逐帧恢复值从`snapshot()`读取。控制台`console-open/close/...`由下一项规则接口发出，本项不模拟面板事件。
+`world-time-scale`事件字段为`{scale,target,reason,worldMs,uiMs}`，在设置目标倍率时发出；逐帧恢复值从`snapshot()`读取。事件`target`是目标倍率，`scale`是当前有效倍率（世界暂停可为0），不读取旧方案中的`targetScale`事件字段。控制台`console-open/close/...`由`scene.consoleRules`发出，字段见控制台接口；UI不重复发同名事件。
 
 ## 系统时钟边界
 

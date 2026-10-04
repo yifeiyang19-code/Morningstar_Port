@@ -1,5 +1,14 @@
 # Morningstar Port — 进度记录
 
+## 2026-10-04 console-ui：真实阶段A接线（已实现待验收）
+
+- 新建console-ui独立工作树与8013预览。从main516af26接入核心753e019/e12c444依赖和指定map-east7011f63/768a607，随后只接map-east3307365六份面板/检查文件；原已通过地图几何、素材、碰撞不改。
+- UI读取scene.consoleRules快照；E仅Encounter→Facilities，Esc代理核心关闭，UI只监听带core/source与consoleId的开关/电量事件，不重复发事件或推进时钟。世界20%、200真实ms恢复、开台/断电停回电归核心。UI容器注册真实时间域；六键/左键不生效。七区设施取景、外置整宽缩略条、调试文字过滤、50真实ms双feed与覆盖相机/地形清理沿用最新面板增量。
+- 纯检查时钟35、规则33、玩家时钟9、音频时钟和面板8组通过。真实核心专项9/9、浏览器错误0，证据 `C:/Morningstar_Port/tmp/worktrees/console-ui/artifacts/acceptance/console-rules/2026-10-04T08-17-26-601Z/`：标明台前定位夹具后真实E/Esc/D/空格/F/R，倍率0.20/200ms、电量与断电无积压、生产火力压制25实际伤害当帧关闭及重建清理；九张PNG，无录像，不作为地图通行或完整A证明。
+- 完整A当前仅无录像前四项通过：从标明east/G起点真实A/D/E呼梯、D进舱、S下B2、A到台前；10秒闭台55.710 FPS。证据 `C:/Morningstar_Port/tmp/worktrees/console-ui/artifacts/acceptance/console-panel/2026-10-04T08-30-22-188Z/`。随后E开台停帧等待超时，开台FPS/七区/录像不能宣称通过。
+- 保留加载/停帧失败：world-clock08-19-47；panel08-21-28（setup-failure.md）、08-28-28（真实ready25.026秒/558请求已完成后frame83停帧，result/trace/video）、08-30-22（前四项真实输入通过）。机器并发过载按Claude001+BROADCAST先browser.lock排队重跑，全部原玩法/帧率断言保留，未为超时改生产实现。
+- 已知40份2048²地形复制约640MiB，按来信待A通过后优化；filteredTextObjects会保留已销毁临时世界文字至R，尚未修正。本轮不扩大为B–E、正式面板素材、听感、自然EMP/狂暴或自由战斗验收；未合并main、未推送。
+
 ## 2026-10-03 map-east：面板A骨架通过与取景修正（已实现待验收）
 
 - 用户通过范围仅为当前占位界面骨架；七区默认取景、边界平移、缩略条与破坏/修复即时刷新需修正，完整阶段A、正式素材及阶段B–E没有随此次确认通过。规则同轮写入AGENTS与design-spec3.9，旧骨架证据见下条。

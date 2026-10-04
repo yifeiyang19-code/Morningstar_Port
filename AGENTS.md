@@ -244,8 +244,8 @@ A/D 移动｜仅空格 跳跃（可二段跳，W 不跳跃）｜W 向上输入�
 
 - [ ] **右塔悬浮平台充能**（已实现待验收）：高跳与弹速已通过，完整EMP/狂暴待实测。`docs/Right-tower-console-clock-plan.md`
 - [ ] **码头损毁与修复复验**（已实现待验收）：大断口、不可攀墙及施工闪烁已修，待实玩确认。`docs/changelog.md`
-- [ ] **总控室与双时钟**（已批准待实现）：规则/时钟归技能核心，接口已到待接入。`docs/Right-tower-console-clock-plan.md`
-- [ ] **面板A取景**（已实现待验收）：待实机确认；[范围](docs/map-rework/region-boundaries.md)
+- [ ] **总控室与双时钟**（已实现待验收）：console-ui已接核心，远控效果未接。`docs/FullPort-console-interface.md`
+- [ ] **面板A联调**（已实现待验收）：取景/20Hz缓存已接，完整A实测中。`docs/FullPort-console-interface.md`
 - [ ] **监控墙完整动态**（已实现待验收）：雪花/扫描/随机火花已接，待用户验收。[方案](docs/map-rework/east-greybox-plan.md)
 - [ ] **音频核心第一阶段**（已实现待验收）：混音/事件/音乐引擎已接，待环境素材与听感。`docs/audio/README.md`
 - [ ] **磁轨牵引v2**（已实现待验收）：全箱紫光/齐射后追踪已修，灰弧未复现，待体验。`docs/Boss-magnetic-integration.md`
