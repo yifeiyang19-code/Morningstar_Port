@@ -284,7 +284,7 @@ test('console incomplete reason produces explicit diagnostic', () => {
 });
 // Fixed source is read through Git only; no core file is copied or subscribed.
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const CORE = 'da67b6fbbd977e628547ade96086bf912d581386';
+const CORE = 'dfa88c4829abf382e83cd23fad065cee1f78cef6';
 const readCore = path => execFileSync('git', ['show', CORE + ':' + path], {cwd: ROOT, encoding: 'utf8'});
 const contractPaths = ['docs/FullPort-console-interface.md',
   'src/Systems/full-port/FullPortConsoleRules.js', 'src/Systems/full-port/FullPortConsoleSkyEffects.js',
@@ -314,7 +314,7 @@ const worldEvents = {
 };
 const world = (name, patch = {}, context = spatialContext) => event(name, {...consoleEvent, ...worldEvents[name], ...patch}, context);
 
-test('new14 event names and common identity are checked against immutable da67 core source contract', () => {
+test('new14 event names and common identity are checked against immutable dfa88 core source contract', () => {
   assert.equal(execFileSync('git', ['rev-parse', CORE + '^{commit}'], {cwd: ROOT, encoding: 'utf8'}).trim(), CORE);
   assert.equal(Object.keys(worldEvents).length, 14);
   const source = Object.entries(fixedContract).filter(([path]) => path.endsWith('.js')).map(([,text]) => text).join('\n');
@@ -486,6 +486,90 @@ test('unresolved generic key fire stays separate;14 world mappings add no subscr
   for (const [path, text] of Object.entries(fixedContract)) assert.equal(readCore(path), text, 'No fixed source changes');
 });
 
+// Additional UI-only cancel contract. Original77 checks above/below remain intact.
+const pendingCancel = {key: 6, mode: 'tap', reason: 'manual'};
+const cancel = (patch = {}, state = consoleSnapshot) => event('console-key-cancel',
+  {...consoleEvent, ...pendingCancel, ...patch}, {consoleSnapshot: state});
+test('cancel contract is pinned to actual dfa88 source: pending clears before the only cancel emit', () => {
+  const rules = fixedContract[contractPaths[1]], docs = fixedContract[contractPaths[0]];
+  const begin = rules.indexOf("cancelPending(reason='manual'){"), end = rules.indexOf(' fire(value,params={}){', begin);
+  assert(begin >= 0 && end > begin); const body = rules.slice(begin, end);
+  assert(body.includes('if(this.destroyed||!this.pending)return false;'));
+  assert(body.indexOf('this.pending=null;') < body.indexOf("this.emit('console-key-cancel'"));
+  assert(body.includes("this.emit('console-key-cancel',{key,mode,reason:String(reason)})"));
+  assert(!body.includes('this.close(') && !body.includes('this.power=') && !body.includes('this.effects.'));
+  assert(docs.includes('`console-key-cancel`') && docs.includes('成功fire后已没有待操作'));
+});
+test('real canceled target uses an independent UI clear slot and exact event clocks', () => {
+  const out = cancel(); assert.equal(out.diagnostics.length, 0); assert.equal(out.requests.length, 1);
+  const r = out.requests[0]; assert.equal(r.slot, 'console.ui-pending'); assert.equal(r.operation, 'clear');
+  assert.equal(r.clockDomain, 'uiMs'); assert.equal(r.clockMs, consoleEvent.uiMs);
+  assert.deepEqual(r.target, {kind: 'console-pending', consoleId: consoleEvent.consoleId, key: 6});
+  assert.deepEqual(r.data, {key: 6, mode: 'tap', reason: 'manual', worldMs: consoleEvent.worldMs,
+    cleanupScope: 'pending-target-only'}); assert.equal(r.materialReady, false);
+});
+test('cancel accepts every actual numeric/special key with both original pending modes', () => {
+  for (const key of [1, 2, 3, 4, 5, 6, 'orbital', 'platform']) for (const mode of ['tap', 'hold']) {
+    const out = cancel({key, mode}); assert.equal(out.diagnostics.length, 0);
+    assert.equal(out.requests[0].target.key, key); assert.equal(out.requests[0].data.mode, mode);
+  }
+});
+test('cancel preserves documented targeting, region and close reasons without a private enum', () => {
+  for (const reason of ['zoom', 'pan', 'resize', 'target-rejected', 'region', 'manual', 'hit', 'offline', 'custom', '']) {
+    const out = cancel({reason}); assert.equal(out.diagnostics.length, 0); assert.equal(out.requests[0].data.reason, reason);
+  }
+});
+test('post-cancel pending:null is accepted rather than requiring the removed target snapshot', () => {
+  const out = cancel({}, {...consoleSnapshot, pending: null, functionStates: {}});
+  assert.equal(out.diagnostics.length, 0); assert.equal(out.requests.length, 1);
+});
+test('closed or offline panel does not suppress independent pending cleanup or clear the panel', () => {
+  const closed = {...consoleSnapshot, isOpen: false, open: false, online: false, offline: true, rage: true};
+  for (const reason of ['manual', 'hit', 'offline']) {
+    const out = cancel({reason}, closed); assert.equal(out.diagnostics.length, 0);
+    assert.deepEqual(out.requests.map(r => [r.slot, r.operation]), [['console.ui-pending', 'clear']]);
+  }
+});
+test('cancel never clears the panel, issued command, power or any of the14 world effect slots', () => {
+  const outputsBefore = Object.fromEntries(Object.keys(worldEvents).map(name => [name, world(name)]));
+  const out = cancel(); assert.equal(out.requests.length, 1);
+  assert(out.requests.every(r => r.slot === 'console.ui-pending' && r.clockDomain === 'uiMs'));
+  assert(!Object.hasOwn(out.requests[0].data, 'power') && !Object.hasOwn(out.requests[0].data, 'params'));
+  for (const name of Object.keys(worldEvents)) assert.deepEqual(world(name), outputsBefore[name]);
+});
+test('cancel requires both event clocks, console identity and every dedicated cancel field', () => {
+  for (const field of ['worldMs', 'uiMs', 'consoleId', 'key', 'mode', 'reason']) {
+    const payload = {...consoleEvent, ...pendingCancel}; delete payload[field];
+    diagnosed(event('console-key-cancel', payload, {consoleSnapshot}), 'missing-data', 'payload.' + field);
+  }
+});
+test('preview or non-core cancel cannot clear a formal pending target', () => {
+  for (const patch of [{source: 'preview'}, {source: undefined}, {previewData: true}])
+    diagnosed(cancel(patch), 'not-core-event');
+  diagnosed(cancel({previewData: undefined}), 'missing-data', 'payload.previewData');
+  diagnosed(cancel({}, {...consoleSnapshot, previewData: true}), 'missing-data', 'consoleSnapshot.previewData');
+  diagnosed(cancel({}, {...consoleSnapshot, previewData: undefined}), 'missing-data', 'consoleSnapshot.previewData');
+});
+test('cancel rejects invalid key/mode/reason and nonfinite clocks instead of guessing cleanup', () => {
+  for (const key of [null, '6', 0, 7, 'unknown']) diagnosed(cancel({key}), 'missing-data', 'payload.key');
+  for (const mode of [null, '', 'drag']) diagnosed(cancel({mode}), 'missing-data', 'payload.mode');
+  for (const reason of [null, 42, {}]) diagnosed(cancel({reason}), 'missing-data', 'payload.reason');
+  for (const key of ['worldMs', 'uiMs']) diagnosed(cancel({[key]: Infinity}), 'missing-data', 'payload.' + key);
+});
+test('another console or a still-live/new pending target cannot satisfy a cleared cancel snapshot', () => {
+  diagnosed(cancel({}, {...consoleSnapshot, consoleId: 'another-console'}), 'snapshot-mismatch');
+  for (const pending of [undefined, {key: 6, mode: 'tap'}, {key: 'orbital', mode: 'hold'}])
+    diagnosed(cancel({}, {...consoleSnapshot, pending}), 'missing-data', 'consoleSnapshot.pending');
+  diagnosed(event('console-key-cancel', {...consoleEvent, ...pendingCancel}), 'missing-data', 'context.consoleSnapshot');
+});
+test('cancel mapping remains fresh copied data and neither mutates nor invokes core/state objects', () => {
+  const first = cancel(); first.requests[0].target.key = 'changed'; first.requests[0].data.reason = 'changed';
+  const second = cancel(); assert.equal(second.requests[0].target.key, 6); assert.equal(second.requests[0].data.reason, 'manual');
+  const source = fs.readFileSync(new URL('../src/Systems/vfx/PortUtilityVfxBindings.js', import.meta.url), 'utf8');
+  assert(!/\.cancelPending\s*\(|\.close\s*\(|\.fire\s*\(/.test(source));
+  assert(!/\.events\.(?:on|once|emit)\s*\(/.test(source));
+});
+
 test('all requests stay unapproved material slots with no auto scale or gameplay mutation', () => {
   for (const out of outputs) for (const request of out.requests) {
     assert.equal(request.materialReady, false);
@@ -501,6 +585,6 @@ test('all requests stay unapproved material slots with no auto scale or gameplay
   assert(!/^import\s/m.test(source), 'no scene/core dependency');
   assert(!/\b(?:Phaser|Date|performance|document|window|setTimeout|setInterval)\b/.test(source), 'no clocks/display/global runtime');
 });
-console.log(`PASS utility VFX preparation: ${cases} checks; actual polygons/readonly/reset, valve positions, player deadlines/Boss diagnostics, UI/world clocks, empty Stage A,14 formal world events/resolved feet/placeholder rejection/scoped cleanup, all materialReady:false. No live integration or visual acceptance claimed.`);
+console.log(`PASS utility VFX preparation: ${cases} checks; actual polygons/readonly/reset, valve positions, player deadlines/Boss diagnostics, UI/world clocks, empty Stage A,14 formal world events/resolved feet/placeholder rejection/scoped cleanup, UI-only pending cancel, all materialReady:false. No live integration or visual acceptance claimed.`);
 
 

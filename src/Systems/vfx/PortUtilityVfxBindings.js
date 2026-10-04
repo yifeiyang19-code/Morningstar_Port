@@ -10,7 +10,7 @@
  *   context.valveSnapshot  = FullPortWestValves.snapshot()
  *   context.consoleSnapshot = FullPortConsoleRules.snapshot()
  *   context.consoleEffectsSnapshot = FullPortConsoleEffects.snapshot() (portal pass)
- * World event data contract: boss-core da67b6fbbd977e628547ade96086bf912d581386.
+ * Utility event data contract: boss-core dfa88c4829abf382e83cd23fad065cee1f78cef6.
  * Capture snapshots synchronously in the real event listener (especially repair
  * completion, before core clears current). No clocks/state methods are called here.
  * mapRepairVfxSnapshot(snapshot) lets the future renderer refresh real progress,
@@ -25,7 +25,7 @@ const REPAIR_EVENTS = new Set(['repair-activate', 'repair-segment-start',
 const VALVE_EVENTS = new Set(['valve-turn', 'valve-open', 'valve-close', 'valve-decay']);
 const CONSOLE_EVENTS = new Set(['console-open', 'console-close', 'console-region',
   'console-key-begin', 'console-key-progress', 'console-key-fire',
-  'console-key-reject', 'console-power']);
+  'console-key-reject', 'console-key-cancel', 'console-power']);
 const CONSOLE_WORLD_EVENTS = new Set(['console-orbital-lock', 'console-orbital-strike',
   'console-orbital-hit', 'console-orbital-end', 'console-platform-create', 'console-platform-end',
   'console-heat-start', 'console-heat-end', 'console-portal-open', 'console-portal-pass',
@@ -263,6 +263,19 @@ function mapConsole(out, event, payload, context) {
   ])) return;
   if (snapshot.consoleId !== payload.consoleId) {
     diagnostic(out, event, 'snapshot-mismatch', ['consoleSnapshot.consoleId'], 'Use the actual console snapshot.');
+    return;
+  }
+  if (event === 'console-key-cancel') {
+    // Core clears pending before emitting. The panel may already be closed when
+    // copied data is mapped; only the canceled target owns this cleanup.
+    if (!requireData(out, event, [['payload.worldMs', finite(payload.worldMs)],
+      ['payload.key', KEYS.has(payload.key)], ['payload.mode', ['tap', 'hold'].includes(payload.mode)],
+      ['payload.reason', typeof payload.reason === 'string'],
+      ['consoleSnapshot.pending', snapshot.pending === null]])) return;
+    request(out, event, 'console.ui-pending', 'clear', 'uiMs', payload.uiMs,
+      {kind: 'console-pending', consoleId: payload.consoleId, key: payload.key},
+      {key: payload.key, mode: payload.mode, reason: payload.reason, worldMs: payload.worldMs,
+        cleanupScope: 'pending-target-only'});
     return;
   }
   const target = {kind: 'console-ui', consoleId: payload.consoleId};
