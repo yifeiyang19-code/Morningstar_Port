@@ -3,7 +3,8 @@ const { createRequire } = require('node:module');
 const bundle = path.join(process.env.USERPROFILE, '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/package.json');
 const { chromium } = createRequire(bundle)('playwright');
 const out = path.resolve(__dirname, '../artifacts/audio');
-const prefix = 'phase-fixture-1004-';
+const prefix = process.env.AUDIO_PHASE_EVIDENCE_PREFIX || 'phase-fixture-1004-';
+assert.match(prefix, /^[a-zA-Z0-9-]+$/, 'local phase evidence prefix');
 const scope = 'energy-speed fixture; actual Phaser and keyboard, not normal 12-minute balance/traversal or console coverage';
 const url = 'http://127.0.0.1:8010/?scene=rework&combatLog=1&audioReview=1&debug=1&debugEnergySeconds=60';
 const reportFile = path.join(out, prefix + 'runtime-check.json');
@@ -99,7 +100,7 @@ const result = { date: '2026-10-04', scope, url, query: new URL(url).search,
       // Read-only postupdate snapshots and passive key observations; no mixer wrapper.
       scene.events.on('postupdate', observer.listener);
       for (const type of ['keydown', 'keyup']) document.addEventListener(type, event => {
-        if (!['KeyF', 'KeyM'].includes(event.code)) return;
+        if (!['KeyF', 'KeyM', 'KeyA', 'KeyD', 'Space'].includes(event.code)) return;
         observer.inputs.push({ type, key: event.key, code: event.code, repeat: event.repeat,
           wallMs: performance.now(), focus: document.activeElement?.tagName });
       }, { passive: true });
@@ -164,7 +165,11 @@ const result = { date: '2026-10-04', scope, url, query: new URL(url).search,
     result.resumed = await read(); alive(result.resumed);
     await page.locator('canvas').click({ position: { x: 1000, y: 500 } });
 
+    // Move and jump through actual input to avoid standing in repeated attack lanes.
+    // This is a second real-player attempt; HP, energy and attacks stay untouched.
     const deadline = Date.now() + 180000;
+    let moveKey = 'd', nextTurnAt = Date.now() + 1500, nextJumpAt = Date.now();
+    await page.keyboard.down(moveKey); result.inputs.push({ action: 'D move', wallMs: Date.now() });
     while (true) {
       const state = await read(); alive(state);
       const transitions = state.bgm.transitions || [];
@@ -172,8 +177,18 @@ const result = { date: '2026-10-04', scope, url, query: new URL(url).search,
           transitions.some(row => row.from === 'phase2' && row.to === 'phase3') &&
           state.audio.voices.some(voice => voice.key === 'boss_machine_bed_phase_3_clean' && voice.outputVolume > 0)) break;
       assert(Date.now() < deadline, 'natural energy thresholds did not complete phase1 -> phase2 -> phase3 within the fixture timeout');
+      if (Date.now() >= nextTurnAt) {
+        await page.keyboard.up(moveKey); moveKey = moveKey === 'd' ? 'a' : 'd';
+        await page.keyboard.down(moveKey); nextTurnAt = Date.now() + 1500;
+        result.inputs.push({ action: moveKey.toUpperCase() + ' move', wallMs: Date.now() });
+      }
+      if (Date.now() >= nextJumpAt) {
+        await page.keyboard.down('Space'); await page.waitForTimeout(50); await page.keyboard.up('Space');
+        nextJumpAt = Date.now() + 1100; result.inputs.push({ action: 'Space jump', wallMs: Date.now() });
+      }
       await tapF('natural combat defence while energy drains');
     }
+    await page.keyboard.up(moveKey);
     result.phase3 = await read(); alive(result.phase3);
     await page.waitForTimeout(1200);
     result.final = await read(); alive(result.final);
