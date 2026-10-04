@@ -5,7 +5,7 @@ import { REGIONS, FLOORS } from './regions/shared.js';
 export const SHAFT_JET_TUNING = Object.freeze({
  warning:1800, minWarning:1000, recover:700, cooldown:30000, initialDelay:14000, rest:1200, width:180,
  count:3, minCount:2, maxCount:4, spacing:375, minLayers:1.5, maxLayers:4,
- bottomOffset:40, riseMs:90, risePower:3, sustain:1200, fade:400,
+ riseMs:90, risePower:3, sustain:1200, fade:400,
  firstDamage:100, cap:300, burnDps:50, burnDuration:4000, burnInterval:250,
  slowAmount:.5, slowDuration:2000, learningSamples:8, responseSamples:6,
 });
@@ -30,6 +30,7 @@ export default class FullPortShaftJet {
  }
  emit(name,data){this.s.events.emit?.(`shaft-jet-${name}`,data);}
  inRegion(){const [x,y,w,h]=REGIONS.find(r=>r.id==='west').bounds,p=this.s.player.body;return p.center.x>=x&&p.center.x<x+w&&p.bottom>=y&&p.bottom<=y+h+3;}
+ validTarget(target){const [x,y,w,h]=REGIONS.find(r=>r.id==='west').bounds;return target===undefined||!!target&&Number.isFinite(target.x)&&Number.isFinite(target.y)&&target.x>=x&&target.x<x+w&&target.y>=y&&target.y<=y+h+3;}
  penetratingBusy(){const f=this.s.facilities,k=this.owner.skills;return k?.action?.kind==='piercing'||!!k?.beams?.length||!!f.beams?.length||f.turrets?.some(t=>t.model.owner==='boss'||t.model.state==='linking');}
  choose(){return !this.action&&this.e.clock>=this.readyAt&&this.inRegion()&&this.e.canBossAttack()&&!this.penetratingBusy();}
  profile(){
@@ -39,14 +40,16 @@ export default class FullPortShaftJet {
   const strength=Math.max(0,Math.min(1,Math.max(samples/t.learningSamples,response/t.responseSamples)));
   return {strength,count:strength?Math.round(t.minCount+(t.maxCount-t.minCount)*strength):t.count,warningMs:Math.round(t.warning-(t.warning-t.minWarning)*strength)};
  }
- makeColumns(id,count){
+ makeColumns(id,count,target){
   const t=SHAFT_JET_TUNING,p=this.s.player.body,[left,,width]=REGIONS.find(r=>r.id==='west').bounds;
-  const x=Math.max(left+t.width/2,Math.min(left+width-t.width/2,p.center.x));
+  const x=Math.max(left+t.width/2,Math.min(left+width-t.width/2,target?.x??p.center.x)),feet=target?.y??p.bottom;
   const levels=['T','5F','4F','3F','2F','1F','G','B1','B2'].map(k=>FLOORS[k]).filter(Number.isFinite).sort((a,b)=>a-b);
   const tower=['G','1F','2F','3F','4F','5F'].map(k=>FLOORS[k]).filter(Number.isFinite).sort((a,b)=>a-b);
   const gaps=tower.slice(1).map((y,i)=>y-tower[i]).sort((a,b)=>a-b),storey=gaps[Math.floor(gaps.length/2)];
-  const below=levels.findIndex(y=>y>=p.bottom-3),floor=below<0?levels.length-1:below;
-  const bottomY=levels[Math.min(levels.length-1,floor+1)]+t.bottomOffset;
+  const below=levels.findIndex(y=>y>=feet-3),floor=below<0?levels.length-1:below;
+  // The temporary nozzle and authoritative front share the next floor's top
+  // line. Do not offset into its slab or change the locked x at atrium gaps.
+  const bottomY=levels[Math.min(levels.length-1,floor+1)];
   const xs=[x];for(let n=1;xs.length<count&&n*t.spacing<width;n++)for(const dir of [-1,1]){
    const v=x+dir*n*t.spacing;if(xs.length<count&&v>=left+t.width/2&&v<=left+width-t.width/2)xs.push(v);
   }
@@ -57,9 +60,9 @@ export default class FullPortShaftJet {
    return {id:`${id}-column-${i+1}`,x:v,width:t.width,bottomY,topY,frontY:bottomY,stage:'warning',riseMs:t.riseMs,risePower:t.risePower};
   });
  }
- start(){
-  if(!this.choose())return false;const t=SHAFT_JET_TUNING,profile=this.profile(),id=`shaft-jet-${++this.serial}`;
-  const a=this.action={kind:'shaftJet',id,at:this.e.clock,stage:'warning',hit:false,lifts:new Set(),...profile,columns:this.makeColumns(id,profile.count)};
+ start(options={}){
+  const target=options?.target;if(!this.validTarget(target)||!this.choose())return false;const t=SHAFT_JET_TUNING,profile=this.profile(),id=`shaft-jet-${++this.serial}`;
+  const a=this.action={kind:'shaftJet',id,at:this.e.clock,stage:'warning',hit:false,lifts:new Set(),...profile,columns:this.makeColumns(id,profile.count,target)};
   this.readyAt=this.e.clock+t.cooldown;this.s.boss.body.setVelocity(0,0);this.s.bossTraversal.fx.clear();this.s.boss.play('boss_attack_anim',true);
   const data={castId:id,columns:a.columns.map(({id,x,width,bottomY,topY})=>({id,x,width,bottomY,topY})),warningMs:a.warningMs};
   this.emit('warning',data);this.e.log('shaft-jet-warning',data);this.e.sound('destruction_charge_clean');
