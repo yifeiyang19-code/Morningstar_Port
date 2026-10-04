@@ -145,7 +145,7 @@
     ],
     "repairedMeaning": "六块指定踏面及承托永久接回已有捷径；1720甲板破口、批准残件和受损轮廓保留；不恢复整船完好",
     "construction": "按严格标高从下向上；按钮与热运行状态独立于三态",
-    "repairSystem": "T一次E自动施工；不要求开发动机；技能核心机制尚未接入",
+    "repairSystem": "T一次E自动施工；不要求开发动机；core e8707b1已有正式provider与T委托，本分支未合入且组合实机施工待验",
     "destroyed": "未批准的全船再摧毁态不列入生产；已有箱或桥规则由其owner处理",
     "constructionCollision": "施工中无碰撞；每段完工才登记该段踏面；承托外观始终无碰撞。",
     "futureModuleScope": "未来甲板、船楼、逃生舱和新龙门吊的几何／镜头概念及三态规则另确认；不得将左舱六块修复自动扩到这些模块。"
@@ -159,7 +159,7 @@
       "seconds"
     ],
     "nativeFieldForbidden": true,
-    "secondsStatus": "8/4/4/4/6/4秒为试配，共30秒；待核心联调，不声称正式机制验收",
+    "secondsStatus": "清单8/4/4/4/6/4秒为原试配，共30秒；core e8707b1保留为authoredSeconds，实际每段15世界秒、共90秒；组合实机施工待验",
     "supportMetadataLocation": "modules[].support；不得加入修复段id/rect/order/seconds四字段合同",
     "commitSHA": "06ae0bb748f64988f293d54a9422e172e890a5f2",
     "execution": {

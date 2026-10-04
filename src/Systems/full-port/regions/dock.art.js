@@ -1,7 +1,8 @@
 import {WALL_PARTS,RAMP_PARTS,SHARED_ASSETS} from '../FullPortArtShared.js';
 import captureFullPort from '../FullPortCapture.js';
 import {COMBAT_ZOOM} from '../../CombatView.js';
-import {CABIN,pointInPolygon} from './dock.js';
+import {CABIN,pointInPolygon,DOCK_REPAIR_SUPPORTS} from './dock.js';
+import {DOCK_REPAIR_SEGMENTS} from './dock.repair.js';
 
 const REPAIR_STEP_MS=450;
 const EPS=.01;
@@ -42,8 +43,8 @@ function validTarget(t){
  const y=x=>b.y1+(b.y2-b.y1)*(x-b.x1)/(b.x2-b.x1);
  return Math.min(b.x1,b.x2)<=Math.min(a.x1,a.x2)+EPS&&Math.max(b.x1,b.x2)>=Math.max(a.x1,a.x2)-EPS&&Math.abs(y(a.x1)-a.y1)<EPS&&Math.abs(y(a.x2)-a.y2)<EPS;
 }
-// Keep scene sprites and textures alive while repairing a front-layer fragment.
-function refreshDockTargetArt(s,art,target,image){
+// Keep existing scene sprites and textures alive while repainting a local fragment.
+function refreshDockTargetArt(s,art,target,image,layers=['front']){
  const a=art.bounds({...image,...target.initial}),b=art.bounds({...image,...target.repaired});
  const dirty={x:Math.floor(Math.min(a.x,b.x)),y:Math.floor(Math.min(a.y,b.y))};
  dirty.w=Math.ceil(Math.max(a.x+a.w,b.x+b.w))-dirty.x;
@@ -53,11 +54,12 @@ function refreshDockTargetArt(s,art,target,image){
  const overviewKey=art.overviewTexture;
  const overviewBefore=s.textures.exists(overviewKey)?s.textures.get(overviewKey):null;
  const consumers=[s.miniMap,...(s.overview?.list||[]).filter(o=>o.type==='Image'&&o.texture?.key===overviewKey)].filter(Boolean);
- let frontChunks=0;
- // Platforms and stair fragments are front-layer geometry. Repaint existing
- // CanvasTextures without removing any sprite or creating camera consumers.
+ let frontChunks=0,backChunks=0;
+ const selectedLayers=new Set(layers.filter(layer=>layer==='back'||layer==='front'));
+ // Repaint only selected, intersecting CanvasTextures; retain their consumers.
  for(const {key,entry,texture} of before){
-  if(!key.endsWith('-front'))continue;
+  const layer=key.endsWith('-back')?'back':key.endsWith('-front')?'front':null;
+  if(!selectedLayers.has(layer))continue;
   const view={x:entry.sprite.x,y:entry.sprite.y,w:art.chunkSize,h:art.chunkSize};
   if(!intersects(dirty,view))continue;
   const c=texture.context;
@@ -65,9 +67,9 @@ function refreshDockTargetArt(s,art,target,image){
   try{
    c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';
    c.clearRect(0,0,art.chunkSize,art.chunkSize);
-   c.translate(-view.x,-view.y);art.render(c,view,'front');
+   c.translate(-view.x,-view.y);art.render(c,view,layer);
   }finally{c.restore();}
-  texture.refresh();frontChunks++;
+  texture.refresh();if(layer==='front')frontChunks++;else backChunks++;
  }
  let overviewUpdated=false;
  if(overviewBefore?.context){
@@ -102,7 +104,7 @@ function refreshDockTargetArt(s,art,target,image){
   }finally{art.overviewRendering=oldOverviewRendering;c.restore();}
   t.refresh();overviewUpdated=true;
  }
- const check={target:target.id,frontChunks,chunkCountBefore:before.length,chunkCountAfter:art.chunks.size,
+ const check={target:target.id,frontChunks,backChunks,chunkCountBefore:before.length,chunkCountAfter:art.chunks.size,
   chunkEntriesStable:before.every(q=>art.chunks.get(q.key)===q.entry),
   chunkSpritesStable:before.every(q=>art.chunks.get(q.key)?.sprite===q.sprite&&q.sprite.active!==false),
   chunkTexturesStable:before.every(q=>s.textures.exists(q.key)&&s.textures.get(q.key)===q.texture),
@@ -110,6 +112,29 @@ function refreshDockTargetArt(s,art,target,image){
   overviewConsumersStable:consumers.every(o=>o.texture===overviewBefore),overviewUpdated};
  if(s.dockRuntime)s.dockRuntime.lastRepairRender=check;
  return check;
+}
+
+// Completion is proved by the core's live one-way surface, not by an event alone.
+function revealDockRepairSupports(s,art,data,runtime,change){
+ if(runtime.shuttingDown||data.ship?.dockGreybox?.state==='intact'||change?.region!=='dock'||change.reason!=='repair')return false;
+ const segment=DOCK_REPAIR_SEGMENTS.find(row=>row.id===change.segmentId);
+ if(!segment)return false;
+ const row=data.platforms.find(row=>row.region==='dock'&&row.dockRepairId===segment.id);
+ if(!row||![row.x,row.y,row.w,row.h].every((value,index)=>value===segment.rect[index]))return false;
+ const arena=s.arena,object=arena?.bindings?.get(row.id),rect=arena?.rectBindings?.get(row.id);
+ if(object?.active===false||object?.body?.enable!==true||object.collisionKind!=='platform'||object.oneWayPlatform!==true||
+  !Array.isArray(rect)||rect.length!==4||!arena.platformRects?.includes(rect)||!rect.every((value,index)=>value===segment.rect[index]))return false;
+ const added=[];
+ DOCK_REPAIR_SUPPORTS.forEach((template,index)=>{
+  if(template.dockSupportId!==segment.id)return;
+  const id=-38101-index;
+  if(data.art.some(image=>image.id===id||Object.entries(template).every(([key,value])=>image[key]===value)))return;
+  const image={id,...template};data.art.push(image);runtime.repairSupportRows.add(image);added.push(image);
+ });
+ if(!added.length)return false;
+ const renderChecks=added.map(image=>refreshDockTargetArt(s,art,{id:image.id,initial:image,repaired:image},image,['back','front']));
+ runtime.lastRepairSupportRender={segmentId:segment.id,supportIds:added.map(image=>image.id),renderChecks};
+ return true;
 }
 
 function applyTarget(s,art,target){
@@ -373,8 +398,10 @@ function installDockProduction(art,s,data){
  for(const object of s.children.list)if(oldEngineTextures.has(object.texture?.key))hide(object);
  hide(f.ring);hide(f.engineLabel);
  const runtime={version:3,state:spec.state,repair:'waiting-core',repairMechanismImplemented:false,
-  engineControls:{...controls},routeEntry:[...spec.routeEntry],initialEntryAdapted:false};
+  engineControls:{...controls},routeEntry:[...spec.routeEntry],initialEntryAdapted:false,repairSupportRows:new Set()};
  s.dockProduction=runtime;
+ const repairSupportChange=change=>revealDockRepairSupports(s,art,data,runtime,change);
+ s.events.on('terrain-changed',repairSupportChange);
  const marker=(id,x,y,text)=>{const object=f.label(x,y,text,24).setDepth(7);objects.push(object);return {id,x,y,text};};
  runtime.markers=[];
  const outerWalls=data.solids.filter(row=>row.name==='Ship outer wall upper').sort((a,b)=>a.x-b.x);
@@ -466,6 +493,9 @@ function installDockProduction(art,s,data){
  s.events.on('postupdate',update);update();
  s.events.once('shutdown',()=>{
   runtime.shuttingDown=true;for(const captureButton of captureButtons){captureButton.onclick=null;captureButton.remove();}
+  s.events.off('terrain-changed',repairSupportChange);
+  for(const image of runtime.repairSupportRows){const index=data.art.indexOf(image);if(index>=0)data.art.splice(index,1);}
+  runtime.repairSupportRows.clear();
   s.events.off('postupdate',update);
   if(f.interact===interactDock)f.interact=originalInteract;
   if(s.gotoRegion===gotoDockRegion)s.gotoRegion=originalGoto;
