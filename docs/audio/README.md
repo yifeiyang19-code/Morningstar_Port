@@ -99,4 +99,6 @@ RegionAmbience默认雨远近独立loop，海浪按实际缓存解码时长双�
 
 新专项：check_skill_audio_next.mjs固定da67实际核心方法17组，相关c7三技能源码相同；check_audio_environment.mjs生产Mixer＋内存缓存/声音30组；check_console_audio.mjs严格身份/设备/时钟/取消；check_battle_text_audio.mjs实际AI Queue可选兼容14组；check_audio_crossfade.mjs默认false/真实混音器重叠上限/同key保留。它们不是实机听感或跨分支组合通过。check_audio_cc0_next.mjs的原下载逐字节审计需本地artifacts/audio/cc0-next-source-review和cc0-source-review原ZIP/作者网页；原件/许可/分析/预载/58source增益界检查不放宽。原下载仅取证保存，不属于运行时发布物。
 
-本轮18源测量/试听已通过；新的自然输入录音与原acceptance尚在排队，不把第一批2e94的38步骤/29路线转授。控制台/新三技能/真实字幕的自然联合实机等待正式core/AI组合来源，未冒充已经播放。阶段转换另准备新实机短片，若用已有debugEnergySeconds=60入口，将明确标能源速度fixture，不能替12分钟正常战斗、路线/平衡或控制台证明。
+本轮18源测量/试听通过；新的自然输入next2-1004录音与运行时检查已PASS：真实双D/Space/Q/F/M/R、自然预警−6dB、重开旧voice归零，6.36秒1920×1080双声道完整解码sample peak−10.41dBFS、RMS−30.28dBFS。原next-1004输入FAIL保留，当前原acceptance待窗口，不把第一批2e94的38步骤/29路线转授。控制台/新三技能/真实字幕的自然联合实机等待正式core/AI组合来源，未冒充已经播放。阶段转换另准备新实机短片，若用已有debugEnergySeconds=60入口，将明确标能源速度fixture，不能替12分钟正常战斗、路线/平衡或控制台证明。
+
+阶段新首轮phase-fixture-1004是既有debugEnergySeconds=60能源速度fixture，整体FAIL：两个实际阶段转换已记录误差12.063/9.563ms，随后HP0/defeat，第三底噪淡入与末尾存活未验完。录像/JSON保留FAIL，不删除或冒充自然12分钟平衡。第二轮仅真实A/D/Space移动防御、F/M输入，全部存活/小节/世界声层断言保留，换prefix不覆盖首轮。
