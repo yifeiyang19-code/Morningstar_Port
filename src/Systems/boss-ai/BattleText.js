@@ -251,7 +251,7 @@ export function installBattleText(scene, options = {}) {
       const boss = flow === 'boss';
       pane.style.cssText = `position:absolute;${boss ? 'left' : 'right'}:2%;bottom:8%;width:28%;max-height:18%;overflow:hidden;box-sizing:border-box;padding:.65em .85em;border:1px solid ${boss ? '#6d527a' : '#3b7476'};background:${boss ? '#1c1323ed' : '#102225ed'};color:${boss ? '#e4c9ef' : '#b9eeed'};font-family:${boss ? 'monospace' : 'sans-serif'};line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 2px 10px #0008`;
       panes[flow] = pane;
-      root.append(pane);
+      if(options.renderPanels !== false)root.append(pane);
     }
     if (options.showOptions !== false) {
       const label = doc.createElement('label');

@@ -18,10 +18,11 @@ function startPreview(port=8012){
       if(file===path.join(root,'src','main.js')){
         const marker='new Phaser.Game(config);',source=bytes.toString('utf8');
         if(source.split(marker).length!==2){res.writeHead(500).end('Preview bootstrap marker changed');return;}
-        data=source.replace(marker,`const bossAiGame = new Phaser.Game(config);
-import { installCunningGame } from './Systems/boss-ai/CunningBootstrap.js';
-const bossAiParams = new URLSearchParams(location.search);
+        data=source.replace(marker,`const bossAiParams = new URLSearchParams(location.search);
 const bossAiDiagnostic = bossAiParams.get('debug')==='1' && bossAiParams.get('cunningPhase')==='II';
+if(bossAiDiagnostic)config.fps={...config.fps,forceSetTimeOut:true};
+const bossAiGame = new Phaser.Game(config);
+import { installCunningGame } from './Systems/boss-ai/CunningBootstrap.js';
 installCunningGame(bossAiGame, bossAiDiagnostic?{phaseOverride:()=> 'II',diagnosticSinglePloy:true}:{});
 import { installCunningPreviewControls } from './Systems/boss-ai/CunningPreviewControls.js';
 if(bossAiDiagnostic)bossAiGame.events.on('poststep',()=>{const s=bossAiGame.scene.getScene('FullPortScene');if(s?.ready&&s.cunning&&!s.cunningControls){s.cunningControls=true;installCunningPreviewControls(s);s.events.once('shutdown',()=>{s.cunningControls=false;});}});

@@ -184,12 +184,15 @@ check('routing behind the original boss is a visible crack', () => {
   assert.equal(f.controller.history.at(-1).result, 'evaded');
   assert.equal(f.controller.history.at(-1).reason, 'player-crossed-behind');
 });
-check('native reposition to the other side cancels the directional layout', () => {
+check('native rush crossing the player does not fabricate a player crack', () => {
   const f = ployFixture(); startPloy(f);
   f.controller.observe('pressure-ended', { attack: 'scare' }); f.tick();
-  f.geometry.bossX = 700; assert.equal(f.controller.select(16), null);
-  assert.equal(f.controller.history.at(-1).reason, 'boss-side-changed');
-  assert.equal(f.calls.length, 1);
+  f.geometry.bossX = 700; f.controller.select(16);
+  assert.equal(f.controller.history.length, 0);
+  assert.equal(f.calls.length, 2);
+  assert.equal(f.calls[1].skill, 'shaftJet');
+  f.geometry.playerX = 59; f.controller.current.stage='waiting'; f.tick();
+  assert.equal(f.controller.history.at(-1).reason, 'player-crossed-behind');
 });
 check('setup Parry and real environmental hits count once as countered', () => {
   for (const [kind, data] of [['parry-success', {}], ['pressure-cancelled', { attack: 'scare', reason: 'parried' }],
@@ -361,5 +364,3 @@ check('bootstrap attaches only to ready formal scene and unregisters its game po
 });
 console.log(`${passed} passed, ${failed} failed; pure fixtures only, actual player acceptance required.`);
 if (failed) process.exitCode = 1;
-
-

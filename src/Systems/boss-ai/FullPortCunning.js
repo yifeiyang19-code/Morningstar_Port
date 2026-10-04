@@ -38,7 +38,6 @@ export default class FullPortCunning {
     if(q){
       if(q.stage!=='waiting')return null;
       const g=this.a.geometry();
-      if(Math.sign(g.playerX-g.bossX)!==q.direction){this.end('evaded','boss-side-changed');return null;}
       if(!this.a.canSpring()){this.end('aborted','spring-unavailable');return null;}
       const target={x:g.playerX,y:g.playerY},cast=this.a.cast('shaftJet',target,q.sequenceId);
       if(!cast?.accepted){this.end('aborted',cast?.reason??'spring-rejected');return null;}
@@ -103,7 +102,7 @@ export function installFullPortCunning(scene,options={}){
     originalLog.call(e,kind,data);scene.events.emit(kind,data);options.emit?.(kind,data);
   }});
   const wrappedSelect=function(delta){const selected=controller.select(delta);return selected===null?(options.diagnosticSinglePloy?false:originalSelect.call(this,delta)):selected;};
-  const wrappedLog=function(kind,data){const result=originalLog.call(this,kind,data);controller.observe(kind,data);return result;};
+  const wrappedLog=function(kind,data){const result=originalLog.call(this,kind,data);controller.observe(kind,data);scene.events.emit('boss-ai-observation',{...data,kind,at:e.clock});return result;};
   p.selectAttack=wrappedSelect;e.log=wrappedLog;
   const tick=()=>controller.tick();scene.events.on('preupdate',tick);
   const installed={e,controller,adapter,snapshot:()=>controller.snapshot(),destroy(){
