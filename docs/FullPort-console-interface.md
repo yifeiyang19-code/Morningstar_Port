@@ -16,8 +16,9 @@
 | `availability(key, params = {})` | `{key,cost,enabled,status,reason,remainingMs}`；状态 `pending` / `ready` / `power` / `rage` / `busy` / `offline`；设备剩余时间使用世界毫秒 |
 | `begin(key, {mode = 'tap'})` | 单个待完成操作，模式 `tap` / `hold`；仅有真实注册效果、足够电量且可用时成功 |
 | `progress(key, value)` | 通知当前同键的真实界面进度；蓄力值、角度、档位或路线点保持原数据，不按世界时间推算 |
+| `cancelPending(reason = 'manual')` | 仅取消未发动的待操作，返回是否真的取消。保持面板打开、操作锁、×0.20、电量和已运行设备；没有待操作时不发事件 |
 | `fire(key, params = {})` | 同步效果实际成功后才扣电并发 `console-key-fire`。未注册效果时拒绝为`busy`（显示`pending`）；暂停/巡览/结束、非法参数或设备运行期间拒绝且不扣电 |
-| `selectRegion(from, to)` | console-ui完成合法七区域切换后调用；发通知，核心不控制镜头、切换动画或区域索引 |
+| `selectRegion(from, to)` | console-ui完成合法七区域切换后调用；先取消旧目标再发区域通知，核心不控制镜头、切换动画或区域索引 |
 | `destroy()` | 关闭、清待操作与效果注册，移除关闭监听；重复调用安全 |
 
 电池容量 100，每世界秒回 1；打开面板和断电期间不恢复。状态切换先结算之前时间段，跨越断电结束的大间隔只计恢复供电后的部分，没有开关面板后补回电的积压。推荐值集中在 `CONSOLE_TUNING`：互动距离190、基线容差100、恢复1/s；键1–6默认耗电20/70/15/50/30/30，天基炮40、临时平台10，供电每路5，加热低/中/高30/50/70。默认供电沿用已确认G/电梯/往返平台三路；任务书标明未确认的第四路“右塔平台稳定”暂不注册、不扣费，已通过信箱单独提交用户决定。恢复速度与功能耗电仍按任务书推荐值保留待用户调整。
@@ -94,11 +95,14 @@ scene.consoleRules.close('hit');
 | `console-region` | `{from, to}` |
 | `console-key-begin` | `{key, mode: 'tap' \| 'hold'}` |
 | `console-key-progress` | `{key, progress}` |
+| `console-key-cancel` | `{key, mode, reason}`；真实未完成操作取消时一次，关闭/切区时先于close/region |
 | `console-key-fire` | `{key, cost, params}`；仅真实成功后发送 |
 | `console-key-reject` | `{key, reason: 'power' \| 'rage' \| 'busy' \| 'offline'}`；开面板自身被拒绝时 `key:null` |
 | `console-power` | `{power}`；仅电量改变时发送 |
 
 以上事件都通过 `scene.events` 发出，统一增加 `{consoleId, source:'core', previewData:false, worldMs, uiMs}`；数字键的 `key` 保持数字。特效/音频根据 `source` 与 `consoleId` 订阅。双时钟倍率的专用事件保持 `world-time-scale`，由 `scene.clocks` 发出。重复打开/关闭不产生第二套事件。
+
+2026-10-04取消接口补齐：UI在缩放、右拖、调整尺寸、目标被拒绝等改变取景/操作的时机调用`cancelPending('zoom'|'pan'|'resize'|'target-rejected'|'manual')`，不用写`pending`或关开面板模拟取消。`selectRegion`自动用`region`取消；`close`自动用原manual/hit/offline原因取消。成功fire后已没有待操作，取消不能撤销世界效果或返电。`console-key-cancel`是任务书“未完成操作取消不扣电”的生命周期补充，不是新功能或新的拒绝原因；原八类面板事件与字段保持。
 
 2026-10-03 地形接口：监听`terrain-changed {source:'core',worldMs,version,region,bounds:[x,y,w,h],reason:'repair'|'cut',segmentId?,rootId?}`使与世界脏矩形相交的主屏复制块重新取样；恢复物理、导航、美术成功后才发送repair，实际切割后发送cut。`snapshot().terrainRevision`与事件version同源，可检测未打开面板时漏掉的变化。修复小队独立于控制台，规则与五类事件见[接入协议](Boss-skills-integration.md)。
 
