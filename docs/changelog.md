@@ -6,6 +6,7 @@
 - 提取静态repaired已有七个后景模板供动态完成复用；原坐标、颜色、层和正ID完全保持。地图收到dock修复terrain-changed后，再核对真实启用one-way平台及绑定矩形，才加对应无碰撞承托；负ID -38101..-38107、不重复、不提前造碰撞。仅刷新相交back/front及overview既有纹理，关场只退订和删除自己新增的七行，未修改核心、邻区或公共汇总。
 - 自身四态与批准098d975灰盒/美术/正ID逐对象比较PASS，仅排除Claude003授权的两块精确岸基；本地check-default-dock-supports-final.json。支撑mock覆盖缺失/未完工/禁用/错绑定/重复/未知/static去重、精确七模板、back/front和overview身份、旧front-only与关场清理，check-dock-repair-supports-001.log全PASS。d944爆炸巡览/Q整段不变；语法与diff检查PASS，LFS仍1155项，无媒体提交。
 - e870固定源码既有112项及覆盖d944地图的31项纯检查PASS；两方production/provider内存组合修正后16/16 PASS。初次失败保留在repair-provider-core-e8707b-own-d944ad5.json/log：假玩家被真实Dock初始化移回14500后未放到T，且JSON依赖误当JS；只修夹具初始位置/JSON读取，不改生产或删除断言。修正证据另存-corrected.json/log，精确发现动态完工原本缺七支撑，本次接图解决接口缺口。此证据使用假scene/renderer，不算真实E施工、全船路线、热态撤离或性能验收；新版组合实机仍排队。
+- 固定own94af0a0+core e870最终支撑组合24/24 PASS（23功能契约＋源码核对）：完成顺序承托数2→3→4→5→6→7，实际完工前0；重复事件不新增/重绘，T和标签同步、纹理/行身份及清理保持，六块完工碰撞关场不被承托清理删除。证据repair-support-core-e8707b-own-94af0a0-final-04.json/log；02/03的VM数组跨域原型比较及CRLF/LF元数据误报保留，只修夹具引用断言/规范化内容核对，未改生产。仍是假canvas/body后端执行真实core注册流程，不算实机动态或FPS通过。
 - 已按预授权将原通过dock-heat-zones.html的P/S1/S2/S3/S4 boxes交boss-core，并补录design-spec3.5；源SHA256 c5ba73d6277ce2ed1cf67d393105b30cc515432b499bd3459bd1fd32b5172b2a。功能包络不改碰撞/CABIN，S4塔框不授权新船楼实体；图示阶段非连续曲线公式。e870只适配主区几何，五区20/40热规则仍待实现。长板两端座可能被板面遮住，正式可见承梁/嵌接仍需素材，未宣称可见性或观感通过；未合并main/推送。
 
 ## 2026-10-04 map-dock：封闭岸基空带实体封堵（已实现待验收）
