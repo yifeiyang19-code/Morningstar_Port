@@ -10,6 +10,7 @@ export default class FullPortConsoleView {
  constructor(scene,panel){
   this.s=scene;this.panel=panel;this.instance=++nextInstance;this.layout=consolePanelLayout(scene.scale.width,scene.scale.height);
   this.objects=new Set();this.uiObjects=new Set();this.previewObjects=new Set();this.chunks=new Map();this.fans=new Map();this.routed=new WeakSet();this.texturePrefix=`console-preview-${this.instance}-`;this.terrainRevision=0;this.renderedTerrainRevision=0;this.terrainDirty=false;this.terrainDrawCount=0;this.lastTerrainDrawFrame=-1;this.lastTerrainDrawPhase=null;this.thumbnailTerrain=null;this.thumbnailRenderCount=0;this.thumbnailTextureKey=`console-thumbnail-${this.instance}`;this.lastDirtySource=null;this.lastDirtyFrame=-1;this.terrainObservers=[];this.chunkSize=scene.art.chunkSize;this.originalWidth=this.layout.width;this.originalHeight=this.layout.height;this.baseLayout=this.layout;this.disposed=false;this.feedCache={};this.requestedMainView=null;this.coveredCameras=[];this.coveredTemporarilyReleased=false;this.coveredViewFrame=-1;this.filteredTextObjects=new Set();this.originalFanObjects=new Set((scene.art.fans||[]).flatMap(f=>[f.housing,f.rotor,f.grille]));
+  this.rasterPixelSpan=0;this.rasterScale=0;this.maxFeedZoom=0;this.rasterGeneration=0;
   const {width,height}=this.layout;
   this.backgroundCamera=scene.cameras.add(0,0,width,height,false,`console-background-${this.instance}`).setScroll(0,0);
   const a=this.layout.main,b=this.layout.room;
@@ -31,7 +32,7 @@ export default class FullPortConsoleView {
    const r=this.layout[name],key=`console-feed-${this.instance}-${name}`,texture=this.s.textures.addDynamicTexture(key,Math.ceil(r.width),Math.ceil(r.height));
    texture.camera.id=this[`${name}Camera`].id;texture.camera.roundPixels=true;
    const image=this.s.add.image(r.x,r.y,key).setOrigin(0).setDisplaySize(r.width,r.height);this.frontRoot.addAt(image,0);
-   this.feedCache[name]={texture,image,key,renderCount:0,reusedFrames:0,lastRenderRealMs:-Infinity,nextRenderRealMs:-Infinity,lastRenderFrame:-1,lastForceReason:null,viewSignature:null,terrainRevision:-1,actorPoints:null};
+   this.feedCache[name]={texture,image,key,renderCount:0,reusedFrames:0,lastRenderRealMs:-Infinity,nextRenderRealMs:-Infinity,lastRenderFrame:-1,lastForceReason:null,viewSignature:null,preparedViewSignature:null,terrainRevision:-1,actorPoints:null,pixelScale:0};
   }
  }
  suspendCoveredCameras(){
@@ -51,20 +52,30 @@ export default class FullPortConsoleView {
  }
  showCameras(){this.suspendCoveredCameras();this.backgroundCamera.setVisible(true);this.foregroundCamera.setVisible(true);this.mainCamera.setVisible(false);this.roomCamera.setVisible(false);}
  realNow(){return globalThis.performance?.now?.()??this.s.game.loop.time;}
+ prepareFeedViews(){
+  this.applyView(this.requestedMainView);this.applyRoom();
+  return ['main','room'].map(name=>{
+   const feed=this.feedCache[name],texture=feed.texture,c=texture.camera,r=this.layout[name],v=this[`${name}Camera`].worldView;
+   const width=Math.max(1,Math.ceil(r.width)),height=Math.max(1,Math.ceil(r.height));
+   if(texture.width!==width||texture.height!==height){texture.setSize(width,height);feed.image.setTexture(feed.key);feed.preparedViewSignature=null;}
+   const display=this.baseLayout[name];feed.image.setDisplaySize(display.width,display.height);
+   const signature=[v.x,v.y,v.width,v.height,width,height].join('|');
+   // Preparing an unchanged view must not clear the retained 20Hz renderList.
+   if(feed.preparedViewSignature!==signature){c.setZoom(width/v.width,height/v.height).centerOn(v.x+v.width/2,v.y+v.height/2);c.preRender();feed.preparedViewSignature=signature;feed.viewSignature=null;}
+   const actual=c.worldView;feed.pixelScale=Math.max(width/actual.width,height/actual.height);
+   return {name,x:actual.x,y:actual.y,width:actual.width,height:actual.height,pixelScale:feed.pixelScale};
+  });
+ }
  refreshFeeds(terrainChanged=false){
   if(this.disposed||!this.panel.open||!this.requestedMainView)return;
-  this.applyView(this.requestedMainView);this.applyRoom();
+  const views=this.prepareFeedViews();this.ensureChunks(views);this.syncFans(views);this.route();
   const now=this.realNow();
-  for(const name of ['main','room']){
-   const feed=this.feedCache[name],source=this[`${name}Camera`],r=this.layout[name],v=source.worldView;
+  for(const v of views){
+   const name=v.name,feed=this.feedCache[name],r=this.layout[name];
    const signature=[v.x,v.y,v.width,v.height,r.width,r.height].join('|');
    const reason=terrainChanged||feed.terrainRevision!==this.terrainRevision?'terrain':feed.viewSignature!==signature?'view':null;
    if(!reason&&now<feed.nextRenderRealMs){feed.reusedFrames++;continue;}
-   const width=Math.ceil(r.width),height=Math.ceil(r.height),texture=feed.texture,c=texture.camera;
-   if(texture.width!==width||texture.height!==height){texture.setSize(width,height);feed.image.setTexture(feed.key);}
-   // Frame dimensions change with the texture; recalculate the image scale afterwards.
-   const display=this.baseLayout[name];feed.image.setDisplaySize(display.width,display.height);
-   c.setZoom(width/v.width,height/v.height).centerOn(v.x+v.width/2,v.y+v.height/2);c.preRender();
+   const texture=feed.texture,c=texture.camera;c.preRender();
    // Arrays bypass DynamicTexture's willRender check, so filter explicitly before drawing.
    const entries=this.s.children.list.filter(o=>!this.uiObjects.has(o)&&o.type!=='Text'&&o.type!=='BitmapText'&&!this.originalFanObjects.has(o)&&!o.getData?.('westScaleReference')&&o.willRender?.(c));
    const visible=entries.filter(o=>{if((o.type!=='Image'&&o.type!=='Sprite')||o.scrollFactorX!==1||o.scrollFactorY!==1)return true;const b=o.getBounds();return b.right>=v.x&&b.x<=v.x+v.width&&b.bottom>=v.y&&b.y<=v.y+v.height;});
@@ -120,6 +131,7 @@ export default class FullPortConsoleView {
  owns(object){return this.objects.has(object)||this.uiObjects.has(object)||this.previewObjects.has(object);}
  route(){
   if(this.disposed)return;
+  for(const o of this.filteredTextObjects)if(!o.scene)this.filteredTextObjects.delete(o);
   const roots=new Set(this.s.uiRoots||[]);
   const filterText=o=>{if(this.uiObjects.has(o))return;if(o.type==='Text'||o.type==='BitmapText'){o.cameraFilter=(o.cameraFilter||0)|this.mainCamera.id|this.roomCamera.id;this.filteredTextObjects.add(o);}for(const child of o.list||[])filterText(child);};
   for(const o of this.s.children.list){
@@ -147,7 +159,7 @@ export default class FullPortConsoleView {
    const feed=this.feedCache[name],actual=l[name],r=this.baseLayout[name],width=Math.ceil(actual.width),height=Math.ceil(actual.height);
    if(feed.texture.width!==width||feed.texture.height!==height){feed.texture.setSize(width,height);feed.image.setTexture(feed.key);}
    // Parent roots apply the canvas ratio; image dimensions stay in the original UI coordinates.
-   feed.image.setPosition(r.x,r.y).setDisplaySize(r.width,r.height);feed.viewSignature=null;
+   feed.image.setPosition(r.x,r.y).setDisplaySize(r.width,r.height);feed.viewSignature=null;feed.preparedViewSignature=null;
   }
  }
  applyView(view){this.mainCamera.setZoom(view.zoom);this.mainCamera.centerOn(view.centerX,view.centerY);this.mainCamera.preRender();}
@@ -159,7 +171,7 @@ export default class FullPortConsoleView {
  update(uiNow,model){
   if(this.disposed)return;
   this.route();if(!this.panel.open)return;
-  this.requestedMainView=model.mainView;this.applyView(model.mainView);this.applyRoom();this.ensureChunks([model.mainView,this.roomCamera.worldView]);this.syncFans([model.mainView,this.roomCamera.worldView]);this.route();
+  this.requestedMainView=model.mainView;const views=this.prepareFeedViews();this.ensureChunks(views);this.syncFans(views);this.route();
   const region=CONSOLE_REGIONS[model.regionIndex],l=this.baseLayout,u=l.unit;
   this.powerText.setText(`POWER ${Math.round(model.state.power)}`);
   this.worldText.setText(`WORLD TIME\nx${Number(model.state.worldScale).toFixed(2)}`);
@@ -207,20 +219,28 @@ export default class FullPortConsoleView {
  }
  ensureChunks(views){
   const n=this.chunkSize,needed=new Set(),maxX=WORLD.width,maxY=WORLD.height;
-  for(const view of views)for(let ix=Math.max(0,Math.floor(view.x/n));ix<=Math.min(Math.ceil(maxX/n)-1,Math.floor((view.x+view.width-.01)/n));ix++)for(let iy=Math.max(0,Math.floor(view.y/n));iy<=Math.min(Math.ceil(maxY/n)-1,Math.floor((view.y+view.height-.01)/n));iy++)for(const layer of ['back','front']){
+  this.maxFeedZoom=Math.max(...views.map(view=>view.pixelScale));
+  const pixelSpan=Math.max(1,Math.min(n,Math.ceil(n*this.maxFeedZoom))),pixelScale=pixelSpan/n;
+  if(pixelSpan!==this.rasterPixelSpan){
+   // CanvasTexture.setSize retains its old imageData buffer; destroy every copy.
+   this.clearChunks();this.rasterPixelSpan=pixelSpan;this.rasterScale=pixelScale;this.rasterGeneration++;
+   for(const feed of Object.values(this.feedCache))feed.viewSignature=null;
+  }
+  for(const view of views)for(let ix=Math.max(0,Math.floor(view.x/n));ix<=Math.min(Math.ceil(maxX/n)-1,Math.ceil((view.x+view.width)/n)-1);ix++)for(let iy=Math.max(0,Math.floor(view.y/n));iy<=Math.min(Math.ceil(maxY/n)-1,Math.ceil((view.y+view.height)/n)-1);iy++)for(const layer of ['back','front']){
    const key=`${this.texturePrefix}${ix}-${iy}-${layer}`;needed.add(key);
    if(this.chunks.has(key))continue;
    const x=ix*n,y=iy*n,w=Math.min(n,maxX-x),h=Math.min(n,maxY-y);
-   const texture=this.s.textures.createCanvas(key,w,h);
-   const sprite=this.s.add.image(x,y,key).setOrigin(0).setDepth(layer==='back'?-80:24);
-   this.objects.add(sprite);this.previewObjects.add(sprite);const chunk={key,sprite,texture,x,y,w,h,layer};this.chunks.set(key,chunk);this.drawChunk(chunk);
+   const rasterWidth=Math.ceil(w*pixelScale),rasterHeight=Math.ceil(h*pixelScale),rasterX=x*pixelScale,rasterY=y*pixelScale;
+   const texture=this.s.textures.createCanvas(key,rasterWidth,rasterHeight);texture.setFilter(1);
+   const sprite=this.s.add.image(x,y,key).setOrigin(0).setDisplaySize(w,h).setDepth(layer==='back'?-80:24);
+   this.objects.add(sprite);this.previewObjects.add(sprite);const chunk={key,sprite,texture,x,y,w,h,layer,pixelScale,rasterX,rasterY,rasterWidth,rasterHeight,nativeBuffer:true};this.chunks.set(key,chunk);this.drawChunk(chunk);
   }
   for(const [key,chunk] of this.chunks)if(!needed.has(key))this.removeChunk(key,chunk);
   // Terrain notifications are coalesced into this frame's visible copied chunks.
   if(!this.terrainDirty)this.renderedTerrainRevision=this.terrainRevision;
  }
  drawChunk(chunk,phase='creation'){
-  const c=chunk.texture.context;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,chunk.w,chunk.h);c.save();c.translate(-chunk.x,-chunk.y);this.renderTerrain(c,{x:chunk.x,y:chunk.y,w:chunk.w,h:chunk.h},chunk.layer);c.restore();chunk.texture.refresh();chunk.terrainRevision=this.terrainRevision;this.terrainDrawCount++;this.lastTerrainDrawFrame=this.s.game?.loop?.frame??-1;this.lastTerrainDrawPhase=phase;
+  const c=chunk.texture.context;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,chunk.rasterWidth,chunk.rasterHeight);c.imageSmoothingEnabled=false;c.save();c.scale(chunk.pixelScale,chunk.pixelScale);c.translate(-chunk.x,-chunk.y);this.renderTerrain(c,{x:chunk.x,y:chunk.y,w:chunk.w,h:chunk.h},chunk.layer);c.restore();chunk.texture.refresh();chunk.terrainRevision=this.terrainRevision;this.terrainDrawCount++;this.lastTerrainDrawFrame=this.s.game?.loop?.frame??-1;this.lastTerrainDrawPhase=phase;
  }
  removeChunk(key,chunk){chunk.sprite.destroy();this.objects.delete(chunk.sprite);this.previewObjects.delete(chunk.sprite);this.s.textures.remove(key);this.chunks.delete(key);}
  flushTerrain(){
@@ -256,11 +276,27 @@ export default class FullPortConsoleView {
   for(const [fan,copies] of this.fans)if(!visible.has(fan)){copies.forEach(o=>{o.destroy();this.objects.delete(o);this.previewObjects.delete(o);});this.fans.delete(fan);}
  }
  clearFans(){for(const copies of this.fans.values())copies.forEach(o=>{o.destroy();this.objects.delete(o);this.previewObjects.delete(o);});this.fans.clear();}
+ terrainCacheSnapshot(){
+  let rasterCanvasBytes=0,readbackBytes=0,copiedWorldPixels=0,uniqueWorldPixels=0,left=Infinity,top=Infinity,right=-Infinity,bottom=-Infinity;
+  const footprints=new Set(),chunks=[];
+  for(const chunk of this.chunks.values()){
+   const {key,x,y,w,h,layer,pixelScale,rasterX,rasterY,nativeBuffer}=chunk,canvas=chunk.texture.context.canvas,bounds=chunk.sprite.getBounds();
+   const canvasBytes=canvas.width*canvas.height*4;
+   // imageData, data and pixels share this same retained readback buffer.
+   const bufferBytes=chunk.texture.imageData?.data?.byteLength??chunk.texture.data?.byteLength??chunk.texture.buffer?.byteLength??0;
+   rasterCanvasBytes+=canvasBytes;readbackBytes+=bufferBytes;copiedWorldPixels+=w*h;
+   const footprint=[x,y,w,h].join('|');if(!footprints.has(footprint)){footprints.add(footprint);uniqueWorldPixels+=w*h;}
+   left=Math.min(left,x);top=Math.min(top,y);right=Math.max(right,x+w);bottom=Math.max(bottom,y+h);
+   chunks.push({key,x,y,w,h,layer,pixelScale,rasterX,rasterY,rasterWidth:canvas.width,rasterHeight:canvas.height,nativeBuffer,rasterCanvasBytes:canvasBytes,readbackBytes:bufferBytes,spriteScaleX:chunk.sprite.scaleX,spriteScaleY:chunk.sprite.scaleY,spriteBounds:{x:bounds.x,y:bounds.y,width:bounds.width,height:bounds.height}});
+  }
+  return {strategy:'shared-feed-raster',chunkSize:this.chunkSize,pixelSpan:this.rasterPixelSpan,pixelScale:this.rasterScale,maxFeedZoom:this.maxFeedZoom,generation:this.rasterGeneration,chunkCount:chunks.length,rasterCanvasBytes,readbackBytes,worldCanvasBytes:copiedWorldPixels*4,worldFootprint:{worldWidth:WORLD.width,worldHeight:WORLD.height,copiedWorldPixels,uniqueWorldPixels,bounds:chunks.length?{x:left,y:top,width:right-left,height:bottom-top}:null},chunks};
+ }
  snapshot(){
   const main=cameraSnapshot(this.mainCamera),room=cameraSnapshot(this.roomCamera);
   const actors=name=>{const c=this.feedCache[name].texture.camera;return {player:c.renderList?.includes(this.s.player)||false,boss:c.renderList?.includes(this.s.boss)||false};};
-  const feeds=Object.fromEntries(Object.entries(this.feedCache).map(([name,f])=>[name,{textureKey:f.key,renderCount:f.renderCount,reusedFrames:f.reusedFrames,lastRenderRealMs:f.lastRenderRealMs,nextRenderRealMs:f.nextRenderRealMs,lastRenderFrame:f.lastRenderFrame,lastForceReason:f.lastForceReason,terrainRevision:f.terrainRevision,width:f.texture.width,height:f.texture.height,renderListCount:f.texture.camera.renderList.length,actorPoints:f.actorPoints,debugTextCount:f.texture.camera.renderList.filter(o=>o.type==='Text'||o.type==='BitmapText').length}]));
-  return {coveredWorld:{active:!!this.coveredCameras.length&&!this.coveredTemporarilyReleased,temporarilyReleased:this.coveredTemporarilyReleased,maintainViewFrame:this.coveredViewFrame,cameras:this.coveredCameras.map(c=>({name:c.name,id:c.camera.id,originalVisible:c.originalVisible,currentVisible:c.camera.visible}))},opaquePanel:{rect:{x:0,y:0,width:this.layout.width,height:this.layout.height},visible:this.backRoot.visible&&this.backgroundCamera.visible,alpha:this.backRoot.alpha,fillAlpha:1},feedCache:{refreshMs:CONSOLE_UI.feedRefreshMs,cadence:'fixed-phase-skip-missed',source:'DynamicTexture',...feeds},debugLabels:{terrainFiltered:true,worldTextFiltered:true},terrain:{revision:this.terrainRevision,renderedRevision:this.renderedTerrainRevision,lastDrawFrame:this.lastTerrainDrawFrame,lastDrawPhase:this.lastTerrainDrawPhase,flushPhase:'prerender',preRenderListener:!this.disposed,drawCount:this.terrainDrawCount,pendingDirty:this.terrainDirty,lastDirtySource:this.lastDirtySource,lastDirtyFrame:this.lastDirtyFrame,observerCount:this.terrainObservers.length},miniMap:this.miniMap?{...this.miniMap,rect:{...this.miniMap.rect},stripRect:{...this.miniMap.stripRect},navigator:{...this.miniMap.navigator,range:[...this.miniMap.navigator.range],rect:{...this.miniMap.navigator.rect},viewport:{...this.miniMap.navigator.viewport},player:{...this.miniMap.navigator.player},boss:{...this.miniMap.navigator.boss},endpoints:[...this.miniMap.navigator.endpoints]},frameBounds:[...this.miniMap.frameBounds],viewport:{...this.miniMap.viewport},player:{...this.miniMap.player},boss:{...this.miniMap.boss},terrain:this.thumbnailTerrain?{...this.thumbnailTerrain}:null}:null,cameras:{main,room,background:cameraSnapshot(this.backgroundCamera),ui:cameraSnapshot(this.foregroundCamera)},renderActors:{main:actors('main'),room:actors('room')},objects:{total:this.objects.size,cachedFeeds:Object.keys(this.feedCache).length,previewChunks:this.chunks.size,fanCopies:this.fans.size*3,uiTexts:this.texts.length},ownedCameraBits:this.cameraBits,layout:this.layout};
+  const feeds=Object.fromEntries(Object.entries(this.feedCache).map(([name,f])=>[name,{textureKey:f.key,renderCount:f.renderCount,reusedFrames:f.reusedFrames,lastRenderRealMs:f.lastRenderRealMs,nextRenderRealMs:f.nextRenderRealMs,lastRenderFrame:f.lastRenderFrame,lastForceReason:f.lastForceReason,terrainRevision:f.terrainRevision,width:f.texture.width,height:f.texture.height,pixelScale:f.pixelScale,worldView:{x:f.texture.camera.worldView.x,y:f.texture.camera.worldView.y,width:f.texture.camera.worldView.width,height:f.texture.camera.worldView.height},renderListCount:f.texture.camera.renderList.length,actorPoints:f.actorPoints,debugTextCount:f.texture.camera.renderList.filter(o=>o.type==='Text'||o.type==='BitmapText').length}]));
+  const terrainCache=this.terrainCacheSnapshot();
+  return {coveredWorld:{active:!!this.coveredCameras.length&&!this.coveredTemporarilyReleased,temporarilyReleased:this.coveredTemporarilyReleased,maintainViewFrame:this.coveredViewFrame,cameras:this.coveredCameras.map(c=>({name:c.name,id:c.camera.id,originalVisible:c.originalVisible,currentVisible:c.camera.visible}))},opaquePanel:{rect:{x:0,y:0,width:this.layout.width,height:this.layout.height},visible:this.backRoot.visible&&this.backgroundCamera.visible,alpha:this.backRoot.alpha,fillAlpha:1},feedCache:{refreshMs:CONSOLE_UI.feedRefreshMs,cadence:'fixed-phase-skip-missed',source:'DynamicTexture',...feeds},debugLabels:{terrainFiltered:true,worldTextFiltered:true},terrainCache,terrain:{revision:this.terrainRevision,renderedRevision:this.renderedTerrainRevision,lastDrawFrame:this.lastTerrainDrawFrame,lastDrawPhase:this.lastTerrainDrawPhase,flushPhase:'prerender',preRenderListener:!this.disposed,drawCount:this.terrainDrawCount,pendingDirty:this.terrainDirty,lastDirtySource:this.lastDirtySource,lastDirtyFrame:this.lastDirtyFrame,observerCount:this.terrainObservers.length},miniMap:this.miniMap?{...this.miniMap,rect:{...this.miniMap.rect},stripRect:{...this.miniMap.stripRect},navigator:{...this.miniMap.navigator,range:[...this.miniMap.navigator.range],rect:{...this.miniMap.navigator.rect},viewport:{...this.miniMap.navigator.viewport},player:{...this.miniMap.navigator.player},boss:{...this.miniMap.navigator.boss},endpoints:[...this.miniMap.navigator.endpoints]},frameBounds:[...this.miniMap.frameBounds],viewport:{...this.miniMap.viewport},player:{...this.miniMap.player},boss:{...this.miniMap.boss},terrain:this.thumbnailTerrain?{...this.thumbnailTerrain}:null}:null,cameras:{main,room,background:cameraSnapshot(this.backgroundCamera),ui:cameraSnapshot(this.foregroundCamera)},renderActors:{main:actors('main'),room:actors('room')},objects:{total:this.objects.size,cachedFeeds:Object.keys(this.feedCache).length,previewChunks:this.chunks.size,fanCopies:this.fans.size*3,uiTexts:this.texts.length},ownedCameraBits:this.cameraBits,layout:this.layout};
  }
  destroy(){
   if(this.disposed)return;this.disposed=true;this.resumeCoveredCameras();this.stopObservingTerrain();this.clearChunks();this.clearFans();
