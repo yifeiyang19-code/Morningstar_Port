@@ -97,6 +97,7 @@ export default class BlinkBait {
     }
     if (this.a.paused() || !q) return;
     if (this.a.region() !== 'cargo') { this.end('aborted', 'region-changed'); return; }
+    if (q.pendingSetupCancel) { this.end('aborted', 'magnetic-clear-cancelled'); return; }
     if (q.finished) { this.end(q.hit ? 'hit' : 'evaded', 'native-cast-complete'); return; }
     if (now - q.at >= this.t.sequenceTimeout) { this.end('aborted', 'sequence-timeout'); return; }
     const skill = q.stage === 'spring' ? 'slaughter' : 'magnetic';
@@ -104,7 +105,12 @@ export default class BlinkBait {
     if (!state?.known || typeof state.active !== 'boolean' || typeof state.dangerous !== 'boolean') {
       this.blockedReason = 'missing-authoritative-cast-state'; this.end('aborted', this.blockedReason); return;
     }
-    if (state.status === 'cancel') { this.end(q.stage === 'spring' && q.hit ? 'hit' : 'aborted', 'native-cast-cancelled'); return; }
+    if (state.status === 'cancel') {
+      // Native Arsenal's old log lacks an ID. Only the adapter's accepted-cast
+      // ledger can prove ownership; never infer it from the castless event alone.
+      const emp = q.stage === 'spring' && state.castId === q.castId && state.reason === 'console-emp';
+      this.end(q.stage === 'spring' && q.hit ? 'hit' : emp ? 'countered' : 'aborted', emp ? 'console-emp' : 'native-cast-cancelled'); return;
+    }
     if (q.stage === 'spring') {
       if (state.status === 'complete' && !state.active && !state.dangerous) this.end(q.hit ? 'hit' : 'evaded', 'native-cast-complete');
       return;
@@ -155,13 +161,15 @@ export default class BlinkBait {
     return this.a.advance('magnetic', delta);
   }
   observe(kind, data = {}) {
-    const q = this.current; if (!q || this.destroyed) return;
+    const q = this.current; if (!q || this.destroyed || data.previewData === true) return;
     // Death may cancel the caster synchronously after the final actual damage log.
     if (kind === 'player-hit' && q.stage === 'spring' && data.castId === q.castId && Number.isFinite(data.amount) && data.amount > 0) { q.hit = true; return; }
     if (q.stage === 'spring' && q.hit && this.a.inactive()) { q.finished = true; return; }
     if (this.a.inactive() || this.a.phase() !== this.phase || this.a.region() !== 'cargo') { this.end('aborted', 'inactive-region-or-phase'); return; }
     if (this.a.paused()) return;
-    if (kind === 'environment-energy-hit' || kind === 'turret-energy-hit' && data.removed > 0) { this.end('countered', 'environment-counter'); return; }
+    // A generic cancellation clear may only be upgraded by its owned terminal.
+    if (q.pendingSetupCancel && !(kind === 'magnetic-ended' && data.castId === q.setupCastId)) return;
+    if (kind === 'environment-energy-hit' || kind === 'turret-energy-hit' && data.removed > 0) { this.end(q.stage === 'spring' && q.hit ? 'hit' : 'countered', 'environment-counter'); return; }
     if (q.stage !== 'spring' && kind === 'parry-success') { this.end('countered', 'setup-parried'); return; }
     if (q.stage !== 'spring' && data.castId === q.setupCastId) {
       if (kind === 'magnetic-magnetized') {
@@ -180,16 +188,24 @@ export default class BlinkBait {
           q.magnetized = false; q.blinkAt = window.at; q.blinkClock = window.clockDomain; q.stage = 'waiting';
           this.event('assist-line', { id: 'A-S-2', lineId: 'A-S-2', reason: 'actual-blink-clear', params: {} });
         } else if (data.reason === 'timeout') this.end('evaded', 'blink-preserved');
-        else this.end('aborted', 'magnetic-clear-cancelled');
+        else if (data.reason === 'cancel') {
+          // Core sends this before magnetic-ended's actual cancellation detail.
+          // Keep it only until the next tick; an absent terminal is an abort.
+          q.magnetized = false; q.pendingSetupCancel = true;
+        } else this.end('aborted', 'magnetic-clear-cancelled');
       }
       if (kind === 'magnetic-ended') {
-        if (data.reason === 'complete') q.setupEnded = true;
+        const emp = ['cancel', 'stunned'].includes(data.reason) && data.detail === 'console-emp';
+        if (emp) this.end('countered', 'console-emp');
+        else if (q.pendingSetupCancel) this.end('aborted', 'magnetic-clear-cancelled');
+        else if (data.reason === 'complete') q.setupEnded = true;
         else this.end('aborted', 'magnetic-cancelled');
       }
     }
     if (q.stage === 'spring' && data.castId === q.castId) {
       if (kind === 'arsenal-ended' && data.attack === 'slaughter') q.finished = true;
       if (kind === 'arsenal-cancelled' && data.attack === 'slaughter') {
+        if (data.reason === 'console-emp') { this.end(q.hit ? 'hit' : 'countered', 'console-emp'); return; }
         if (data.reason === 'complete' || q.hit) q.finished = true;
         else this.end('aborted', data.reason ?? 'spring-cancelled');
       }

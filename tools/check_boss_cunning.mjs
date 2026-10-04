@@ -528,5 +528,109 @@ check('explicit preview hit cancellation and environment data cannot change a re
   f.controller.observe('player-hit',{castId:q.castId,amount:100,previewData:true});
   assert.equal(q.hit,false);
 });
+
+check('owned core Rush EMP cancellation is one real counter without synthetic damage fields', () => {
+  const f = ployFixture(); f.castMode = 'core-guarded-request'; f.setupCastId = 'rush-emp-owned';
+  const q = startPloy(f), nextAt = f.controller.nextAt;
+  const event = {attack: 'scare', castId: q.setupCastId, reason: 'console-emp'};
+  f.controller.observe('pressure-cancelled', event);
+  f.controller.observe('pressure-cancelled', event);
+  f.controller.observe('environment-energy-hit', {source: 'console-emp'});
+  assert.equal(f.controller.current, null); assert.equal(f.controller.history.length, 1);
+  assert.equal(f.controller.history[0].result, 'countered'); assert.equal(f.controller.history[0].reason, 'console-emp');
+  assert.equal(f.controller.failures, 1); assert.equal(f.controller.consecutiveBreaks, 1);
+  assert.equal(f.controller.nextAt, nextAt); assert.equal(Object.hasOwn(event, 'amount'), false);
+  assert.equal(Object.hasOwn(event, 'removed'), false);
+});
+check('foreign missing or preview core Rush EMP cancellation does not settle the setup', () => {
+  const f = ployFixture(); f.castMode = 'core-guarded-request'; f.setupCastId = 'rush-emp-owned';
+  const q = startPloy(f);
+  for (const event of [
+    {attack: 'scare', castId: 'foreign', reason: 'console-emp'},
+    {attack: 'scare', reason: 'console-emp'},
+    {attack: 'scare', castId: q.setupCastId, reason: 'console-emp', previewData: true},
+    {attack: 'other', castId: q.setupCastId, reason: 'console-emp'}
+  ]) f.controller.observe('pressure-cancelled', event);
+  assert.equal(f.controller.current, q); assert.equal(f.controller.history.length, 0);
+  assert.equal(f.controller.failures, 0); assert.equal(q.setupEnded, false);
+});
+check('legacy castless setup cancellation can abort but cannot invent an EMP counter', () => {
+  const f = ployFixture(); startPloy(f);
+  f.controller.observe('pressure-cancelled', {attack: 'scare', reason: 'console-emp'});
+  assert.equal(f.controller.history.at(-1).result, 'aborted'); assert.equal(f.controller.failures, 0);
+  assert.equal(f.controller.consecutiveBreaks, 0);
+});
+check('owned shaft EMP terminal counters once without waiting for a later environment log', () => {
+  const f = ployFixture(); startPloy(f); const q = springPloy(f), nextAt = f.controller.nextAt;
+  f.controller.observe('shaft-jet-ended', {castId: q.castId, reason: 'console-emp'});
+  assert.equal(f.controller.history.at(-1).result, 'countered'); assert.equal(f.controller.history.at(-1).reason, 'console-emp');
+  f.controller.observe('environment-energy-hit', {source: 'console-emp'}); f.tick();
+  assert.equal(f.controller.history.length, 1); assert.equal(f.controller.failures, 1);
+  assert.equal(f.controller.consecutiveBreaks, 1); assert.equal(f.controller.nextAt, nextAt);
+});
+check('foreign missing and preview shaft EMP terminals do not settle or teach a break', () => {
+  const f = ployFixture(); startPloy(f); const q = springPloy(f);
+  for (const event of [
+    {castId: 'foreign', reason: 'console-emp'}, {reason: 'console-emp'},
+    {castId: q.castId, reason: 'console-emp', previewData: true}
+  ]) f.controller.observe('shaft-jet-ended', event);
+  f.controller.observe('environment-energy-hit', {source: 'console-emp', previewData: true});
+  assert.equal(f.controller.current, q); assert.equal(f.controller.history.length, 0);
+  assert.equal(f.controller.failures, 0); assert.equal(q.hit, false);
+});
+check('actual positive shaft damage wins over the EMP terminal or immediate environment counter', () => {
+  for (const first of ['terminal', 'environment']) {
+    const f = ployFixture(); startPloy(f); const q = springPloy(f);
+    f.controller.observe('player-hit', {castId: q.castId, amount: 90});
+    if (first === 'terminal') f.controller.observe('shaft-jet-ended', {castId: q.castId, reason: 'console-emp'});
+    f.controller.observe('environment-energy-hit', {source: 'console-emp'});
+    f.controller.observe('shaft-jet-ended', {castId: q.castId, reason: 'console-emp'}); f.tick();
+    assert.equal(f.controller.history.length, 1, first); assert.equal(f.controller.history[0].result, 'hit', first);
+    assert.equal(f.controller.failures, 0, first); assert.equal(f.controller.consecutiveBreaks, 0, first);
+  }
+});
+check('other native cancellations remain aborted and false hits cannot defeat EMP evidence', () => {
+  for (const stage of ['setup', 'spring']) {
+    const f = ployFixture(); f.castMode = 'core-guarded-request'; f.setupCastId = 'rush-other-reason';
+    const q = startPloy(f);
+    if (stage === 'setup') f.controller.observe('pressure-cancelled', {attack: 'scare', castId: q.setupCastId, reason: 'environment hit'});
+    else {
+      f.controller.observe('pressure-ended', {attack: 'scare', castId: q.setupCastId}); f.tick(); f.controller.select(16);
+      f.controller.observe('shaft-jet-ended', {castId: q.castId, reason: 'environment hit'});
+    }
+    assert.equal(f.controller.history.at(-1).result, 'aborted', stage); assert.equal(f.controller.failures, 0, stage);
+  }
+  const f = ployFixture(); startPloy(f); const q = springPloy(f);
+  for (const event of [{castId: q.castId, amount: 0}, {castId: 'foreign', amount: 90},
+    {castId: q.castId, amount: 90, previewData: true}]) f.controller.observe('player-hit', event);
+  f.controller.observe('shaft-jet-ended', {castId: q.castId, reason: 'console-emp'});
+  assert.equal(f.controller.history.at(-1).result, 'countered'); assert.equal(f.controller.failures, 1);
+});
+check('installer keeps preview logs visible without passing them into the accepted-cast ledger', () => {
+  const f = nativeFixture(), adapterEvents = [], controllerEvents = [], observations = [];
+  class WatchingAdapter extends NativeCunningAdapter {
+    observe(kind, data) { adapterEvents.push({kind, data}); }
+  }
+  const installed = installFullPortCunning(f.scene, {adapterClass: WatchingAdapter});
+  const observe = installed.controller.observe.bind(installed.controller);
+  installed.controller.observe = (kind, data) => { controllerEvents.push({kind, data}); observe(kind, data); };
+  f.scene.events.on('boss-ai-observation', event => observations.push(event));
+  const preview = {attack: 'slaughter', castId: 'owned', reason: 'console-emp', previewData: true};
+  assert.equal(f.e.log('arsenal-cancelled', preview), 'logged');
+  assert.equal(adapterEvents.length, 0); assert.equal(controllerEvents.length, 0);
+  assert.equal(f.logs.at(-1).previewData, true); assert.equal(observations.at(-1).previewData, true);
+  const real = {attack: 'slaughter', castId: 'owned', reason: 'console-emp'};
+  f.e.log('arsenal-cancelled', real);
+  assert.deepEqual(adapterEvents, [{kind: 'arsenal-cancelled', data: real}]);
+  assert.deepEqual(controllerEvents, adapterEvents); assert.equal(observations.length, 2); installed.destroy();
+});
+check('nonfinite and nonpositive shaft damage cannot override the real EMP counter', () => {
+  for (const amount of [NaN, Infinity, -Infinity, 0, -90]) {
+    const f = ployFixture(); startPloy(f); const q = springPloy(f);
+    f.controller.observe('player-hit', {castId: q.castId, amount}); assert.equal(q.hit, false);
+    f.controller.observe('shaft-jet-ended', {castId: q.castId, reason: 'console-emp'});
+    assert.equal(f.controller.history.at(-1).result, 'countered'); assert.equal(f.controller.failures, 1);
+  }
+});
 console.log(`${passed} passed, ${failed} failed; pure fixtures only, actual player acceptance required.`);
 if (failed) process.exitCode = 1;

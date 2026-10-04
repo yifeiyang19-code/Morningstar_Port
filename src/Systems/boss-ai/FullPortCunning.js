@@ -62,16 +62,22 @@ export default class FullPortCunning {
   observe(kind,data={}){
     const q=this.current;if(!q||this.destroyed||data.previewData===true)return;
     if(kind==='environment-energy-hit'||kind==='turret-energy-hit'&&data.removed>0){
-      this.end('countered','environment-counter');return;
+      this.end(q.stage==='spring'&&q.hit?'hit':'countered','environment-counter');return;
     }
     if(kind==='parry-success'&&q.stage==='setup'&&q.mode==='legacy-current-position'&&data.phantom!==true){this.end('countered','setup-parried');return;}
     if(q.stage==='setup'&&data.attack==='scare'&&(q.setupCastId!==null?data.castId===q.setupCastId:q.mode==='legacy-current-position'&&this.a.matchesSetupEvent?.(q,data)===true)){
       if(kind==='pressure-ended')q.setupEnded=true;
-      if(kind==='pressure-cancelled')this.end(['parry','parried'].includes(data.reason)?'countered':'aborted',data.reason??'setup-cancelled');
+      if(kind==='pressure-cancelled'){
+        // EMP interrupts first, then logs its environment hit. The owned native
+        // cancellation itself proves this counter; legacy castless logs do not.
+        const emp=data.reason==='console-emp'&&q.setupCastId!==null;
+        this.end(emp||['parry','parried'].includes(data.reason)?'countered':'aborted',data.reason??'setup-cancelled');
+      }
     }
     if(q.stage==='spring'){
-      if(kind==='player-hit'&&data.castId===q.castId&&data.amount>0)q.hit=true;
+      if(kind==='player-hit'&&data.castId===q.castId&&Number.isFinite(data.amount)&&data.amount>0)q.hit=true;
       if(kind==='shaft-jet-ended'&&data.castId===q.castId){
+        if(data.reason==='console-emp'&&q.castId!=null){this.end(q.hit?'hit':'countered','console-emp');return;}
         if(data.reason==='complete')q.finished=true;
         else if(q.hit)q.finished=true;
         else this.end('aborted',data.reason??'spring-cancelled');
@@ -103,7 +109,7 @@ export function installFullPortCunning(scene,options={}){
     originalLog.call(e,kind,data);scene.events.emit(kind,data);options.emit?.(kind,data);
   }});
   const wrappedSelect=function(delta){const selected=controller.select(delta);return selected===null?(controller.ownsSelection?.()||options.diagnosticSinglePloy?false:originalSelect.call(this,delta)):selected;};
-  const wrappedLog=function(kind,data){const result=originalLog.call(this,kind,data);adapter.observe?.(kind,data);controller.observe(kind,data);scene.events.emit('boss-ai-observation',{...data,kind,at:e.clock});return result;};
+  const wrappedLog=function(kind,data){const result=originalLog.call(this,kind,data);if(data?.previewData!==true){adapter.observe?.(kind,data);controller.observe(kind,data);}scene.events.emit('boss-ai-observation',{...data,kind,at:e.clock});return result;};
   const traversal=scene.bossTraversal,originalPrepare=traversal?.prepareAttack,originalUpdate=traversal?.update;
   const holding=()=>controller.awaitingBlink?.()&&!adapter.inactive()&&!adapter.paused();
   const wrappedPrepare=function(...args){return holding()?false:originalPrepare.apply(this,args);};

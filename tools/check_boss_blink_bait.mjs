@@ -245,6 +245,7 @@ check('magnetization expiry without Blink is a crack; ordinary cancellation is n
   for (const reason of ['timeout', 'cancel']) {
     const f = fixture(); const q = start(f); magnetize(f);
     f.controller.observe('magnetic-demagnetized', { castId: q.setupCastId, reason });
+    if (reason === 'cancel') f.tick(); // Only a later same-cast terminal can identify EMP.
     assert.equal(f.controller.history.at(-1).result, reason === 'timeout' ? 'evaded' : 'aborted');
     assert.equal(f.controller.failures, reason === 'timeout' ? 1 : 0);
   }
@@ -341,6 +342,159 @@ check('rejected and untracked casts do not fabricate an active ploy or mutate ad
     assert.equal(f.controller.current, null); assert.equal(f.events.length, 0);
     assert.equal(JSON.stringify(f.profile), profile); assert.equal(JSON.stringify(f.blink), blink);
     assert.equal(f.controller.blockedReason, mode === 'rejected' ? 'skill-unavailable' : 'untracked-setup-cast');
+  }
+});
+
+check('same-cast magnetic clear then real EMP terminal counters once without claiming Blink use', () => {
+  for (const reason of ['cancel', 'stunned']) {
+    const f = fixture(), q = start(f), nextAt = f.controller.nextAt; magnetize(f);
+    const blinkBefore = JSON.stringify(f.blink);
+    f.controller.observe('magnetic-demagnetized', {castId: q.setupCastId, reason: 'cancel'});
+    assert.equal(f.controller.current, q); assert.equal(q.pendingSetupCancel, true);
+    assert.equal(f.controller.history.length, 0); assert.equal(f.controller.failures, 0);
+    const terminal = {castId: q.setupCastId, reason, detail: 'console-emp'};
+    f.controller.observe('magnetic-ended', terminal);
+    f.controller.observe('environment-energy-hit', {source: 'console-emp'}); f.tick();
+    assert.equal(f.controller.history.length, 1); assert.equal(f.controller.history[0].result, 'countered');
+    assert.equal(f.controller.history[0].reason, 'console-emp'); assert.equal(f.controller.failures, 1);
+    assert.equal(f.controller.consecutiveBreaks, 1); assert.equal(f.controller.nextAt, nextAt);
+    assert.equal(JSON.stringify(f.blink), blinkBefore); assert.equal(q.blinkAt, null);
+    assert.equal(f.events.filter(event => event.kind === 'assist-line').length, 0); assert.equal(f.calls.length, 1);
+    assert.equal(Object.hasOwn(terminal, 'amount'), false); assert.equal(Object.hasOwn(terminal, 'removed'), false);
+  }
+});
+check('magnetic EMP interrupt is a counter before magnetization and after a real Blink clear', () => {
+  for (const stage of ['setup', 'waiting']) {
+    const f = fixture(), q = start(f);
+    if (stage === 'waiting') { magnetize(f); blinkClear(f); }
+    f.controller.observe('magnetic-ended', {castId: q.setupCastId, reason: 'cancel', detail: 'console-emp'});
+    assert.equal(f.controller.history.at(-1).result, 'countered', stage);
+    assert.equal(f.controller.failures, 1, stage); assert.equal(f.calls.length, 1, stage);
+    assert.equal(f.events.filter(event => event.kind === 'assist-line').length, stage === 'waiting' ? 1 : 0);
+  }
+});
+check('foreign castless and preview magnetic EMP events cannot settle an owned setup', () => {
+  const f = fixture(), q = start(f); magnetize(f);
+  for (const fields of [{castId: 'foreign'}, {}, {castId: q.setupCastId, previewData: true}]) {
+    f.controller.observe('magnetic-demagnetized', {...fields, reason: 'cancel'});
+    f.controller.observe('magnetic-ended', {...fields, reason: 'cancel', detail: 'console-emp'});
+  }
+  f.controller.observe('environment-energy-hit', {source: 'console-emp', previewData: true});
+  assert.equal(f.controller.current, q); assert.equal(q.magnetized, true); assert.equal(q.pendingSetupCancel, undefined);
+  assert.equal(f.controller.history.length, 0); assert.equal(f.controller.failures, 0);
+  assert.equal(f.events.filter(event => event.kind === 'assist-line').length, 0);
+});
+check('clear cancellation without a terminal aborts on next tick and cannot be revived by a late EMP', () => {
+  const f = fixture(), q = start(f), nextAt = f.controller.nextAt; magnetize(f);
+  f.controller.observe('magnetic-demagnetized', {castId: q.setupCastId, reason: 'cancel'});
+  assert.equal(f.controller.current, q); f.tick();
+  assert.equal(f.controller.current, null); assert.equal(f.controller.history.at(-1).result, 'aborted');
+  assert.equal(f.controller.failures, 0); assert.equal(f.controller.consecutiveBreaks, 0);
+  f.controller.observe('magnetic-ended', {castId: q.setupCastId, reason: 'cancel', detail: 'console-emp'});
+  assert.equal(f.controller.history.length, 1); assert.equal(f.controller.nextAt, nextAt);
+  assert.equal(f.events.filter(event => event.kind === 'assist-line').length, 0);
+});
+check('pending clear cannot borrow a foreign missing or preview EMP terminal', () => {
+  for (const mode of ['foreign', 'missing', 'preview']) {
+    const f = fixture(), q = start(f); magnetize(f);
+    f.controller.observe('magnetic-demagnetized', {castId: q.setupCastId, reason: 'cancel'});
+    const fields = mode === 'foreign' ? {castId: 'foreign'} : mode === 'missing' ? {} : {castId: q.setupCastId, previewData: true};
+    f.controller.observe('magnetic-ended', {...fields, reason: 'cancel', detail: 'console-emp'});
+    assert.equal(f.controller.current, q, mode); f.tick();
+    assert.equal(f.controller.history.at(-1).result, 'aborted', mode); assert.equal(f.controller.failures, 0, mode);
+  }
+});
+check('non-EMP or normal-complete magnetic terminal after a clear remains an abort', () => {
+  for (const terminal of [
+    {reason: 'cancel', detail: 'environment hit'}, {reason: 'stunned', detail: 'phase-changed'},
+    {reason: 'cancel'}, {reason: 'complete', detail: 'console-emp'}
+  ]) {
+    const f = fixture(), q = start(f); magnetize(f);
+    f.controller.observe('magnetic-demagnetized', {castId: q.setupCastId, reason: 'cancel'});
+    f.controller.observe('magnetic-ended', {castId: q.setupCastId, ...terminal});
+    assert.equal(f.controller.history.at(-1).result, 'aborted'); assert.equal(f.controller.failures, 0);
+    assert.equal(f.events.filter(event => event.kind === 'assist-line').length, 0);
+  }
+});
+check('owned phantom EMP cancellation counters once and keeps the native danger ledger untouched', () => {
+  const f = fixture(), q = spring(f), state = f.states.get(q.castId);
+  f.controller.observe('arsenal-cancelled', {attack: 'slaughter', castId: q.castId, reason: 'console-emp'});
+  f.controller.observe('environment-energy-hit', {source: 'console-emp'}); f.tick();
+  assert.equal(f.controller.history.length, 1); assert.equal(f.controller.history[0].result, 'countered');
+  assert.equal(f.controller.failures, 1); assert.equal(f.controller.consecutiveBreaks, 1);
+  assert.equal(f.states.get(q.castId), state); assert.equal(state.active, true); assert.equal(state.dangerous, true);
+});
+check('foreign castless preview and other-attack phantom EMP events are not cast ownership evidence', () => {
+  const f = fixture(), q = spring(f);
+  for (const event of [
+    {attack: 'slaughter', castId: 'foreign', reason: 'console-emp'},
+    {attack: 'slaughter', reason: 'console-emp'},
+    {attack: 'slaughter', castId: q.castId, reason: 'console-emp', previewData: true},
+    {attack: 'rockets', castId: q.castId, reason: 'console-emp'}
+  ]) f.controller.observe('arsenal-cancelled', event);
+  f.tick(); assert.equal(f.controller.current, q); assert.equal(f.controller.history.length, 0);
+  assert.equal(f.controller.failures, 0);
+});
+check('castless old phantom cancellation counts EMP only through a known exact accepted-cast ledger', () => {
+  const f = fixture(), q = spring(f);
+  f.controller.observe('arsenal-cancelled', {attack: 'slaughter', reason: 'console-emp'});
+  assert.equal(f.controller.current, q); assert.equal(f.controller.history.length, 0);
+  const terminal = {known: true, status: 'cancel', active: false, dangerous: true, castId: q.castId, reason: 'console-emp'};
+  f.states.set(q.castId, terminal); f.tick();
+  assert.equal(f.controller.history.at(-1).result, 'countered'); assert.equal(f.controller.failures, 1);
+  assert.equal(f.states.get(q.castId), terminal); assert.equal(terminal.dangerous, true);
+});
+check('unknown wrong-ID or unspecified-reason cancel ledgers cannot fabricate a phantom EMP counter', () => {
+  for (const fields of [{known: false}, {castId: 'foreign'}, {castId: null}, {reason: null}, {reason: 'environment hit'}]) {
+    const f = fixture(), q = spring(f);
+    f.states.set(q.castId, {known: true, status: 'cancel', active: false, dangerous: false,
+      castId: q.castId, reason: 'console-emp', ...fields}); f.tick();
+    assert.equal(f.controller.history.at(-1).result, 'aborted'); assert.equal(f.controller.failures, 0);
+    assert.equal(f.controller.consecutiveBreaks, 0);
+  }
+});
+check('actual positive phantom damage wins over direct EMP, ledger EMP and the immediate environment log', () => {
+  for (const mode of ['direct', 'ledger', 'ledger-environment']) {
+    const f = fixture(), q = spring(f);
+    f.controller.observe('player-hit', {castId: q.castId, amount: 90});
+    if (mode === 'direct') f.controller.observe('arsenal-cancelled', {attack: 'slaughter', castId: q.castId, reason: 'console-emp'});
+    else {
+      f.controller.observe('arsenal-cancelled', {attack: 'slaughter', reason: 'console-emp'});
+      f.states.set(q.castId, {known: true, status: 'cancel', active: false, dangerous: false, castId: q.castId, reason: 'console-emp'});
+    }
+    if (mode !== 'ledger') f.controller.observe('environment-energy-hit', {source: 'console-emp'});
+    f.tick(); assert.equal(f.controller.history.length, 1, mode); assert.equal(f.controller.history[0].result, 'hit', mode);
+    assert.equal(f.controller.failures, 0, mode); assert.equal(f.controller.consecutiveBreaks, 0, mode);
+  }
+});
+check('zero foreign and preview phantom damage cannot defeat a real owned EMP cancellation', () => {
+  const f = fixture(), q = spring(f);
+  for (const event of [{castId: q.castId, amount: 0}, {castId: q.castId, amount: NaN},
+    {castId: q.castId, amount: Infinity}, {castId: 'foreign', amount: 90},
+    {castId: q.castId, amount: 90, previewData: true}]) f.controller.observe('player-hit', event);
+  assert.equal(q.hit, false);
+  f.controller.observe('arsenal-cancelled', {attack: 'slaughter', castId: q.castId, reason: 'console-emp'});
+  assert.equal(f.controller.history.at(-1).result, 'countered'); assert.equal(f.controller.failures, 1);
+});
+check('ordinary phantom cancellation remains aborted with no learned EMP break', () => {
+  for (const reason of ['environment hit', 'region-changed', 'phase-changed']) {
+    const f = fixture(), q = spring(f);
+    f.controller.observe('arsenal-cancelled', {attack: 'slaughter', castId: q.castId, reason});
+    assert.equal(f.controller.history.at(-1).result, 'aborted'); assert.equal(f.controller.failures, 0);
+    assert.equal(f.controller.consecutiveBreaks, 0);
+  }
+});
+check('pending generic clear with no owned terminal remains an abort despite unrelated result logs', () => {
+  for (const event of [
+    {kind: 'environment-energy-hit', data: {source: 'console-emp'}},
+    {kind: 'turret-energy-hit', data: {removed: .0003}},
+    {kind: 'parry-success', data: {}}
+  ]) {
+    const f = fixture(), q = start(f); magnetize(f);
+    f.controller.observe('magnetic-demagnetized', {castId: q.setupCastId, reason: 'cancel'});
+    f.controller.observe(event.kind, event.data); assert.equal(f.controller.current, q);
+    assert.equal(f.controller.history.length, 0); f.tick();
+    assert.equal(f.controller.history.at(-1).result, 'aborted'); assert.equal(f.controller.failures, 0);
   }
 });
 console.log(`${passed} passed, ${failed} failed; pure fixtures only, native integration and actual input acceptance remain required.`);
