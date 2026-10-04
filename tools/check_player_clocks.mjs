@@ -53,17 +53,20 @@ check('a long physical pause cannot become a double tap in slow motion', () => {
   dash.checkDoubleTap({isDown: true}, 'A', -1, 0, 'horizontal');
   assert.equal(attempts, 1);
 });
-check('dash cooldown advances by world ms, with no change to its duration', () => {
-  const {scene, player, tweens} = fixture(), dash = new DirectionalDash(scene, player, config, () => {});
-  dash.findSafeDashTarget = () => ({x: 820, y: 500});
-  dash.lastDash.horizontal = 1000;
-  scene.clocks.uiNow += 4000; scene.clocks.worldNow += 800;
-  assert.equal(dash.tryDash(1, 0, 'horizontal'), false);
-  scene.clocks.worldNow += 50;
-  assert.equal(dash.tryDash(1, 0, 'horizontal'), true);
-  assert.equal(dash.lastDash.horizontal, 1850);
-  assert.equal(tweens[0].duration, Math.max(45, Math.round(config.dashDuration * (1 - config.dashImmediateRatio))));
-  tweens[0].onComplete(); assert.equal(dash.isDashing, false);
+check('all confirmed Dash cooldowns unlock at800 world ms,with unchanged duration', () => {
+  assert.deepEqual([config.dashCooldownHorizontal, config.dashCooldownUp, config.dashCooldownDown], [800, 800, 800]);
+  for (const [type, dx, dy] of [['horizontal', 1, 0], ['up', 0, -1], ['down', 0, 1]]) {
+    const {scene, player, tweens} = fixture(), dash = new DirectionalDash(scene, player, config, () => {});
+    dash.findSafeDashTarget = () => ({x: 820, y: 500});
+    dash.lastDash[type] = 1000;
+    scene.clocks.uiNow += 4000; scene.clocks.worldNow += 799;
+    assert.equal(dash.tryDash(dx, dy, type), false, `${type} is not ready at799 world ms`);
+    scene.clocks.worldNow += 1;
+    assert.equal(dash.tryDash(dx, dy, type), true, `${type} is ready at800 world ms`);
+    assert.equal(dash.lastDash[type], 1800);
+    assert.equal(tweens[0].duration, Math.max(45, Math.round(config.dashDuration * (1 - config.dashImmediateRatio))));
+    tweens[0].onComplete(); assert.equal(dash.isDashing, false);
+  }
 });
 check('dash gravity lock and afterimage cadence use the same world clock', () => {
   const {scene, player, tweens} = fixture(), dash = new DirectionalDash(scene, player, config, () => {});
