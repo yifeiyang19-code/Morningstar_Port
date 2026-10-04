@@ -19,13 +19,19 @@ assert(!d.art.some(o=>o.kind==='trussRun'&&o.x===8830&&o.y===278),'Removed upper
 assert.equal(bridgeTarget({arena},11000,192),null,'Bridge skill cannot target removed deck');
 assert(bridgeTarget({arena},14000,480),'Adjacent bridge still has a live collision binding');
 
+// 2026-10-02 approved west atrium replaces the old solid full-width tower roof.
+assert(!d.platforms.some(r=>shape(r).every((n,i)=>n===[160,128,3072,80][i])),
+ 'Approved west atrium must not be re-sealed by the historical roof');
 assert.deepEqual(d.platforms.filter(r=>r.name==='Broken bridge main').map(shape),[
- [160,128,3072,80],[3232,128,1952,80],[5510,320,2960,80],
+ [3232,128,1952,80],[5510,320,2960,80],
  [12960,480,4180,80],[17500,288,3640,80],[21500,128,4096,80],
  [25956,128,3420,80],[29376,128,3072,80]
 ],'Every bridge outside this removal retains its authored shape');
+// 2026-10-01 approved Cargo bridge gap removes this recovery platform.
+assert(![...d.solids,...d.platforms].some(r=>shape(r).every((n,i)=>n===[4640,880,1580,40][i])),
+ 'Approved Cargo bridge gap remains open without an obsolete recovery ledge');
 assert.deepEqual(d.platforms.filter(r=>r.name==='Bridge recovery catwalk').map(shape),[
- [4640,880,1580,40],[13500,1392,1260,40],[14590,1136,1280,40],
+ [13500,1392,1260,40],[14590,1136,1280,40],
  [16400,1040,1900,40],[20700,512,1900,40],[24900,512,1900,40]
 ],'All other recovery catwalks remain');
 
