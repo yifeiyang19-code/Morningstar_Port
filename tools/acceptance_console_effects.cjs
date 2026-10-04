@@ -93,7 +93,19 @@ const hookedMain=Buffer.from(mainSource.replace(marker,'window.__consoleEffectsG
   }
   async function open(){await tap('e');assert((await read()).console.isOpen,'Actual E opens console');}
   async function close(key='Escape'){await tap(key);assert(!(await read()).console.isOpen,'Actual keyboard closes console');await settle();}
-  async function terrain(){return page.evaluate(()=>{const s=window.__consoleEffectsScene();return {all:JSON.stringify(s.arena.allRects),solids:JSON.stringify(s.arena.solidRects),layoutStairs:JSON.stringify(s.layout.stairs)};});}
+  async function terrain(){return page.evaluate(()=>{
+   const s=window.__consoleEffectsScene(),tower=new Set(s.towerCharge.platforms.map(p=>p.values)),cranes=new Map(s.facilities.cranes.map(c=>[c.values,c]));
+   const identities=window.__consoleTerrainIds??=new WeakMap();window.__consoleTerrainSerial??=0;
+   // Existing tower surfaces move normally. Preserve every row identity/count
+   // and static coordinate. Tower x and swinging crane geometry advance in
+   // real physics; each crane row must still equal its actual rigid transform.
+   const all=s.arena.allRects.map(row=>{
+    if(!identities.has(row))identities.set(row,++window.__consoleTerrainSerial);
+    const crane=cranes.get(row);if(crane){const [left,ly]=crane.motion.point(40,crane.standY),[right,ry]=crane.motion.point(40+crane.loadW,crane.standY),expected=[left,Math.min(ly,ry),right-left,Math.abs(ry-ly)+22];if(row.some((v,i)=>Math.abs(v-expected[i])>1e-6))throw Error('Crane navigation geometry differs from actual transform');}
+    return {id:identities.get(row),rect:crane?{craneId:crane.id}:tower.has(row)?[row[1],row[2],row[3]]:[...row]};
+   });
+   return {all:JSON.stringify(all),solids:JSON.stringify(s.arena.solidRects),layoutStairs:JSON.stringify(s.layout.stairs)};
+  });}
 
   await step('registered-eight-functions-and-real-E-Esc-D-Space',async()=>{
    await fresh();const initial=await read();assert.deepEqual(initial.registered.map(String).sort(),['1','2','3','4','5','6','orbital','platform'].sort());assert.equal(initial.console.functionStates['3'].cost,15);assert.equal(initial.console.power,100);
@@ -121,7 +133,11 @@ const hookedMain=Buffer.from(mainSource.replace(marker,'window.__consoleEffectsG
    const fired=await command(1);assert(fired.ok);assert.equal(fired.event.params.turretId,eligible[0].id);assert.equal(fired.event.params.durationMs,8000);assert.equal(fired.state.console.power,80);
    const id=fired.event.params.turretId,until=fired.state.turrets.find(t=>t.id===id).until;await close();await wait(id=>window.__consoleEffectsShots.some(row=>row.id===id),id);
    await wait(({id,until})=>{const r=window.__consoleEffectsRead(),t=r.turrets.find(t=>t.id===id);return r.worldMs>=until&&!t.automatic&&t.owner===null;},{id,until},18000);
-   const shots=await page.evaluate(id=>window.__consoleEffectsShots.filter(row=>row.id===id),id);assert(shots.length>=75&&shots.length<=81,'Native ten-per-second automatic stream');assert(shots.every(row=>row.firepower===.5));assert(shots.at(-1).worldMs<until+1);report.turret={before,fired:fired.event,until,shots,after:await read()};
+   const shots=await page.evaluate(id=>window.__consoleEffectsShots.filter(row=>row.id===id),id);assert(shots.length>=75&&shots.length<=81,'Native ten-per-second automatic stream');assert(shots.every(row=>row.firepower===.5));assert(shots.at(-1).worldMs<until+1);
+   const expired=await read();assert.equal(expired.turrets.find(t=>t.id===id).remaining,0,'Expired device clears its ammunition busy marker');
+   await open();const available=await read(),reuse=await command(1);assert(reuse.ok);assert.equal(reuse.event.params.turretId,id);assert.equal(reuse.state.console.power,available.console.power-20);assert.equal(reuse.event.params.durationMs,8000);await close();
+   const reuseUntil=reuse.state.turrets.find(t=>t.id===id).until;await wait(({id,until})=>{const r=window.__consoleEffectsRead(),t=r.turrets.find(t=>t.id===id);return r.worldMs>=until&&!t.automatic&&t.owner===null;},{id,until:reuseUntil},18000);assert.equal((await read()).turrets.find(t=>t.id===id).remaining,0);
+   report.turret={before,fired:fired.event,until,shots,expired,reuse:reuse.event,reuseUntil,after:await read()};
   });
   await step('normal-and-berserk-EMP-only-Boss-native-stun-leases',async()=>{
    report.emp=[];

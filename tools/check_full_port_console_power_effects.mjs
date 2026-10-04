@@ -73,6 +73,15 @@ check('read-only availability never boosts, sorts, starts or extends device leas
  const state=JSON.stringify(f.f.turrets);for(let n=0;n<20;n++){f.rules.snapshot();f.effects.update();}
  assert.equal(JSON.stringify(f.f.turrets),state);assert.equal(f.calls.length,0);assert.equal(f.logs.length,0);
 });
+check('a naturally expired automatic lease can reuse the nearest turret without a console cooldown',()=>{
+ const f=fixture();f.rules.open();assert(f.rules.fire(1));const t=f.f.turrets[1];assert.equal(t.model.remaining,Infinity);
+ f.world(8000);f.f.playerTurret.update(0);assert.equal(t.model.remaining,0);assert.equal(t.model.owner,null);assert(f.rules.availability(1).enabled);
+ assert(f.rules.fire(1));assert.equal(f.rules.power,60);assert.equal(t.playerUntil,16000);assert.equal(t.model.owner,'player');assert.equal(f.rows.filter(row=>row.name==='console-key-fire').at(-1).data.params.turretId,t.id);
+});
+check('finishing a finite hijacked ammunition lease also clears its busy marker',()=>{
+ const f=fixture(),t=f.f.turrets[1];t.model.owner='boss';t.model.state='hijacked';t.model.remaining=6;t.model.finish();
+ assert.equal(t.model.remaining,0);assert.equal(t.model.owner,null);assert.equal(t.model.phase,'idle');assert(f.rules.availability(1).enabled);
+});
 check('existing valve boost is reported as the real device lease without a second duration rule',()=>{
  const f=fixture();f.scene.westValves={turretMultiplier:()=>2};f.rules.open();assert(f.rules.fire(1));
  assert.equal(f.rows.at(-1).data.params.durationMs,16000);assert.equal(f.f.turrets[1].playerUntil,16000);
