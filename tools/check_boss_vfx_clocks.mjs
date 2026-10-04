@@ -297,6 +297,13 @@ check('master and sfx mute actually silence both existing candidate accents with
 check('shared mixer pause freezes existing candidate voices and rejects new impact accents until resume', () => {
   const f = audioFixture(); f.impact(); f.audio.setPaused(true); assert(f.voices.every(s => s.paused));
   f.advanceUi(600, { render: true }); f.impact(); assert.equal(f.voices.length, 2, 'Paused mixer cannot be bypassed by a new visual accent');
+  // The second real visual accent owns another80ms world hitstop even while
+  // manual audio pause rejects its voices. Let that independent owner expire
+  // before expecting manual resume to restore world-domain transport.
+  assert(f.clock.worldPaused, 'The second impact really owns a fresh world hitstop');
+  f.advanceUi(VFX_LIMITS.hitstop, { render: true });
+  assert.equal(f.clock.worldPaused, false, 'The real clock releases its own finite hitstop');
+  assert(f.voices.every(s => s.paused), 'Hitstop expiry must not release manual audio pause');
   f.audio.setPaused(false); assert(f.voices.every(s => !s.paused)); f.finish();
 });
 check('real shared per-category voice limit applies after the unchanged450ms VFX impact cadence', () => {
