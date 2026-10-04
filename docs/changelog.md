@@ -1,5 +1,14 @@
 # Morningstar Port — 进度记录
 
+## 2026-10-04 map-dock：冻结五区制热数据与正式事件合同（已实现待验收）
+
+- dock.js新增深冻结DOCK_HEAT_ZONES，正式buildDock将同一P/S1/S2/S3/S4数组传入layout.dockHeatZones；严格沿用10月2日通过、原图补录的5组7矩形，不改CABIN、任何碰撞、按钮、船楼或路线。其余完整ctx.d在default/intact/damaged/repaired四态与固定e848逐对象相等；相对098d975批准灰盒仍只排除003授权两块精确岸基。源SHA256 d730942d09642e6d2acb1eaba299bb5d0a3b996eff1cf4b210ffff324a9a6417，dock-heat-zones-result.json/log记录冻结、坐标、同一数组身份与固定Core helper复制检查全部PASS。
+- 新producer最终内存组合追加7/7 PASS：固定其余map图为e848，覆盖本轮dock.js原始SHA，真实Core4d Facilities构造器安装五区与Application；消费克隆、不回写冻结数组，显式producer优先、sample/snapshot均只读。证据core4d-own-dock-contract-producer-final.json/log，旧14项未重跑；没有实际Arcade物理、热伤或自然周期结论。
+- Core4d1453c已交五区HeatState、正式Facilities消费和Application，地图分支未合入核心；AGENTS、3.5、gaps19/25及边界接口同步为源码已实现待验收。自身check_dock_ship新增包络冻结/身份断言后13 PASS/0 FAIL；共享7 PASS/5 FAIL原失败保持，整体退出1，不把未合共享释放当通过。检查日志check-dock-ship-heat-metadata-019.log；语法、JSON和diff核对通过，不跑新UI、不转授120纯项或列车39原验收为新版热态验收。
+- 固定own e848＋Core4d的真实模块VM接口小检14 PASS/0 FAIL，44依赖来源固定，core4d-own-dock-contract.json/log；正式修复adapter、T及承托与先前e870/94af字节相同。数组／{zones}均读取复制，9种显式坏输入报错、不回退；sample/snapshot只读五区字段，未冒充真实碰撞或自然周期。非零shared初始世界时5000时，真实Facilities按钮/预警事件worldMs=0、后续heating=7000；零原点为0/2000一致。该条件性事件口径已作为DATA交核心，地图不修核心时间。
+- 素材JSON的thermalContract及D-E02/D-D04/D-L01输入引用同步真实scene.events四种事件：attempt、phase、end、实际接受耗散；payload不含kind。snapshot提供五区热量、部分阶段S2 frontY、环角度/速度与按钮状态；散热翼开合、管线连通、脉冲路径/参数/触发映射仍缺，不从踏面完工推断连通、不以cycleId去重全部尝试。core4d-dock-art-events.json/log只记录固定源码字段，无正式素材制作或新观感确认。
+- 推荐的全港/发动机按较高归一q选择整套profile仍未追加为用户批准：S1 q=1为speed=.4/热伤0，全港q=.9单独为.19/50每秒，组合取S1整套；仅交数值与推荐边界，不在地图决定新的仲裁策略。已处理IN050/051/052/053：第一轮炮台真实8秒及75–81弹事实成立，第二reuse原浮点失败、随后新容差工具不是实际通过；DockT6与66秒周期仍待对应实机证据。全部新增过程证据仅在本工作树artifacts/night-1004，未合并main或推送。
+
 ## 2026-10-04 map-dock：正式完工事件与原灰盒承托适配（已实现待验收）
 
 - 固定core e8707b1的六段provider、T近邻委托和新机舱主热层已交接；码头四字段清单原blob不变。地图原T等待包装不阻挡核心interactNearest的正式分支，核心晚postupdate同步同一终端。清单8/4/4/4/6/4仅为authoredSeconds，实际规则每段15世界秒，六段共90；未把试配30秒当新平衡。

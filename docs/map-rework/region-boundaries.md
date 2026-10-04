@@ -75,3 +75,9 @@
 - （2026-10-04 默认灰盒落地）正式FullPortScene默认使用批准的大船和主破口；`dockState=intact/repaired`为完好/全部完工的静态对照，`dockReview=explosion`仅开启路线录像工具。本分支尚未合入core机制；e8707b1的正式T近邻分支先于旧interact包装委托provider，晚于地图postupdate同步标签，地图无需替换核心或增加E监听。当前共享地下封板和underEast旧填块仍占用新船下舱，释放及边界联调由map-art协调，不据静态对照宣称H1/下舱已通。
 - （2026-10-04完工承托适配）码头仅订阅既有terrain-changed中region=dock、reason=repair、segmentId匹配清单的事件；还须实际启用one-way平台及rectBindings/platformRects均为该段精确矩形才显露承托，不凭事件提前生成碰撞。静态修复态与逐段完工共用七个原后景模板，动态ID为-38101..-38107，重复事件不重复添加；只局部刷新back/front，保持既有贴图、精灵和overview消费者。承托灰盒不等于正式可见性通过，长踏面端座仍可能被踏面遮住。
 - （500净高核查，2026-10-03）批准位置的X15740–17240/y5772–6272并非全净空：长踏面和原位下梯高段存在侵入；D2门楣在框右边界外、越门净高480，详见changelog本轮实测；本清单保留已通过位置，不能把其提交当作500净高验收通过。
+
+## 码头制热数据
+
+（2026-10-04已确认包络的数据交接）dock.js导出深冻结DOCK_HEAT_ZONES，正式buildDock将同一数组写入layout.dockHeatZones。每项仅{id,boxes}，id为P/S1/S2/S3/S4；boxes是世界矩形数组，允许S1/S4有多个框。精确坐标见design-spec3.5。功能包络不添加碰撞、不移动CABIN或按钮，不授权未来船楼实体。
+
+Core4d1453c接受该数组并逐框克隆；兼容缺字段地图时才用批准范围，显式null／空／坏数据报错，不静默回退。地图只交范围，不规定连续曲线、全港热源取舍或气流控制。正式热事件由scene.events按事件名广播，payload不含kind；热量读取snapshot/sample副本。实际按钮与热态路线另验收，素材输入与缺项见dock/modules.json thermalContract。

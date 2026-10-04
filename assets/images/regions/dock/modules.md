@@ -76,6 +76,12 @@
 - 离线候选：`artifacts/night-1004/material-prep/material-candidates.json`记录逐像素来源。楼板96×23来自现有梁裁区、删除中腹行并量化已有色；后墙860×850逐像素沿用参考墙材。两者左右RGBA接边差异0；楼板主体38.51%、顶沿77.90%，后墙裁区主体24.67%。候选色板138色尚未通过，未创建正式`assets/palettes/dock.png`。
 - 原素材、运行时贴图和碰撞保持；候选没有接入、没有替代新船体或修复支撑专用模块。图像及逐像素来源记录只留本地artifacts，不提交。
 
+## 发动机正式事件输入（2026-10-04源码交接）
+
+Core4d1453c提供scene.events的engine-start-attempt、engine-heat-phase、engine-heat-end，以及Energy接受后才广播的engine-boss-dissipation；payload不含kind。只读heat.snapshot提供五区热量／阶段／包络、部分阶段S2前沿、ringAngle/ringSpeed与按钮状态，sample读取实际位置热量。地图提供冻结layout.dockHeatZones；完整字段见JSON thermalContract。
+
+D-E02／D-D04／D-L01可使用这些已交字段，但散热翼开合、管线连通、脉冲路径与播放参数未提供。没有独立attemptId，不能仅用cycleId去重全部I1或拒绝尝试；本轮不选择I1/I2到光脉冲的触发映射，不从补板完工推断管线接通。按钮事件与更新事件在非零世界钟初始化时的原点口径待核心核对；默认零原点一致，不据源码观察声称实机出现错位。源码交付不代表66秒周期、素材或T6实机通过。
+
 ## 制作边界
 
 - 船楼：按8700船体重做流线指挥塔／船楼；新船楼镜头尺度概念及具体几何待确认，当前只列返工计划，禁止直接使用旧417×590船楼放大填尺寸。

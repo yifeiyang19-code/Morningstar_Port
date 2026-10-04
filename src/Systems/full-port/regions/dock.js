@@ -10,6 +10,14 @@ export const DOCK_REPAIR_SUPPORTS=Object.freeze([
  {kind:'stairs',graybox:true,region:'dock',rail:false,dockSupportId:'dock-r1',x1:16840,y1:5256,x2:16920,y2:5354.6666666667,fill:'#516d60',layer:7},
  {kind:'stairs',graybox:true,region:'dock',rail:false,dockSupportId:'dock-r2',x1:16620,y1:5152,x2:16680,y2:5256,fill:'#516d60',layer:7}
 ].map(template=>Object.freeze(template)));
+// Approved functional heat envelopes; independent of collision and presentation.
+export const DOCK_HEAT_ZONES=Object.freeze([
+ {id:'P',boxes:[[17780,6336,2940,1472]]},
+ {id:'S1',boxes:[[17240,4144,3480,2128],[12180,6320,5540,1488]]},
+ {id:'S2',boxes:[[14680,4144,2560,2128]]},
+ {id:'S3',boxes:[[12180,4144,2500,2176]]},
+ {id:'S4',boxes:[[12180,3856,8540,240],[19400,2560,1000,1536]]}
+].map(zone=>Object.freeze({id:zone.id,boxes:Object.freeze(zone.boxes.map(rect=>Object.freeze(rect)))})));
 const dockReviewQuery=typeof location!=='undefined'?new URLSearchParams(location.search):new URLSearchParams();
 const DOCK_REVIEW_STATE=['intact','repaired'].includes(dockReviewQuery.get('dockState'))?dockReviewQuery.get('dockState'):'damaged';
 // The hull mask remains independent of the approved enclosed engine heat zone.
@@ -113,6 +121,7 @@ export function buildDock(ctx){
  const floor=(name,a,b,y,hard=false,fill=colors.floor)=>b>a?deck(name,a,y,b-a,48,hard,{...grey,fill}):null;
  const ramp=(name,a,fill=colors.stair)=>stair(name,...a,{...grey,fill});
  d.ship.interior=SHIP_HULL;
+ d.dockHeatZones=DOCK_HEAT_ZONES;
  d.ship.dockGreybox={approved:false,designApproved:true,version:3,state,routeEntry:[14500,6272],
   terminal:{x:16900,y:6272,activation:{x:16780,y:6152,w:240,h:120}},
   engineControls:{start:18000,safety:20600,feet:7808},room:{x:17780,y:6336,w:2940,h:1472},

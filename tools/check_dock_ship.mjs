@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { buildFullPort, WORLD } from '../src/Systems/full-port/FullPortLayout.js';
 import FullPortArena from '../src/Systems/full-port/FullPortArena.js';
-import { SHIP_HULL, CABIN, pointInPolygon } from '../src/Systems/full-port/regions/dock.js';
+import { SHIP_HULL, CABIN, DOCK_HEAT_ZONES, pointInPolygon } from '../src/Systems/full-port/regions/dock.js';
 import { DOCK_REPAIR_SEGMENTS } from '../src/Systems/full-port/regions/dock.repair.js';
 
 // Static occupancy only: this does not simulate walking, Dash, Blink, heat or construction.
@@ -80,6 +80,24 @@ check(own,'default damaged hull and enclosed CABIN remain frozen',()=>{
  assert.deepEqual(CABIN,[[17780,6336],[20720,6336],[20720,7808],[17780,7808]]);
  assert.deepEqual([data.width,data.height],[WORLD.width,WORLD.height]);
  return {hull:SHIP_HULL,cabin:CABIN};
+});
+check(own,'approved five functional heat envelopes are deeply frozen and exposed by layout',()=>{
+ const expected=[
+  {id:'P',boxes:[[17780,6336,2940,1472]]},
+  {id:'S1',boxes:[[17240,4144,3480,2128],[12180,6320,5540,1488]]},
+  {id:'S2',boxes:[[14680,4144,2560,2128]]},
+  {id:'S3',boxes:[[12180,4144,2500,2176]]},
+  {id:'S4',boxes:[[12180,3856,8540,240],[19400,2560,1000,1536]]}
+ ];
+ assert.deepEqual(DOCK_HEAT_ZONES,expected);
+ assert.equal(data.dockHeatZones,DOCK_HEAT_ZONES);
+ assert(Object.isFrozen(DOCK_HEAT_ZONES));
+ for(const zone of DOCK_HEAT_ZONES){
+  assert.deepEqual(Object.keys(zone).sort(),['boxes','id']);
+  assert(Object.isFrozen(zone));assert(Object.isFrozen(zone.boxes));
+  for(const rect of zone.boxes)assert(Object.isFrozen(rect));
+ }
+ return {zones:DOCK_HEAT_ZONES};
 });
 for(const [id,x] of [['C1',12100],['C2',20720]])check(own,id+' is the only 420-high opening in its continuous solid outer wall',()=>{
  const strip=[x,4096,80,3804],slices=openings(strip,ownRects);

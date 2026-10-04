@@ -1446,7 +1446,8 @@
         "heat phase"
       ],
       "motion": "旋转采用预绘角度帧或已验收方案；不得沿用旧任意缩放拼成新主机。所有状态和转速随世界暂停冻结。",
-      "sourceLabel": "现有素材改造"
+      "sourceLabel": "现有素材改造",
+      "runtimeContractRef": "thermalContract"
     },
     {
       "id": "D-I01",
@@ -1758,7 +1759,8 @@
         "damaged": false,
         "repaired": false
       },
-      "sourceLabel": "需要新画"
+      "sourceLabel": "需要新画",
+      "runtimeContractRef": "thermalContract"
     },
     {
       "id": "D-W01",
@@ -1967,7 +1969,8 @@
         "world clock"
       ],
       "heatZones": "CABIN仅主机净空；次区分别读取核心热量，船外不制热",
-      "sourceLabel": "需要新画"
+      "sourceLabel": "需要新画",
+      "runtimeContractRef": "thermalContract"
     },
     {
       "id": "D-C01",
@@ -2079,5 +2082,51 @@
     "existing adaptation": "现有素材改造",
     "purchased asset": "已购素材",
     "new": "需要新画"
+  },
+  "thermalContract": {
+    "sourceCommit": "4d1453c6588807996001c3bb427d0670cba278cc",
+    "status": "源码接口已交；组合实机与正式素材未验收",
+    "mapProducer": "dock.js DOCK_HEAT_ZONES → layout.dockHeatZones，五组{id,boxes}深冻结数组，范围见design-spec3.5",
+    "sceneEvents": {
+      "engine-start-attempt": [
+        "cycleId",
+        "worldMs",
+        "controlId",
+        "control",
+        "accepted",
+        "reason"
+      ],
+      "engine-heat-phase": [
+        "cycleId",
+        "worldMs",
+        "phase"
+      ],
+      "engine-heat-end": [
+        "cycleId",
+        "worldMs",
+        "reason"
+      ],
+      "engine-boss-dissipation": [
+        "cycleId",
+        "worldMs",
+        "objectId",
+        "zoneId",
+        "intervalMs",
+        "addedRate",
+        "totalRate",
+        "remainderMs"
+      ]
+    },
+    "eventTransport": "scene.events.on(kind,payload)，payload不含kind；耗散事件只在Energy接受后广播",
+    "readOnlySnapshot": "scene.facilities.heat.snapshot()：enabled、cycleId、phase、zones(id/boxes/temperature/phase及部分阶段S2 frontY)、ringAngle/ringSpeed、startPressed/safetyPressed；副本不推进世界钟",
+    "readOnlySample": "heat.sample(body,{atMs,airborne,character})只读实际位置温度及有效区；inside不等于已热",
+    "clockCaveat": "update事件经Application offsetMs映射，按钮press直接转发本地worldMs；非零初始化原点待核心核对，地图不自行改事件时间",
+    "missing": [
+      "散热翼开合进度／角度及响应映射",
+      "正式管线路径、连通状态和脉冲播放参数",
+      "独立attemptId/pulseId；不能只用cycleId去重全部I1或拒绝尝试",
+      "I1/I2启动事实到脉冲的具体映射待确认，本轮未选择"
+    ],
+    "boundary": "不新增热规则，不从踏面完工推断管线接通；全港有效profile与本地分区外观分开读取；不以源码事件冒充T6／66秒自然周期或新观感已通过"
   }
 }
