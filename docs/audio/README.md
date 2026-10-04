@@ -82,3 +82,21 @@
 实际操作证据：`cc0-1004-runtime.json`记录聚焦画布、点击进入战斗、自然受击后的真实F防御、自然锁定预警、M暂停/恢复、R重开，再按自然突进前沿实际F格挡。没有传送、强制起招或改玩法状态。`cc0-1004-natural-audio-core-live.webm`为33.78秒1920×1080双声道实机录像，预警音乐/环境压低−6dB，整轨sample peak −8.16dBFS、RMS −26.34dBFS；`cc0-1004-parry-audio-core-live.webm`为6.42秒，记录一次实际成功格挡，sample peak −10.03dBFS、RMS −27.11dBFS。截图 `cc0-1004-natural-warning.png`、`cc0-1004-parry.png`均为同批实机画面，浏览器零错误。材料均在本工作树 `artifacts/audio/`，不提交录像。
 
 新原件 `error_007`估计真峰值+0.388dBTP，`error_001`解码采样/估计峰值+0.760dB，不能宣称原文件满音量无爆音。运行时保留合成增益上限0.8及各路音量；两段实机录音未达到满幅。完整测量及其限制写在响度报告，不把峰值检查当主观听感通过。新录像没有覆盖阶段2/3，阶段转换证据沿用上文10月1日录像；正式中央时钟/控制台联调仍未完成。环境五槽与同曲stems仍缺素材，保底版未启用。
+
+## 2026-10-04 第二批事件与环境候选
+
+来源002指示；状态已实现待验收，当前未合入main、未推送。CC0目录共18原件，试听页58行、3完整音乐＋3机体底噪＋3环境开关。原件/许可/媒体/原下载SHA见 LicensedAudioNextCatalog.js、LICENSES.md及cc0-analysis.json。文件逐路径段编码，bart原名#1/#2没有改名或切片。
+
+SkillAudioAdapter新增shaft-jet、rush、phantom真实emit。喷流front只更新实际位置，逐柱erupt/sustain单次原片段，不造循环压力；hit/burn/phantom parry复用公共伤害反馈。威吓仅真实wall stop放金属，不给edge/range造撞墙。显式null或缓存未加载均抑制该真实cast/stage的旧借用炮声，同key其它技能保留。飞弹缺正式emit，adapter只读audit/entities；共享Mixer仅新增原options传入物理解析器，精准missile-category四类旧声音选择新CC0原料，不重复起声，不改任何技能文件/冷却/并发/坐标。通用数字/能量/爆炸是provisional，不冒充真实火箭whoosh或专属重机体。
+
+磁轨发射one-shot独立按castId/crateId持有，声音位置随core真实flight；取消施法只清预警/未发声，shot仍飞时保留声音尾音。实际反弹/range-end/drop/实体消失或native complete才清本箱；玩家命中继续飞行，R/inspection/result/rewind/shutdown全清。A4原件与取消的锚链附加效果保持。
+
+ConsoleAudioAdapter只接source=core、previewData=false、当前consoleId与有效双时钟字段。开关/区域/六键begin-fire-reject-cancel走UI，orbital lock/strike/hit走world；界面确认不代替真实设备发动，也不因面板关闭清已经运行的世界效果。天基主体仅通用能量/金属候选，EMP、专属尾音、门/平台/诱饵等仍缺。BattleTextAudioAdapter只在实际canvas pane与queue active匹配且可见时发boss/assist轻UI音，M/语言/隐藏恢复不重播；当前音频树没有实际AI展示API时静默，不把入队或日志当已展示。
+
+RegionAmbience默认雨远近独立loop，海浪按实际缓存解码时长双声部世界钟交叉淡化，各区1600ms渐变。同区域首次缓存/并发/后端失败可补建；短原件淡入长度限制在交接窗内。金属片不循环，只在真实core terrain-changed cut/repair的有效bounds中心发声，preview/坏坐标/重复不播；没有独立环境吱响机制。distantAlarm/electronicPrompt槽仍null，不能声称环境五种素材齐全。
+
+整曲交叉淡入保底实现完备，配置、snapshot与review checkbox默认false；同首key保持播放对象与playhead。只有用户决定才启用。真实同曲stems、统一调性/BPM仍待素材，不把三首完整MP3叫作音乐分轨。
+
+新专项：check_skill_audio_next.mjs固定da67实际核心方法17组，相关c7三技能源码相同；check_audio_environment.mjs生产Mixer＋内存缓存/声音30组；check_console_audio.mjs严格身份/设备/时钟/取消；check_battle_text_audio.mjs实际AI Queue可选兼容14组；check_audio_crossfade.mjs默认false/真实混音器重叠上限/同key保留。它们不是实机听感或跨分支组合通过。check_audio_cc0_next.mjs的原下载逐字节审计需本地artifacts/audio/cc0-next-source-review和cc0-source-review原ZIP/作者网页；原件/许可/分析/预载/58source增益界检查不放宽。原下载仅取证保存，不属于运行时发布物。
+
+本轮18源测量/试听已通过；新的自然输入录音与原acceptance尚在排队，不把第一批2e94的38步骤/29路线转授。控制台/新三技能/真实字幕的自然联合实机等待正式core/AI组合来源，未冒充已经播放。阶段转换另准备新实机短片，若用已有debugEnergySeconds=60入口，将明确标能源速度fixture，不能替12分钟正常战斗、路线/平衡或控制台证明。

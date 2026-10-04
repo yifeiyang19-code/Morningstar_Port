@@ -1,3 +1,4 @@
+import { NEXT_LICENSED_AUDIO } from './LicensedAudioNextCatalog.js';
 // Exact original CC0 files; provenance is retained with every asset.
 export const LICENSED_AUDIO = Object.freeze([
   {
@@ -126,6 +127,7 @@ export const LICENSED_AUDIO = Object.freeze([
     "sourceDurationSeconds": 0.164558,
     "mediaTreatment": "Exact bytes extracted from official ZIP; no trimming, conversion, gain change, layer mixing or synthesis."
   }
+  , ...NEXT_LICENSED_AUDIO
 ].map(item => Object.freeze(item)));
 
 const replacements = Object.freeze({
@@ -133,7 +135,30 @@ const replacements = Object.freeze({
   drone_locking_beep_loop_clean: 'cc0_warning_loop',
   player_hurt_clean: 'cc0_player_hurt'
 });
-export function resolveLicensedAudioKey(key, cueContext) {
+// The existing missile entry already owns timing/position/caps. Select only
+// its physical source; do not create an additional event-driven voice.
+const missileSources = Object.freeze({
+  destruction_fire_clean: 'cc0_energy_launch',
+  player_dash_clean: 'cc0_phantom_pass',
+  menacing_dash_clean: 'cc0_phantom_pass',
+  drone_bomb_explosion_clean: 'cc0_missile_explosion'
+});
+export function resolveLicensedAudioKey(key, cueContext, options = {}) {
+  if (options.category === 'missile-' + key && missileSources[key]) return missileSources[key];
   if (key === 'tree_barrier_raise_clean' && cueContext === 'parry') return 'cc0_parry_metal';
   return replacements[key] || key;
 }
+// Only declared CC0 cue roles are eligible here. Unavailable specialist sources
+// stay explicitly silent; callers must not fall back to borrowed weapon sounds.
+export const DEFAULT_SKILL_CUES = Object.freeze(Object.fromEntries(Object.entries({
+  'shaft.warning': { key: 'cc0_warning_loop', bus: 'warning', volume: 0.40, loop: true },
+  'shaft.erupt': { key: 'cc0_steam_erupt', bus: 'sfx', volume: 0.30 },
+  'shaft.sustain': { key: 'cc0_steam_sustain', bus: 'ambience', volume: 0.20, loop: false },
+  'shaft.hit': null,
+  'shaft.burn': null,
+  'rush.warning': { key: 'cc0_warning_loop', bus: 'warning', volume: 0.40, loop: true },
+  'rush.dash': null,
+  'rush.stop': { key: 'cc0_rush_stop', bus: 'sfx', volume: 0.52 },
+  'phantom.release': { key: 'cc0_phantom_release', bus: 'sfx', volume: 0.50 },
+  'phantom.passTerrain': { key: 'cc0_phantom_pass', bus: 'sfx', volume: 0.25 }
+}).map(([role, cue]) => [role, cue ? Object.freeze(cue) : null])));

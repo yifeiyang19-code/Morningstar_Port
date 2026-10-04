@@ -3,8 +3,11 @@ export default class AudioReviewPanel {
   constructor(scene) {
     this.s = scene; this.urls = [];
     this.root = document.createElement('details'); this.root.open = true;
-    this.root.innerHTML = '<summary>音频试听与录制</summary><button data-record>开始录音录像</button><button data-still>保存实机截图</button><output data-audio style="display:block;white-space:pre-line"></output><a href="tools/audio-audition.html" target="_blank">全部音效与音乐试听</a>';
+    this.root.innerHTML = '<summary>音频试听与录制</summary><button data-record>开始录音录像</button><button data-still>保存实机截图</button><label style="display:block"><input type="checkbox" data-bgm-crossfade>整曲交叉淡入（待选择）</label><output data-audio style="display:block;white-space:pre-line"></output><a href="tools/audio-audition.html" target="_blank">全部音效与音乐试听</a>';
     scene.panel.append(this.root);
+    this.crossfade = this.root.querySelector('[data-bgm-crossfade]');
+    this.crossfade.checked = scene.bgm.snapshot().completeSongCrossfade === true;
+    this.crossfade.onchange = () => scene.bgm.setCompleteSongCrossfade(this.crossfade.checked);
     this.root.querySelector('[data-record]').onclick = () => this.recorder?.state === 'recording' ? this.stop() : this.start();
     this.root.querySelector('[data-still]').onclick = () => scene.game.events.once('postrender', () => scene.game.canvas.toBlob(blob => this.download(blob, 'audio-core-live.png')));
     this.listener = () => this.update(); scene.events.on('postupdate', this.listener);
@@ -12,6 +15,7 @@ export default class AudioReviewPanel {
   }
   update() {
     const mixer = this.s.audioSystem.state, bgm = this.s.bgm.snapshot();
+    this.crossfade.checked = bgm.completeSongCrossfade === true;
     const text = `音乐：${bgm.state || 'exploration'} · 下一阶段：${bgm.pending?.name || bgm.pending?.state || '—'}\n预警压低：${(20 * Math.log10(mixer.duckGain)).toFixed(1)} dB · 声音数 ${mixer.voices.length} · ${mixer.paused ? '暂停' : '播放'}\n缺环境素材：${this.s.regionAmbience.missing.join(' / ')}`;
     this.root.querySelector('[data-audio]').textContent = text;
   }

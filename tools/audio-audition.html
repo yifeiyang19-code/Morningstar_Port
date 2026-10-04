@@ -9,7 +9,7 @@
 </head>
 <body>
 <h1>Morningstar Port · 音频试听</h1>
-<p>现有素材试听与分轨混音测试。三首音乐都是完整混音；机体底噪可单独叠加。真实音乐声部分轨尚未提供。原有40项来源许可<strong class="notice">待用户确认</strong>；新增6项Kenney现成声音附CC0许可，音色仍待试听。</p>
+<p>现有素材试听与分轨混音测试。三首音乐都是完整混音；机体底噪可单独叠加。真实音乐声部分轨尚未提供。原有40项来源许可<strong class="notice">待用户确认</strong>；新增18项作者原始声音附CC0许可，音色仍待试听。</p>
 <p><a href="../?scene=rework">返回实机</a> · <a href="../assets/audio/LICENSES.md">来源与许可</a> · <a href="../docs/audio/现有BGM与响度报告.md">BGM 与响度报告</a> · <a href="../assets/audio/audio-analysis.json">测量数据</a></p>
 <div class="panel">
 <div class="controls" id="buses"></div>
@@ -17,9 +17,9 @@
 <div class="status" id="status" role="status">点击「启用声音」开始。</div>
 <p class="notice">独立 WebAudio 试听器，不等同于实机验收。页内保留输出余量并加峰值保护；不要将文件 LUFS 或试听结果当成实机最终混音响度。</p>
 </div>
-<section class="panel"><h2>完整音乐与机体底噪开关</h2>
+<section class="panel"><h2>完整音乐、机体底噪与环境开关</h2>
 <label><input type="checkbox" id="mixSongs">允许三首完整音乐叠加（仅测试混音，默认一次一首）</label>
-<p>音乐以原文件速度播放；页内没有节拍对齐或拆分声部。底噪进入环境分轨。环境素材仍缺；新增界面确认/错误音可在下方单独试听。</p>
+<p>音乐以原文件速度播放；页内没有节拍对齐或拆分声部。底噪进入环境分轨。新增雨声、海浪与蒸汽候选可在下方单独试听；海浪、蒸汽没有无缝循环承诺。远处警报、失真提示和专属重机体素材仍缺。</p>
 <div id="layers" class="layers"></div>
 </section>
 <section class="panel"><h2>全部音频 <span id="count"></span></h2>
@@ -41,7 +41,7 @@ for(const [key,name] of Object.entries(BUS_NAMES)){
 function smooth(node,value,seconds=.025){node.gain.cancelScheduledValues(state.ctx.currentTime);node.gain.setTargetAtTime(value,state.ctx.currentTime,seconds);}
 function applyGains(){if(!state.ctx)return;const duck=state.ctx.currentTime<state.duckUntil?10**(-6/20):1;for(const key of Object.keys(BUS_NAMES))smooth(state.buses[key],values[key]*(['music','ambience'].includes(key)?duck:1));}
 async function unlock(){if(!state.ctx){state.ctx=new AudioContext();for(const key of Object.keys(BUS_NAMES)){const gain=state.ctx.createGain();gain.gain.value=values[key];state.buses[key]=gain;}const protection=state.ctx.createDynamicsCompressor();protection.threshold.value=-3;protection.knee.value=0;protection.ratio.value=20;protection.attack.value=.002;protection.release.value=.12;state.buses.master.connect(protection);protection.connect(state.ctx.destination);for(const key of Object.keys(BUS_NAMES))if(key!=='master')state.buses[key].connect(state.buses.master);}await state.ctx.resume();state.paused=false;document.querySelector('#pause').disabled=false;document.querySelector('#warn').disabled=false;document.querySelector('#pause').textContent='暂停全部';status.textContent='声音已启用。';}
-async function buffer(file){if(!state.buffers.has(file)){const response=await fetch('../'+file);if(!response.ok)throw Error('加载失败: '+file);state.buffers.set(file,await state.ctx.decodeAudioData(await response.arrayBuffer()));}return state.buffers.get(file);}
+async function buffer(file){if(!state.buffers.has(file)){const response=await fetch('../'+file.split('/').map(encodeURIComponent).join('/'));if(!response.ok)throw Error('加载失败: '+file);state.buffers.set(file,await state.ctx.decodeAudioData(await response.arrayBuffer()));}return state.buffers.get(file);}
 function stop(id){const voice=state.voices.get(id);if(!voice)return;state.voices.delete(id);smooth(voice.gain,0,.008);voice.source.stop(state.ctx.currentTime+.04);voice.button?.setAttribute('aria-pressed','false');if(voice.button)voice.button.textContent='播放';if(voice.check)voice.check.checked=false;}
 function reset(){state.epoch++;for(const id of [...state.voices.keys()])stop(id);clearInterval(state.duckTimer);state.duckTimer=0;state.duckUntil=0;applyGains();status.textContent='已停止所有声源并清理播放状态。';}
 function duck(seconds){state.duckUntil=Math.max(state.duckUntil,state.ctx.currentTime+seconds);applyGains();if(!state.duckTimer)state.duckTimer=setInterval(()=>{if(!state.ctx||state.ctx.currentTime<state.duckUntil)return;clearInterval(state.duckTimer);state.duckTimer=0;applyGains();status.textContent='预警结束；音乐与环境恢复。';},40);status.textContent='预警：音乐与环境已压低 6dB。';}
@@ -64,12 +64,12 @@ document.querySelector('#filter').oninput=e=>{const q=e.target.value.toLowerCase
 try{
  const [analysis,manifest]=await Promise.all([fetch('../assets/audio/audio-analysis.json').then(r=>r.json()),fetch('../assets/audio/sfx_manifest_v4.json').then(r=>r.json())]);const licensedAnalysis=await fetch('../assets/audio/cc0-analysis.json').then(r=>{if(!r.ok)throw Error('CC0测量数据未生成');return r.json();});state.files=[...analysis.files,...licensedAnalysis.files];document.querySelector('#count').textContent='('+state.files.length+')';
  for(const record of state.files){
-  const bus=classify(record.file),entry=manifest.find(x=>x.file===record.file),category=record.file.endsWith('.mp3')?'完整音乐':LICENSED_AUDIO.find(item=>item.file===record.file)?.category||entry?.category||'VFX 破防音';
+  const bus=classify(record.file),entry=manifest.find(x=>x.file===record.file),licensed=LICENSED_AUDIO.find(item=>item.file===record.file),category=licensed?(licensed.bus==='ambience'?'CC0 环境候选':licensed.bus==='ui'?'CC0 界面声音':licensed.bus==='warning'?'CC0 预警声音':'CC0 音效候选'):record.file.endsWith('.mp3')?'完整音乐':entry?.category||'VFX 破防音';
   const row=document.createElement('tr');row.innerHTML=`<td><button aria-pressed="false">播放</button></td><td class="file">${escape(record.file)}</td><td>${escape(category)} / ${BUS_NAMES[bus]}</td><td>${record.decodedDurationSeconds.toFixed(3)}</td><td>${fmt(record.integratedLufs)}</td><td>${fmt(record.rmsDbfs)}</td><td>${fmt(record.samplePeakDbfs)}</td><td>${fmt(record.estimatedTruePeakDbtp)}</td>`;
-  const button=row.querySelector('button');button.onclick=async()=>{if(state.voices.has('file:'+record.file)){stop('file:'+record.file);return;}button.disabled=true;try{await play(record.file,'file:'+record.file,{bus,button,loop:!!entry?.loop&&document.querySelector('#loopSfx').checked});}catch(e){fail(e);}finally{button.disabled=false;}};document.querySelector('#files').append(row);
-  if(record.file.endsWith('.mp3')||record.file.includes('machine_bed')){
+  const button=row.querySelector('button');button.onclick=async()=>{if(state.voices.has('file:'+record.file)){stop('file:'+record.file);return;}button.disabled=true;try{await play(record.file,'file:'+record.file,{bus,button,loop:!!(entry?.loop||licensed?.authorClaimsLoopable)&&document.querySelector('#loopSfx').checked});}catch(e){fail(e);}finally{button.disabled=false;}};document.querySelector('#files').append(row);
+  if(bus==='music'||record.file.includes('machine_bed')||['cc0_rain_far','cc0_rain_near','cc0_ocean_waves'].includes(licensed?.key)){
    const label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';label.append(check,document.createTextNode(' '+songLabel(record.file)));const metrics=document.createElement('span');metrics.className='metrics';metrics.textContent=`${fmt(record.integratedLufs)} LUFS-I · ${record.decodedDurationSeconds.toFixed(2)}s`;label.append(metrics);document.querySelector('#layers').append(label);
-   check.onchange=async()=>{const id='layer:'+record.file;if(!check.checked){stop(id);return;}if(bus==='music'&&!document.querySelector('#mixSongs').checked){for(const [key,voice] of [...state.voices])if(voice.bus==='music')stop(key);}try{const voice=await play(record.file,id,{bus,check,loop:true,gain:.75});check.checked=!!voice;}catch(e){check.checked=false;fail(e);}};
+   check.onchange=async()=>{const id='layer:'+record.file;if(!check.checked){stop(id);return;}if(bus==='music'&&!document.querySelector('#mixSongs').checked){for(const [key,voice] of [...state.voices])if(voice.bus==='music')stop(key);}try{const voice=await play(record.file,id,{bus,check,loop:bus==='music'||record.file.includes('machine_bed')||licensed?.authorClaimsLoopable===true,gain:.75});check.checked=!!voice;}catch(e){check.checked=false;fail(e);}};
   }
  }
 }catch(e){fail(e);}

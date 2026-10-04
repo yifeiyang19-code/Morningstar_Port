@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
 import { readFileSync } from 'node:fs';
 
-const source = readFileSync(new URL('../src/Systems/audio/SkillAudioAdapter.js', import.meta.url), 'utf8');
+const source = readFileSync(new URL('../src/Systems/audio/SkillAudioAdapter.js', import.meta.url), 'utf8')
+  .replace('./LicensedAudioCatalog.js', new URL('../src/Systems/audio/LicensedAudioCatalog.js', import.meta.url).href);
 const { default: SkillAudioAdapter, ANCHOR_AUDIO_EVENTS, MAGNETIC_AUDIO_EVENTS } = await import('data:text/javascript;base64,' + Buffer.from(source).toString('base64'));
 const events = new EventEmitter();
 const played = [], stopped = [];

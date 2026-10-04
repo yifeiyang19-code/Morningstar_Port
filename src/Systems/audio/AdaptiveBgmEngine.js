@@ -5,6 +5,7 @@
  */
 export const DEFAULT_BGM_EXAMPLE = Object.freeze({
   bpm: 120, beatsPerBar: 4, fadeMs: 450, exampleOnly: true,
+  completeSongCrossfade: false,
   transition: { key: "boss_phase_overload_clean", bus: "sfx", clockDomain: "ui", volume: 0.45 },
   states: {
     exploration: { layers: [] },
@@ -58,6 +59,37 @@ export default class AdaptiveBgmEngine {
   }
 
   get now() { return finite(this.system.clockNow?.("ui") ?? this.system.elapsedMs, 0); }
+  get completeSongCrossfade() { return this.config.completeSongCrossfade === true; }
+
+  setCompleteSongCrossfade(enabled) {
+    const wasEnabled = this.completeSongCrossfade;
+    this.config.completeSongCrossfade = enabled === true;
+    if (wasEnabled && !this.completeSongCrossfade) {
+      // A user turning the option off removes only this score's outgoing
+      // complete songs; the current song and world beds keep their identity.
+      this.clearRetiringSongs();
+      for (const layer of this.layers.values()) {
+        if (layer.group === "completeSong") this.system.fadeSound(layer.sound, this.gain(layer), 0);
+      }
+    }
+    return this.completeSongCrossfade;
+  }
+
+  clearRetiringSongs(keep = 0) {
+    const songs = [...this.retiring].filter(layer => layer.group === "completeSong");
+    while (songs.length > keep) {
+      const retired = songs.shift();
+      this.system.stopSound(retired.sound);
+      this.retiring.delete(retired);
+    }
+  }
+
+  makeRoomForCompleteSong() {
+    const active = [...this.layers.values()].filter(layer => layer.group === "completeSong").length;
+    // A -> B -> C keeps B/C, even if B was deferred or has barely faded in.
+    // No third full composition can consume the incoming song's voice slot.
+    this.clearRetiringSongs(this.completeSongCrossfade ? Math.max(0, 1 - active) : 0);
+  }
 
   layerDomain(layer) {
     // Machinery beds share the world; musical stems remain at their source
@@ -137,6 +169,7 @@ export default class AdaptiveBgmEngine {
   }
 
   startLayer(layer, boundaryMs, fadeMs) {
+    if (layer.group === "completeSong") this.makeRoomForCompleteSong();
     const loopMs = this.barMs * Math.max(1, finite(layer.loopBars, 8));
     const seek = layer.sync === false ? 0 :
       (((this.now - this.originMs) % loopMs) + loopMs) % loopMs / 1000;
@@ -145,7 +178,7 @@ export default class AdaptiveBgmEngine {
       clockDomain: this.layerDomain(layer),
       rate: layer.rate, detune: layer.detune,
       loop: layer.loop !== false, seek, cooldownMs: 0,
-      category: `bgm:${layer.id}`, maxConcurrent: 2
+      category: layer.group === "completeSong" ? "bgm:completeSong" : `bgm:${layer.id}`, maxConcurrent: 2
     });
     if (!sound) return null;
     if (fadeMs) this.system.fadeSound(sound, this.gain(layer), fadeMs);
@@ -158,7 +191,7 @@ export default class AdaptiveBgmEngine {
     const clockDomain = this.layerDomain(layer);
     // Musical scheduling stays real-time; an environment tail retires only
     // when its world-timed mixer fade has actually completed.
-    this.retiring.add({ sound: layer.sound, clockDomain,
+    this.retiring.add({ sound: layer.sound, clockDomain, group: layer.group, id: layer.id, key: layer.key,
       stopAtMs: this.clockNow(clockDomain) + fadeMs });
   }
 
@@ -181,12 +214,25 @@ export default class AdaptiveBgmEngine {
     const stateConfig = this.config.states[request.state];
     const fadeMs = Math.max(0, finite(stateConfig.fadeMs, finite(this.config.fadeMs, 450)));
     const desired = new Map(this.desiredLayers(request.state).map(layer => [layer.id, layer]));
+    const incomingSong = [...desired.values()].find(layer => layer.group === "completeSong");
+    const retainedSong = incomingSong && [...this.layers].find(([, layer]) =>
+      layer.group === "completeSong" && layer.key === incomingSong.key);
+    if (retainedSong && retainedSong[0] !== incomingSong.id) {
+      // Config ids describe roles; a matching complete-song key describes the
+      // recording. Moving that role must keep its voice and current playhead.
+      const [oldId, active] = retainedSong;
+      this.layers.delete(oldId);
+      const displaced = this.layers.get(incomingSong.id);
+      if (displaced) this.retireLayer(displaced, fadeMs);
+      this.layers.set(incomingSong.id, active);
+    }
     for (const [id, active] of this.layers) {
       const replacement = desired.get(id);
       if (!replacement || replacement.key !== active.key) {
-        // Unrelated complete compositions must not overlap. Genuine stems
-        // may crossfade while preserving their common transport position.
-        this.retireLayer(active, active.group === "completeSong" && replacement ? 0 : fadeMs);
+        // Full-song overlap is an explicitly selected fallback, never an
+        // assertion that unrelated compositions are genuine musical stems.
+        const changingSong = active.group === "completeSong" && incomingSong;
+        this.retireLayer(active, changingSong && !this.completeSongCrossfade ? 0 : fadeMs);
         this.layers.delete(id);
       }
     }
@@ -254,7 +300,8 @@ export default class AdaptiveBgmEngine {
       positionMs: this.originMs === null ? 0 : this.now - this.originMs,
       pending: this.pending ? { ...this.pending } : null,
       pendingLayers: [...this.pendingLayers.keys()],
-      clockDomain: "ui",
+      clockDomain: "ui", completeSongCrossfade: this.completeSongCrossfade,
+      retiringSongs: [...this.retiring].filter(layer => layer.group === "completeSong").map(layer => layer.key),
       layers: [...this.layers.values()].map(({ id, key, bus, clockDomain }) => ({ id, key, bus, clockDomain })),
       transitions: this.history.map(item => ({ ...item })) };
   }

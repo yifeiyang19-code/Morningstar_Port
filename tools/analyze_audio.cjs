@@ -27,7 +27,7 @@ const server = http.createServer((req,res) => {
   const page = await browser.newPage(); await page.goto('http://127.0.0.1:' + port + '/');
   for (const file of files) {
    const result = await page.evaluate(async file => {
-    const bytes = await (await fetch('/' + file)).arrayBuffer();
+    const bytes = await (await fetch('/' + file.split('/').map(encodeURIComponent).join('/'))).arrayBuffer();
     const byteLength = bytes.byteLength; const ctx = new AudioContext({sampleRate:48000});
     const buffer = await ctx.decodeAudioData(bytes); const rate = buffer.sampleRate;
     const signals = Array.from({length:buffer.numberOfChannels},(_,c)=>buffer.getChannelData(c));

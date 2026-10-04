@@ -30,11 +30,17 @@ for (const original of baseline.files) {
 
 const expectedKeys = ['cc0_warning_lock', 'cc0_warning_loop', 'cc0_player_hurt',
   'cc0_parry_metal', 'cc0_ui_confirm', 'cc0_ui_error'];
-assert.deepEqual(LICENSED_AUDIO.map(row => row.key).sort(), [...expectedKeys].sort());
+const firstSlice = LICENSED_AUDIO.filter(row => expectedKeys.includes(row.key));
+assert.deepEqual(firstSlice.map(row => row.key).sort(), [...expectedKeys].sort(),
+  'the original six-piece slice remains complete, without including later catalog entries');
 const analysis = json('assets/audio/cc0-analysis.json');
 const licenseRegister = read('assets/audio/LICENSES.md').toString('utf8');
-assert.equal(analysis.files.length, 6, 'separate CC0 analysis covers exactly the new slice');
-for (const item of LICENSED_AUDIO) {
+assert.equal(analysis.files.filter(row => firstSlice.some(item => item.file === row.file)).length, 6,
+  'the original six-piece slice retains all decoded measurements');
+assert.equal(analysis.files.length, LICENSED_AUDIO.length, 'all-source measurement count follows the full licensed catalog');
+assert.deepEqual(analysis.files.map(row => row.file).sort(), LICENSED_AUDIO.map(row => row.file).sort(),
+  'all-source measurements cover every catalog entry exactly once; unmeasured later entries still fail');
+for (const item of firstSlice) {
   for (const field of ['key', 'file', 'category', 'bus', 'sourcePage', 'sourceZipUrl',
     'originalPath', 'sha256', 'licenseFile', 'licenseSha256', 'sourceZipSha256']) {
     assert.equal(typeof item[field], 'string', `${item.key} provenance field ${field}`);
@@ -77,7 +83,7 @@ for (const item of LICENSED_AUDIO) {
 assert.equal(new Set(AUDIO_MANIFEST.map(row => row.key)).size, AUDIO_MANIFEST.length, 'no preload-key collisions');
 const loaded = [];
 loadDeadPortSfx({ load: { audio: (key, file) => loaded.push({ key, file }) } });
-for (const item of LICENSED_AUDIO) assert(loaded.some(row => row.key === item.key && row.file === item.file));
+for (const item of firstSlice) assert(loaded.some(row => row.key === item.key && row.file === item.file));
 
 const aliases = {
   drone_locking_beep_clean: 'cc0_warning_lock',
@@ -135,7 +141,8 @@ function fixture() {
 // StereoPanner can combine stereo L/R; this model excludes unmeasured StereoPanner
 // channel summation, resampling and postprocessing. It is not a final-output guarantee.
 const allMeasuredFiles = [...previousAnalysis.files, ...analysis.files];
-assert.equal(allMeasuredFiles.length, 46, 'output margin includes all original 40 and new six sources');
+assert.equal(allMeasuredFiles.length, baseline.files.length + LICENSED_AUDIO.length,
+  'all-source model includes the original 40 and every currently licensed measured source');
 const peakMeasurements = allMeasuredFiles.flatMap(file => ['samplePeakDbfs', 'estimatedTruePeakDbtp']
   .map(metric => {
     assert(Number.isFinite(file[metric]), `finite source peak ${metric}: ${file.file}`);
@@ -298,6 +305,6 @@ assert.equal(mixer.playKey('drone_locking_beep_clean'), null, 'destroyed mixer c
 restarted.stop();
 assert.equal(scene.events.listenerCount('update'), 0);
 
-console.log('PASS CC0 core slice: original 40 SHA intact; six official package/license hashes, decoded analysis and preloads; logical/physical aliases, unchanged mix/concurrency/cooldown, narrow parry, UI clock/delegation, pause and retry cleanup.');
-console.log(`PASS scalar gain-sum model: max measured single-channel ${highestPeak.metric} ${highestPeak.db.toFixed(3)} dB (${highestPeak.file}); gain ceiling 0.8 x amplitude ${maxSourceAmplitude.toFixed(6)} = ${measuredPeakBound.toFixed(6)} < 1; estimated model margin ${measuredMarginDb.toFixed(3)} dB. 不含未测 StereoPanner 通道合成、重采样或后处理；不保证最终输出峰值。`);
+console.log('PASS CC0 first slice: original 40 SHA intact; the original six official package/license hashes, decoded analysis and preloads; logical/physical aliases, unchanged mix/concurrency/cooldown, narrow parry, UI clock/delegation, pause and retry cleanup.');
+console.log(`PASS all-source scalar gain-sum model (${allMeasuredFiles.length} measured sources): max measured single-channel ${highestPeak.metric} ${highestPeak.db.toFixed(3)} dB (${highestPeak.file}); gain ceiling 0.8 x amplitude ${maxSourceAmplitude.toFixed(6)} = ${measuredPeakBound.toFixed(6)} < 1; estimated model margin ${measuredMarginDb.toFixed(3)} dB. 不含未测 StereoPanner 通道合成、重采样或后处理；不保证最终输出峰值。`);
 console.log('NOTE: this is a contract/fixture check; it does not replace gameplay recording or subjective listening.');

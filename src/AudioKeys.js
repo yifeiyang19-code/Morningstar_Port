@@ -83,7 +83,7 @@ export const AUDIO_MANIFEST = Object.freeze([
 
 export function loadDeadPortSfx(scene) {
   for (const item of AUDIO_MANIFEST) {
-    scene.load.audio(item.key, item.path);
+    scene.load.audio(item.key, item.path.split('/').map(encodeURIComponent).join('/'));
   }
 }
 

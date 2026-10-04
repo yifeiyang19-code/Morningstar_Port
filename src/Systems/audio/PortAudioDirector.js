@@ -1,4 +1,6 @@
 import BossBgmManager from '../BossBgmManager.js';
+import ConsoleAudioAdapter from './ConsoleAudioAdapter.js';
+import BattleTextAudioAdapter from './BattleTextAudioAdapter.js';
 import RegionAmbience from './RegionAmbience.js';
 import { REGIONS } from '../full-port/FullPortLayout.js';
 
@@ -6,6 +8,12 @@ export default class PortAudioDirector {
   constructor(scene) {
     this.scene = scene; this.bgm = scene.bgm = new BossBgmManager(scene);
     this.ambience = scene.regionAmbience = new RegionAmbience(scene);
+    this.consoleAudio = scene.consoleAudio = new ConsoleAudioAdapter(scene, {
+      cues: scene.registry?.get?.('gameConfig')?.audio?.consoleCues || {}
+    });
+    this.battleTextAudio = scene.battleTextAudio = new BattleTextAudioAdapter(scene, {
+      cues: scene.registry?.get?.('gameConfig')?.audio?.battleTextCues || {}
+    });
     this.lastPhase = null; this.lastEnding = null;
     this.panel = null;
     this.panelClick = event => {
@@ -39,5 +47,5 @@ export default class PortAudioDirector {
     this.bgm.start();
     if (phase !== this.lastPhase) { this.bgm.setPhase(phase); this.lastPhase = phase; }
   }
-  destroy() { this.scene.events.off('update', this.listener); this.panel?.removeEventListener('click', this.panelClick); this.panel = null; this.bgm.destroy(); this.ambience.destroy(); }
+  destroy() { this.scene.events.off('update', this.listener); this.panel?.removeEventListener('click', this.panelClick); this.panel = null; this.consoleAudio.destroy(); this.battleTextAudio.destroy(); this.bgm.destroy(); this.ambience.destroy(); }
 }

@@ -24,6 +24,26 @@ const {pathToFileURL}=require('node:url'),path=require('node:path');
   await page.locator('#filter').fill('player_dash');assert.equal(await page.locator('#files tr:visible').count(),1);
   await page.locator('#files tr:visible button').click();await page.waitForFunction(()=>window.__audioAudition.state.voices.size>0);assert.equal(errors.length,0,errors.join('\n'));
   await page.locator('#clear').click();
+  // Every licensed source gets a real decode/start in this independent auditioner.
+  // This is playback coverage, not subjective listening or gameplay coverage.
+  const playedLicensed=[];
+  for (const item of LICENSED_AUDIO) {
+   await page.locator('#clear').click();
+   await page.locator('#filter').fill(item.file);
+   assert.equal(await page.locator('#files tr:visible').count(),1,item.file);
+   await page.locator('#files tr:visible button').click();
+   await page.waitForFunction(file=>[...window.__audioAudition.state.voices.values()].some(v=>v.file===file),item.file);
+   const buffer=await page.evaluate(file=>{const b=window.__audioAudition.state.buffers.get(file);return {duration:b?.duration,channels:b?.numberOfChannels};},item.file);
+   assert(buffer.duration>0&&buffer.channels>0,'actual decoded source: '+item.file);
+   playedLicensed.push(item.key);
+  }
+  assert.equal(playedLicensed.length,LICENSED_AUDIO.length);
+  assert.equal(await page.locator('#layers input').count(),9,'three songs, three beds, two rain layers and waves');
+  for (const layer of [6,7,8]) {
+   await page.locator('#clear').click(); await page.locator('#layers input').nth(layer).check();
+   await page.waitForFunction(()=>[...window.__audioAudition.state.voices.values()].some(v=>v.bus==='ambience'));
+  }
+  assert.deepEqual(errors,[]);
   console.log('PASS: original and CC0 playback rows, music and bed controls, -6dB music/ambience ducking, pause freezes time, reset clears voices/timers/checks, filtering and SFX playback; no page errors.');
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

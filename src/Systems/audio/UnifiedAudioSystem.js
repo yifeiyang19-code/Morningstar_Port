@@ -83,7 +83,7 @@ export default class UnifiedAudioSystem {
     const cache = this.scene.cache?.audio;
     // Keep logical identity for de-duplication, buses and limits; only select
     // the decoded source here, after the shared skill gate has run.
-    const assetKey = resolveLicensedAudioKey(key, options.cueContext);
+    const assetKey = resolveLicensedAudioKey(key, options.cueContext, options);
     if (!(cache?.exists?.(assetKey) || cache?.has?.(assetKey))) return null;
     const bus = AUDIO_BUSES.includes(options.bus) ? options.bus : classifyAudio(key);
     // Music and interface feedback never inherit the world's rate or pitch.
