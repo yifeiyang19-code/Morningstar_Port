@@ -17,11 +17,12 @@
       "docs/map-rework/region-boundaries.md 修复段"
     ],
     "noAssetProductionThisRound": true,
-    "noNewImageOrHtml": true,
+    "noNewImageOrHtml": false,
     "commitSHA": "06ae0bb748f64988f293d54a9422e172e890a5f2",
     "notified": true,
     "notifiedTo": "技能核心agent（boss-core）",
-    "notificationAuthorization": "本任务按用户明确授权已发送清单交接通知"
+    "notificationAuthorization": "本任务按用户明确授权已发送清单交接通知",
+    "artifactScope": "镜头概念与离线候选仅留本地artifacts；不另建HTML场景，不将概念作为运行时素材"
   },
   "approvedGeometry": {
     "hullX": [
@@ -78,7 +79,7 @@
       "sealed cross-region geometry",
       "all existing residual stair and plate positions"
     ],
-    "geometrySource": "latest approved dock explosion-review greybox; legacy default geometry is not the manufacturing baseline"
+    "geometrySource": "2026-10-04 default approved Dock damaged greybox; intact/repaired are explicit static comparison states"
   },
   "pixelSpecification": {
     "scale": {
@@ -236,7 +237,7 @@
     }
   ],
   "knownLimits": [
-    "500净高专项检查发现长踏面／高位下梯／边界门楣侵入；不移动已批准位置，不声称500净高全面通过。",
+    "历史500净高审计：长踏面／高位下梯侵入，D2门楣在目标框右边界外、门洞净高480；依2026-10-04信箱001与INTEGRATOR-006不作本夜硬失败，不改冻结几何、不声称500全部通过。",
     "修复承托只做后侧无碰撞构件；不增加G地面可碰撞立柱、可攀面或新可站点。",
     "船楼新8700尺度轮廓及未来甲板几何／镜头概念待确认；nativeSize:null为明确延期，不可据此运行时拉伸。",
     "结构和路线方案通过、实机自测完成，不等于自动修复核心、五区热场联调或全部素材通过。",
@@ -250,7 +251,7 @@
   },
   "productionPreparation": {
     "recordedDate": "2026-10-04",
-    "status": "正式制作准备；候选机位未实机截取；镜头概念未通过",
+    "status": "一屏实机灰盒已截取；两屏镜头概念与离线候选已备，观感及正式模块未通过",
     "scope": "下一屏仅三层货舱主破口、批准残件与六块修复踏面及可见承托",
     "candidateCamera": {
       "centerWorld": [
@@ -271,8 +272,9 @@
       ],
       "use": "冻结物理和动画、隐藏UI的实机概念底图导出；不作为通行验证",
       "conceptApproved": false,
-      "captureVerified": false,
-      "framingNote": "甲板站立线在画布Y12，G站立线Y1056.48，48厚G板下沿Y1079.52；主破口及六段均在候选框内，上下留白紧，仍须实机核对"
+      "captureVerified": true,
+      "framingNote": "实机已按1920×1080、COMBAT_ZOOM导出；甲板线Y12，G站立线Y1056.48，48厚G板下沿Y1079.52；未改变几何或玩家位置。概念生成存在少量轮廓漂移，仅作为观感候选。",
+      "captureEvidence": "artifacts/dock-scale/MorningstarPort-dock-explosion-damaged-2026-10-04T08-26-09-296Z.png"
     },
     "nativeTreadSpecifications": [
       {
@@ -412,7 +414,34 @@
       "不启用船楼保底",
       "不改已批准几何",
       "不把旧舱内概念的多处墙洞、箱子和栏杆带入冻结设计"
-    ]
+    ],
+    "localConcepts": {
+      "breach": "artifacts/night-1004/concept/dock-breach-concept-1920-preview.png",
+      "stern": "artifacts/night-1004/concept/dock-stern-concept-1920-preview.png",
+      "status": "两轮候选已完成；待客观检查与用户观感确认；无运行时接入"
+    },
+    "offlineMaterialCandidates": {
+      "record": "artifacts/night-1004/material-prep/material-candidates.json",
+      "runtimeLoaded": false,
+      "materialApproved": false,
+      "paletteApproved": false,
+      "deckNativeSize": [
+        96,
+        23
+      ],
+      "wallNativeSize": [
+        860,
+        850
+      ],
+      "paletteColorCount": 138,
+      "horizontalEdgeDifferences": 0,
+      "luminanceMedian": {
+        "deckBodyPercent": 38.51,
+        "deckStandingEdgePercent": 77.9,
+        "wallCropPercent": 24.67
+      },
+      "scope": "现有素材裁切/离线量化；源图未改；正式新支撑及大型船体未制作"
+    }
   },
   "modules": [
     {
