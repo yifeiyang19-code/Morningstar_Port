@@ -5488,8 +5488,34 @@
     "implementation": "AnchorPresentation",
     "scope": "当前 AnchorPresentation 机体＋锚链整段：背后成形、抬锚、瞄准出手、终点锁定、链末端碎散及850ms收势",
     "approvalLock": "approved-runtime-sequence.json",
-    "mainIntegration": "core-pending",
-    "legacyGroundComboGifApproval": "not-separately-confirmed"
+    "mainIntegration": "runtime-present-in-main-516af26",
+    "legacyGroundComboGifApproval": "not-separately-confirmed",
+    "versionAudit": {
+      "date": "2026-10-04",
+      "mainSha": "516af26c92827c730d63315b736d331f57bc10f7",
+      "coreSha": "9818d7572f2033fb6058a452566dc03b0a52f2b2",
+      "mechBaselineSha": "9cf06b7e6e0bce89a01cffb89f5e57a3eec5cfcd",
+      "integrationCommit": "5605e1579bedbb5f21b74b95e7201179b22350a2",
+      "geometryCommit": "d689154ce26eb01c60c32f4891f553cdcec56801",
+      "activeSheetIds": [
+        "blue-anchor-full-motion",
+        "directional-release",
+        "long-chain-segment"
+      ],
+      "actorFrameSize": {
+        "width": 192,
+        "height": 192
+      },
+      "actorPivot": {
+        "x": 96,
+        "y": 128
+      },
+      "approvedRuntimeAssetHashesMatch": true,
+      "runtimeFrameDataMatches": true,
+      "legacyAnchorSweepActiveOnMain": false,
+      "runtimeSnapshotIsHistorical": true,
+      "scope": "Technical data audit only; preserve original approval scope. Five divergent legacy128px images are not loaded on main. No PNG, socket, timing or source frame changed."
+    }
   },
   "cancelledExtras": {
     "date": "2026-09-30",

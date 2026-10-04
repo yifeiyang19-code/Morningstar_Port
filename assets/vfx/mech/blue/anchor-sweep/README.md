@@ -32,3 +32,9 @@ source/pose-review.png是2画布像素/原像素的素材预览，附6倍手部�
 
 ## 本次通过与接入交接
 （2026-09-29 确认：普通路线举臂、加速重挥、拖影及收势节奏。）锁定windup/sweep/recover/sweep-smear，参数与文件哈希见approved-motion.json。核心请将本条规则连同三关键姿势确认同步到AGENTS.md 2.5：举臂吃力缓慢，高位蓄住；挥击起步慢、后段加速，出手后稍停并慢收势。不得将本次通过扩展为完整锚链、实机或卡住路线节奏通过。接入时读取192×192帧、pivot(96,128)、25/6缩放和逐帧grip/support-grip/back；以真实技能事件驱动阶段。
+
+## 当前正式版本核对（2026-10-04，客观数据）
+
+main516af26与boss-vfx9818d75当前正式锚链入口都是mech.blue.anchor-overhead-strike：机体motion-frames／directional-release使用192×192单帧、pivot(96,128)、scale25/6，运行贴图与已通过runtime锁一致。本历史anchor-sweep包和blue/keyposes-game-scale.png不在main中，也不被AnchorPresentation加载；此处原2026-09-29通过范围保持，不扩为现役实机确认。
+
+core保留的128帧、pivot(64,112)是未通过的早期提案；本包192帧四张关键PNG与approved-keys.json逐项哈希一致。按pivot补边(+32,+16)后，三姿势仍差2305／2873／2691个可见RGBA像素，握点、脚点也不同。因此历史源以本套已通过192版的PNG＋manifest＋poses／socket整体为准，不能只选旧PNG、只改pivot或将两套混装。第五张keyposes-game-scale是不同构图的审阅图，不是运行表。当前正式接入以overhead-strike的现役表为准，无需重新画图或切换main加载。

@@ -1507,5 +1507,22 @@
       "scope": "Normal-route motion-preview.gif: effortful slow raise, accelerating heavy sweep, smear alignment and slow recovery. Does not approve full chain VFX or live integration; snag-pull timing not newly approved.",
       "status": "user-approved"
     }
-  ]
+  ],
+  "runtimeUse": {
+    "auditDate": "2026-10-04",
+    "activeOnMain": false,
+    "classification": "approved-historical-motion-package",
+    "canonicalCurrentPackageId": "mech.blue.anchor-overhead-strike",
+    "currentActorFrameSize": {
+      "width": 192,
+      "height": 192
+    },
+    "currentActorPivot": {
+      "x": 96,
+      "y": 128
+    },
+    "legacyKeyApproval": "approved-keys.json",
+    "legacyMotionApproval": "approved-motion.json",
+    "rule": "Retain the192px2026-09-29 approved source package as a whole. The128px core draft is a different unapproved pose set, not a padding conversion. Do not mix its PNGs, pivot, grip or manifest with this approved set, and do not replace the current main overhead-strike playback with this historical package."
+  }
 }
