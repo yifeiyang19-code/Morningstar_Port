@@ -216,6 +216,14 @@ function makeMonitorWall(art,s,room,manifest){
  replacedIds.delete(undefined);
  const previousObject=art.object;
  function objectWithMonitorWall(c,o,view){
+  // Exact outside-hull seal corners are greybox presentation only. The frozen
+  // ship lower walls and keel already close their entire collision area.
+  if(o.kind==='underEastSealCorner'&&o.region==='underEast'){
+   if(o.x>view.x+view.w||o.x+o.w<view.x||o.y>view.y+view.h||o.y+o.h<view.y)return;
+   c.save();c.fillStyle=o.fill;c.beginPath();
+   o.poly.forEach(([x,y],index)=>c[index?'lineTo':'moveTo'](x,y));
+   c.closePath();c.fill();c.restore();return;
+  }
   if(!this.overviewRendering&&replacedIds.has(o.id))return;
   return previousObject.call(this,c,o,view);
  }

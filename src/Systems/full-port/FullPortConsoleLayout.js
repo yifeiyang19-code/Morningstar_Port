@@ -4,7 +4,7 @@ export {CONSOLE_FRAMES} from './FullPortConsoleFrames.js';
 
 const ORDER=[['west','WEST TOWER'],['underWest','UNDER WEST'],['cargo','CARGO'],['dock','CENTRAL DOCK'],['defense','DEFENSE'],['east','EAST TOWER'],['bridge','BRIDGE']];
 export const CONSOLE_REGIONS=Object.freeze(ORDER.map(([id,name])=>{const r=REGIONS.find(r=>r.id===id),f=CONSOLE_FRAMES[id];return Object.freeze({id,name,bounds:[...r.bounds],entry:[...r.entry],frame:[...f.bounds],defaultFocus:{...f.focus},facilityFocus:{...f.facilityFocus},facilityViewBounds:[...f.facilityViewBounds],fitAxis:f.fitAxis});}));
-export const CONSOLE_UI=Object.freeze({switchMs:150,zoomStep:1.12,maxZoomFactor:4,feedRefreshMs:50});
+export const CONSOLE_UI=Object.freeze({switchMs:150,zoomStep:1.12,maxZoomFactor:4,feedRefreshMs:50,dragCssPx:20,rejectUiMs:360});
 export const CONSOLE_KEYS=Object.freeze([
  {key:1,name:'TURRET',cost:20,costLabel:'20 POWER'},
  {key:2,name:'EMP PULSE',cost:70,costLabel:'70 POWER'},
@@ -12,7 +12,7 @@ export const CONSOLE_KEYS=Object.freeze([
  {key:4,name:'PORT HEAT',cost:50,costLabel:'50 POWER'},
  {key:5,name:'GATE',cost:30,costLabel:'30 POWER'},
  {key:6,name:'DECOY',cost:30,costLabel:'30 POWER'},
-].map(k=>Object.freeze({...k,state:'STAGE A DISABLED'})));
+].map(k=>Object.freeze({...k,state:'LINK PENDING'})));
 export function consolePanelLayout(width,height){
  const rect=(x,y,w,h)=>({x:x*width,y:y*height,width:w*width,height:h*height});
  return {width,height,unit:Math.min(width/100,height/56.25),
