@@ -10,19 +10,29 @@
  *   context.valveSnapshot  = FullPortWestValves.snapshot()
  *   context.consoleSnapshot = FullPortConsoleRules.snapshot()
  *   context.consoleEffectsSnapshot = FullPortConsoleEffects.snapshot() (portal pass)
- * Utility event data contract: boss-core dfa88c4829abf382e83cd23fad065cee1f78cef6.
+ * Utility event data contract: boss-core 6b8a27a22f43e84451abd3c13570b96a5e6eb9ad.
  * Capture snapshots synchronously in the real event listener (especially repair
  * completion, before core clears current). No clocks/state methods are called here.
  * mapRepairVfxSnapshot(snapshot) lets the future renderer refresh real progress,
  * waiting/rage state and polygons without inventing a progress event.
  *
- * Based on boss-core 47d60a2: valve-closing is not emitted. The old hostile
- * vent-burst lacks per-nozzle timing/front/end data and cannot drive this adapter.
+ * mapHostileVentVfxSnapshot(copiedCast, worldMs) accepts a synchronously selected
+ * plain copy of cast {id, groupId, at, nozzles}, with each real nozzle
+ * {id, index, x, y, direction, stage, fireAt, stopAt, cells}, plus actual optional
+ * endReason/endEmitted. Read after the core update; never refresh an ended mouth.
+ * Cell geometry is
+ * {x, y, w, h, distance, arrival}; optional core cell keys/flags are not geometry.
+ * Never pass the live cast, runtime objects or arrival maps. Read actual cells
+ * after core updates them; no arrival, clipping, range or tail is calculated here.
+ * Only explicit cast:null clears the hostile scope. Missing data is diagnostic.
+ * The legacy hostile vent-burst still cannot stand in for per-nozzle events;
+ * player vent-burst retains its existing static footprint/deadline contract.
  */
 
 const REPAIR_EVENTS = new Set(['repair-activate', 'repair-segment-start',
   'repair-segment-done', 'repair-interrupted', 'repair-idle']);
-const VALVE_EVENTS = new Set(['valve-turn', 'valve-open', 'valve-close', 'valve-decay']);
+const VALVE_EVENTS = new Set(['valve-turn', 'valve-open', 'valve-close', 'valve-decay', 'valve-closing']);
+const HOSTILE_VENT_EVENTS = new Set(['vent-warning', 'vent-erupt', 'vent-end']);
 const CONSOLE_EVENTS = new Set(['console-open', 'console-close', 'console-region',
   'console-key-begin', 'console-key-progress', 'console-key-fire',
   'console-key-reject', 'console-key-cancel', 'console-power']);
@@ -179,6 +189,7 @@ function mapValve(out, event, payload, context) {
     ['payload.steps', !['valve-turn', 'valve-decay'].includes(event) || Number.isInteger(payload.steps)],
     ['payload.type', !['valve-open', 'valve-close'].includes(event) || ['branch', 'main'].includes(payload.type)],
     ['payload.source', event !== 'valve-turn' || ['dash', 'boss-skill'].includes(payload.source)],
+    ['payload.remainingMs', event !== 'valve-closing' || finite(payload.remainingMs) && payload.remainingMs > 0],
     ['context.valveState / valveSnapshot.valves', record(state)],
     ['valveState.x', finite(state?.x)], ['valveState.y', finite(state?.y)],
     ['valveState.width', finite(state?.width) && state.width > 0],
@@ -191,13 +202,15 @@ function mapValve(out, event, payload, context) {
   ])) return;
   if (state.id !== payload.valveId || context.valveSnapshot?.destroyed === true ||
     (event === 'valve-open' && !state.open) || (event === 'valve-close' && state.open) ||
+    (event === 'valve-closing' && (!state.open || state.remainingMs <= 0 || payload.remainingMs !== state.remainingMs)) ||
     (Object.hasOwn(payload, 'steps') && payload.steps !== state.steps) ||
     (Object.hasOwn(payload, 'type') && payload.type !== state.type)) {
     diagnostic(out, event, 'snapshot-mismatch', ['context.valveState'],
       'Use state() for this valve at the real event; payload coordinates are never a fallback.');
     return;
   }
-  request(out, event, 'valve.presentation', 'update', 'worldMs', payload.worldMs,
+  request(out, event, event === 'valve-closing' ? 'valve.closing' : 'valve.presentation',
+    event === 'valve-closing' ? 'start' : 'update', 'worldMs', payload.worldMs,
     {kind: 'valve-footprint', valveId: state.id,
       footprint: {x: state.x, y: state.y, width: state.width, height: state.height}},
     {type: state.type, groupId: state.groupId, steps: state.steps, open: state.open,
@@ -205,6 +218,9 @@ function mapValve(out, event, payload, context) {
       turnDirection: event === 'valve-turn' ? 'forward' :
         ['valve-decay', 'valve-close'].includes(event) ? 'reverse' : null,
       impactSource: event === 'valve-turn' ? payload.source : undefined, temporary: payload.temporary});
+  if (['valve-open', 'valve-close'].includes(event))
+    request(out, event, 'valve.closing', 'clear', 'worldMs', payload.worldMs,
+      {kind: 'valve-footprint', valveId: state.id}, {cleanupScope: 'valve-closing', reason: event});
 }
 function ventValid(vent) {
   return record(vent) && [vent.x, vent.y, vent.width, vent.height, vent.mouthX, vent.mouthY].every(finite) &&
@@ -252,6 +268,115 @@ function mapVentBurst(out, event, payload, context) {
           snapshotWorldMs: snapshot.worldMs});
   });
 }
+
+function hostileVentIdentity(castId, groupId, ventId, index) {
+  return {kind: 'hostile-vent-nozzle', castId, groupId, ventId, index};
+}
+function mapHostileVent(out, event, payload) {
+  // These three real core events have no console-style source/preview header.
+  if (payload.previewData === true || payload.source === 'preview') {
+    diagnostic(out, event, 'not-core-event', ['payload.source / payload.previewData'],
+      'Preview notifications cannot drive formal hostile vent slots.');
+    return;
+  }
+  if (!requireData(out, event, [['payload.owner', payload.owner === 'boss'],
+    ['payload.castId', id(payload.castId)], ['payload.groupId', id(payload.groupId)],
+    ['payload.ventId', id(payload.ventId)], ['payload.index', Number.isInteger(payload.index) && payload.index >= 0],
+    ['payload.worldMs', finite(payload.worldMs)], ['payload.temporary', typeof payload.temporary === 'boolean']])) return;
+  const target = hostileVentIdentity(payload.castId, payload.groupId, payload.ventId, payload.index);
+  if (event === 'vent-end') {
+    if (requireData(out, event, [['payload.reason', typeof payload.reason === 'string' && payload.reason.length > 0]]))
+      request(out, event, 'vent.hostile.nozzle', 'clear', 'worldMs', payload.worldMs, target,
+        {owner: payload.owner, temporary: payload.temporary, reason: payload.reason, cleanupScope: 'nozzle-slots'});
+    return; // Actual removal owns cleanup even after the cast is gone; no coordinates are needed.
+  }
+  if (!requireData(out, event, [['payload.x', finite(payload.x)], ['payload.y', finite(payload.y)],
+    ['payload.direction', payload.direction === 1 || payload.direction === -1]])) return;
+  const located = {...target, mouth: {x: payload.x, y: payload.y}, direction: payload.direction};
+  if (event === 'vent-warning') {
+    if (requireData(out, event, [['payload.warningMs', finite(payload.warningMs) && payload.warningMs >= 0],
+      ['payload.fireAt', finite(payload.fireAt)], ['payload.stopAt', finite(payload.stopAt) && payload.stopAt >= payload.fireAt]]))
+      request(out, event, 'vent.hostile.warning', 'start', 'worldMs', payload.worldMs, located,
+        {owner: payload.owner, temporary: payload.temporary, warningMs: payload.warningMs,
+          fireAt: payload.fireAt, stopAt: payload.stopAt});
+    return;
+  }
+  if (!requireData(out, event, [['payload.durationMs', finite(payload.durationMs) && payload.durationMs > 0]])) return;
+  request(out, event, 'vent.hostile.warning', 'clear', 'worldMs', payload.worldMs, target,
+    {cleanupScope: 'nozzle-warning'});
+  request(out, event, 'vent.hostile.body', 'start', 'worldMs', payload.worldMs, located,
+    {owner: payload.owner, temporary: payload.temporary, durationMs: payload.durationMs,
+      flowSource: 'copiedCast.nozzles[].cells'});
+}
+function selectedRecord(value, allowed) {
+  const prototype = Object.getPrototypeOf(value);
+  if ((prototype !== Object.prototype && prototype !== null) || Object.keys(value).some(key => !allowed.includes(key)))
+    throw new TypeError('Supply selected plain core fields only; live cast/runtime objects are not snapshot data.');
+}
+
+/** Poll actual reached cells; event:null is a refresh, never a manufactured core event. */
+export function mapHostileVentVfxSnapshot(copiedCast, worldMs) {
+  const out = result();
+  try {
+    if (!requireData(out, null, [['worldMs', finite(worldMs)]])) return out;
+    if (copiedCast === null) {
+      request(out, null, 'vent.hostile.scope', 'clear', 'worldMs', worldMs,
+        {kind: 'hostile-vent-scope'}, {owner: 'boss', reason: 'cast-absent', cleanupScope: 'all-hostile-nozzle-slots'});
+      return out;
+    }
+    if (!requireData(out, null, [['copiedCast', record(copiedCast)],
+      ['copiedCast.id', id(copiedCast?.id)], ['copiedCast.groupId', id(copiedCast?.groupId)],
+      ['copiedCast.at', finite(copiedCast?.at)], ['copiedCast.nozzles', Array.isArray(copiedCast?.nozzles)]])) return out;
+    selectedRecord(copiedCast, ['id', 'groupId', 'at', 'nozzles']);
+    const ids = new Set(), indexes = new Set(), prepared = [];
+    for (let index = 0; index < copiedCast.nozzles.length; index++) {
+      const n = copiedCast.nozzles[index], path = `copiedCast.nozzles[${index}]`;
+      if (!requireData(out, null, [[path, record(n)], [path + '.id', id(n?.id)],
+        [path + '.index', Number.isInteger(n?.index) && n.index >= 0],
+        [path + '.x', finite(n?.x)], [path + '.y', finite(n?.y)],
+        [path + '.direction', n?.direction === 1 || n?.direction === -1],
+        [path + '.stage', ['warning', 'active'].includes(n?.stage)],
+        [path + '.fireAt', finite(n?.fireAt)], [path + '.stopAt', finite(n?.stopAt)],
+        [path + '.endReason', n?.endReason === undefined || typeof n.endReason === 'string'],
+        [path + '.endEmitted', n?.endEmitted === undefined || typeof n.endEmitted === 'boolean'],
+        [path + '.cells', Array.isArray(n?.cells)]])) return out;
+      selectedRecord(n, ['id', 'index', 'x', 'y', 'direction', 'stage', 'fireAt', 'stopAt', 'cells', 'endReason', 'endEmitted']);
+      if (ids.has(n.id) || indexes.has(n.index)) {
+        diagnostic(out, null, 'inconsistent-data', [path + '.id / index'], 'Each live nozzle retains its unique original identity.');
+        return out;
+      }
+      ids.add(n.id); indexes.add(n.index);
+      const cells = [];
+      for (let cellIndex = 0; cellIndex < n.cells.length; cellIndex++) {
+        const c = n.cells[cellIndex], cellPath = path + `.cells[${cellIndex}]`;
+        if (!requireData(out, null, [[cellPath, record(c)],
+          ...['x', 'y', 'w', 'h', 'distance', 'arrival'].map(key => [cellPath + '.' + key, finite(c?.[key]) &&
+            (!['w', 'h'].includes(key) || c[key] > 0) && (key !== 'distance' || c[key] >= 0)])])) return out;
+        selectedRecord(c, ['x', 'y', 'w', 'h', 'distance', 'arrival', 'key', 'parentKey', 'main', 'leak']);
+        if (!requireData(out, null, [[cellPath + '.key', c.key === undefined || typeof c.key === 'string'],
+          [cellPath + '.parentKey', c.parentKey === undefined || c.parentKey === null || typeof c.parentKey === 'string'],
+          ...['main', 'leak'].map(key => [cellPath + '.' + key, c[key] === undefined || typeof c[key] === 'boolean'])])) return out;
+        // Keep exact, already arrived/clipped core geometry and order. Metadata
+        // and private arrival maps never become a new flow calculation here.
+        cells.push({x: c.x, y: c.y, w: c.w, h: c.h, distance: c.distance, arrival: c.arrival});
+      }
+      if (n.endEmitted !== true) prepared.push({n, cells});
+    }
+    // Validate the whole selected cast first: one malformed nozzle must not
+    // produce a partial refresh or clear another valid nozzle's tail.
+    for (const {n, cells} of prepared)
+      request(out, null, 'vent.hostile.flow', 'update', 'worldMs', worldMs,
+        {...hostileVentIdentity(copiedCast.id, copiedCast.groupId, n.id, n.index),
+          mouth: {x: n.x, y: n.y}, direction: n.direction},
+        {owner: 'boss', castAt: copiedCast.at, stage: n.stage, fireAt: n.fireAt, stopAt: n.stopAt,
+          endReason: n.endReason, cells});
+  } catch (error) {
+    out.requests.length = 0;
+    diagnostic(out, null, 'non-data-input', ['selected plain finite cast data'], error.message);
+  }
+  return out;
+}
+
 function mapConsole(out, event, payload, context) {
   if (!coreEvent(out, event, payload, 'uiMs')) return;
   const snapshot = context.consoleSnapshot;
@@ -470,6 +595,7 @@ export function mapUtilityVfxEvent(event, payload = {}, context = {}) {
   try {
     if (REPAIR_EVENTS.has(event)) mapRepair(out, event, payload, context);
     else if (VALVE_EVENTS.has(event)) mapValve(out, event, payload, context);
+    else if (HOSTILE_VENT_EVENTS.has(event)) mapHostileVent(out, event, payload);
     else if (event === 'vent-burst') mapVentBurst(out, event, payload, context);
     else if (event === 'vent-hit-boss') {
       if (requireData(out, event, [['payload.worldMs', finite(payload.worldMs)],
@@ -478,8 +604,7 @@ export function mapUtilityVfxEvent(event, payload = {}, context = {}) {
           {kind: 'point', groupId: payload.groupId, x: payload.x, y: payload.y}, {});
     } else if (CONSOLE_WORLD_EVENTS.has(event)) mapConsoleWorld(out, event, payload, context);
     else if (CONSOLE_EVENTS.has(event)) mapConsole(out, event, payload, context);
-    else diagnostic(out, event, 'unmapped-event', [], event === 'valve-closing' ?
-      'boss-core does not emit valve-closing yet; no reverse countdown event is manufactured.' :
+    else diagnostic(out, event, 'unmapped-event', [],
       'No preparation mapping or confirmed spatial contract exists for this event.');
   } catch (error) {
     out.requests.length = 0;

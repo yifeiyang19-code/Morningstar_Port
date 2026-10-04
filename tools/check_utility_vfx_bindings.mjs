@@ -4,7 +4,7 @@ import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {dirname, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {mapUtilityVfxEvent, mapRepairVfxSnapshot} from '../src/Systems/vfx/PortUtilityVfxBindings.js';
+import {mapUtilityVfxEvent, mapRepairVfxSnapshot, mapHostileVentVfxSnapshot} from '../src/Systems/vfx/PortUtilityVfxBindings.js';
 
 // Real core data shapes, including disjoint BR-07 gaps separated by intact deck.
 // No browser or art is loaded: this suite verifies preparation, not live rendering.
@@ -158,8 +158,8 @@ test('valve missing actual coordinate fails', () => {
 test('valve mismatch cannot overwrite steps', () => {
   diagnosed(event('valve-turn', {valveId: 'V1', steps: 3, source: 'boss-skill', worldMs: 1000}, {valveState: valve}), 'snapshot-mismatch');
 });
-test('missing closing event is not manufactured', () => {
-  diagnosed(event('valve-closing', {valveId: 'V1', remainingMs: 5000, worldMs: 1000}, {valveState: valve}), 'unmapped-event');
+test('closed actual valve cannot manufacture a closing countdown', () => {
+  diagnosed(event('valve-closing', {valveId: 'V1', remainingMs: 5000, worldMs: 1000}, {valveState: valve}), 'snapshot-mismatch');
 });
 
 test('player vent reads actual caught-up burst/fog deadlines', () => {
@@ -284,7 +284,7 @@ test('console incomplete reason produces explicit diagnostic', () => {
 });
 // Fixed source is read through Git only; no core file is copied or subscribed.
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const CORE = 'dfa88c4829abf382e83cd23fad065cee1f78cef6';
+const CORE = '6b8a27a22f43e84451abd3c13570b96a5e6eb9ad';
 const readCore = path => execFileSync('git', ['show', CORE + ':' + path], {cwd: ROOT, encoding: 'utf8'});
 const contractPaths = ['docs/FullPort-console-interface.md',
   'src/Systems/full-port/FullPortConsoleRules.js', 'src/Systems/full-port/FullPortConsoleSkyEffects.js',
@@ -314,7 +314,7 @@ const worldEvents = {
 };
 const world = (name, patch = {}, context = spatialContext) => event(name, {...consoleEvent, ...worldEvents[name], ...patch}, context);
 
-test('new14 event names and common identity are checked against immutable dfa88 core source contract', () => {
+test('new14 event names and common identity are checked against immutable 6b8a27 core source contract', () => {
   assert.equal(execFileSync('git', ['rev-parse', CORE + '^{commit}'], {cwd: ROOT, encoding: 'utf8'}).trim(), CORE);
   assert.equal(Object.keys(worldEvents).length, 14);
   const source = Object.entries(fixedContract).filter(([path]) => path.endsWith('.js')).map(([,text]) => text).join('\n');
@@ -490,7 +490,7 @@ test('unresolved generic key fire stays separate;14 world mappings add no subscr
 const pendingCancel = {key: 6, mode: 'tap', reason: 'manual'};
 const cancel = (patch = {}, state = consoleSnapshot) => event('console-key-cancel',
   {...consoleEvent, ...pendingCancel, ...patch}, {consoleSnapshot: state});
-test('cancel contract is pinned to actual dfa88 source: pending clears before the only cancel emit', () => {
+test('cancel contract is pinned to actual 6b8a27 source: pending clears before the only cancel emit', () => {
   const rules = fixedContract[contractPaths[1]], docs = fixedContract[contractPaths[0]];
   const begin = rules.indexOf("cancelPending(reason='manual'){"), end = rules.indexOf(' fire(value,params={}){', begin);
   assert(begin >= 0 && end > begin); const body = rules.slice(begin, end);
@@ -570,6 +570,326 @@ test('cancel mapping remains fresh copied data and neither mutates nor invokes c
   assert(!/\.events\.(?:on|once|emit)\s*\(/.test(source));
 });
 
+
+// Additional per-mouth preparation at fixed 6b8a27. The original89 checks remain.
+const ventContractPaths = ['docs/West-valve-event-interface.md',
+  'src/Systems/full-port/FullPortOverpressure.js', 'src/Systems/full-port/FullPortWestValves.js',
+  'src/Systems/full-port/FullPortSteamFlow.js', 'src/Systems/full-port/WestValveData.js'];
+const ventContract = Object.fromEntries(ventContractPaths.map(path => [path, readCore(path)]));
+const nozzle = index => ({id: `N1-${index + 1}`, index, x: 8200 + index * 300, y: 7808 - 32,
+  direction: 1, stage: 'warning', fireAt: 2800 + index * 600, stopAt: 6400 + index * 600,
+  endEmitted: false, cells: []});
+const hostileCast = {id: 'overpressure-1', groupId: 'N1', at: 1000, nozzles: [nozzle(0), nozzle(1), nozzle(2)]};
+const hostileCommon = n => ({castId: hostileCast.id, groupId: hostileCast.groupId, ventId: n.id,
+  index: n.index, x: n.x, y: n.y, direction: n.direction, worldMs: 1000, temporary: false, owner: 'boss'});
+const warning = (n, patch = {}) => event('vent-warning', {...hostileCommon(n),
+  warningMs: n.fireAt - hostileCast.at, fireAt: n.fireAt, stopAt: n.stopAt, ...patch});
+const erupt = (n, patch = {}) => event('vent-erupt', {...hostileCommon(n), worldMs: n.fireAt,
+  durationMs: n.stopAt - n.fireAt, ...patch});
+const endVent = (n, patch = {}, context = {}) => event('vent-end', {...hostileCommon(n), reason: 'complete', ...patch}, context);
+function hostileSnapshot(value, worldMs) {
+  const input = freeze(clone(value)), before = JSON.stringify(input);
+  const out = mapHostileVentVfxSnapshot(input, worldMs);
+  assert.equal(JSON.stringify(input), before); outputs.push(out); return out;
+}
+const reachedCells = [
+  {x: 8244, y: 7752, w: 24, h: 24, distance: 48, arrival: 2920, key: '1:0', parentKey: '0:0', main: true, leak: false},
+  {x: 8244, y: 7728, w: 24, h: 24, distance: 72, arrival: 2980, key: '1:-1', parentKey: '1:0', main: false, leak: true},
+  {x: 8268, y: 7728, w: 24, h: 24, distance: 96, arrival: 3040, key: '2:-1', parentKey: '1:-1', main: false, leak: true}
+];
+const cellNumbers = cells => cells.map(({x, y, w, h, distance, arrival}) => ({x, y, w, h, distance, arrival}));
+const activeCast = () => ({...clone(hostileCast), nozzles: [{...nozzle(0), stage: 'active', cells: clone(reachedCells)}, nozzle(1), nozzle(2)]});
+
+test('new per-mouth events and removal ordering are pinned to exact 6b source, not rolling refs', () => {
+  const docs = ventContract[ventContractPaths[0]], pressure = ventContract[ventContractPaths[1]];
+  for (const name of ['vent-warning', 'vent-erupt', 'vent-end', 'valve-closing']) assert(docs.includes('`' + name + '`'));
+  for (const name of ['vent-warning', 'vent-erupt', 'vent-end']) assert(pressure.includes("this.emitVent('" + name + "'"));
+  assert(pressure.includes('castId:cast.id,groupId:cast.groupId,ventId:n.id??'));
+  assert(pressure.includes('index:n.index,x:n.x,y:n.y,direction:n.direction'));
+  assert(pressure.includes("owner:'boss',...extra"));
+  assert(pressure.includes('fireAt:now+t.warning+i*t.stagger,stopAt:now+t.warning+i*t.stagger+t.duration'));
+  assert(pressure.includes('durationMs:n.stopAt-n.fireAt'));
+  assert(pressure.includes('n.cells=cells.filter(c=>now>=c.arrival&&now<n.stopAt+c.distance/t.speed*1000)'));
+  const removal = pressure.slice(pressure.indexOf(" remove(n,reason=n.endReason??'complete')"), pressure.indexOf(' clear(reason)'));
+  assert(removal.indexOf('n.endEmitted=true') < removal.indexOf("this.emitVent('vent-end'"));
+  assert(removal.indexOf("this.emitVent('vent-end'") < removal.indexOf('a.splice('));
+  console.log('Fixed vent contract: ' + JSON.stringify({coreCommit: CORE, sha256:
+    Object.fromEntries(Object.entries(ventContract).map(([path, value]) => [path, createHash('sha256').update(value).digest('hex')]))}));
+});
+test('three warnings preserve actual 600ms stagger and absolute fire/stop deadlines', () => {
+  const rows = hostileCast.nozzles.map(n => warning(n).requests[0]);
+  assert.deepEqual(rows.map(r => r.data.warningMs), [1800, 2400, 3000]);
+  assert.deepEqual(rows.map(r => r.data.fireAt), [2800, 3400, 4000]);
+  assert.deepEqual(rows.map(r => r.data.stopAt), [6400, 7000, 7600]);
+  assert.deepEqual(rows.map(r => r.target.index), [0, 1, 2]);
+  assert(rows.every(r => r.slot === 'vent.hostile.warning' && r.operation === 'start' && r.clockMs === 1000));
+  assert(rows.every(r => r.materialReady === false && r.data.temporary === false));
+});
+test('horizontal mouth coordinates preserve floor-32 and explicit left/right direction', () => {
+  for (const direction of [-1, 1]) {
+    const n = {...nozzle(0), direction}, row = warning(n).requests[0];
+    assert.deepEqual(row.target.mouth, {x: 8200, y: 7776}); assert.equal(row.target.direction, direction);
+    const cells = direction === -1 ? [{x: 8100, y: 7752, w: 24, h: 24, distance: 96, arrival: 3040}] :
+      [{x: 8292, y: 7752, w: 24, h: 24, distance: 96, arrival: 3040}];
+    const cast = {...hostileCast, nozzles: [{...n, stage: 'active', cells}]}, poll = hostileSnapshot(cast, 3100).requests[0];
+    assert.deepEqual(poll.target.mouth, row.target.mouth); assert.equal(poll.target.direction, direction);
+    assert.deepEqual(poll.data.cells, cells, 'Left/right flow already comes from core; never reflect or translate its cells again');
+  }
+  assert(ventContract[ventContractPaths[0]].includes('mouthX=x+w/2,mouthY=y'));
+  assert(ventContract[ventContractPaths[0]].includes('floor-32'));
+});
+test('erupt clears only its warning and does not derive a front/deadline from late event time', () => {
+  const out = erupt(nozzle(1), {worldMs: 5100}); assert.equal(out.diagnostics.length, 0);
+  assert.deepEqual(out.requests.map(r => [r.slot, r.operation]), [['vent.hostile.warning', 'clear'], ['vent.hostile.body', 'start']]);
+  for (const row of out.requests) assert.equal(row.target.ventId, 'N1-2');
+  const row = out.requests[1]; assert.equal(row.clockMs, 5100); assert.equal(row.data.durationMs, 3600);
+  for (const key of ['cells', 'front', 'fireAt', 'stopAt', 'untilWorldMs']) assert(!Object.hasOwn(row.data, key));
+  assert.equal(row.data.flowSource, 'copiedCast.nozzles[].cells');
+});
+test('poll retains staggered stages and never activates the other mouths', () => {
+  const out = hostileSnapshot(activeCast(), 3100); assert.equal(out.diagnostics.length, 0);
+  assert.deepEqual(out.requests.map(r => r.data.stage), ['active', 'warning', 'warning']);
+  assert.deepEqual(out.requests.map(r => r.data.fireAt), [2800, 3400, 4000]);
+  assert.deepEqual(out.requests.map(r => r.data.cells.length), [3, 0, 0]);
+  assert(out.requests.every(r => r.event === null && r.operation === 'update' && r.clockMs === 3100));
+});
+test('actual irregular clipped cells/order/arrival are copied, never filled into a cone or rectangle', () => {
+  const out = hostileSnapshot(activeCast(), 3100), row = out.requests[0];
+  assert.deepEqual(row.data.cells, cellNumbers(reachedCells));
+  assert.equal(row.data.cells[1].x, row.data.cells[0].x); assert.notEqual(row.data.cells[1].y, row.data.cells[0].y);
+  assert(!Object.hasOwn(row.target, 'footprint') && !Object.hasOwn(row.data, 'range'));
+  assert(!Object.hasOwn(row.data.cells[0], 'key') && !Object.hasOwn(row.data.cells[0], 'main'));
+});
+test('copying cells never re-evaluates arrivals or visual expiry using the polling clock', () => {
+  const cast = activeCast();
+  // Polling supplies the authoritative existing cells; no second deadline filter is allowed.
+  assert.deepEqual(hostileSnapshot(cast, 10000).requests[0].data.cells, cellNumbers(reachedCells));
+});
+test('ordinary interrupted active tail remains after stopAt without action or synthetic end', () => {
+  const cast = activeCast(); cast.nozzles[0].stopAt = 5800; cast.nozzles[0].endReason = 'outside-view';
+  cast.nozzles[0].cells = [{x: 9156, y: 7776, w: 24, h: 24, distance: 960, arrival: 5200}];
+  const row = hostileSnapshot(cast, 7200).requests[0]; assert.equal(row.operation, 'update');
+  assert.equal(row.data.stage, 'active'); assert.equal(row.data.stopAt, 5800); assert.equal(row.data.endReason, 'outside-view');
+  assert.deepEqual(row.data.cells, cast.nozzles[0].cells); assert(row.clockMs > row.data.stopAt);
+  assert(!Object.hasOwn(cast, 'action'));
+});
+test('empty active cells do not manufacture an endpoint or clear the live nozzle', () => {
+  const cast = activeCast(); cast.nozzles[0].cells = [];
+  const row = hostileSnapshot(cast, 9000).requests[0]; assert.equal(row.operation, 'update');
+  assert.deepEqual(row.data.cells, []); assert.equal(row.data.stage, 'active');
+});
+test('end clears original mouth identity after cast removal without requiring coordinates or state', () => {
+  const data = {...hostileCommon(nozzle(2)), reason: 'complete'}; delete data.x; delete data.y; delete data.direction;
+  const out = event('vent-end', data, {copiedCast: null}); assert.equal(out.diagnostics.length, 0);
+  assert.deepEqual(out.requests[0].target, {kind: 'hostile-vent-nozzle', castId: 'overpressure-1', groupId: 'N1', ventId: 'N1-3', index: 2});
+  assert.equal(out.requests[0].slot, 'vent.hostile.nozzle'); assert.equal(out.requests[0].data.cleanupScope, 'nozzle-slots');
+  assert(!Object.hasOwn(out.requests[0].target, 'mouth'));
+});
+test('end never clears other mouths, groups, casts or player static steam', () => {
+  const active = activeCast(), before = hostileSnapshot(active, 3100);
+  const out = endVent(nozzle(0), {reason: 'interrupted'});
+  assert.equal(out.requests.length, 1); assert.equal(out.requests[0].operation, 'clear');
+  assert.equal(out.requests[0].target.ventId, 'N1-1'); assert.equal(out.requests[0].target.index, 0);
+  assert(!out.requests.some(r => r.slot === 'vent.hostile.scope' || r.slot.startsWith('vent.player')));
+  assert.deepEqual(hostileSnapshot(active, 3100), before, 'pure mapper never alters the other live cells');
+});
+test('real valve takeover ends each actual nozzle immediately with exact valve-open reason', () => {
+  const rows = hostileCast.nozzles.map(n => endVent(n, {reason: 'valve-open'}).requests[0]);
+  assert.deepEqual(rows.map(r => r.target.ventId), ['N1-1', 'N1-2', 'N1-3']);
+  assert(rows.every(r => r.operation === 'clear' && r.data.reason === 'valve-open'));
+  const player = event('vent-burst', {groupId: 'N1', owner: 'player', worldMs: 1450}, {valveSnapshot: valves});
+  assert.equal(player.requests.length, 4); assert(player.requests.every(r => r.slot.startsWith('vent.player.')));
+});
+test('actual endEmitted marker prevents same-callback old cast copy from reviving the removed mouth', () => {
+  const cast = activeCast(); cast.nozzles[0].endEmitted = true;
+  endVent(cast.nozzles[0]); const out = hostileSnapshot(cast, 3100);
+  assert.deepEqual(out.requests.map(r => r.target.ventId), ['N1-2', 'N1-3']);
+  assert(!out.requests.some(r => r.target.ventId === 'N1-1'));
+});
+test('surviving nozzle retains original index after array splice, not array position', () => {
+  const cast = {...hostileCast, nozzles: [nozzle(2)]};
+  const row = hostileSnapshot(cast, 4500).requests[0]; assert.equal(row.target.index, 2); assert.equal(row.target.ventId, 'N1-3');
+  assert.equal(row.data.fireAt, 4000);
+});
+test('explicit null cast clears only hostile scope, undefined or incomplete data only diagnoses', () => {
+  const out = hostileSnapshot(null, 4321); assert.equal(out.diagnostics.length, 0);
+  assert.deepEqual(out.requests.map(r => [r.slot, r.operation]), [['vent.hostile.scope', 'clear']]);
+  assert.equal(out.requests[0].clockMs, 4321); assert.equal(out.requests[0].data.cleanupScope, 'all-hostile-nozzle-slots');
+  diagnosed(hostileSnapshot(undefined, 4321), 'missing-data', 'copiedCast');
+  for (const key of ['id', 'groupId', 'at', 'nozzles']) {
+    const cast = clone(hostileCast); delete cast[key]; diagnosed(hostileSnapshot(cast, 4321), 'missing-data', 'copiedCast.' + key);
+  }
+  for (const clock of [undefined, null, Infinity, NaN, '4321'])
+    diagnosed(hostileSnapshot(null, clock), 'missing-data', 'worldMs');
+});
+test('empty still-live cast does not imply scope removal before actual null', () => {
+  const out = hostileSnapshot({...hostileCast, nozzles: []}, 4321); assert.deepEqual(out, {requests: [], diagnostics: []});
+});
+test('paused same worldMs yields identical per-mouth and closing data without private timers', () => {
+  const cast = activeCast(); assert.deepEqual(hostileSnapshot(cast, 3100), hostileSnapshot(cast, 3100));
+  const state = {...valve, open: true, steps: 3, openUntil: 4987, remainingMs: 3987};
+  const data = {valveId: 'V1', remainingMs: 3987, worldMs: 1000, temporary: false};
+  assert.deepEqual(event('valve-closing', data, {valveState: state}), event('valve-closing', data, {valveState: state}));
+});
+test('mapped cells/mouth/endReason are independent fresh copies of frozen source', () => {
+  const cast = activeCast(); cast.nozzles[0].endReason = 'region-left';
+  const first = hostileSnapshot(cast, 3100); first.requests[0].target.mouth.x = -999;
+  first.requests[0].data.cells[0].x = -999; first.requests[0].data.endReason = 'changed';
+  const second = hostileSnapshot(cast, 3100); assert.equal(second.requests[0].target.mouth.x, 8200);
+  assert.deepEqual(second.requests[0].data.cells, cellNumbers(reachedCells)); assert.equal(second.requests[0].data.endReason, 'region-left');
+});
+test('one malformed later nozzle/cell rejects whole refresh without partial updates or cleanup', () => {
+  for (const patch of [{direction: 0}, {stage: 'ended'}, {fireAt: Infinity}, {stopAt: NaN}, {cells: undefined}, {endEmitted: 'true'}]) {
+    const cast = activeCast(); Object.assign(cast.nozzles[2], patch); diagnosed(hostileSnapshot(cast, 3100), 'missing-data');
+  }
+  for (const key of ['x', 'y', 'w', 'h', 'distance', 'arrival']) {
+    const cast = activeCast(); delete cast.nozzles[0].cells[1][key]; diagnosed(hostileSnapshot(cast, 3100), 'missing-data');
+  }
+  for (const patch of [{w: 0}, {h: -1}, {distance: -1}, {arrival: Infinity}, {main: {display: true}}]) {
+    const cast = activeCast(); Object.assign(cast.nozzles[0].cells[1], patch); diagnosed(hostileSnapshot(cast, 3100), 'missing-data');
+  }
+});
+test('duplicate nozzle identities and indexes are rejected, never merged or renumbered', () => {
+  for (const key of ['id', 'index']) {
+    const cast = activeCast(); cast.nozzles[1][key] = cast.nozzles[0][key]; diagnosed(hostileSnapshot(cast, 3100), 'inconsistent-data');
+  }
+});
+test('selected hostile snapshot rejects live cast fields, runtime maps, classes and cycles', () => {
+  for (const field of ['sprites', 'arrivals', 'maskGraphic', 'mask', 'nozzleSprite', 'label']) {
+    const cast = activeCast(); cast.nozzles[0][field] = field === 'arrivals' ? new Map() : {};
+    diagnosed(mapHostileVentVfxSnapshot(cast, 3100), 'non-data-input');
+  }
+  const cast = activeCast(); cast.action = null; diagnosed(mapHostileVentVfxSnapshot(cast, 3100), 'non-data-input');
+  class RuntimeObject {} const n = Object.assign(new RuntimeObject(), nozzle(0));
+  diagnosed(mapHostileVentVfxSnapshot({...hostileCast, nozzles: [n]}, 3100), 'non-data-input');
+  const cyclic = activeCast(); cyclic.nozzles[0].cells[0].self = cyclic; diagnosed(mapHostileVentVfxSnapshot(cyclic, 3100), 'non-data-input');
+});
+test('every hostile event requires true owner/identity/world clock/temporary and rejects preview', () => {
+  for (const name of ['vent-warning', 'vent-erupt', 'vent-end']) {
+    const extra = name === 'vent-warning' ? {warningMs: 1800, fireAt: 2800, stopAt: 6400} : name === 'vent-erupt' ? {durationMs: 3600} : {reason: 'complete'};
+    const data = {...hostileCommon(nozzle(0)), ...extra};
+    for (const key of ['owner', 'castId', 'groupId', 'ventId', 'index', 'worldMs', 'temporary']) {
+      const missing = {...data}; delete missing[key]; diagnosed(event(name, missing), 'missing-data', 'payload.' + key);
+    }
+    diagnosed(event(name, {...data, owner: 'player'}), 'missing-data', 'payload.owner');
+    diagnosed(event(name, {...data, previewData: true}), 'not-core-event'); diagnosed(event(name, {...data, source: 'preview'}), 'not-core-event');
+  }
+});
+test('warning/erupt require their actual timing/mouth while identity-only end needs actual reason', () => {
+  for (const key of ['x', 'y', 'direction', 'warningMs', 'fireAt', 'stopAt']) diagnosed(warning(nozzle(0), {[key]: undefined}), 'missing-data');
+  for (const key of ['x', 'y', 'direction', 'durationMs']) diagnosed(erupt(nozzle(0), {[key]: undefined}), 'missing-data');
+  for (const direction of [0, 2, -2]) diagnosed(warning(nozzle(0), {direction}), 'missing-data');
+  for (const reason of [undefined, '', null]) diagnosed(endVent(nozzle(0), {reason}), 'missing-data', 'payload.reason');
+});
+test('closing uses current real remainingMs/open state and never a fixed five-second countdown', () => {
+  const state = {...valve, open: true, steps: 3, openUntil: 4987, remainingMs: 3987};
+  const data = {valveId: 'V1', remainingMs: 3987, worldMs: 1000, temporary: false};
+  const out = event('valve-closing', data, {valveState: state}); assert.equal(out.diagnostics.length, 0);
+  assert.equal(out.requests.length, 1); const row = out.requests[0]; assert.equal(row.slot, 'valve.closing');
+  assert.equal(row.operation, 'start'); assert.equal(row.data.remainingMs, 3987); assert.equal(row.data.openUntil, 4987);
+  assert.equal(row.data.open, true); assert.equal(row.data.steps, 3); assert.equal(row.data.turnDirection, null);
+  assert.equal(row.data.temporary, false); assert.deepEqual(row.target.footprint, {x: 4020, y: 7010, width: 150, height: 170});
+});
+test('closing requires synchronous matching state and cannot backfill expired/closed notification', () => {
+  const state = {...valve, open: true, steps: 3, openUntil: 4987, remainingMs: 3987};
+  const data = {valveId: 'V1', remainingMs: 3987, worldMs: 1000};
+  for (const bad of [{...state, open: false}, {...state, remainingMs: 0}, {...state, remainingMs: 5000}, {...state, id: 'V2'}])
+    diagnosed(event('valve-closing', data, {valveState: bad}), 'snapshot-mismatch');
+  diagnosed(event('valve-closing', {...data, remainingMs: undefined}, {valveState: state}), 'missing-data', 'payload.remainingMs');
+  diagnosed(event('valve-closing', {...data, remainingMs: 0}, {valveState: state}), 'missing-data');
+  diagnosed(event('valve-closing', data), 'missing-data', 'context.valveState / valveSnapshot.valves');
+});
+test('actual open/close clear only this valve closing slot without replaying a countdown', () => {
+  for (const name of ['valve-open', 'valve-close']) {
+    const state = {...valve, open: name === 'valve-open', steps: name === 'valve-open' ? 3 : 0};
+    const out = event(name, {valveId: 'V1', type: 'branch', worldMs: 1000}, {valveState: state});
+    assert.deepEqual(out.requests.map(r => [r.slot, r.operation]), [['valve.presentation', 'update'], ['valve.closing', 'clear']]);
+    assert.equal(out.requests[1].target.valveId, 'V1'); assert.equal(out.requests[1].data.cleanupScope, 'valve-closing');
+  }
+});
+test('fixed valve source closes before testing warning and emits remaining actual deadline once', () => {
+  const source = ventContract[ventContractPaths[2]], update = source.slice(source.indexOf(' update(){'));
+  assert(update.indexOf('if(now>=v.openUntil){this.closeValve(v);continue;}') < update.indexOf('if(!v.closingEmitted'));
+  assert(update.includes("v.closingEmitted=true;this.emit('valve-closing',{valveId:v.id,remainingMs:v.openUntil-now})"));
+  assert(source.includes('v.closingEmitted=false;')); assert(source.includes('remainingMs:v.open?Math.max(0,v.openUntil-this.now()):0'));
+});
+test('hostile preparation leaves legacy player deadlines/Boss burst diagnostics and all materials gated', () => {
+  diagnosed(event('vent-burst', {groupId: 'N1', owner: 'boss', vents: [vent, vent, vent]}, {valveSnapshot: valves}), 'incomplete-boss-vent-contract');
+  const player = event('vent-burst', {groupId: 'N1', owner: 'player', worldMs: 1450}, {valveSnapshot: valves});
+  assert(player.requests.every(r => r.slot.startsWith('vent.player') && !Object.hasOwn(r.data, 'cells')));
+  const source = fs.readFileSync(new URL('../src/Systems/vfx/PortUtilityVfxBindings.js', import.meta.url), 'utf8');
+  assert(!/\b(?:buildSteamFlow|OVERPRESSURE_TUNING|WEST_VALVE_TUNING)\b/.test(source));
+  assert(!/\.(?:now|tick|update|state|snapshot|cancel|clear|emitVent)\s*\(/.test(source.replace(/\/\*[^]*?\*\//g, '')));
+  for (const [path, value] of Object.entries(ventContract)) assert.equal(readCore(path), value);
+});
+
+
+// Cross-source data checks only: synthetic terrain, no scene or display objects.
+// Execute the fixed exports/method, not a copy of the flow or arrival algorithm.
+const dataModule = source => 'data:text/javascript;base64,' + Buffer.from(source).toString('base64');
+const fixedFlowUrl = dataModule(ventContract[ventContractPaths[3]]);
+const fixedFlow = await import(fixedFlowUrl);
+const pressureImports = [
+  ["import { notifyBossAttack } from './RepairAttackGeometry.js';",
+    "const notifyBossAttack = () => { throw new Error('Synthetic flow check must never dispatch attacks'); };"],
+  ["import { REGIONS } from './FullPortLayout.js';", 'const REGIONS = Object.freeze([]);'],
+  ["import { buildSteamFlow } from './FullPortSteamFlow.js';", `import { buildSteamFlow } from '${fixedFlowUrl}';`]
+];
+let fixedPressureSource = ventContract[ventContractPaths[1]];
+for (const [original, substitute] of pressureImports) {
+  assert.equal(fixedPressureSource.split(original).length, 2, 'Only the exact frozen import is substituted');
+  fixedPressureSource = fixedPressureSource.replace(original, substitute);
+}
+const fixedPressure = await import(dataModule(fixedPressureSource));
+const actualFlow = fixedPressure.default.prototype.flow;
+const copyActualCast = n => ({id: 'synthetic-overpressure', groupId: 'synthetic-group', at: 1000,
+  nozzles: [{id: n.id, index: n.index, x: n.x, y: n.y, direction: n.direction, stage: n.stage,
+    fireAt: n.fireAt, stopAt: n.stopAt, endReason: n.endReason, endEmitted: n.endEmitted,
+    cells: cellNumbers(n.cells)}]});
+const syntheticFlow = (direction, worldMs) => {
+  const wall = direction === 1 ? [8344, 7720, 48, 88] : [8008, 7720, 48, 88];
+  const rects = [[7000, 7808, 3000, 32], wall]; // Synthetic floor and mirrored wall, not live map data.
+  const n = {...nozzle(0), id: direction === 1 ? 'synthetic-right' : 'synthetic-left',
+    direction, stage: 'active', arrivals: new Map()};
+  const ctx = {e: {clock: worldMs}, s: {arena: {allRects: rects}}};
+  actualFlow.call(ctx, n);
+  return {ctx, n, rects, wall};
+};
+test('fixed actual buildSteamFlow/flow data on synthetic floor/walls maps exact cells and order for both directions', () => {
+  assert.equal(typeof fixedFlow.buildSteamFlow, 'function'); assert.equal(typeof actualFlow, 'function');
+  for (const direction of [-1, 1]) {
+    const {ctx, n, rects, wall} = syntheticFlow(direction, 4000);
+    const allCells = fixedFlow.buildSteamFlow(rects, n, fixedPressure.OVERPRESSURE_TUNING);
+    assert(n.cells.length > 0 && n.cells.length < allCells.length, 'Actual arrival filtering has occurred');
+    assert(n.cells.some(c => c.leak), 'Synthetic wall causes real connected flow around the obstruction');
+    assert.equal(n.cells[0].x, direction === 1 ? 8200 : 8176, 'Actual origin grid, not the schema fixture');
+    const overlap = (c, r) => c.x < r[0] + r[2] && c.x + c.w > r[0] && c.y < r[1] + r[3] && c.y + c.h > r[1];
+    assert(n.cells.every(c => !rects.some(r => overlap(c, r))), 'Actual cells are clipped away from synthetic solids');
+    assert(n.cells.some(c => direction === 1 ? c.x >= wall[0] + wall[2] : c.x + c.w <= wall[0]),
+      'Real flow has reached beyond the wall via a connected passage');
+    const copied = copyActualCast(n), out = hostileSnapshot(copied, ctx.e.clock);
+    assert.equal(out.diagnostics.length, 0); assert.equal(out.requests.length, 1);
+    assert.deepEqual(out.requests[0].data.cells, cellNumbers(n.cells), 'Exact source numbers/order; mapper does no second clipping/filter');
+    assert.deepEqual(out.requests[0].target.mouth, {x: n.x, y: n.y}); assert.equal(out.requests[0].target.direction, direction);
+    assert.deepEqual(out.requests[0].data.cells.map(c => c.arrival), n.cells.map(c => c.arrival));
+  }
+});
+test('fixed actual flow retains a synthetic ordinary-cancel tail after stopAt and mapper preserves it', () => {
+  const {ctx, n} = syntheticFlow(1, 6000), before = clone(n.cells);
+  // The fixed cancel branch shortens this numeric deadline and retains active
+  // nozzles. Only flow() is executed here; no scene method or effect is invoked.
+  n.stopAt = 6200; n.endReason = 'outside-view'; ctx.action = null; ctx.e.clock = 6600;
+  actualFlow.call(ctx, n);
+  assert(ctx.e.clock > n.stopAt && n.cells.length > 0 && n.cells.length < before.length,
+    'Actual source filtered near-mouth cells while already-emitted tail survives');
+  assert.equal(n.stage, 'active'); assert.equal(n.endEmitted, false);
+  const out = hostileSnapshot(copyActualCast(n), ctx.e.clock), row = out.requests[0];
+  assert.equal(out.diagnostics.length, 0); assert.equal(row.operation, 'update');
+  assert.equal(row.data.stopAt, n.stopAt); assert.equal(row.data.endReason, 'outside-view');
+  assert.deepEqual(row.data.cells, cellNumbers(n.cells)); assert(!out.requests.some(r => r.operation === 'clear'));
+  assert.deepEqual(hostileSnapshot(copyActualCast(n), ctx.e.clock), out, 'Unchanged actual world clock/data freezes mapping');
+});
+
 test('all requests stay unapproved material slots with no auto scale or gameplay mutation', () => {
   for (const out of outputs) for (const request of out.requests) {
     assert.equal(request.materialReady, false);
@@ -585,6 +905,6 @@ test('all requests stay unapproved material slots with no auto scale or gameplay
   assert(!/^import\s/m.test(source), 'no scene/core dependency');
   assert(!/\b(?:Phaser|Date|performance|document|window|setTimeout|setInterval)\b/.test(source), 'no clocks/display/global runtime');
 });
-console.log(`PASS utility VFX preparation: ${cases} checks; actual polygons/readonly/reset, valve positions, player deadlines/Boss diagnostics, UI/world clocks, empty Stage A,14 formal world events/resolved feet/placeholder rejection/scoped cleanup, UI-only pending cancel, all materialReady:false. No live integration or visual acceptance claimed.`);
+console.log(`PASS utility VFX preparation: ${cases} checks; actual polygons/readonly/reset, valve positions, player deadlines/Boss diagnostics, UI/world clocks, empty Stage A,14 formal world events/resolved feet/placeholder rejection/scoped cleanup, UI-only pending cancel, per-mouth hostile events/cells/tail/scoped cleanup/real valve closing, fixed-source flow cross-checks on synthetic terrain, all materialReady:false. No live integration or visual acceptance claimed.`);
 
 
